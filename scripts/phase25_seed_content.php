@@ -42,26 +42,26 @@ final class IndartSeedContent {
       [
         'name' => 'Mobilier tapițat',
         'ru_name' => 'Мягкая мебель',
-        'slug' => '/catalog/mobilier-tapițat',
-        'subtitle' => 'PATURI, SALTELE, SETURI, DULAPURI',
-        'tagline' => 'Colecție personalizată',
+        'card_media_id' => '362318_40c1586869654b079e9fd7e94bf7fe3c~mv2.png',
+        'subtitle' => 'CANAPELE EXTENSIBILE, MODULARE, LAUNGE',
+        'tagline' => 'canapele extensibile, colțare, launge...',
         'show_on_home' => TRUE,
       ],
       [
         'name' => 'Dormitor',
         'ru_name' => 'Спальня',
-        'slug' => '/catalog/mobilă-pentru-dormitor',
-        'subtitle' => 'PATURI, COMODE, NOPTIERE',
-        'tagline' => 'Soluții complete',
+        'card_media_id' => '362318_1308a2aecd554841bf37f57b627ec7cd~mv2.png',
+        'subtitle' => 'PATURI, SALTELE, SETURI, DULAPURI',
+        'tagline' => 'Кухни, шкафы, офисы ...',
         'show_on_home' => TRUE,
       ],
-      ['name' => 'Dulapuri', 'ru_name' => 'Шкафы', 'slug' => '/catalog', 'subtitle' => 'DULAPURI LA COMANDĂ', 'tagline' => 'Spațiu optimizat', 'show_on_home' => TRUE],
-      ['name' => 'Mobilier living', 'ru_name' => 'Мебель для гостиной', 'slug' => '/catalog', 'subtitle' => 'COMODE, TV, VITRINE', 'tagline' => 'Design modern', 'show_on_home' => TRUE],
-      ['name' => 'Home office', 'ru_name' => 'Домашний офис', 'slug' => '/catalog', 'subtitle' => 'BIROURI, RAFTURI', 'tagline' => 'Ergonomie și stil', 'show_on_home' => TRUE],
-      ['name' => 'Mobilier comercial', 'ru_name' => 'Коммерческая мебель', 'slug' => '/catalog', 'subtitle' => 'RECEPȚII, EXPUNERE', 'tagline' => 'Spații business', 'show_on_home' => TRUE],
-      ['name' => 'Bucătării', 'ru_name' => 'Кухни', 'slug' => '/blank-13', 'subtitle' => 'MODULAR, PERSONALIZAT', 'tagline' => 'Funcționalitate maximă', 'show_on_home' => FALSE],
-      ['name' => 'Camera copiilor', 'ru_name' => 'Детская комната', 'slug' => '/catalog', 'subtitle' => 'SIGUR, PRACTIC', 'tagline' => 'Crește cu copilul', 'show_on_home' => FALSE],
-      ['name' => 'Hol de intrare', 'ru_name' => 'Прихожая', 'slug' => '/catalog', 'subtitle' => 'CUIERE, PANTOFARE', 'tagline' => 'Prima impresie', 'show_on_home' => FALSE],
+      ['name' => 'Dulapuri', 'ru_name' => 'Шкафы', 'card_media_id' => '362318_4958beb33bf740d09259a139f1355240~mv2.jpeg', 'subtitle' => 'DULAPURI CU UȘI GLISANTE, DRESSING-URI', 'tagline' => 'Кухни, шкафы, офисы ...', 'show_on_home' => TRUE],
+      ['name' => 'Mobilier living', 'ru_name' => 'Мебель для гостиной', 'card_media_id' => '362318_3042fae7f12e4d3d9c290e0c2acb533c~mv2.jpeg', 'subtitle' => 'COMODE ȘI SISTEME TV', 'tagline' => 'Кухни, шкафы, офисы ...', 'show_on_home' => TRUE],
+      ['name' => 'Home office', 'ru_name' => 'Домашний офис', 'card_media_id' => '362318_0e5c06b66b744e25bf21cfcfc80c224e~mv2.jpeg', 'subtitle' => 'BIROURI, BIBLIOTECI, MOBILIER DE STOCARE', 'tagline' => 'Кухни, шкафы, офисы ...', 'show_on_home' => TRUE],
+      ['name' => 'Mobilier comercial', 'ru_name' => 'Коммерческая мебель', 'card_media_id' => '362318_0d63de99f995457e9630adf4cafdc67e~mv2.png', 'subtitle' => 'MOBILIER DE BIROU: MESE, DULAPURI', 'tagline' => 'cabinet personal, mese, dulapuri...', 'show_on_home' => TRUE],
+      ['name' => 'Bucătării', 'ru_name' => 'Кухни', 'subtitle' => '', 'tagline' => '', 'show_on_home' => FALSE],
+      ['name' => 'Camera copiilor', 'ru_name' => 'Детская комната', 'subtitle' => '', 'tagline' => '', 'show_on_home' => FALSE],
+      ['name' => 'Hol de intrare', 'ru_name' => 'Прихожая', 'subtitle' => '', 'tagline' => '', 'show_on_home' => FALSE],
     ];
 
     $terms = [];
@@ -77,7 +77,9 @@ final class IndartSeedContent {
       $term->set('field_show_on_home', (int) $definition['show_on_home']);
       $term->setWeight($weight++);
 
-      $imageMedia = $this->createImageMediaFromSlug($definition['slug'], $definition['name']);
+      $imageMedia = !empty($definition['card_media_id'])
+        ? $this->createImageMediaFromMediaId((string) $definition['card_media_id'], $definition['name'])
+        : NULL;
       if ($imageMedia) {
         $term->set('field_card_image', ['target_id' => $imageMedia->id()]);
       }
@@ -85,8 +87,8 @@ final class IndartSeedContent {
 
       $translation = $term->hasTranslation('ru') ? $term->getTranslation('ru') : $term->addTranslation('ru', []);
       $translation->setName($definition['ru_name']);
-      $translation->set('field_card_subtitle', '[RU TODO] ' . $definition['subtitle']);
-      $translation->set('field_card_tagline', '[RU TODO] ' . $definition['tagline']);
+      $translation->set('field_card_subtitle', $definition['subtitle'] === '' ? '' : '[RU TODO] ' . $definition['subtitle']);
+      $translation->set('field_card_tagline', $definition['tagline'] === '' ? '' : '[RU TODO] ' . $definition['tagline']);
       $translation->set('field_intro', [
         'value' => '<p>[RU TODO] Intro categorie.</p>',
         'format' => 'basic_html',
@@ -473,27 +475,31 @@ final class IndartSeedContent {
       'status' => 1,
     ]);
 
-    $mediaList = $this->createImageMediaListFromSlug('/', 3, 'Homepage slider');
+    $mediaList = $this->createImageMediaListFromMediaIds([
+      '362318_6a134b820f214fe4a0a5958e3c33bcebf000.jpg',
+      '362318_2b93317a131245159eeb33ee32252c80~mv2.jpg',
+      '362318_570012a5f566476f8de6559be2666bbd~mv2.jpg',
+    ], 'Homepage slider');
     $slides = [
       [
-        'title' => 'Mobilier personalizat pentru casa ta',
-        'text' => 'Design personalizat, materiale premium și execuție proprie.',
-        'label' => 'Vezi detalii',
-        'url' => '/catalog',
+        'title' => 'Mobila ta. Visul tău. Realizat de noi.',
+        'text' => 'INDART creează mobilier la comandă în Chișinău, transformându-ți spațiul într-o capodoperă personală.',
+        'label' => 'Calculează Costul',
+        'url' => '/blank-9',
         'theme' => 'dark',
       ],
       [
-        'title' => 'Confort și stil în fiecare cameră',
-        'text' => 'Colecții create pentru spații funcționale și elegante.',
-        'label' => 'Calculează Costul',
-        'url' => '/mobila-la-comanda',
+        'title' => 'КРОВАТИ ДЛЯ ГУРМАНОВ',
+        'text' => 'This is the space to introduce the Services section. Briefly describe the types of services offered and highlight any special benefits or features.',
+        'label' => 'Explore',
+        'url' => '/category/all-products',
         'theme' => 'light',
       ],
       [
-        'title' => 'Proiectăm împreună fiecare detaliu',
-        'text' => 'Consultanță, producție și montaj cu echipa INDART.',
-        'label' => 'Vezi Portofoliu',
-        'url' => '/portofoliu',
+        'title' => 'Мебель на заказ',
+        'text' => 'Use this space to promote the business, its products or its services. Help people become familiar with the business and its offerings, creating a sense of connection and trust.',
+        'label' => 'Afla mai mult',
+        'url' => '/blank-9',
         'theme' => 'dark',
       ],
     ];
@@ -508,24 +514,24 @@ final class IndartSeedContent {
     $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
     $ruSlides = [
       [
-        'title' => 'Мебель на заказ для вашего дома',
-        'text' => '[RU TODO] Текст слайдера из Wix.',
-        'label' => 'Подробнее',
-        'url' => '/ru/catalog',
+        'title' => 'Mobila ta. Visul tău. Realizat de noi.',
+        'text' => '[RU TODO] INDART creează mobilier la comandă în Chișinău, transformându-ți spațiul într-o capodoperă personală.',
+        'label' => 'Calculează Costul',
+        'url' => '/ru/blank-9',
         'theme' => 'dark',
       ],
       [
-        'title' => 'Комфорт и стиль в каждой комнате',
-        'text' => '[RU TODO] Текст слайдера из Wix.',
-        'label' => 'Рассчитать стоимость',
-        'url' => '/ru/mobila-la-comanda',
+        'title' => 'КРОВАТИ ДЛЯ ГУРМАНОВ',
+        'text' => '[RU TODO] This is the space to introduce the Services section. Briefly describe the types of services offered and highlight any special benefits or features.',
+        'label' => 'Explore',
+        'url' => '/ru/category/all-products',
         'theme' => 'light',
       ],
       [
-        'title' => 'Проектируем вместе каждую деталь',
-        'text' => '[RU TODO] Текст слайдера из Wix.',
-        'label' => 'Смотреть портфолио',
-        'url' => '/ru/portofoliu',
+        'title' => 'Мебель на заказ',
+        'text' => '[RU TODO] Use this space to promote the business, its products or its services. Help people become familiar with the business and its offerings, creating a sense of connection and trust.',
+        'label' => 'Afla mai mult',
+        'url' => '/ru/blank-9',
         'theme' => 'dark',
       ],
     ];
@@ -552,12 +558,17 @@ final class IndartSeedContent {
     ]);
 
     $items = [
-      ['title' => '20 de ani de experiență', 'text' => ''], 
-      ['title' => 'Producție proprie', 'text' => ''],
-      ['title' => 'Libertate în design', 'text' => ''],
-      ['title' => 'Garanție și service', 'text' => ''],
+      ['title' => '20 DE ANI DE EXPIRIENȚA', 'text' => ''],
+      ['title' => 'PRODUCȚIE PROPRIE', 'text' => ''],
+      ['title' => 'LIBERTATE ÎN DESIGN', 'text' => ''],
+      ['title' => 'GARANȚIE ȘI SERVICE', 'text' => ''],
     ];
-    $icons = $this->createImageMediaListFromSlug('/', 4, 'USP icon');
+    $icons = $this->createImageMediaListFromMediaIds([
+      '362318_db905a6f3b95484799f317e2b3ecd55e~mv2.png',
+      '362318_503ff9be31eb441683d43d426411a9ed~mv2.png',
+      '362318_5fdd79e45aaa4c7280b890ede4c2d5d5~mv2.png',
+      '362318_6965b49f655f489eaecfd59a0ffcf7f5~mv2.png',
+    ], 'USP icon');
     $paragraphs = [];
     foreach ($items as $index => $item) {
       $paragraphs[] = ['entity' => $this->createIconItemParagraph($item, $icons[$index] ?? NULL)];
@@ -571,10 +582,10 @@ final class IndartSeedContent {
 
     $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
     $ruItems = [
-      ['title' => '20 лет опыта', 'text' => ''],
-      ['title' => 'Собственное производство', 'text' => ''],
-      ['title' => 'Свобода дизайна', 'text' => ''],
-      ['title' => 'Гарантия и сервис', 'text' => ''],
+      ['title' => '20 DE ANI DE EXPIRIENȚA', 'text' => ''],
+      ['title' => 'PRODUCȚIE PROPRIE', 'text' => ''],
+      ['title' => 'LIBERTATE ÎN DESIGN', 'text' => ''],
+      ['title' => 'GARANȚIE ȘI SERVICE', 'text' => ''],
     ];
     $ruParagraphs = [];
     foreach ($ruItems as $index => $item) {
@@ -602,14 +613,21 @@ final class IndartSeedContent {
     ]);
 
     $items = [
-      ['title' => 'Design personalizat', 'text' => 'Soluții adaptate spațiului și stilului tău.'],
-      ['title' => 'Materiale premium', 'text' => 'Selectăm materiale rezistente și elegante.'],
-      ['title' => 'Execuție locală', 'text' => 'Producție proprie cu control complet al calității.'],
-      ['title' => 'Termene clare', 'text' => 'Planificare transparentă de la proiect la montaj.'],
-      ['title' => 'Montaj profesionist', 'text' => 'Echipa noastră asigură instalarea corectă.'],
-      ['title' => 'Suport post-vânzare', 'text' => 'Garanție și asistență după livrare.'],
+      ['title' => 'O VASTĂ EXPERIENȚĂ', 'text' => 'ȘI STABILITATE'],
+      ['title' => 'CALITATE', 'text' => 'SUPERIOARĂ'],
+      ['title' => 'MATERIALE', 'text' => 'ECOLOGICE'],
+      ['title' => 'AVEM ÎNCREDERE', 'text' => ''],
+      ['title' => 'E UȘOR', 'text' => 'SĂ COMANDAȚI'],
+      ['title' => 'LIVRARE', 'text' => 'IN TOATE ȚARĂ'],
     ];
-    $icons = $this->createImageMediaListFromSlug('/blank-9', 6, 'Why us icon');
+    $icons = $this->createImageMediaListFromMediaIds([
+      '362318_fd2172ebc3b74d39ad56c3f0edf32150~mv2.png',
+      '362318_07706e6ee1a54b85b774cf375639f21a~mv2.png',
+      '362318_77bcd3d3597e4a54a95e9b6dd652c95d~mv2.png',
+      '362318_3d4392b646e64ab5a4d5d0191b023f65~mv2.png',
+      '362318_b23a19a20d794daab0d3ca3c9c4f6127~mv2.png',
+      '362318_03ff8cdf22d247a7badc5127882e7ddd~mv2.png',
+    ], 'Why us icon');
     $paragraphs = [];
     foreach ($items as $index => $item) {
       $paragraphs[] = ['entity' => $this->createIconItemParagraph($item, $icons[$index] ?? NULL)];
@@ -617,26 +635,26 @@ final class IndartSeedContent {
 
     $block->set('field_icon_variant', 'why_us_grid');
     $block->set('field_icon_heading', 'DE CE NE ALEG');
-    $block->set('field_icon_intro', 'Punem accent pe calitate, comunicare și rezultate măsurabile pentru fiecare proiect.');
+    $block->set('field_icon_intro', 'Mobilierul reprezintă o achiziție complexă și importantă, menită să dureze mulți ani, iar atunci când alegeți o companie, trebuie să vă orientați în primul rând către calitate și fiabilitate, nu către prețuri mici. A comanda mobilier de la compania „INDART” înseamnă a beneficia de o serie întreagă de avantaje.');
     $block->set('field_icon_items', $paragraphs);
     $block->save();
 
     $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
     $ruItems = [
-      ['title' => 'Индивидуальный дизайн', 'text' => '[RU TODO] Описание преимущества.'],
-      ['title' => 'Премиальные материалы', 'text' => '[RU TODO] Описание преимущества.'],
-      ['title' => 'Собственное производство', 'text' => '[RU TODO] Описание преимущества.'],
-      ['title' => 'Четкие сроки', 'text' => '[RU TODO] Описание преимущества.'],
-      ['title' => 'Профессиональный монтаж', 'text' => '[RU TODO] Описание преимущества.'],
-      ['title' => 'Поддержка после продажи', 'text' => '[RU TODO] Описание преимущества.'],
+      ['title' => 'O VASTĂ EXPERIENȚĂ', 'text' => '[RU TODO] ȘI STABILITATE'],
+      ['title' => 'CALITATE', 'text' => '[RU TODO] SUPERIOARĂ'],
+      ['title' => 'MATERIALE', 'text' => '[RU TODO] ECOLOGICE'],
+      ['title' => 'AVEM ÎNCREDERE', 'text' => ''],
+      ['title' => 'E UȘOR', 'text' => '[RU TODO] SĂ COMANDAȚI'],
+      ['title' => 'LIVRARE', 'text' => '[RU TODO] IN TOATE ȚARĂ'],
     ];
     $ruParagraphs = [];
     foreach ($ruItems as $index => $item) {
       $ruParagraphs[] = ['entity' => $this->createIconItemParagraph($item, $icons[$index] ?? NULL, 'ru')];
     }
     $ru->set('field_icon_variant', 'why_us_grid');
-    $ru->set('field_icon_heading', 'ПОЧЕМУ ВЫБИРАЮТ НАС');
-    $ru->set('field_icon_intro', '[RU TODO] Вступительный текст из Wix.');
+    $ru->set('field_icon_heading', 'DE CE NE ALEG');
+    $ru->set('field_icon_intro', '[RU TODO] Mobilierul reprezintă o achiziție complexă și importantă, menită să dureze mulți ani, iar atunci când alegeți o companie, trebuie să vă orientați în primul rând către calitate și fiabilitate, nu către prețuri mici. A comanda mobilier de la compania „INDART” înseamnă a beneficia de o serie întreagă de avantaje.');
     $ru->set('field_icon_items', $ruParagraphs);
     $ru->save();
   }
@@ -779,6 +797,30 @@ final class IndartSeedContent {
     $list = [];
     foreach ($items as $item) {
       $media = $this->createImageMediaFromLocalPath((string) ($item['localPath'] ?? ''), $alt);
+      if ($media) {
+        $list[] = $media;
+      }
+    }
+    return $list;
+  }
+
+  private function createImageMediaFromMediaId(string $mediaId, string $alt): ?Media {
+    foreach ($this->mediaIndex as $entry) {
+      if (!is_array($entry) || ($entry['mediaId'] ?? '') !== $mediaId) {
+        continue;
+      }
+      if (empty($entry['localPath'])) {
+        return NULL;
+      }
+      return $this->createImageMediaFromLocalPath((string) $entry['localPath'], $alt);
+    }
+    return NULL;
+  }
+
+  private function createImageMediaListFromMediaIds(array $mediaIds, string $alt): array {
+    $list = [];
+    foreach ($mediaIds as $mediaId) {
+      $media = $this->createImageMediaFromMediaId((string) $mediaId, $alt);
       if ($media) {
         $list[] = $media;
       }

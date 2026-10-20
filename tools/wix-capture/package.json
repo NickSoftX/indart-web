@@ -8,6 +8,8 @@
     "build": "tsc -p tsconfig.json",
     "capture": "npm run build --silent && node dist/capture-phase11.js",
     "capture:phase12": "npm run build --silent && node dist/capture-phase12.js",
+    "capture:home-final": "npm run build --silent && node dist/capture-home-final.js",
+    "check:home-text": "npm run build --silent && node dist/check-home-text-presence.js",
     "diff": "npm run build --silent && node dist/diff-phase11.js",
     "typecheck": "tsc --noEmit"
   },

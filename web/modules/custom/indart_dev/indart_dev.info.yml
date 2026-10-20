@@ -1,0 +1,5 @@
+name: 'INDART Dev'
+type: module
+description: 'Development-only helpers for section isolation and visual regression workflows.'
+core_version_requirement: ^11
+package: INDART
