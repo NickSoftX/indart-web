@@ -1,0 +1,108 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\Core\Database\Connection;
+use Drupal\Core\Entity\ContentEntityInterface;
+use Drupal\Core\Field\FieldDefinitionInterface;
+
+/**
+ * Rebuilds translation TODO rows used by the translation_todo admin view.
+ */
+function indart_site_rebuild_translation_todo(): int {
+  $database = \Drupal::database();
+  $database->truncate('indart_translation_todo')->execute();
+
+  $count = 0;
+  $entityTypeManager = \Drupal::entityTypeManager();
+  $targets = [
+    'node' => ['product', 'project', 'faq', 'showroom', 'page', 'basic_page'],
+    'taxonomy_term' => ['category', 'fabric_collection', 'faq_group'],
+    'paragraph' => ['spec_row', 'product_variant'],
+    'block_content' => ['info_tabs', 'cta_banner', 'brand_logos', 'stats_counters'],
+  ];
+
+  foreach ($targets as $entityTypeId => $bundles) {
+    $storage = $entityTypeManager->getStorage($entityTypeId);
+    foreach ($bundles as $bundle) {
+      if ($entityTypeId === 'taxonomy_term') {
+        $entities = $storage->loadByProperties(['vid' => $bundle]);
+      }
+      else {
+        $entities = $storage->loadByProperties(['type' => $bundle]);
+      }
+      foreach ($entities as $entity) {
+        if (!$entity instanceof ContentEntityInterface) {
+          continue;
+        }
+        foreach ($entity->getTranslationLanguages() as $language) {
+          $translation = $entity->getTranslation($language->getId());
+          $count += indart_site_collect_entity_todos($database, $translation);
+        }
+      }
+    }
+  }
+
+  return $count;
+}
+
+/**
+ * Scan one content entity translation and persist TODO hits.
+ */
+function indart_site_collect_entity_todos(Connection $database, ContentEntityInterface $entity): int {
+  $inserted = 0;
+  foreach ($entity->getFieldDefinitions() as $fieldName => $definition) {
+    if (!indart_site_is_text_field($definition)) {
+      continue;
+    }
+
+    $items = $entity->get($fieldName);
+    if ($items->isEmpty()) {
+      continue;
+    }
+    $mainProperty = $items->getFieldDefinition()->getFieldStorageDefinition()->getMainPropertyName() ?: 'value';
+    foreach ($items as $item) {
+      $value = trim((string) ($item->get($mainProperty)->getValue() ?? ''));
+      if ($value === '') {
+        continue;
+      }
+      $todoType = str_contains($value, '[RU TODO]') ? 'RU' : (str_contains($value, '[RO TODO]') ? 'RO' : '');
+      if ($todoType === '') {
+        continue;
+      }
+
+      $database->insert('indart_translation_todo')
+        ->fields([
+          'entity_type' => $entity->getEntityTypeId(),
+          'bundle' => $entity->bundle(),
+          'entity_id' => (int) $entity->id(),
+          'langcode' => $entity->language()->getId(),
+          'entity_label' => mb_substr((string) $entity->label(), 0, 255),
+          'field_name' => $fieldName,
+          'todo_type' => $todoType,
+          'field_value' => $value,
+          'changed' => \Drupal::time()->getRequestTime(),
+        ])
+        ->execute();
+      $inserted++;
+    }
+  }
+  return $inserted;
+}
+
+/**
+ * Limit scanning to relevant text-like fields.
+ */
+function indart_site_is_text_field(FieldDefinitionInterface $definition): bool {
+  $type = $definition->getType();
+  return in_array($type, [
+    'string',
+    'string_long',
+    'text',
+    'text_long',
+    'text_with_summary',
+    'email',
+    'telephone',
+    'link',
+  ], TRUE);
+}

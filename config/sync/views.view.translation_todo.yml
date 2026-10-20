@@ -1,0 +1,153 @@
+uuid: 63895fdb-9e20-41a9-88c8-e0809dd1f62b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - system.menu.main
+  module:
+    - indart_site
+    - user
+id: translation_todo
+label: 'Translation TODO'
+module: views
+description: ''
+tag: indart
+base_table: indart_translation_todo
+base_field: id
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'Translation TODO'
+      fields:
+        entity_type:
+          id: entity_type
+          table: indart_translation_todo
+          field: entity_type
+          plugin_id: standard
+          label: Entity
+        bundle:
+          id: bundle
+          table: indart_translation_todo
+          field: bundle
+          plugin_id: standard
+          label: Bundle
+        entity_id:
+          id: entity_id
+          table: indart_translation_todo
+          field: entity_id
+          plugin_id: numeric
+          label: ID
+        langcode:
+          id: langcode
+          table: indart_translation_todo
+          field: langcode
+          plugin_id: standard
+          label: Lang
+        entity_label:
+          id: entity_label
+          table: indart_translation_todo
+          field: entity_label
+          plugin_id: standard
+          label: Label
+        field_name:
+          id: field_name
+          table: indart_translation_todo
+          field: field_name
+          plugin_id: standard
+          label: Field
+        todo_type:
+          id: todo_type
+          table: indart_translation_todo
+          field: todo_type
+          plugin_id: standard
+          label: Type
+        field_value:
+          id: field_value
+          table: indart_translation_todo
+          field: field_value
+          plugin_id: standard
+          label: Value
+        changed:
+          id: changed
+          table: indart_translation_todo
+          field: changed
+          plugin_id: timestamp
+          label: Updated
+      pager:
+        type: full
+        options:
+          items_per_page: 50
+      exposed_form:
+        type: basic
+        options:
+          submit_button: Apply
+          reset_button: false
+          reset_button_label: Reset
+          exposed_sorts_label: 'Sort by'
+          sort_asc_label: Asc
+          sort_desc_label: Desc
+      access:
+        type: perm
+        options:
+          perm: 'administer nodes'
+      cache:
+        type: tag
+        options: {  }
+      empty: {  }
+      sorts:
+        changed:
+          id: changed
+          table: indart_translation_todo
+          field: changed
+          plugin_id: date
+          order: DESC
+      arguments: {  }
+      filters: {  }
+      style:
+        type: table
+        options:
+          columns: {  }
+          default: '-1'
+          info: {  }
+      row:
+        type: fields
+        options: {  }
+      query:
+        type: views_query
+        options: {  }
+      relationships: {  }
+      header: {  }
+      footer: {  }
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url.query_args
+        - user.permissions
+      tags: {  }
+  page_admin:
+    id: page_admin
+    display_title: 'Admin page'
+    display_plugin: page
+    position: 1
+    display_options:
+      display_extenders: {  }
+      path: admin/content/translation-todo
+      menu:
+        type: normal
+        title: 'Translation TODO'
+        description: ''
+        weight: 30
+        name: admin
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - url.query_args
+        - user.permissions
+      tags: {  }

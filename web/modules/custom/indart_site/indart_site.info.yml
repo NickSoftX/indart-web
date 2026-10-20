@@ -3,3 +3,6 @@ type: module
 description: INDART site settings and utility routes for theme-driven header/footer rendering.
 package: INDART
 core_version_requirement: ^11
+dependencies:
+  - drupal:block_content
+  - drupal:views

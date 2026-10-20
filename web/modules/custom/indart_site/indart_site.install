@@ -1,0 +1,83 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function indart_site_schema(): array {
+  return [
+    'indart_translation_todo' => [
+      'description' => 'Tracks fields that still contain translation TODO markers.',
+      'fields' => [
+        'id' => [
+          'type' => 'serial',
+          'not null' => TRUE,
+        ],
+        'entity_type' => [
+          'type' => 'varchar',
+          'length' => 32,
+          'not null' => TRUE,
+        ],
+        'bundle' => [
+          'type' => 'varchar',
+          'length' => 64,
+          'not null' => TRUE,
+        ],
+        'entity_id' => [
+          'type' => 'int',
+          'not null' => TRUE,
+          'unsigned' => TRUE,
+        ],
+        'langcode' => [
+          'type' => 'varchar',
+          'length' => 12,
+          'not null' => TRUE,
+        ],
+        'entity_label' => [
+          'type' => 'varchar',
+          'length' => 255,
+          'not null' => TRUE,
+          'default' => '',
+        ],
+        'field_name' => [
+          'type' => 'varchar',
+          'length' => 64,
+          'not null' => TRUE,
+        ],
+        'todo_type' => [
+          'type' => 'varchar',
+          'length' => 8,
+          'not null' => TRUE,
+        ],
+        'field_value' => [
+          'type' => 'text',
+          'size' => 'big',
+          'not null' => TRUE,
+        ],
+        'changed' => [
+          'type' => 'int',
+          'not null' => TRUE,
+          'unsigned' => TRUE,
+        ],
+      ],
+      'primary key' => ['id'],
+      'indexes' => [
+        'todo_type' => ['todo_type'],
+        'entity_ref' => ['entity_type', 'entity_id', 'langcode'],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Create translation TODO table on existing environments.
+ */
+function indart_site_update_9001(): void {
+  $schema = \Drupal::database()->schema();
+  if ($schema->tableExists('indart_translation_todo')) {
+    return;
+  }
+  $definition = indart_site_schema();
+  $schema->createTable('indart_translation_todo', $definition['indart_translation_todo']);
+}
