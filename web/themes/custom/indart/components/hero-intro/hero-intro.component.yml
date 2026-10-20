@@ -1,0 +1,20 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/modules/sdc/src/metadata.schema.json
+name: Hero Intro
+status: stable
+props:
+  type: object
+  properties:
+    title:
+      type: string
+    subtitle:
+      type: string
+    cta_primary_label:
+      type: string
+    cta_primary_url:
+      type: string
+    cta_secondary_label:
+      type: string
+    cta_secondary_url:
+      type: string
+    labels:
+      type: array

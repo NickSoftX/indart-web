@@ -52,6 +52,12 @@ display:
           field: weight
           plugin_id: standard
           order: ASC
+        tid:
+          id: tid
+          table: taxonomy_term_field_data
+          field: tid
+          plugin_id: standard
+          order: ASC
       arguments: {  }
       filters:
         vid:

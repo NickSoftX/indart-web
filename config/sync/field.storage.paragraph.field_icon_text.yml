@@ -1,0 +1,19 @@
+uuid: 57b97c1b-567b-479e-8723-4110bfe6baba
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+id: paragraph.field_icon_text
+field_name: field_icon_text
+entity_type: paragraph
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

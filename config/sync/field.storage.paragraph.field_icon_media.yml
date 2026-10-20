@@ -1,0 +1,20 @@
+uuid: fa945889-c9ab-4856-ad15-4d5779be4f8f
+langcode: ro
+status: true
+dependencies:
+  module:
+    - media
+    - paragraphs
+id: paragraph.field_icon_media
+field_name: field_icon_media
+entity_type: paragraph
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

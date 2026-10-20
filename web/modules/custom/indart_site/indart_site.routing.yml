@@ -14,6 +14,14 @@ indart_site.shell:
   requirements:
     _permission: 'access content'
 
+indart_site.home:
+  path: '/indart-home'
+  defaults:
+    _controller: '\Drupal\indart_site\Controller\ShellController::home'
+    _title: 'INDART Home'
+  requirements:
+    _permission: 'access content'
+
 indart_site.catalog:
   path: '/catalog'
   defaults:

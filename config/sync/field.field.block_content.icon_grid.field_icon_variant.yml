@@ -1,0 +1,21 @@
+uuid: d388ec6b-72e0-4045-8cf7-b3778e89943c
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.icon_grid
+    - field.storage.block_content.field_icon_variant
+  module:
+    - options
+id: block_content.icon_grid.field_icon_variant
+field_name: field_icon_variant
+entity_type: block_content
+bundle: icon_grid
+label: Variant
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

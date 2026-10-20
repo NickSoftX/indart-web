@@ -1,0 +1,21 @@
+<section class="indart-icon-grid indart-icon-grid--{{ variant|default('usp_row') }}" data-component="icon-grid">
+  {% if heading %}
+    <h2 class="indart-icon-grid__heading">{{ heading }}</h2>
+  {% endif %}
+  {% if intro %}
+    <p class="indart-icon-grid__intro">{{ intro }}</p>
+  {% endif %}
+  <div class="indart-icon-grid__items">
+    {% for item in items %}
+      <article class="indart-icon-grid__item">
+        {% if item.icon %}
+          <div class="indart-icon-grid__icon">{{ item.icon|raw }}</div>
+        {% endif %}
+        <h3 class="indart-icon-grid__title">{{ item.title }}</h3>
+        {% if item.text %}
+          <p class="indart-icon-grid__text">{{ item.text }}</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,28 @@
+{% set autoplay = autoplay_ms|default(5000) %}
+<section class="indart-hero-slider" data-component="hero-slider" data-autoplay-ms="{{ autoplay }}">
+  <div class="indart-hero-slider__track" data-slider-track>
+    {% for slide in slides %}
+      <article class="indart-hero-slider__slide {{ loop.first ? 'is-active' : '' }} {{ slide.theme == 'dark' ? 'is-dark' : 'is-light' }}" data-slide-index="{{ loop.index0 }}">
+        {% if slide.image %}
+          <div class="indart-hero-slider__image">{{ slide.image|raw }}</div>
+        {% endif %}
+        <div class="indart-hero-slider__overlay">
+          {% if slide.title %}
+            <h2 class="indart-hero-slider__title">{{ slide.title }}</h2>
+          {% endif %}
+          {% if slide.text %}
+            <p class="indart-hero-slider__text">{{ slide.text }}</p>
+          {% endif %}
+          {% if slide.link.url and slide.link.label %}
+            <a class="indart-hero-slider__cta" href="{{ slide.link.url }}">{{ slide.link.label }}</a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  <div class="indart-hero-slider__dots">
+    {% for slide in slides %}
+      <button class="indart-hero-slider__dot {{ loop.first ? 'is-active' : '' }}" type="button" aria-label="{{ 'Slide'|t }} {{ loop.index }}" data-slide-to="{{ loop.index0 }}"></button>
+    {% endfor %}
+  </div>
+</section>

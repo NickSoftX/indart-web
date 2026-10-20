@@ -1,0 +1,27 @@
+uuid: 1773c5ea-0e17-41b5-9f89-d775253fb6eb
+langcode: ro
+status: true
+dependencies:
+  module:
+    - block_content
+    - options
+id: block_content.field_icon_variant
+field_name: field_icon_variant
+entity_type: block_content
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: usp_row
+      label: 'USP row'
+    -
+      value: why_us_grid
+      label: 'Why us grid'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -52,6 +52,12 @@ display:
           field: created
           plugin_id: date
           order: DESC
+        nid:
+          id: nid
+          table: node_field_data
+          field: nid
+          plugin_id: standard
+          order: DESC
       arguments:
         field_category_target_id:
           id: field_category_target_id

@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Drupal\file\Entity\File;
 use Drupal\media\Entity\Media;
 use Drupal\node\Entity\Node;
+use Drupal\block_content\Entity\BlockContent;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\taxonomy\Entity\Term;
 
@@ -12,6 +13,8 @@ use Drupal\taxonomy\Entity\Term;
  * Phase 2.5: reproducible RO/RU seed content from capture data.
  */
 final class IndartSeedContent {
+
+  private const BASE_TIMESTAMP = 1704067200; // 2024-01-01T00:00:00Z
 
   private array $mediaIndex = [];
 
@@ -26,6 +29,7 @@ final class IndartSeedContent {
     $this->seedFaqItems();
     $this->seedShowrooms();
     $this->seedInfoTabsBlock();
+    $this->seedHomepageBlocks();
     $this->seedMarketingPages();
 
     if (function_exists("indart_site_rebuild_translation_todo")) {
@@ -165,13 +169,14 @@ final class IndartSeedContent {
     ];
 
     $nodes = [];
-    foreach ($definitions as $definition) {
+    foreach ($definitions as $index => $definition) {
       $node = $this->loadOrCreateNode('project', $definition['title']);
       $node->set('field_category', ['target_id' => $categories[$definition['category']]->id()]);
       $node->set('field_description', [
         'value' => '[RO TODO] Descriere proiect din Wix.',
         'format' => 'basic_html',
       ]);
+      $this->applyDeterministicNodeTimestamps($node, 100 + $index);
 
       $images = [];
       foreach ($this->createImageMediaListFromSlug('/', 3, $definition['title']) as $media) {
@@ -221,7 +226,7 @@ final class IndartSeedContent {
       ],
     ];
 
-    foreach ($definitions as $definition) {
+    foreach ($definitions as $index => $definition) {
       $node = $this->loadOrCreateNode('product', $definition['title']);
       $node->set('field_category', ['target_id' => $categories[$definition['category']]->id()]);
       $node->set('field_kicker', $definition['kicker']);
@@ -229,6 +234,7 @@ final class IndartSeedContent {
         'value' => '<p>[RO TODO] Intro produs conform Wix.</p>',
         'format' => 'basic_html',
       ]);
+      $this->applyDeterministicNodeTimestamps($node, 200 + $index);
       $node->set('field_price_note', $definition['price_note']);
 
       $gallery = [];
@@ -309,11 +315,12 @@ final class IndartSeedContent {
     ];
 
     $weight = 0;
-    foreach ($items as [$question, $answer]) {
+    foreach ($items as $index => [$question, $answer]) {
       $node = $this->loadOrCreateNode('faq', $question);
       $node->set('field_answer', ['value' => '<p>' . $answer . '</p>', 'format' => 'basic_html']);
       $node->set('field_faq_group', ['target_id' => $group->id()]);
       $node->set('field_weight', $weight++);
+      $this->applyDeterministicNodeTimestamps($node, 300 + $index);
       $node->save();
 
       $ru = $node->hasTranslation('ru') ? $node->getTranslation('ru') : $node->addTranslation('ru', []);
@@ -343,13 +350,14 @@ final class IndartSeedContent {
     ];
 
     $weight = 0;
-    foreach ($showrooms as $item) {
+    foreach ($showrooms as $index => $item) {
       $node = $this->loadOrCreateNode('showroom', $item['title']);
       $node->set('field_address', ['value' => '<p>' . $item['address'] . '</p>', 'format' => 'basic_html']);
       $node->set('field_geo', ['uri' => $item['geo'], 'title' => 'Map']);
       $node->set('field_weight', $weight++);
       $node->set('field_phones', array_map(fn(string $phone): array => ['value' => $phone], $item['phones']));
       $node->set('field_emails', array_map(fn(string $email): array => ['value' => $email], $item['emails']));
+      $this->applyDeterministicNodeTimestamps($node, 400 + $index);
       $node->save();
 
       $ru = $node->hasTranslation('ru') ? $node->getTranslation('ru') : $node->addTranslation('ru', []);
@@ -423,7 +431,7 @@ final class IndartSeedContent {
       ['type' => 'basic_page', 'title' => 'FAQ'],
     ];
 
-    foreach ($pages as $page) {
+    foreach ($pages as $index => $page) {
       $node = $this->loadOrCreateNode($page['type'], $page['title']);
       if ($node->hasField('body')) {
         $node->set('body', [
@@ -431,6 +439,7 @@ final class IndartSeedContent {
           'format' => 'basic_html',
         ]);
       }
+      $this->applyDeterministicNodeTimestamps($node, 500 + $index);
       $node->save();
       $ru = $node->hasTranslation('ru') ? $node->getTranslation('ru') : $node->addTranslation('ru', []);
       $ru->setTitle($page['title']);
@@ -442,6 +451,227 @@ final class IndartSeedContent {
       }
       $ru->save();
     }
+  }
+
+  private function seedHomepageBlocks(): void {
+    $this->seedHeroSliderBlock();
+    $this->seedUspIconGridBlock();
+    $this->seedWhyUsIconGridBlock();
+  }
+
+  private function seedHeroSliderBlock(): void {
+    $storage = \Drupal::entityTypeManager()->getStorage('block_content');
+    $existing = $storage->loadByProperties([
+      'type' => 'hero_slider',
+      'info' => 'Homepage hero slider',
+      'langcode' => 'ro',
+    ]);
+    $block = $existing ? reset($existing) : BlockContent::create([
+      'type' => 'hero_slider',
+      'langcode' => 'ro',
+      'info' => 'Homepage hero slider',
+      'status' => 1,
+    ]);
+
+    $mediaList = $this->createImageMediaListFromSlug('/', 3, 'Homepage slider');
+    $slides = [
+      [
+        'title' => 'Mobilier personalizat pentru casa ta',
+        'text' => 'Design personalizat, materiale premium și execuție proprie.',
+        'label' => 'Vezi detalii',
+        'url' => '/catalog',
+        'theme' => 'dark',
+      ],
+      [
+        'title' => 'Confort și stil în fiecare cameră',
+        'text' => 'Colecții create pentru spații funcționale și elegante.',
+        'label' => 'Calculează Costul',
+        'url' => '/mobila-la-comanda',
+        'theme' => 'light',
+      ],
+      [
+        'title' => 'Proiectăm împreună fiecare detaliu',
+        'text' => 'Consultanță, producție și montaj cu echipa INDART.',
+        'label' => 'Vezi Portofoliu',
+        'url' => '/portofoliu',
+        'theme' => 'dark',
+      ],
+    ];
+
+    $items = [];
+    foreach ($slides as $index => $slide) {
+      $items[] = ['entity' => $this->createSlideParagraph($slide, $mediaList[$index] ?? NULL)];
+    }
+    $block->set('field_slides', $items);
+    $block->save();
+
+    $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
+    $ruSlides = [
+      [
+        'title' => 'Мебель на заказ для вашего дома',
+        'text' => '[RU TODO] Текст слайдера из Wix.',
+        'label' => 'Подробнее',
+        'url' => '/ru/catalog',
+        'theme' => 'dark',
+      ],
+      [
+        'title' => 'Комфорт и стиль в каждой комнате',
+        'text' => '[RU TODO] Текст слайдера из Wix.',
+        'label' => 'Рассчитать стоимость',
+        'url' => '/ru/mobila-la-comanda',
+        'theme' => 'light',
+      ],
+      [
+        'title' => 'Проектируем вместе каждую деталь',
+        'text' => '[RU TODO] Текст слайдера из Wix.',
+        'label' => 'Смотреть портфолио',
+        'url' => '/ru/portofoliu',
+        'theme' => 'dark',
+      ],
+    ];
+    $ruItems = [];
+    foreach ($ruSlides as $index => $slide) {
+      $ruItems[] = ['entity' => $this->createSlideParagraph($slide, $mediaList[$index] ?? NULL, 'ru')];
+    }
+    $ru->set('field_slides', $ruItems);
+    $ru->save();
+  }
+
+  private function seedUspIconGridBlock(): void {
+    $storage = \Drupal::entityTypeManager()->getStorage('block_content');
+    $existing = $storage->loadByProperties([
+      'type' => 'icon_grid',
+      'info' => 'Homepage USP row',
+      'langcode' => 'ro',
+    ]);
+    $block = $existing ? reset($existing) : BlockContent::create([
+      'type' => 'icon_grid',
+      'langcode' => 'ro',
+      'info' => 'Homepage USP row',
+      'status' => 1,
+    ]);
+
+    $items = [
+      ['title' => '20 de ani de experiență', 'text' => ''], 
+      ['title' => 'Producție proprie', 'text' => ''],
+      ['title' => 'Libertate în design', 'text' => ''],
+      ['title' => 'Garanție și service', 'text' => ''],
+    ];
+    $icons = $this->createImageMediaListFromSlug('/', 4, 'USP icon');
+    $paragraphs = [];
+    foreach ($items as $index => $item) {
+      $paragraphs[] = ['entity' => $this->createIconItemParagraph($item, $icons[$index] ?? NULL)];
+    }
+
+    $block->set('field_icon_variant', 'usp_row');
+    $block->set('field_icon_heading', '');
+    $block->set('field_icon_intro', '');
+    $block->set('field_icon_items', $paragraphs);
+    $block->save();
+
+    $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
+    $ruItems = [
+      ['title' => '20 лет опыта', 'text' => ''],
+      ['title' => 'Собственное производство', 'text' => ''],
+      ['title' => 'Свобода дизайна', 'text' => ''],
+      ['title' => 'Гарантия и сервис', 'text' => ''],
+    ];
+    $ruParagraphs = [];
+    foreach ($ruItems as $index => $item) {
+      $ruParagraphs[] = ['entity' => $this->createIconItemParagraph($item, $icons[$index] ?? NULL, 'ru')];
+    }
+    $ru->set('field_icon_variant', 'usp_row');
+    $ru->set('field_icon_heading', '');
+    $ru->set('field_icon_intro', '');
+    $ru->set('field_icon_items', $ruParagraphs);
+    $ru->save();
+  }
+
+  private function seedWhyUsIconGridBlock(): void {
+    $storage = \Drupal::entityTypeManager()->getStorage('block_content');
+    $existing = $storage->loadByProperties([
+      'type' => 'icon_grid',
+      'info' => 'Homepage why us',
+      'langcode' => 'ro',
+    ]);
+    $block = $existing ? reset($existing) : BlockContent::create([
+      'type' => 'icon_grid',
+      'langcode' => 'ro',
+      'info' => 'Homepage why us',
+      'status' => 1,
+    ]);
+
+    $items = [
+      ['title' => 'Design personalizat', 'text' => 'Soluții adaptate spațiului și stilului tău.'],
+      ['title' => 'Materiale premium', 'text' => 'Selectăm materiale rezistente și elegante.'],
+      ['title' => 'Execuție locală', 'text' => 'Producție proprie cu control complet al calității.'],
+      ['title' => 'Termene clare', 'text' => 'Planificare transparentă de la proiect la montaj.'],
+      ['title' => 'Montaj profesionist', 'text' => 'Echipa noastră asigură instalarea corectă.'],
+      ['title' => 'Suport post-vânzare', 'text' => 'Garanție și asistență după livrare.'],
+    ];
+    $icons = $this->createImageMediaListFromSlug('/blank-9', 6, 'Why us icon');
+    $paragraphs = [];
+    foreach ($items as $index => $item) {
+      $paragraphs[] = ['entity' => $this->createIconItemParagraph($item, $icons[$index] ?? NULL)];
+    }
+
+    $block->set('field_icon_variant', 'why_us_grid');
+    $block->set('field_icon_heading', 'DE CE NE ALEG');
+    $block->set('field_icon_intro', 'Punem accent pe calitate, comunicare și rezultate măsurabile pentru fiecare proiect.');
+    $block->set('field_icon_items', $paragraphs);
+    $block->save();
+
+    $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
+    $ruItems = [
+      ['title' => 'Индивидуальный дизайн', 'text' => '[RU TODO] Описание преимущества.'],
+      ['title' => 'Премиальные материалы', 'text' => '[RU TODO] Описание преимущества.'],
+      ['title' => 'Собственное производство', 'text' => '[RU TODO] Описание преимущества.'],
+      ['title' => 'Четкие сроки', 'text' => '[RU TODO] Описание преимущества.'],
+      ['title' => 'Профессиональный монтаж', 'text' => '[RU TODO] Описание преимущества.'],
+      ['title' => 'Поддержка после продажи', 'text' => '[RU TODO] Описание преимущества.'],
+    ];
+    $ruParagraphs = [];
+    foreach ($ruItems as $index => $item) {
+      $ruParagraphs[] = ['entity' => $this->createIconItemParagraph($item, $icons[$index] ?? NULL, 'ru')];
+    }
+    $ru->set('field_icon_variant', 'why_us_grid');
+    $ru->set('field_icon_heading', 'ПОЧЕМУ ВЫБИРАЮТ НАС');
+    $ru->set('field_icon_intro', '[RU TODO] Вступительный текст из Wix.');
+    $ru->set('field_icon_items', $ruParagraphs);
+    $ru->save();
+  }
+
+  private function createSlideParagraph(array $slide, ?Media $media, string $langcode = 'ro'): Paragraph {
+    $paragraph = Paragraph::create([
+      'type' => 'slide',
+      'langcode' => $langcode,
+      'field_slide_title' => $slide['title'],
+      'field_slide_text' => $slide['text'],
+      'field_slide_theme' => $slide['theme'],
+      'field_slide_link' => [
+        'uri' => 'internal:' . $slide['url'],
+        'title' => $slide['label'],
+      ],
+    ]);
+    if ($media) {
+      $paragraph->set('field_slide_image', ['target_id' => $media->id()]);
+    }
+    $paragraph->save();
+    return $paragraph;
+  }
+
+  private function createIconItemParagraph(array $item, ?Media $media, string $langcode = 'ro'): Paragraph {
+    $paragraph = Paragraph::create([
+      'type' => 'icon_item',
+      'langcode' => $langcode,
+      'field_icon_title' => $item['title'],
+      'field_icon_text' => $item['text'],
+    ]);
+    if ($media) {
+      $paragraph->set('field_icon_media', ['target_id' => $media->id()]);
+    }
+    $paragraph->save();
+    return $paragraph;
   }
 
   private function createSpecRow(string $label, string $value): Paragraph {
@@ -528,6 +758,12 @@ final class IndartSeedContent {
     }
     $json = json_decode((string) file_get_contents($path), TRUE);
     return is_array($json) ? $json : [];
+  }
+
+  private function applyDeterministicNodeTimestamps(Node $node, int $offset): void {
+    $timestamp = self::BASE_TIMESTAMP + $offset;
+    $node->setCreatedTime($timestamp);
+    $node->setChangedTime($timestamp);
   }
 
   private function createImageMediaFromSlug(string $slug, string $alt): ?Media {

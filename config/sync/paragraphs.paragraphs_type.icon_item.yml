@@ -1,0 +1,10 @@
+uuid: 888427ba-6e56-40a2-9bb1-33aee94ad8ca
+langcode: ro
+status: true
+dependencies: {  }
+id: icon_item
+label: 'Icon item'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

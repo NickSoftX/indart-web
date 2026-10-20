@@ -1,0 +1,8 @@
+uuid: 9f56b4c2-1930-4dc0-9881-417aba426502
+langcode: ro
+status: true
+dependencies: {  }
+id: icon_grid
+label: 'Icon grid'
+revision: false
+description: null

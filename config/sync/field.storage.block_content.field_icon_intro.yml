@@ -1,0 +1,19 @@
+uuid: a6d1b46f-a5f1-4268-9c3f-2f24918632f0
+langcode: ro
+status: true
+dependencies:
+  module:
+    - block_content
+    - text
+id: block_content.field_icon_intro
+field_name: field_icon_intro
+entity_type: block_content
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

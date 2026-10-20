@@ -1,0 +1,22 @@
+uuid: c39706b6-3510-472f-808a-bd4a7df2e872
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_icon_text
+    - paragraphs.paragraphs_type.icon_item
+  module:
+    - text
+id: paragraph.icon_item.field_icon_text
+field_name: field_icon_text
+entity_type: paragraph
+bundle: icon_item
+label: 'Icon text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

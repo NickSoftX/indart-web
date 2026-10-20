@@ -1,0 +1,21 @@
+uuid: fe4dfb61-41c5-4174-a0e8-cfae9ba59db2
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_slide_theme
+    - paragraphs.paragraphs_type.slide
+  module:
+    - options
+id: paragraph.slide.field_slide_theme
+field_name: field_slide_theme
+entity_type: paragraph
+bundle: slide
+label: 'Slide theme'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

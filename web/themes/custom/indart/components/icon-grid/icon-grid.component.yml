@@ -1,0 +1,14 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/modules/sdc/src/metadata.schema.json
+name: Icon Grid
+status: stable
+props:
+  type: object
+  properties:
+    variant:
+      type: string
+    heading:
+      type: string
+    intro:
+      type: string
+    items:
+      type: array

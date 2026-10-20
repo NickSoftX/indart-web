@@ -169,9 +169,6 @@ async function run(): Promise<void> {
         .map((item) => item.trim())
         .filter(Boolean)
     : [];
-  if (/indart-site\.ddev\.site/i.test(targetBase)) {
-    staticSelectors.push('[data-diff-mask="main"]');
-  }
 
   const viewports = (await readJson<ViewportPreset[]>(path.join(CAPTURE_DIR, "viewports.json"))) ?? [];
   const viewport = viewports.find((item) => item.name === viewportName);

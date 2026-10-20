@@ -5,10 +5,16 @@ global:
       css/fonts.css: {}
       css/tokens.css: {}
       css/base.css: {}
+      components/hero-slider/hero-slider.css: {}
+      components/hero-intro/hero-intro.css: {}
+      components/image-card/image-card.css: {}
+      components/section-heading/section-heading.css: {}
+      components/icon-grid/icon-grid.css: {}
       components/site-header/site-header.css: {}
       components/site-footer/site-footer.css: {}
       components/messenger-buttons/messenger-buttons.css: {}
   js:
+    components/hero-slider/hero-slider.js: {}
     components/site-header/site-header.js: {}
   dependencies:
     - core/drupal

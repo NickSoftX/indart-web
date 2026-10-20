@@ -1,0 +1,15 @@
+.indart-section-heading {
+  padding: clamp(24px, 5vw, 64px) clamp(18px, 5vw, 72px) clamp(14px, 3vw, 28px);
+  text-align: center;
+}
+
+.indart-section-heading__title {
+  margin: 0;
+  font-size: clamp(28px, 3.6vw, 58px);
+  letter-spacing: 0.04em;
+}
+
+.indart-section-heading__intro {
+  margin: 16px auto 0;
+  max-width: 780px;
+}

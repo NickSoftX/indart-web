@@ -1,0 +1,63 @@
+.indart-hero-intro {
+  padding: clamp(36px, 7vw, 84px) clamp(18px, 5vw, 72px);
+  text-align: center;
+}
+
+.indart-hero-intro__title {
+  margin: 0;
+  font-size: clamp(34px, 4.2vw, 68px);
+  line-height: 1.06;
+}
+
+.indart-hero-intro__subtitle {
+  margin: 18px auto 0;
+  max-width: 840px;
+  font-size: clamp(15px, 1.35vw, 20px);
+}
+
+.indart-hero-intro__actions {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.indart-hero-intro__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+.indart-hero-intro__btn--primary {
+  background: var(--c-accent);
+  color: var(--c-dark);
+}
+
+.indart-hero-intro__btn--secondary {
+  border: 1px solid var(--c-text);
+}
+
+.indart-hero-intro__btn:hover {
+  transform: translateY(-1px);
+}
+
+.indart-hero-intro__labels {
+  margin: 28px auto 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.indart-hero-intro__labels li {
+  font-size: clamp(13px, 1vw, 16px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}

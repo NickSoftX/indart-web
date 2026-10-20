@@ -1,0 +1,10 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/modules/sdc/src/metadata.schema.json
+name: Hero Slider
+status: stable
+props:
+  type: object
+  properties:
+    slides:
+      type: array
+    autoplay_ms:
+      type: integer

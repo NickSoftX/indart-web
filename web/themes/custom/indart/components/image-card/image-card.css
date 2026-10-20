@@ -1,0 +1,59 @@
+.indart-image-card {
+  overflow: hidden;
+}
+
+.indart-image-card__link {
+  display: block;
+  position: relative;
+  min-height: 100%;
+}
+
+.indart-image-card__media,
+.indart-image-card__media img {
+  width: 100%;
+  height: 100%;
+}
+
+.indart-image-card__media img {
+  object-fit: cover;
+  transition: transform 2200ms ease;
+}
+
+.indart-image-card__link:hover .indart-image-card__media img {
+  transform: scale(1.07);
+}
+
+.indart-image-card__content {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 20px;
+  color: #fff;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.indart-image-card__subtitle {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+}
+
+.indart-image-card__title {
+  margin: 0;
+  font-size: clamp(20px, 2vw, 34px);
+  line-height: 1.15;
+}
+
+.indart-image-card__cta {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.indart-image-card--large .indart-image-card__link {
+  min-height: clamp(280px, 40vw, 580px);
+}
+
+.indart-image-card--grid .indart-image-card__link {
+  min-height: clamp(240px, 25vw, 400px);
+}

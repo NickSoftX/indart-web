@@ -1,0 +1,21 @@
+<section class="indart-hero-intro" data-component="hero-intro">
+  <h1 class="indart-hero-intro__title">{{ title }}</h1>
+  {% if subtitle %}
+    <p class="indart-hero-intro__subtitle">{{ subtitle }}</p>
+  {% endif %}
+  <div class="indart-hero-intro__actions">
+    {% if cta_primary_label and cta_primary_url %}
+      <a class="indart-hero-intro__btn indart-hero-intro__btn--primary" href="{{ cta_primary_url }}">{{ cta_primary_label }}</a>
+    {% endif %}
+    {% if cta_secondary_label and cta_secondary_url %}
+      <a class="indart-hero-intro__btn indart-hero-intro__btn--secondary" href="{{ cta_secondary_url }}">{{ cta_secondary_label }}</a>
+    {% endif %}
+  </div>
+  {% if labels %}
+    <ul class="indart-hero-intro__labels">
+      {% for label in labels %}
+        <li>{{ label }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>

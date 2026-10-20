@@ -1,0 +1,19 @@
+uuid: f376e95a-d317-45f8-81b3-a07d0f67367c
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+id: paragraph.field_slide_text
+field_name: field_slide_text
+entity_type: paragraph
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

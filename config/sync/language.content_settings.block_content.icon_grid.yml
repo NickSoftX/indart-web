@@ -1,0 +1,16 @@
+uuid: 6b533f7b-96b6-4ca7-9666-bb4fe74a39c0
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.icon_grid
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: block_content.icon_grid
+target_entity_type_id: block_content
+target_bundle: icon_grid
+default_langcode: site_default
+language_alterable: true

@@ -67,6 +67,80 @@ function indart_preprocess_node(array &$variables): void {
 }
 
 /**
+ * Implements hook_preprocess_block_content().
+ */
+function indart_preprocess_block_content(array &$variables): void {
+  $entity = $variables["elements"]["#block_content"] ?? NULL;
+  if (!$entity) {
+    return;
+  }
+
+  $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  if ($entity->hasTranslation($langcode)) {
+    $entity = $entity->getTranslation($langcode);
+  }
+
+  if ($entity->bundle() === "hero_slider") {
+    $variables["indart_slides"] = [];
+    foreach ($entity->get("field_slides")->referencedEntities() as $paragraph) {
+      $item = $paragraph->hasTranslation($langcode) ? $paragraph->getTranslation($langcode) : $paragraph;
+      $imageRender = [];
+      $media = $item->get("field_slide_image")->entity ?? NULL;
+      if ($media) {
+        if ($media->hasTranslation($langcode)) {
+          $media = $media->getTranslation($langcode);
+        }
+        $imageRender = \Drupal::entityTypeManager()->getViewBuilder("media")->view($media, "default");
+      }
+
+      $link = $item->get("field_slide_link")->first();
+      $url = "";
+      $label = "";
+      if ($link) {
+        $url = $link->getUrl()->toString();
+        $label = (string) ($link->title ?? "");
+      }
+
+      $variables["indart_slides"][] = [
+        "title" => (string) $item->get("field_slide_title")->value,
+        "text" => (string) $item->get("field_slide_text")->value,
+        "theme" => (string) ($item->get("field_slide_theme")->value ?: "dark"),
+        "image" => $imageRender,
+        "link" => [
+          "url" => $url,
+          "label" => $label,
+        ],
+      ];
+    }
+  }
+
+  if ($entity->bundle() === "icon_grid") {
+    $variables["indart_icon_grid_variant"] = (string) ($entity->get("field_icon_variant")->value ?: "usp_row");
+    $variables["indart_icon_grid_heading"] = (string) $entity->get("field_icon_heading")->value;
+    $variables["indart_icon_grid_intro"] = (string) $entity->get("field_icon_intro")->value;
+    $variables["indart_icon_grid_items"] = [];
+
+    foreach ($entity->get("field_icon_items")->referencedEntities() as $paragraph) {
+      $item = $paragraph->hasTranslation($langcode) ? $paragraph->getTranslation($langcode) : $paragraph;
+      $iconRender = [];
+      $media = $item->get("field_icon_media")->entity ?? NULL;
+      if ($media) {
+        if ($media->hasTranslation($langcode)) {
+          $media = $media->getTranslation($langcode);
+        }
+        $iconRender = \Drupal::entityTypeManager()->getViewBuilder("media")->view($media, "default");
+      }
+
+      $variables["indart_icon_grid_items"][] = [
+        "icon" => $iconRender,
+        "title" => (string) $item->get("field_icon_title")->value,
+        "text" => (string) $item->get("field_icon_text")->value,
+      ];
+    }
+  }
+}
+
+/**
  * Build menu render array by machine name.
  */
 function _indart_build_menu(string $menuName, int $depth = 2): array {
@@ -244,12 +318,14 @@ function _indart_info_tabs_render(string $langcode): array {
   $blocks = $storage->loadByProperties([
     "type" => "info_tabs",
     "status" => 1,
+    "info" => "Info tabs - Product defaults",
   ]);
   if (!$blocks) {
     return [];
   }
 
   /** @var \Drupal\block_content\BlockContentInterface $block */
+  usort($blocks, static fn($a, $b): int => $a->id() <=> $b->id());
   $block = reset($blocks);
   if ($block->hasTranslation($langcode)) {
     $block = $block->getTranslation($langcode);

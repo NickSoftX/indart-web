@@ -58,6 +58,12 @@ display:
           field: field_weight_value
           plugin_id: standard
           order: ASC
+        nid:
+          id: nid
+          table: node_field_data
+          field: nid
+          plugin_id: standard
+          order: ASC
       arguments: {  }
       filters:
         status:
