@@ -1,0 +1,10 @@
+uuid: 42ce8698-9642-433b-883e-b463e4c2505a
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: q7pDV2d9qFh1IVqvymOxUUYGSziZDeg961wURC0cSLs
+id: medium
+label: 'Data implicită, în format mediu'
+locked: false
+pattern: 'D, j M Y - H:i'

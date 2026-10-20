@@ -1,0 +1,13 @@
+uuid: f5e8084c-98e5-42ee-a5b5-1329b1012ea7
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: 2B9uF8NL5gutNKSdPRAhhAsDWFZZG1PJOBmx0aBGd_0
+id: node_publish_action
+label: 'Publicare conținut'
+type: node
+plugin: 'entity:publish_action:node'
+configuration: {  }

@@ -1,0 +1,7 @@
+langcode: en
+status: true
+dependencies: {  }
+id: indart_footer_2
+label: 'INDART Footer Column 2'
+description: 'Footer links column 2'
+locked: false

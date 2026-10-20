@@ -1,0 +1,22 @@
+uuid: 44f086cc-287b-4864-9f77-af1b10dc7187
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - indart
+_core:
+  default_config_hash: BZ5tpW7H8X4PVGRm3MImTIHd2tN0eF7zOtp4SpRYUA0
+id: indart_messages
+theme: indart
+region: header
+weight: -5
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status mesaje'
+  label_display: '0'
+  provider: system
+visibility: {  }

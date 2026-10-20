@@ -1,0 +1,13 @@
+uuid: 0bab3979-d02b-45e5-a706-4e444d694036
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: C7X8h9FWlwkQ9y5mnU2JzgaZICAdc6HFbPVbhvjlAYE
+id: node_unpublish_action
+label: 'Retrage conținut'
+type: node
+plugin: 'entity:unpublish_action:node'
+configuration: {  }

@@ -1,0 +1,22 @@
+uuid: b8b48070-2327-489e-b199-7824095fa16c
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - indart
+_core:
+  default_config_hash: eYL19CLDyinGTWYQfBD1DswWzglEotE_kHnHx3AxTXM
+id: indart_powered
+theme: indart
+region: header
+weight: 0
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Construit pe Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

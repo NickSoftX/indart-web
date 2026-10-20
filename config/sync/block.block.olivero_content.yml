@@ -1,0 +1,22 @@
+uuid: 3db7f2d2-0168-46dc-be15-eaa1056e8bea
+langcode: ro
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - olivero
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: olivero_content
+theme: olivero
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Conținut principal pagină'
+  label_display: '0'
+  provider: system
+visibility: {  }

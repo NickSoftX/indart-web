@@ -1,0 +1,10 @@
+uuid: bf293f6e-9f03-4d06-a1e2-781d4fe82816
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: Z7KuCUwM_WdTNvLcoltuX3_8d-s-8FZkTN6KgNwF0eM
+id: html_month
+label: 'Luna în format HTML'
+locked: true
+pattern: Y-m

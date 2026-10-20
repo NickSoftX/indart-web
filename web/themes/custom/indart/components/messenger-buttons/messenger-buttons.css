@@ -1,0 +1,38 @@
+.indart-messenger {
+  position: fixed;
+  right: 14px;
+  bottom: 16px;
+  z-index: var(--messenger-z);
+  display: grid;
+  gap: 8px;
+}
+
+.indart-messenger__btn {
+  min-width: 94px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  font-size: var(--fs-12);
+  font-weight: 400;
+  padding: 8px 12px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.indart-messenger__btn:hover {
+  transform: translateY(-2px);
+}
+
+.indart-messenger__btn--Viber {
+  background: var(--c-viber);
+}
+
+.indart-messenger__btn--WhatsApp {
+  background: var(--c-whatsapp);
+}
+
+.indart-messenger__btn--Telegram {
+  background: var(--c-telegram);
+}

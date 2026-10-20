@@ -1,0 +1,13 @@
+uuid: 2d03acf5-7777-4e56-8906-6cc98e55d35b
+langcode: ro
+status: true
+dependencies:
+  module:
+    - user
+_core:
+  default_config_hash: DyypzTfThX10FFQw-399qPfEbLLyrhXgQrKPVsmAoJ4
+id: user_block_user_action
+label: 'Blochează utilizatorul(ii) selectat(i)'
+type: user
+plugin: user_block_user_action
+configuration: {  }

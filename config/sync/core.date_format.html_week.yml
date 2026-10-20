@@ -1,0 +1,10 @@
+uuid: 47341336-51a3-4375-9fd2-eb811f3dd986
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: wKD4WsoV_wFgv2vgI4mcAAFSIzrye17ykzdwrnApkfY
+id: html_week
+label: 'Săptămâna în format HTML'
+locked: true
+pattern: Y-\WW

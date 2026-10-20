@@ -1,0 +1,10 @@
+uuid: 1f782842-9c9b-40f9-96e6-1c0c1c576dcf
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: SAeixlV7Djy_Ggv_1P95TiqD4KUihA5icvU521tA84Y
+id: short
+label: 'Data implicită, în format scurt'
+locked: false
+pattern: 'j M Y - H:i'

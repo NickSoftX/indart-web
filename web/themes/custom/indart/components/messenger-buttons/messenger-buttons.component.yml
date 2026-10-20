@@ -1,0 +1,3 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/modules/sdc/src/metadata.schema.json
+name: Messenger Buttons
+description: Floating Viber, WhatsApp, and Telegram action buttons.

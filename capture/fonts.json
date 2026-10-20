@@ -1,0 +1,149 @@
+{
+  "disclaimer": "Verify font licensing before production use.",
+  "fonts": [
+    {
+      "family": "montserrat",
+      "class": "google-ok",
+      "usedInDesignCount": 7826,
+      "exampleText": "CATALOG",
+      "onlyExcluded": false,
+      "alternative": null
+    },
+    {
+      "family": "Arial",
+      "class": "unknown",
+      "usedInDesignCount": 550,
+      "exampleText": "Viber",
+      "onlyExcluded": false,
+      "alternative": null
+    },
+    {
+      "family": "wix-madefor-text-v2",
+      "class": "google-ok",
+      "usedInDesignCount": 108,
+      "exampleText": "© 2004–2026 INDART . ALL RIGHTS RESERVED.",
+      "onlyExcluded": false,
+      "alternative": null
+    },
+    {
+      "family": "madefor-text",
+      "class": "google-ok",
+      "usedInDesignCount": 62,
+      "exampleText": "RO",
+      "onlyExcluded": false,
+      "alternative": null
+    },
+    {
+      "family": "HelveticaNeueW01-45Ligh",
+      "class": "licensed-do-not-use",
+      "usedInDesignCount": 10,
+      "exampleText": "00:00",
+      "onlyExcluded": false,
+      "alternative": "Inter (OFL)"
+    },
+    {
+      "family": "WixMadeforDisplay_W_Rg",
+      "class": "google-ok",
+      "usedInDesignCount": 10,
+      "exampleText": "404",
+      "onlyExcluded": false,
+      "alternative": null
+    },
+    {
+      "family": "WixMadeforDisplay_W_Bd",
+      "class": "google-ok",
+      "usedInDesignCount": 5,
+      "exampleText": "Error: page not found",
+      "onlyExcluded": false,
+      "alternative": null
+    },
+    {
+      "family": "din-next-w01-light",
+      "class": "licensed-do-not-use",
+      "usedInDesignCount": 0,
+      "exampleText": "",
+      "onlyExcluded": false,
+      "alternative": "Barlow (OFL)"
+    },
+    {
+      "family": "Helvetica",
+      "class": "unknown",
+      "usedInDesignCount": 0,
+      "exampleText": "",
+      "onlyExcluded": true,
+      "alternative": null
+    },
+    {
+      "family": "helveticaneuew01-45ligh",
+      "class": "licensed-do-not-use",
+      "usedInDesignCount": 0,
+      "exampleText": "",
+      "onlyExcluded": false,
+      "alternative": "Inter (OFL)"
+    },
+    {
+      "family": "helveticaneuew02-45ligh",
+      "class": "licensed-do-not-use",
+      "usedInDesignCount": 0,
+      "exampleText": "",
+      "onlyExcluded": false,
+      "alternative": "Inter (OFL)"
+    },
+    {
+      "family": "helveticaneuew10-45ligh",
+      "class": "unknown",
+      "usedInDesignCount": 0,
+      "exampleText": "",
+      "onlyExcluded": false,
+      "alternative": null
+    },
+    {
+      "family": "Madefor-Text",
+      "class": "google-ok",
+      "usedInDesignCount": 0,
+      "exampleText": "",
+      "onlyExcluded": true,
+      "alternative": null
+    },
+    {
+      "family": "poppins",
+      "class": "google-ok",
+      "usedInDesignCount": 0,
+      "exampleText": "",
+      "onlyExcluded": false,
+      "alternative": null
+    },
+    {
+      "family": "poppins-extralight",
+      "class": "google-ok",
+      "usedInDesignCount": 0,
+      "exampleText": "",
+      "onlyExcluded": false,
+      "alternative": null
+    },
+    {
+      "family": "Times",
+      "class": "unknown",
+      "usedInDesignCount": 0,
+      "exampleText": "",
+      "onlyExcluded": true,
+      "alternative": null
+    },
+    {
+      "family": "Times New Roman",
+      "class": "unknown",
+      "usedInDesignCount": 0,
+      "exampleText": "",
+      "onlyExcluded": true,
+      "alternative": null
+    },
+    {
+      "family": "wix-madefor-display-v2",
+      "class": "google-ok",
+      "usedInDesignCount": 0,
+      "exampleText": "",
+      "onlyExcluded": true,
+      "alternative": null
+    }
+  ]
+}

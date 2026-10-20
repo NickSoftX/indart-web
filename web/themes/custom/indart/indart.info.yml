@@ -1,0 +1,13 @@
+name: INDART
+type: theme
+'base theme': false
+version: 1.0.0
+libraries:
+  - indart/global
+description: INDART custom front-end theme with SDC-based global components.
+core_version_requirement: ^11
+generator: 'starterkit_theme:11.4.10'
+regions:
+  header: Header
+  content: Content
+  footer: Footer

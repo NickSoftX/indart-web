@@ -1,0 +1,22 @@
+uuid: 7c1e127d-eed6-4d28-82c7-2633d21a2a08
+langcode: en
+status: false
+dependencies:
+  theme:
+    - indart
+_core:
+  default_config_hash: ydSxdq7R66I8UMC460rOzlfzvlUL4VRbdwc6z9DWaUI
+id: indart_secondary_local_tasks
+theme: indart
+region: header
+weight: -2
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Taburi secundare'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility: {  }

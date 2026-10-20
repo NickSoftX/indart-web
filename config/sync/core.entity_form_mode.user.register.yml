@@ -1,0 +1,13 @@
+uuid: 2df624bf-c4bc-43f8-8e7a-1efb357bdf5e
+langcode: ro
+status: true
+dependencies:
+  module:
+    - user
+_core:
+  default_config_hash: 1TFiplNN7Wmj_DtVLLLP-NLPYpZJdAswKY-vTrYgFyo
+id: user.register
+label: Înscriere
+description: null
+targetEntityType: user
+cache: true

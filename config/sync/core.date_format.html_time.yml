@@ -1,0 +1,10 @@
+uuid: 746a2a15-dacf-44ab-9ed5-b9b9e19660c9
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: M7yqicYkU36hRy5p9drAaGBBihhUD1OyujFrAaQ93ZE
+id: html_time
+label: 'Timpul în format HTML'
+locked: true
+pattern: 'H:i:s'

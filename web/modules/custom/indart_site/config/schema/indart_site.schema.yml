@@ -1,0 +1,45 @@
+indart_site.settings:
+  type: config_object
+  label: 'INDART site settings'
+  mapping:
+    contact_phone:
+      type: string
+      label: 'Contact phone'
+    contact_email:
+      type: string
+      label: 'Contact email'
+    contact_address:
+      type: string
+      label: 'Contact address'
+    map_url:
+      type: string
+      label: 'Map URL'
+    copyright:
+      type: string
+      label: 'Copyright'
+    social:
+      type: mapping
+      label: 'Social links'
+      mapping:
+        facebook:
+          type: string
+          label: 'Facebook URL'
+        instagram:
+          type: string
+          label: 'Instagram URL'
+        youtube:
+          type: string
+          label: 'YouTube URL'
+    messenger:
+      type: mapping
+      label: 'Messenger links'
+      mapping:
+        viber:
+          type: string
+          label: 'Viber number'
+        whatsapp:
+          type: string
+          label: 'WhatsApp number'
+        telegram:
+          type: string
+          label: 'Telegram username'

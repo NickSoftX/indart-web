@@ -1,0 +1,22 @@
+uuid: 05246f5c-2758-4c82-a559-10434dcdb6ba
+langcode: ro
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - claro
+_core:
+  default_config_hash: jccFSSVqV0WCDb6NtML1VWAWTtDbZ-zn5YgTRMgMrIM
+id: claro_help
+theme: claro
+region: help
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Ajutor
+  label_display: '0'
+  provider: help
+visibility: {  }

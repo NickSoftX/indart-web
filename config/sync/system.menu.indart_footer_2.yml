@@ -1,0 +1,8 @@
+uuid: e7d4e521-c581-4aee-bcf2-36e4b4ff2d31
+langcode: en
+status: true
+dependencies: {  }
+id: indart_footer_2
+label: 'INDART Footer Column 2'
+description: 'Footer links column 2'
+locked: false

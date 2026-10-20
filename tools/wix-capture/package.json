@@ -1,0 +1,33 @@
+{
+  "name": "indart-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "capture": "npm run build --silent && node dist/capture-phase11.js",
+    "capture:phase12": "npm run build --silent && node dist/capture-phase12.js",
+    "diff": "npm run build --silent && node dist/diff-phase11.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "culori": "^4.0.2",
+    "image-size": "^2.0.4",
+    "p-limit": "^7.3.3",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.64.1",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "@types/pngjs": "^6.0.5",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.3"
+  }
+}

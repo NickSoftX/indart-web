@@ -1,0 +1,10 @@
+uuid: 90b2ecac-2ae6-48cc-ad71-d5d1c33a9a88
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: Q2Ra3jfoIVk0f3SjxJX61byRQFVBAbpzYDQOiY-kno8
+id: main
+label: 'Navigare principală'
+description: 'Legături către secțiuni site'
+locked: true

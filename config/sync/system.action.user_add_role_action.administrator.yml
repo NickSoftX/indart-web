@@ -1,0 +1,14 @@
+uuid: 28fe5a6d-8b43-43be-90eb-a0430a3c8b80
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.administrator
+  module:
+    - user
+id: user_add_role_action.administrator
+label: 'Add the Administrator role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: administrator

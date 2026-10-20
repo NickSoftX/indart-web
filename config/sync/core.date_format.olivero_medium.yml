@@ -1,0 +1,13 @@
+uuid: 0b1eba5e-57ca-420f-810d-9b2e5c341ae1
+langcode: ro
+status: true
+dependencies:
+  enforced:
+    theme:
+      - olivero
+_core:
+  default_config_hash: z7ynTCss9wwEi8ojENJ08qx44RN6leI-tqoN2o5QzdE
+id: olivero_medium
+label: 'Olivero Medium'
+locked: false
+pattern: 'j F Y'

@@ -1,0 +1,106 @@
+indart_site.settings:
+  title: 'INDART site settings'
+  description: 'Manage footer contacts and messenger links for the INDART theme.'
+  route_name: indart_site.settings
+  parent: system.admin_config_system
+
+indart_site.main.catalog:
+  title: 'Catalog'
+  route_name: indart_site.catalog
+  menu_name: main
+  weight: 0
+
+indart_site.main.catalog_upholstered:
+  title: 'Mobilier tapițat'
+  route_name: indart_site.catalog_upholstered
+  parent: indart_site.main.catalog
+  menu_name: main
+  weight: 0
+
+indart_site.main.catalog_bedroom:
+  title: 'Mobilă pentru dormitor'
+  route_name: indart_site.catalog_bedroom
+  parent: indart_site.main.catalog
+  menu_name: main
+  weight: 1
+
+indart_site.main.product_venezia:
+  title: 'Pat Venezia'
+  route_name: indart_site.product_venezia
+  parent: indart_site.main.catalog_upholstered
+  menu_name: main
+  weight: 0
+
+indart_site.main.product_basic:
+  title: 'Pat Basic'
+  route_name: indart_site.product_basic
+  parent: indart_site.main.catalog_upholstered
+  menu_name: main
+  weight: 1
+
+indart_site.main.product_patz:
+  title: 'Pat Z'
+  route_name: indart_site.product_patz
+  parent: indart_site.main.catalog_bedroom
+  menu_name: main
+  weight: 0
+
+indart_site.main.about:
+  title: 'Despre noi'
+  route_name: indart_site.about
+  menu_name: main
+  weight: 2
+
+indart_site.main.contact:
+  title: 'Contacte'
+  route_name: indart_site.contact
+  menu_name: main
+  weight: 3
+
+indart_site.footer_1.catalog:
+  title: 'Catalog'
+  route_name: indart_site.catalog
+  menu_name: indart_footer_1
+  weight: 0
+
+indart_site.footer_1.about:
+  title: 'Despre noi'
+  route_name: indart_site.about
+  menu_name: indart_footer_1
+  weight: 1
+
+indart_site.footer_2.faq:
+  title: 'FAQ'
+  route_name: indart_site.faq
+  menu_name: indart_footer_2
+  weight: 0
+
+indart_site.footer_2.payment:
+  title: 'Plată'
+  route_name: indart_site.payment
+  menu_name: indart_footer_2
+  weight: 1
+
+indart_site.footer_2.delivery:
+  title: 'Livrare'
+  route_name: indart_site.delivery
+  menu_name: indart_footer_2
+  weight: 2
+
+indart_site.footer_2.warranty:
+  title: 'Garanție'
+  route_name: indart_site.warranty
+  menu_name: indart_footer_2
+  weight: 3
+
+indart_site.footer_3.terms:
+  title: 'Termeni și condiții'
+  route_name: indart_site.terms
+  menu_name: indart_footer_3
+  weight: 0
+
+indart_site.footer_3.contact:
+  title: 'Contacte'
+  route_name: indart_site.contact
+  menu_name: indart_footer_3
+  weight: 1

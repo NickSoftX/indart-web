@@ -1,0 +1,20 @@
+uuid: d5cc6d81-3737-44e3-8539-3659aa9cf422
+langcode: en
+status: false
+dependencies:
+  theme:
+    - indart
+_core:
+  default_config_hash: Q9_2whdOj1YIomfvsIfopROW4FT_X5pY0DjdOiOaQ5U
+id: indart_primary_admin_actions
+theme: indart
+region: header
+weight: -5
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Acțiuni primare administrator'
+  label_display: '0'
+  provider: core
+visibility: {  }

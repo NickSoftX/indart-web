@@ -1,0 +1,10 @@
+uuid: be318075-f09e-42a4-9f87-a9d9740a53de
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: jxfClwZIRXIdcvMrE--WkcZxDGUVoOIE3Sm2NRZlFuE
+id: html_datetime
+label: 'Data și ora în format HTML'
+locked: true
+pattern: 'Y-m-d\TH:i:sO'

@@ -1,0 +1,10 @@
+uuid: 0c00aa7b-8713-4ee1-8ece-b73189e85248
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 7yrlW5z9zdg2eBucB2GPqXKSMQfH9lSRSO4DbWF7AFc
+id: footer
+label: Subsol
+description: 'Legături către informații site'
+locked: true

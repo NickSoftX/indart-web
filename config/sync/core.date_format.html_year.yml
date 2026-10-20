@@ -1,0 +1,10 @@
+uuid: 4e331986-4cb0-4543-8489-017ade7c0b2a
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: OjekiQuX9RbVQ2_8jOHBL94RgYLePqX7wpfNGgcQzrk
+id: html_year
+label: 'An în format HTML'
+locked: true
+pattern: 'Y'

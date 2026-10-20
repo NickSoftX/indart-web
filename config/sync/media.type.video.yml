@@ -1,0 +1,16 @@
+uuid: bbd2a9c3-c2f6-42c3-b841-0d0ee9341a25
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: hzgvcRgZHltqWf8hBmttoWh95tCJoPL25lPq9YSIRsY
+id: video
+label: Video
+description: 'Un fișier video găzduit local.'
+source: video_file
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_video_file
+field_map:
+  name: name

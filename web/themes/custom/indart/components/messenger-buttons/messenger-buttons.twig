@@ -1,0 +1,15 @@
+{% if links is not empty %}
+  <aside class="indart-messenger" data-component="messenger-buttons" aria-label="Quick contacts">
+    {% for item in links %}
+      <a
+        class="indart-messenger__btn indart-messenger__btn--{{ item.type }}"
+        href="{{ item.url }}"
+        target="_blank"
+        rel="noopener"
+        aria-label="{{ item.label }}"
+      >
+        {{ item.label }}
+      </a>
+    {% endfor %}
+  </aside>
+{% endif %}

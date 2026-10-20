@@ -1,0 +1,22 @@
+uuid: 01b6c743-d21a-40ae-bcc1-70ae33d62110
+langcode: ro
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - claro
+_core:
+  default_config_hash: a0Yyx1GeyKarZ4T_yXQBR_ZFKnXiFLtxAb6gWLd8nr0
+id: claro_content
+theme: claro
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Conținut principal pagină'
+  label_display: '0'
+  provider: system
+visibility: {  }

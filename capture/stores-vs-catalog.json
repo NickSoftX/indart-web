@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "/catalog",
+    "type": "custom-catalog",
+    "name": "Catalog",
+    "placeholder": false,
+    "navLinked": true
+  },
+  {
+    "slug": "/catalog/mobilă-pentru-dormitor",
+    "type": "custom-catalog",
+    "name": "Mobila pentru dormitor",
+    "placeholder": false,
+    "navLinked": false
+  },
+  {
+    "slug": "/catalog/mobilă-pentru-dormitor/pat-z",
+    "type": "custom-catalog",
+    "name": "Venezia",
+    "placeholder": false,
+    "navLinked": false
+  },
+  {
+    "slug": "/catalog/mobilier-tapițat",
+    "type": "custom-catalog",
+    "name": "Mobilier tapițat | indart",
+    "placeholder": false,
+    "navLinked": false
+  },
+  {
+    "slug": "/catalog/mobilier-tapițat/pat-veneția",
+    "type": "custom-catalog",
+    "name": "Venezia",
+    "placeholder": false,
+    "navLinked": false
+  },
+  {
+    "slug": "/catalog/mobilier-tapițat/pat-veneția-1",
+    "type": "custom-catalog",
+    "name": "Basic",
+    "placeholder": false,
+    "navLinked": false
+  },
+  {
+    "slug": "/category/all-products",
+    "type": "wix-store-category",
+    "name": "Toate produsele",
+    "placeholder": false,
+    "navLinked": false
+  },
+  {
+    "slug": "/product-page/ваш-товар-11",
+    "type": "wix-store-product",
+    "name": "404 Error: Page Not Found | Wix Studio",
+    "placeholder": false,
+    "navLinked": false
+  }
+]

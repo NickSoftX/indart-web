@@ -1,0 +1,10 @@
+uuid: 1d1c8298-d055-47a9-8a65-0b166a461462
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 5VpawMrKPEPCkoO4YpPa0TDFO2dgiIHfTziJtwlmUxc
+id: html_yearless_date
+label: 'Data fără an în format HTML'
+locked: true
+pattern: m-d

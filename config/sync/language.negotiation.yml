@@ -1,0 +1,15 @@
+_core:
+  default_config_hash: uEePITI9tV6WqzmsTb7MfPCi5yPWXSxAN1xeLcYFQbM
+session:
+  parameter: language
+url:
+  source: language-url
+  prefixes:
+    en: en
+    ro: ro
+    ru: ru
+  domains:
+    en: ''
+    ro: ''
+    ru: ''
+selected_langcode: site_default

@@ -1,0 +1,10 @@
+uuid: d0b3324c-2b4a-4f50-831b-225ff0a6306d
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: iIBLu1j9n6Oo5PW-wpu5gdyNs9Kvv4LMRqtQUdJjRz8
+id: fallback
+label: 'Format pentru dată de rezervă'
+locked: true
+pattern: 'D, j M Y - H:i'

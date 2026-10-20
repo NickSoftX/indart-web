@@ -1,0 +1,186 @@
+[
+  {
+    "slug": "/",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/",
+    "title": "Principala | My Site 2",
+    "h1": "Mobila ta. Visul tău. Realizat de noi.",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/catalog",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/catalog",
+    "title": "Catalog | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/catalog/mobilier-tapițat",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/catalog/mobilier-tapi%C8%9Bat",
+    "title": "Mobilier tapițat | indart",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/catalog/mobilă-pentru-dormitor",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/catalog/mobil%C4%83-pentru-dormitor",
+    "title": "Mobila pentru dormitor | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/catalog/mobilier-tapițat/pat-veneția",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/catalog/mobilier-tapi%C8%9Bat/pat-vene%C8%9Bia",
+    "title": "Patul Venezia | My Site 2",
+    "h1": "Venezia",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/catalog/mobilier-tapițat/pat-veneția-1",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/catalog/mobilier-tapi%C8%9Bat/pat-vene%C8%9Bia-1",
+    "title": "Шкаф | My Site 2",
+    "h1": "Basic",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/catalog/mobilă-pentru-dormitor/pat-z",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/catalog/mobil%C4%83-pentru-dormitor/pat-z",
+    "title": "Pat Z | My Site 2",
+    "h1": "Venezia",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/category/all-products",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/category/all-products",
+    "title": "All Products | My Site 2",
+    "h1": "Toate produsele",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/product-page/ваш-товар-11",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/product-page/%D0%B2%D0%B0%D1%88-%D1%82%D0%BE%D0%B2%D0%B0%D1%80-11",
+    "title": "404 Error: Page Not Found | Wix Studio",
+    "h1": "",
+    "status": 404,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-9",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-9",
+    "title": "Mobila la comanda | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-3",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-3",
+    "title": "FAQ | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-6",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-6",
+    "title": "Contacte | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-13",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-13",
+    "title": "Bucataria la comanda | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-12-1-2",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-12-1-2",
+    "title": "Paturi | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-23",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-23",
+    "title": "Materiale pentru tapițerie | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-16",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-16",
+    "title": "Despre noi | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-19-1-2",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-19-1-2",
+    "title": "Garanția | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-19",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-19",
+    "title": "Plată | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-19-1",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-19-1",
+    "title": "Livrare | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-20",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-20",
+    "title": "Arhitecți & Designeri | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank",
+    "title": "Parteneriate B2B | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-21",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-21",
+    "title": "Termeni și Condiții | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  },
+  {
+    "slug": "/blank-11",
+    "url": "https://micasamoldova.wixstudio.com/dnt-concept/blank-11",
+    "title": "Sitemap | My Site 2",
+    "h1": "",
+    "status": 200,
+    "fromSeed": true
+  }
+]

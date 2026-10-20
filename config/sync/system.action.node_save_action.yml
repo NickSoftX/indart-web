@@ -1,0 +1,13 @@
+uuid: de0247c5-dd2d-487a-9da8-baad08d1e02d
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: LhdsoZPL_pFas2fjaAWue4zvrQ_tEVofLYtcNec-JGM
+id: node_save_action
+label: 'Salvare conținut'
+type: node
+plugin: 'entity:save_action:node'
+configuration: {  }

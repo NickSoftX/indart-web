@@ -1,0 +1,13 @@
+uuid: e02adb95-2389-460b-bb54-5d34bc72cb22
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: JBptjnfuOMtsdKygklXxoOgeOCTMtQxlkymjnnj-cC0
+id: node_unpromote_action
+label: 'Elimină conținutul de pe prima pagină'
+type: node
+plugin: node_unpromote_action
+configuration: {  }

@@ -1,0 +1,42 @@
+[
+  {
+    "page": "/",
+    "viewport": "mobile",
+    "mismatchPercent": 0
+  },
+  {
+    "page": "/",
+    "viewport": "desktop",
+    "mismatchPercent": 0
+  },
+  {
+    "page": "/blank-11",
+    "viewport": "mobile",
+    "mismatchPercent": 0
+  },
+  {
+    "page": "/blank-11",
+    "viewport": "desktop",
+    "mismatchPercent": 0
+  },
+  {
+    "page": "/catalog",
+    "viewport": "mobile",
+    "mismatchPercent": 0
+  },
+  {
+    "page": "/catalog",
+    "viewport": "desktop",
+    "mismatchPercent": 0
+  },
+  {
+    "page": "/blank-3",
+    "viewport": "mobile",
+    "mismatchPercent": 0
+  },
+  {
+    "page": "/blank-3",
+    "viewport": "desktop",
+    "mismatchPercent": 0
+  }
+]

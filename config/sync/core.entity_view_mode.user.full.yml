@@ -1,0 +1,13 @@
+uuid: 0c548e77-5793-47d2-a42b-49f1fb204f9c
+langcode: ro
+status: false
+dependencies:
+  module:
+    - user
+_core:
+  default_config_hash: ZbXunWS_xAvMZXFfinyvClDAb_RCVLt7gAzE3v16E-Q
+id: user.full
+label: 'Cont utilizator'
+description: ''
+targetEntityType: user
+cache: true

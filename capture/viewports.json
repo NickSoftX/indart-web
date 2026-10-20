@@ -1,0 +1,29 @@
+[
+  {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 2,
+    "isMobile": true
+  },
+  {
+    "name": "bp-535",
+    "width": 535,
+    "height": 900
+  },
+  {
+    "name": "bp-875",
+    "width": 875,
+    "height": 900
+  },
+  {
+    "name": "bp-1300",
+    "width": 1300,
+    "height": 900
+  },
+  {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900
+  }
+]

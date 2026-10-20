@@ -1,0 +1,13 @@
+uuid: cd54039c-1ce5-45c4-88f6-f398daaad060
+langcode: ro
+status: false
+dependencies:
+  module:
+    - media
+_core:
+  default_config_hash: dTfAUHooYV0uOVPO3saGpgv-c5PppJXDwxvwRTJOycM
+id: media.full
+label: 'Întregul conținut'
+description: ''
+targetEntityType: media
+cache: true

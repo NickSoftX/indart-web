@@ -1,0 +1,22 @@
+uuid: 199cd1f1-4a79-41ef-a04c-66dc6106d619
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - indart
+_core:
+  default_config_hash: erQSEZF2XUjNmgTl0uNRBzmg18ZGXwUcw2FhApoeuHk
+id: indart_content
+theme: indart
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Conținut principal pagină'
+  label_display: '0'
+  provider: system
+visibility: {  }

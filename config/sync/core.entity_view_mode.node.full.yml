@@ -1,0 +1,13 @@
+uuid: 3b3a120a-65be-403c-aa7d-61f4468ededf
+langcode: ro
+status: false
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: QJ2aZ1xfVf59aq6Pz5X7fyUOa2HxuCoTwQ_RQjoulAU
+id: node.full
+label: 'Întregul conținut'
+description: ''
+targetEntityType: node
+cache: true

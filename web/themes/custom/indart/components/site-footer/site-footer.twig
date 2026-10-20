@@ -1,0 +1,34 @@
+<footer class="indart-footer" data-component="site-footer">
+  <div class="indart-footer__grid">
+    <section class="indart-footer__col">
+      {{ footer_menu_1 }}
+    </section>
+    <section class="indart-footer__col">
+      {{ footer_menu_2 }}
+    </section>
+    <section class="indart-footer__col">
+      {{ footer_menu_3 }}
+    </section>
+    <section class="indart-footer__col indart-footer__contacts">
+      {% if contact_phone %}
+        <a href="tel:{{ contact_phone|replace({' ': '', '-': ''}) }}">{{ contact_phone }}</a>
+      {% endif %}
+      {% if contact_email %}
+        <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
+      {% endif %}
+      {% if contact_address and map_url %}
+        <a href="{{ map_url }}" target="_blank" rel="noopener">{{ contact_address }}</a>
+      {% elseif contact_address %}
+        <span>{{ contact_address }}</span>
+      {% endif %}
+      {% if social_links is not empty %}
+        <div class="indart-footer__social">
+          {% for item in social_links %}
+            <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.label }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+  </div>
+  <div class="indart-footer__bottom">{{ copyright }}</div>
+</footer>

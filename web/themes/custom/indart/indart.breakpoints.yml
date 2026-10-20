@@ -1,0 +1,23 @@
+indart.mobile:
+  label: Mobile
+  mediaQuery: '(max-width: 750px)'
+  weight: 0
+  multipliers:
+    - 1x
+    - 2x
+
+indart.tablet:
+  label: Tablet
+  mediaQuery: '(min-width: 751px) and (max-width: 1000px)'
+  weight: 1
+  multipliers:
+    - 1x
+    - 2x
+
+indart.desktop:
+  label: Desktop
+  mediaQuery: '(min-width: 1001px)'
+  weight: 2
+  multipliers:
+    - 1x
+    - 2x

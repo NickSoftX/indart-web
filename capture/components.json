@@ -1,0 +1,3290 @@
+{
+  "generatedAt": "2026-10-20T07:02:38.114Z",
+  "globals": [
+    {
+      "name": "global:footer",
+      "coveragePages": 21,
+      "threshold": 19,
+      "instances": [
+        {
+          "page": "/",
+          "sectionIndex": 7,
+          "screenshot": "pages/home/desktop/sections/08-comp-mjbnf006.png"
+        },
+        {
+          "page": "/catalog",
+          "sectionIndex": 3,
+          "screenshot": "pages/catalog/desktop/sections/04-comp-mjshgsn1.png"
+        },
+        {
+          "page": "/catalog/mobilier-tapițat",
+          "sectionIndex": 3,
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat/desktop/sections/04-comp-mpthr49q.png"
+        },
+        {
+          "page": "/catalog/mobilă-pentru-dormitor",
+          "sectionIndex": 3,
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor/desktop/sections/04-comp-mpthwpps.png"
+        },
+        {
+          "page": "/catalog/mobilier-tapițat/pat-veneția",
+          "sectionIndex": 17,
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/18-comp-mpthtqfr3.png"
+        },
+        {
+          "page": "/catalog/mobilier-tapițat/pat-veneția-1",
+          "sectionIndex": 17,
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/18-comp-msq27fus2.png"
+        },
+        {
+          "page": "/catalog/mobilă-pentru-dormitor/pat-z",
+          "sectionIndex": 17,
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/18-comp-mqicafhy2.png"
+        },
+        {
+          "page": "/category/all-products",
+          "sectionIndex": 2,
+          "screenshot": "pages/category__all-products/desktop/sections/03-comp-mjbnfqi9.png"
+        },
+        {
+          "page": "/blank-9",
+          "sectionIndex": 22,
+          "screenshot": "pages/blank-9/desktop/sections/23-comp-mk8b6em2.png"
+        },
+        {
+          "page": "/blank-9",
+          "sectionIndex": 23,
+          "screenshot": "pages/blank-9/desktop/sections/24-comp-mjbnfqsd.png"
+        },
+        {
+          "page": "/blank-3",
+          "sectionIndex": 3,
+          "screenshot": "pages/blank-3/desktop/sections/04-comp-mjbnfpth.png"
+        },
+        {
+          "page": "/blank-6",
+          "sectionIndex": 7,
+          "screenshot": "pages/blank-6/desktop/sections/08-comp-mq3wc0w8.png"
+        },
+        {
+          "page": "/blank-6",
+          "sectionIndex": 8,
+          "screenshot": "pages/blank-6/desktop/sections/09-comp-mjbnfvlo.png"
+        },
+        {
+          "page": "/blank-13",
+          "sectionIndex": 7,
+          "screenshot": "pages/blank-13/desktop/sections/08-comp-mjsezdrm.png"
+        },
+        {
+          "page": "/blank-12-1-2",
+          "sectionIndex": 3,
+          "screenshot": "pages/blank-12-1-2/desktop/sections/04-comp-mpthpp9x.png"
+        },
+        {
+          "page": "/blank-23",
+          "sectionIndex": 4,
+          "screenshot": "pages/blank-23/desktop/sections/05-comp-mknolwi8.png"
+        },
+        {
+          "page": "/blank-16",
+          "sectionIndex": 14,
+          "screenshot": "pages/blank-16/desktop/sections/15-comp-mjsfjs86.png"
+        },
+        {
+          "page": "/blank-19-1-2",
+          "sectionIndex": 7,
+          "screenshot": "pages/blank-19-1-2/desktop/sections/08-comp-mlnxruby5.png"
+        },
+        {
+          "page": "/blank-19",
+          "sectionIndex": 5,
+          "screenshot": "pages/blank-19/desktop/sections/06-comp-mjshd3ev.png"
+        },
+        {
+          "page": "/blank-19-1",
+          "sectionIndex": 5,
+          "screenshot": "pages/blank-19-1/desktop/sections/06-comp-mlnn3hqv4.png"
+        },
+        {
+          "page": "/blank-20",
+          "sectionIndex": 2,
+          "screenshot": "pages/blank-20/desktop/sections/03-comp-mkkylrmt.png"
+        },
+        {
+          "page": "/blank",
+          "sectionIndex": 2,
+          "screenshot": "pages/blank/desktop/sections/03-comp-mptimna7.png"
+        },
+        {
+          "page": "/blank-21",
+          "sectionIndex": 3,
+          "screenshot": "pages/blank-21/desktop/sections/04-comp-mkcaijte.png"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "slug": "/",
+      "pageId": "home",
+      "sheet": "pages/home/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 7,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mj1sspbd3-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 900
+          },
+          "screenshot": "pages/home/desktop/sections/01-comp-mj1sspbd3-pinned-layer.png",
+          "component": "hero-slider",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mjb29m43",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 453
+          },
+          "screenshot": "pages/home/desktop/sections/02-comp-mjb29m43.png",
+          "component": "video-block",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mptxi14p",
+          "bbox": {
+            "x": 0,
+            "y": 558,
+            "width": 1440,
+            "height": 91
+          },
+          "screenshot": "pages/home/desktop/sections/03-comp-mptxi14p.png",
+          "component": "new:unclassified-block",
+          "variant": "4-col, light",
+          "effects": []
+        },
+        {
+          "index": 3,
+          "sectionId": "comp-mjod3hzg",
+          "bbox": {
+            "x": 0,
+            "y": 649,
+            "width": 1440,
+            "height": 340
+          },
+          "screenshot": "pages/home/desktop/sections/04-comp-mjod3hzg.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 4,
+          "sectionId": "comp-mjiauya3",
+          "bbox": {
+            "x": 0,
+            "y": 989,
+            "width": 1440,
+            "height": 218
+          },
+          "screenshot": "pages/home/desktop/sections/05-comp-mjiauya3.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 5,
+          "sectionId": "comp-mj1ssp8r2",
+          "bbox": {
+            "x": 0,
+            "y": 1207,
+            "width": 1440,
+            "height": 600
+          },
+          "screenshot": "pages/home/desktop/sections/06-comp-mj1ssp8r2.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 6,
+          "sectionId": "comp-mj5v3nm0",
+          "bbox": {
+            "x": 0,
+            "y": 1807,
+            "width": 1440,
+            "height": 929
+          },
+          "screenshot": "pages/home/desktop/sections/07-comp-mj5v3nm0.png",
+          "component": "faq-tabs-accordion",
+          "variant": "light",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "slug": "/catalog",
+      "pageId": "catalog",
+      "sheet": "pages/catalog/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 3,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mjlq9pna-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/catalog/desktop/sections/01-comp-mjlq9pna-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mptd62g0",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 218
+          },
+          "screenshot": "pages/catalog/desktop/sections/02-comp-mptd62g0.png",
+          "component": "page-title-breadcrumb",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mq3ygcjr",
+          "bbox": {
+            "x": 0,
+            "y": 323,
+            "width": 1440,
+            "height": 653
+          },
+          "screenshot": "pages/catalog/desktop/sections/03-comp-mq3ygcjr.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "slug": "/catalog/mobilier-tapițat",
+      "pageId": "catalog__mobilier-tapi%C8%9Bat",
+      "sheet": "pages/catalog__mobilier-tapi%C8%9Bat/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 3,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mpthr49r1-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat/desktop/sections/01-comp-mpthr49r1-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mpthr495",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 164
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat/desktop/sections/02-comp-mpthr495.png",
+          "component": "page-title-breadcrumb",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mpthr498",
+          "bbox": {
+            "x": 0,
+            "y": 269,
+            "width": 1440,
+            "height": 3842
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat/desktop/sections/03-comp-mpthr498.png",
+          "component": "faq-tabs-accordion",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:all, visibility|300|0|ease-in-out, ease",
+            "h0-i0-b0-t0-g0|relative->relative|269->-331"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/catalog/mobilă-pentru-dormitor",
+      "pageId": "catalog__mobil%C4%83-pentru-dormitor",
+      "sheet": "pages/catalog__mobil%C4%83-pentru-dormitor/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 3,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mpthwppt-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor/desktop/sections/01-comp-mpthwppt-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mpthwpnx",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 164
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor/desktop/sections/02-comp-mpthwpnx.png",
+          "component": "page-title-breadcrumb",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mpthwpo22",
+          "bbox": {
+            "x": 0,
+            "y": 269,
+            "width": 1440,
+            "height": 4145
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor/desktop/sections/03-comp-mpthwpo22.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:all, visibility|300|0|ease-in-out, ease",
+            "h0-i0-b0-t0-g0|relative->relative|269->-331"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/catalog/mobilier-tapițat/pat-veneția",
+      "pageId": "catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia",
+      "sheet": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 17,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mpthtqfs6-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/01-comp-mpthtqfs6-pinned-layer.png",
+          "component": "product-hero",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mpthtq8y",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 591
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/02-comp-mpthtq8y.png",
+          "component": "category-card",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mpthtq9d",
+          "bbox": {
+            "x": 0,
+            "y": 696,
+            "width": 1440,
+            "height": 363
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/03-comp-mpthtq9d.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 3,
+          "sectionId": "comp-mpthtq9r10",
+          "bbox": {
+            "x": 0,
+            "y": 1059,
+            "width": 1440,
+            "height": 567
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/04-comp-mpthtq9r10.png",
+          "component": "category-card",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:opacity|200|0|ease"
+          ]
+        },
+        {
+          "index": 4,
+          "sectionId": "comp-mpthtqa1",
+          "bbox": {
+            "x": 0,
+            "y": 1689,
+            "width": 1440,
+            "height": 551
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/05-comp-mpthtqa1.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|relative->relative|1689->1089"
+          ]
+        },
+        {
+          "index": 5,
+          "sectionId": "comp-mpthtqbq",
+          "bbox": {
+            "x": 0,
+            "y": 2240,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/06-comp-mpthtqbq.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 6,
+          "sectionId": "comp-mpthtqc49",
+          "bbox": {
+            "x": 0,
+            "y": 2422,
+            "width": 1440,
+            "height": 908
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/07-comp-mpthtqc49.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:transform|2200|0|cubic-bezier(0.14, 0.4, 0.09, 0.99)"
+          ]
+        },
+        {
+          "index": 7,
+          "sectionId": "comp-mpthtqc9",
+          "bbox": {
+            "x": 0,
+            "y": 3330,
+            "width": 1440,
+            "height": 363
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/08-comp-mpthtqc9.png",
+          "component": "video-block",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 8,
+          "sectionId": "comp-mpthtqcg",
+          "bbox": {
+            "x": 0,
+            "y": 3693,
+            "width": 1440,
+            "height": 863
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/09-comp-mpthtqcg.png",
+          "component": "new:unclassified-block",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 9,
+          "sectionId": "comp-mpthtqcu",
+          "bbox": {
+            "x": 0,
+            "y": 4556,
+            "width": 1440,
+            "height": 273
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/10-comp-mpthtqcu.png",
+          "component": "variant-price-cards",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 10,
+          "sectionId": "comp-mpthtqd4",
+          "bbox": {
+            "x": 0,
+            "y": 4829,
+            "width": 1440,
+            "height": 1120
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/11-comp-mpthtqd4.png",
+          "component": "variant-price-cards",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 11,
+          "sectionId": "comp-mpwgmwvp",
+          "bbox": {
+            "x": 0,
+            "y": 5948,
+            "width": 1440,
+            "height": 273
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/12-comp-mpwgmwvp.png",
+          "component": "variant-price-cards",
+          "variant": "dark",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:border-color, background-color|400|0|ease, ease",
+            "h0-i0-b0-t0-g0|trans:color|400|0|ease"
+          ]
+        },
+        {
+          "index": 12,
+          "sectionId": "comp-mpthtqfb",
+          "bbox": {
+            "x": 0,
+            "y": 6221,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/13-comp-mpthtqfb.png",
+          "component": "info-tabs",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 13,
+          "sectionId": "comp-mpviq9o5",
+          "bbox": {
+            "x": 0,
+            "y": 6403,
+            "width": 1440,
+            "height": 460
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/14-comp-mpviq9o5.png",
+          "component": "legal-data",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|relative->relative|6403->5803"
+          ]
+        },
+        {
+          "index": 14,
+          "sectionId": "comp-mpthtqe61",
+          "bbox": {
+            "x": 0,
+            "y": 6863,
+            "width": 1440,
+            "height": 273
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/15-comp-mpthtqe61.png",
+          "component": "messenger-cta",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 15,
+          "sectionId": "comp-mpthtqew5",
+          "bbox": {
+            "x": 0,
+            "y": 7135,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/16-comp-mpthtqew5.png",
+          "component": "variant-price-cards",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 16,
+          "sectionId": "comp-mpthtqf6",
+          "bbox": {
+            "x": 0,
+            "y": 7317,
+            "width": 1440,
+            "height": 728
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia/desktop/sections/17-comp-mpthtqf6.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:opacity|400|0|ease"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/catalog/mobilier-tapițat/pat-veneția-1",
+      "pageId": "catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1",
+      "sheet": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 17,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-msq27fuu2-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/01-comp-msq27fuu2-pinned-layer.png",
+          "component": "product-hero",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-msq27fid",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 591
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/02-comp-msq27fid.png",
+          "component": "category-card",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-msq27fj11",
+          "bbox": {
+            "x": 0,
+            "y": 696,
+            "width": 1440,
+            "height": 363
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/03-comp-msq27fj11.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 3,
+          "sectionId": "comp-msq27fkc",
+          "bbox": {
+            "x": 0,
+            "y": 1059,
+            "width": 1440,
+            "height": 765
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/04-comp-msq27fkc.png",
+          "component": "category-card",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:opacity|200|0|ease"
+          ]
+        },
+        {
+          "index": 4,
+          "sectionId": "comp-msq27fkq",
+          "bbox": {
+            "x": 0,
+            "y": 1888,
+            "width": 1440,
+            "height": 551
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/05-comp-msq27fkq.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|relative->relative|1888->1288"
+          ]
+        },
+        {
+          "index": 5,
+          "sectionId": "comp-msq27fnr",
+          "bbox": {
+            "x": 0,
+            "y": 2439,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/06-comp-msq27fnr.png",
+          "component": "variant-price-cards",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 6,
+          "sectionId": "comp-msq27fo7",
+          "bbox": {
+            "x": 0,
+            "y": 2620,
+            "width": 1440,
+            "height": 908
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/07-comp-msq27fo7.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:transform|2200|0|cubic-bezier(0.14, 0.4, 0.09, 0.99)"
+          ]
+        },
+        {
+          "index": 7,
+          "sectionId": "comp-msq27fod2",
+          "bbox": {
+            "x": 0,
+            "y": 3528,
+            "width": 1440,
+            "height": 363
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/08-comp-msq27fod2.png",
+          "component": "video-block",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 8,
+          "sectionId": "comp-msq27fon1",
+          "bbox": {
+            "x": 0,
+            "y": 3891,
+            "width": 1440,
+            "height": 863
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/09-comp-msq27fon1.png",
+          "component": "new:unclassified-block",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 9,
+          "sectionId": "comp-msq27foy1",
+          "bbox": {
+            "x": 0,
+            "y": 4754,
+            "width": 1440,
+            "height": 273
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/10-comp-msq27foy1.png",
+          "component": "variant-price-cards",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 10,
+          "sectionId": "comp-msq27fpc1",
+          "bbox": {
+            "x": 0,
+            "y": 5027,
+            "width": 1440,
+            "height": 1120
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/11-comp-msq27fpc1.png",
+          "component": "variant-price-cards",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 11,
+          "sectionId": "comp-msq27frt",
+          "bbox": {
+            "x": 0,
+            "y": 6147,
+            "width": 1440,
+            "height": 273
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/12-comp-msq27frt.png",
+          "component": "variant-price-cards",
+          "variant": "dark",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:border-color, background-color|400|0|ease, ease",
+            "h0-i0-b0-t0-g0|trans:color|400|0|ease"
+          ]
+        },
+        {
+          "index": 12,
+          "sectionId": "comp-msq27fs5",
+          "bbox": {
+            "x": 0,
+            "y": 6419,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/13-comp-msq27fs5.png",
+          "component": "info-tabs",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 13,
+          "sectionId": "comp-msq27fsj7",
+          "bbox": {
+            "x": 0,
+            "y": 6601,
+            "width": 1440,
+            "height": 460
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/14-comp-msq27fsj7.png",
+          "component": "legal-data",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|relative->relative|6601->6001"
+          ]
+        },
+        {
+          "index": 14,
+          "sectionId": "comp-msq27ftd",
+          "bbox": {
+            "x": 0,
+            "y": 7061,
+            "width": 1440,
+            "height": 273
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/15-comp-msq27ftd.png",
+          "component": "messenger-cta",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 15,
+          "sectionId": "comp-msq27fu4",
+          "bbox": {
+            "x": 0,
+            "y": 7333,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/16-comp-msq27fu4.png",
+          "component": "variant-price-cards",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 16,
+          "sectionId": "comp-msq27fum",
+          "bbox": {
+            "x": 0,
+            "y": 7515,
+            "width": 1440,
+            "height": 728
+          },
+          "screenshot": "pages/catalog__mobilier-tapi%C8%9Bat__pat-vene%C8%9Bia-1/desktop/sections/17-comp-msq27fum.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:opacity|400|0|ease"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/catalog/mobilă-pentru-dormitor/pat-z",
+      "pageId": "catalog__mobil%C4%83-pentru-dormitor__pat-z",
+      "sheet": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 17,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mqicafi01-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/01-comp-mqicafi01-pinned-layer.png",
+          "component": "product-hero",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mqicaf83",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 591
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/02-comp-mqicaf83.png",
+          "component": "category-card",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mqicaf8p1",
+          "bbox": {
+            "x": 0,
+            "y": 696,
+            "width": 1440,
+            "height": 363
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/03-comp-mqicaf8p1.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 3,
+          "sectionId": "comp-mqicaf9t1",
+          "bbox": {
+            "x": 0,
+            "y": 1059,
+            "width": 1440,
+            "height": 567
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/04-comp-mqicaf9t1.png",
+          "component": "category-card",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:opacity|200|0|ease"
+          ]
+        },
+        {
+          "index": 4,
+          "sectionId": "comp-mqicafa33",
+          "bbox": {
+            "x": 0,
+            "y": 1689,
+            "width": 1440,
+            "height": 551
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/05-comp-mqicafa33.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|relative->relative|1689->1089"
+          ]
+        },
+        {
+          "index": 5,
+          "sectionId": "comp-mqicafcf",
+          "bbox": {
+            "x": 0,
+            "y": 2240,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/06-comp-mqicafcf.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 6,
+          "sectionId": "comp-mqicafcp9",
+          "bbox": {
+            "x": 0,
+            "y": 2422,
+            "width": 1440,
+            "height": 908
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/07-comp-mqicafcp9.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:transform|2200|0|cubic-bezier(0.14, 0.4, 0.09, 0.99)"
+          ]
+        },
+        {
+          "index": 7,
+          "sectionId": "comp-mqicafcu",
+          "bbox": {
+            "x": 0,
+            "y": 3330,
+            "width": 1440,
+            "height": 363
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/08-comp-mqicafcu.png",
+          "component": "video-block",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 8,
+          "sectionId": "comp-mqicafd12",
+          "bbox": {
+            "x": 0,
+            "y": 3693,
+            "width": 1440,
+            "height": 401
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/09-comp-mqicafd12.png",
+          "component": "new:unclassified-block",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 9,
+          "sectionId": "comp-mqicafdf1",
+          "bbox": {
+            "x": 0,
+            "y": 4166,
+            "width": 1440,
+            "height": 273
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/10-comp-mqicafdf1.png",
+          "component": "variant-price-cards",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 10,
+          "sectionId": "comp-mqicafdp5",
+          "bbox": {
+            "x": 0,
+            "y": 4439,
+            "width": 1440,
+            "height": 1120
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/11-comp-mqicafdp5.png",
+          "component": "variant-price-cards",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 11,
+          "sectionId": "comp-mqicaffj",
+          "bbox": {
+            "x": 0,
+            "y": 5558,
+            "width": 1440,
+            "height": 273
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/12-comp-mqicaffj.png",
+          "component": "variant-price-cards",
+          "variant": "dark",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:border-color, background-color|400|0|ease, ease",
+            "h0-i0-b0-t0-g0|trans:color|400|0|ease"
+          ]
+        },
+        {
+          "index": 12,
+          "sectionId": "comp-mqicafgb",
+          "bbox": {
+            "x": 0,
+            "y": 5831,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/13-comp-mqicafgb.png",
+          "component": "info-tabs",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 13,
+          "sectionId": "comp-mqicafgk",
+          "bbox": {
+            "x": 0,
+            "y": 6012,
+            "width": 1440,
+            "height": 460
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/14-comp-mqicafgk.png",
+          "component": "legal-data",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|relative->relative|6012->5412"
+          ]
+        },
+        {
+          "index": 14,
+          "sectionId": "comp-mqicafh8",
+          "bbox": {
+            "x": 0,
+            "y": 6472,
+            "width": 1440,
+            "height": 273
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/15-comp-mqicafh8.png",
+          "component": "messenger-cta",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 15,
+          "sectionId": "comp-mqicafhl1",
+          "bbox": {
+            "x": 0,
+            "y": 6799,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/16-comp-mqicafhl1.png",
+          "component": "variant-price-cards",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 16,
+          "sectionId": "comp-mqicafhu",
+          "bbox": {
+            "x": 0,
+            "y": 6981,
+            "width": 1440,
+            "height": 728
+          },
+          "screenshot": "pages/catalog__mobil%C4%83-pentru-dormitor__pat-z/desktop/sections/17-comp-mqicafhu.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:opacity|400|0|ease"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/category/all-products",
+      "pageId": "category__all-products",
+      "sheet": "pages/category__all-products/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 2,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mjbctb3d-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/category__all-products/desktop/sections/01-comp-mjbctb3d-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mjbctb7c",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 4931
+          },
+          "screenshot": "pages/category__all-products/desktop/sections/02-comp-mjbctb7c.png",
+          "component": "project-gallery",
+          "variant": "2-col, light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:all|200|0|ease-in-out",
+            "h0-i0-b0-t0-g0|trans:background-color, border-color, color, border-width|200|0|ease-in-out, ease-in-out, ease-in-out, ease-in-out",
+            "h0-i0-b0-t0-g0|trans:all|1200|0|ease-out",
+            "h0-i0-b0-t0-g0|trans:all|200|0|ease"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/product-page/ваш-товар-11",
+      "pageId": "product-page__%D0%B2%D0%B0%D1%88-%D1%82%D0%BE%D0%B2%D0%B0%D1%80-11",
+      "sheet": "pages/product-page__%D0%B2%D0%B0%D1%88-%D1%82%D0%BE%D0%B2%D0%B0%D1%80-11/sections.png",
+      "globalsRemoved": [],
+      "sections": []
+    },
+    {
+      "slug": "/blank-9",
+      "pageId": "blank-9",
+      "sheet": "pages/blank-9/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 22,
+          "name": "global:footer"
+        },
+        {
+          "index": 23,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mj5wd2rw-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-9/desktop/sections/01-comp-mj5wd2rw-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mk5riknr-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-9/desktop/sections/02-comp-mk5riknr-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mj5wd2fy",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 545
+          },
+          "screenshot": "pages/blank-9/desktop/sections/03-comp-mj5wd2fy.png",
+          "component": "rich-text",
+          "variant": "dark",
+          "effects": []
+        },
+        {
+          "index": 3,
+          "sectionId": "comp-mk2sg9nf",
+          "bbox": {
+            "x": 0,
+            "y": 650,
+            "width": 1440,
+            "height": 291
+          },
+          "screenshot": "pages/blank-9/desktop/sections/04-comp-mk2sg9nf.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 4,
+          "sectionId": "comp-mk47gu72",
+          "bbox": {
+            "x": 0,
+            "y": 941,
+            "width": 1440,
+            "height": 545
+          },
+          "screenshot": "pages/blank-9/desktop/sections/05-comp-mk47gu72.png",
+          "component": "category-card",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|static->static|1002->402",
+            "h0-i0-b0-t0-g0|static->static|1014->414",
+            "h0-i0-b0-t0-g0|static->static|1074->474",
+            "h0-i0-b0-t0-g0|static->static|1086->486",
+            "h0-i0-b0-t0-g0|static->static|1147->547",
+            "h0-i0-b0-t0-g0|static->static|1159->559",
+            "h0-i0-b0-t0-g0|static->static|1219->619"
+          ]
+        },
+        {
+          "index": 5,
+          "sectionId": "comp-mk5ar3po",
+          "bbox": {
+            "x": 0,
+            "y": 1486,
+            "width": 1440,
+            "height": 763
+          },
+          "screenshot": "pages/blank-9/desktop/sections/06-comp-mk5ar3po.png",
+          "component": "video-block",
+          "variant": "dark",
+          "effects": []
+        },
+        {
+          "index": 6,
+          "sectionId": "comp-mk2t2hr6",
+          "bbox": {
+            "x": 0,
+            "y": 2249,
+            "width": 1440,
+            "height": 154
+          },
+          "screenshot": "pages/blank-9/desktop/sections/07-comp-mk2t2hr6.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 7,
+          "sectionId": "comp-mk2u8m71",
+          "bbox": {
+            "x": 0,
+            "y": 2404,
+            "width": 1440,
+            "height": 602
+          },
+          "screenshot": "pages/blank-9/desktop/sections/08-comp-mk2u8m71.png",
+          "component": "legal-data",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|relative->relative|994->394",
+            "h0-i0-b0-t0-g0|relative->relative|1066->466",
+            "h0-i0-b0-t0-g0|relative->relative|1139->539",
+            "h0-i0-b0-t0-g0|relative->relative|1211->611"
+          ]
+        },
+        {
+          "index": 8,
+          "sectionId": "comp-mk2ss94j",
+          "bbox": {
+            "x": 0,
+            "y": 3006,
+            "width": 1440,
+            "height": 260
+          },
+          "screenshot": "pages/blank-9/desktop/sections/09-comp-mk2ss94j.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 9,
+          "sectionId": "comp-mk85yij4",
+          "bbox": {
+            "x": 0,
+            "y": 3266,
+            "width": 1440,
+            "height": 727
+          },
+          "screenshot": "pages/blank-9/desktop/sections/10-comp-mk85yij4.png",
+          "component": "text-media",
+          "variant": "light, image-right",
+          "effects": []
+        },
+        {
+          "index": 10,
+          "sectionId": "comp-mqasa2sg",
+          "bbox": {
+            "x": 0,
+            "y": 3993,
+            "width": 1440,
+            "height": 5154
+          },
+          "screenshot": "pages/blank-9/desktop/sections/11-comp-mqasa2sg.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:background-color|400|0|ease"
+          ]
+        },
+        {
+          "index": 11,
+          "sectionId": "comp-mqas7ejs",
+          "bbox": {
+            "x": 0,
+            "y": 9146,
+            "width": 1440,
+            "height": 273
+          },
+          "screenshot": "pages/blank-9/desktop/sections/12-comp-mqas7ejs.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 12,
+          "sectionId": "comp-mk2su5va",
+          "bbox": {
+            "x": 0,
+            "y": 9419,
+            "width": 1440,
+            "height": 1459
+          },
+          "screenshot": "pages/blank-9/desktop/sections/13-comp-mk2su5va.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:transform|400|0|ease"
+          ]
+        },
+        {
+          "index": 13,
+          "sectionId": "comp-mk84vzq7",
+          "bbox": {
+            "x": 0,
+            "y": 10877,
+            "width": 1440,
+            "height": 222
+          },
+          "screenshot": "pages/blank-9/desktop/sections/14-comp-mk84vzq7.png",
+          "component": "new:unclassified-block",
+          "variant": "dark",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:border-color, background-color|400|0|ease, ease",
+            "h0-i0-b0-t0-g0|trans:color|400|0|ease"
+          ]
+        },
+        {
+          "index": 14,
+          "sectionId": "comp-mk3xjet0",
+          "bbox": {
+            "x": 0,
+            "y": 11099,
+            "width": 1440,
+            "height": 241
+          },
+          "screenshot": "pages/blank-9/desktop/sections/15-comp-mk3xjet0.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 15,
+          "sectionId": "comp-mk853bv0",
+          "bbox": {
+            "x": 0,
+            "y": 11340,
+            "width": 1440,
+            "height": 275
+          },
+          "screenshot": "pages/blank-9/desktop/sections/16-comp-mk853bv0.png",
+          "component": "category-card",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 16,
+          "sectionId": "comp-mq6z2kta",
+          "bbox": {
+            "x": 0,
+            "y": 11614,
+            "width": 1440,
+            "height": 372
+          },
+          "screenshot": "pages/blank-9/desktop/sections/17-comp-mq6z2kta.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 17,
+          "sectionId": "comp-mk3xm84l",
+          "bbox": {
+            "x": 0,
+            "y": 11986,
+            "width": 1440,
+            "height": 318
+          },
+          "screenshot": "pages/blank-9/desktop/sections/18-comp-mk3xm84l.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 18,
+          "sectionId": "comp-mk5l3jaf",
+          "bbox": {
+            "x": 0,
+            "y": 12304,
+            "width": 1440,
+            "height": 700
+          },
+          "screenshot": "pages/blank-9/desktop/sections/19-comp-mk5l3jaf.png",
+          "component": "video-block",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 19,
+          "sectionId": "comp-mk3zo0pv",
+          "bbox": {
+            "x": 0,
+            "y": 13004,
+            "width": 1440,
+            "height": 999
+          },
+          "screenshot": "pages/blank-9/desktop/sections/20-comp-mk3zo0pv.png",
+          "component": "lead-form",
+          "variant": "12-col, dark",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:background-color, border-color, border-width, border-radius|200|0|linear, linear, linear, linear",
+            "h0-i0-b0-t0-g0|trans:border-color, border-width, border-radius|200|0|linear, linear, linear",
+            "h0-i0-b0-t0-g0|trans:color|200|0|linear",
+            "h0-i0-b0-t0-g0|trans:background-color, border-color, color, border-width|200|0|ease-in-out, ease-in-out, ease-in-out, ease-in-out"
+          ]
+        },
+        {
+          "index": 20,
+          "sectionId": "comp-mk6owu44",
+          "bbox": {
+            "x": 0,
+            "y": 14003,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/blank-9/desktop/sections/21-comp-mk6owu44.png",
+          "component": "faq-tabs-accordion",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 21,
+          "sectionId": "comp-mk5l8qm1",
+          "bbox": {
+            "x": 0,
+            "y": 14184,
+            "width": 1440,
+            "height": 1201
+          },
+          "screenshot": "pages/blank-9/desktop/sections/22-comp-mk5l8qm1.png",
+          "component": "project-gallery",
+          "variant": "5-col, light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:left, right|300|0|cubic-bezier(0.25, 0.46, 0.45, 0.94), cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+            "h0-i0-b0-t0-g0|trans:all|300|0|cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/blank-3",
+      "pageId": "blank-3",
+      "sheet": "pages/blank-3/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 3,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-m2uny7ck-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-3/desktop/sections/01-comp-m2uny7ck-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mk76gg7b",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 190
+          },
+          "screenshot": "pages/blank-3/desktop/sections/02-comp-mk76gg7b.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mk76gtdu",
+          "bbox": {
+            "x": 0,
+            "y": 295,
+            "width": 1440,
+            "height": 1201
+          },
+          "screenshot": "pages/blank-3/desktop/sections/03-comp-mk76gtdu.png",
+          "component": "project-gallery",
+          "variant": "5-col, light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:left, right|300|0|cubic-bezier(0.25, 0.46, 0.45, 0.94), cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+            "h0-i0-b0-t0-g0|trans:all|300|0|cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/blank-6",
+      "pageId": "blank-6",
+      "sheet": "pages/blank-6/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 7,
+          "name": "global:footer"
+        },
+        {
+          "index": 8,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-m2vm8kn7-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-6/desktop/sections/01-comp-m2vm8kn7-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mjid0y20",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 161
+          },
+          "screenshot": "pages/blank-6/desktop/sections/02-comp-mjid0y20.png",
+          "component": "faq-tabs-accordion",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mq3qnuo7",
+          "bbox": {
+            "x": 0,
+            "y": 266,
+            "width": 1440,
+            "height": 201
+          },
+          "screenshot": "pages/blank-6/desktop/sections/03-comp-mq3qnuo7.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 3,
+          "sectionId": "comp-mq3s3xac",
+          "bbox": {
+            "x": 0,
+            "y": 466,
+            "width": 1440,
+            "height": 156
+          },
+          "screenshot": "pages/blank-6/desktop/sections/04-comp-mq3s3xac.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 4,
+          "sectionId": "comp-mq3rh9gm",
+          "bbox": {
+            "x": 0,
+            "y": 623,
+            "width": 1440,
+            "height": 601
+          },
+          "screenshot": "pages/blank-6/desktop/sections/05-comp-mq3rh9gm.png",
+          "component": "video-block",
+          "variant": "2-col, light",
+          "effects": []
+        },
+        {
+          "index": 5,
+          "sectionId": "comp-mq3um771",
+          "bbox": {
+            "x": 0,
+            "y": 1224,
+            "width": 1440,
+            "height": 635
+          },
+          "screenshot": "pages/blank-6/desktop/sections/06-comp-mq3um771.png",
+          "component": "video-block",
+          "variant": "2-col, light",
+          "effects": []
+        },
+        {
+          "index": 6,
+          "sectionId": "comp-mq3wbc09",
+          "bbox": {
+            "x": 0,
+            "y": 1859,
+            "width": 1440,
+            "height": 468
+          },
+          "screenshot": "pages/blank-6/desktop/sections/07-comp-mq3wbc09.png",
+          "component": "rich-text",
+          "variant": "12-col, light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:background-color, border-color, color, border-width|200|0|ease-in-out, ease-in-out, ease-in-out, ease-in-out"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/blank-13",
+      "pageId": "blank-13",
+      "sheet": "pages/blank-13/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 7,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mjre2pie-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-13/desktop/sections/01-comp-mjre2pie-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mk81jjmt",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 563
+          },
+          "screenshot": "pages/blank-13/desktop/sections/02-comp-mk81jjmt.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mk8kzpnq",
+          "bbox": {
+            "x": 0,
+            "y": 668,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/blank-13/desktop/sections/03-comp-mk8kzpnq.png",
+          "component": "new:unclassified-block",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 3,
+          "sectionId": "comp-mk8kzggm",
+          "bbox": {
+            "x": 0,
+            "y": 849,
+            "width": 1440,
+            "height": 698
+          },
+          "screenshot": "pages/blank-13/desktop/sections/04-comp-mk8kzggm.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 4,
+          "sectionId": "comp-mk8f0ue0",
+          "bbox": {
+            "x": 0,
+            "y": 1547,
+            "width": 1440,
+            "height": 828
+          },
+          "screenshot": "pages/blank-13/desktop/sections/05-comp-mk8f0ue0.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 5,
+          "sectionId": "comp-mk8j4eiq",
+          "bbox": {
+            "x": 0,
+            "y": 2375,
+            "width": 1440,
+            "height": 563
+          },
+          "screenshot": "pages/blank-13/desktop/sections/06-comp-mk8j4eiq.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 6,
+          "sectionId": "comp-mjre2p0o",
+          "bbox": {
+            "x": 0,
+            "y": 2938,
+            "width": 1440,
+            "height": 378
+          },
+          "screenshot": "pages/blank-13/desktop/sections/07-comp-mjre2p0o.png",
+          "component": "new:unclassified-block",
+          "variant": "light",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "slug": "/blank-12-1-2",
+      "pageId": "blank-12-1-2",
+      "sheet": "pages/blank-12-1-2/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 3,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mpthpp9y6-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-12-1-2/desktop/sections/01-comp-mpthpp9y6-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mpthpp8z4",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 136
+          },
+          "screenshot": "pages/blank-12-1-2/desktop/sections/02-comp-mpthpp8z4.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mpthpp966",
+          "bbox": {
+            "x": 0,
+            "y": 241,
+            "width": 1440,
+            "height": 3780
+          },
+          "screenshot": "pages/blank-12-1-2/desktop/sections/03-comp-mpthpp966.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:all, visibility|300|0|ease-in-out, ease"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/blank-23",
+      "pageId": "blank-23",
+      "sheet": "pages/blank-23/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 4,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mknolxnp-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-23/desktop/sections/01-comp-mknolxnp-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mkpd41e2",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/blank-23/desktop/sections/02-comp-mkpd41e2.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mknolw37",
+          "bbox": {
+            "x": 0,
+            "y": 287,
+            "width": 1440,
+            "height": 378
+          },
+          "screenshot": "pages/blank-23/desktop/sections/03-comp-mknolw37.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:background-color|400|0|ease"
+          ]
+        },
+        {
+          "index": 3,
+          "sectionId": "comp-mkpdedaz",
+          "bbox": {
+            "x": 0,
+            "y": 664,
+            "width": 1440,
+            "height": 562
+          },
+          "screenshot": "pages/blank-23/desktop/sections/04-comp-mkpdedaz.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:transform|400|0|ease"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "/blank-16",
+      "pageId": "blank-16",
+      "sheet": "pages/blank-16/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 14,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mjo5j0ky-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-16/desktop/sections/01-comp-mjo5j0ky-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mjo5j6i5",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 208
+          },
+          "screenshot": "pages/blank-16/desktop/sections/02-comp-mjo5j6i5.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mkbi1en5",
+          "bbox": {
+            "x": 0,
+            "y": 313,
+            "width": 1440,
+            "height": 635
+          },
+          "screenshot": "pages/blank-16/desktop/sections/03-comp-mkbi1en5.png",
+          "component": "new:unclassified-block",
+          "variant": "2-col, light",
+          "effects": []
+        },
+        {
+          "index": 3,
+          "sectionId": "comp-mki17xen",
+          "bbox": {
+            "x": 0,
+            "y": 948,
+            "width": 1440,
+            "height": 562
+          },
+          "screenshot": "pages/blank-16/desktop/sections/04-comp-mki17xen.png",
+          "component": "new:unclassified-block",
+          "variant": "2-col, light",
+          "effects": []
+        },
+        {
+          "index": 4,
+          "sectionId": "comp-mkbi5v1v",
+          "bbox": {
+            "x": 0,
+            "y": 1511,
+            "width": 1440,
+            "height": 643
+          },
+          "screenshot": "pages/blank-16/desktop/sections/05-comp-mkbi5v1v.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 5,
+          "sectionId": "comp-mki1h6aj",
+          "bbox": {
+            "x": 0,
+            "y": 2154,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/blank-16/desktop/sections/06-comp-mki1h6aj.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 6,
+          "sectionId": "comp-mkcaw3da",
+          "bbox": {
+            "x": 0,
+            "y": 2336,
+            "width": 1440,
+            "height": 500
+          },
+          "screenshot": "pages/blank-16/desktop/sections/07-comp-mkcaw3da.png",
+          "component": "video-block",
+          "variant": "3-col, light",
+          "effects": []
+        },
+        {
+          "index": 7,
+          "sectionId": "comp-mkcigiba",
+          "bbox": {
+            "x": 0,
+            "y": 2836,
+            "width": 1440,
+            "height": 700
+          },
+          "screenshot": "pages/blank-16/desktop/sections/08-comp-mkcigiba.png",
+          "component": "new:unclassified-block",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 8,
+          "sectionId": "comp-mkcif586",
+          "bbox": {
+            "x": 0,
+            "y": 3536,
+            "width": 1440,
+            "height": 610
+          },
+          "screenshot": "pages/blank-16/desktop/sections/09-comp-mkcif586.png",
+          "component": "project-gallery",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|trans:background-color|400|0|ease",
+            "h0-i0-b0-t0-g0|trans:transform|400|0|ease"
+          ]
+        },
+        {
+          "index": 9,
+          "sectionId": "comp-mkcasmzs",
+          "bbox": {
+            "x": 0,
+            "y": 4145,
+            "width": 1440,
+            "height": 593
+          },
+          "screenshot": "pages/blank-16/desktop/sections/10-comp-mkcasmzs.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 10,
+          "sectionId": "comp-mkbi352f",
+          "bbox": {
+            "x": 0,
+            "y": 4739,
+            "width": 1440,
+            "height": 563
+          },
+          "screenshot": "pages/blank-16/desktop/sections/11-comp-mkbi352f.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 11,
+          "sectionId": "comp-mkca6tl8",
+          "bbox": {
+            "x": 0,
+            "y": 5301,
+            "width": 1440,
+            "height": 563
+          },
+          "screenshot": "pages/blank-16/desktop/sections/12-comp-mkca6tl8.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 12,
+          "sectionId": "comp-mkc9unqo",
+          "bbox": {
+            "x": 0,
+            "y": 5864,
+            "width": 1440,
+            "height": 646
+          },
+          "screenshot": "pages/blank-16/desktop/sections/13-comp-mkc9unqo.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 13,
+          "sectionId": "comp-mjsd7q1d",
+          "bbox": {
+            "x": 0,
+            "y": 6510,
+            "width": 1440,
+            "height": 542
+          },
+          "screenshot": "pages/blank-16/desktop/sections/14-comp-mjsd7q1d.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "slug": "/blank-19-1-2",
+      "pageId": "blank-19-1-2",
+      "sheet": "pages/blank-19-1-2/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 7,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mlnxruc0-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-19-1-2/desktop/sections/01-comp-mlnxruc0-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mlnxruan3",
+          "bbox": {
+            "x": 0,
+            "y": 140,
+            "width": 1440,
+            "height": 173
+          },
+          "screenshot": "pages/blank-19-1-2/desktop/sections/02-comp-mlnxruan3.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mlnxruau5",
+          "bbox": {
+            "x": 0,
+            "y": 313,
+            "width": 1440,
+            "height": 199
+          },
+          "screenshot": "pages/blank-19-1-2/desktop/sections/03-comp-mlnxruau5.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 3,
+          "sectionId": "comp-mlnxrub1",
+          "bbox": {
+            "x": 0,
+            "y": 511,
+            "width": 1440,
+            "height": 753
+          },
+          "screenshot": "pages/blank-19-1-2/desktop/sections/04-comp-mlnxrub1.png",
+          "component": "legal-data",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 4,
+          "sectionId": "comp-mlnxrubi",
+          "bbox": {
+            "x": 0,
+            "y": 1264,
+            "width": 1440,
+            "height": 1929
+          },
+          "screenshot": "pages/blank-19-1-2/desktop/sections/05-comp-mlnxrubi.png",
+          "component": "messenger-cta",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 5,
+          "sectionId": "comp-mlnz0wfs",
+          "bbox": {
+            "x": 0,
+            "y": 3193,
+            "width": 1440,
+            "height": 678
+          },
+          "screenshot": "pages/blank-19-1-2/desktop/sections/06-comp-mlnz0wfs.png",
+          "component": "faq-tabs-accordion",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|relative->relative|3295->2695",
+            "h0-i0-b0-t0-g0|static->static|3311->2711",
+            "h0-i0-b0-t0-g0|static->static|3324->2724",
+            "h0-i0-b0-t0-g0|relative->relative|3544->2944",
+            "h0-i0-b0-t0-g0|static->static|3560->2960",
+            "h0-i0-b0-t0-g0|static->static|3573->2973",
+            "h0-i0-b0-t0-g0|relative->relative|3619->3019",
+            "h0-i0-b0-t0-g0|static->static|3635->3035",
+            "h0-i0-b0-t0-g0|static->static|3648->3048",
+            "h0-i0-b0-t0-g0|relative->relative|3694->3094",
+            "h0-i0-b0-t0-g0|static->static|3710->3110"
+          ]
+        },
+        {
+          "index": 6,
+          "sectionId": "comp-mlnz62nv",
+          "bbox": {
+            "x": 0,
+            "y": 3871,
+            "width": 1440,
+            "height": 182
+          },
+          "screenshot": "pages/blank-19-1-2/desktop/sections/07-comp-mlnz62nv.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "slug": "/blank-19",
+      "pageId": "blank-19",
+      "sheet": "pages/blank-19/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 5,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mjohdsbo-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-19/desktop/sections/01-comp-mjohdsbo-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-ml7qnfp2",
+          "bbox": {
+            "x": 0,
+            "y": 140,
+            "width": 1440,
+            "height": 173
+          },
+          "screenshot": "pages/blank-19/desktop/sections/02-comp-ml7qnfp2.png",
+          "component": "info-tabs",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mlkwba7x",
+          "bbox": {
+            "x": 0,
+            "y": 313,
+            "width": 1440,
+            "height": 1389
+          },
+          "screenshot": "pages/blank-19/desktop/sections/03-comp-mlkwba7x.png",
+          "component": "legal-data",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 3,
+          "sectionId": "comp-mlm6taen",
+          "bbox": {
+            "x": 0,
+            "y": 1701,
+            "width": 1440,
+            "height": 718
+          },
+          "screenshot": "pages/blank-19/desktop/sections/04-comp-mlm6taen.png",
+          "component": "faq-tabs-accordion",
+          "variant": "light",
+          "effects": [
+            "h0-i0-b0-t0-g0|relative->relative|1806->1206",
+            "h0-i0-b0-t0-g0|static->static|1822->1222",
+            "h0-i0-b0-t0-g0|static->static|1856->1256",
+            "h0-i0-b0-t0-g0|relative->relative|2119->1519",
+            "h0-i0-b0-t0-g0|static->static|2135->1535",
+            "h0-i0-b0-t0-g0|static->static|2148->1548",
+            "h0-i0-b0-t0-g0|relative->relative|2194->1594",
+            "h0-i0-b0-t0-g0|static->static|2210->1610",
+            "h0-i0-b0-t0-g0|static->static|2223->1623",
+            "h0-i0-b0-t0-g0|relative->relative|2269->1669",
+            "h0-i0-b0-t0-g0|static->static|2285->1685"
+          ]
+        },
+        {
+          "index": 4,
+          "sectionId": "comp-mlmii1i7",
+          "bbox": {
+            "x": 0,
+            "y": 2419,
+            "width": 1440,
+            "height": 454
+          },
+          "screenshot": "pages/blank-19/desktop/sections/05-comp-mlmii1i7.png",
+          "component": "messenger-cta",
+          "variant": "light",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "slug": "/blank-19-1",
+      "pageId": "blank-19-1",
+      "sheet": "pages/blank-19-1/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 5,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mlnn3hqx-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-19-1/desktop/sections/01-comp-mlnn3hqx-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mlnn3hp21",
+          "bbox": {
+            "x": 0,
+            "y": 140,
+            "width": 1440,
+            "height": 173
+          },
+          "screenshot": "pages/blank-19-1/desktop/sections/02-comp-mlnn3hp21.png",
+          "component": "info-tabs",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mlnn3hpb",
+          "bbox": {
+            "x": 0,
+            "y": 313,
+            "width": 1440,
+            "height": 184
+          },
+          "screenshot": "pages/blank-19-1/desktop/sections/03-comp-mlnn3hpb.png",
+          "component": "info-tabs",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 3,
+          "sectionId": "comp-mlnok1wt",
+          "bbox": {
+            "x": 0,
+            "y": 497,
+            "width": 1440,
+            "height": 744
+          },
+          "screenshot": "pages/blank-19-1/desktop/sections/04-comp-mlnok1wt.png",
+          "component": "legal-data",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 4,
+          "sectionId": "comp-mlnrkxb5",
+          "bbox": {
+            "x": 0,
+            "y": 1241,
+            "width": 1440,
+            "height": 731
+          },
+          "screenshot": "pages/blank-19-1/desktop/sections/05-comp-mlnrkxb5.png",
+          "component": "faq-tabs-accordion",
+          "variant": "light",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "slug": "/blank-20",
+      "pageId": "blank-20",
+      "sheet": "pages/blank-20/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 2,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mjsdar7b-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-20/desktop/sections/01-comp-mjsdar7b-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mjsdaqfn",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 164
+          },
+          "screenshot": "pages/blank-20/desktop/sections/02-comp-mjsdaqfn.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "slug": "/blank",
+      "pageId": "blank",
+      "sheet": "pages/blank/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 2,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mptimnc6-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank/desktop/sections/01-comp-mptimnc6-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mptimn9d3",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 583
+          },
+          "screenshot": "pages/blank/desktop/sections/02-comp-mptimn9d3.png",
+          "component": "new:unclassified-block",
+          "variant": "light",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "slug": "/blank-21",
+      "pageId": "blank-21",
+      "sheet": "pages/blank-21/sections.png",
+      "globalsRemoved": [
+        {
+          "index": 3,
+          "name": "global:footer"
+        }
+      ],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mkcaikhj-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-21/desktop/sections/01-comp-mkcaikhj-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mkcaijdi",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 164
+          },
+          "screenshot": "pages/blank-21/desktop/sections/02-comp-mkcaijdi.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mptjimrm",
+          "bbox": {
+            "x": 0,
+            "y": 269,
+            "width": 1440,
+            "height": 1196
+          },
+          "screenshot": "pages/blank-21/desktop/sections/03-comp-mptjimrm.png",
+          "component": "info-tabs",
+          "variant": "light",
+          "effects": []
+        }
+      ]
+    },
+    {
+      "slug": "/blank-11",
+      "pageId": "blank-11",
+      "sheet": "pages/blank-11/sections.png",
+      "globalsRemoved": [],
+      "sections": [
+        {
+          "index": 0,
+          "sectionId": "comp-mj8of019-pinned-layer",
+          "bbox": {
+            "x": 0,
+            "y": 30,
+            "width": 1440,
+            "height": 870
+          },
+          "screenshot": "pages/blank-11/desktop/sections/01-comp-mj8of019-pinned-layer.png",
+          "component": "hero-intro",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 1,
+          "sectionId": "comp-mjo4ycdc",
+          "bbox": {
+            "x": 0,
+            "y": 105,
+            "width": 1440,
+            "height": 173
+          },
+          "screenshot": "pages/blank-11/desktop/sections/02-comp-mjo4ycdc.png",
+          "component": "rich-text",
+          "variant": "light",
+          "effects": []
+        },
+        {
+          "index": 2,
+          "sectionId": "comp-mjbnfwns",
+          "bbox": {
+            "x": 0,
+            "y": 278,
+            "width": 1440,
+            "height": 552
+          },
+          "screenshot": "pages/blank-11/desktop/sections/03-comp-mjbnfwns.png",
+          "component": "legal-data",
+          "variant": "4-col, dark",
+          "effects": []
+        }
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "component": "rich-text",
+      "count": 43,
+      "pages": [
+        "/",
+        "/blank-11",
+        "/blank-12-1-2",
+        "/blank-13",
+        "/blank-16",
+        "/blank-19-1-2",
+        "/blank-20",
+        "/blank-21",
+        "/blank-23",
+        "/blank-3",
+        "/blank-6",
+        "/blank-9",
+        "/catalog/mobilă-pentru-dormitor/pat-z",
+        "/catalog/mobilier-tapițat/pat-veneția",
+        "/catalog/mobilier-tapițat/pat-veneția-1"
+      ],
+      "variants": [
+        "12-col, light",
+        "dark",
+        "light"
+      ],
+      "effects": [
+        "h0-i0-b0-t0-g0|relative->relative|1689->1089",
+        "h0-i0-b0-t0-g0|relative->relative|1888->1288",
+        "h0-i0-b0-t0-g0|trans:background-color, border-color, color, border-width|200|0|ease-in-out, ease-in-out, ease-in-out, ease-in-out",
+        "h0-i0-b0-t0-g0|trans:background-color|400|0|ease",
+        "h0-i0-b0-t0-g0|trans:transform|400|0|ease"
+      ]
+    },
+    {
+      "component": "hero-intro",
+      "count": 19,
+      "pages": [
+        "/blank",
+        "/blank-11",
+        "/blank-12-1-2",
+        "/blank-13",
+        "/blank-16",
+        "/blank-19",
+        "/blank-19-1",
+        "/blank-19-1-2",
+        "/blank-20",
+        "/blank-21",
+        "/blank-23",
+        "/blank-3",
+        "/blank-6",
+        "/blank-9",
+        "/catalog",
+        "/catalog/mobilă-pentru-dormitor",
+        "/catalog/mobilier-tapițat",
+        "/category/all-products"
+      ],
+      "variants": [
+        "light"
+      ],
+      "effects": []
+    },
+    {
+      "component": "project-gallery",
+      "count": 17,
+      "pages": [
+        "/",
+        "/blank-12-1-2",
+        "/blank-13",
+        "/blank-16",
+        "/blank-3",
+        "/blank-9",
+        "/catalog",
+        "/catalog/mobilă-pentru-dormitor",
+        "/catalog/mobilă-pentru-dormitor/pat-z",
+        "/catalog/mobilier-tapițat/pat-veneția",
+        "/catalog/mobilier-tapițat/pat-veneția-1",
+        "/category/all-products"
+      ],
+      "variants": [
+        "2-col, light",
+        "5-col, light",
+        "light"
+      ],
+      "effects": [
+        "h0-i0-b0-t0-g0|relative->relative|269->-331",
+        "h0-i0-b0-t0-g0|trans:all, visibility|300|0|ease-in-out, ease",
+        "h0-i0-b0-t0-g0|trans:all|1200|0|ease-out",
+        "h0-i0-b0-t0-g0|trans:all|200|0|ease",
+        "h0-i0-b0-t0-g0|trans:all|200|0|ease-in-out",
+        "h0-i0-b0-t0-g0|trans:all|300|0|cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        "h0-i0-b0-t0-g0|trans:background-color, border-color, color, border-width|200|0|ease-in-out, ease-in-out, ease-in-out, ease-in-out",
+        "h0-i0-b0-t0-g0|trans:background-color|400|0|ease",
+        "h0-i0-b0-t0-g0|trans:left, right|300|0|cubic-bezier(0.25, 0.46, 0.45, 0.94), cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        "h0-i0-b0-t0-g0|trans:opacity|400|0|ease",
+        "h0-i0-b0-t0-g0|trans:transform|2200|0|cubic-bezier(0.14, 0.4, 0.09, 0.99)",
+        "h0-i0-b0-t0-g0|trans:transform|400|0|ease"
+      ]
+    },
+    {
+      "component": "variant-price-cards",
+      "count": 13,
+      "pages": [
+        "/catalog/mobilă-pentru-dormitor/pat-z",
+        "/catalog/mobilier-tapițat/pat-veneția",
+        "/catalog/mobilier-tapițat/pat-veneția-1"
+      ],
+      "variants": [
+        "dark",
+        "light"
+      ],
+      "effects": [
+        "h0-i0-b0-t0-g0|trans:border-color, background-color|400|0|ease, ease",
+        "h0-i0-b0-t0-g0|trans:color|400|0|ease"
+      ]
+    },
+    {
+      "component": "new:unclassified-block",
+      "count": 11,
+      "pages": [
+        "/",
+        "/blank",
+        "/blank-13",
+        "/blank-16",
+        "/blank-9",
+        "/catalog/mobilă-pentru-dormitor/pat-z",
+        "/catalog/mobilier-tapițat/pat-veneția",
+        "/catalog/mobilier-tapițat/pat-veneția-1"
+      ],
+      "variants": [
+        "2-col, light",
+        "4-col, light",
+        "dark",
+        "light"
+      ],
+      "effects": [
+        "h0-i0-b0-t0-g0|trans:border-color, background-color|400|0|ease, ease",
+        "h0-i0-b0-t0-g0|trans:color|400|0|ease"
+      ]
+    },
+    {
+      "component": "video-block",
+      "count": 9,
+      "pages": [
+        "/",
+        "/blank-16",
+        "/blank-6",
+        "/blank-9",
+        "/catalog/mobilă-pentru-dormitor/pat-z",
+        "/catalog/mobilier-tapițat/pat-veneția",
+        "/catalog/mobilier-tapițat/pat-veneția-1"
+      ],
+      "variants": [
+        "2-col, light",
+        "3-col, light",
+        "dark",
+        "light"
+      ],
+      "effects": []
+    },
+    {
+      "component": "category-card",
+      "count": 8,
+      "pages": [
+        "/blank-9",
+        "/catalog/mobilă-pentru-dormitor/pat-z",
+        "/catalog/mobilier-tapițat/pat-veneția",
+        "/catalog/mobilier-tapițat/pat-veneția-1"
+      ],
+      "variants": [
+        "light"
+      ],
+      "effects": [
+        "h0-i0-b0-t0-g0|static->static|1002->402",
+        "h0-i0-b0-t0-g0|static->static|1014->414",
+        "h0-i0-b0-t0-g0|static->static|1074->474",
+        "h0-i0-b0-t0-g0|static->static|1086->486",
+        "h0-i0-b0-t0-g0|static->static|1147->547",
+        "h0-i0-b0-t0-g0|static->static|1159->559",
+        "h0-i0-b0-t0-g0|static->static|1219->619",
+        "h0-i0-b0-t0-g0|trans:opacity|200|0|ease"
+      ]
+    },
+    {
+      "component": "legal-data",
+      "count": 8,
+      "pages": [
+        "/blank-11",
+        "/blank-19",
+        "/blank-19-1",
+        "/blank-19-1-2",
+        "/blank-9",
+        "/catalog/mobilă-pentru-dormitor/pat-z",
+        "/catalog/mobilier-tapițat/pat-veneția",
+        "/catalog/mobilier-tapițat/pat-veneția-1"
+      ],
+      "variants": [
+        "4-col, dark",
+        "light"
+      ],
+      "effects": [
+        "h0-i0-b0-t0-g0|relative->relative|1066->466",
+        "h0-i0-b0-t0-g0|relative->relative|1139->539",
+        "h0-i0-b0-t0-g0|relative->relative|1211->611",
+        "h0-i0-b0-t0-g0|relative->relative|6012->5412",
+        "h0-i0-b0-t0-g0|relative->relative|6403->5803",
+        "h0-i0-b0-t0-g0|relative->relative|6601->6001",
+        "h0-i0-b0-t0-g0|relative->relative|994->394"
+      ]
+    },
+    {
+      "component": "faq-tabs-accordion",
+      "count": 7,
+      "pages": [
+        "/",
+        "/blank-19",
+        "/blank-19-1",
+        "/blank-19-1-2",
+        "/blank-6",
+        "/blank-9",
+        "/catalog/mobilier-tapițat"
+      ],
+      "variants": [
+        "light"
+      ],
+      "effects": [
+        "h0-i0-b0-t0-g0|relative->relative|1806->1206",
+        "h0-i0-b0-t0-g0|relative->relative|2119->1519",
+        "h0-i0-b0-t0-g0|relative->relative|2194->1594",
+        "h0-i0-b0-t0-g0|relative->relative|2269->1669",
+        "h0-i0-b0-t0-g0|relative->relative|269->-331",
+        "h0-i0-b0-t0-g0|relative->relative|3295->2695",
+        "h0-i0-b0-t0-g0|relative->relative|3544->2944",
+        "h0-i0-b0-t0-g0|relative->relative|3619->3019",
+        "h0-i0-b0-t0-g0|relative->relative|3694->3094",
+        "h0-i0-b0-t0-g0|static->static|1822->1222",
+        "h0-i0-b0-t0-g0|static->static|1856->1256",
+        "h0-i0-b0-t0-g0|static->static|2135->1535",
+        "h0-i0-b0-t0-g0|static->static|2148->1548",
+        "h0-i0-b0-t0-g0|static->static|2210->1610",
+        "h0-i0-b0-t0-g0|static->static|2223->1623",
+        "h0-i0-b0-t0-g0|static->static|2285->1685",
+        "h0-i0-b0-t0-g0|static->static|3311->2711",
+        "h0-i0-b0-t0-g0|static->static|3324->2724",
+        "h0-i0-b0-t0-g0|static->static|3560->2960",
+        "h0-i0-b0-t0-g0|static->static|3573->2973",
+        "h0-i0-b0-t0-g0|static->static|3635->3035",
+        "h0-i0-b0-t0-g0|static->static|3648->3048",
+        "h0-i0-b0-t0-g0|static->static|3710->3110",
+        "h0-i0-b0-t0-g0|trans:all, visibility|300|0|ease-in-out, ease"
+      ]
+    },
+    {
+      "component": "info-tabs",
+      "count": 7,
+      "pages": [
+        "/blank-19",
+        "/blank-19-1",
+        "/blank-21",
+        "/catalog/mobilă-pentru-dormitor/pat-z",
+        "/catalog/mobilier-tapițat/pat-veneția",
+        "/catalog/mobilier-tapițat/pat-veneția-1"
+      ],
+      "variants": [
+        "light"
+      ],
+      "effects": []
+    },
+    {
+      "component": "messenger-cta",
+      "count": 5,
+      "pages": [
+        "/blank-19",
+        "/blank-19-1-2",
+        "/catalog/mobilă-pentru-dormitor/pat-z",
+        "/catalog/mobilier-tapițat/pat-veneția",
+        "/catalog/mobilier-tapițat/pat-veneția-1"
+      ],
+      "variants": [
+        "light"
+      ],
+      "effects": []
+    },
+    {
+      "component": "page-title-breadcrumb",
+      "count": 3,
+      "pages": [
+        "/catalog",
+        "/catalog/mobilă-pentru-dormitor",
+        "/catalog/mobilier-tapițat"
+      ],
+      "variants": [
+        "light"
+      ],
+      "effects": []
+    },
+    {
+      "component": "product-hero",
+      "count": 3,
+      "pages": [
+        "/catalog/mobilă-pentru-dormitor/pat-z",
+        "/catalog/mobilier-tapițat/pat-veneția",
+        "/catalog/mobilier-tapițat/pat-veneția-1"
+      ],
+      "variants": [
+        "light"
+      ],
+      "effects": []
+    },
+    {
+      "component": "hero-slider",
+      "count": 1,
+      "pages": [
+        "/"
+      ],
+      "variants": [
+        "light"
+      ],
+      "effects": []
+    },
+    {
+      "component": "lead-form",
+      "count": 1,
+      "pages": [
+        "/blank-9"
+      ],
+      "variants": [
+        "12-col, dark"
+      ],
+      "effects": [
+        "h0-i0-b0-t0-g0|trans:background-color, border-color, border-width, border-radius|200|0|linear, linear, linear, linear",
+        "h0-i0-b0-t0-g0|trans:background-color, border-color, color, border-width|200|0|ease-in-out, ease-in-out, ease-in-out, ease-in-out",
+        "h0-i0-b0-t0-g0|trans:border-color, border-width, border-radius|200|0|linear, linear, linear",
+        "h0-i0-b0-t0-g0|trans:color|200|0|linear"
+      ]
+    },
+    {
+      "component": "text-media",
+      "count": 1,
+      "pages": [
+        "/blank-9"
+      ],
+      "variants": [
+        "light, image-right"
+      ],
+      "effects": []
+    }
+  ],
+  "manualCheck": [
+    {
+      "slug": "/",
+      "sectionIndex": 0,
+      "component": "hero-slider",
+      "reason": "Classified as hero-slider but no widget instance captured"
+    },
+    {
+      "slug": "/",
+      "sectionIndex": 5,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/",
+      "sectionIndex": 6,
+      "component": "faq-tabs-accordion",
+      "reason": "Classified as faq-tabs-accordion but no widget instance captured"
+    },
+    {
+      "slug": "/catalog",
+      "sectionIndex": 2,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/catalog/mobilier-tapițat",
+      "sectionIndex": 2,
+      "component": "faq-tabs-accordion",
+      "reason": "Classified as faq-tabs-accordion but no widget instance captured"
+    },
+    {
+      "slug": "/catalog/mobilă-pentru-dormitor",
+      "sectionIndex": 2,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/catalog/mobilier-tapițat/pat-veneția",
+      "sectionIndex": 3,
+      "component": "category-card",
+      "reason": "Visual/text hints indicate slider/gallery/tabs/accordion, but widgets[] is empty"
+    },
+    {
+      "slug": "/catalog/mobilier-tapițat/pat-veneția",
+      "sectionIndex": 6,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/catalog/mobilier-tapițat/pat-veneția",
+      "sectionIndex": 12,
+      "component": "info-tabs",
+      "reason": "Classified as info-tabs but no widget instance captured"
+    },
+    {
+      "slug": "/catalog/mobilier-tapițat/pat-veneția",
+      "sectionIndex": 16,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/catalog/mobilier-tapițat/pat-veneția-1",
+      "sectionIndex": 3,
+      "component": "category-card",
+      "reason": "Visual/text hints indicate slider/gallery/tabs/accordion, but widgets[] is empty"
+    },
+    {
+      "slug": "/catalog/mobilier-tapițat/pat-veneția-1",
+      "sectionIndex": 6,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/catalog/mobilier-tapițat/pat-veneția-1",
+      "sectionIndex": 12,
+      "component": "info-tabs",
+      "reason": "Classified as info-tabs but no widget instance captured"
+    },
+    {
+      "slug": "/catalog/mobilier-tapițat/pat-veneția-1",
+      "sectionIndex": 16,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/catalog/mobilă-pentru-dormitor/pat-z",
+      "sectionIndex": 3,
+      "component": "category-card",
+      "reason": "Visual/text hints indicate slider/gallery/tabs/accordion, but widgets[] is empty"
+    },
+    {
+      "slug": "/catalog/mobilă-pentru-dormitor/pat-z",
+      "sectionIndex": 6,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/catalog/mobilă-pentru-dormitor/pat-z",
+      "sectionIndex": 12,
+      "component": "info-tabs",
+      "reason": "Classified as info-tabs but no widget instance captured"
+    },
+    {
+      "slug": "/catalog/mobilă-pentru-dormitor/pat-z",
+      "sectionIndex": 16,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/category/all-products",
+      "sectionIndex": 1,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/blank-9",
+      "sectionIndex": 10,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/blank-9",
+      "sectionIndex": 12,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/blank-9",
+      "sectionIndex": 20,
+      "component": "faq-tabs-accordion",
+      "reason": "Classified as faq-tabs-accordion but no widget instance captured"
+    },
+    {
+      "slug": "/blank-9",
+      "sectionIndex": 21,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/blank-3",
+      "sectionIndex": 2,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/blank-6",
+      "sectionIndex": 1,
+      "component": "faq-tabs-accordion",
+      "reason": "Classified as faq-tabs-accordion but no widget instance captured"
+    },
+    {
+      "slug": "/blank-13",
+      "sectionIndex": 3,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/blank-12-1-2",
+      "sectionIndex": 2,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/blank-16",
+      "sectionIndex": 8,
+      "component": "project-gallery",
+      "reason": "Classified as project-gallery but no widget instance captured"
+    },
+    {
+      "slug": "/blank-19-1-2",
+      "sectionIndex": 5,
+      "component": "faq-tabs-accordion",
+      "reason": "Classified as faq-tabs-accordion but no widget instance captured"
+    },
+    {
+      "slug": "/blank-19",
+      "sectionIndex": 1,
+      "component": "info-tabs",
+      "reason": "Classified as info-tabs but no widget instance captured"
+    },
+    {
+      "slug": "/blank-19",
+      "sectionIndex": 3,
+      "component": "faq-tabs-accordion",
+      "reason": "Classified as faq-tabs-accordion but no widget instance captured"
+    },
+    {
+      "slug": "/blank-19-1",
+      "sectionIndex": 1,
+      "component": "info-tabs",
+      "reason": "Classified as info-tabs but no widget instance captured"
+    },
+    {
+      "slug": "/blank-19-1",
+      "sectionIndex": 2,
+      "component": "info-tabs",
+      "reason": "Classified as info-tabs but no widget instance captured"
+    },
+    {
+      "slug": "/blank-19-1",
+      "sectionIndex": 4,
+      "component": "faq-tabs-accordion",
+      "reason": "Classified as faq-tabs-accordion but no widget instance captured"
+    },
+    {
+      "slug": "/blank-21",
+      "sectionIndex": 2,
+      "component": "info-tabs",
+      "reason": "Classified as info-tabs but no widget instance captured"
+    }
+  ],
+  "assertions": {
+    "cropHashMismatchCount": 0,
+    "cropHashRepairCount": 0,
+    "cropHashRepairs": []
+  }
+}

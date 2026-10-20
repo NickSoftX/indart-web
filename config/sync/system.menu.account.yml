@@ -1,0 +1,10 @@
+uuid: c88425f1-6efb-4978-abb8-72f38edea527
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: M_Bh81osDyUQ4wV0GgU_NdBNqkzM87sLxjaCdFj9mnw
+id: account
+label: 'Meniu cont utilizator'
+description: 'Legături către contul utilizatorului activ'
+locked: true

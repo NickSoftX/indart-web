@@ -1,0 +1,9 @@
+uuid: 4c89f422-a7bf-400c-bbe5-2c5b35174b8d
+langcode: ro
+status: true
+dependencies: {  }
+id: ru
+label: Russian
+direction: ltr
+weight: 0
+locked: false

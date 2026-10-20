@@ -1,0 +1,15 @@
+global:
+  version: VERSION
+  css:
+    theme:
+      css/fonts.css: {}
+      css/tokens.css: {}
+      css/base.css: {}
+      components/site-header/site-header.css: {}
+      components/site-footer/site-footer.css: {}
+      components/messenger-buttons/messenger-buttons.css: {}
+  js:
+    components/site-header/site-header.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

@@ -1,0 +1,10 @@
+uuid: d152ca3b-7633-481e-b4a3-1a405bb53f55
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: BCM-vV1zzRaLHN18dqAR_CuGOj8AFJvTx7BKl_8Gcxc
+id: tools
+label: Instrumente
+description: 'Legături către unelte de utilizator, deseori adăugate de module'
+locked: true

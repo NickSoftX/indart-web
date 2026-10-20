@@ -1,0 +1,10 @@
+uuid: a7b9fead-7f14-415a-898f-e352600d215a
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: sapEi2YDGoI9yQIT_WgIV2vUdQ6DScH0V3fAyTadAL0
+id: admin
+label: Administrare
+description: 'Legături către sarcini administrative'
+locked: true

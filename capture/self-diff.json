@@ -1,0 +1,39 @@
+{
+  "page": "/",
+  "viewport": "mobile",
+  "target": "https://indart-site.ddev.site",
+  "comparableSections": 2,
+  "sectionCountBaseline": 8,
+  "sectionCountTarget": 2,
+  "masksApplied": 2,
+  "staticMaskSelectors": [
+    "[data-diff-mask=\"main\"]"
+  ],
+  "full": {
+    "baseline": "pages/home/mobile/full-noanim.png",
+    "target": "diff/home/mobile/target-full-noanim.png",
+    "diff": "diff/home/mobile/full-diff.png",
+    "mismatchPercent": 57.5827,
+    "mismatchedPixels": 1734598,
+    "width": 780,
+    "height": 3862
+  },
+  "sections": [
+    {
+      "index": 0,
+      "baseline": "pages/home/mobile/sections/01-comp-mj1sspbd3-pinned-layer.png",
+      "target": "diff/home/mobile/sections/01.png",
+      "diff": "diff/home/mobile/sections/01-diff.png",
+      "mismatchPercent": 37.2979,
+      "mismatchedPixels": 66071
+    },
+    {
+      "index": 1,
+      "baseline": "pages/home/mobile/sections/02-comp-mjb29m43.png",
+      "target": "diff/home/mobile/sections/02.png",
+      "diff": "diff/home/mobile/sections/02-diff.png",
+      "mismatchPercent": 80.6213,
+      "mismatchedPixels": 103866
+    }
+  ]
+}

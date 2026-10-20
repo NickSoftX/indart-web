@@ -1,0 +1,66 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--ff-base);
+  font-size: var(--fluid-body);
+  line-height: var(--lh-base);
+  color: var(--c-text);
+  background: var(--c-bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--c-link);
+  outline-offset: 2px;
+}
+
+.layout-container {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.indart-main {
+  min-height: 260px;
+  background: var(--c-bg);
+}
+
+.indart-shell-main {
+  min-height: 1400px;
+  background: var(--c-bg);
+}
+
+@media (min-width: 751px) {
+  .indart-shell-main {
+    min-height: 2100px;
+  }
+}
+
+@media (min-width: 1001px) {
+  .indart-shell-main {
+    min-height: 2500px;
+  }
+}
+
+.region-content {
+  min-height: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

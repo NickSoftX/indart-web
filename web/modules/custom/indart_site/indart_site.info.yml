@@ -1,0 +1,5 @@
+name: INDART Site
+type: module
+description: INDART site settings and utility routes for theme-driven header/footer rendering.
+package: INDART
+core_version_requirement: ^11

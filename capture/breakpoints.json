@@ -1,0 +1,51 @@
+{
+  "ranked": [
+    {
+      "value": 750,
+      "ruleCount": 389,
+      "sampleSelectors": [
+        "#cmvkb .cmvkb-container",
+        "#comp-mj1sspbf",
+        ".comp-mj1sspbf_r_comp-kbgajy18-container",
+        "#comp-mj1sspbf_r_comp-ml82ko3a",
+        "#comp-mj1sspbf_r_comp-mj5xubvq",
+        "#comp-mj1sspbf_r_comp-mjpx0d2x",
+        "#comp-mj1sspbf_r_comp-m2uq7kmt",
+        "#comp-mj1sspbf_r_comp-liu6tfrg"
+      ]
+    },
+    {
+      "value": 320,
+      "ruleCount": 361,
+      "sampleSelectors": [
+        "#cmvkb .cmvkb-container",
+        "#comp-mj1sspbf",
+        ".comp-mj1sspbf_r_comp-kbgajy18-container",
+        "#comp-mj1sspbf_r_comp-ml82ko3a",
+        "#comp-mj1sspbf_r_comp-mj5xubvq",
+        "#comp-mj1sspbf_r_comp-mjpx0d2x",
+        "#comp-mj1sspbf_r_comp-m2uq7kmt",
+        "#comp-mj1sspbf_r_comp-liu6tfrg"
+      ]
+    },
+    {
+      "value": 1000,
+      "ruleCount": 286,
+      "sampleSelectors": [
+        "#cmvkb .cmvkb-container",
+        "#comp-mj1sspbf",
+        "#comp-mj1sspbf_r_comp-mj5xubvq",
+        "#comp-mj1sspbf_r_comp-mjpx0d2x",
+        "#comp-mj1sspbf_r_comp-m2uq7kmt",
+        "#comp-mj1sspbf_r_comp-liu6tfrg",
+        "#comp-mj1sspbf_r_comp-mjbctl3s",
+        "#comp-mj1sspbf_r_comp-mpwp9krb"
+      ]
+    }
+  ],
+  "chosen": [
+    320,
+    750,
+    1000
+  ]
+}

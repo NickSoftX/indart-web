@@ -1,0 +1,20 @@
+uuid: a0640ea2-d3f8-4da6-ace4-1ff371b91cd8
+langcode: en
+status: false
+dependencies:
+  theme:
+    - indart
+_core:
+  default_config_hash: 6aOgWsNTXjqrDm98TXSAjP6qd2nCijD1xw45MrnbK-Y
+id: indart_page_title
+theme: indart
+region: header
+weight: -5
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Titlul paginii'
+  label_display: '0'
+  provider: core
+visibility: {  }

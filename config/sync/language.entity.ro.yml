@@ -1,0 +1,9 @@
+uuid: 3d029c94-2d96-498f-88bd-6f84e6e13113
+langcode: ro
+status: true
+dependencies: {  }
+id: ro
+label: Romanian
+direction: ltr
+weight: 0
+locked: false

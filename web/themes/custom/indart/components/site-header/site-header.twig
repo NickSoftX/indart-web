@@ -1,0 +1,23 @@
+<header class="indart-header" data-component="site-header">
+  <div class="indart-header__top">
+    <div class="indart-header__phones">
+      {% for phone in phones %}
+        <a class="indart-header__phone" href="tel:{{ phone|replace({' ': '', '-': ''}) }}">{{ phone }}</a>
+      {% endfor %}
+    </div>
+    <div class="indart-header__lang">
+      {{ language_switcher }}
+    </div>
+  </div>
+  <div class="indart-header__bar">
+    <a class="indart-header__brand" href="{{ home_url }}" aria-label="INDART home">
+      <img src="{{ logo_src }}" alt="INDART" loading="eager" />
+    </a>
+    <button class="indart-header__toggle" type="button" aria-expanded="false" aria-controls="indart-main-nav">
+      <span class="indart-header__toggle-label">Menu</span>
+    </button>
+    <nav id="indart-main-nav" class="indart-header__nav" aria-label="Primary">
+      {{ main_menu }}
+    </nav>
+  </div>
+</header>

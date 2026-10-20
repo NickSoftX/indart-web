@@ -1,0 +1,22 @@
+uuid: 8feb5c06-8547-4e27-9fad-77a84999ab25
+langcode: en
+status: false
+dependencies:
+  module:
+    - help
+  theme:
+    - indart
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: indart_help
+theme: indart
+region: header
+weight: 0
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Ajutor
+  label_display: '0'
+  provider: help
+visibility: {  }

@@ -1,0 +1,3 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/modules/sdc/src/metadata.schema.json
+name: Site Header
+description: Global INDART header with logo, contacts, main nav and language switcher.

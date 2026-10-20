@@ -1,0 +1,10 @@
+uuid: 1ff48495-6059-40d7-8e95-6146a3d13284
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: pQP5iQy4SdhAMVcjDUncCfkJmTofnHVtXrsMzx4k6Yk
+id: basic
+label: 'Bloc de bază'
+revision: false
+description: 'Un bloc de bază conține un titlu și un conținut.'
