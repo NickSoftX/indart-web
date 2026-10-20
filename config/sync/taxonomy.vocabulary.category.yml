@@ -1,0 +1,9 @@
+uuid: d06f119d-f6af-4314-8e87-bf74c9af3995
+langcode: ro
+status: true
+dependencies: {  }
+name: Category
+vid: category
+description: null
+weight: 0
+new_revision: false

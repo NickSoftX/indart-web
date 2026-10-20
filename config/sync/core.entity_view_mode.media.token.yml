@@ -1,0 +1,11 @@
+uuid: ca270d47-b33f-45cd-ad8b-1f34d1032058
+langcode: ro
+status: true
+dependencies:
+  module:
+    - media
+id: media.token
+label: Token
+description: null
+targetEntityType: media
+cache: true

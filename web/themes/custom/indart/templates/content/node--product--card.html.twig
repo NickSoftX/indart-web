@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Product card view mode mapped to SDC.
+ */
+#}
+{% set product_url = path('entity.node.canonical', {'node': node.id()}) %}
+{% set intro_text = node.field_intro.value|default('')|striptags|trim %}
+
+{{ include('indart:product-card', {
+  title: label,
+  kicker: node.field_kicker.value|default(''),
+  image: content.field_gallery|render,
+  intro: intro_text,
+  url: product_url,
+}) }}

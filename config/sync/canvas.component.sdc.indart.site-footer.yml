@@ -1,0 +1,18 @@
+uuid: 3dfcc1c0-d47d-4463-b7f2-78f19307bce7
+langcode: ro
+status: true
+dependencies:
+  theme:
+    - indart
+active_version: 8fe3be948e0194e1
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions: {  }
+    fallback_metadata:
+      slot_definitions: {  }
+label: 'Site Footer'
+id: sdc.indart.site-footer
+provider: indart
+source: sdc
+source_local_id: 'indart:site-footer'

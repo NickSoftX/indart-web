@@ -1,0 +1,45 @@
+uuid: 37b7282a-771e-4f2d-a53e-a2e5dcaecb7e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - canvas.component.sdc.indart.category-card
+    - canvas.component.sdc.indart.fabric-collection
+    - canvas.component.sdc.indart.info-tabs
+    - canvas.component.sdc.indart.interior-gallery
+    - canvas.component.sdc.indart.messenger-buttons
+    - canvas.component.sdc.indart.messenger-cta
+    - canvas.component.sdc.indart.product-card
+    - canvas.component.sdc.indart.product-hero
+    - canvas.component.sdc.indart.project-card
+    - canvas.component.sdc.indart.project-gallery
+    - canvas.component.sdc.indart.site-footer
+    - canvas.component.sdc.indart.site-header
+    - canvas.component.sdc.indart.spec-table
+    - canvas.component.sdc.indart.variant-price-cards
+    - canvas.component.sdc.indart.video-block
+    - canvas.component.sdc.navigation.message
+    - canvas.component.sdc.navigation.title
+    - canvas.component.sdc.olivero.teaser
+name: Altele
+configEntityTypeId: component
+weight: 0
+items:
+  - sdc.indart.category-card
+  - sdc.indart.fabric-collection
+  - sdc.indart.info-tabs
+  - sdc.indart.interior-gallery
+  - sdc.indart.messenger-buttons
+  - sdc.indart.messenger-cta
+  - sdc.indart.product-card
+  - sdc.indart.product-hero
+  - sdc.indart.project-card
+  - sdc.indart.project-gallery
+  - sdc.indart.site-footer
+  - sdc.indart.site-header
+  - sdc.indart.spec-table
+  - sdc.indart.variant-price-cards
+  - sdc.indart.video-block
+  - sdc.navigation.message
+  - sdc.navigation.title
+  - sdc.olivero.teaser

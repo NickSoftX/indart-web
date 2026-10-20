@@ -1,0 +1,8 @@
+uuid: f15a9acc-58de-41ec-aa27-ce642012bf3c
+langcode: ro
+status: true
+dependencies: {  }
+id: stats_counters
+label: 'Stats counters'
+revision: false
+description: null

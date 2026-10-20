@@ -1,0 +1,139 @@
+uuid: 5da0d857-e7b8-47fa-a91d-d46a600dfe98
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.card
+    - taxonomy.vocabulary.category
+  module:
+    - taxonomy
+    - user
+id: category_cards
+label: 'Category cards'
+module: taxonomy
+description: ''
+tag: indart
+base_table: taxonomy_term_field_data
+base_field: tid
+display:
+  default:
+    id: default
+    display_title: Default
+    display_plugin: default
+    position: 0
+    display_options:
+      title: 'Category cards'
+      fields: {  }
+      pager:
+        type: none
+        options:
+          offset: 0
+      exposed_form:
+        type: basic
+        options:
+          submit_button: Apply
+          reset_button: false
+          reset_button_label: Reset
+          exposed_sorts_label: 'Sort by'
+          sort_asc_label: Asc
+          sort_desc_label: Desc
+      access:
+        type: perm
+        options:
+          perm: 'access content'
+      cache:
+        type: tag
+        options: {  }
+      empty: {  }
+      sorts:
+        weight:
+          id: weight
+          table: taxonomy_term_field_data
+          field: weight
+          plugin_id: standard
+          order: ASC
+      arguments: {  }
+      filters:
+        vid:
+          id: vid
+          table: taxonomy_term_field_data
+          field: vid
+          plugin_id: bundle
+          operator: in
+          value:
+            category: category
+        langcode:
+          id: langcode
+          table: taxonomy_term_field_data
+          field: langcode
+          entity_type: taxonomy_term
+          entity_field: langcode
+          plugin_id: language
+          operator: in
+          value:
+            '***LANGUAGE_language_content***': '***LANGUAGE_language_content***'
+        parent_target_id:
+          id: parent_target_id
+          table: taxonomy_term__parent
+          field: parent_target_id
+          plugin_id: numeric
+          operator: '='
+          value: '0'
+      style:
+        type: default
+        options:
+          grouping: {  }
+          row_class: ''
+          default_row_class: true
+          uses_fields: false
+      row:
+        type: 'entity:taxonomy_term'
+        options:
+          view_mode: card
+      query:
+        type: views_query
+        options: {  }
+      relationships: {  }
+      header: {  }
+      footer: {  }
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - user.permissions
+      tags: {  }
+  block_catalog:
+    id: block_catalog
+    display_title: 'Catalog categories'
+    display_plugin: block
+    position: 2
+    display_options:
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - user.permissions
+      tags: {  }
+  block_home:
+    id: block_home
+    display_title: 'Home categories'
+    display_plugin: block
+    position: 1
+    display_options:
+      filters:
+        field_show_on_home_value:
+          id: field_show_on_home_value
+          table: taxonomy_term__field_show_on_home
+          field: field_show_on_home_value
+          plugin_id: boolean
+          operator: '='
+          value: '1'
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - user.permissions
+      tags: {  }

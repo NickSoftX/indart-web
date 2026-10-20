@@ -1,0 +1,22 @@
+uuid: 704ee76c-4f1c-403e-9487-4a746edef430
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.info_tabs
+    - field.storage.block_content.field_delivery
+  module:
+    - text
+id: block_content.info_tabs.field_delivery
+field_name: field_delivery
+entity_type: block_content
+bundle: info_tabs
+label: 'Delivery tab'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

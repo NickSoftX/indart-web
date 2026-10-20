@@ -1,0 +1,20 @@
+uuid: 5c60ebd3-1057-499a-bb08-f1f1049a0df2
+langcode: ro
+status: true
+dependencies:
+  module:
+    - media
+    - taxonomy
+id: taxonomy_term.field_card_image
+field_name: field_card_image
+entity_type: taxonomy_term
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

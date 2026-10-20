@@ -1,0 +1,19 @@
+uuid: 968cfd3e-defb-4590-888c-79009e0aaa1e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_properties
+    - taxonomy.vocabulary.fabric_collection
+id: taxonomy_term.fabric_collection.field_properties
+field_name: field_properties
+entity_type: taxonomy_term
+bundle: fabric_collection
+label: Properties
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

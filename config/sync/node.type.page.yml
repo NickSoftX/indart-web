@@ -1,0 +1,11 @@
+uuid: b6299394-6d04-49e1-884f-aedc14f583e6
+langcode: ro
+status: true
+dependencies: {  }
+name: 'Marketing page'
+type: page
+description: null
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

@@ -1,0 +1,23 @@
+uuid: fc9312b9-7193-4c97-b495-15f717f732ca
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.card
+    - field.field.node.basic_page.body
+    - node.type.basic_page
+  module:
+    - user
+id: node.basic_page.card
+targetEntityType: node
+bundle: basic_page
+mode: card
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  body: true
+  langcode: true

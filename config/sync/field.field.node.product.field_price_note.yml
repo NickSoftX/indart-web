@@ -1,0 +1,19 @@
+uuid: a5533bb4-d450-4f0e-a316-a5f9afa403cf
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_price_note
+    - node.type.product
+id: node.product.field_price_note
+field_name: field_price_note
+entity_type: node
+bundle: product
+label: 'Price note'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

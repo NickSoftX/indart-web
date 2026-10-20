@@ -1,0 +1,19 @@
+uuid: 6ca897ae-66d1-4e87-a29d-a133765ffb51
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.stats_counters
+    - field.storage.block_content.field_items
+id: block_content.stats_counters.field_items
+field_name: field_items
+entity_type: block_content
+bundle: stats_counters
+label: Items
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

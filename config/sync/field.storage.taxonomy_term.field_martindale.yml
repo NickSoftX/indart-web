@@ -1,0 +1,20 @@
+uuid: 942db203-6028-4252-b71c-eaae8f73088b
+langcode: ro
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomy_term.field_martindale
+field_name: field_martindale
+entity_type: taxonomy_term
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

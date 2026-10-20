@@ -1,0 +1,11 @@
+uuid: 284c95f6-421e-490f-aff4-43e4218e94ed
+langcode: ro
+status: true
+dependencies:
+  config:
+    - canvas.component.block.language_block.language_interface
+name: Sistem
+configEntityTypeId: component
+weight: 0
+items:
+  - block.language_block.language_interface

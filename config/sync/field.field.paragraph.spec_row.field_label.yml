@@ -1,0 +1,19 @@
+uuid: 33e6712d-d21b-4d07-a0e5-6bec2e974e63
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_label
+    - paragraphs.paragraphs_type.spec_row
+id: paragraph.spec_row.field_label
+field_name: field_label
+entity_type: paragraph
+bundle: spec_row
+label: Label
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

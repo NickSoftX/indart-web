@@ -1,0 +1,27 @@
+uuid: 63175790-05ab-4f1f-a579-d75bd5b84d6c
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.faq.field_answer
+    - field.field.node.faq.field_faq_group
+    - field.field.node.faq.field_weight
+    - node.type.faq
+  module:
+    - user
+id: node.faq.teaser
+targetEntityType: node
+bundle: faq
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_answer: true
+  field_faq_group: true
+  field_weight: true
+  langcode: true

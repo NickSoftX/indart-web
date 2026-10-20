@@ -1,0 +1,20 @@
+uuid: fe4b1803-321d-4870-8d0b-2dbd000b9d59
+langcode: ro
+status: true
+dependencies:
+  module:
+    - media
+    - taxonomy
+id: taxonomy_term.field_swatches
+field_name: field_swatches
+entity_type: taxonomy_term
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

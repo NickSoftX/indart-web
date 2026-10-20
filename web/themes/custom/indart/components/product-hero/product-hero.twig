@@ -1,0 +1,12 @@
+<section class="indart-product-hero">
+  {% if kicker %}
+    <div class="indart-product-hero__kicker">{{ kicker }}</div>
+  {% endif %}
+  <h1 class="indart-product-hero__title">{{ title }}</h1>
+  {% if intro %}
+    <div class="indart-product-hero__intro">{{ intro }}</div>
+  {% endif %}
+  {% if gallery %}
+    <div class="indart-product-hero__gallery">{{ gallery }}</div>
+  {% endif %}
+</section>

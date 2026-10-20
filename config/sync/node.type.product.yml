@@ -1,0 +1,11 @@
+uuid: bbcec0bd-b830-4bde-a6e3-e32eb062bb01
+langcode: ro
+status: true
+dependencies: {  }
+name: Product
+type: product
+description: null
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

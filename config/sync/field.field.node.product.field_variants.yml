@@ -1,0 +1,26 @@
+uuid: eeb1847f-d61b-4cac-9138-d3a09bfcaa8f
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_variants
+    - node.type.product
+    - paragraphs.paragraphs_type.product_variant
+  module:
+    - entity_reference_revisions
+id: node.product.field_variants
+field_name: field_variants
+entity_type: node
+bundle: product
+label: Variants
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      product_variant: product_variant
+field_type: entity_reference_revisions

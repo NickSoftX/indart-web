@@ -1,0 +1,33 @@
+uuid: be36d024-e2a0-4263-8dc1-d8701789e41f
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.card
+    - field.field.taxonomy_term.category.field_card_image
+    - field.field.taxonomy_term.category.field_card_subtitle
+    - field.field.taxonomy_term.category.field_card_tagline
+    - field.field.taxonomy_term.category.field_intro
+    - field.field.taxonomy_term.category.field_show_on_home
+    - taxonomy.vocabulary.category
+  module:
+    - text
+id: taxonomy_term.category.card
+targetEntityType: taxonomy_term
+bundle: category
+mode: card
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_card_image: true
+  field_card_subtitle: true
+  field_card_tagline: true
+  field_intro: true
+  field_show_on_home: true
+  langcode: true

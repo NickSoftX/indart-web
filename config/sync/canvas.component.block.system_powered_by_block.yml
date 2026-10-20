@@ -1,0 +1,22 @@
+uuid: 94033810-bf96-46e1-81a7-6cd1e933a4f2
+langcode: ro
+status: true
+dependencies:
+  module:
+    - system
+active_version: c5f11c833a11a6ad
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: system_powered_by_block
+        label: 'Construit pe Drupal'
+        label_display: '0'
+        provider: system
+    fallback_metadata:
+      slot_definitions: null
+label: 'Construit pe Drupal'
+id: block.system_powered_by_block
+provider: system
+source: block
+source_local_id: system_powered_by_block

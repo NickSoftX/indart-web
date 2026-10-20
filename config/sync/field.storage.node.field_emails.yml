@@ -1,0 +1,18 @@
+uuid: 99e8a0ca-deff-46df-a910-eecb16f67e97
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_emails
+field_name: field_emails
+entity_type: node
+type: email
+settings: {  }
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

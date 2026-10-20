@@ -1,0 +1,21 @@
+uuid: 523cf071-5b19-4701-95a6-fc595d071375
+langcode: ro
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomy_term.field_properties
+field_name: field_properties
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

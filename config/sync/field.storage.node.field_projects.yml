@@ -1,0 +1,19 @@
+uuid: b8e5040a-9bdf-4ac9-83af-e4a3bd8b1646
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_projects
+field_name: field_projects
+entity_type: node
+type: entity_reference
+settings:
+  target_type: node
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

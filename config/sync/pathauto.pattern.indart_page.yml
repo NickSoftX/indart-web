@@ -1,0 +1,24 @@
+uuid: e6af66af-100c-4f35-a170-312979ce0619
+langcode: ro
+status: true
+dependencies:
+  config:
+    - node.type.page
+  module:
+    - node
+id: indart_page
+label: 'Page aliases'
+type: 'canonical_entities:node'
+pattern: '/[node:title]'
+selection_criteria:
+  a0b60d58-e4e1-459d-8c60-39127033403d:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      page: page
+    uuid: 1425c2ec-da0b-4a41-97c4-7461538ffd62
+selection_logic: and
+weight: 0
+relationships: {  }

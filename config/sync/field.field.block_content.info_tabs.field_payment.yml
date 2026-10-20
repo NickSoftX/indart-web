@@ -1,0 +1,22 @@
+uuid: da2da1c9-45cb-4326-a8c9-fd9567f955d2
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.info_tabs
+    - field.storage.block_content.field_payment
+  module:
+    - text
+id: block_content.info_tabs.field_payment
+field_name: field_payment
+entity_type: block_content
+bundle: info_tabs
+label: 'Payment tab'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

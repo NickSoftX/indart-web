@@ -1,0 +1,26 @@
+uuid: 8844fb7e-2aa2-4184-9f7c-7fad450f1b76
+langcode: ro
+status: true
+dependencies:
+  config:
+    - views.view.category_cards
+  module:
+    - views
+active_version: 7bdd3b8a5c537f8f
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:category_cards-block_home'
+        label: 'Category cards: Home categories'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Category cards: Home categories'
+id: block.views_block.category_cards-block_home
+provider: views
+source: block
+source_local_id: 'views_block:category_cards-block_home'

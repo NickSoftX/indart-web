@@ -1,0 +1,56 @@
+uuid: b6864794-013f-46cc-9d70-1d30563e181a
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.info_tabs
+    - field.field.block_content.info_tabs.field_assembly
+    - field.field.block_content.info_tabs.field_delivery
+    - field.field.block_content.info_tabs.field_payment
+  module:
+    - text
+id: block_content.info_tabs.default
+targetEntityType: block_content
+bundle: info_tabs
+mode: default
+content:
+  field_assembly:
+    type: text_textarea
+    weight: -17
+    region: content
+    settings:
+      rows: 6
+      placeholder: ''
+    third_party_settings: {  }
+  field_delivery:
+    type: text_textarea
+    weight: -18
+    region: content
+    settings:
+      rows: 6
+      placeholder: ''
+    third_party_settings: {  }
+  field_payment:
+    type: text_textarea
+    weight: -19
+    region: content
+    settings:
+      rows: 6
+      placeholder: ''
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: -20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+hidden: {  }

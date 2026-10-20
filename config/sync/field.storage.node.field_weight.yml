@@ -1,0 +1,20 @@
+uuid: a34ca8e1-8906-48e6-a996-167b2a03eaa6
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_weight
+field_name: field_weight
+entity_type: node
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

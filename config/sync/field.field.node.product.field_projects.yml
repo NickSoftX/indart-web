@@ -1,0 +1,24 @@
+uuid: c9f3a79c-e3c0-4a64-a4b5-8cb3f56d7423
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_projects
+    - node.type.product
+    - node.type.project
+id: node.product.field_projects
+field_name: field_projects
+entity_type: node
+bundle: product
+label: Projects
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      project: project
+field_type: entity_reference

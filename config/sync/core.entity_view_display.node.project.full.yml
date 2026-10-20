@@ -1,0 +1,29 @@
+uuid: 36e6c7fc-4f82-436a-9ad0-b5ae6315f8f0
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - field.field.node.project.field_category
+    - field.field.node.project.field_description
+    - field.field.node.project.field_images
+    - field.field.node.project.field_video
+    - node.type.project
+  module:
+    - user
+id: node.project.full
+targetEntityType: node
+bundle: project
+mode: full
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_category: true
+  field_description: true
+  field_images: true
+  field_video: true
+  langcode: true

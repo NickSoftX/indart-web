@@ -1,0 +1,10 @@
+uuid: d55e8a81-52c1-4400-b074-f5c5a5ebe61c
+langcode: ro
+status: true
+dependencies: {  }
+id: product_variant
+label: 'Product variant'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

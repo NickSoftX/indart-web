@@ -1,0 +1,19 @@
+uuid: a525b02f-6fdb-431f-abb2-613524deb30c
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+    - text
+id: node.field_answer
+field_name: field_answer
+entity_type: node
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,23 @@
+uuid: b0419068-a04c-49e7-94d7-be998b3b4a0a
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_martindale
+    - taxonomy.vocabulary.fabric_collection
+id: taxonomy_term.fabric_collection.field_martindale
+field_name: field_martindale
+entity_type: taxonomy_term
+bundle: fabric_collection
+label: Martindale
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

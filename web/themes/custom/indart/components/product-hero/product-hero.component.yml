@@ -1,0 +1,4 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Product Hero
+status: stable
+description: Product hero section with title, intro and lead gallery image.

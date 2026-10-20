@@ -1,0 +1,16 @@
+{#
+/**
+ * @file
+ * Fallback suggestion for category card view mode mapping to SDC.
+ */
+#}
+{% set category_url = path('entity.taxonomy_term.canonical', {'taxonomy_term': term.id()}) %}
+
+{{ include('indart:category-card', {
+  title: name,
+  subtitle: term.field_card_subtitle.value|default(''),
+  tagline: term.field_card_tagline.value|default(''),
+  image: content.field_card_image|render,
+  url: category_url,
+  cta: 'Vezi catalogul'|t,
+}) }}

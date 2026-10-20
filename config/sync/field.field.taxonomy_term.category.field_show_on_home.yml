@@ -1,0 +1,21 @@
+uuid: 85c87566-2954-430c-a168-57cecafd147e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_show_on_home
+    - taxonomy.vocabulary.category
+id: taxonomy_term.category.field_show_on_home
+field_name: field_show_on_home
+entity_type: taxonomy_term
+bundle: category
+label: 'Show on home'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Pornit
+  off_label: Oprit
+field_type: boolean

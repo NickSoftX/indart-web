@@ -1,0 +1,19 @@
+uuid: 5533829c-31b6-4b2c-a9fd-9bba7aaa3bfd
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_erp_item_code
+    - paragraphs.paragraphs_type.product_variant
+id: paragraph.product_variant.field_erp_item_code
+field_name: field_erp_item_code
+entity_type: paragraph
+bundle: product_variant
+label: 'ERP item code'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

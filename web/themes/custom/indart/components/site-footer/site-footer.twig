@@ -21,6 +21,9 @@
       {% elseif contact_address %}
         <span>{{ contact_address }}</span>
       {% endif %}
+      {% if legal_data %}
+        <div class="indart-footer__legal">{{ legal_data }}</div>
+      {% endif %}
       {% if social_links is not empty %}
         <div class="indart-footer__social">
           {% for item in social_links %}

@@ -1,0 +1,22 @@
+uuid: d6309d73-7a90-43f2-b5be-b494df02d2bc
+langcode: ro
+status: true
+dependencies:
+  module:
+    - system
+active_version: 80d38f4ad1d67ce7
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: system_messages_block
+        label: Mesaje
+        label_display: '0'
+        provider: system
+    fallback_metadata:
+      slot_definitions: null
+label: Mesaje
+id: block.system_messages_block
+provider: system
+source: block
+source_local_id: system_messages_block

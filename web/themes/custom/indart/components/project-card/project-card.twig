@@ -1,0 +1,11 @@
+<article class="indart-project-card">
+  <a class="indart-project-card__link" href="{{ url }}">
+    {% if image %}
+      <div class="indart-project-card__image">{{ image }}</div>
+    {% endif %}
+    <h3 class="indart-project-card__title">{{ title }}</h3>
+    {% if description %}
+      <p class="indart-project-card__description">{{ description }}</p>
+    {% endif %}
+  </a>
+</article>

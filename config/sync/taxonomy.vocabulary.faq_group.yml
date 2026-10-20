@@ -1,0 +1,9 @@
+uuid: d6e207eb-825f-4755-8bac-2548f203eb5f
+langcode: ro
+status: true
+dependencies: {  }
+name: 'FAQ group'
+vid: faq_group
+description: null
+weight: 0
+new_revision: false

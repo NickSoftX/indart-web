@@ -1,0 +1,26 @@
+uuid: 099380f0-e0ac-4e04-a514-c65c7d9f96cb
+langcode: ro
+status: true
+dependencies:
+  config:
+    - views.view.category_products
+  module:
+    - views
+active_version: 11de0aa9f2d05f6d
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:category_products-block_by_category'
+        label: 'Category products: By category'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Category products: By category'
+id: block.views_block.category_products-block_by_category
+provider: views
+source: block
+source_local_id: 'views_block:category_products-block_by_category'

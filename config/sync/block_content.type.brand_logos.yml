@@ -1,0 +1,8 @@
+uuid: 2576c429-067d-4863-acda-4e9938e90856
+langcode: ro
+status: true
+dependencies: {  }
+id: brand_logos
+label: 'Brand logos'
+revision: false
+description: null

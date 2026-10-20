@@ -1,0 +1,43 @@
+uuid: 77d9c39c-5bb9-4250-9230-0a814accf016
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.teaser
+    - field.field.node.product.field_category
+    - field.field.node.product.field_fabric_collections
+    - field.field.node.product.field_gallery
+    - field.field.node.product.field_interior_gallery
+    - field.field.node.product.field_intro
+    - field.field.node.product.field_kicker
+    - field.field.node.product.field_price_note
+    - field.field.node.product.field_projects
+    - field.field.node.product.field_specs
+    - field.field.node.product.field_variants
+    - field.field.node.product.field_video
+    - node.type.product
+  module:
+    - user
+id: node.product.teaser
+targetEntityType: node
+bundle: product
+mode: teaser
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_category: true
+  field_fabric_collections: true
+  field_gallery: true
+  field_interior_gallery: true
+  field_intro: true
+  field_kicker: true
+  field_price_note: true
+  field_projects: true
+  field_specs: true
+  field_variants: true
+  field_video: true
+  langcode: true

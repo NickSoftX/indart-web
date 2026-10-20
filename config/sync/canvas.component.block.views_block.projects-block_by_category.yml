@@ -1,0 +1,26 @@
+uuid: 050414fd-d9f7-4b17-ac16-6d515b4c15de
+langcode: ro
+status: true
+dependencies:
+  config:
+    - views.view.projects
+  module:
+    - views
+active_version: 2475aa0d14c505c6
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:projects-block_by_category'
+        label: 'Projects: By category'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Projects: By category'
+id: block.views_block.projects-block_by_category
+provider: views
+source: block
+source_local_id: 'views_block:projects-block_by_category'

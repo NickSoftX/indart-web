@@ -1,0 +1,16 @@
+uuid: 2962f5dd-889e-4b1e-be19-beffa17b6ec0
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.info_tabs
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: block_content.info_tabs
+target_entity_type_id: block_content
+target_bundle: info_tabs
+default_langcode: site_default
+language_alterable: true

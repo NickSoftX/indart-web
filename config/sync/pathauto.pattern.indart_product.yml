@@ -1,0 +1,24 @@
+uuid: 88eae0bc-9e56-4731-99e7-d72286aa6625
+langcode: ro
+status: true
+dependencies:
+  config:
+    - node.type.product
+  module:
+    - node
+id: indart_product
+label: 'Product aliases'
+type: 'canonical_entities:node'
+pattern: '/catalog/[node:field_category:entity:name]/[node:title]'
+selection_criteria:
+  c4c258b8-8e03-44c1-aa0a-98719a6101ee:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      product: product
+    uuid: a36128ff-4ab8-4f7d-ba5c-2cc971b6a1b8
+selection_logic: and
+weight: -10
+relationships: {  }

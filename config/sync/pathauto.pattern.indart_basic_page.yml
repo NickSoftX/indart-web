@@ -1,0 +1,24 @@
+uuid: b22d7468-d606-41f6-8c08-c0d0046ff27d
+langcode: ro
+status: true
+dependencies:
+  config:
+    - node.type.basic_page
+  module:
+    - node
+id: indart_basic_page
+label: 'Basic page aliases'
+type: 'canonical_entities:node'
+pattern: '/[node:title]'
+selection_criteria:
+  59a98437-3d95-4aed-8748-ab364d559d4e:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      basic_page: basic_page
+    uuid: dbb11709-246d-4ec2-bee9-9216836b000a
+selection_logic: and
+weight: 1
+relationships: {  }

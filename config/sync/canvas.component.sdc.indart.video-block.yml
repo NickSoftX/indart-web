@@ -1,0 +1,18 @@
+uuid: b3fd4882-b351-4c7c-b9c5-dc6f49f5a13e
+langcode: ro
+status: true
+dependencies:
+  theme:
+    - indart
+active_version: 8fe3be948e0194e1
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions: {  }
+    fallback_metadata:
+      slot_definitions: {  }
+label: 'Video Block'
+id: sdc.indart.video-block
+provider: indart
+source: sdc
+source_local_id: 'indart:video-block'

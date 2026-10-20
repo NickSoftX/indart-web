@@ -1,0 +1,27 @@
+uuid: 37beb760-59a2-441e-8446-f2f826595fec
+langcode: ro
+status: false
+dependencies:
+  config:
+    - system.menu.indart_footer_3
+  module:
+    - system
+active_version: 3ea55fe4769e389a
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'system_menu_block:indart_footer_3'
+        label: 'INDART Footer Column 3'
+        label_display: '0'
+        provider: system
+        level: 1
+        depth: null
+        expand_all_items: false
+    fallback_metadata:
+      slot_definitions: null
+label: 'INDART Footer Column 3'
+id: block.system_menu_block.indart_footer_3
+provider: system
+source: block
+source_local_id: 'system_menu_block:indart_footer_3'

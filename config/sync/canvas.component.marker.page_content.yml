@@ -1,0 +1,17 @@
+uuid: 59759b96-c205-4d00-9ce9-ec0f042afc02
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: CFoQldhFeh-h4E2rOcfB4xmHBjWqCkxbwqND3zpUnH0
+active_version: 3b12c0b99a6caecc
+versioned_properties:
+  active:
+    settings: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Conținutul paginii'
+id: marker.page_content
+provider: canvas
+source: marker
+source_local_id: page_content

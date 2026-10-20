@@ -1,0 +1,26 @@
+uuid: cd04f060-cde8-4bce-9794-d724ec3f3d3e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - views.view.faq
+  module:
+    - views
+active_version: 68c6522f7c717b07
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:faq-block_grouped'
+        label: 'FAQ: Grouped FAQ'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'FAQ: Grouped FAQ'
+id: block.views_block.faq-block_grouped
+provider: views
+source: block
+source_local_id: 'views_block:faq-block_grouped'

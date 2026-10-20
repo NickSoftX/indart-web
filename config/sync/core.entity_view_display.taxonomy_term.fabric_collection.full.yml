@@ -1,0 +1,33 @@
+uuid: 62d8d061-a797-4938-ba0c-c15e0dacd72a
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - field.field.taxonomy_term.fabric_collection.field_colors_count
+    - field.field.taxonomy_term.fabric_collection.field_fabric_type
+    - field.field.taxonomy_term.fabric_collection.field_martindale
+    - field.field.taxonomy_term.fabric_collection.field_properties
+    - field.field.taxonomy_term.fabric_collection.field_swatches
+    - taxonomy.vocabulary.fabric_collection
+  module:
+    - text
+id: taxonomy_term.fabric_collection.full
+targetEntityType: taxonomy_term
+bundle: fabric_collection
+mode: full
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_colors_count: true
+  field_fabric_type: true
+  field_martindale: true
+  field_properties: true
+  field_swatches: true
+  langcode: true

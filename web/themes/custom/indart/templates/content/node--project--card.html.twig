@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Project card view mode mapped to SDC.
+ */
+#}
+{% set project_url = path('entity.node.canonical', {'node': node.id()}) %}
+{% set description = node.field_description.value|default('')|striptags|trim %}
+
+{{ include('indart:project-card', {
+  title: label,
+  image: content.field_images|render,
+  description: description,
+  url: project_url,
+}) }}

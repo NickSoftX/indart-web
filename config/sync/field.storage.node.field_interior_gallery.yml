@@ -1,0 +1,20 @@
+uuid: ce2a11bf-0cc1-47f9-8375-fad66dfea2f7
+langcode: ro
+status: true
+dependencies:
+  module:
+    - media
+    - node
+id: node.field_interior_gallery
+field_name: field_interior_gallery
+entity_type: node
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,8 @@
+uuid: c34a3c0e-b6d4-4348-ba7d-4cddbff324e1
+langcode: ro
+status: true
+dependencies: {  }
+id: cta_banner
+label: 'CTA banner'
+revision: false
+description: null

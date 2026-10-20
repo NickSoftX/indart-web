@@ -1,0 +1,16 @@
+uuid: cd80f29c-a2cf-4c6d-a67c-0c1780a56d7b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - node.type.showroom
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: node.showroom
+target_entity_type_id: node
+target_bundle: showroom
+default_langcode: site_default
+language_alterable: true

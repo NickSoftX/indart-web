@@ -1,0 +1,24 @@
+uuid: a2797706-f3b2-4400-b5a2-cd1d6deefb86
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.product_variant.field_dimensions
+    - field.field.paragraph.product_variant.field_erp_item_code
+    - field.field.paragraph.product_variant.field_image
+    - field.field.paragraph.product_variant.field_name
+    - field.field.paragraph.product_variant.field_old_price
+    - field.field.paragraph.product_variant.field_price
+    - paragraphs.paragraphs_type.product_variant
+id: paragraph.product_variant.default
+targetEntityType: paragraph
+bundle: product_variant
+mode: default
+content: {  }
+hidden:
+  field_dimensions: true
+  field_erp_item_code: true
+  field_image: true
+  field_name: true
+  field_old_price: true
+  field_price: true

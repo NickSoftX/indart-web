@@ -1,0 +1,16 @@
+<article class="indart-product-card">
+  <a class="indart-product-card__link" href="{{ url }}">
+    {% if image %}
+      <div class="indart-product-card__image">{{ image }}</div>
+    {% endif %}
+    <div class="indart-product-card__body">
+      {% if kicker %}
+        <div class="indart-product-card__kicker">{{ kicker }}</div>
+      {% endif %}
+      <h3 class="indart-product-card__title">{{ title }}</h3>
+      {% if intro %}
+        <p class="indart-product-card__intro">{{ intro }}</p>
+      {% endif %}
+    </div>
+  </a>
+</article>

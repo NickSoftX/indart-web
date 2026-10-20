@@ -30,4 +30,17 @@ final class ShellController extends ControllerBase {
     ];
   }
 
+  /**
+   * Build catalog page from the category cards View.
+   */
+  public function catalog(): array {
+    if (function_exists("views_embed_view")) {
+      $build = views_embed_view("category_cards", "block_catalog");
+      if (is_array($build)) {
+        return $build;
+      }
+    }
+    return $this->shell();
+  }
+
 }

@@ -1,0 +1,16 @@
+uuid: 7c10f15c-6456-4001-8d49-4e2b591a604c
+langcode: ro
+status: true
+dependencies:
+  config:
+    - node.type.project
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: node.project
+target_entity_type_id: node
+target_bundle: project
+default_langcode: site_default
+language_alterable: true

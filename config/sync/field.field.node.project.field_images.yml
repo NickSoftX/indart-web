@@ -1,0 +1,24 @@
+uuid: a7e7ff9c-a70a-4af0-a9af-025cb5d0829c
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_images
+    - media.type.image
+    - node.type.project
+id: node.project.field_images
+field_name: field_images
+entity_type: node
+bundle: project
+label: Images
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

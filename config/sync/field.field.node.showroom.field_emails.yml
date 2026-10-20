@@ -1,0 +1,19 @@
+uuid: 140e500f-eb13-49ad-8b7b-84f3a4b8ea00
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_emails
+    - node.type.showroom
+id: node.showroom.field_emails
+field_name: field_emails
+entity_type: node
+bundle: showroom
+label: Emails
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

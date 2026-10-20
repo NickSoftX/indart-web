@@ -1,0 +1,33 @@
+uuid: 8427fb6d-273f-4920-80df-803fbe78ffa9
+langcode: ro
+status: true
+dependencies:
+  module:
+    - options
+    - taxonomy
+id: taxonomy_term.field_fabric_type
+field_name: field_fabric_type
+entity_type: taxonomy_term
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: velur
+      label: velur
+    -
+      value: jacquard
+      label: jacquard
+    -
+      value: boucle
+      label: boucle
+    -
+      value: chenille
+      label: chenille
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

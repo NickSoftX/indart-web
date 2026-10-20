@@ -1,0 +1,21 @@
+uuid: 3f46e39f-9804-4571-9d98-b9a8971c6e6d
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_phones
+    - node.type.showroom
+  module:
+    - telephone
+id: node.showroom.field_phones
+field_name: field_phones
+entity_type: node
+bundle: showroom
+label: Phones
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: telephone

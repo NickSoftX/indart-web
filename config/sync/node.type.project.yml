@@ -1,0 +1,11 @@
+uuid: cefb21d5-968a-43b9-b159-3d652f7415e9
+langcode: ro
+status: true
+dependencies: {  }
+name: Project
+type: project
+description: null
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

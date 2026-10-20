@@ -1,0 +1,27 @@
+uuid: 11d7c8c0-7d85-46dd-a542-f87a0e5b0662
+langcode: ro
+status: false
+dependencies:
+  config:
+    - system.menu.account
+  module:
+    - system
+active_version: 19be6b0a18355b05
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'system_menu_block:account'
+        label: 'Meniu cont utilizator'
+        label_display: '0'
+        provider: system
+        level: 1
+        depth: null
+        expand_all_items: false
+    fallback_metadata:
+      slot_definitions: null
+label: 'Meniu cont utilizator'
+id: block.system_menu_block.account
+provider: system
+source: block
+source_local_id: 'system_menu_block:account'

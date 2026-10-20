@@ -1,0 +1,19 @@
+uuid: a490f7d0-74a8-466b-853d-f6bd569d6622
+langcode: ro
+status: true
+dependencies:
+  module:
+    - block_content
+    - text
+id: block_content.field_payment
+field_name: field_payment
+entity_type: block_content
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,22 @@
+uuid: 2384aa3b-db40-45ba-afae-871284179799
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.cta_banner
+    - field.storage.block_content.field_text
+  module:
+    - text
+id: block_content.cta_banner.field_text
+field_name: field_text
+entity_type: block_content
+bundle: cta_banner
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

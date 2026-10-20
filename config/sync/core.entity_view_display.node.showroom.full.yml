@@ -1,0 +1,33 @@
+uuid: c30e5bed-caa5-4e0a-b684-cd7a765f44fa
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - field.field.node.showroom.field_address
+    - field.field.node.showroom.field_emails
+    - field.field.node.showroom.field_geo
+    - field.field.node.showroom.field_hours
+    - field.field.node.showroom.field_phones
+    - field.field.node.showroom.field_weight
+    - node.type.showroom
+  module:
+    - user
+id: node.showroom.full
+targetEntityType: node
+bundle: showroom
+mode: full
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_address: true
+  field_emails: true
+  field_geo: true
+  field_hours: true
+  field_phones: true
+  field_weight: true
+  langcode: true

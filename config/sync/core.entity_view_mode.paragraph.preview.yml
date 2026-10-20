@@ -1,0 +1,13 @@
+uuid: 81385cb3-d51c-40a2-ad44-16fd4ef7cb7f
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+_core:
+  default_config_hash: h3BeHVei4Lnyqbkao3YiF4KqoY-DhRvUNfEgKG8Rgjg
+id: paragraph.preview
+label: Previzualizare
+description: null
+targetEntityType: paragraph
+cache: true

@@ -1,0 +1,29 @@
+uuid: 3f0e136b-9b54-4c15-8cce-8591675b6384
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.brand_logos
+    - field.field.block_content.brand_logos.field_logos
+id: block_content.brand_logos.default
+targetEntityType: block_content
+bundle: brand_logos
+mode: default
+content:
+  info:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+hidden:
+  field_logos: true

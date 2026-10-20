@@ -1,0 +1,16 @@
+uuid: 43312bc2-1906-4f9f-b154-98926b29cb99
+langcode: ro
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.faq_group
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: taxonomy_term.faq_group
+target_entity_type_id: taxonomy_term
+target_bundle: faq_group
+default_langcode: site_default
+language_alterable: true

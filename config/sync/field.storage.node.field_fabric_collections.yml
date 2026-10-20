@@ -1,0 +1,20 @@
+uuid: ec2e7745-2019-4404-8bda-287e1994f9f8
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_fabric_collections
+field_name: field_fabric_collections
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

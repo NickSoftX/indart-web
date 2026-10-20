@@ -31,6 +31,7 @@ display:
           expose:
             items_per_page_label: 'Элементов на страницу'
             items_per_page_options_all_label: '- Все -'
+            offset_label: Пропустить
       exposed_form:
         options:
           submit_button: Фильтр
@@ -71,6 +72,7 @@ display:
           expose:
             items_per_page_label: 'Элементов на страницу'
             items_per_page_options_all_label: '- Все -'
+            offset_label: Пропустить
       arguments:
         fid:
           exception:

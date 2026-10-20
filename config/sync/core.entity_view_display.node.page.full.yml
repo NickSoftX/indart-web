@@ -1,0 +1,21 @@
+uuid: 50040c01-474d-434b-9994-44fbd9159823
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - node.type.page
+  module:
+    - user
+id: node.page.full
+targetEntityType: node
+bundle: page
+mode: full
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true

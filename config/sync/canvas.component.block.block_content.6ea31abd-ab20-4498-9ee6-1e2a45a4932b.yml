@@ -1,0 +1,25 @@
+uuid: 63727432-83fd-4434-aa6f-7364e265d35d
+langcode: ro
+status: false
+dependencies:
+  content:
+    - 'block_content:info_tabs:6ea31abd-ab20-4498-9ee6-1e2a45a4932b'
+  module:
+    - block_content
+active_version: d15268c9f3f59dae
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'block_content:6ea31abd-ab20-4498-9ee6-1e2a45a4932b'
+        label: 'Info tabs - Product defaults'
+        label_display: '0'
+        provider: block_content
+        view_mode: full
+    fallback_metadata:
+      slot_definitions: null
+label: 'Info tabs - Product defaults'
+id: block.block_content.6ea31abd-ab20-4498-9ee6-1e2a45a4932b
+provider: block_content
+source: block
+source_local_id: 'block_content:6ea31abd-ab20-4498-9ee6-1e2a45a4932b'

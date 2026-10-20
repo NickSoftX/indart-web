@@ -1,0 +1,26 @@
+uuid: c0456001-360c-4a87-984d-832bc2b11053
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_specs
+    - node.type.product
+    - paragraphs.paragraphs_type.spec_row
+  module:
+    - entity_reference_revisions
+id: node.product.field_specs
+field_name: field_specs
+entity_type: node
+bundle: product
+label: Specs
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      spec_row: spec_row
+field_type: entity_reference_revisions

@@ -1,0 +1,23 @@
+uuid: adc25fc3-921a-4480-987c-9913d996bb30
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - taxonomy.vocabulary.faq_group
+  module:
+    - text
+id: taxonomy_term.faq_group.full
+targetEntityType: taxonomy_term
+bundle: faq_group
+mode: full
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  langcode: true

@@ -1,0 +1,23 @@
+uuid: e30533cd-e603-4ed9-8603-bcbf60dc4a4a
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_colors_count
+    - taxonomy.vocabulary.fabric_collection
+id: taxonomy_term.fabric_collection.field_colors_count
+field_name: field_colors_count
+entity_type: taxonomy_term
+bundle: fabric_collection
+label: 'Colors count'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

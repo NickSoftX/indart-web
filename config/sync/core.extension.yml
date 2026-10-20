@@ -7,18 +7,23 @@ module:
   block: 0
   block_content: 0
   breakpoint: 0
+  canvas: 0
   ckeditor5: 0
   config: 0
   config_translation: 0
   contextual: 0
+  crop: 0
   datetime: 0
   dblog: 0
   dynamic_page_cache: 0
   editor: 0
+  entity_reference_revisions: 0
   field: 0
+  field_group: 0
   field_ui: 0
   file: 0
   filter: 0
+  focal_point: 0
   help: 0
   image: 0
   indart_site: 0
@@ -31,25 +36,34 @@ module:
   media_library: 0
   menu_link_content: 0
   menu_ui: 0
+  metatag: 0
   mysql: 0
   navigation: 0
   node: 0
+  office_hours: 0
   options: 0
   page_cache: 0
   path: 0
   path_alias: 0
+  redirect: 0
   responsive_image: 0
+  simple_sitemap: 0
   system: 0
   taxonomy: 0
+  telephone: 0
   text: 0
+  token: 0
   update: 0
   user: 0
   views_ui: 0
+  pathauto: 1
   content_translation: 10
   views: 10
+  paragraphs: 11
   standard: 1000
 theme:
   olivero: 0
   claro: 0
   indart: 0
+  canvas_stark: 0
 profile: standard

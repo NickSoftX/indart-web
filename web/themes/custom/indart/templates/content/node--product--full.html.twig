@@ -1,0 +1,83 @@
+{#
+/**
+ * @file
+ * Product full page composed from SDCs.
+ */
+#}
+
+{{ include('indart:product-hero', {
+  title: label,
+  kicker: node.field_kicker.value|default(''),
+  intro: content.field_intro|render,
+  gallery: content.field_gallery|render,
+}) }}
+
+{{ include('indart:spec-table', {
+  title: 'Specificații'|t,
+  content: content.field_specs|render,
+}) }}
+
+{{ include('indart:fabric-collection', {
+  title: 'Colecții de țesături'|t,
+  content: content.field_fabric_collections|render,
+}) }}
+
+{{ include('indart:interior-gallery', {
+  title: 'În interior'|t,
+  content: content.field_interior_gallery|render,
+}) }}
+
+{{ include('indart:video-block', {
+  title: 'Video'|t,
+  content: content.field_video|render,
+}) }}
+
+{% set variants_markup %}
+  {% if indart_product_variants %}
+    <div class="indart-product-variants">
+      {% for variant in indart_product_variants %}
+        <article class="indart-product-variants__card">
+          {% if variant.image %}
+            <div class="indart-product-variants__image">{{ variant.image }}</div>
+          {% endif %}
+          <h3 class="indart-product-variants__name">{{ variant.name }}</h3>
+          {% if variant.dimensions %}
+            <div class="indart-product-variants__dimensions">{{ variant.dimensions }}</div>
+          {% endif %}
+          <div class="indart-product-variants__price-wrap">
+            <span class="indart-product-variants__price">{{ variant.price|number_format(0, '.', ' ') }} MDL</span>
+            {% if variant.old_price > variant.price %}
+              <span class="indart-product-variants__old-price">{{ variant.old_price|number_format(0, '.', ' ') }} MDL</span>
+            {% endif %}
+            {% if variant.discount %}
+              <span class="indart-product-variants__discount">-{{ variant.discount }}%</span>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    {{ content.field_variants|render }}
+  {% endif %}
+{% endset %}
+
+{{ include('indart:variant-price-cards', {
+  title: 'Variante și prețuri'|t,
+  content: variants_markup,
+  note: node.field_price_note.value|default(''),
+}) }}
+
+{{ include('indart:info-tabs', {
+  title: 'Plată, livrare, montare'|t,
+  content: indart_info_tabs_render|default(''),
+}) }}
+
+{{ include('indart:messenger-cta', {
+  title: 'Discută cu noi pe messenger'|t,
+  text: '',
+}) }}
+
+{{ include('indart:project-gallery', {
+  title: 'Proiecte realizate'|t,
+  content: indart_project_gallery_render|default(content.field_projects),
+}) }}

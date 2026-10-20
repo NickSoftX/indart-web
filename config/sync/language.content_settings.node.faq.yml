@@ -1,0 +1,16 @@
+uuid: f0449af6-830a-4bb8-813d-5d2ef08511d0
+langcode: ro
+status: true
+dependencies:
+  config:
+    - node.type.faq
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: node.faq
+target_entity_type_id: node
+target_bundle: faq
+default_langcode: site_default
+language_alterable: true

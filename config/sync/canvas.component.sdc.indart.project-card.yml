@@ -1,0 +1,18 @@
+uuid: c0fb97a5-744d-4435-a038-e83935f523fb
+langcode: ro
+status: true
+dependencies:
+  theme:
+    - indart
+active_version: 8fe3be948e0194e1
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions: {  }
+    fallback_metadata:
+      slot_definitions: {  }
+label: 'Project Card'
+id: sdc.indart.project-card
+provider: indart
+source: sdc
+source_local_id: 'indart:project-card'

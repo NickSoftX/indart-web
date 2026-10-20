@@ -1,0 +1,4 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Project Card
+status: stable
+description: Portfolio card rendered from project node card/teaser view modes.

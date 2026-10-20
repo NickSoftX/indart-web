@@ -1,0 +1,21 @@
+uuid: 2b34f6f2-00a3-45a0-9697-61c2a437dab6
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_kicker
+field_name: field_kicker
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

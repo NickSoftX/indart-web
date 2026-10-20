@@ -1,0 +1,11 @@
+uuid: 8610001a-4c37-498d-87b0-3ca00a213c54
+langcode: ro
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: puBstSLDz8mbaWU357zaqQDBGMGsJzG0j-TQNQkjg20
+id: '404'
+label: '404 page not found'
+tags:
+  canonical_url: '[site:url]'
+  shortlink: '[site:url]'

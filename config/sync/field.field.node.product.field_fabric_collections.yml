@@ -1,0 +1,24 @@
+uuid: c5ac02de-fa90-43b1-afa8-82341b23dc75
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_fabric_collections
+    - node.type.product
+    - taxonomy.vocabulary.fabric_collection
+id: node.product.field_fabric_collections
+field_name: field_fabric_collections
+entity_type: node
+bundle: product
+label: 'Fabric collections'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      fabric_collection: fabric_collection
+field_type: entity_reference

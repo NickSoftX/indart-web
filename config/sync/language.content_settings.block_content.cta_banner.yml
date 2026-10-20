@@ -1,0 +1,16 @@
+uuid: 146a155b-f526-47ca-9003-768cba2bcab5
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.cta_banner
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: block_content.cta_banner
+target_entity_type_id: block_content
+target_bundle: cta_banner
+default_langcode: site_default
+language_alterable: true

@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use Drupal\Core\Menu\MenuTreeParameters;
+use Drupal\Core\Render\Markup;
 use Drupal\Core\Url;
+use Drupal\node\NodeInterface;
 
 /**
  * @file
@@ -17,21 +19,51 @@ function indart_preprocess_page(array &$variables): void {
   $variables["indart_home_url"] = Url::fromRoute("<front>")->toString();
   $themePath = \Drupal::service("extension.list.theme")->getPath("indart");
   $variables["indart_logo_src"] = base_path() . $themePath . "/logo.svg";
-  $variables["indart_phones"] = ["067 200 500", "068 911 700"];
+  $config = \Drupal::config("indart_site.settings");
+
+  $phones = _indart_string_list($config->get("phones"));
+  $emails = _indart_string_list($config->get("emails"));
+
+  $variables["indart_phones"] = $phones !== [] ? $phones : ["+373 67 200 500"];
   $variables["indart_main_menu"] = _indart_build_menu("main", 3);
   $variables["indart_language_switcher"] = _indart_build_language_switcher();
   $variables["indart_footer_menu_1"] = _indart_build_menu("indart_footer_1", 2);
   $variables["indart_footer_menu_2"] = _indart_build_menu("indart_footer_2", 2);
   $variables["indart_footer_menu_3"] = _indart_build_menu("indart_footer_3", 2);
 
-  $config = \Drupal::config("indart_site.settings");
-  $variables["indart_contact_phone"] = (string) $config->get("contact_phone");
-  $variables["indart_contact_email"] = (string) $config->get("contact_email");
-  $variables["indart_contact_address"] = (string) $config->get("contact_address");
+  $variables["indart_contact_phone"] = $phones[0] ?? "";
+  $variables["indart_contact_email"] = $emails[0] ?? "";
+  $variables["indart_contact_emails"] = $emails;
+  $variables["indart_contact_address"] = (string) ($config->get("main_address") ?? "");
   $variables["indart_map_url"] = (string) $config->get("map_url");
+  $variables["indart_legal_data"] = (string) ($config->get("legal_data") ?? "");
   $variables["indart_copyright"] = (string) $config->get("copyright");
   $variables["indart_social_links"] = _indart_social_links($config->get("social") ?? []);
   $variables["indart_messenger_links"] = _indart_messenger_links($config->get("messenger") ?? []);
+}
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function indart_preprocess_node(array &$variables): void {
+  if (($variables["view_mode"] ?? "") !== "full" || empty($variables["node"]) || !$variables["node"] instanceof NodeInterface) {
+    return;
+  }
+
+  /** @var \Drupal\node\NodeInterface $node */
+  $node = $variables["node"];
+  if ($node->bundle() !== "product") {
+    return;
+  }
+
+  $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  if ($node->hasTranslation($langcode)) {
+    $node = $node->getTranslation($langcode);
+  }
+
+  $variables["indart_product_variants"] = _indart_product_variants($node, $langcode);
+  $variables["indart_info_tabs_render"] = _indart_info_tabs_render($langcode);
+  $variables["indart_project_gallery_render"] = _indart_product_projects_render($node, $variables["content"] ?? []);
 }
 
 /**
@@ -130,4 +162,157 @@ function _indart_messenger_links(array $raw): array {
     ];
   }
   return $out;
+}
+
+/**
+ * Normalize scalar list from config.
+ *
+ * @param mixed $value
+ *   Raw config value.
+ *
+ * @return array<int, string>
+ *   Filtered list.
+ */
+function _indart_string_list(mixed $value): array {
+  if (!is_array($value)) {
+    return [];
+  }
+  $items = [];
+  foreach ($value as $item) {
+    $text = trim((string) $item);
+    if ($text !== "") {
+      $items[] = $text;
+    }
+  }
+  return $items;
+}
+
+/**
+ * Build product variants payload with computed discount percentages.
+ *
+ * @return array<int, array{name: string, dimensions: string, price: float, old_price: float, discount: ?int, image: mixed}>
+ *   Variants for Twig rendering.
+ */
+function _indart_product_variants(NodeInterface $node, string $langcode): array {
+  if (!$node->hasField("field_variants")) {
+    return [];
+  }
+
+  $variants = [];
+  foreach ($node->get("field_variants")->referencedEntities() as $paragraph) {
+    $item = $paragraph;
+    if ($paragraph->hasTranslation($langcode)) {
+      $item = $paragraph->getTranslation($langcode);
+    }
+
+    $price = _indart_numeric_value((string) $item->get("field_price")->value);
+    $oldPrice = _indart_numeric_value((string) $item->get("field_old_price")->value);
+    $discount = NULL;
+    if ($oldPrice > 0 && $oldPrice > $price) {
+      $discount = (int) round((($oldPrice - $price) / $oldPrice) * 100);
+    }
+
+    $imageRender = [];
+    if ($item->hasField("field_image") && !$item->get("field_image")->isEmpty()) {
+      $media = $item->get("field_image")->entity;
+      if ($media) {
+        if ($media->hasTranslation($langcode)) {
+          $media = $media->getTranslation($langcode);
+        }
+        $imageRender = \Drupal::entityTypeManager()->getViewBuilder("media")->view($media, "default");
+      }
+    }
+
+    $variants[] = [
+      "name" => trim((string) $item->get("field_name")->value),
+      "dimensions" => trim((string) $item->get("field_dimensions")->value),
+      "price" => $price,
+      "old_price" => $oldPrice,
+      "discount" => $discount,
+      "image" => $imageRender,
+    ];
+  }
+
+  return $variants;
+}
+
+/**
+ * Render info-tabs content from the reusable info_tabs block.
+ */
+function _indart_info_tabs_render(string $langcode): array {
+  $storage = \Drupal::entityTypeManager()->getStorage("block_content");
+  $blocks = $storage->loadByProperties([
+    "type" => "info_tabs",
+    "status" => 1,
+  ]);
+  if (!$blocks) {
+    return [];
+  }
+
+  /** @var \Drupal\block_content\BlockContentInterface $block */
+  $block = reset($blocks);
+  if ($block->hasTranslation($langcode)) {
+    $block = $block->getTranslation($langcode);
+  }
+
+  $tabs = [
+    "Plată" => $block->get("field_payment")->first(),
+    "Livrare" => $block->get("field_delivery")->first(),
+    "Montare" => $block->get("field_assembly")->first(),
+  ];
+
+  $build = [
+    "#type" => "container",
+    "#attributes" => ["class" => ["indart-info-tabs__items"]],
+  ];
+  $delta = 0;
+  foreach ($tabs as $label => $item) {
+    if (!$item || trim((string) $item->value) === "") {
+      continue;
+    }
+    $key = "tab_" . $delta++;
+    $build[$key] = [
+      "#type" => "container",
+      "#attributes" => ["class" => ["indart-info-tabs__item"]],
+      "title" => [
+        "#markup" => "<h3>" . Markup::create($label) . "</h3>",
+      ],
+      "content" => [
+        "#type" => "processed_text",
+        "#text" => (string) $item->value,
+        "#format" => (string) ($item->format ?: "basic_html"),
+      ],
+    ];
+  }
+  return $build;
+}
+
+/**
+ * Render project gallery from direct relation or category fallback view.
+ */
+function _indart_product_projects_render(NodeInterface $node, array $content): array {
+  if ($node->hasField("field_projects") && !$node->get("field_projects")->isEmpty()) {
+    return $content["field_projects"] ?? [];
+  }
+
+  if (!$node->hasField("field_category") || $node->get("field_category")->isEmpty()) {
+    return [];
+  }
+  $termId = (int) $node->get("field_category")->target_id;
+  if ($termId <= 0 || !function_exists("views_embed_view")) {
+    return [];
+  }
+
+  $fallback = views_embed_view("projects", "block_by_category", $termId);
+  return is_array($fallback) ? $fallback : [];
+}
+
+/**
+ * Parse a decimal-like numeric field string.
+ */
+function _indart_numeric_value(string $raw): float {
+  $normalized = str_replace(["\xc2\xa0", " "], "", $raw);
+  $normalized = str_replace(",", ".", $normalized);
+  $normalized = preg_replace("/[^0-9.\\-]/", "", $normalized) ?: "0";
+  return (float) $normalized;
 }

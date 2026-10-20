@@ -1,0 +1,22 @@
+uuid: 4becd20c-0fb5-416b-9a7f-7d49c1b86d50
+langcode: ro
+status: false
+dependencies:
+  module:
+    - system
+active_version: 07943417381abf89
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: system_clear_cache_block
+        label: 'Golire cache'
+        label_display: '0'
+        provider: system
+    fallback_metadata:
+      slot_definitions: null
+label: 'Golire cache'
+id: block.system_clear_cache_block
+provider: system
+source: block
+source_local_id: system_clear_cache_block

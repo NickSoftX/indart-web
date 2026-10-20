@@ -1,0 +1,24 @@
+uuid: decb99d5-e5b2-463e-83f5-bdefd3333769
+langcode: ro
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.category
+  module:
+    - taxonomy
+id: indart_category
+label: 'Category aliases'
+type: 'canonical_entities:taxonomy_term'
+pattern: '/catalog/[term:parents:join-path]/[term:name]'
+selection_criteria:
+  8c6879e9-d3b5-4e57-b240-5a35442d62c3:
+    id: 'entity_bundle:taxonomy_term'
+    negate: false
+    context_mapping:
+      taxonomy_term: taxonomy_term
+    bundles:
+      category: category
+    uuid: 1939f32e-7a25-4328-97b6-b6728c014a44
+selection_logic: and
+weight: -20
+relationships: {  }

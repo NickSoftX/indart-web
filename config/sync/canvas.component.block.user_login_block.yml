@@ -1,0 +1,22 @@
+uuid: dff409c7-d081-455f-a9ef-6431500abfb6
+langcode: ro
+status: false
+dependencies:
+  module:
+    - user
+active_version: 2f5a4bc90819f98a
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: user_login_block
+        label: 'Autentificare utilizatori'
+        label_display: '0'
+        provider: user
+    fallback_metadata:
+      slot_definitions: null
+label: 'Autentificare utilizatori'
+id: block.user_login_block
+provider: user
+source: block
+source_local_id: user_login_block

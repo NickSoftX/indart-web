@@ -1,0 +1,23 @@
+<article class="indart-category-card">
+  {% if url %}
+    <a class="indart-category-card__link" href="{{ url }}">
+  {% endif %}
+  {% if image %}
+    <div class="indart-category-card__image">{{ image }}</div>
+  {% endif %}
+  <div class="indart-category-card__body">
+    {% if tagline %}
+      <div class="indart-category-card__tagline">{{ tagline }}</div>
+    {% endif %}
+    <h3 class="indart-category-card__title">{{ title }}</h3>
+    {% if subtitle %}
+      <p class="indart-category-card__subtitle">{{ subtitle }}</p>
+    {% endif %}
+    {% if cta %}
+      <span class="indart-category-card__cta">{{ cta }}</span>
+    {% endif %}
+  </div>
+  {% if url %}
+    </a>
+  {% endif %}
+</article>

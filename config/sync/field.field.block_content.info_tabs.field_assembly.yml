@@ -1,0 +1,22 @@
+uuid: c1e8a881-716d-43a6-8701-8189e7401952
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.info_tabs
+    - field.storage.block_content.field_assembly
+  module:
+    - text
+id: block_content.info_tabs.field_assembly
+field_name: field_assembly
+entity_type: block_content
+bundle: info_tabs
+label: 'Assembly tab'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

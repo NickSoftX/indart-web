@@ -1,0 +1,40 @@
+uuid: 374c35a3-bd65-455f-9e38-f5389b63dcab
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.info_tabs
+    - core.entity_view_mode.block_content.full
+    - field.field.block_content.info_tabs.field_assembly
+    - field.field.block_content.info_tabs.field_delivery
+    - field.field.block_content.info_tabs.field_payment
+  module:
+    - text
+id: block_content.info_tabs.full
+targetEntityType: block_content
+bundle: info_tabs
+mode: full
+content:
+  field_assembly:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_delivery:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_payment:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  langcode: true

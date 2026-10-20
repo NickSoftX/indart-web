@@ -1,0 +1,20 @@
+uuid: 19edf38f-1909-4eb5-870e-71b2384c9cf2
+langcode: ro
+status: true
+dependencies:
+  module:
+    - block_content
+    - media
+id: block_content.field_logos
+field_name: field_logos
+entity_type: block_content
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

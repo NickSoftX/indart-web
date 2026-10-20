@@ -1,0 +1,19 @@
+uuid: c5b2c45f-17c6-460a-8a44-698d252aacaf
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_card_subtitle
+    - taxonomy.vocabulary.category
+id: taxonomy_term.category.field_card_subtitle
+field_name: field_card_subtitle
+entity_type: taxonomy_term
+bundle: category
+label: 'Card subtitle'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

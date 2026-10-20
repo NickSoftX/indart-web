@@ -1,0 +1,29 @@
+uuid: 285245e9-70b7-436b-857f-0b249f4edf3e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.stats_counters
+    - field.field.block_content.stats_counters.field_items
+id: block_content.stats_counters.default
+targetEntityType: block_content
+bundle: stats_counters
+mode: default
+content:
+  info:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+hidden:
+  field_items: true

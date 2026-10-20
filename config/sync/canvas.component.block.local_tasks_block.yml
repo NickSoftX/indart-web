@@ -1,0 +1,22 @@
+uuid: 45f98414-cecd-449c-9476-bc8664054b50
+langcode: ro
+status: false
+dependencies: {  }
+active_version: a3e57faa5366175b
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: local_tasks_block
+        label: Taburi
+        label_display: '0'
+        provider: core
+        primary: true
+        secondary: true
+    fallback_metadata:
+      slot_definitions: null
+label: Taburi
+id: block.local_tasks_block
+provider: core
+source: block
+source_local_id: local_tasks_block

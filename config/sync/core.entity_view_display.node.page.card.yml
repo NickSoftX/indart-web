@@ -1,0 +1,21 @@
+uuid: d03fd155-aa7f-4751-a687-8f788dd180c0
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.card
+    - node.type.page
+  module:
+    - user
+id: node.page.card
+targetEntityType: node
+bundle: page
+mode: card
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  langcode: true

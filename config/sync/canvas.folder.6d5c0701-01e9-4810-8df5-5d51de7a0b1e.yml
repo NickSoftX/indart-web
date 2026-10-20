@@ -1,0 +1,25 @@
+uuid: 6d5c0701-01e9-4810-8df5-5d51de7a0b1e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - canvas.component.block.views_block.category_cards-block_catalog
+    - canvas.component.block.views_block.category_cards-block_home
+    - canvas.component.block.views_block.category_products-block_by_category
+    - canvas.component.block.views_block.content_recent-block_1
+    - canvas.component.block.views_block.faq-block_by_group
+    - canvas.component.block.views_block.faq-block_grouped
+    - canvas.component.block.views_block.projects-block_by_category
+    - canvas.component.block.views_block.who_s_online-who_s_online_block
+name: 'Liste (Vizualizări)'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.views_block.category_cards-block_catalog
+  - block.views_block.category_cards-block_home
+  - block.views_block.category_products-block_by_category
+  - block.views_block.content_recent-block_1
+  - block.views_block.faq-block_by_group
+  - block.views_block.faq-block_grouped
+  - block.views_block.projects-block_by_category
+  - block.views_block.who_s_online-who_s_online_block

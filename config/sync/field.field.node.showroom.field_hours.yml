@@ -1,0 +1,21 @@
+uuid: 1f86cfe4-a9e9-4517-8fd1-5ceb067cc494
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hours
+    - node.type.showroom
+  module:
+    - office_hours
+id: node.showroom.field_hours
+field_name: field_hours
+entity_type: node
+bundle: showroom
+label: 'Office hours'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: office_hours

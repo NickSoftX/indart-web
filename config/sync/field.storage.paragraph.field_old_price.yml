@@ -1,0 +1,20 @@
+uuid: 48a4e7fe-278e-46df-8872-a829aa3c4832
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_old_price
+field_name: field_old_price
+entity_type: paragraph
+type: decimal
+settings:
+  precision: 12
+  scale: 2
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

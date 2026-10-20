@@ -1,0 +1,19 @@
+uuid: c726ee1b-d1b9-40a8-805a-27b578cb9e10
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_dimensions
+    - paragraphs.paragraphs_type.product_variant
+id: paragraph.product_variant.field_dimensions
+field_name: field_dimensions
+entity_type: paragraph
+bundle: product_variant
+label: Dimensions
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

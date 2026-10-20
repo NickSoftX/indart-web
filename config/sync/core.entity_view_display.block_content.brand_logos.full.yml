@@ -1,0 +1,16 @@
+uuid: 165002e1-ddca-45ce-8eaa-1d0798503c04
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.brand_logos
+    - core.entity_view_mode.block_content.full
+    - field.field.block_content.brand_logos.field_logos
+id: block_content.brand_logos.full
+targetEntityType: block_content
+bundle: brand_logos
+mode: full
+content: {  }
+hidden:
+  field_logos: true
+  langcode: true

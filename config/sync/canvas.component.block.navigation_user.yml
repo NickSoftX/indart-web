@@ -1,0 +1,22 @@
+uuid: 8e86aa80-98fb-445b-935b-6a99afbe219a
+langcode: ro
+status: false
+dependencies:
+  module:
+    - navigation
+active_version: 12c9c17fe34f993a
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: navigation_user
+        label: Utilizator
+        label_display: '0'
+        provider: navigation
+    fallback_metadata:
+      slot_definitions: null
+label: Utilizator
+id: block.navigation_user
+provider: navigation
+source: block
+source_local_id: navigation_user

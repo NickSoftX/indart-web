@@ -31,26 +31,30 @@ final class SiteSettingsForm extends ConfigFormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $config = $this->config("indart_site.settings");
+    $phones = $config->get("phones") ?? [];
+    $emails = $config->get("emails") ?? [];
 
     $form["contact"] = [
       "#type" => "details",
       "#title" => $this->t("Contact"),
       "#open" => TRUE,
     ];
-    $form["contact"]["contact_phone"] = [
-      "#type" => "textfield",
-      "#title" => $this->t("Primary phone"),
-      "#default_value" => $config->get("contact_phone") ?? "",
+    $form["contact"]["phones"] = [
+      "#type" => "textarea",
+      "#title" => $this->t("Phones"),
+      "#description" => $this->t("One number per line."),
+      "#default_value" => implode("\n", $phones),
     ];
-    $form["contact"]["contact_email"] = [
-      "#type" => "email",
-      "#title" => $this->t("Contact email"),
-      "#default_value" => $config->get("contact_email") ?? "",
+    $form["contact"]["emails"] = [
+      "#type" => "textarea",
+      "#title" => $this->t("Emails"),
+      "#description" => $this->t("One email per line."),
+      "#default_value" => implode("\n", $emails),
     ];
-    $form["contact"]["contact_address"] = [
+    $form["contact"]["main_address"] = [
       "#type" => "textfield",
       "#title" => $this->t("Address label"),
-      "#default_value" => $config->get("contact_address") ?? "",
+      "#default_value" => $config->get("main_address") ?? "",
     ];
     $form["contact"]["map_url"] = [
       "#type" => "url",
@@ -61,6 +65,11 @@ final class SiteSettingsForm extends ConfigFormBase {
       "#type" => "textfield",
       "#title" => $this->t("Copyright"),
       "#default_value" => $config->get("copyright") ?? "",
+    ];
+    $form["contact"]["legal_data"] = [
+      "#type" => "textarea",
+      "#title" => $this->t("Legal data block"),
+      "#default_value" => $config->get("legal_data") ?? "",
     ];
 
     $form["social"] = [
@@ -115,12 +124,16 @@ final class SiteSettingsForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
+    $phones = array_values(array_filter(array_map("trim", preg_split("/\\R+/", (string) $form_state->getValue("phones")) ?: [])));
+    $emails = array_values(array_filter(array_map("trim", preg_split("/\\R+/", (string) $form_state->getValue("emails")) ?: [])));
+
     $this->configFactory()->getEditable("indart_site.settings")
-      ->set("contact_phone", (string) $form_state->getValue("contact_phone"))
-      ->set("contact_email", (string) $form_state->getValue("contact_email"))
-      ->set("contact_address", (string) $form_state->getValue("contact_address"))
+      ->set("phones", $phones)
+      ->set("emails", $emails)
+      ->set("main_address", (string) $form_state->getValue("main_address"))
       ->set("map_url", (string) $form_state->getValue("map_url"))
       ->set("copyright", (string) $form_state->getValue("copyright"))
+      ->set("legal_data", (string) $form_state->getValue("legal_data"))
       ->set("social.facebook", (string) $form_state->getValue("social_facebook"))
       ->set("social.instagram", (string) $form_state->getValue("social_instagram"))
       ->set("social.youtube", (string) $form_state->getValue("social_youtube"))

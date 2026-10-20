@@ -1,0 +1,19 @@
+uuid: 33aa38f6-64b7-4009-8102-01748d833691
+langcode: ro
+status: true
+dependencies:
+  module:
+    - block_content
+    - text
+id: block_content.field_delivery
+field_name: field_delivery
+entity_type: block_content
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,24 @@
+uuid: e6226a75-c139-434c-af54-89ffa66c7438
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_swatches
+    - media.type.image
+    - taxonomy.vocabulary.fabric_collection
+id: taxonomy_term.fabric_collection.field_swatches
+field_name: field_swatches
+entity_type: taxonomy_term
+bundle: fabric_collection
+label: Swatches
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

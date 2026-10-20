@@ -2,18 +2,25 @@ indart_site.settings:
   type: config_object
   label: 'INDART site settings'
   mapping:
-    contact_phone:
+    phones:
+      type: sequence
+      label: 'Phones'
+      sequence:
+        type: string
+    emails:
+      type: sequence
+      label: 'Emails'
+      sequence:
+        type: string
+    main_address:
       type: string
-      label: 'Contact phone'
-    contact_email:
-      type: string
-      label: 'Contact email'
-    contact_address:
-      type: string
-      label: 'Contact address'
+      label: 'Main address'
     map_url:
       type: string
       label: 'Map URL'
+    legal_data:
+      type: text
+      label: 'Legal data block'
     copyright:
       type: string
       label: 'Copyright'

@@ -1,0 +1,11 @@
+uuid: 000445df-dc9d-45cf-b659-813e484bdeeb
+langcode: ro
+status: true
+dependencies:
+  module:
+    - redirect
+id: redirect.token
+label: Token
+description: null
+targetEntityType: redirect
+cache: true

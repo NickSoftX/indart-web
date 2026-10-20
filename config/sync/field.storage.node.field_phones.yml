@@ -1,0 +1,19 @@
+uuid: ffb22eb3-7098-451d-8029-4ef9123ec03b
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+    - telephone
+id: node.field_phones
+field_name: field_phones
+entity_type: node
+type: telephone
+settings: {  }
+module: telephone
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

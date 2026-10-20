@@ -1,0 +1,19 @@
+uuid: 3bbc3cd5-99b3-48c7-a6cb-3511a13b4861
+langcode: ro
+status: true
+dependencies:
+  module:
+    - block_content
+id: block_content.field_items
+field_name: field_items
+entity_type: block_content
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

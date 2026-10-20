@@ -1,0 +1,16 @@
+uuid: 9837a8e4-8435-4bda-a6cc-a3a281aefdf2
+langcode: ro
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.fabric_collection
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: taxonomy_term.fabric_collection
+target_entity_type_id: taxonomy_term
+target_bundle: fabric_collection
+default_langcode: site_default
+language_alterable: true

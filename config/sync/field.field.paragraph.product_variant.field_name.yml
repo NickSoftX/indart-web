@@ -1,0 +1,19 @@
+uuid: 0045aa36-b468-476e-887b-db2d91bab86d
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_name
+    - paragraphs.paragraphs_type.product_variant
+id: paragraph.product_variant.field_name
+field_name: field_name
+entity_type: paragraph
+bundle: product_variant
+label: Name
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

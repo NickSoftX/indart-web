@@ -1,0 +1,4 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Product Card
+status: stable
+description: Product listing card rendered from product node card view mode.

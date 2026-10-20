@@ -1,0 +1,29 @@
+uuid: 526491bb-cd57-4c16-9d54-9098ca2f262b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.card
+    - field.field.node.project.field_category
+    - field.field.node.project.field_description
+    - field.field.node.project.field_images
+    - field.field.node.project.field_video
+    - node.type.project
+  module:
+    - user
+id: node.project.card
+targetEntityType: node
+bundle: project
+mode: card
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_category: true
+  field_description: true
+  field_images: true
+  field_video: true
+  langcode: true

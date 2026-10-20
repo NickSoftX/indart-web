@@ -1,0 +1,20 @@
+uuid: 8a5f9108-b039-4710-b2a4-add5032f9f70
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.cta_banner
+    - core.entity_view_mode.block_content.full
+    - field.field.block_content.cta_banner.field_image
+    - field.field.block_content.cta_banner.field_link
+    - field.field.block_content.cta_banner.field_text
+id: block_content.cta_banner.full
+targetEntityType: block_content
+bundle: cta_banner
+mode: full
+content: {  }
+hidden:
+  field_image: true
+  field_link: true
+  field_text: true
+  langcode: true

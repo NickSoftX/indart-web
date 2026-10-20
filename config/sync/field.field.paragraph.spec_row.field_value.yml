@@ -1,0 +1,19 @@
+uuid: 781dd6f9-0d54-489c-afdb-2f4e823a3c36
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_value
+    - paragraphs.paragraphs_type.spec_row
+id: paragraph.spec_row.field_value
+field_name: field_value
+entity_type: paragraph
+bundle: spec_row
+label: Value
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,0 +1,24 @@
+uuid: 6abfe683-9031-4646-b2af-ba6edf3bc3b3
+langcode: ro
+status: true
+dependencies:
+  config:
+    - node.type.project
+  module:
+    - node
+id: indart_project
+label: 'Project aliases'
+type: 'canonical_entities:node'
+pattern: '/portofoliu/[node:title]'
+selection_criteria:
+  fac69bb6-fa80-4cc6-800a-2e46f99831e4:
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: node
+    bundles:
+      project: project
+    uuid: 6b36eb92-b78e-4ee3-ab2c-6131ec307774
+selection_logic: and
+weight: -5
+relationships: {  }

@@ -3,13 +3,11 @@ _core:
 session:
   parameter: language
 url:
-  source: language-url
+  source: path_prefix
   prefixes:
-    en: en
-    ro: ro
+    ro: ''
     ru: ru
   domains:
-    en: ''
     ro: ''
     ru: ''
 selected_langcode: site_default

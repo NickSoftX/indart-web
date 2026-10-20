@@ -1,0 +1,22 @@
+uuid: 32ed5a9b-19f1-4b93-a436-fb2f4724000f
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_intro
+    - taxonomy.vocabulary.category
+  module:
+    - text
+id: taxonomy_term.category.field_intro
+field_name: field_intro
+entity_type: taxonomy_term
+bundle: category
+label: Intro
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

@@ -1,0 +1,23 @@
+uuid: a8744a2c-cb65-4d7c-930c-d3bcb33c76a3
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_geo
+    - node.type.showroom
+  module:
+    - link
+id: node.showroom.field_geo
+field_name: field_geo
+entity_type: node
+bundle: showroom
+label: 'Geo / map link'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

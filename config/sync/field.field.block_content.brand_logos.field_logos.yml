@@ -1,0 +1,24 @@
+uuid: 4fd5ee83-187b-4e68-9929-1adee58fd13b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.brand_logos
+    - field.storage.block_content.field_logos
+    - media.type.image
+id: block_content.brand_logos.field_logos
+field_name: field_logos
+entity_type: block_content
+bundle: brand_logos
+label: Logos
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

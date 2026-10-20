@@ -1,0 +1,18 @@
+uuid: b880fdfe-b256-4f55-9481-7897fe4ce2bb
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.spec_row.field_label
+    - field.field.paragraph.spec_row.field_value
+    - paragraphs.paragraphs_type.spec_row
+id: paragraph.spec_row.default
+targetEntityType: paragraph
+bundle: spec_row
+mode: default
+content: {  }
+hidden:
+  created: true
+  field_label: true
+  field_value: true
+  status: true

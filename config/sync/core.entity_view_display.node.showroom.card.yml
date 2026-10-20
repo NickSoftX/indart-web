@@ -1,0 +1,33 @@
+uuid: 47d55862-6621-436f-8928-4f249b89d043
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.card
+    - field.field.node.showroom.field_address
+    - field.field.node.showroom.field_emails
+    - field.field.node.showroom.field_geo
+    - field.field.node.showroom.field_hours
+    - field.field.node.showroom.field_phones
+    - field.field.node.showroom.field_weight
+    - node.type.showroom
+  module:
+    - user
+id: node.showroom.card
+targetEntityType: node
+bundle: showroom
+mode: card
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_address: true
+  field_emails: true
+  field_geo: true
+  field_hours: true
+  field_phones: true
+  field_weight: true
+  langcode: true

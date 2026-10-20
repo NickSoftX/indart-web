@@ -1,0 +1,9 @@
+uuid: d5f8c43b-ac49-4744-854e-19bdbae23553
+langcode: ro
+status: true
+dependencies: {  }
+name: 'Fabric collection'
+vid: fabric_collection
+description: null
+weight: 0
+new_revision: false

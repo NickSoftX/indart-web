@@ -1,0 +1,23 @@
+uuid: 6f7eb73d-f73c-4b5b-983a-ca7e2e8bfc13
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_weight
+    - node.type.showroom
+id: node.showroom.field_weight
+field_name: field_weight
+entity_type: node
+bundle: showroom
+label: Weight
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

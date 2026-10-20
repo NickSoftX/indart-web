@@ -17,7 +17,7 @@ indart_site.shell:
 indart_site.catalog:
   path: '/catalog'
   defaults:
-    _controller: '\Drupal\indart_site\Controller\ShellController::shell'
+    _controller: '\Drupal\indart_site\Controller\ShellController::catalog'
     _title: 'Catalog'
   requirements:
     _permission: 'access content'

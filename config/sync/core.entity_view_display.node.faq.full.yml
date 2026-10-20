@@ -1,0 +1,27 @@
+uuid: 52cc6e57-5107-45d6-a41d-28ed3bc9011c
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - field.field.node.faq.field_answer
+    - field.field.node.faq.field_faq_group
+    - field.field.node.faq.field_weight
+    - node.type.faq
+  module:
+    - user
+id: node.faq.full
+targetEntityType: node
+bundle: faq
+mode: full
+content:
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_answer: true
+  field_faq_group: true
+  field_weight: true
+  langcode: true

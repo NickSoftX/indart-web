@@ -1,0 +1,20 @@
+uuid: bf96d9c1-c7d9-4dd2-ac5d-b2c76658bda7
+langcode: ro
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: taxonomy_term.field_colors_count
+field_name: field_colors_count
+entity_type: taxonomy_term
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

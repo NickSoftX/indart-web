@@ -1,0 +1,24 @@
+uuid: 9aebdd6a-efa7-4640-a47a-d3cb998a51d6
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_card_image
+    - media.type.image
+    - taxonomy.vocabulary.category
+id: taxonomy_term.category.field_card_image
+field_name: field_card_image
+entity_type: taxonomy_term
+bundle: category
+label: 'Card image'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

@@ -1,0 +1,16 @@
+uuid: 482b1079-00b8-426a-a7a1-839e7bdf2280
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.brand_logos
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: block_content.brand_logos
+target_entity_type_id: block_content
+target_bundle: brand_logos
+default_langcode: site_default
+language_alterable: true

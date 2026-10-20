@@ -1,0 +1,24 @@
+uuid: 9f8ecc1f-6e6b-4bbe-924c-fc79da495ae0
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_interior_gallery
+    - media.type.image
+    - node.type.product
+id: node.product.field_interior_gallery
+field_name: field_interior_gallery
+entity_type: node
+bundle: product
+label: 'Interior gallery'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

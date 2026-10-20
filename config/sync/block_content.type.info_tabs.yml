@@ -1,0 +1,8 @@
+uuid: 9d36d153-08fa-468f-8213-4d76b3d13819
+langcode: ro
+status: true
+dependencies: {  }
+id: info_tabs
+label: 'Info tabs'
+revision: false
+description: null

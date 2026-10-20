@@ -1,0 +1,11 @@
+uuid: 698b0fc2-69f8-4478-b2d6-db9ea7df9e67
+langcode: ro
+status: true
+dependencies: {  }
+name: 'Basic page'
+type: basic_page
+description: null
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true

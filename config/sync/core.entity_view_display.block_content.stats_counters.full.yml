@@ -1,0 +1,16 @@
+uuid: a14620f8-de27-4397-9e83-0996902cd4e7
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.stats_counters
+    - core.entity_view_mode.block_content.full
+    - field.field.block_content.stats_counters.field_items
+id: block_content.stats_counters.full
+targetEntityType: block_content
+bundle: stats_counters
+mode: full
+content: {  }
+hidden:
+  field_items: true
+  langcode: true

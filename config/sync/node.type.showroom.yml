@@ -1,0 +1,11 @@
+uuid: 0fa7db58-6e51-4dbd-9c36-10c85f6c0030
+langcode: ro
+status: true
+dependencies: {  }
+name: Showroom
+type: showroom
+description: null
+help: null
+new_revision: false
+preview_mode: 1
+display_submitted: true
