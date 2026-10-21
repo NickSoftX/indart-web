@@ -1,6 +1,13 @@
 {% set autoplay = autoplay_ms|default(5000) %}
 {% set overlay_show_on = overlay_show_on|default('none') %}
-<section class="indart-hero-slider" data-component="hero-slider" data-autoplay-ms="{{ autoplay }}">
+<section class="indart-hero-slider" data-component="hero-slider" data-autoplay-ms="{{ autoplay }}" data-video-seek-s="{{ video_seek_s|default(2) }}">
+  {% if video_url %}
+    <div class="indart-hero-slider__video-wrap">
+      <video class="indart-hero-slider__video" muted playsinline preload="auto" autoplay loop>
+        <source src="{{ video_url }}" type="video/mp4" />
+      </video>
+    </div>
+  {% endif %}
   <div class="indart-hero-slider__track" data-slider-track>
     {% for slide in slides %}
       <article class="indart-hero-slider__slide {{ loop.first ? 'is-active' : '' }} {{ slide.theme == 'dark' ? 'is-dark' : 'is-light' }}" data-slide-index="{{ loop.index0 }}">

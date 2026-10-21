@@ -114,6 +114,12 @@ final class ShellController extends ControllerBase {
       $overlayShowOn = is_array($copyConfig) && is_array($copyConfig['hero_slider'] ?? NULL)
         ? (string) ($copyConfig['hero_slider']['overlay_show_on'] ?? 'none')
         : 'none';
+      $videoUrl = is_array($copyConfig) && is_array($copyConfig['hero_slider'] ?? NULL)
+        ? (string) ($copyConfig['hero_slider']['video_url'] ?? '')
+        : '';
+      $videoSeek = is_array($copyConfig) && is_array($copyConfig['hero_slider'] ?? NULL)
+        ? (float) ($copyConfig['hero_slider']['video_seek_s'] ?? 2.0)
+        : 2.0;
       return [
         '#type' => 'inline_template',
         '#template' => "{{ include('indart:hero-slider', props) }}",
@@ -122,6 +128,8 @@ final class ShellController extends ControllerBase {
             'slides' => $this->mapSliderSlides($block, $langcode),
             'autoplay_ms' => 5000,
             'overlay_show_on' => $overlayShowOn,
+            'video_url' => $videoUrl,
+            'video_seek_s' => $videoSeek,
           ],
         ],
       ];
@@ -241,6 +249,8 @@ final class ShellController extends ControllerBase {
       ],
       'hero_slider' => [
         'overlay_show_on' => 'none',
+        'video_url' => '',
+        'video_seek_s' => 2.0,
       ],
       'promo_left' => [
         'title' => '',

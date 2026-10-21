@@ -216,6 +216,8 @@ final class IndartHomeFromContentSeeder {
       ],
       'hero_slider' => [
         'overlay_show_on' => 'none',
+        'video_url' => trim((string) ($this->content['heroVideoUrl'] ?? '')),
+        'video_seek_s' => 2.0,
       ],
       'promo_left' => [
         'title' => $promoTexts[0] ?? '',

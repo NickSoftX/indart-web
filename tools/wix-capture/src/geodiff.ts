@@ -124,6 +124,31 @@ async function capturePageData(page: Page, url: string, viewport: ViewportPreset
   } else {
     await runPageHygiene(page);
   }
+  await page.evaluate(async () => {
+    const seekSeconds = 2.0;
+    for (const video of Array.from(document.querySelectorAll<HTMLVideoElement>("video"))) {
+      try {
+        if (video.readyState < 2) {
+          await new Promise<void>((resolve) => {
+            const done = () => resolve();
+            video.addEventListener("loadeddata", done, { once: true });
+            setTimeout(done, 1200);
+          });
+        }
+        const duration = Number.isFinite(video.duration) ? video.duration : null;
+        const target = Math.max(0.2, duration ? Math.min(seekSeconds, Math.max(0.2, duration - 0.25)) : seekSeconds);
+        video.currentTime = target;
+        await new Promise<void>((resolve) => {
+          const done = () => resolve();
+          video.addEventListener("seeked", done, { once: true });
+          setTimeout(done, 1200);
+        });
+        video.pause();
+      } catch {
+        // Ignore seek/pause failures.
+      }
+    }
+  });
 
   const sections = await markAndGetSections(page);
   const sectionsDir = path.join(outDir, `${label}-sections`);

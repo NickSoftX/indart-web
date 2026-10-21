@@ -3,9 +3,24 @@
   overflow: hidden;
 }
 
+.indart-hero-slider__video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.indart-hero-slider__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .indart-hero-slider__track {
   position: relative;
-  min-height: clamp(360px, 45vw, 640px);
+  height: 453px;
+  min-height: 0;
+  z-index: 1;
 }
 
 .indart-hero-slider__slide {
@@ -95,4 +110,28 @@
 
 .indart-hero-slider__dot.is-active {
   background: #fff;
+}
+
+@media (max-width: 1300px) {
+  .indart-hero-slider__track {
+    height: 409px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .indart-hero-slider__track {
+    height: 348px;
+  }
+}
+
+@media (max-width: 750px) {
+  .indart-hero-slider__track {
+    height: 640px;
+  }
+}
+
+@media (max-width: 535px) {
+  .indart-hero-slider__track {
+    height: clamp(467px, 1.72px + 119.31vw, 640px);
+  }
 }

@@ -4,6 +4,37 @@
   Drupal.behaviors.indartHeroSlider = {
     attach(context) {
       once("indart-hero-slider", "[data-component='hero-slider']", context).forEach((slider) => {
+        const video = slider.querySelector(".indart-hero-slider__video");
+        if (video) {
+          const seekTo = Number.parseFloat(slider.getAttribute("data-video-seek-s") || "2");
+          const clampSeek = (duration) => {
+            if (!Number.isFinite(duration) || duration <= 0) {
+              return Math.max(0.2, seekTo);
+            }
+            return Math.max(0.2, Math.min(seekTo, duration - 0.25));
+          };
+          const freezeFrame = () => {
+            try {
+              video.currentTime = clampSeek(video.duration);
+              video.pause();
+            } catch (_error) {
+              // Keep runtime stable even if browser blocks seek before metadata.
+            }
+          };
+          if (video.readyState >= 1) {
+            freezeFrame();
+          } else {
+            video.addEventListener("loadedmetadata", freezeFrame, { once: true });
+          }
+          video.addEventListener("seeked", () => {
+            try {
+              video.pause();
+            } catch (_error) {
+              // Ignore pause failures.
+            }
+          });
+        }
+
         const slides = Array.from(slider.querySelectorAll("[data-slide-index]"));
         const dots = Array.from(slider.querySelectorAll("[data-slide-to]"));
         if (slides.length <= 1) {

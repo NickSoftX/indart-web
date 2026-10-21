@@ -13,11 +13,31 @@
     <a class="indart-header__brand" href="{{ home_url }}" aria-label="INDART home">
       <img src="{{ logo_src }}" alt="INDART" loading="eager" />
     </a>
-    <button class="indart-header__toggle" type="button" aria-expanded="false" aria-controls="indart-main-nav">
+    <button class="indart-header__toggle" type="button" aria-expanded="false" aria-controls="indart-side-menu">
       <span class="indart-header__toggle-label" aria-hidden="true"></span>
     </button>
     <nav id="indart-main-nav" class="indart-header__nav" aria-label="Primary">
       {{ main_menu }}
     </nav>
   </div>
+  <div class="indart-header__backdrop" hidden></div>
+  <aside id="indart-side-menu" class="indart-header__drawer" aria-hidden="true" inert>
+    <div class="indart-header__drawer-inner">
+      <button class="indart-header__drawer-close" type="button" aria-label="Close menu">×</button>
+      <div class="indart-header__drawer-phones">
+        {% for phone in phones %}
+          <a class="indart-header__phone" href="tel:{{ phone|replace({' ': '', '-': ''}) }}">{{ phone }}</a>
+        {% endfor %}
+      </div>
+      {% if social_links is not empty %}
+        <ul class="indart-header__drawer-social">
+          {% for item in social_links %}
+            <li>
+              <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.label }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </aside>
 </header>
