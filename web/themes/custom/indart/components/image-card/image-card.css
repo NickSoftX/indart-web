@@ -31,6 +31,18 @@
   background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.62) 100%);
 }
 
+@media (min-width: 1001px) {
+  .indart-image-card__content {
+    opacity: 0;
+    transition: opacity 260ms ease;
+  }
+
+  .indart-image-card__link:hover .indart-image-card__content,
+  .indart-image-card__link:focus-visible .indart-image-card__content {
+    opacity: 1;
+  }
+}
+
 .indart-image-card__subtitle {
   margin: 0 0 8px;
   text-transform: uppercase;

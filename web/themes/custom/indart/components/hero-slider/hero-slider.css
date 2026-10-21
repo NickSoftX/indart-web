@@ -38,6 +38,10 @@
   color: #fff;
 }
 
+.indart-hero-slider__overlay--show-none {
+  display: none;
+}
+
 .indart-hero-slider__slide.is-light .indart-hero-slider__overlay {
   color: var(--c-text);
 }

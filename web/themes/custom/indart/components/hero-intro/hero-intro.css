@@ -3,6 +3,10 @@
   text-align: center;
 }
 
+.indart-hero-intro--show-none {
+  display: none;
+}
+
 .indart-hero-intro__title {
   margin: 0;
   font-size: clamp(34px, 4.2vw, 68px);

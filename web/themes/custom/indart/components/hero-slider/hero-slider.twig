@@ -1,4 +1,5 @@
 {% set autoplay = autoplay_ms|default(5000) %}
+{% set overlay_show_on = overlay_show_on|default('none') %}
 <section class="indart-hero-slider" data-component="hero-slider" data-autoplay-ms="{{ autoplay }}">
   <div class="indart-hero-slider__track" data-slider-track>
     {% for slide in slides %}
@@ -6,7 +7,7 @@
         {% if slide.image %}
           <div class="indart-hero-slider__image">{{ slide.image|raw }}</div>
         {% endif %}
-        <div class="indart-hero-slider__overlay">
+        <div class="indart-hero-slider__overlay indart-hero-slider__overlay--show-{{ overlay_show_on }}">
           {% if slide.title %}
             <h2 class="indart-hero-slider__title">{{ slide.title }}</h2>
           {% endif %}

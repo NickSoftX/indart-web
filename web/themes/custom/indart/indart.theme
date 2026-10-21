@@ -16,6 +16,10 @@ use Drupal\node\NodeInterface;
  * Implements hook_preprocess_page().
  */
 function indart_preprocess_page(array &$variables): void {
+  $routeName = \Drupal::routeMatch()->getRouteName();
+  $sectionName = (string) (\Drupal::routeMatch()->getParameter("name") ?? "");
+  $isSectionHarness = $routeName === "indart_dev.section";
+
   $variables["indart_home_url"] = Url::fromRoute("<front>")->toString();
   $themePath = \Drupal::service("extension.list.theme")->getPath("indart");
   $variables["indart_logo_src"] = base_path() . $themePath . "/logo.svg";
@@ -24,9 +28,11 @@ function indart_preprocess_page(array &$variables): void {
   $phones = _indart_string_list($config->get("phones"));
   $emails = _indart_string_list($config->get("emails"));
 
-  $variables["indart_phones"] = $phones !== [] ? $phones : ["+373 67 200 500"];
+  $variables["indart_phones"] = $phones;
   $variables["indart_main_menu"] = _indart_build_menu("main", 3);
-  $variables["indart_language_switcher"] = _indart_build_language_switcher();
+  $variables["indart_language_switcher"] = (bool) $config->get("show_language_switcher")
+    ? _indart_build_language_switcher()
+    : [];
   $variables["indart_footer_menu_1"] = _indart_build_menu("indart_footer_1", 2);
   $variables["indart_footer_menu_2"] = _indart_build_menu("indart_footer_2", 2);
   $variables["indart_footer_menu_3"] = _indart_build_menu("indart_footer_3", 2);
@@ -40,6 +46,12 @@ function indart_preprocess_page(array &$variables): void {
   $variables["indart_copyright"] = (string) $config->get("copyright");
   $variables["indart_social_links"] = _indart_social_links($config->get("social") ?? []);
   $variables["indart_messenger_links"] = _indart_messenger_links($config->get("messenger") ?? []);
+
+  $variables["indart_dev_section_mode"] = $isSectionHarness;
+  $variables["indart_dev_section_name"] = $sectionName;
+  $variables["indart_hide_shell_header"] = $isSectionHarness && $sectionName !== "site-header";
+  $variables["indart_hide_shell_footer"] = $isSectionHarness;
+  $variables["indart_hide_shell_messenger"] = $isSectionHarness;
 }
 
 /**
@@ -156,7 +168,38 @@ function _indart_build_menu(string $menuName, int $depth = 2): array {
     ["callable" => "menu.default_tree_manipulators:checkAccess"],
     ["callable" => "menu.default_tree_manipulators:generateIndexAndSort"],
   ]);
+  $tree = _indart_filter_custom_menu_links($tree);
+  if ($tree === []) {
+    return [];
+  }
   return $menuTree->build($tree);
+}
+
+/**
+ * Keep only content-managed menu links to avoid auto-injected system links.
+ *
+ * @param array $tree
+ *   Menu tree entries.
+ *
+ * @return array
+ *   Filtered tree.
+ */
+function _indart_filter_custom_menu_links(array $tree): array {
+  $filtered = [];
+  foreach ($tree as $element) {
+    if (!isset($element->link) || !method_exists($element->link, "getPluginId")) {
+      continue;
+    }
+    $pluginId = (string) $element->link->getPluginId();
+    if (!str_starts_with($pluginId, "menu_link_content:")) {
+      continue;
+    }
+    if (!empty($element->subtree) && is_array($element->subtree)) {
+      $element->subtree = _indart_filter_custom_menu_links($element->subtree);
+    }
+    $filtered[] = $element;
+  }
+  return $filtered;
 }
 
 /**

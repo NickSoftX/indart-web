@@ -1,0 +1,7 @@
+indart_dev.section:
+  path: '/_section/{name}'
+  defaults:
+    _controller: '\Drupal\indart_dev\Controller\SectionController::view'
+    _title: 'Section Harness'
+  requirements:
+    _permission: 'access content'

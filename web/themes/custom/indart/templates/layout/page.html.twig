@@ -43,33 +43,41 @@
  */
 #}
 <div class="layout-container">
-  {{ include('indart:site-header', {
-    home_url: indart_home_url,
-    logo_src: indart_logo_src,
-    phones: indart_phones,
-    main_menu: indart_main_menu,
-    language_switcher: indart_language_switcher
-  }) }}
+  {% if not indart_hide_shell_header %}
+    {{ include('indart:site-header', {
+      home_url: indart_home_url,
+      logo_src: indart_logo_src,
+      phones: indart_phones,
+      main_menu: indart_main_menu,
+      language_switcher: indart_language_switcher
+    }) }}
+  {% endif %}
 
   <main class="indart-main" data-diff-mask="main">
-    <a id="main-content" tabindex="-1"></a>
+    {% if not indart_dev_section_mode %}
+      <a id="main-content" tabindex="-1"></a>
+    {% endif %}
     {{ page.content }}
   </main>
 
-  {{ include('indart:site-footer', {
-    footer_menu_1: indart_footer_menu_1,
-    footer_menu_2: indart_footer_menu_2,
-    footer_menu_3: indart_footer_menu_3,
-    contact_phone: indart_contact_phone,
-    contact_email: indart_contact_email,
-    contact_address: indart_contact_address,
-    legal_data: indart_legal_data,
-    map_url: indart_map_url,
-    social_links: indart_social_links,
-    copyright: indart_copyright
-  }) }}
+  {% if not indart_hide_shell_footer %}
+    {{ include('indart:site-footer', {
+      footer_menu_1: indart_footer_menu_1,
+      footer_menu_2: indart_footer_menu_2,
+      footer_menu_3: indart_footer_menu_3,
+      contact_phone: indart_contact_phone,
+      contact_email: indart_contact_email,
+      contact_address: indart_contact_address,
+      legal_data: indart_legal_data,
+      map_url: indart_map_url,
+      social_links: indart_social_links,
+      copyright: indart_copyright
+    }) }}
+  {% endif %}
 
-  {{ include('indart:messenger-buttons', {
-    links: indart_messenger_links
-  }) }}
+  {% if not indart_hide_shell_messenger %}
+    {{ include('indart:messenger-buttons', {
+      links: indart_messenger_links
+    }) }}
+  {% endif %}
 </div>

@@ -9,7 +9,10 @@
     "capture": "npm run build --silent && node dist/capture-phase11.js",
     "capture:phase12": "npm run build --silent && node dist/capture-phase12.js",
     "capture:home-final": "npm run build --silent && node dist/capture-home-final.js",
+    "classify:home-visibility": "npm run build --silent && node dist/classify-home-visibility.js",
     "check:home-text": "npm run build --silent && node dist/check-home-text-presence.js",
+    "geodiff": "npm run build --silent && node dist/geodiff.js",
+    "diff:section": "npm run build --silent && node dist/diff-section.js",
     "diff": "npm run build --silent && node dist/diff-phase11.js",
     "typecheck": "tsc --noEmit"
   },

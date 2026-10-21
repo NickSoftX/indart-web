@@ -110,6 +110,10 @@ final class ShellController extends ControllerBase {
     }
 
     if ($bundle === 'hero_slider') {
+      $copyConfig = $this->config('indart_site.settings')->get('home_copy');
+      $overlayShowOn = is_array($copyConfig) && is_array($copyConfig['hero_slider'] ?? NULL)
+        ? (string) ($copyConfig['hero_slider']['overlay_show_on'] ?? 'none')
+        : 'none';
       return [
         '#type' => 'inline_template',
         '#template' => "{{ include('indart:hero-slider', props) }}",
@@ -117,6 +121,7 @@ final class ShellController extends ControllerBase {
           'props' => [
             'slides' => $this->mapSliderSlides($block, $langcode),
             'autoplay_ms' => 5000,
+            'overlay_show_on' => $overlayShowOn,
           ],
         ],
       ];
@@ -141,16 +146,7 @@ final class ShellController extends ControllerBase {
   }
 
   private function renderPromoCard(string $categoryName, array $copy, string $url): array {
-    $storage = $this->entityTypeManager()->getStorage('taxonomy_term');
-    $terms = $storage->loadByProperties([
-      'vid' => 'category',
-      'name' => $categoryName,
-      'langcode' => 'ro',
-    ]);
-    $term = NULL;
-    if ($terms) {
-      $term = reset($terms);
-    }
+    $term = $this->findCategoryTermByName($categoryName);
     if ($term instanceof TermInterface && $term->hasTranslation($this->languageManager()->getCurrentLanguage()->getId())) {
       $term = $term->getTranslation($this->languageManager()->getCurrentLanguage()->getId());
     }
@@ -162,8 +158,7 @@ final class ShellController extends ControllerBase {
         if ($media->hasTranslation($this->languageManager()->getCurrentLanguage()->getId())) {
           $media = $media->getTranslation($this->languageManager()->getCurrentLanguage()->getId());
         }
-        $mediaBuild = $this->entityTypeManager()->getViewBuilder('media')->view($media, 'default');
-        $image = (string) $this->renderer->render($mediaBuild);
+        $image = $this->renderMediaImage($media, 'eager');
       }
     }
 
@@ -209,66 +204,103 @@ final class ShellController extends ControllerBase {
       if ($term->hasTranslation($langcode)) {
         $item = $term->getTranslation($langcode);
       }
-      $cards[] = $this->entityTypeManager()->getViewBuilder('taxonomy_term')->view($item, 'card');
+      $media = (!$item->get('field_card_image')->isEmpty()) ? $item->get('field_card_image')->entity : NULL;
+      if ($media && $media->hasTranslation($langcode)) {
+        $media = $media->getTranslation($langcode);
+      }
+      $cards[] = [
+        '#type' => 'inline_template',
+        '#template' => "{{ include('indart:category-card', props) }}",
+        '#context' => [
+          'props' => [
+            'title' => (string) $item->label(),
+            'subtitle' => (string) ($item->get('field_card_subtitle')->value ?? ''),
+            'tagline' => (string) ($item->get('field_card_tagline')->value ?? ''),
+            'image' => $this->renderMediaImage($media, 'lazy'),
+            'url' => $item->toUrl()->toString(),
+            'cta' => '',
+          ],
+        ],
+      ];
     }
 
     return $cards;
   }
 
   private function homepageCopy(string $langcode): array {
-    if ($langcode === 'ru') {
-      return [
-        'hero_intro' => [
-          'title' => 'Твоя мебель. Твоя мечта. Реализовано нами.',
-          'subtitle' => '[RU TODO] Точная копия вводного текста с Wix.',
-          'cta_primary_label' => 'Рассчитать стоимость',
-          'cta_primary_url' => '/ru/mobila-la-comanda',
-          'cta_secondary_label' => 'Смотреть портфолио',
-          'cta_secondary_url' => '/ru/portofoliu',
-          'labels' => ['20 лет опыта', 'Собственное производство', 'Свобода дизайна', 'Гарантия и сервис'],
-        ],
-        'promo_left' => [
-          'title' => 'Мягкая мебель на заказ',
-          'subtitle' => '[RU TODO] Подзаголовок из Wix',
-          'cta' => 'Смотреть детали',
-        ],
-        'promo_right' => [
-          'title' => 'Мебель для спальни на заказ',
-          'subtitle' => '[RU TODO] Подзаголовок из Wix',
-          'cta' => 'Смотреть детали',
-        ],
-        'catalog_heading' => [
-          'title' => 'КАТАЛОГ',
-          'intro' => '[RU TODO] Вводный текст каталога с Wix.',
-        ],
-      ];
-    }
-
-    return [
+    $defaults = [
       'hero_intro' => [
-        'title' => 'Mobila ta. Visul tău. Realizat de noi.',
-        'subtitle' => 'Suntem aici să transformăm fiecare idee într-un mobilier personalizat care îți reflectă stilul.',
-        'cta_primary_label' => 'Calculează Costul',
-        'cta_primary_url' => '/mobila-la-comanda',
-        'cta_secondary_label' => 'Vezi Portofoliu',
-        'cta_secondary_url' => '/portofoliu',
-        'labels' => ['20 de ani de experiență', 'Producție proprie', 'Libertate în design', 'Garanție și service'],
+        'title' => '',
+        'subtitle' => '',
+        'cta_primary_label' => '',
+        'cta_primary_url' => '',
+        'cta_secondary_label' => '',
+        'cta_secondary_url' => '',
+        'labels' => [],
+        'show_on' => 'both',
+      ],
+      'hero_slider' => [
+        'overlay_show_on' => 'none',
       ],
       'promo_left' => [
-        'title' => 'Mobilier personalizat la comandă',
-        'subtitle' => 'Bucătării, living, dormitor, hol',
-        'cta' => 'Vezi detalii',
+        'title' => '',
+        'subtitle' => '',
+        'cta' => '',
       ],
       'promo_right' => [
-        'title' => 'Mobilier tapițat la comandă',
-        'subtitle' => 'Pat, canapea, fotoliu, colțar',
-        'cta' => 'Vezi detalii',
+        'title' => '',
+        'subtitle' => '',
+        'cta' => '',
       ],
       'catalog_heading' => [
-        'title' => 'CATALOG',
-        'intro' => 'Alege categoria potrivită și personalizează fiecare detaliu pentru casa ta.',
+        'title' => '',
+        'intro' => '',
       ],
     ];
+
+    $config = $this->config('indart_site.settings');
+    $fromConfig = $config->get('home_copy');
+    if (!is_array($fromConfig)) {
+      return $defaults;
+    }
+
+    $copy = array_replace_recursive($defaults, $fromConfig);
+    $copy['hero_intro']['labels'] = array_values(array_filter(array_map(
+      static fn(mixed $item): string => trim((string) $item),
+      is_array($copy['hero_intro']['labels'] ?? NULL) ? $copy['hero_intro']['labels'] : []
+    )));
+    $copy['hero_intro']['show_on'] = (string) ($copy['hero_intro']['show_on'] ?? 'both');
+    if (!in_array($copy['hero_intro']['show_on'], ['none', 'mobile', 'desktop', 'both'], TRUE)) {
+      $copy['hero_intro']['show_on'] = 'both';
+    }
+    $copy['hero_slider']['overlay_show_on'] = (string) ($copy['hero_slider']['overlay_show_on'] ?? 'none');
+
+    return $copy;
+  }
+
+  private function findCategoryTermByName(string $name): ?TermInterface {
+    $storage = $this->entityTypeManager()->getStorage('taxonomy_term');
+    $terms = $storage->loadByProperties([
+      'vid' => 'category',
+      'name' => $name,
+      'langcode' => 'ro',
+    ]);
+    if ($terms) {
+      $term = reset($terms);
+      return $term instanceof TermInterface ? $term : NULL;
+    }
+
+    $all = $storage->loadByProperties(['vid' => 'category']);
+    $target = mb_strtolower($name);
+    foreach ($all as $term) {
+      if (!$term instanceof TermInterface) {
+        continue;
+      }
+      if (mb_strtolower($term->label()) === $target) {
+        return $term;
+      }
+    }
+    return NULL;
   }
 
   private function mapSliderSlides(object $block, string $langcode): array {
@@ -276,14 +308,10 @@ final class ShellController extends ControllerBase {
     foreach ($block->get('field_slides')->referencedEntities() as $paragraph) {
       $item = $paragraph->hasTranslation($langcode) ? $paragraph->getTranslation($langcode) : $paragraph;
       $media = $item->get('field_slide_image')->entity ?? NULL;
-      $image = '';
-      if ($media) {
-        if ($media->hasTranslation($langcode)) {
-          $media = $media->getTranslation($langcode);
-        }
-        $mediaBuild = $this->entityTypeManager()->getViewBuilder('media')->view($media, 'default');
-        $image = (string) $this->renderer->render($mediaBuild);
+      if ($media && $media->hasTranslation($langcode)) {
+        $media = $media->getTranslation($langcode);
       }
+      $image = $this->renderMediaImage($media, 'eager');
 
       $link = $item->get('field_slide_link')->first();
       $slides[] = [
@@ -305,14 +333,10 @@ final class ShellController extends ControllerBase {
     foreach ($block->get('field_icon_items')->referencedEntities() as $paragraph) {
       $item = $paragraph->hasTranslation($langcode) ? $paragraph->getTranslation($langcode) : $paragraph;
       $media = $item->get('field_icon_media')->entity ?? NULL;
-      $icon = '';
-      if ($media) {
-        if ($media->hasTranslation($langcode)) {
-          $media = $media->getTranslation($langcode);
-        }
-        $iconBuild = $this->entityTypeManager()->getViewBuilder('media')->view($media, 'default');
-        $icon = (string) $this->renderer->render($iconBuild);
+      if ($media && $media->hasTranslation($langcode)) {
+        $media = $media->getTranslation($langcode);
       }
+      $icon = $this->renderMediaImage($media, 'lazy');
 
       $items[] = [
         'icon' => $icon,
@@ -321,6 +345,24 @@ final class ShellController extends ControllerBase {
       ];
     }
     return $items;
+  }
+
+  private function renderMediaImage(?object $media, string $loading = 'lazy'): string {
+    if (!$media || !method_exists($media, 'hasField') || !$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
+      return '';
+    }
+
+    $imageItem = $media->get('field_media_image')->first();
+    $file = $imageItem?->entity;
+    if (!$file || !method_exists($file, 'getFileUri')) {
+      return '';
+    }
+
+    $src = \Drupal::service('file_url_generator')->generateString((string) $file->getFileUri());
+    $safeSrc = htmlspecialchars($src, ENT_QUOTES, 'UTF-8');
+    $safeAlt = htmlspecialchars((string) ($imageItem?->alt ?? ''), ENT_QUOTES, 'UTF-8');
+    $safeLoading = htmlspecialchars($loading, ENT_QUOTES, 'UTF-8');
+    return "<img src=\"{$safeSrc}\" alt=\"{$safeAlt}\" loading=\"{$safeLoading}\" />";
   }
 
 }
