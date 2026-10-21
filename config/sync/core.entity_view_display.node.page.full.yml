@@ -7,6 +7,10 @@ dependencies:
     - node.type.page
   module:
     - user
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
 id: node.page.full
 targetEntityType: node
 bundle: page
