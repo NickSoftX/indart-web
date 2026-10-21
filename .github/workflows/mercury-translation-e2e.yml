@@ -1,0 +1,45 @@
+name: Mercury Translation CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  mercury-translation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup DDEV
+        uses: ddev/github-action-setup-ddev@v1
+
+      - name: Start project services
+        run: |
+          ddev config global --instrumentation-opt-in=false --omit-containers=ddev-ssh-agent
+          ddev start -y
+
+      - name: Install PHP dependencies
+        run: ddev composer install --no-interaction --prefer-dist
+
+      - name: Install Drupal from existing config
+        run: |
+          ddev exec ./vendor/bin/drush si --existing-config -y
+
+      - name: Seed reproducible content
+        run: |
+          ddev exec ./vendor/bin/drush php:script scripts/phase25_seed_content.php
+          ddev exec ./vendor/bin/drush pathauto:aliases-generate all canonical_entities:node,canonical_entities:taxonomy_term -y
+          ddev exec ./vendor/bin/drush cr
+
+      - name: Run kernel translation symmetry test
+        run: |
+          ddev exec vendor/bin/phpunit web/modules/custom/indart_site/tests/src/Kernel/ParagraphTranslationSymmetryTest.php
