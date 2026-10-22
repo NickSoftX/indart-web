@@ -1,0 +1,32 @@
+title: 'Заказ товара'
+elements: |-
+  name:
+    '#type': textfield
+    '#title': Имя
+    '#required': true
+  phone:
+    '#type': tel
+    '#title': Телефон
+    '#required': true
+  message:
+    '#type': textarea
+    '#title': Сообщение
+    '#rows': 3
+  variant_id:
+    '#type': hidden
+    '#title': 'ID варианта'
+  language:
+    '#type': hidden
+    '#title': Язык
+  consent:
+    '#type': checkbox
+    '#title': 'Я согласен(на) на обработку персональных данных'
+    '#required': true
+  actions:
+    '#type': webform_actions
+    '#submit__label': Отправить
+  page_url:
+    '#type': hidden
+    '#title': URL
+settings:
+  confirmation_message: '<p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>'

@@ -12,7 +12,6 @@ tags:
   schema_web_site_type: WebSite
   schema_web_site_name: '[site:name]'
   schema_web_site_url: '[site:url]'
-  hreflang_xdefault: '[site:base-url]/'
   og_type: website
   og_site_name: '[site:name]'
   og_title: '[current-page:title]'

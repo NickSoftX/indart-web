@@ -1,0 +1,178 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: indart\n"
+"POT-Creation-Date: 2026-10-22 18:00+0300\n"
+"PO-Revision-Date: 2026-10-22 18:00+0300\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgctxt "indart"
+msgid "Breadcrumb"
+msgstr "Навигация"
+
+msgctxt "indart"
+msgid "carousel"
+msgstr "карусель"
+
+msgctxt "indart"
+msgid "Product gallery"
+msgstr "Галерея товара"
+
+msgctxt "indart"
+msgid "slide"
+msgstr "слайд"
+
+msgctxt "indart"
+msgid "of"
+msgstr "из"
+
+msgctxt "indart"
+msgid "Previous image"
+msgstr "Предыдущее изображение"
+
+msgctxt "indart"
+msgid "Next image"
+msgstr "Следующее изображение"
+
+msgctxt "indart"
+msgid "Product details"
+msgstr "Детали товара"
+
+msgctxt "indart"
+msgid "Caracteristici"
+msgstr "Характеристики"
+
+msgctxt "indart"
+msgid "Materiale"
+msgstr "Материалы"
+
+msgctxt "indart"
+msgid "Colecție"
+msgstr "Коллекция"
+
+msgctxt "indart"
+msgid "Sunt prezentate cele mai populare țesături. Toate variantele pot fi văzute pe pagina «Materiale de tapițerie»."
+msgstr "Показаны самые популярные ткани. Все варианты доступны на странице «Материалы обивки»."
+
+msgctxt "indart"
+msgid "Materiale de tapițerie"
+msgstr "Материалы обивки"
+
+msgctxt "indart"
+msgid "Culorile de pe ecran pot diferi de cele reale. Vă recomandăm să vedeți mostrele fizice în showroom."
+msgstr "Цвета на экране могут отличаться от реальных. Рекомендуем посмотреть физические образцы в шоуруме."
+
+msgctxt "indart"
+msgid "Fotografii de interior"
+msgstr "Фотографии в интерьере"
+
+msgctxt "indart"
+msgid "Atmosfera, amploarea și proporțiile."
+msgstr "Атмосфера, масштаб и пропорции."
+
+msgctxt "indart"
+msgid "Interior photos"
+msgstr "Фотографии интерьера"
+
+msgctxt "indart"
+msgid "Recenzie video"
+msgstr "Видеообзор"
+
+msgctxt "indart"
+msgid "Prezentare generală a mobilierului într-un interior amenajat"
+msgstr "Общий обзор мебели в готовом интерьере"
+
+msgctxt "indart"
+msgid "Video"
+msgstr "Видео"
+
+msgctxt "indart"
+msgid "Play product video"
+msgstr "Воспроизвести видео товара"
+
+msgctxt "indart"
+msgid "Dimensiuni disponibile"
+msgstr "Доступные размеры"
+
+msgctxt "indart"
+msgid "posibile configurații și variante de execuție"
+msgstr "возможные конфигурации и варианты исполнения"
+
+msgctxt "indart"
+msgid "Product variants"
+msgstr "Варианты товара"
+
+msgctxt "indart"
+msgid "Preț vechi:"
+msgstr "Старая цена:"
+
+msgctxt "indart"
+msgid "Solicită o ofertă"
+msgstr "Запросить предложение"
+
+msgctxt "indart"
+msgid "Plata, livrare, montare"
+msgstr "Оплата, доставка, монтаж"
+
+msgctxt "indart"
+msgid "Suport complet INDART: livrare sigură și montaj profesionist pentru o experiență impecabilă."
+msgstr "Полное сопровождение INDART: безопасная доставка и профессиональный монтаж для безупречного результата."
+
+msgctxt "indart"
+msgid "Discută proiectul"
+msgstr "Обсудить проект"
+
+msgctxt "indart"
+msgid "Consultanță prin mesagerie"
+msgstr "Консультация в мессенджере"
+
+msgctxt "indart"
+msgid "Proiecte realizate"
+msgstr "Реализованные проекты"
+
+msgctxt "indart"
+msgid "Variații de execuție adaptate la configurația spațiului și la cerințele clientului."
+msgstr "Варианты исполнения, адаптированные под конфигурацию пространства и требования клиента."
+
+msgctxt "indart"
+msgid "Finished projects"
+msgstr "Реализованные проекты"
+
+msgctxt "indart"
+msgid "Previous projects"
+msgstr "Предыдущие проекты"
+
+msgctxt "indart"
+msgid "Next projects"
+msgstr "Следующие проекты"
+
+msgctxt "indart"
+msgid "Închide"
+msgstr "Закрыть"
+
+msgctxt "indart"
+msgid "Produs:"
+msgstr "Товар:"
+
+msgctxt "indart"
+msgid "Imagine mărită"
+msgstr "Увеличенное изображение"
+
+msgctxt "indart"
+msgid "Formularul de comandă nu este disponibil momentan."
+msgstr "Форма заказа временно недоступна."
+
+msgctxt "indart"
+msgid "Test Martindale: @value"
+msgstr "Тест Мартиндейла: @value"
+
+msgctxt "indart"
+msgid "Type: @type"
+msgstr "Тип: @type"
+
+msgctxt "indart"
+msgid "Rich color palette: @count options"
+msgstr "Широкая палитра цветов: @count вариантов"

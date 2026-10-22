@@ -18,7 +18,7 @@ image_quality:
 messenger:
   viber: ''
   whatsapp: '37379801989'
-  telegram: '37379801989'
+  telegram: '+37379801989'
 erp:
   endpoint_url: ''
   timeout: 10
