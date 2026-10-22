@@ -159,9 +159,7 @@
           class="variant"
           href="#comanda"
           data-order="{{ intro_title }}"
-          data-order-variant="{{ variant.name }}"
-          data-order-erp="{{ variant.erp_item_code|default('') }}"
-          data-order-price="{{ variant.price_display|default('') }}"
+          data-order-variant-id="{{ variant.variant_id|default('') }}"
         >
           <h3 class="variant__name">{{ variant.name }}</h3>
           {% if variant.dimensions %}
@@ -178,7 +176,7 @@
           <span class="variant__price">
             <span class="variant__now">{{ variant.price_display }}</span>
             {% if variant.old_price > variant.price %}
-              <s class="variant__old"><span class="visually-hidden">{{ 'Old price:'|t }}</span> {{ variant.old_price_display }}</s>
+              <s class="variant__old"><span class="visually-hidden">{{ 'Preț vechi:'|t }}</span> {{ variant.old_price_display }}</s>
             {% else %}
               <s class="variant__old is-empty" aria-hidden="true">—</s>
             {% endif %}
@@ -191,7 +189,7 @@
   {% if product.price_note %}
     <div class="p-note">{{ product.price_note|raw }}</div>
   {% endif %}
-  <button class="p-cta" type="button" data-order="{{ intro_title }}" data-order-variant="" data-order-erp="" data-order-price="">{{ 'Solicită o ofertă'|t }}</button>
+  <button class="p-cta" type="button" data-order="{{ intro_title }}" data-order-variant-id="">{{ 'Solicită o ofertă'|t }}</button>
 
   <header class="p-head p-head--info">
     <h2>{{ 'Plata, livrare, montare'|t }}</h2>

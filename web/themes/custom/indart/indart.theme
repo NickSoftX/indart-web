@@ -1440,8 +1440,9 @@ function _indart_product_order_form(NodeInterface $node, string $langcode): arra
     "langcode" => $langcode,
   ]);
   $submission->setData([
+    "variant_id" => "",
     "product" => $node->label(),
-    "variant" => "",
+    "variant_name" => "",
     "erp_item_code" => "",
     "price" => "",
     "language" => $langcode,
@@ -1558,26 +1559,27 @@ function _indart_product_project_slides(NodeInterface $node, string $langcode): 
     if (!$entity->hasField("field_images") || $entity->get("field_images")->isEmpty()) {
       continue;
     }
-    $media = $entity->get("field_images")->entity;
-    if (!$media || !$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
-      continue;
+    foreach ($entity->get("field_images")->referencedEntities() as $media) {
+      if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
+        continue;
+      }
+      if ($media->hasTranslation($langcode)) {
+        $media = $media->getTranslation($langcode);
+      }
+      $imageItem = $media->get("field_media_image")->first();
+      $file = $imageItem?->entity;
+      if (!$file) {
+        continue;
+      }
+      $items[] = [
+        "thumb" => _indart_render_media_markup($media, $langcode, "thumbnail", [
+          "sizes" => "330px",
+          "loading" => "lazy",
+        ]),
+        "full" => \Drupal::service("file_url_generator")->generateString($file->getFileUri()),
+        "alt" => trim((string) ($imageItem->alt ?? "")),
+      ];
     }
-    if ($media->hasTranslation($langcode)) {
-      $media = $media->getTranslation($langcode);
-    }
-    $imageItem = $media->get("field_media_image")->first();
-    $file = $imageItem?->entity;
-    if (!$file) {
-      continue;
-    }
-    $items[] = [
-      "thumb" => _indart_render_media_markup($media, $langcode, "thumbnail", [
-        "sizes" => "330px",
-        "loading" => "lazy",
-      ]),
-      "full" => \Drupal::service("file_url_generator")->generateString($file->getFileUri()),
-      "alt" => trim((string) ($imageItem->alt ?? "")),
-    ];
   }
 
   return $items;
@@ -1700,6 +1702,7 @@ function _indart_normalize_phone_href(string $rawPhone): string {
  * Build product variants payload with computed discount percentages.
  *
  * @return array<int, array{
+ *   variant_id: int,
  *   name: string,
  *   dimensions: string,
  *   price: float,
@@ -1744,6 +1747,7 @@ function _indart_product_variants(NodeInterface $node, string $langcode): array 
     }
 
     $variants[] = [
+      "variant_id" => (int) $paragraph->id(),
       "name" => trim((string) $item->get("field_name")->value),
       "dimensions" => trim((string) $item->get("field_dimensions")->value),
       "price" => $price,

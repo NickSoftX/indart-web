@@ -22,7 +22,7 @@ tags:
   twitter_cards_description: '[current-page:title]'
   schema_web_site_in_language: '[language:language_interface]'
   schema_web_page_type: WebPage
-  schema_web_page_breadcrumb: 'Yes'
+  schema_web_page_breadcrumb: 'No'
   schema_web_page_description: '[current-page:title]'
   schema_organization_type: FurnitureStore
   schema_organization_name: INDART

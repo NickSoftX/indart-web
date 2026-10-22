@@ -8,6 +8,8 @@ use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Url;
 use Drupal\image\Entity\ImageStyle;
 use Drupal\node\NodeInterface;
+use Drupal\paragraphs\Entity\Paragraph;
+use Drupal\webform\Entity\Webform;
 use Drupal\webform\WebformSubmissionInterface;
 
 /**
@@ -328,4 +330,158 @@ function indart_site_webform_submission_insert(WebformSubmissionInterface $webfo
     'data' => $webform_submission->getData(),
     'created' => \Drupal::time()->getRequestTime(),
   ]);
+}
+
+/**
+ * Implements hook_webform_submission_presave().
+ */
+function indart_site_webform_submission_presave(WebformSubmissionInterface $webform_submission): void {
+  if ($webform_submission->getWebform()->id() !== 'comanda') {
+    return;
+  }
+
+  $data = $webform_submission->getData();
+  $langcode = (string) ($data['language'] ?? \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId());
+  $variantId = (int) ($data['variant_id'] ?? 0);
+  $resolved = indart_site_resolve_variant_payload($variantId, $langcode);
+
+  $data['variant_id'] = $variantId > 0 ? (string) $variantId : '';
+  $data['product'] = $resolved['product'];
+  $data['variant_name'] = $resolved['variant_name'];
+  $data['erp_item_code'] = $resolved['erp_item_code'];
+  // Ignore any client-provided price and always derive it server-side.
+  $data['price'] = $resolved['price'];
+  unset($data['variant']);
+
+  $webform_submission->setData($data);
+}
+
+/**
+ * Resolve trusted variant payload from paragraph/node entities.
+ *
+ * @return array{product: string, variant_name: string, erp_item_code: string, price: string}
+ *   Sanitized payload.
+ */
+function indart_site_resolve_variant_payload(int $variantId, string $langcode): array {
+  $empty = [
+    'product' => '',
+    'variant_name' => '',
+    'erp_item_code' => '',
+    'price' => '',
+  ];
+  if ($variantId <= 0) {
+    return $empty;
+  }
+
+  $variant = Paragraph::load($variantId);
+  if (!$variant || $variant->bundle() !== 'product_variant') {
+    return $empty;
+  }
+  if ($variant->hasTranslation($langcode)) {
+    $variant = $variant->getTranslation($langcode);
+  }
+
+  $ids = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
+    ->condition('type', 'product')
+    ->condition('field_variants.target_id', $variantId)
+    ->range(0, 1)
+    ->execute();
+  $product = $ids ? \Drupal\node\Entity\Node::load((int) reset($ids)) : NULL;
+  if ($product instanceof NodeInterface && $product->hasTranslation($langcode)) {
+    $product = $product->getTranslation($langcode);
+  }
+
+  $priceRaw = str_replace(',', '.', trim((string) ($variant->get('field_price')->value ?? '')));
+  $price = (float) preg_replace('/[^0-9.\-]/', '', $priceRaw);
+
+  return [
+    'product' => $product instanceof NodeInterface ? (string) $product->label() : '',
+    'variant_name' => trim((string) ($variant->get('field_name')->value ?? '')),
+    'erp_item_code' => trim((string) ($variant->get('field_erp_item_code')->value ?? '')),
+    'price' => $price > 0 ? number_format($price, 2, '.', '') : '',
+  ];
+}
+
+/**
+ * Sync manager email handler for the "comanda" webform.
+ *
+ * @param array<int, string>|null $emails
+ *   Optional manager email list. Uses site settings when omitted.
+ */
+function indart_site_sync_comanda_email_handler(?array $emails = NULL): void {
+  $webform = Webform::load('comanda');
+  if (!$webform) {
+    return;
+  }
+
+  if ($emails === NULL) {
+    $emails = (array) (\Drupal::config('indart_site.settings')->get('emails') ?? []);
+  }
+  $emails = array_values(array_filter(array_map(static fn(string $mail): string => trim($mail), $emails)));
+  $toMail = implode(',', $emails);
+
+  $handlerId = 'manager_notification';
+  $existing = NULL;
+  foreach ($webform->getHandlers() as $handler) {
+    if ($handler->getHandlerId() === $handlerId) {
+      $existing = $handler;
+      break;
+    }
+  }
+  if ($toMail === '') {
+    if ($existing) {
+      $webform->deleteWebformHandler($existing);
+    }
+    return;
+  }
+
+  $configuration = [
+    'id' => 'email',
+    'handler_id' => $handlerId,
+    'label' => 'Manager notification',
+    'notes' => '',
+    'status' => TRUE,
+    'conditions' => [],
+    'weight' => 10,
+    'settings' => [
+      'states' => ['completed'],
+      'to_mail' => $toMail,
+      'to_options' => [],
+      'bcc_mail' => '',
+      'bcc_options' => [],
+      'cc_mail' => '',
+      'cc_options' => [],
+      'from_mail' => '_default',
+      'from_options' => [],
+      'from_name' => '_default',
+      'reply_to' => '',
+      'return_path' => '',
+      'sender_mail' => '',
+      'sender_name' => '',
+      'subject' => '[INDART] Solicitare produs: [webform_submission:values:product]',
+      'body' => "Produs: [webform_submission:values:product]\nVarianta: [webform_submission:values:variant_name]\nSKU: [webform_submission:values:erp_item_code]\nPret: [webform_submission:values:price]\nTelefon: [webform_submission:values:phone]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]",
+      'excluded_elements' => [],
+      'ignore_access' => FALSE,
+      'exclude_empty' => TRUE,
+      'exclude_empty_checkbox' => FALSE,
+      'exclude_attachments' => FALSE,
+      'html' => FALSE,
+      'attachments' => FALSE,
+      'twig' => FALSE,
+      'theme_name' => '',
+      'langcode' => '',
+      'parameters' => [],
+      'debug' => FALSE,
+    ],
+  ];
+
+  if ($existing) {
+    $existing->setConfiguration($configuration);
+    $webform->updateWebformHandler($existing);
+    return;
+  }
+
+  $handler = \Drupal::service('plugin.manager.webform.handler')->createInstance('email', $configuration);
+  $webform->addWebformHandler($handler);
 }

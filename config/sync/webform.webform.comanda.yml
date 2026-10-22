@@ -25,10 +25,13 @@ elements: |-
     '#type': textarea
     '#title': Mesaj
     '#rows': 3
+  variant_id:
+    '#type': hidden
+    '#title': 'Variant ID'
   product:
     '#type': hidden
     '#title': Produs
-  variant:
+  variant_name:
     '#type': hidden
     '#title': Varianta
   erp_item_code:
@@ -178,8 +181,8 @@ settings:
   entity_limit_total_interval: null
   entity_limit_user: null
   entity_limit_user_interval: null
-  purge: none
-  purge_days: null
+  purge: days
+  purge_days: 180
   results_disabled: false
   results_disabled_ignore: false
   results_customize: false
@@ -234,5 +237,50 @@ access:
     roles: {  }
     users: {  }
     permissions: {  }
-handlers: {  }
+handlers:
+  manager_notification:
+    id: email
+    handler_id: manager_notification
+    label: 'Manager notification'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 10
+    settings:
+      states:
+        - completed
+      to_mail: info@indart.md
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: '[INDART] Solicitare produs: [webform_submission:values:product]'
+      body: |-
+        Produs: [webform_submission:values:product]
+        Varianta: [webform_submission:values:variant_name]
+        SKU: [webform_submission:values:erp_item_code]
+        Pret: [webform_submission:values:price]
+        Telefon: [webform_submission:values:phone]
+        Pagina: [webform_submission:values:page_url]
+        Mesaj: [webform_submission:values:message]
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: false
+      attachments: false
+      twig: false
+      theme_name: ''
+      langcode: ''
+      parameters: {  }
+      debug: false
 variants: {  }

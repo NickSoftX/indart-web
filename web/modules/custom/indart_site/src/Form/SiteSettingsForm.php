@@ -148,6 +148,27 @@ final class SiteSettingsForm extends ConfigFormBase {
       "#default_value" => $config->get("messenger.telegram") ?? "",
     ];
 
+    $form["erp"] = [
+      "#type" => "details",
+      "#title" => $this->t("softxERP lead delivery"),
+      "#open" => TRUE,
+    ];
+    $form["erp"]["erp_endpoint_url"] = [
+      "#type" => "url",
+      "#title" => $this->t("ERP endpoint URL"),
+      "#description" => $this->t("When empty, lead queue items stay suspended in queue and are retried later."),
+      "#default_value" => $config->get("erp.endpoint_url") ?? "",
+    ];
+    $form["erp"]["erp_timeout"] = [
+      "#type" => "number",
+      "#title" => $this->t("Request timeout (seconds)"),
+      "#min" => 1,
+      "#max" => 120,
+      "#step" => 1,
+      "#default_value" => (int) ($config->get("erp.timeout") ?? 10),
+      "#required" => TRUE,
+    ];
+
     return parent::buildForm($form, $form_state);
   }
 
@@ -174,7 +195,12 @@ final class SiteSettingsForm extends ConfigFormBase {
       ->set("messenger.viber", (string) $form_state->getValue("messenger_viber"))
       ->set("messenger.whatsapp", (string) $form_state->getValue("messenger_whatsapp"))
       ->set("messenger.telegram", (string) $form_state->getValue("messenger_telegram"))
+      ->set("erp.endpoint_url", (string) $form_state->getValue("erp_endpoint_url"))
+      ->set("erp.timeout", (int) $form_state->getValue("erp_timeout"))
       ->save();
+    if (function_exists('indart_site_sync_comanda_email_handler')) {
+      indart_site_sync_comanda_email_handler($emails);
+    }
     parent::submitForm($form, $form_state);
   }
 

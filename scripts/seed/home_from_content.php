@@ -1776,6 +1776,12 @@ final class IndartHomeFromContentSeeder {
         $links['telegram'] = $href;
       }
     }
+    if ($links['whatsapp'] === '') {
+      $links['whatsapp'] = '37379801989';
+    }
+    if ($links['telegram'] === '') {
+      $links['telegram'] = '37379801989';
+    }
     return $links;
   }
 

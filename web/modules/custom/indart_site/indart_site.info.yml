@@ -5,5 +5,8 @@ package: INDART
 core_version_requirement: ^11
 dependencies:
   - drupal:block_content
+  - drupal:node
+  - drupal:paragraphs
   - drupal:views
+  - drupal:webform
   - imagemagick:imagemagick

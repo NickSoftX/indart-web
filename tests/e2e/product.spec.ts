@@ -1,0 +1,177 @@
+import { mkdirSync } from "node:fs";
+import { expect, test, type Page } from "../../tools/wix-capture/node_modules/@playwright/test";
+
+const BASE_URL = process.env.E2E_BASE_URL ?? "https://indart-site.ddev.site";
+const PATHS = {
+  ro: "/catalog/mobilier-tapitat/venezia",
+  ru: "/ru/catalog/myagkaya-mebel/venezia",
+};
+const PHASE6_ARTIFACTS_DIR = "artifacts/phase6";
+
+function collectConsoleErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      errors.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => {
+    errors.push(error.message);
+  });
+  return errors;
+}
+
+async function waitForGalleryTransition(page: Page): Promise<void> {
+  await page.waitForTimeout(900);
+}
+
+async function getVisibleGalleryLabel(page: Page): Promise<string> {
+  return page.evaluate(() => {
+    const viewport = document.querySelector(".p-gallery__viewport");
+    if (!(viewport instanceof HTMLElement)) {
+      return "";
+    }
+    const viewportRect = viewport.getBoundingClientRect();
+    let bestLabel = "";
+    let bestArea = -1;
+    for (const slide of Array.from(document.querySelectorAll(".p-gallery__slide"))) {
+      if (!(slide instanceof HTMLElement) || slide.getAttribute("aria-hidden") === "true") {
+        continue;
+      }
+      const rect = slide.getBoundingClientRect();
+      const x = Math.max(0, Math.min(rect.right, viewportRect.right) - Math.max(rect.left, viewportRect.left));
+      const y = Math.max(0, Math.min(rect.bottom, viewportRect.bottom) - Math.max(rect.top, viewportRect.top));
+      const area = x * y;
+      if (area > bestArea) {
+        bestArea = area;
+        bestLabel = slide.getAttribute("aria-label") || "";
+      }
+    }
+    return bestLabel;
+  });
+}
+
+async function runProductInteractions(page: Page, path: string): Promise<void> {
+  mkdirSync(PHASE6_ARTIFACTS_DIR, { recursive: true });
+  const errors = collectConsoleErrors(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(new URL(path, BASE_URL).toString(), { waitUntil: "domcontentloaded" });
+  await page.waitForLoadState("networkidle");
+
+  const firstRealLabel = await getVisibleGalleryLabel(page);
+  await page.locator(".p-gallery__btn--next").click();
+  await waitForGalleryTransition(page);
+  const secondLabel = await getVisibleGalleryLabel(page);
+  expect(secondLabel).not.toBe(firstRealLabel);
+
+  await page.locator(".p-gallery__btn--prev").click();
+  await waitForGalleryTransition(page);
+  expect(await getVisibleGalleryLabel(page)).toBe(firstRealLabel);
+
+  const labels = await page.locator(".p-gallery__slide[role='group']:not([aria-hidden='true'])").evaluateAll((nodes) =>
+    nodes.map((node) => node.getAttribute("aria-label") || "")
+  );
+  const lastLabel = labels[labels.length - 1];
+
+  await page.locator(".p-gallery__btn--prev").click();
+  await waitForGalleryTransition(page);
+  expect(await getVisibleGalleryLabel(page)).toBe(lastLabel);
+
+  await page.locator(".p-gallery__btn--next").click();
+  await waitForGalleryTransition(page);
+  expect(await getVisibleGalleryLabel(page)).toBe(firstRealLabel);
+
+  const tabs = page.locator(".p-specs [role='tab']");
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#p-mat")).toBeVisible();
+  await tabs.nth(1).press("ArrowLeft");
+  await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
+  await tabs.nth(0).press("ArrowRight");
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+
+  const firstVariant = page.locator(".variant").first();
+  const variantId = (await firstVariant.getAttribute("data-order-variant-id")) || "";
+  await firstVariant.click();
+  const orderDialog = page.locator("#orderDlg");
+  await expect(orderDialog).toBeVisible();
+  await expect(orderDialog.locator('input[name="variant_id"]')).toHaveValue(variantId);
+  await page.keyboard.press("Escape");
+  await expect(orderDialog).not.toBeVisible();
+  await expect(firstVariant).toBeFocused();
+
+  const firstInteriorImage = page.locator(".p-interior [data-lightbox]").first();
+  await firstInteriorImage.click();
+  const lightbox = page.locator("#lightbox");
+  await expect(lightbox).toBeVisible();
+  await expect(lightbox.locator("#lightboxImg")).toHaveAttribute("src", /./);
+  await page.keyboard.press("Escape");
+  await expect(lightbox).not.toBeVisible();
+
+  const projectsPrev = page.locator(".p-projects__btn--prev");
+  const projectsNext = page.locator(".p-projects__btn--next");
+  await expect(projectsPrev).toBeHidden();
+  if (await projectsNext.isHidden()) {
+    const hasOverflow = await page.evaluate(() => {
+      const track = document.querySelector(".p-projects__track");
+      if (!(track instanceof HTMLElement)) {
+        return false;
+      }
+      return track.scrollWidth > track.clientWidth + 1;
+    });
+    expect(hasOverflow).toBeFalsy();
+  } else {
+    await projectsNext.click();
+    await page.waitForTimeout(500);
+    await expect(projectsPrev).toBeVisible();
+  }
+
+  const frame = page.locator(".p-video__frame");
+  await expect(frame.locator("iframe")).toHaveCount(0);
+  await page.locator(".p-video__play").click();
+  await expect(frame.locator("iframe")).toHaveCount(1);
+  await expect(frame.locator("iframe")).toHaveAttribute("src", /youtube-nocookie/);
+
+  await page.screenshot({
+    path: `artifacts/phase6/product-${path.includes("/ru/") ? "ru" : "ro"}-1440.png`,
+    fullPage: true,
+  });
+
+  expect(errors, `Console errors on ${path}`).toEqual([]);
+}
+
+async function assertNoHorizontalOverflow(page: Page, path: string): Promise<void> {
+  mkdirSync(PHASE6_ARTIFACTS_DIR, { recursive: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL(path, BASE_URL).toString(), { waitUntil: "domcontentloaded" });
+  await page.waitForLoadState("networkidle");
+  const maxOverflow = await page.evaluate(() => {
+    const scrollingElement = document.scrollingElement || document.documentElement;
+    return scrollingElement.scrollWidth - scrollingElement.clientWidth;
+  });
+  expect(maxOverflow).toBeLessThanOrEqual(1);
+  const projectsNext = page.locator(".p-projects__btn--next");
+  if (await projectsNext.isVisible()) {
+    const projectsPrev = page.locator(".p-projects__btn--prev");
+    await expect(projectsPrev).toBeHidden();
+    await projectsNext.click();
+    await page.waitForTimeout(400);
+    await expect(projectsPrev).toBeVisible();
+  }
+  await page.screenshot({
+    path: `artifacts/phase6/product-${path.includes("/ru/") ? "ru" : "ro"}-390.png`,
+    fullPage: true,
+  });
+}
+
+test.describe("Product page interactions", () => {
+  test("RO interactions and mobile overflow", async ({ page }) => {
+    await runProductInteractions(page, PATHS.ro);
+    await assertNoHorizontalOverflow(page, PATHS.ro);
+  });
+
+  test("RU interactions and mobile overflow", async ({ page }) => {
+    await runProductInteractions(page, PATHS.ru);
+    await assertNoHorizontalOverflow(page, PATHS.ru);
+  });
+});

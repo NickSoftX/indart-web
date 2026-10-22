@@ -63,6 +63,11 @@ async function samplePage(url: string, viewport: { width: number; height: number
     const page = await context.newPage();
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 90000 });
     await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => undefined);
+    await page.evaluate(async () => {
+      if ("fonts" in document) {
+        await (document as Document & { fonts: FontFaceSet }).fonts.ready;
+      }
+    });
     const sample = await page.evaluate((selectors) => {
       const toBox = (rect: DOMRect): Box => ({
         x: Math.round(rect.left + window.scrollX),

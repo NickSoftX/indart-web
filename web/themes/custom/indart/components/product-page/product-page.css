@@ -1,3 +1,15 @@
+.node--type-product p,
+.node--type-product ul,
+.node--type-product ol,
+.node--type-product dl,
+.node--type-product dd{margin:0;padding:0}
+.node--type-product ul,
+.node--type-product ol{list-style:none}
+.node--type-product button{font:inherit}
+.node--type-product .field,
+.node--type-product .field__item{margin:0}
+.node--type-product .field__label{display:none}
+
 .p-section-title,.p-head h2{text-transform:uppercase}
 
 .p-hero{height:41.04vw;overflow:hidden;background:var(--c-surface)}

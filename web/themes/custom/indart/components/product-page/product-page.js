@@ -39,6 +39,7 @@
     const place = (animate) => {
       track.classList.toggle("no-anim", !animate || reduced);
       track.style.transform = `translateX(${-index * step()}px)`;
+      root.setAttribute("data-gallery-index", String(index));
     };
 
     const fixEdges = () => {
@@ -210,9 +211,7 @@
       trigger.addEventListener("click", (event) => {
         event.preventDefault();
         const productName = trigger.getAttribute("data-order") || "";
-        const variantName = trigger.getAttribute("data-order-variant") || "";
-        const erpCode = trigger.getAttribute("data-order-erp") || "";
-        const variantPrice = trigger.getAttribute("data-order-price") || "";
+        const variantId = trigger.getAttribute("data-order-variant-id") || "";
         if (orderProductLabel) {
           orderProductLabel.textContent = productName;
         }
@@ -223,10 +222,7 @@
               input.value = value;
             }
           };
-          setValue("product", productName);
-          setValue("variant", variantName);
-          setValue("erp_item_code", erpCode);
-          setValue("price", variantPrice);
+          setValue("variant_id", variantId);
           setValue("language", document.documentElement.lang || "");
           setValue("page_url", window.location.href);
         }
