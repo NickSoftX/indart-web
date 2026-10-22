@@ -1,0 +1,23 @@
+uuid: c587a244-2aff-4dcf-81da-653e4baf401e
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_thumbnail_900_webp
+label: 'Product thumbnail image 900w webp'
+effects:
+  3102fa1b-aa1d-4683-a20d-79dfb5a448eb:
+    uuid: 3102fa1b-aa1d-4683-a20d-79dfb5a448eb
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 900
+      height: 900
+      crop_type: focal_point
+  98d1fb10-3b6f-4ef4-a895-2bad8d9d02ed:
+    uuid: 98d1fb10-3b6f-4ef4-a895-2bad8d9d02ed
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

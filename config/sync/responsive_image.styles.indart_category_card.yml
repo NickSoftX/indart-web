@@ -1,0 +1,29 @@
+uuid: 6467176d-b77f-40c0-bddc-0d2770165196
+langcode: ro
+status: true
+dependencies:
+  config:
+    - image.style.indart_category_card_1000_webp
+    - image.style.indart_category_card_1200_webp
+    - image.style.indart_category_card_1600_webp
+    - image.style.indart_category_card_400_webp
+    - image.style.indart_category_card_600_webp
+    - image.style.indart_category_card_800_webp
+id: indart_category_card
+label: 'Category card image'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(max-width:750px) 96vw, (max-width:1000px) 48vw, 32vw'
+      sizes_image_styles:
+        - indart_category_card_1600_webp
+        - indart_category_card_1200_webp
+        - indart_category_card_1000_webp
+        - indart_category_card_800_webp
+        - indart_category_card_600_webp
+        - indart_category_card_400_webp
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: indart_category_card_1000_webp

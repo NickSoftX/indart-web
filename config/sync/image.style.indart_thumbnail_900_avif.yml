@@ -1,0 +1,23 @@
+uuid: 8735c9f9-7f71-4453-b323-9c9cec68b75e
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_thumbnail_900_avif
+label: 'Product thumbnail image 900w avif'
+effects:
+  9331195f-76e7-465d-88de-04fd02c824ba:
+    uuid: 9331195f-76e7-465d-88de-04fd02c824ba
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 900
+      height: 900
+      crop_type: focal_point
+  a415e6ca-3b39-4faf-91a7-422f841a8cc1:
+    uuid: a415e6ca-3b39-4faf-91a7-422f841a8cc1
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

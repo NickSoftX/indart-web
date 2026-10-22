@@ -1,0 +1,23 @@
+uuid: 8b5e992d-63e2-43fc-b691-b9923171c447
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_product_gallery_600_webp
+label: 'Product gallery image 600w webp'
+effects:
+  542ed5d4-f39f-46fa-b979-d0175dd87ce9:
+    uuid: 542ed5d4-f39f-46fa-b979-d0175dd87ce9
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 600
+      height: 400
+      crop_type: focal_point
+  b7418a06-5b2c-4f6e-a1ab-b253f300c615:
+    uuid: b7418a06-5b2c-4f6e-a1ab-b253f300c615
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

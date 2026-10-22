@@ -1,0 +1,23 @@
+uuid: 69772c47-b007-49c7-ab78-f842151ecec9
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_logo_480_webp
+label: 'Logo image 480w webp'
+effects:
+  35489dee-d527-42a6-be52-ef9026d2b626:
+    uuid: 35489dee-d527-42a6-be52-ef9026d2b626
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 480
+      height: 240
+      crop_type: focal_point
+  3864529d-7f41-4d2f-90e2-9d1ed508141d:
+    uuid: 3864529d-7f41-4d2f-90e2-9d1ed508141d
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

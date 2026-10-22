@@ -1,0 +1,23 @@
+uuid: 9ac522d6-1215-4dbf-a082-f24c493b18d4
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_hero_poster_desktop_1280_webp
+label: 'Hero poster desktop 1280w webp'
+effects:
+  7d6b69e2-1e9b-42b3-9551-8431cf66c1c0:
+    uuid: 7d6b69e2-1e9b-42b3-9551-8431cf66c1c0
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1280
+      height: 403
+      crop_type: focal_point
+  78b2fa45-96cc-43b2-b708-d645b6f0d11b:
+    uuid: 78b2fa45-96cc-43b2-b708-d645b6f0d11b
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

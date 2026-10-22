@@ -6,6 +6,8 @@ use Drupal\Core\Menu\MenuTreeParameters;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Url;
 use Drupal\Core\Language\LanguageInterface;
+use Drupal\Component\Utility\Html;
+use Drupal\image\Entity\ImageStyle;
 use Drupal\node\NodeInterface;
 use Drupal\taxonomy\TermInterface;
 use Drupal\views\Views;
@@ -101,6 +103,29 @@ function indart_preprocess_node(array &$variables): void {
   $variables["indart_product_variants"] = _indart_product_variants($node, $langcode);
   $variables["indart_info_tabs_render"] = _indart_info_tabs_render($langcode);
   $variables["indart_project_gallery_render"] = _indart_product_projects_render($node, $variables["content"] ?? []);
+  $variables["indart_product_gallery_render"] = _indart_render_media_field_collection($node, "field_gallery", $langcode, "product_gallery");
+  $variables["indart_product_interior_gallery_render"] = _indart_render_media_field_collection($node, "field_interior_gallery", $langcode, "gallery");
+  $variables["indart_product_card_image_render"] = _indart_render_media_field_collection($node, "field_gallery", $langcode, "thumbnail", 1);
+}
+
+/**
+ * Implements hook_preprocess_taxonomy_term().
+ */
+function indart_preprocess_taxonomy_term(array &$variables): void {
+  $term = $variables["term"] ?? NULL;
+  if (!$term instanceof TermInterface || $term->bundle() !== "category") {
+    return;
+  }
+  if (($variables["view_mode"] ?? "") !== "card") {
+    return;
+  }
+
+  $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  if ($term->hasTranslation($langcode)) {
+    $term = $term->getTranslation($langcode);
+  }
+  $media = !$term->get("field_card_image")->isEmpty() ? $term->get("field_card_image")->entity : NULL;
+  $variables["indart_category_card_image"] = $media ? _indart_render_media_markup($media, $langcode, "category_card") : "";
 }
 
 /**
@@ -207,22 +232,12 @@ function indart_preprocess_paragraph(array &$variables): void {
   }
 
   if ($paragraph->bundle() === "hero_video") {
-    $videoUrl = "";
-    $link = $paragraph->get("field_hero_video_url")->first();
-    if ($link) {
-      $videoUrl = $link->getUrl()->toString();
+    $posterMedia = $paragraph->get("field_hero_image_media")->entity ?? NULL;
+    if (!$posterMedia) {
+      $posterMedia = _indart_seed_media_by_name("image", "Seed - hero-poster-source.jpg");
     }
-    $imageMarkup = "";
-    $media = $paragraph->get("field_hero_image_media")->entity ?? NULL;
-    if ($media) {
-      $imageMarkup = _indart_render_media_markup($media, $langcode);
-    }
-    $variables["indart_hero_video_url"] = $videoUrl;
-    $variables["indart_hero_video_slides"] = [
-      [
-        "image" => $imageMarkup,
-      ],
-    ];
+    $variables["indart_hero_video_poster"] = $posterMedia ? _indart_render_hero_poster_markup($posterMedia, $langcode) : "";
+    $variables["indart_hero_video_sources"] = _indart_hero_video_sources();
   }
 
   if ($paragraph->bundle() === "icon_grid") {
@@ -293,7 +308,7 @@ function _indart_map_image_card_paragraph($paragraph, string $langcode): array {
   $imageMarkup = "";
   $media = $paragraph->get("field_card_image_media")->entity ?? NULL;
   if ($media) {
-    $imageMarkup = _indart_render_media_markup($media, $langcode);
+    $imageMarkup = _indart_render_media_markup($media, $langcode, "promo_card");
   }
 
   return [
@@ -341,7 +356,7 @@ function _indart_build_home_category_cards(string $langcode): array {
         "props" => [
           "title" => (string) $item->label(),
           "subtitle" => (string) ($item->get("field_card_subtitle")->value ?? ""),
-          "image" => $media ? _indart_render_media_markup($media, $langcode) : "",
+          "image" => $media ? _indart_render_media_markup($media, $langcode, "category_card") : "",
           "url" => $item->toUrl()->toString(),
         ],
       ],
@@ -681,14 +696,268 @@ function _indart_menu_label(string $menuName): string {
 }
 
 /**
- * Render media in current language into markup for SDC includes.
+ * Render image media in current language into per-component picture markup.
  */
-function _indart_render_media_markup($media, string $langcode): string {
+function _indart_render_media_markup($media, string $langcode, ?string $preset = NULL, array $options = []) {
   if ($media->hasTranslation($langcode)) {
     $media = $media->getTranslation($langcode);
   }
-  $build = \Drupal::entityTypeManager()->getViewBuilder("media")->view($media, "default");
-  return (string) \Drupal::service("renderer")->render($build);
+
+  if ($preset === NULL || $preset === "") {
+    $build = \Drupal::entityTypeManager()->getViewBuilder("media")->view($media, "default");
+    return Markup::create((string) \Drupal::service("renderer")->render($build));
+  }
+
+  if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
+    return "";
+  }
+  $item = $media->get("field_media_image")->first();
+  $file = $item?->entity;
+  if (!$file) {
+    return "";
+  }
+
+  $presets = _indart_image_presets();
+  if (!isset($presets[$preset])) {
+    $build = \Drupal::entityTypeManager()->getViewBuilder("media")->view($media, "default");
+    return Markup::create((string) \Drupal::service("renderer")->render($build));
+  }
+  $presetConfig = $presets[$preset];
+  $loading = (string) ($options["loading"] ?? "lazy");
+  $decoding = (string) ($options["decoding"] ?? "async");
+  $fetchpriority = trim((string) ($options["fetchpriority"] ?? ""));
+  $sizes = trim((string) ($options["sizes"] ?? $presetConfig["sizes"]));
+  $alt = trim((string) ($item->alt ?? ""));
+  $ratio = (float) $presetConfig["ratio"];
+
+  $webpSrcset = _indart_srcset_for_format($file->getFileUri(), $preset, "webp", $presetConfig["widths"]);
+  $avifSrcset = _indart_srcset_for_format($file->getFileUri(), $preset, "avif", $presetConfig["widths"]);
+  if ($webpSrcset === "") {
+    return "";
+  }
+  $fallbackWidth = (int) ($options["fallback_width"] ?? $presetConfig["fallback_width"] ?? max($presetConfig["widths"]));
+  $fallbackHeight = max(1, (int) round($fallbackWidth / max($ratio, 0.01)));
+  $fallbackSrc = _indart_style_url($file->getFileUri(), _indart_image_style_id($preset, $fallbackWidth, "webp"));
+  if ($fallbackSrc === "") {
+    return "";
+  }
+
+  $classes = trim((string) ($options["class"] ?? ""));
+  $pictureClasses = trim("indart-media indart-media--{$preset} " . $classes);
+  $classAttr = $pictureClasses !== "" ? ' class="' . Html::escape($pictureClasses) . '"' : "";
+  $fetchPriorityAttr = $fetchpriority !== "" ? ' fetchpriority="' . Html::escape($fetchpriority) . '"' : "";
+  $sizesAttr = $sizes !== "" ? ' sizes="' . Html::escape($sizes) . '"' : "";
+
+  $markup = "<picture{$classAttr}>";
+  if ($avifSrcset !== "") {
+    $markup .= '<source type="image/avif" srcset="' . Html::escape($avifSrcset) . '"' . $sizesAttr . ">";
+  }
+  $markup .= '<source type="image/webp" srcset="' . Html::escape($webpSrcset) . '"' . $sizesAttr . ">";
+  $markup .= '<img class="indart-media__img" src="' . Html::escape($fallbackSrc) . '" srcset="' . Html::escape($webpSrcset) . '"' . $sizesAttr
+    . ' alt="' . Html::escape($alt) . '" width="' . $fallbackWidth . '" height="' . $fallbackHeight
+    . '" loading="' . Html::escape($loading) . '" decoding="' . Html::escape($decoding) . '"' . $fetchPriorityAttr . ">";
+  $markup .= "</picture>";
+  return Markup::create($markup);
+}
+
+/**
+ * Render hero poster with desktop/mobile art direction.
+ */
+function _indart_render_hero_poster_markup($media, string $langcode) {
+  if ($media->hasTranslation($langcode)) {
+    $media = $media->getTranslation($langcode);
+  }
+  if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
+    return "";
+  }
+  $item = $media->get("field_media_image")->first();
+  $file = $item?->entity;
+  if (!$file) {
+    return "";
+  }
+
+  $desktopPreset = _indart_image_presets()["hero_poster_desktop"];
+  $mobilePreset = _indart_image_presets()["hero_poster_mobile"];
+  $desktopWebp = _indart_srcset_for_format($file->getFileUri(), "hero_poster_desktop", "webp", $desktopPreset["widths"]);
+  $desktopAvif = _indart_srcset_for_format($file->getFileUri(), "hero_poster_desktop", "avif", $desktopPreset["widths"]);
+  $mobileWebp = _indart_srcset_for_format($file->getFileUri(), "hero_poster_mobile", "webp", $mobilePreset["widths"]);
+  $mobileAvif = _indart_srcset_for_format($file->getFileUri(), "hero_poster_mobile", "avif", $mobilePreset["widths"]);
+  if ($desktopWebp === "" || $mobileWebp === "") {
+    return "";
+  }
+
+  $desktopWidth = (int) $desktopPreset["fallback_width"];
+  $desktopHeight = max(1, (int) round($desktopWidth / (float) $desktopPreset["ratio"]));
+  $desktopSrc = _indart_style_url($file->getFileUri(), _indart_image_style_id("hero_poster_desktop", $desktopWidth, "webp"));
+  if ($desktopSrc === "") {
+    return "";
+  }
+  $alt = trim((string) ($item->alt ?? ""));
+
+  $markup = '<picture class="hero__poster indart-media indart-media--hero-poster">';
+  if ($mobileAvif !== "") {
+    $markup .= '<source media="(max-width: 1000px)" type="image/avif" srcset="' . Html::escape($mobileAvif) . '" sizes="100vw">';
+  }
+  $markup .= '<source media="(max-width: 1000px)" type="image/webp" srcset="' . Html::escape($mobileWebp) . '" sizes="100vw">';
+  if ($desktopAvif !== "") {
+    $markup .= '<source media="(min-width: 1001px)" type="image/avif" srcset="' . Html::escape($desktopAvif) . '" sizes="100vw">';
+  }
+  $markup .= '<source media="(min-width: 1001px)" type="image/webp" srcset="' . Html::escape($desktopWebp) . '" sizes="100vw">';
+  $markup .= '<img class="indart-media__img" src="' . Html::escape($desktopSrc) . '" srcset="' . Html::escape($desktopWebp) . '" sizes="100vw" alt="' . Html::escape($alt)
+    . '" width="' . $desktopWidth . '" height="' . $desktopHeight . '" loading="eager" decoding="async" fetchpriority="high">';
+  $markup .= "</picture>";
+  return Markup::create($markup);
+}
+
+/**
+ * @return array<string, array{
+ *   ratio: float,
+ *   widths: array<int, int>,
+ *   sizes: string,
+ *   fallback_width: int
+ * }>
+ */
+function _indart_image_presets(): array {
+  return [
+    "hero_poster_desktop" => [
+      "ratio" => 3.18,
+      "widths" => [1280, 1600, 2000],
+      "sizes" => "100vw",
+      "fallback_width" => 1600,
+    ],
+    "hero_poster_mobile" => [
+      "ratio" => 0.84,
+      "widths" => [720, 900, 1200],
+      "sizes" => "100vw",
+      "fallback_width" => 900,
+    ],
+    "promo_card" => [
+      "ratio" => 2.3,
+      "widths" => [400, 600, 800, 1000, 1200, 1600],
+      "sizes" => "(max-width:750px) 95vw, (max-width:1000px) 48vw, 48vw",
+      "fallback_width" => 1000,
+    ],
+    "category_card" => [
+      "ratio" => 2.35,
+      "widths" => [400, 600, 800, 1000, 1200, 1600],
+      "sizes" => "(max-width:750px) 96vw, (max-width:1000px) 48vw, 32vw",
+      "fallback_width" => 1000,
+    ],
+    "gallery" => [
+      "ratio" => 1.5,
+      "widths" => [600, 800, 1000, 1200, 1600, 2000],
+      "sizes" => "100vw",
+      "fallback_width" => 1600,
+    ],
+    "product_gallery" => [
+      "ratio" => 1.5,
+      "widths" => [600, 800, 1000, 1200, 1600, 2000],
+      "sizes" => "100vw",
+      "fallback_width" => 1600,
+    ],
+    "thumbnail" => [
+      "ratio" => 1.0,
+      "widths" => [320, 480, 640, 900, 1200, 1600],
+      "sizes" => "100vw",
+      "fallback_width" => 1200,
+    ],
+    "logo" => [
+      "ratio" => 2.0,
+      "widths" => [160, 240, 320, 480],
+      "sizes" => "(max-width:750px) 38vw, (max-width:1200px) 24vw, 240px",
+      "fallback_width" => 320,
+    ],
+  ];
+}
+
+function _indart_image_style_id(string $preset, int $width, string $format): string {
+  return "indart_{$preset}_{$width}_{$format}";
+}
+
+function _indart_style_url(string $fileUri, string $styleId): string {
+  $style = ImageStyle::load($styleId);
+  return $style ? $style->buildUrl($fileUri) : "";
+}
+
+/**
+ * @param array<int, int> $widths
+ */
+function _indart_srcset_for_format(string $fileUri, string $preset, string $format, array $widths): string {
+  $entries = [];
+  foreach ($widths as $width) {
+    $styleId = _indart_image_style_id($preset, (int) $width, $format);
+    $url = _indart_style_url($fileUri, $styleId);
+    if ($url === "") {
+      continue;
+    }
+    $entries[] = $url . " " . (int) $width . "w";
+  }
+  return implode(", ", $entries);
+}
+
+/**
+ * Render media referenced by an entity-reference field as a concatenated markup list.
+ */
+function _indart_render_media_field_collection(NodeInterface $node, string $fieldName, string $langcode, string $preset, ?int $limit = NULL) {
+  if (!$node->hasField($fieldName) || $node->get($fieldName)->isEmpty()) {
+    return "";
+  }
+
+  $entities = $node->get($fieldName)->referencedEntities();
+  if ($limit !== NULL && $limit > 0) {
+    $entities = array_slice($entities, 0, $limit);
+  }
+  $markup = "";
+  foreach ($entities as $delta => $media) {
+    $loading = $delta === 0 ? "eager" : "lazy";
+    $markup .= _indart_render_media_markup($media, $langcode, $preset, [
+      "loading" => $loading,
+      "decoding" => "async",
+    ]);
+  }
+  return $markup === "" ? "" : Markup::create($markup);
+}
+
+/**
+ * @return array{desktop: string, tablet: string, mobile: string}
+ */
+function _indart_hero_video_sources(): array {
+  $desktopMedia = _indart_seed_media_by_name("video", "INDART Hero Video 1920");
+  $tabletMedia = _indart_seed_media_by_name("video", "INDART Hero Video 1280");
+  $mobileMedia = _indart_seed_media_by_name("video", "INDART Hero Video 720");
+  return [
+    "desktop" => _indart_media_video_file_url($desktopMedia),
+    "tablet" => _indart_media_video_file_url($tabletMedia),
+    "mobile" => _indart_media_video_file_url($mobileMedia),
+  ];
+}
+
+function _indart_seed_media_by_name(string $bundle, string $name): ?object {
+  static $cache = [];
+  $cacheKey = $bundle . "::" . $name;
+  if (array_key_exists($cacheKey, $cache)) {
+    return $cache[$cacheKey];
+  }
+  $storage = \Drupal::entityTypeManager()->getStorage("media");
+  $entities = $storage->loadByProperties([
+    "bundle" => $bundle,
+    "name" => $name,
+    "langcode" => "ro",
+    "status" => 1,
+  ]);
+  $cache[$cacheKey] = $entities ? reset($entities) : NULL;
+  return $cache[$cacheKey];
+}
+
+function _indart_media_video_file_url(?object $media): string {
+  if (!$media || !$media->hasField("field_media_video_file") || $media->get("field_media_video_file")->isEmpty()) {
+    return "";
+  }
+  $file = $media->get("field_media_video_file")->entity;
+  if (!$file) {
+    return "";
+  }
+  return \Drupal::service("file_url_generator")->generateString($file->getFileUri());
 }
 
 /**
@@ -739,14 +1008,15 @@ function _indart_product_variants(NodeInterface $node, string $langcode): array 
       $discount = (int) round((($oldPrice - $price) / $oldPrice) * 100);
     }
 
-    $imageRender = [];
+    $imageRender = "";
     if ($item->hasField("field_image") && !$item->get("field_image")->isEmpty()) {
       $media = $item->get("field_image")->entity;
       if ($media) {
-        if ($media->hasTranslation($langcode)) {
-          $media = $media->getTranslation($langcode);
-        }
-        $imageRender = \Drupal::entityTypeManager()->getViewBuilder("media")->view($media, "default");
+        $imageRender = _indart_render_media_markup($media, $langcode, "thumbnail", [
+          "sizes" => "100vw",
+          "loading" => "lazy",
+          "decoding" => "async",
+        ]);
       }
     }
 

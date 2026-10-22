@@ -1,0 +1,23 @@
+uuid: e983ba4d-4f10-4a0d-b3ff-8b724c9fd894
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_promo_card_1200_webp
+label: 'Promo card image 1200w webp'
+effects:
+  cb50d549-6292-4301-8512-fdda92f93820:
+    uuid: cb50d549-6292-4301-8512-fdda92f93820
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1200
+      height: 522
+      crop_type: focal_point
+  8fb8207d-ae02-440b-8669-94cae6e2f9e7:
+    uuid: 8fb8207d-ae02-440b-8669-94cae6e2f9e7
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

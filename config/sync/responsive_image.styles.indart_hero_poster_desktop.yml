@@ -1,0 +1,23 @@
+uuid: 91e67507-7931-4b7c-833e-ce601cf00d79
+langcode: ro
+status: true
+dependencies:
+  config:
+    - image.style.indart_hero_poster_desktop_1280_webp
+    - image.style.indart_hero_poster_desktop_1600_webp
+    - image.style.indart_hero_poster_desktop_2000_webp
+id: indart_hero_poster_desktop
+label: 'Hero poster desktop'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(min-width: 1001px) 100vw, 0px'
+      sizes_image_styles:
+        - indart_hero_poster_desktop_2000_webp
+        - indart_hero_poster_desktop_1600_webp
+        - indart_hero_poster_desktop_1280_webp
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: indart_hero_poster_desktop_1600_webp

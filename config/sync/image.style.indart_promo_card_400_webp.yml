@@ -1,0 +1,23 @@
+uuid: c8c62be3-8f64-4e28-832f-e828086d5184
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_promo_card_400_webp
+label: 'Promo card image 400w webp'
+effects:
+  61af4c30-eac3-425d-9c61-e97e474f5bf5:
+    uuid: 61af4c30-eac3-425d-9c61-e97e474f5bf5
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 400
+      height: 174
+      crop_type: focal_point
+  a25da75d-9817-4bdd-956d-79fb533fd406:
+    uuid: a25da75d-9817-4bdd-956d-79fb533fd406
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

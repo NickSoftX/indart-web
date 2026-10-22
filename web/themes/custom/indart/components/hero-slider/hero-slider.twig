@@ -1,9 +1,17 @@
-{% set poster = slides|first %}
 <section class="hero" aria-label="Prezentare" data-component="hero-video">
-  {% if poster and poster.image %}
-    {{ poster.image|raw }}
+  {% if poster %}
+    {{ poster|raw }}
   {% endif %}
-  {% if video_url %}
-    <video src="{{ video_url }}" autoplay muted loop playsinline preload="auto"></video>
+  {% if video_sources.desktop or video_sources.tablet or video_sources.mobile %}
+    <video
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      data-src-desktop="{{ video_sources.desktop|default('') }}"
+      data-src-tablet="{{ video_sources.tablet|default('') }}"
+      data-src-mobile="{{ video_sources.mobile|default('') }}"
+    ></video>
   {% endif %}
 </section>

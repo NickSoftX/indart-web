@@ -1,0 +1,23 @@
+uuid: 641ee47b-7696-46cd-a122-1b52e75fec78
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_category_card_400_avif
+label: 'Category card image 400w avif'
+effects:
+  2fe02d57-45f8-472c-aaab-7ac2b57656c7:
+    uuid: 2fe02d57-45f8-472c-aaab-7ac2b57656c7
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 400
+      height: 170
+      crop_type: focal_point
+  d9bdc83d-e5d5-467b-bc6b-0bb96dc0764c:
+    uuid: d9bdc83d-e5d5-467b-bc6b-0bb96dc0764c
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

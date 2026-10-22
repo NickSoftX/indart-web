@@ -10,7 +10,7 @@
 {{ include('indart:product-card', {
   title: label,
   kicker: node.field_kicker.value|default(''),
-  image: content.field_gallery|render,
+  image: indart_product_card_image_render|default(content.field_gallery|render),
   intro: intro_text,
   url: product_url,
 }) }}

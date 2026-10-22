@@ -1,0 +1,29 @@
+uuid: 9d3a21ed-5fd7-4d88-8251-3c34ab20ec9e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - image.style.indart_gallery_1000_webp
+    - image.style.indart_gallery_1200_webp
+    - image.style.indart_gallery_1600_webp
+    - image.style.indart_gallery_2000_webp
+    - image.style.indart_gallery_600_webp
+    - image.style.indart_gallery_800_webp
+id: indart_gallery
+label: 'Gallery image'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: 100vw
+      sizes_image_styles:
+        - indart_gallery_2000_webp
+        - indart_gallery_1600_webp
+        - indart_gallery_1200_webp
+        - indart_gallery_1000_webp
+        - indart_gallery_800_webp
+        - indart_gallery_600_webp
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: indart_gallery_1600_webp

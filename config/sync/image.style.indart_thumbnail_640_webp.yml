@@ -1,0 +1,23 @@
+uuid: 369f517e-2f77-4c3f-885d-794ee268e8ce
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_thumbnail_640_webp
+label: 'Product thumbnail image 640w webp'
+effects:
+  610fa3cb-7ece-41f1-816b-b4069ee33489:
+    uuid: 610fa3cb-7ece-41f1-816b-b4069ee33489
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 640
+      height: 640
+      crop_type: focal_point
+  db9b19cd-0e8a-45f5-99fb-7b4a29ce809d:
+    uuid: db9b19cd-0e8a-45f5-99fb-7b4a29ce809d
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

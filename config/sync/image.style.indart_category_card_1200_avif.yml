@@ -1,0 +1,23 @@
+uuid: 7712b3d8-3d2b-403b-883b-cee507ef0874
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_category_card_1200_avif
+label: 'Category card image 1200w avif'
+effects:
+  e17aa79b-7106-48c2-8042-47ad53088e31:
+    uuid: e17aa79b-7106-48c2-8042-47ad53088e31
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1200
+      height: 511
+      crop_type: focal_point
+  0207673e-9f30-42ed-a284-668b73ec8670:
+    uuid: 0207673e-9f30-42ed-a284-668b73ec8670
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

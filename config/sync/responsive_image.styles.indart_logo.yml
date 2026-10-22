@@ -1,0 +1,25 @@
+uuid: 20236ae7-3fa6-4a07-bdda-de824bfdd2a8
+langcode: ro
+status: true
+dependencies:
+  config:
+    - image.style.indart_logo_160_webp
+    - image.style.indart_logo_240_webp
+    - image.style.indart_logo_320_webp
+    - image.style.indart_logo_480_webp
+id: indart_logo
+label: 'Logo image'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(max-width:750px) 38vw, (max-width:1200px) 24vw, 240px'
+      sizes_image_styles:
+        - indart_logo_480_webp
+        - indart_logo_320_webp
+        - indart_logo_240_webp
+        - indart_logo_160_webp
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: indart_logo_320_webp

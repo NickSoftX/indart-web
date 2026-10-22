@@ -1,0 +1,23 @@
+uuid: ae08948d-eee5-46e7-a895-2590548683e3
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_gallery_1600_avif
+label: 'Gallery image 1600w avif'
+effects:
+  74af8985-50ce-4a90-8420-bc46fffe6d42:
+    uuid: 74af8985-50ce-4a90-8420-bc46fffe6d42
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1600
+      height: 1067
+      crop_type: focal_point
+  426a8824-ce22-45bc-a3d0-2b8fbd4c6974:
+    uuid: 426a8824-ce22-45bc-a3d0-2b8fbd4c6974
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

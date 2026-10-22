@@ -1,0 +1,23 @@
+uuid: 5eec71b3-d73d-4060-a648-08358f1a57a4
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_hero_poster_mobile_1200_webp
+label: 'Hero poster mobile 1200w webp'
+effects:
+  3e3da1b1-04c4-42b9-8cd4-a173b4c94563:
+    uuid: 3e3da1b1-04c4-42b9-8cd4-a173b4c94563
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1200
+      height: 1429
+      crop_type: focal_point
+  4a8a4ae2-64e0-4096-9cdb-f5981133c09d:
+    uuid: 4a8a4ae2-64e0-4096-9cdb-f5981133c09d
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

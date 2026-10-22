@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 use Drupal\block_content\Entity\BlockContent;
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\Core\File\FileSystemInterface;
 use Drupal\file\Entity\File;
+use Drupal\image\Entity\ImageStyle;
 use Drupal\media\Entity\Media;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
 use Drupal\paragraphs\Entity\Paragraph;
+use Drupal\responsive_image\Entity\ResponsiveImageStyle;
 
 /**
  * Seed homepage structures from capture/pages/home/content.json.
@@ -16,7 +20,10 @@ final class IndartHomeFromContentSeeder {
 
   private const CONTENT_PATH = DRUPAL_ROOT . '/../capture/pages/home/content.json';
   private const MEDIA_INDEX_PATH = DRUPAL_ROOT . '/../capture/media.json';
+  private const HERO_MEDIA_ROOT = DRUPAL_ROOT . '/../capture/media/hero';
   private const VISIBLE_STATES = ['visible', 'reveal-on-scroll', 'hover-only'];
+  private const RESPONSIVE_BREAKPOINT_ID = 'responsive_image.viewport_sizing';
+  private const RESPONSIVE_BREAKPOINT_GROUP = 'responsive_image';
 
   private array $content = [];
   private array $mediaIndex = [];
@@ -36,6 +43,8 @@ final class IndartHomeFromContentSeeder {
 
     $this->content = $raw;
     $this->mediaIndex = $this->loadMediaIndex();
+    $this->ensureResponsiveMediaPipeline();
+    $this->seedHeroMediaAssets();
 
     $this->seedMainMenu();
     $this->seedFooterMenus();
@@ -341,10 +350,8 @@ final class IndartHomeFromContentSeeder {
     }
     $block->set('field_slides', $paragraphs);
     if ($block->hasField('field_video_url')) {
-      $videoUrl = trim((string) ($this->content['heroVideoUrl'] ?? ''));
-      if ($videoUrl !== '') {
-        $block->set('field_video_url', ['uri' => $videoUrl]);
-      }
+      // Keep this empty: hero video is served from local media variants.
+      $block->set('field_video_url', []);
     }
     if ($block->hasField('field_needs_translation')) {
       $block->set('field_needs_translation', 1);
@@ -352,8 +359,8 @@ final class IndartHomeFromContentSeeder {
     $block->save();
     $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
     $ru->set('field_slides', $paragraphs);
-    if ($ru->hasField('field_video_url') && !$block->get('field_video_url')->isEmpty()) {
-      $ru->set('field_video_url', $block->get('field_video_url')->getValue());
+    if ($ru->hasField('field_video_url')) {
+      $ru->set('field_video_url', []);
     }
     if ($ru->hasField('field_needs_translation')) {
       $ru->set('field_needs_translation', 1);
@@ -821,6 +828,222 @@ final class IndartHomeFromContentSeeder {
     return -1;
   }
 
+  /**
+   * Ensure deterministic image styles and responsive-image mappings.
+   */
+  private function ensureResponsiveMediaPipeline(): void {
+    $presets = $this->imagePresets();
+    foreach ($presets as $presetId => $preset) {
+      $this->ensureImageStylesForPreset($presetId, $preset);
+      $this->ensureResponsiveImageStyle($presetId, $preset);
+    }
+    $this->ensureImageFocalPointWidget();
+  }
+
+  /**
+   * Seed hero poster + local video variants from capture/media/hero.
+   */
+  private function seedHeroMediaAssets(): void {
+    $this->createImageMediaFromLocalPath('media/hero/hero-poster-source.jpg', 'INDART hero poster');
+    $this->createVideoMediaFromLocalPath('media/hero/hero-video-desktop-1920.mp4', 'INDART Hero Video 1920');
+    $this->createVideoMediaFromLocalPath('media/hero/hero-video-desktop-1280.mp4', 'INDART Hero Video 1280');
+    $this->createVideoMediaFromLocalPath('media/hero/hero-video-mobile-720.mp4', 'INDART Hero Video 720');
+  }
+
+  /**
+   * @return array<string, array{
+   *   label: string,
+   *   ratio: float,
+   *   widths: array<int, int>,
+   *   sizes: string,
+   *   fallback_width: int
+   * }>
+   */
+  private function imagePresets(): array {
+    return [
+      'hero_poster_desktop' => [
+        'label' => 'Hero poster desktop',
+        'ratio' => 3.18,
+        'widths' => [1280, 1600, 2000],
+        'sizes' => '(min-width: 1001px) 100vw, 0px',
+        'fallback_width' => 1600,
+      ],
+      'hero_poster_mobile' => [
+        'label' => 'Hero poster mobile',
+        'ratio' => 0.84,
+        'widths' => [720, 900, 1200],
+        'sizes' => '(max-width: 1000px) 100vw, 0px',
+        'fallback_width' => 900,
+      ],
+      'promo_card' => [
+        'label' => 'Promo card image',
+        'ratio' => 2.3,
+        'widths' => [400, 600, 800, 1000, 1200, 1600],
+        'sizes' => '(max-width:750px) 95vw, (max-width:1000px) 48vw, 48vw',
+        'fallback_width' => 1000,
+      ],
+      'category_card' => [
+        'label' => 'Category card image',
+        'ratio' => 2.35,
+        'widths' => [400, 600, 800, 1000, 1200, 1600],
+        'sizes' => '(max-width:750px) 96vw, (max-width:1000px) 48vw, 32vw',
+        'fallback_width' => 1000,
+      ],
+      'gallery' => [
+        'label' => 'Gallery image',
+        'ratio' => 1.5,
+        'widths' => [600, 800, 1000, 1200, 1600, 2000],
+        'sizes' => '100vw',
+        'fallback_width' => 1600,
+      ],
+      'product_gallery' => [
+        'label' => 'Product gallery image',
+        'ratio' => 1.5,
+        'widths' => [600, 800, 1000, 1200, 1600, 2000],
+        'sizes' => '100vw',
+        'fallback_width' => 1600,
+      ],
+      'thumbnail' => [
+        'label' => 'Product thumbnail image',
+        'ratio' => 1.0,
+        'widths' => [320, 480, 640, 900, 1200, 1600],
+        'sizes' => '100vw',
+        'fallback_width' => 1200,
+      ],
+      'logo' => [
+        'label' => 'Logo image',
+        'ratio' => 2.0,
+        'widths' => [160, 240, 320, 480],
+        'sizes' => '(max-width:750px) 38vw, (max-width:1200px) 24vw, 240px',
+        'fallback_width' => 320,
+      ],
+    ];
+  }
+
+  /**
+   * @param array{label: string, ratio: float, widths: array<int, int>, sizes: string, fallback_width: int} $preset
+   */
+  private function ensureImageStylesForPreset(string $presetId, array $preset): void {
+    foreach ($preset['widths'] as $width) {
+      $height = max(1, (int) round($width / (float) $preset['ratio']));
+      $this->ensureImageStyle(
+        $this->imageStyleId($presetId, (int) $width, 'webp'),
+        sprintf('%s %dw webp', $preset['label'], $width),
+        (int) $width,
+        $height,
+        'webp'
+      );
+      if ($this->supportsAvif()) {
+        $this->ensureImageStyle(
+          $this->imageStyleId($presetId, (int) $width, 'avif'),
+          sprintf('%s %dw avif', $preset['label'], $width),
+          (int) $width,
+          $height,
+          'avif'
+        );
+      }
+    }
+  }
+
+  private function ensureImageStyle(string $id, string $label, int $width, int $height, string $format): void {
+    $style = ImageStyle::load($id);
+    if (!$style) {
+      $style = ImageStyle::create([
+        'name' => $id,
+      ]);
+    }
+    $style->set('label', $label);
+    foreach ($style->getEffects() as $effect) {
+      $style->deleteImageEffect($effect);
+    }
+    $style->addImageEffect([
+      'id' => 'focal_point_scale_and_crop',
+      'weight' => 0,
+      'data' => [
+        'width' => $width,
+        'height' => $height,
+      ],
+    ]);
+    if ($format === 'avif') {
+      $style->addImageEffect([
+        'id' => 'image_convert_avif',
+        'weight' => 10,
+        'data' => [],
+      ]);
+    }
+    else {
+      $style->addImageEffect([
+        'id' => 'image_convert',
+        'weight' => 10,
+        'data' => [
+          'extension' => 'webp',
+        ],
+      ]);
+    }
+    $style->save();
+  }
+
+  /**
+   * @param array{label: string, ratio: float, widths: array<int, int>, sizes: string, fallback_width: int} $preset
+   */
+  private function ensureResponsiveImageStyle(string $presetId, array $preset): void {
+    $styleId = "indart_{$presetId}";
+    $responsive = ResponsiveImageStyle::load($styleId);
+    if (!$responsive) {
+      $responsive = ResponsiveImageStyle::create([
+        'id' => $styleId,
+      ]);
+    }
+
+    $imageStyleMappings = [
+      [
+        'image_mapping_type' => 'sizes',
+        'image_mapping' => [
+          'sizes' => $preset['sizes'],
+          'sizes_image_styles' => array_map(
+            fn(int $width): string => $this->imageStyleId($presetId, $width, 'webp'),
+            array_reverse($preset['widths'])
+          ),
+        ],
+        'breakpoint_id' => self::RESPONSIVE_BREAKPOINT_ID,
+        'multiplier' => '1x',
+      ],
+    ];
+
+    $responsive->set('label', $preset['label']);
+    $responsive->set('breakpoint_group', self::RESPONSIVE_BREAKPOINT_GROUP);
+    $responsive->set('image_style_mappings', $imageStyleMappings);
+    $responsive->set('fallback_image_style', $this->imageStyleId($presetId, (int) $preset['fallback_width'], 'webp'));
+    $responsive->save();
+  }
+
+  private function ensureImageFocalPointWidget(): void {
+    $display = EntityFormDisplay::load('media.image.default');
+    if (!$display) {
+      return;
+    }
+    $display->setComponent('field_media_image', [
+      'type' => 'image_focal_point',
+      'weight' => 0,
+      'region' => 'content',
+      'settings' => [
+        'progress_indicator' => 'throbber',
+        'preview_image_style' => 'thumbnail',
+        'offsets' => '50,50',
+      ],
+      'third_party_settings' => [],
+    ]);
+    $display->save();
+  }
+
+  private function imageStyleId(string $presetId, int $width, string $format): string {
+    return "indart_{$presetId}_{$width}_{$format}";
+  }
+
+  private function supportsAvif(): bool {
+    return function_exists('imageavif');
+  }
+
   private function updateMenuLabel(string $menuName, string $label, ?string $ruLabel = NULL): void {
     $label = trim($label);
     if ($label === '') {
@@ -1166,7 +1389,8 @@ final class IndartHomeFromContentSeeder {
       return NULL;
     }
 
-    $uri = 'public://seed/' . basename($relativePath);
+    $safePath = preg_replace('/[^a-z0-9\-_.\\/]+/i', '-', ltrim($relativePath, '/')) ?: basename($relativePath);
+    $uri = 'public://seed/' . $safePath;
     $existingFile = \Drupal::entityTypeManager()->getStorage('file')->loadByProperties(['uri' => $uri]);
     if ($existingFile) {
       $file = reset($existingFile);
@@ -1191,7 +1415,19 @@ final class IndartHomeFromContentSeeder {
       'langcode' => 'ro',
     ]);
     if ($existingMedia) {
-      return reset($existingMedia);
+      $media = reset($existingMedia);
+      if ($media instanceof Media) {
+        $value = $media->get('field_media_image')->first();
+        if (!$value || (int) $value->target_id !== (int) $file->id()) {
+          $media->set('field_media_image', [
+            'target_id' => $file->id(),
+            'alt' => $alt,
+            'focal_point' => '50,50',
+          ]);
+          $media->save();
+        }
+      }
+      return $media instanceof Media ? $media : NULL;
     }
 
     $media = Media::create([
@@ -1202,6 +1438,66 @@ final class IndartHomeFromContentSeeder {
       'field_media_image' => [
         'target_id' => $file->id(),
         'alt' => $alt,
+        'focal_point' => '50,50',
+      ],
+    ]);
+    $media->save();
+    return $media;
+  }
+
+  private function createVideoMediaFromLocalPath(string $relativePath, string $name): ?Media {
+    if ($relativePath === '' || $name === '') {
+      return NULL;
+    }
+    $absolute = DRUPAL_ROOT . '/../capture/' . ltrim($relativePath, '/');
+    if (!is_file($absolute)) {
+      return NULL;
+    }
+
+    $safePath = preg_replace('/[^a-z0-9\-_.\\/]+/i', '-', ltrim($relativePath, '/')) ?: basename($relativePath);
+    $uri = 'public://seed/' . $safePath;
+    $fileStorage = \Drupal::entityTypeManager()->getStorage('file');
+    $existingFile = $fileStorage->loadByProperties(['uri' => $uri]);
+    if ($existingFile) {
+      $file = reset($existingFile);
+    }
+    else {
+      $directory = dirname($uri);
+      \Drupal::service('file_system')->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY);
+      copy($absolute, \Drupal::service('file_system')->realpath($uri));
+      $file = File::create([
+        'uri' => $uri,
+        'status' => 1,
+        'uid' => 1,
+      ]);
+      $file->save();
+    }
+
+    $mediaStorage = \Drupal::entityTypeManager()->getStorage('media');
+    $existingMedia = $mediaStorage->loadByProperties([
+      'bundle' => 'video',
+      'name' => $name,
+      'langcode' => 'ro',
+    ]);
+    if ($existingMedia) {
+      $media = reset($existingMedia);
+      if ($media instanceof Media) {
+        $value = $media->get('field_media_video_file')->first();
+        if (!$value || (int) $value->target_id !== (int) $file->id()) {
+          $media->set('field_media_video_file', ['target_id' => $file->id()]);
+          $media->save();
+        }
+      }
+      return $media instanceof Media ? $media : NULL;
+    }
+
+    $media = Media::create([
+      'bundle' => 'video',
+      'langcode' => 'ro',
+      'name' => $name,
+      'status' => 1,
+      'field_media_video_file' => [
+        'target_id' => $file->id(),
       ],
     ]);
     $media->save();

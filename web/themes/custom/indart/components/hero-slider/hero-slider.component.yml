@@ -4,7 +4,16 @@ status: stable
 props:
   type: object
   properties:
-    slides:
-      type: array
-    autoplay_ms:
-      type: integer
+    poster:
+      type: string
+      title: Poster markup
+    video_sources:
+      type: object
+      title: Viewport-specific video sources
+      properties:
+        desktop:
+          type: string
+        tablet:
+          type: string
+        mobile:
+          type: string

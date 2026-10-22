@@ -1,0 +1,23 @@
+uuid: 5900e47d-2174-469f-8c97-0ede3d1e5bf4
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_gallery_2000_avif
+label: 'Gallery image 2000w avif'
+effects:
+  b2024a7d-f3ca-404c-bfac-944582fc701c:
+    uuid: b2024a7d-f3ca-404c-bfac-944582fc701c
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 2000
+      height: 1333
+      crop_type: focal_point
+  f90fab71-38c9-41a6-bc88-d1587b288813:
+    uuid: f90fab71-38c9-41a6-bc88-d1587b288813
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

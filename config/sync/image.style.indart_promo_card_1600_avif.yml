@@ -1,0 +1,23 @@
+uuid: 0da042d3-5611-46dc-bfb5-ca8675b674c7
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_promo_card_1600_avif
+label: 'Promo card image 1600w avif'
+effects:
+  cdbe1f7a-0c4a-43f4-a2c5-a730184c2412:
+    uuid: cdbe1f7a-0c4a-43f4-a2c5-a730184c2412
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1600
+      height: 696
+      crop_type: focal_point
+  3c8c3b06-54ef-4293-96b1-68d4c09e0e03:
+    uuid: 3c8c3b06-54ef-4293-96b1-68d4c09e0e03
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

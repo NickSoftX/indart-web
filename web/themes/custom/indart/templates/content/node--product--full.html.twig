@@ -9,7 +9,7 @@
   title: label,
   kicker: node.field_kicker.value|default(''),
   intro: content.field_intro|render,
-  gallery: content.field_gallery|render,
+  gallery: indart_product_gallery_render|default(content.field_gallery|render),
 }) }}
 
 {{ include('indart:spec-table', {
@@ -24,7 +24,7 @@
 
 {{ include('indart:interior-gallery', {
   title: 'În interior'|t,
-  content: content.field_interior_gallery|render,
+  content: indart_product_interior_gallery_render|default(content.field_interior_gallery|render),
 }) }}
 
 {{ include('indart:video-block', {

@@ -1,0 +1,23 @@
+uuid: 758bdd7c-58e8-438a-a51e-a3bab8f91ec0
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_logo_480_avif
+label: 'Logo image 480w avif'
+effects:
+  184e7818-9410-4fa4-8886-dce0b645a284:
+    uuid: 184e7818-9410-4fa4-8886-dce0b645a284
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 480
+      height: 240
+      crop_type: focal_point
+  23f81884-6ad2-4c9a-8665-1e3ed3b4c498:
+    uuid: 23f81884-6ad2-4c9a-8665-1e3ed3b4c498
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

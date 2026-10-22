@@ -5,20 +5,12 @@
  */
 #}
 {% set category_url = path('entity.taxonomy_term.canonical', {'taxonomy_term': term.id()}) %}
-{% set media = term.field_card_image.entity ?? null %}
-{% set file = media ? media.field_media_image.entity : null %}
-{% set image_alt = media and media.field_media_image.alt ? media.field_media_image.alt : '' %}
-{% set image_markup = '' %}
-{% if file %}
-  {% set image_src = file_url(file.uri.value) %}
-  {% set image_markup = '<img src="' ~ image_src|e('html_attr') ~ '" alt="' ~ image_alt|e('html_attr') ~ '" loading="lazy" />' %}
-{% endif %}
 
 {{ include('indart:category-card', {
   title: name,
   subtitle: term.field_card_subtitle.value|default(''),
   tagline: term.field_card_tagline.value|default(''),
-  image: image_markup,
+  image: indart_category_card_image|default(''),
   url: category_url,
   cta: '',
 }) }}

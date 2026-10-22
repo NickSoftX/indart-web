@@ -1,0 +1,23 @@
+uuid: 11c1f965-48c3-4efd-9d47-a9bba6cfdba6
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_thumbnail_480_avif
+label: 'Product thumbnail image 480w avif'
+effects:
+  92bba1de-5d83-4fad-bb0b-feded682eed1:
+    uuid: 92bba1de-5d83-4fad-bb0b-feded682eed1
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 480
+      height: 480
+      crop_type: focal_point
+  4bc62d44-3449-4e2c-802f-3e247705e9b5:
+    uuid: 4bc62d44-3449-4e2c-802f-3e247705e9b5
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

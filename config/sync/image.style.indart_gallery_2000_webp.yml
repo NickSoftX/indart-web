@@ -1,0 +1,23 @@
+uuid: 5bca50fe-223b-4ea5-bec8-d264599c9e8a
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_gallery_2000_webp
+label: 'Gallery image 2000w webp'
+effects:
+  4ab77a61-9219-475d-a8c9-bec5a0017684:
+    uuid: 4ab77a61-9219-475d-a8c9-bec5a0017684
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 2000
+      height: 1333
+      crop_type: focal_point
+  2f9cf1a0-fedb-4644-9d64-1b7136fc4418:
+    uuid: 2f9cf1a0-fedb-4644-9d64-1b7136fc4418
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

@@ -1,0 +1,23 @@
+uuid: 6fabe658-b7ff-42b5-897f-11526c5b0b1b
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_category_card_600_webp
+label: 'Category card image 600w webp'
+effects:
+  5cd639ef-3093-4ca5-92bf-1dfb29ff2007:
+    uuid: 5cd639ef-3093-4ca5-92bf-1dfb29ff2007
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 600
+      height: 255
+      crop_type: focal_point
+  fb70706e-032f-4dde-8847-90706c64ee11:
+    uuid: fb70706e-032f-4dde-8847-90706c64ee11
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

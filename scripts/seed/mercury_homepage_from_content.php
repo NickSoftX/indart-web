@@ -294,43 +294,39 @@ final class IndartMercuryHomepageSeeder {
       "langcode" => "ro",
     ]);
 
-    if ($block->hasField("field_video_url") && !$block->get("field_video_url")->isEmpty()) {
-      $video = $block->get("field_video_url")->first();
-      if ($video) {
-        $paragraph->set("field_hero_video_url", [
-          "uri" => $video->uri,
-          "title" => $video->title ?? "",
-        ]);
-      }
+    $posterMedia = $this->loadMediaByName("image", "Seed - hero-poster-source.jpg");
+    if ($posterMedia) {
+      $paragraph->set("field_hero_image_media", ["target_id" => $posterMedia->id()]);
     }
-
-    $slides = $block->hasField("field_slides") ? $block->get("field_slides")->referencedEntities() : [];
-    if (!empty($slides)) {
-      $slide = reset($slides);
-      $media = $slide?->get("field_slide_image")->entity ?? NULL;
-      if ($media) {
-        $paragraph->set("field_hero_image_media", ["target_id" => $media->id()]);
+    else {
+      $slides = $block->hasField("field_slides") ? $block->get("field_slides")->referencedEntities() : [];
+      if (!empty($slides)) {
+        $slide = reset($slides);
+        $media = $slide?->get("field_slide_image")->entity ?? NULL;
+        if ($media) {
+          $paragraph->set("field_hero_image_media", ["target_id" => $media->id()]);
+        }
       }
     }
     $paragraph->save();
 
-    $sourceRu = $block->hasTranslation("ru") ? $block->getTranslation("ru") : $block;
     $ru = $paragraph->addTranslation("ru", []);
-    if ($sourceRu->hasField("field_video_url") && !$sourceRu->get("field_video_url")->isEmpty()) {
-      $video = $sourceRu->get("field_video_url")->first();
-      if ($video) {
-        $ru->set("field_hero_video_url", [
-          "uri" => $video->uri,
-          "title" => $video->title ?? "",
-        ]);
-      }
-    }
     if (!$paragraph->get("field_hero_image_media")->isEmpty()) {
       $ru->set("field_hero_image_media", $paragraph->get("field_hero_image_media")->getValue());
     }
     $ru->save();
 
     return $paragraph;
+  }
+
+  private function loadMediaByName(string $bundle, string $name): ?object {
+    $storage = \Drupal::entityTypeManager()->getStorage("media");
+    $entities = $storage->loadByProperties([
+      "bundle" => $bundle,
+      "name" => $name,
+      "langcode" => "ro",
+    ]);
+    return $entities ? reset($entities) : NULL;
   }
 
   private function buildIconGridParagraph(object $block): Paragraph {

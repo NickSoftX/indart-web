@@ -1,0 +1,23 @@
+uuid: 955066e2-6513-4bf4-a05c-53aefa7a7664
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_gallery_1600_webp
+label: 'Gallery image 1600w webp'
+effects:
+  80f05d1c-7c52-4d11-860b-072e179637c5:
+    uuid: 80f05d1c-7c52-4d11-860b-072e179637c5
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1600
+      height: 1067
+      crop_type: focal_point
+  943a6fc2-f469-4fd4-80b4-60af4f7cd9bc:
+    uuid: 943a6fc2-f469-4fd4-80b4-60af4f7cd9bc
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

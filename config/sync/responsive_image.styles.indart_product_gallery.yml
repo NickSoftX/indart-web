@@ -1,0 +1,29 @@
+uuid: 5c5f4314-b1a7-45ce-81f6-7fb8eb5eca6d
+langcode: ro
+status: true
+dependencies:
+  config:
+    - image.style.indart_product_gallery_1000_webp
+    - image.style.indart_product_gallery_1200_webp
+    - image.style.indart_product_gallery_1600_webp
+    - image.style.indart_product_gallery_2000_webp
+    - image.style.indart_product_gallery_600_webp
+    - image.style.indart_product_gallery_800_webp
+id: indart_product_gallery
+label: 'Product gallery image'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: 100vw
+      sizes_image_styles:
+        - indart_product_gallery_2000_webp
+        - indart_product_gallery_1600_webp
+        - indart_product_gallery_1200_webp
+        - indart_product_gallery_1000_webp
+        - indart_product_gallery_800_webp
+        - indart_product_gallery_600_webp
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: indart_product_gallery_1600_webp
