@@ -156,9 +156,6 @@ final class IndartSeedContent {
 
       $ru = $term->hasTranslation('ru') ? $term->getTranslation('ru') : $term->addTranslation('ru', []);
       $ru->setName($definition['name']);
-      if ($ru->hasField('field_swatches')) {
-        $ru->set('field_swatches', $term->get('field_swatches')->getValue());
-      }
       $translatedProperties = match ($definition['name']) {
         'Allure' => ['Легко очищается', 'Приятная на ощупь', 'Высокая износостойкость'],
         'Great' => ['Устойчива к износу', 'Ровная текстура', 'Подходит для ежедневного использования'],
@@ -504,29 +501,11 @@ final class IndartSeedContent {
       $ru->setTitle($definition['title']);
       $ru->set('field_category', ['target_id' => $categories[$definition['category']]->id()]);
       $ru->set('field_kicker', $definition['kicker_ru']);
-      if ($ru->hasField('field_gallery')) {
-        $ru->set('field_gallery', $node->get('field_gallery')->getValue());
-      }
-      if ($ru->hasField('field_hero_image')) {
-        $ru->set('field_hero_image', $node->get('field_hero_image')->getValue());
-      }
-      if ($ru->hasField('field_interior_gallery')) {
-        $ru->set('field_interior_gallery', $node->get('field_interior_gallery')->getValue());
-      }
       if ($ru->hasField('field_specs')) {
         $ru->set('field_specs', $node->get('field_specs')->getValue());
       }
       if ($ru->hasField('field_variants')) {
         $ru->set('field_variants', $node->get('field_variants')->getValue());
-      }
-      if ($ru->hasField('field_fabric_collections')) {
-        $ru->set('field_fabric_collections', $node->get('field_fabric_collections')->getValue());
-      }
-      if ($ru->hasField('field_projects')) {
-        $ru->set('field_projects', $node->get('field_projects')->getValue());
-      }
-      if ($ru->hasField('field_video')) {
-        $ru->set('field_video', $node->get('field_video')->getValue());
       }
       $leadRu = '<p>' . $definition['lead_ru'] . '</p>';
       if ($ru->hasField('field_lead')) {
@@ -810,9 +789,6 @@ final class IndartSeedContent {
       'field_name' => $nameRu,
       'field_dimensions' => $dimensionsRu,
     ]);
-    if ($ru->hasField('field_image') && !$paragraph->get('field_image')->isEmpty()) {
-      $ru->set('field_image', $paragraph->get('field_image')->getValue());
-    }
     $ru->save();
     return $paragraph;
   }
