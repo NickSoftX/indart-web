@@ -43,7 +43,6 @@ final class IndartHomeFromContentSeeder {
 
     $this->content = $raw;
     $this->mediaIndex = $this->loadMediaIndex();
-    $this->ensureResponsiveMediaPipeline();
     $this->seedHeroMediaAssets();
 
     $this->seedMainMenu();
