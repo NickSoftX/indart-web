@@ -3,4 +3,9 @@ services:
     class: Drupal\indart_site\EventSubscriber\LegacyPathRedirectSubscriber
     tags:
       - { name: event_subscriber }
+  indart_site.image_derivative_quality_subscriber:
+    class: Drupal\indart_site\EventSubscriber\ImageDerivativeQualitySubscriber
+    arguments: ['@config.factory']
+    tags:
+      - { name: event_subscriber }
 

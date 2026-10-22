@@ -7,4 +7,21 @@ a{color:inherit;text-decoration:none}
 img,video,svg{display:block}
 picture.indart-media{display:block;line-height:0}
 picture.indart-media>.indart-media__img{display:block;width:100%;height:auto}
+
+/* WCAG touch-target baseline for links/buttons surfaced on category/product pages. */
+.node__links a,
+.indart-fabric-collection__content .field__item > a{
+  display:inline-flex;
+  align-items:center;
+  min-width:24px;
+  min-height:24px;
+  padding:2px 6px;
+}
+
+form#views-exposed-form-projects-block-by-category input#edit-submit-projects{
+  min-width:24px;
+  min-height:24px;
+  padding:4px 8px;
+  line-height:1.2;
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

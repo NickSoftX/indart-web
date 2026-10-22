@@ -12,6 +12,9 @@ social:
   instagram: ''
   youtube: ''
   tiktok: ''
+image_quality:
+  webp: 85
+  avif: 88
 messenger:
   viber: '+37367200500'
   whatsapp: '37367200500'
