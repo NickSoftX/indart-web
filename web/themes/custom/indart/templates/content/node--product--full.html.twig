@@ -92,7 +92,12 @@
                 {% if fabric.swatches is not empty %}
                   <div class="fabric__swatches">
                     {% for swatch in fabric.swatches %}
-                      <div class="media-zoom media-zoom--swatch">{{ swatch }}</div>
+                      <figure class="media-zoom media-zoom--swatch">
+                        {{ swatch.markup }}
+                        {% if swatch.caption %}
+                          <figcaption class="swatch__caption">{{ swatch.caption }}</figcaption>
+                        {% endif %}
+                      </figure>
                     {% endfor %}
                   </div>
                 {% endif %}
@@ -234,6 +239,16 @@
         {% for project in product.projects %}
           <button class="p-projects__item media-zoom media-zoom--project" type="button" data-lightbox-src="{{ project.full }}" data-lightbox-group="projects">
             {{ project.thumb }}
+            {% if project.title or project.description %}
+              <span class="p-projects__meta">
+                {% if project.title %}
+                  <span class="p-projects__meta-title">{{ project.title }}</span>
+                {% endif %}
+                {% if project.description %}
+                  <span class="p-projects__meta-description">{{ project.description }}</span>
+                {% endif %}
+              </span>
+            {% endif %}
           </button>
         {% endfor %}
       </div>

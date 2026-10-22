@@ -58,6 +58,22 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await page.goto(new URL(path, BASE_URL).toString(), { waitUntil: "domcontentloaded" });
   await page.waitForLoadState("networkidle");
 
+  const visualAudit = await page.evaluate(() => {
+    const heroImage = document.querySelector(".p-hero .indart-media__img") as HTMLImageElement | null;
+    const main = document.querySelector("main");
+    const article = document.querySelector(".node--type-product");
+    return {
+      heroObjectPosition: heroImage ? window.getComputedStyle(heroImage).objectPosition : "",
+      heroSource: heroImage ? (heroImage.currentSrc || heroImage.src || "") : "",
+      mainBackground: main ? window.getComputedStyle(main).backgroundColor : "",
+      articleBackground: article ? window.getComputedStyle(article).backgroundColor : "",
+    };
+  });
+  expect(visualAudit.heroObjectPosition).toContain("50% 71%");
+  expect(visualAudit.heroSource).toMatch(/indart_product_hero_(desktop|tablet|mobile)_/);
+  expect(visualAudit.mainBackground).toBe("rgb(255, 255, 255)");
+  expect(visualAudit.articleBackground).toBe("rgb(255, 255, 255)");
+
   const firstRealLabel = await getVisibleGalleryLabel(page);
   await page.locator(".p-gallery__btn--next").click();
   await waitForGalleryTransition(page);
@@ -85,6 +101,11 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await tabs.nth(1).click();
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#p-mat")).toBeVisible();
+  const firstSwatch = page.locator(".media-zoom--swatch").first();
+  const swatchCaption = firstSwatch.locator(".swatch__caption");
+  await expect(swatchCaption).toHaveCSS("opacity", "0");
+  await firstSwatch.hover();
+  await expect(swatchCaption).toHaveCSS("opacity", "1");
   const fabricsButton = page.locator(".fabrics__btn");
   await fabricsButton.hover();
   await expect(fabricsButton).toHaveCSS("background-color", "rgb(176, 203, 31)");
@@ -102,6 +123,17 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await expect(orderDialog.locator('input[name="price"]')).toHaveCount(0);
   await expect(orderDialog.locator('input[name="erp_item_code"]')).toHaveCount(0);
   await expect(orderDialog.locator('input[name="variant_name"]')).toHaveCount(0);
+  const consentRow = orderDialog.locator(".form-type-checkbox").first();
+  await expect(consentRow).toBeVisible();
+  const consentAlignment = await consentRow.evaluate((row) => {
+    const input = row.querySelector('input[type="checkbox"]');
+    const label = row.querySelector("label");
+    if (!(input instanceof HTMLElement) || !(label instanceof HTMLElement)) {
+      return Number.POSITIVE_INFINITY;
+    }
+    return Math.abs(input.getBoundingClientRect().top - label.getBoundingClientRect().top);
+  });
+  expect(consentAlignment).toBeLessThanOrEqual(4);
   await page.keyboard.press("Escape");
   await expect(orderDialog).not.toBeVisible();
   await expect(firstVariant).toBeFocused();

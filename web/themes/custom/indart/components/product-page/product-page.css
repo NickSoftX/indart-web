@@ -3,12 +3,14 @@
 :where(.node--type-product) :where(button){font:inherit}
 :where(.node--type-product) :where(.field,.field__item){margin:0}
 :where(.node--type-product) :where(.field__label){display:none}
+:where(.node--type-product){background:#fff}
+main:has(.node--type-product){background:#fff}
 
 .p-section-title,.p-head h2{text-transform:uppercase}
 
 .p-hero{height:41.04vw;overflow:hidden;background:var(--c-surface)}
 .p-hero .indart-media{display:block;width:100%;height:100%}
-.p-hero .indart-media__img{width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.p-hero .indart-media__img{width:100%;height:100%;object-fit:cover;object-position:50% 71%}
 
 .p-intro{position:relative;padding:3.75vw 0 calc(4.58vw - 7px);text-align:center}
 .breadcrumb{position:absolute;left:2vw;top:calc(8px + 1.25vw);display:flex;flex-wrap:wrap;align-items:center;font-size:15px;line-height:normal;color:var(--c-text);text-align:left}
@@ -143,8 +145,11 @@
 .order__product{margin-top:6px;color:var(--c-text);font-size:16px}
 .order .form-item{margin-top:18px}
 .order .form-item > label{display:block;font-size:14px;color:var(--c-text)}
-.order .form-item input,.order .form-item textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--c-link);font:16px/1.4 var(--font);color:#131313;background:#fff}
-.order .form-item input:focus,.order .form-item textarea:focus{outline:2px solid #b0cb1f;outline-offset:0;border-color:#131313}
+.order .form-item input:not([type=checkbox]):not([type=radio]),.order .form-item textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--c-link);font:16px/1.4 var(--font);color:#131313;background:#fff}
+.order .form-item input:not([type=checkbox]):not([type=radio]):focus,.order .form-item textarea:focus{outline:2px solid #b0cb1f;outline-offset:0;border-color:#131313}
+.order .form-type-checkbox{display:flex;align-items:flex-start;gap:10px;text-align:left}
+.order .form-type-checkbox input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;margin:2px 0 0}
+.order .form-type-checkbox label{margin:0;line-height:1.5}
 .order .form-actions{margin-top:24px}
 .order .form-actions .button{width:100%;height:56px;background:#000;color:#fff;border:0;font:18px var(--font);cursor:pointer}
 .order .form-actions .button:hover{background:#464646}
@@ -155,6 +160,13 @@
 .media-zoom::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgba(0,0,0,.3);opacity:0;transition:opacity .4s}
 .media-zoom--project::after{opacity:1}
 .media-zoom--swatch::after{display:none}
+.media-zoom--swatch{border-radius:5px;overflow:hidden}
+
+.swatch__caption{position:absolute;left:0;right:0;bottom:30px;padding:0 8px;text-align:center;color:#fff;font-size:18px;line-height:1.3;opacity:0;transition:opacity .4s;pointer-events:none}
+
+.p-projects__meta{position:absolute;top:0;left:0;right:0;padding:30px;text-align:left;color:#fff;font-size:15px;line-height:1.6;display:flex;flex-direction:column;gap:4px;opacity:1;transition:opacity .4s;pointer-events:none}
+.p-projects__meta-title{display:block}
+.p-projects__meta-description{display:block}
 
 .dlg--lightbox{width:100vw;height:100vh;max-width:100vw;max-height:100vh;background:#fff}
 .dlg--lightbox::backdrop{background:#fff}
@@ -174,9 +186,15 @@
   .media-zoom:hover .indart-media__img,.media-zoom:focus-visible .indart-media__img{transform:scale(1.1)}
   .media-zoom--interior:hover::after,.media-zoom--interior:focus-visible::after{opacity:1}
   .media-zoom--project:hover::after,.media-zoom--project:focus-visible::after{opacity:0}
+  .media-zoom--swatch:hover .swatch__caption,.media-zoom--swatch:focus-visible .swatch__caption{opacity:1}
+  .media-zoom--project:hover .p-projects__meta,.media-zoom--project:focus-visible .p-projects__meta{opacity:0}
   .p-cta:hover{background:#131313;border-color:#131313}
   .fabrics__btn:hover{background:#b0cb1f;color:#fff}
   .msg-btn--wa:hover,.msg-btn--tg:hover{background:#131313;color:#fff}
+}
+
+@media (hover:none), (pointer:coarse){
+  .swatch__caption{opacity:1}
 }
 @media (max-width:1000px){
   .breadcrumb{left:21px;top:20px;font-size:16px}

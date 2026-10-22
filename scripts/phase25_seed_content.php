@@ -116,17 +116,79 @@ final class IndartSeedContent {
       [
         'name' => 'Allure',
         'type' => 'velur',
-        'martindale' => 45000,
-        'colors' => 26,
-        'properties' => ['Ușor de întreținut', 'Plăcut la atingere', 'Rezistență ridicată'],
+        'martindale' => 80000,
+        'colors' => 15,
+        'properties_ro' => [
+          'Test Martindale: 80 000',
+          'Tip: velur',
+          'Hidrofugă',
+          'Rezistență sporită',
+          'Ușor de curățat',
+          'Paletă bogată de culori: 15 variante',
+        ],
+        'properties_ru' => [
+          'Тест Мартиндейла: 80 000',
+          'Тип: велюр',
+          'Водоотталкивающая',
+          'Повышенная износостойкость',
+          'Легко чистится',
+          'Богатая палитра цветов: 15 вариантов',
+        ],
+        'swatch_names_ro' => [
+          'Allure Light Grey',
+          'Allure Beige',
+          'Allure Latte',
+          'Allure Grey',
+          'Allure Graphite',
+          'Allure Light Grey',
+        ],
+        'swatch_names_ru' => [
+          'Allure светло-серый',
+          'Allure бежевый',
+          'Allure латте',
+          'Allure серый',
+          'Allure графит',
+          'Allure светло-серый',
+        ],
         'slug' => '/blank-23',
       ],
       [
         'name' => 'Great',
         'type' => 'velur',
-        'martindale' => 50000,
-        'colors' => 18,
-        'properties' => ['Rezistent la uzură', 'Textură uniformă', 'Potrivit pentru uz zilnic'],
+        'martindale' => 69998,
+        'colors' => 12,
+        'properties_ro' => [
+          'Test Martindale: 69 998',
+          'Tip: velur',
+          'Hidrofugă',
+          'Rezistență sporită',
+          'Ușor de curățat',
+          'Paletă bogată de culori: 12 variante',
+        ],
+        'properties_ru' => [
+          'Тест Мартиндейла: 69 998',
+          'Тип: велюр',
+          'Водоотталкивающая',
+          'Повышенная износостойкость',
+          'Легко чистится',
+          'Богатая палитра цветов: 12 вариантов',
+        ],
+        'swatch_names_ro' => [
+          'Great Light Grey',
+          'Great Shade 2',
+          'Great Shade 3',
+          'Great Shade 4',
+          'Great Shade 5',
+          'Great Light Grey',
+        ],
+        'swatch_names_ru' => [
+          'Great светло-серый',
+          'Great оттенок 2',
+          'Great оттенок 3',
+          'Great оттенок 4',
+          'Great оттенок 5',
+          'Great светло-серый',
+        ],
         'slug' => '/blank-23',
       ],
     ];
@@ -137,7 +199,10 @@ final class IndartSeedContent {
       $term->set('field_martindale', $definition['martindale']);
       $term->set('field_fabric_type', $definition['type']);
       $term->set('field_colors_count', $definition['colors']);
-      $term->set('field_properties', $definition['properties']);
+      $term->set('field_properties', array_map(
+        static fn(string $line): array => ['value' => $line],
+        $definition['properties_ro']
+      ));
 
       $swatches = [];
       $swatchAltRo = [];
@@ -146,8 +211,21 @@ final class IndartSeedContent {
         $swatchAltRo[] = sprintf('%s, nuanța %d', $definition['name'], $index);
         $swatchAltRu[] = sprintf('%s, оттенок %d', $definition['name'], $index);
       }
-      foreach ($this->createImageMediaListFromSlugWithLocalizedAlts($definition['slug'], 6, $swatchAltRo, $swatchAltRu) as $media) {
-        $swatches[] = ['target_id' => $media->id()];
+      $sourceSwatches = $this->createImageMediaListFromSlugWithLocalizedAlts($definition['slug'], 5, $swatchAltRo, $swatchAltRu);
+      if ($sourceSwatches) {
+        $mediaPool = $sourceSwatches;
+        while (count($mediaPool) < 5) {
+          $mediaPool[] = $sourceSwatches[count($mediaPool) % count($sourceSwatches)];
+        }
+        $mediaPool[] = $sourceSwatches[0];
+        foreach (array_slice($mediaPool, 0, 6) as $index => $media) {
+          $this->applyLocalizedMediaName(
+            $media,
+            (string) ($definition['swatch_names_ro'][$index] ?? ''),
+            (string) ($definition['swatch_names_ru'][$index] ?? '')
+          );
+          $swatches[] = ['target_id' => $media->id()];
+        }
       }
       if ($swatches) {
         $term->set('field_swatches', $swatches);
@@ -156,12 +234,10 @@ final class IndartSeedContent {
 
       $ru = $term->hasTranslation('ru') ? $term->getTranslation('ru') : $term->addTranslation('ru', []);
       $ru->setName($definition['name']);
-      $translatedProperties = match ($definition['name']) {
-        'Allure' => ['Легко очищается', 'Приятная на ощупь', 'Высокая износостойкость'],
-        'Great' => ['Устойчива к износу', 'Ровная текстура', 'Подходит для ежедневного использования'],
-        default => [],
-      };
-      $ru->set('field_properties', $translatedProperties ?: $definition['properties']);
+      $ru->set('field_properties', array_map(
+        static fn(string $line): array => ['value' => $line],
+        $definition['properties_ru']
+      ));
       $ru->save();
       $terms[$definition['name']] = $term;
     }
@@ -413,6 +489,9 @@ final class IndartSeedContent {
           (string) ($definition['hero_image_alt_ru'] ?? '')
         );
         if ($heroMedia) {
+          if ($definition['title'] === 'Venezia') {
+            $this->applyMediaFocalPoint($heroMedia, 50, 71);
+          }
           $node->set('field_hero_image', ['target_id' => $heroMedia->id()]);
         }
       }
@@ -1127,6 +1206,66 @@ final class IndartSeedContent {
           'target_id' => $targetId,
           'alt' => $altRu,
         ]);
+        $ru->save();
+        $updated = TRUE;
+      }
+    }
+
+    if ($updated) {
+      \Drupal::service('entity_type.manager')->getStorage('media')->resetCache([(int) $media->id()]);
+    }
+  }
+
+  private function applyMediaFocalPoint(Media $media, int $x, int $y): void {
+    if (!$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
+      return;
+    }
+    $value = max(0, min(100, $x)) . ',' . max(0, min(100, $y));
+    $updated = FALSE;
+    foreach (['ro', 'ru'] as $langcode) {
+      if (!$media->hasTranslation($langcode) && $langcode === 'ru') {
+        continue;
+      }
+      $translation = $media->hasTranslation($langcode) ? $media->getTranslation($langcode) : $media;
+      $item = $translation->get('field_media_image')->first();
+      if (!$item) {
+        continue;
+      }
+      if ((string) ($item->focal_point ?? '') !== $value) {
+        $translation->set('field_media_image', [
+          'target_id' => (int) $item->target_id,
+          'alt' => (string) ($item->alt ?? ''),
+          'title' => (string) ($item->title ?? ''),
+          'focal_point' => $value,
+        ]);
+        $translation->save();
+        $updated = TRUE;
+      }
+    }
+    if ($updated) {
+      \Drupal::service('entity_type.manager')->getStorage('media')->resetCache([(int) $media->id()]);
+    }
+  }
+
+  private function applyLocalizedMediaName(Media $media, string $nameRo, string $nameRu): void {
+    $nameRo = trim($nameRo);
+    $nameRu = trim($nameRu);
+    if ($nameRo === '' && $nameRu === '') {
+      return;
+    }
+
+    $updated = FALSE;
+    $ro = $media->hasTranslation('ro') ? $media->getTranslation('ro') : $media;
+    if ($nameRo !== '' && trim((string) $ro->label()) !== $nameRo) {
+      $ro->setName($nameRo);
+      $ro->save();
+      $updated = TRUE;
+    }
+
+    if ($nameRu !== '') {
+      $ru = $media->hasTranslation('ru') ? $media->getTranslation('ru') : $media->addTranslation('ru', []);
+      if (trim((string) $ru->label()) !== $nameRu) {
+        $ru->setName($nameRu);
         $ru->save();
         $updated = TRUE;
       }

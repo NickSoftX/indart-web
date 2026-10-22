@@ -181,11 +181,7 @@ function _indart_product_view_model(NodeInterface $node, string $langcode): arra
   }
 
   $model = [
-    "hero_image" => $heroMedia ? _indart_render_media_markup($heroMedia, $langcode, "product_gallery", [
-      "sizes" => "100vw",
-      "loading" => "eager",
-      "fetchpriority" => "high",
-    ]) : "",
+    "hero_image" => $heroMedia ? _indart_render_product_hero_markup($heroMedia, $langcode) : "",
     "breadcrumb" => _indart_product_breadcrumb($node, $langcode),
     "kicker" => trim((string) ($node->get("field_kicker")->value ?? "")),
     "title" => $node->label(),
@@ -902,6 +898,63 @@ function _indart_render_media_markup($media, string $langcode, ?string $preset =
 }
 
 /**
+ * Render product hero image with breakpoint-specific focal-point crops.
+ */
+function _indart_render_product_hero_markup($media, string $langcode) {
+  $media = _indart_entity_translation_context($media, $langcode);
+  if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
+    return "";
+  }
+  $item = $media->get("field_media_image")->first();
+  $file = $item?->entity;
+  if (!$file) {
+    return "";
+  }
+
+  $desktopWebp = _indart_style_url($file->getFileUri(), "indart_product_hero_desktop_2000_webp");
+  $desktopAvif = _indart_style_url($file->getFileUri(), "indart_product_hero_desktop_2000_avif");
+  $tabletWebp = _indart_style_url($file->getFileUri(), "indart_product_hero_tablet_875_webp");
+  $tabletAvif = _indart_style_url($file->getFileUri(), "indart_product_hero_tablet_875_avif");
+  $mobileWebp = _indart_style_url($file->getFileUri(), "indart_product_hero_mobile_390_webp");
+  $mobileAvif = _indart_style_url($file->getFileUri(), "indart_product_hero_mobile_390_avif");
+  if ($desktopWebp === "" || $tabletWebp === "" || $mobileWebp === "") {
+    return _indart_render_media_markup($media, $langcode, "product_gallery", [
+      "sizes" => "100vw",
+      "loading" => "eager",
+      "fetchpriority" => "high",
+      "class" => "indart-media--product-hero",
+    ]);
+  }
+
+  $focalPoint = trim((string) ($item->focal_point ?? "50,71"));
+  if (!preg_match('/^\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*$/', $focalPoint, $matches)) {
+    $matches = [0, "50", "71"];
+  }
+  $posX = max(0, min(100, (float) $matches[1]));
+  $posY = max(0, min(100, (float) $matches[2]));
+  $alt = trim((string) ($item->alt ?? ""));
+
+  $markup = '<picture class="indart-media indart-media--product-hero">';
+  if ($mobileAvif !== "") {
+    $markup .= '<source media="(max-width: 750px)" type="image/avif" srcset="' . Html::escape($mobileAvif) . '" sizes="100vw">';
+  }
+  $markup .= '<source media="(max-width: 750px)" type="image/webp" srcset="' . Html::escape($mobileWebp) . '" sizes="100vw">';
+  if ($tabletAvif !== "") {
+    $markup .= '<source media="(max-width: 1000px)" type="image/avif" srcset="' . Html::escape($tabletAvif) . '" sizes="100vw">';
+  }
+  $markup .= '<source media="(max-width: 1000px)" type="image/webp" srcset="' . Html::escape($tabletWebp) . '" sizes="100vw">';
+  if ($desktopAvif !== "") {
+    $markup .= '<source media="(min-width: 1001px)" type="image/avif" srcset="' . Html::escape($desktopAvif) . '" sizes="100vw">';
+  }
+  $markup .= '<source media="(min-width: 1001px)" type="image/webp" srcset="' . Html::escape($desktopWebp) . '" sizes="100vw">';
+  $markup .= '<img class="indart-media__img" src="' . Html::escape($desktopWebp) . '" alt="' . Html::escape($alt) . '"'
+    . ' width="2000" height="821" loading="eager" decoding="async" fetchpriority="high"'
+    . ' style="object-position:' . Html::escape((string) $posX) . "% " . Html::escape((string) $posY) . '%">';
+  $markup .= "</picture>";
+  return Markup::create($markup);
+}
+
+/**
  * Render hero poster with desktop/mobile art direction.
  */
 function _indart_render_hero_poster_markup($media, string $langcode) {
@@ -1272,7 +1325,7 @@ function _indart_product_specs(NodeInterface $node, string $langcode): array {
  *   kicker: string,
  *   name: string,
  *   props: array<int, string>,
- *   swatches: array<int, mixed>
+ *   swatches: array<int, array{markup: mixed, caption: string}>
  * }>
  *   Fabric groups.
  */
@@ -1287,28 +1340,35 @@ function _indart_product_fabrics(NodeInterface $node, string $langcode): array {
     $entity = _indart_entity_translation_context($term, $langcode);
 
     $props = [];
-    $martindale = (int) ($entity->get("field_martindale")->value ?? 0);
-    if ($martindale > 0) {
-      $props[] = (string) t("Test Martindale: @value", [
-        "@value" => number_format($martindale, 0, ".", " "),
-      ], ["context" => "indart"]);
-    }
-    $fabricType = trim((string) ($entity->get("field_fabric_type")->value ?? ""));
-    if ($fabricType !== "") {
-      $props[] = (string) t("Type: @type", ["@type" => $fabricType], ["context" => "indart"]);
-    }
-    $propertyText = trim((string) ($entity->get("field_properties")->value ?? ""));
-    if ($propertyText !== "") {
-      foreach (preg_split("/(?:\\r\\n|\\r|\\n|;)/u", $propertyText) ?: [] as $line) {
-        $clean = trim((string) $line);
-        if ($clean !== "") {
-          $props[] = $clean;
+    if ($entity->hasField("field_properties") && !$entity->get("field_properties")->isEmpty()) {
+      foreach ($entity->get("field_properties")->getValue() as $propertyItem) {
+        $propertyText = trim((string) ($propertyItem["value"] ?? ""));
+        if ($propertyText === "") {
+          continue;
+        }
+        foreach (preg_split("/(?:\\r\\n|\\r|\\n|;)/u", $propertyText) ?: [] as $line) {
+          $clean = trim((string) $line);
+          if ($clean !== "") {
+            $props[] = $clean;
+          }
         }
       }
     }
-    $colorsCount = (int) ($entity->get("field_colors_count")->value ?? 0);
-    if ($colorsCount > 0) {
-      $props[] = (string) t("Rich color palette: @count options", ["@count" => $colorsCount], ["context" => "indart"]);
+    if ($props === []) {
+      $martindale = (int) ($entity->get("field_martindale")->value ?? 0);
+      if ($martindale > 0) {
+        $props[] = (string) t("Test Martindale: @value", [
+          "@value" => number_format($martindale, 0, ".", " "),
+        ], ["context" => "indart"]);
+      }
+      $fabricType = trim((string) ($entity->get("field_fabric_type")->value ?? ""));
+      if ($fabricType !== "") {
+        $props[] = (string) t("Type: @type", ["@type" => $fabricType], ["context" => "indart"]);
+      }
+      $colorsCount = (int) ($entity->get("field_colors_count")->value ?? 0);
+      if ($colorsCount > 0) {
+        $props[] = (string) t("Rich color palette: @count options", ["@count" => $colorsCount], ["context" => "indart"]);
+      }
     }
 
     $swatches = [];
@@ -1320,14 +1380,22 @@ function _indart_product_fabrics(NodeInterface $node, string $langcode): array {
     if ($swatchSource->hasField("field_swatches") && !$swatchSource->get("field_swatches")->isEmpty()) {
       $swatchIndex = 1;
       foreach ($swatchSource->get("field_swatches")->referencedEntities() as $swatch) {
+        $swatchEntity = _indart_entity_translation_context($swatch, $langcode);
         $swatchAlt = $langcode === "ru"
           ? sprintf("%s, оттенок %d", $entity->label(), $swatchIndex)
           : sprintf("%s, nuanța %d", $entity->label(), $swatchIndex);
-        $swatches[] = _indart_render_media_markup($swatch, $langcode, "gallery", [
-          "sizes" => "(max-width:750px) 48vw, 26vw",
-          "loading" => "lazy",
-          "alt" => $swatchAlt,
-        ]);
+        $swatchCaption = trim((string) $swatchEntity->label());
+        if (str_starts_with($swatchCaption, "Seed - ")) {
+          $swatchCaption = "";
+        }
+        $swatches[] = [
+          "markup" => _indart_render_media_markup($swatchEntity, $langcode, "gallery", [
+            "sizes" => "(max-width:750px) 48vw, 26vw",
+            "loading" => "lazy",
+            "alt" => $swatchAlt,
+          ]),
+          "caption" => $swatchCaption,
+        ];
         $swatchIndex++;
       }
     }
@@ -1493,7 +1561,13 @@ function _indart_product_info_tabs(string $langcode): array {
 /**
  * Build projects slider items from explicit project references.
  *
- * @return array<int, array{thumb: mixed, full: string, alt: string}>
+ * @return array<int, array{
+ *   thumb: mixed,
+ *   full: string,
+ *   alt: string,
+ *   title: string,
+ *   description: string
+ * }>
  *   Prepared project cards.
  */
 function _indart_product_project_slides(NodeInterface $node, string $langcode): array {
@@ -1541,11 +1615,24 @@ function _indart_product_project_slides(NodeInterface $node, string $langcode): 
         ]),
         "full" => \Drupal::service("file_url_generator")->generateString($file->getFileUri()),
         "alt" => trim((string) ($imageItem->alt ?? "")),
+        "title" => _indart_media_overlay_title($media),
+        "description" => trim((string) ($imageItem->title ?? "")),
       ];
     }
   }
 
   return $items;
+}
+
+/**
+ * Build optional project overlay title from media metadata.
+ */
+function _indart_media_overlay_title(object $media): string {
+  $title = trim((string) $media->label());
+  if ($title === "" || str_starts_with($title, "Seed - ")) {
+    return "";
+  }
+  return $title;
 }
 
 /**
