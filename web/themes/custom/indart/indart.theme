@@ -82,6 +82,24 @@ function indart_preprocess_page(array &$variables): void {
 }
 
 /**
+ * Implements hook_preprocess_html().
+ */
+function indart_preprocess_html(array &$variables): void {
+  $themePath = \Drupal::service("extension.list.theme")->getPath("indart");
+  $href = base_path() . $themePath . "/fonts/montserrat/montserrat-400-latin-latinext-cyrillic.woff2";
+  $variables["#attached"]["html_head_link"][] = [
+    [
+      "rel" => "preload",
+      "href" => $href,
+      "as" => "font",
+      "type" => "font/woff2",
+      "crossorigin" => "anonymous",
+    ],
+    "indart_font_preload_400",
+  ];
+}
+
+/**
  * Implements hook_preprocess_node().
  */
 function indart_preprocess_node(array &$variables): void {
@@ -1038,9 +1056,11 @@ function _indart_render_media_field_collection(NodeInterface $node, string $fiel
   $markup = "";
   foreach ($entities as $delta => $media) {
     $loading = $delta === 0 ? "eager" : "lazy";
+    $fetchpriority = $delta === 0 ? "high" : "";
     $markup .= _indart_render_media_markup($media, $langcode, $preset, [
       "loading" => $loading,
       "decoding" => "async",
+      "fetchpriority" => $fetchpriority,
     ]);
   }
   return $markup === "" ? "" : Markup::create($markup);

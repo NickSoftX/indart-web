@@ -18,22 +18,6 @@ final class IndartPathsRedirectsSetup {
     '/catalog/mobilier-tapițat/pat-veneția' => '/catalog/mobilier-tapitat/venezia',
     '/catalog/mobilier-tapițat/pat-veneția-1' => '/catalog/mobilier-tapitat/dulap-basic',
     '/catalog/mobilă-pentru-dormitor/pat-z' => '/catalog/mobila-pentru-dormitor/pat-z',
-    '/category/all-products' => '/catalog',
-    '/product-page/ваш-товар-11' => '/catalog',
-    '/blank-9' => '/mobila-la-comanda',
-    '/blank-3' => '/faq',
-    '/blank-6' => '/contacte',
-    '/blank-13' => '/bucatarii-la-comanda',
-    '/blank-12-1-2' => '/paturi',
-    '/blank-23' => '/materiale-pentru-tapiterie',
-    '/blank-16' => '/despre-noi',
-    '/blank-19-1-2' => '/garantia',
-    '/blank-19' => '/plata',
-    '/blank-19-1' => '/livrare',
-    '/blank-20' => '/arhitecti-designeri',
-    '/blank' => '/parteneriate-b2b',
-    '/blank-21' => '/termeni-si-conditii',
-    '/blank-11' => '/sitemap',
   ];
 
   public function run(): void {

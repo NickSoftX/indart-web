@@ -1,0 +1,6 @@
+services:
+  indart_site.legacy_path_redirect_subscriber:
+    class: Drupal\indart_site\EventSubscriber\LegacyPathRedirectSubscriber
+    tags:
+      - { name: event_subscriber }
+
