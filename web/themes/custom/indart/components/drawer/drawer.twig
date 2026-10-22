@@ -25,8 +25,8 @@
 {% endmacro %}
 
 {% import _self as icons %}
-{% set drawer_open_label = open_menu_label|default('Deschide meniul') %}
-{% set drawer_close_label = close_menu_label|default('Închide meniul') %}
+{% set drawer_open_label = open_menu_label|default('Open menu'|t({}, {'context': 'indart'})) %}
+{% set drawer_close_label = close_menu_label|default('Close menu'|t({}, {'context': 'indart'})) %}
 
 {% macro render_drawer(items, level, open_label) %}
   <ul>
@@ -52,7 +52,7 @@
 
 <aside class="drawer" id="drawer" aria-hidden="true" inert tabindex="-1">
   {% if main_menu_tree %}
-    <nav class="drawer__nav" aria-label="{{ 'Meniu'|t }}">
+    <nav class="drawer__nav" aria-label="{{ 'Menu'|t({}, {'context': 'indart'}) }}">
       {{ drawer.render_drawer(main_menu_tree, 1, drawer_open_label) }}
     </nav>
   {% endif %}

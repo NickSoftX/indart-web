@@ -169,6 +169,15 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await expect(frame.locator("iframe")).toHaveAttribute("src", /youtube-nocookie/);
 
   if (path.includes("/ru/")) {
+    const hasRomanianDiacriticsInAccessibilityAttrs = await page.evaluate(() => {
+      const regex = /[ăâîșțĂÂÎȘȚ]/u;
+      return Array.from(document.querySelectorAll("[aria-label],[title],[alt]")).some((node) => {
+        const attrs = [node.getAttribute("aria-label"), node.getAttribute("title"), node.getAttribute("alt")];
+        return attrs.some((value) => Boolean(value) && regex.test(value || ""));
+      });
+    });
+    expect(hasRomanianDiacriticsInAccessibilityAttrs).toBeFalsy();
+
     await page.locator(".p-cta").click();
     const orderDialog = page.locator("#orderDlg");
     await expect(orderDialog).toBeVisible();
@@ -209,6 +218,15 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
     expect(hasRomanianDiacritics).toBeFalsy();
     await page.keyboard.press("Escape");
     await expect(orderDialog).not.toBeVisible();
+  } else {
+    const hasEnglishAriaLabelWords = await page.evaluate(() => {
+      const forbidden = /\b(image|previous|next|gallery|play|video|menu|close|projects)\b/i;
+      return Array.from(document.querySelectorAll("[aria-label]")).some((node) => {
+        const value = node.getAttribute("aria-label") || "";
+        return forbidden.test(value);
+      });
+    });
+    expect(hasEnglishAriaLabelWords).toBeFalsy();
   }
 
   await page.screenshot({

@@ -164,7 +164,7 @@
       }
       const iframe = document.createElement("iframe");
       iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
-      iframe.title = root.getAttribute("data-video-title") || "Video";
+      iframe.title = root.getAttribute("data-video-title") || Drupal.t("Video", {}, { context: "indart" });
       iframe.allow = "autoplay; encrypted-media; picture-in-picture";
       iframe.allowFullscreen = true;
       frame.innerHTML = "";

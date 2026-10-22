@@ -29,7 +29,7 @@
   </section>
 
   {% if product.gallery is not empty %}
-    <section class="p-gallery" aria-roledescription="{{ 'carousel'|t({}, {'context': 'indart'}) }}" aria-label="{{ 'Product gallery'|t({}, {'context': 'indart'}) }}">
+    <section class="p-gallery" aria-roledescription="{{ 'carousel'|t({}, {'context': 'indart'}) }}" aria-label="{{ '@title gallery'|t({'@title': intro_title}, {'context': 'indart'}) }}">
       <div class="p-gallery__viewport">
         <div class="p-gallery__track">
           {% for slide in product.gallery %}
@@ -187,7 +187,7 @@
   </header>
   {% if info_tabs is not empty %}
     <section class="p-info" data-tabs>
-      <div class="tabs__list" role="tablist" aria-label="{{ 'Plată, livrare, montare'|t({}, {'context': 'indart'}) }}">
+      <div class="tabs__list" role="tablist" aria-label="{{ 'Payment, delivery, assembly'|t({}, {'context': 'indart'}) }}">
         {% for tab in info_tabs %}
           <button
             class="tabs__tab"
@@ -248,7 +248,7 @@
 
   <dialog class="dlg" id="orderDlg" aria-labelledby="orderTitle">
     <div class="order">
-      <button class="dlg__close" type="button" data-close aria-label="{{ 'Închide'|t({}, {'context': 'indart'}) }}">
+      <button class="dlg__close" type="button" data-close aria-label="{{ 'Close'|t({}, {'context': 'indart'}) }}">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
       </button>
       <h2 id="orderTitle">{{ 'Solicită o ofertă'|t({}, {'context': 'indart'}) }}</h2>
@@ -260,12 +260,12 @@
       {% endif %}
     </div>
   </dialog>
-  <dialog class="dlg dlg--lightbox" id="lightbox" role="dialog" aria-label="{{ 'Galerie foto'|t({}, {'context': 'indart'}) }}">
+  <dialog class="dlg dlg--lightbox" id="lightbox" role="dialog" aria-label="{{ 'Photo gallery'|t({}, {'context': 'indart'}) }}">
     <div class="lightbox">
       <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="{{ 'Previous image'|t({}, {'context': 'indart'}) }}">
         <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
       </button>
-      <button class="dlg__close" type="button" data-close aria-label="{{ 'Închide'|t({}, {'context': 'indart'}) }}">
+      <button class="dlg__close" type="button" data-close aria-label="{{ 'Close'|t({}, {'context': 'indart'}) }}">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
       </button>
       <img id="lightboxImg" alt="">

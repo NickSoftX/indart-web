@@ -43,8 +43,8 @@ function indart_preprocess_page(array &$variables): void {
   $variables["indart_language_switcher_links"] = _indart_language_switcher_links();
   $contentLangcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   $variables["indart_current_language_code"] = strtoupper($contentLangcode);
-  $variables["indart_ui_open_menu_label"] = $contentLangcode === "ru" ? "Открыть меню" : "Deschide meniul";
-  $variables["indart_ui_close_menu_label"] = $contentLangcode === "ru" ? "Закрыть меню" : "Închide meniul";
+  $variables["indart_ui_open_menu_label"] = (string) \Drupal::translation()->translate("Open menu", [], ["context" => "indart"]);
+  $variables["indart_ui_close_menu_label"] = (string) \Drupal::translation()->translate("Close menu", [], ["context" => "indart"]);
   $variables["indart_footer_menu_1"] = _indart_build_menu("indart_footer_1", 2);
   $variables["indart_footer_menu_2"] = _indart_build_menu("indart_footer_2", 2);
   $variables["indart_footer_menu_3"] = _indart_build_menu("indart_footer_3", 2);
@@ -159,8 +159,9 @@ function _indart_product_view_model(NodeInterface $node, string $langcode): arra
   }
 
   $priceNote = _indart_node_text_markup($node, "field_price_note");
-  $gallery = _indart_media_items($node, "field_gallery", $langcode, "product_gallery", "(max-width:750px) 99vw, (max-width:1000px) 99vw, 70vw");
-  $interior = _indart_media_items($node, "field_interior_gallery", $langcode, "gallery", "(max-width:750px) 100vw, 48vw");
+  $fallbackAlt = $node->label();
+  $gallery = _indart_media_items($node, "field_gallery", $langcode, "product_gallery", "(max-width:750px) 99vw, (max-width:1000px) 99vw, 70vw", $fallbackAlt);
+  $interior = _indart_media_items($node, "field_interior_gallery", $langcode, "gallery", "(max-width:750px) 100vw, 48vw", $fallbackAlt);
 
   $messenger = [
     "whatsapp" => "",
@@ -859,7 +860,9 @@ function _indart_render_media_markup($media, string $langcode, ?string $preset =
   $decoding = (string) ($options["decoding"] ?? "async");
   $fetchpriority = trim((string) ($options["fetchpriority"] ?? ""));
   $sizes = trim((string) ($options["sizes"] ?? $presetConfig["sizes"]));
-  $alt = trim((string) ($item->alt ?? ""));
+  $alt = array_key_exists("alt", $options)
+    ? trim((string) $options["alt"])
+    : trim((string) ($item->alt ?? ""));
   $ratio = (float) $presetConfig["ratio"];
   $candidateWidths = _indart_cap_widths_to_source($file->getFileUri(), $presetConfig["widths"]);
   if ($candidateWidths === []) {
@@ -1133,7 +1136,7 @@ function _indart_node_text_markup(NodeInterface $node, string $fieldName): strin
  * @return array<int, array{markup: mixed, src: string, alt: string}>
  *   Prepared image slides.
  */
-function _indart_media_items(NodeInterface $node, string $fieldName, string $langcode, string $preset, string $sizes): array {
+function _indart_media_items(NodeInterface $node, string $fieldName, string $langcode, string $preset, string $sizes, string $fallbackAlt = ""): array {
   if (!$node->hasField($fieldName) || $node->get($fieldName)->isEmpty()) {
     return [];
   }
@@ -1152,18 +1155,35 @@ function _indart_media_items(NodeInterface $node, string $fieldName, string $lan
     if (!$file) {
       continue;
     }
+    $alt = _indart_localized_media_alt(trim((string) ($imageItem->alt ?? "")), $langcode, $fallbackAlt);
     $items[] = [
       "markup" => _indart_render_media_markup($entity, $langcode, $preset, [
         "sizes" => $sizes,
         "loading" => $delta === 0 ? "eager" : "lazy",
         "fetchpriority" => $delta === 0 ? "high" : "",
+        "alt" => $alt,
       ]),
       "src" => \Drupal::service("file_url_generator")->generateString($file->getFileUri()),
-      "alt" => trim((string) ($imageItem->alt ?? "")),
+      "alt" => $alt,
     ];
   }
 
   return $items;
+}
+
+/**
+ * Normalizes media alt text for language-specific accessibility output.
+ */
+function _indart_localized_media_alt(string $alt, string $langcode, string $fallback = ""): string {
+  $alt = trim($alt);
+  $fallback = trim($fallback);
+  if ($langcode === "ru" && preg_match('/[ăâîșțĂÂÎȘȚ]/u', $alt)) {
+    return $fallback;
+  }
+  if ($alt !== "") {
+    return $alt;
+  }
+  return $fallback;
 }
 
 /**
@@ -1530,13 +1550,15 @@ function _indart_product_project_slides(NodeInterface $node, string $langcode): 
       if (!$file) {
         continue;
       }
+      $alt = _indart_localized_media_alt(trim((string) ($imageItem->alt ?? "")), $langcode, $entity->label());
       $items[] = [
         "thumb" => _indart_render_media_markup($media, $langcode, "thumbnail", [
           "sizes" => "330px",
           "loading" => "lazy",
+          "alt" => $alt,
         ]),
         "full" => \Drupal::service("file_url_generator")->generateString($file->getFileUri()),
-        "alt" => trim((string) ($imageItem->alt ?? "")),
+        "alt" => $alt,
       ];
     }
   }
