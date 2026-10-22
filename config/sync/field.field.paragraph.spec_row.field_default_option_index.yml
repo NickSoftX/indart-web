@@ -1,0 +1,23 @@
+uuid: 9bc9eb83-f163-4a56-81cd-0a1f0364da74
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_default_option_index
+    - paragraphs.paragraphs_type.spec_row
+id: paragraph.spec_row.field_default_option_index
+field_name: field_default_option_index
+entity_type: paragraph
+bundle: spec_row
+label: 'Default option index'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

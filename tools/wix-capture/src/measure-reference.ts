@@ -114,6 +114,11 @@ function composeSideBySide(leftPath: string, rightPath: string, outPath: string)
 
 async function prepPageForExtraction(page: import("playwright").Page): Promise<void> {
   await page.evaluate(async () => {
+    if ("fonts" in document) {
+      await (document as Document & { fonts: FontFaceSet }).fonts.ready;
+    }
+  });
+  await page.evaluate(async () => {
     const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
     const doc = document.documentElement;
     const maxY = Math.max(doc.scrollHeight - window.innerHeight, 0);

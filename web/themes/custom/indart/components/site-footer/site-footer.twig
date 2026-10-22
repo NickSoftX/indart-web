@@ -33,11 +33,11 @@
   </a>
 
   <div class="ftr-contacts">
-    {% for phone in contact_phones %}
-      <a href="tel:{{ phone|replace({' ': '', '-': ''}) }}">{{ phone }}</a><br>
+    {% for phone in contact_phone_links|default([]) %}
+      <a href="tel:{{ phone.href }}">{{ phone.label }}</a>
     {% endfor %}
     {% for email in contact_emails %}
-      <a href="mailto:{{ email }}">{{ email }}</a>{% if not loop.last or contact_address %}<br>{% endif %}
+      <a href="mailto:{{ email }}">{{ email }}</a>
     {% endfor %}
     {% if contact_address and map_url %}
       <a class="addr" href="{{ map_url }}" target="_blank" rel="noopener">{{ contact_address }}</a>

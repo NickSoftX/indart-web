@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\ContentEntityInterface;
+use Drupal\Core\Language\LanguageInterface;
+use Drupal\Core\Url;
+use Drupal\image\Entity\ImageStyle;
+use Drupal\node\NodeInterface;
+use Drupal\paragraphs\Entity\Paragraph;
+use Drupal\webform\Entity\Webform;
+use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Rebuilds translation TODO rows used by the translation_todo admin view.
@@ -83,4 +90,398 @@ function indart_site_page_attachments(array &$attachments): void {
   if (str_starts_with($routeName, 'mercury_editor.')) {
     $attachments['#attached']['library'][] = 'indart_site/mercury_admin';
   }
+
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if (!$node instanceof NodeInterface || $node->bundle() !== 'product') {
+    return;
+  }
+  $schema = indart_site_product_schema($node);
+  if ($schema === []) {
+    return;
+  }
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#tag' => 'script',
+      '#attributes' => ['type' => 'application/ld+json'],
+      '#value' => json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+    ],
+    'indart_product_schema_' . (string) $node->id(),
+  ];
+}
+
+/**
+ * Implements hook_metatags_alter().
+ */
+function indart_site_metatags_alter(array &$metatags, array $context = []): void {
+  if (\Drupal::service('path.matcher')->isFrontPage()) {
+    $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+    $titles = [
+      'ro' => 'Mobilă la comandă în Chișinău | INDART',
+      'ru' => 'Мебель на заказ в Кишинёве | INDART',
+    ];
+    $title = $titles[$langcode] ?? $titles['ro'];
+    $metatags['title'] = $title;
+    $metatags['og_title'] = $title;
+    $metatags['twitter_cards_title'] = $title;
+
+    $ogImage = indart_site_front_og_image_url();
+    if ($ogImage !== '') {
+      $metatags['og_image'] = $ogImage;
+      $metatags['twitter_cards_image'] = $ogImage;
+    }
+    return;
+  }
+
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if (!$node instanceof NodeInterface || $node->bundle() !== 'product') {
+    return;
+  }
+  $ogImage = indart_site_product_og_image_url($node);
+  if ($ogImage === '') {
+    return;
+  }
+  $metatags['og_image'] = $ogImage;
+  $metatags['twitter_cards_image'] = $ogImage;
+}
+
+/**
+ * Resolve OG image URL for homepage metadata.
+ */
+function indart_site_front_og_image_url(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('media');
+  $mediaItems = $storage->loadByProperties([
+    'bundle' => 'image',
+    'name' => 'Seed - hero-poster-source.jpg',
+    'status' => 1,
+  ]);
+  if (!$mediaItems) {
+    return '';
+  }
+
+  $media = reset($mediaItems);
+  if (!$media || !$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
+    return '';
+  }
+  $file = $media->get('field_media_image')->entity;
+  if (!$file) {
+    return '';
+  }
+
+  $style = ImageStyle::load('indart_hero_og_1200x630');
+  if (!$style) {
+    return \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+  }
+
+  $styleUrl = $style->buildUrl($file->getFileUri());
+  if (preg_match('#^https?://#i', $styleUrl)) {
+    return $styleUrl;
+  }
+  $request = \Drupal::requestStack()->getCurrentRequest();
+  return $request ? $request->getSchemeAndHttpHost() . $styleUrl : $styleUrl;
+}
+
+/**
+ * Resolve product OG image URL from hero media or gallery fallback.
+ */
+function indart_site_product_og_image_url(NodeInterface $node): string {
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  if ($node->hasTranslation($langcode)) {
+    $node = $node->getTranslation($langcode);
+  }
+  $media = NULL;
+  if ($node->hasField('field_hero_image') && !$node->get('field_hero_image')->isEmpty()) {
+    $media = $node->get('field_hero_image')->entity;
+  }
+  if (!$media && $node->hasField('field_gallery') && !$node->get('field_gallery')->isEmpty()) {
+    $media = $node->get('field_gallery')->entity;
+  }
+  if (!$media || !$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
+    return '';
+  }
+  $file = $media->get('field_media_image')->entity;
+  if (!$file) {
+    return '';
+  }
+  $style = ImageStyle::load('indart_hero_og_1200x630');
+  if ($style) {
+    $styleUrl = $style->buildUrl($file->getFileUri());
+    if (preg_match('#^https?://#i', $styleUrl)) {
+      return $styleUrl;
+    }
+    $request = \Drupal::requestStack()->getCurrentRequest();
+    return $request ? $request->getSchemeAndHttpHost() . $styleUrl : $styleUrl;
+  }
+  return \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+}
+
+/**
+ * Build Product and BreadcrumbList JSON-LD for product nodes.
+ *
+ * @return array<int, array<string, mixed>>
+ *   Schema objects.
+ */
+function indart_site_product_schema(NodeInterface $node): array {
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  if ($node->hasTranslation($langcode)) {
+    $node = $node->getTranslation($langcode);
+  }
+
+  $lead = '';
+  if ($node->hasField('field_lead') && !$node->get('field_lead')->isEmpty()) {
+    $lead = strip_tags((string) $node->get('field_lead')->value);
+  }
+  elseif ($node->hasField('field_intro') && !$node->get('field_intro')->isEmpty()) {
+    $lead = strip_tags((string) $node->get('field_intro')->value);
+  }
+
+  $offers = [];
+  if ($node->hasField('field_variants') && !$node->get('field_variants')->isEmpty()) {
+    foreach ($node->get('field_variants')->referencedEntities() as $paragraph) {
+      $item = $paragraph->hasTranslation($langcode) ? $paragraph->getTranslation($langcode) : $paragraph;
+      $priceRaw = str_replace(',', '.', (string) ($item->get('field_price')->value ?? ''));
+      $price = (float) preg_replace('/[^0-9.\-]/', '', $priceRaw);
+      if ($price <= 0) {
+        continue;
+      }
+      $offers[] = [
+        '@type' => 'Offer',
+        'price' => number_format($price, 2, '.', ''),
+        'priceCurrency' => 'MDL',
+        'availability' => 'https://schema.org/InStock',
+        'sku' => trim((string) ($item->get('field_erp_item_code')->value ?? '')),
+        'name' => trim((string) ($item->get('field_name')->value ?? '')),
+      ];
+    }
+  }
+
+  $url = $node->toUrl('canonical', ['absolute' => TRUE])->toString();
+  $image = indart_site_product_og_image_url($node);
+  $product = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Product',
+    'name' => $node->label(),
+    'description' => $lead,
+    'url' => $url,
+  ];
+  if ($image !== '') {
+    $product['image'] = $image;
+  }
+  if ($offers !== []) {
+    $product['offers'] = $offers;
+  }
+
+  $breadcrumbs = [
+    [
+      '@type' => 'ListItem',
+      'position' => 1,
+      'name' => $langcode === 'ru' ? 'Главная' : 'Principala',
+      'item' => Url::fromRoute('<front>', [], ['absolute' => TRUE])->toString(),
+    ],
+    [
+      '@type' => 'ListItem',
+      'position' => 2,
+      'name' => $langcode === 'ru' ? 'Каталог' : 'Catalog',
+      'item' => Url::fromUri('internal:/catalog', ['absolute' => TRUE])->toString(),
+    ],
+  ];
+  if ($node->hasField('field_category') && !$node->get('field_category')->isEmpty()) {
+    $term = $node->get('field_category')->entity;
+    if ($term && $term instanceof ContentEntityInterface) {
+      if ($term->hasTranslation($langcode)) {
+        $term = $term->getTranslation($langcode);
+      }
+      $breadcrumbs[] = [
+        '@type' => 'ListItem',
+        'position' => 3,
+        'name' => $term->label(),
+        'item' => $term->toUrl('canonical', ['absolute' => TRUE])->toString(),
+      ];
+    }
+  }
+  $breadcrumbs[] = [
+    '@type' => 'ListItem',
+    'position' => count($breadcrumbs) + 1,
+    'name' => $node->label(),
+    'item' => $url,
+  ];
+
+  return [
+    $product,
+    [
+      '@context' => 'https://schema.org',
+      '@type' => 'BreadcrumbList',
+      'itemListElement' => $breadcrumbs,
+    ],
+  ];
+}
+
+/**
+ * Implements hook_webform_submission_insert().
+ */
+function indart_site_webform_submission_insert(WebformSubmissionInterface $webform_submission): void {
+  if ($webform_submission->getWebform()->id() !== 'comanda') {
+    return;
+  }
+
+  $queue = \Drupal::queue('indart_site_softxerp_lead');
+  $queue->createItem([
+    'sid' => (int) $webform_submission->id(),
+    'webform_id' => $webform_submission->getWebform()->id(),
+    'data' => $webform_submission->getData(),
+    'created' => \Drupal::time()->getRequestTime(),
+  ]);
+}
+
+/**
+ * Implements hook_webform_submission_presave().
+ */
+function indart_site_webform_submission_presave(WebformSubmissionInterface $webform_submission): void {
+  if ($webform_submission->getWebform()->id() !== 'comanda') {
+    return;
+  }
+
+  $data = $webform_submission->getData();
+  $langcode = (string) ($data['language'] ?? \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId());
+  $variantId = (int) ($data['variant_id'] ?? 0);
+  $resolved = indart_site_resolve_variant_payload($variantId, $langcode);
+
+  $data['variant_id'] = $variantId > 0 ? (string) $variantId : '';
+  $data['product'] = $resolved['product'];
+  $data['variant_name'] = $resolved['variant_name'];
+  $data['erp_item_code'] = $resolved['erp_item_code'];
+  // Ignore any client-provided price and always derive it server-side.
+  $data['price'] = $resolved['price'];
+  unset($data['variant']);
+
+  $webform_submission->setData($data);
+}
+
+/**
+ * Resolve trusted variant payload from paragraph/node entities.
+ *
+ * @return array{product: string, variant_name: string, erp_item_code: string, price: string}
+ *   Sanitized payload.
+ */
+function indart_site_resolve_variant_payload(int $variantId, string $langcode): array {
+  $empty = [
+    'product' => '',
+    'variant_name' => '',
+    'erp_item_code' => '',
+    'price' => '',
+  ];
+  if ($variantId <= 0) {
+    return $empty;
+  }
+
+  $variant = Paragraph::load($variantId);
+  if (!$variant || $variant->bundle() !== 'product_variant') {
+    return $empty;
+  }
+  if ($variant->hasTranslation($langcode)) {
+    $variant = $variant->getTranslation($langcode);
+  }
+
+  $ids = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
+    ->condition('type', 'product')
+    ->condition('field_variants.target_id', $variantId)
+    ->range(0, 1)
+    ->execute();
+  $product = $ids ? \Drupal\node\Entity\Node::load((int) reset($ids)) : NULL;
+  if ($product instanceof NodeInterface && $product->hasTranslation($langcode)) {
+    $product = $product->getTranslation($langcode);
+  }
+
+  $priceRaw = str_replace(',', '.', trim((string) ($variant->get('field_price')->value ?? '')));
+  $price = (float) preg_replace('/[^0-9.\-]/', '', $priceRaw);
+
+  return [
+    'product' => $product instanceof NodeInterface ? (string) $product->label() : '',
+    'variant_name' => trim((string) ($variant->get('field_name')->value ?? '')),
+    'erp_item_code' => trim((string) ($variant->get('field_erp_item_code')->value ?? '')),
+    'price' => $price > 0 ? number_format($price, 2, '.', '') : '',
+  ];
+}
+
+/**
+ * Sync manager email handler for the "comanda" webform.
+ *
+ * @param array<int, string>|null $emails
+ *   Optional manager email list. Uses site settings when omitted.
+ */
+function indart_site_sync_comanda_email_handler(?array $emails = NULL): void {
+  $webform = Webform::load('comanda');
+  if (!$webform) {
+    return;
+  }
+
+  if ($emails === NULL) {
+    $emails = (array) (\Drupal::config('indart_site.settings')->get('emails') ?? []);
+  }
+  $emails = array_values(array_filter(array_map(static fn(string $mail): string => trim($mail), $emails)));
+  $toMail = implode(',', $emails);
+
+  $handlerId = 'manager_notification';
+  $existing = NULL;
+  foreach ($webform->getHandlers() as $handler) {
+    if ($handler->getHandlerId() === $handlerId) {
+      $existing = $handler;
+      break;
+    }
+  }
+  if ($toMail === '') {
+    if ($existing) {
+      $webform->deleteWebformHandler($existing);
+    }
+    return;
+  }
+
+  $configuration = [
+    'id' => 'email',
+    'handler_id' => $handlerId,
+    'label' => 'Manager notification',
+    'notes' => '',
+    'status' => TRUE,
+    'conditions' => [],
+    'weight' => 10,
+    'settings' => [
+      'states' => ['completed'],
+      'to_mail' => $toMail,
+      'to_options' => [],
+      'bcc_mail' => '',
+      'bcc_options' => [],
+      'cc_mail' => '',
+      'cc_options' => [],
+      'from_mail' => '_default',
+      'from_options' => [],
+      'from_name' => '_default',
+      'reply_to' => '',
+      'return_path' => '',
+      'sender_mail' => '',
+      'sender_name' => '',
+      'subject' => '[INDART] Solicitare produs: [webform_submission:values:product]',
+      'body' => "Produs: [webform_submission:values:product]\nVarianta: [webform_submission:values:variant_name]\nSKU: [webform_submission:values:erp_item_code]\nPret: [webform_submission:values:price]\nTelefon: [webform_submission:values:phone]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]",
+      'excluded_elements' => [],
+      'ignore_access' => FALSE,
+      'exclude_empty' => TRUE,
+      'exclude_empty_checkbox' => FALSE,
+      'exclude_attachments' => FALSE,
+      'html' => FALSE,
+      'attachments' => FALSE,
+      'twig' => FALSE,
+      'theme_name' => '',
+      'langcode' => '',
+      'parameters' => [],
+      'debug' => FALSE,
+    ],
+  ];
+
+  if ($existing) {
+    $existing->setConfiguration($configuration);
+    $webform->updateWebformHandler($existing);
+    return;
+  }
+
+  $handler = \Drupal::service('plugin.manager.webform.handler')->createInstance('email', $configuration);
+  $webform->addWebformHandler($handler);
 }

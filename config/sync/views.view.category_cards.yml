@@ -84,7 +84,10 @@ display:
           field: parent_target_id
           plugin_id: numeric
           operator: '='
-          value: '0'
+          value:
+            min: ''
+            max: ''
+            value: '0'
       style:
         type: default
         options:

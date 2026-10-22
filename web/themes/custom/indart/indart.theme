@@ -11,6 +11,8 @@ use Drupal\image\Entity\ImageStyle;
 use Drupal\node\NodeInterface;
 use Drupal\taxonomy\TermInterface;
 use Drupal\views\Views;
+use Drupal\webform\Entity\Webform;
+use Drupal\webform\Entity\WebformSubmission;
 
 /**
  * @file
@@ -34,6 +36,7 @@ function indart_preprocess_page(array &$variables): void {
   $emails = _indart_string_list($config->get("emails"));
 
   $variables["indart_phones"] = $phones;
+  $variables["indart_phone_links"] = _indart_phone_links($phones);
   $variables["indart_main_menu"] = _indart_build_menu("main", 3);
   $variables["indart_main_menu_links"] = _indart_menu_links("main", 3, FALSE);
   $variables["indart_main_menu_tree"] = _indart_menu_tree_links("main", 3);
@@ -65,6 +68,7 @@ function indart_preprocess_page(array &$variables): void {
 
   $variables["indart_contact_phone"] = $phones[0] ?? "";
   $variables["indart_contact_phones"] = $phones;
+  $variables["indart_contact_phone_links"] = _indart_phone_links($phones);
   $variables["indart_contact_email"] = $emails[0] ?? "";
   $variables["indart_contact_emails"] = $emails;
   $variables["indart_contact_address"] = trim((string) ($config->get("main_address") ?? ""));
@@ -99,6 +103,7 @@ function indart_preprocess_html(array &$variables): void {
   ];
 }
 
+
 /**
  * Implements hook_preprocess_node().
  */
@@ -121,12 +126,86 @@ function indart_preprocess_node(array &$variables): void {
     $node = $node->getTranslation($langcode);
   }
 
+  $variables["#attached"]["library"][] = "indart/product-page";
+  $variables["indart_product"] = _indart_product_view_model($node, $langcode);
   $variables["indart_product_variants"] = _indart_product_variants($node, $langcode);
   $variables["indart_info_tabs_render"] = _indart_info_tabs_render($langcode);
   $variables["indart_project_gallery_render"] = _indart_product_projects_render($node, $variables["content"] ?? []);
   $variables["indart_product_gallery_render"] = _indart_render_media_field_collection($node, "field_gallery", $langcode, "product_gallery");
   $variables["indart_product_interior_gallery_render"] = _indart_render_media_field_collection($node, "field_interior_gallery", $langcode, "gallery");
   $variables["indart_product_card_image_render"] = _indart_render_media_field_collection($node, "field_gallery", $langcode, "thumbnail", 1);
+}
+
+/**
+ * Build full product page view model for the reference template.
+ *
+ * @return array<string, mixed>
+ *   Structured data for node--product--full.
+ */
+function _indart_product_view_model(NodeInterface $node, string $langcode): array {
+  $frontUrl = Url::fromRoute("<front>")->toString();
+  $pathPrefix = trim($frontUrl, "/");
+  $localizedBase = $pathPrefix === "" ? "" : "/" . $pathPrefix;
+
+  $heroMedia = NULL;
+  if ($node->hasField("field_hero_image") && !$node->get("field_hero_image")->isEmpty()) {
+    $heroMedia = $node->get("field_hero_image")->entity;
+  }
+  if (!$heroMedia && $node->hasField("field_gallery") && !$node->get("field_gallery")->isEmpty()) {
+    $heroMedia = $node->get("field_gallery")->entity;
+  }
+
+  $leadMarkup = _indart_node_text_markup($node, "field_lead");
+  if ($leadMarkup === "") {
+    $leadMarkup = _indart_node_text_markup($node, "field_intro");
+  }
+
+  $priceNote = _indart_node_text_markup($node, "field_price_note");
+  $gallery = _indart_media_items($node, "field_gallery", $langcode, "product_gallery", "(max-width:750px) 99vw, (max-width:1000px) 99vw, 70vw");
+  $interior = _indart_media_items($node, "field_interior_gallery", $langcode, "gallery", "(max-width:750px) 100vw, 48vw");
+
+  $messenger = [
+    "whatsapp" => "",
+    "telegram" => "",
+  ];
+  foreach (\Drupal::config("indart_site.settings")->get("messenger") ?? [] as $key => $value) {
+    if ($key === "whatsapp") {
+      $phone = preg_replace("/[^0-9]/", "", (string) $value) ?? "";
+      $messenger["whatsapp"] = $phone !== "" ? "https://wa.me/{$phone}" : "";
+    }
+    if ($key === "telegram") {
+      $handle = trim((string) $value);
+      if ($handle !== "") {
+        $messenger["telegram"] = str_starts_with($handle, "http") ? $handle : "https://t.me/" . ltrim($handle, "@");
+      }
+    }
+  }
+
+  $model = [
+    "hero_image" => $heroMedia ? _indart_render_media_markup($heroMedia, $langcode, "product_gallery", [
+      "sizes" => "100vw",
+      "loading" => "eager",
+      "fetchpriority" => "high",
+    ]) : "",
+    "breadcrumb" => _indart_product_breadcrumb($node, $langcode),
+    "kicker" => trim((string) ($node->get("field_kicker")->value ?? "")),
+    "title" => $node->label(),
+    "lead" => $leadMarkup,
+    "gallery" => $gallery,
+    "spec_rows" => _indart_product_specs($node, $langcode),
+    "fabrics" => _indart_product_fabrics($node, $langcode),
+    "interior" => $interior,
+    "video" => _indart_product_video_payload($node, $langcode),
+    "variants" => _indart_product_variants($node, $langcode),
+    "price_note" => $priceNote,
+    "info_tabs" => _indart_product_info_tabs($langcode),
+    "messenger" => $messenger,
+    "projects" => _indart_product_project_slides($node, $langcode),
+    "order_form" => _indart_product_order_form($node, $langcode),
+    "materials_url" => $localizedBase . "/materiale",
+  ];
+
+  return $model;
 }
 
 /**
@@ -1067,6 +1146,446 @@ function _indart_render_media_field_collection(NodeInterface $node, string $fiel
 }
 
 /**
+ * Render the first value from a text field as processed markup.
+ */
+function _indart_node_text_markup(NodeInterface $node, string $fieldName): string {
+  if (!$node->hasField($fieldName) || $node->get($fieldName)->isEmpty()) {
+    return "";
+  }
+  $item = $node->get($fieldName)->first();
+  if (!$item) {
+    return "";
+  }
+  $text = trim((string) ($item->value ?? ""));
+  if ($text === "") {
+    return "";
+  }
+  $build = [
+    "#type" => "processed_text",
+    "#text" => $text,
+    "#format" => (string) ($item->format ?: "basic_html"),
+  ];
+  return (string) \Drupal::service("renderer")->render($build);
+}
+
+/**
+ * Build image payload for a media-reference field.
+ *
+ * @return array<int, array{markup: mixed, src: string, alt: string}>
+ *   Prepared image slides.
+ */
+function _indart_media_items(NodeInterface $node, string $fieldName, string $langcode, string $preset, string $sizes): array {
+  if (!$node->hasField($fieldName) || $node->get($fieldName)->isEmpty()) {
+    return [];
+  }
+
+  $items = [];
+  foreach ($node->get($fieldName)->referencedEntities() as $delta => $media) {
+    $entity = $media;
+    if ($entity->hasTranslation($langcode)) {
+      $entity = $entity->getTranslation($langcode);
+    }
+    if (!$entity->hasField("field_media_image") || $entity->get("field_media_image")->isEmpty()) {
+      continue;
+    }
+    $imageItem = $entity->get("field_media_image")->first();
+    $file = $imageItem?->entity;
+    if (!$file) {
+      continue;
+    }
+    $items[] = [
+      "markup" => _indart_render_media_markup($entity, $langcode, $preset, [
+        "sizes" => $sizes,
+        "loading" => $delta === 0 ? "eager" : "lazy",
+        "fetchpriority" => $delta === 0 ? "high" : "",
+      ]),
+      "src" => \Drupal::service("file_url_generator")->generateString($file->getFileUri()),
+      "alt" => trim((string) ($imageItem->alt ?? "")),
+    ];
+  }
+
+  return $items;
+}
+
+/**
+ * Build product breadcrumb links.
+ *
+ * @return array<int, array{label: string, url: string, current: bool}>
+ *   Breadcrumb items.
+ */
+function _indart_product_breadcrumb(NodeInterface $node, string $langcode): array {
+  $frontUrl = Url::fromRoute("<front>")->toString();
+  $prefix = trim($frontUrl, "/");
+  $catalogUrl = ($prefix !== "" ? "/" . $prefix : "") . "/catalog";
+  $items = [
+    [
+      "label" => $langcode === "ru" ? "Главная" : "Principala",
+      "url" => $frontUrl,
+      "current" => FALSE,
+    ],
+    [
+      "label" => $langcode === "ru" ? "Каталог" : "Catalog",
+      "url" => $catalogUrl,
+      "current" => FALSE,
+    ],
+  ];
+
+  if ($node->hasField("field_category") && !$node->get("field_category")->isEmpty()) {
+    $term = $node->get("field_category")->entity;
+    if ($term instanceof TermInterface) {
+      if ($term->hasTranslation($langcode)) {
+        $term = $term->getTranslation($langcode);
+      }
+      $items[] = [
+        "label" => $term->label(),
+        "url" => $term->toUrl()->toString(),
+        "current" => FALSE,
+      ];
+    }
+  }
+
+  $items[] = [
+    "label" => $node->label(),
+    "url" => "",
+    "current" => TRUE,
+  ];
+
+  return $items;
+}
+
+/**
+ * Build spec table rows with default option highlighting.
+ *
+ * @return array<int, array{label: string, values: array<int, array{text: string, is_default: bool}>}>
+ *   Specs rows.
+ */
+function _indart_product_specs(NodeInterface $node, string $langcode): array {
+  if (!$node->hasField("field_specs") || $node->get("field_specs")->isEmpty()) {
+    return [];
+  }
+
+  $rows = [];
+  foreach ($node->get("field_specs")->referencedEntities() as $paragraph) {
+    $item = $paragraph;
+    if ($paragraph->hasTranslation($langcode)) {
+      $item = $paragraph->getTranslation($langcode);
+    }
+    $label = trim((string) ($item->get("field_label")->value ?? ""));
+    $rawValue = trim((string) ($item->get("field_value")->value ?? ""));
+    if ($label === "" && $rawValue === "") {
+      continue;
+    }
+
+    $parts = preg_split("/\\s*,\\s*/u", $rawValue) ?: [];
+    $values = [];
+    $defaultIndex = 0;
+    if ($item->hasField("field_default_option_index")) {
+      $defaultIndex = max(0, (int) ($item->get("field_default_option_index")->value ?? 0));
+    }
+    if (count($parts) <= 1) {
+      $values[] = [
+        "text" => $rawValue,
+        "is_default" => TRUE,
+      ];
+    }
+    else {
+      foreach ($parts as $index => $part) {
+        $valueText = trim((string) $part);
+        if ($valueText === "") {
+          continue;
+        }
+        $values[] = [
+          "text" => $valueText,
+          "is_default" => $index === $defaultIndex,
+        ];
+      }
+    }
+
+    $rows[] = [
+      "label" => $label,
+      "values" => $values,
+    ];
+  }
+  return $rows;
+}
+
+/**
+ * Build fabric tab payload from referenced fabric collection terms.
+ *
+ * @return array<int, array{
+ *   kicker: string,
+ *   name: string,
+ *   props: array<int, string>,
+ *   swatches: array<int, mixed>
+ * }>
+ *   Fabric groups.
+ */
+function _indart_product_fabrics(NodeInterface $node, string $langcode): array {
+  if (!$node->hasField("field_fabric_collections") || $node->get("field_fabric_collections")->isEmpty()) {
+    return [];
+  }
+
+  $items = [];
+  foreach ($node->get("field_fabric_collections")->referencedEntities() as $term) {
+    $entity = $term;
+    if ($term->hasTranslation($langcode)) {
+      $entity = $term->getTranslation($langcode);
+    }
+
+    $props = [];
+    $martindale = (int) ($entity->get("field_martindale")->value ?? 0);
+    if ($martindale > 0) {
+      $props[] = (string) t("Test Martindale: @value", [
+        "@value" => number_format($martindale, 0, ".", " "),
+      ]);
+    }
+    $fabricType = trim((string) ($entity->get("field_fabric_type")->value ?? ""));
+    if ($fabricType !== "") {
+      $props[] = (string) t("Type: @type", ["@type" => $fabricType]);
+    }
+    $propertyText = trim((string) ($entity->get("field_properties")->value ?? ""));
+    if ($propertyText !== "") {
+      foreach (preg_split("/(?:\\r\\n|\\r|\\n|;)/u", $propertyText) ?: [] as $line) {
+        $clean = trim((string) $line);
+        if ($clean !== "") {
+          $props[] = $clean;
+        }
+      }
+    }
+    $colorsCount = (int) ($entity->get("field_colors_count")->value ?? 0);
+    if ($colorsCount > 0) {
+      $props[] = (string) t("Rich color palette: @count options", ["@count" => $colorsCount]);
+    }
+
+    $swatches = [];
+    if ($entity->hasField("field_swatches") && !$entity->get("field_swatches")->isEmpty()) {
+      foreach ($entity->get("field_swatches")->referencedEntities() as $swatch) {
+        $swatches[] = _indart_render_media_markup($swatch, $langcode, "gallery", [
+          "sizes" => "(max-width:750px) 48vw, 26vw",
+          "loading" => "lazy",
+        ]);
+      }
+    }
+
+    $items[] = [
+      "kicker" => (string) t("Colecție"),
+      "name" => $entity->label(),
+      "props" => $props,
+      "swatches" => $swatches,
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Build local payload for remote YouTube media.
+ *
+ * @return array{youtube_id: string, poster_url: string, title: string}
+ *   Video payload.
+ */
+function _indart_product_video_payload(NodeInterface $node, string $langcode): array {
+  if (!$node->hasField("field_video") || $node->get("field_video")->isEmpty()) {
+    return [
+      "youtube_id" => "",
+      "poster_url" => "",
+      "title" => "",
+    ];
+  }
+
+  $media = $node->get("field_video")->entity;
+  if (!$media) {
+    return [
+      "youtube_id" => "",
+      "poster_url" => "",
+      "title" => "",
+    ];
+  }
+  if ($media->hasTranslation($langcode)) {
+    $media = $media->getTranslation($langcode);
+  }
+  $videoUrl = trim((string) ($media->get("field_media_oembed_video")->value ?? ""));
+  $youtubeId = _indart_youtube_id($videoUrl);
+  $poster = "";
+  if ($media->hasField("thumbnail") && !$media->get("thumbnail")->isEmpty()) {
+    $thumbFile = $media->get("thumbnail")->entity;
+    if ($thumbFile) {
+      $poster = \Drupal::service("file_url_generator")->generateString($thumbFile->getFileUri());
+    }
+  }
+  if ($poster === "" && $youtubeId !== "") {
+    $poster = "https://i.ytimg.com/vi/{$youtubeId}/hqdefault.jpg";
+  }
+
+  return [
+    "youtube_id" => $youtubeId,
+    "poster_url" => $poster,
+    "title" => (string) t("Video review"),
+  ];
+}
+
+/**
+ * Build product order webform render array prefilled with page context.
+ *
+ * @return array
+ *   Webform build array or empty array when unavailable.
+ */
+function _indart_product_order_form(NodeInterface $node, string $langcode): array {
+  $webform = Webform::load("comanda");
+  if (!$webform) {
+    return [];
+  }
+
+  $submission = WebformSubmission::create([
+    "webform_id" => "comanda",
+    "langcode" => $langcode,
+  ]);
+  $submission->setData([
+    "variant_id" => "",
+    "product" => $node->label(),
+    "variant_name" => "",
+    "erp_item_code" => "",
+    "price" => "",
+    "language" => $langcode,
+    "page_url" => Url::fromRoute("<current>", [], ["absolute" => TRUE])->toString(),
+  ]);
+
+  $form = \Drupal::service("entity.form_builder")->getForm($submission, "add");
+  if (!is_array($form)) {
+    return [];
+  }
+  $form["#attributes"]["class"] = array_merge($form["#attributes"]["class"] ?? [], ["order__webform"]);
+  $form["actions"]["submit"]["#value"] = (string) t("Trimite");
+  return $form;
+}
+
+/**
+ * Extract YouTube identifier from a URL.
+ */
+function _indart_youtube_id(string $url): string {
+  if ($url === "") {
+    return "";
+  }
+  if (preg_match("#(?:youtube\\.com/watch\\?v=|youtu\\.be/|youtube\\.com/embed/)([A-Za-z0-9_-]{6,})#", $url, $matches)) {
+    return (string) ($matches[1] ?? "");
+  }
+  return "";
+}
+
+/**
+ * Build translatable info tabs payload from shared block.
+ *
+ * @return array<int, array{id: string, label: string, content: string}>
+ *   Tabs payload.
+ */
+function _indart_product_info_tabs(string $langcode): array {
+  $storage = \Drupal::entityTypeManager()->getStorage("block_content");
+  $blocks = $storage->loadByProperties([
+    "type" => "info_tabs",
+    "status" => 1,
+    "info" => "Info tabs - Product defaults",
+  ]);
+  if (!$blocks) {
+    return [];
+  }
+
+  /** @var \Drupal\block_content\BlockContentInterface $block */
+  usort($blocks, static fn($a, $b): int => $a->id() <=> $b->id());
+  $block = reset($blocks);
+  if ($block->hasTranslation($langcode)) {
+    $block = $block->getTranslation($langcode);
+  }
+
+  $labels = $langcode === "ru"
+    ? ["payment" => "Оплата", "delivery" => "Доставка", "assembly" => "Монтаж"]
+    : ["payment" => "Plată", "delivery" => "Livrare", "assembly" => "Montare"];
+  $tabs = [
+    ["id" => "pay", "label" => $labels["payment"], "item" => $block->get("field_payment")->first()],
+    ["id" => "del", "label" => $labels["delivery"], "item" => $block->get("field_delivery")->first()],
+    ["id" => "mnt", "label" => $labels["assembly"], "item" => $block->get("field_assembly")->first()],
+  ];
+
+  $payload = [];
+  foreach ($tabs as $tab) {
+    $item = $tab["item"];
+    $text = trim((string) ($item?->value ?? ""));
+    if ($text === "") {
+      continue;
+    }
+    $build = [
+      "#type" => "processed_text",
+      "#text" => $text,
+      "#format" => (string) ($item->format ?: "basic_html"),
+    ];
+    $payload[] = [
+      "id" => $tab["id"],
+      "label" => $tab["label"],
+      "content" => (string) \Drupal::service("renderer")->render($build),
+    ];
+  }
+  return $payload;
+}
+
+/**
+ * Build projects slider items from explicit project references.
+ *
+ * @return array<int, array{thumb: mixed, full: string, alt: string}>
+ *   Prepared project cards.
+ */
+function _indart_product_project_slides(NodeInterface $node, string $langcode): array {
+  $projects = [];
+  if ($node->hasField("field_projects") && !$node->get("field_projects")->isEmpty()) {
+    $projects = $node->get("field_projects")->referencedEntities();
+  }
+  elseif ($node->hasField("field_category") && !$node->get("field_category")->isEmpty()) {
+    $view = Views::getView("projects");
+    if ($view) {
+      $view->setDisplay("block_by_category");
+      $view->setArguments([(string) $node->get("field_category")->target_id]);
+      $view->execute();
+      foreach ($view->result as $row) {
+        if (isset($row->_entity) && $row->_entity instanceof NodeInterface) {
+          $projects[] = $row->_entity;
+        }
+      }
+    }
+  }
+
+  $items = [];
+  foreach ($projects as $project) {
+    $entity = $project;
+    if ($project->hasTranslation($langcode)) {
+      $entity = $project->getTranslation($langcode);
+    }
+    if (!$entity->hasField("field_images") || $entity->get("field_images")->isEmpty()) {
+      continue;
+    }
+    foreach ($entity->get("field_images")->referencedEntities() as $media) {
+      if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
+        continue;
+      }
+      if ($media->hasTranslation($langcode)) {
+        $media = $media->getTranslation($langcode);
+      }
+      $imageItem = $media->get("field_media_image")->first();
+      $file = $imageItem?->entity;
+      if (!$file) {
+        continue;
+      }
+      $items[] = [
+        "thumb" => _indart_render_media_markup($media, $langcode, "thumbnail", [
+          "sizes" => "330px",
+          "loading" => "lazy",
+        ]),
+        "full" => \Drupal::service("file_url_generator")->generateString($file->getFileUri()),
+        "alt" => trim((string) ($imageItem->alt ?? "")),
+      ];
+    }
+  }
+
+  return $items;
+}
+
+/**
  * @return array{desktop: string, tablet: string, mobile: string}
  */
 function _indart_hero_video_sources(): array {
@@ -1132,9 +1651,68 @@ function _indart_string_list(mixed $value): array {
 }
 
 /**
+ * Build display/href values for phone links.
+ *
+ * @param array<int, string> $phones
+ *   Raw configured phone numbers.
+ *
+ * @return array<int, array{label: string, href: string}>
+ *   Render-ready phone links.
+ */
+function _indart_phone_links(array $phones): array {
+  $items = [];
+  foreach ($phones as $phone) {
+    $label = trim($phone);
+    if ($label === "") {
+      continue;
+    }
+    $items[] = [
+      "label" => $label,
+      "href" => _indart_normalize_phone_href($label),
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Normalize phone values to tel:+373... format.
+ */
+function _indart_normalize_phone_href(string $rawPhone): string {
+  $cleaned = preg_replace("/[^0-9+]/", "", $rawPhone) ?? "";
+  if ($cleaned === "") {
+    return "";
+  }
+  if (str_starts_with($cleaned, "+")) {
+    return "+" . preg_replace("/[^0-9]/", "", substr($cleaned, 1));
+  }
+  if (str_starts_with($cleaned, "00")) {
+    return "+" . substr($cleaned, 2);
+  }
+  if (str_starts_with($cleaned, "373")) {
+    return "+" . $cleaned;
+  }
+  if (str_starts_with($cleaned, "0")) {
+    return "+373" . ltrim($cleaned, "0");
+  }
+  return "+" . $cleaned;
+}
+
+
+/**
  * Build product variants payload with computed discount percentages.
  *
- * @return array<int, array{name: string, dimensions: string, price: float, old_price: float, discount: ?int, image: mixed}>
+ * @return array<int, array{
+ *   variant_id: int,
+ *   name: string,
+ *   dimensions: string,
+ *   price: float,
+ *   old_price: float,
+ *   discount: ?int,
+ *   image: mixed,
+ *   price_display: string,
+ *   old_price_display: string,
+ *   erp_item_code: string
+ * }>
  *   Variants for Twig rendering.
  */
 function _indart_product_variants(NodeInterface $node, string $langcode): array {
@@ -1161,7 +1739,7 @@ function _indart_product_variants(NodeInterface $node, string $langcode): array 
       $media = $item->get("field_image")->entity;
       if ($media) {
         $imageRender = _indart_render_media_markup($media, $langcode, "thumbnail", [
-          "sizes" => "100vw",
+          "sizes" => "(max-width:750px) 96vw, 48vw",
           "loading" => "lazy",
           "decoding" => "async",
         ]);
@@ -1169,16 +1747,30 @@ function _indart_product_variants(NodeInterface $node, string $langcode): array 
     }
 
     $variants[] = [
+      "variant_id" => (int) $paragraph->id(),
       "name" => trim((string) $item->get("field_name")->value),
       "dimensions" => trim((string) $item->get("field_dimensions")->value),
       "price" => $price,
       "old_price" => $oldPrice,
       "discount" => $discount,
       "image" => $imageRender,
+      "price_display" => _indart_price_display($price),
+      "old_price_display" => _indart_price_display($oldPrice),
+      "erp_item_code" => trim((string) ($item->get("field_erp_item_code")->value ?? "")),
     ];
   }
 
   return $variants;
+}
+
+/**
+ * Format price number using the display style required by the theme.
+ */
+function _indart_price_display(float $amount): string {
+  if ($amount <= 0) {
+    return "";
+  }
+  return number_format((float) round($amount), 0, ".", " ") . " lei";
 }
 
 /**

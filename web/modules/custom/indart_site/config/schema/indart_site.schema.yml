@@ -63,3 +63,13 @@ indart_site.settings:
         telegram:
           type: string
           label: 'Telegram username'
+    erp:
+      type: mapping
+      label: 'softxERP lead endpoint'
+      mapping:
+        endpoint_url:
+          type: string
+          label: 'ERP endpoint URL'
+        timeout:
+          type: integer
+          label: 'ERP timeout seconds'

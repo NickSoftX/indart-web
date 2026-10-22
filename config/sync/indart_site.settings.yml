@@ -17,8 +17,11 @@ image_quality:
   avif: 88
 messenger:
   viber: ''
-  whatsapp: ''
-  telegram: ''
+  whatsapp: '37379801989'
+  telegram: '37379801989'
+erp:
+  endpoint_url: ''
+  timeout: 10
 contact_phone: '+373 67 200 500'
 contact_email: office@indart.md
 contact_address: 'Chișinău, Republica Moldova'

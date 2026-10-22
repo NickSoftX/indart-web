@@ -1,0 +1,24 @@
+uuid: 1764f6ef-7619-4065-8302-fc25738aa1f4
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_hero_image
+    - media.type.image
+    - node.type.product
+id: node.product.field_hero_image
+field_name: field_hero_image
+entity_type: node
+bundle: product
+label: 'Hero image'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

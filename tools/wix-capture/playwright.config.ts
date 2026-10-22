@@ -16,7 +16,7 @@ export default defineConfig({
   use: {
     baseURL: process.env.E2E_BASE_URL ?? "https://indart-site.ddev.site",
     ignoreHTTPSErrors: true,
-    headless: false,
+    headless: process.env.PW_HEADLESS === "0" ? false : true,
     viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 1,
     trace: "retain-on-failure",

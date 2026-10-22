@@ -35,6 +35,7 @@ final class IndartSeedContent {
     (new IndartHomeFromContentSeeder())->run();
     require_once __DIR__ . '/seed/mercury_homepage_from_content.php';
     (new IndartMercuryHomepageSeeder())->run();
+    $this->normalizeProductCategoryAssignments();
 
     if (function_exists("indart_site_rebuild_translation_todo")) {
       indart_site_rebuild_translation_todo();
@@ -48,7 +49,9 @@ final class IndartSeedContent {
         'ru_name' => 'Мягкая мебель',
         'card_media_id' => '362318_40c1586869654b079e9fd7e94bf7fe3c~mv2.png',
         'subtitle' => 'CANAPELE EXTENSIBILE, MODULARE, LAUNGE',
-        'tagline' => 'canapele extensibile, colțare, launge...',
+        'ru_subtitle' => 'РАСКЛАДНЫЕ И МОДУЛЬНЫЕ ДИВАНЫ, ЛАУНЖ',
+        'tagline' => 'canapele extensibile, colțare, lounge...',
+        'ru_tagline' => 'раскладные диваны, угловые модели, lounge...',
         'show_on_home' => TRUE,
       ],
       [
@@ -56,16 +59,18 @@ final class IndartSeedContent {
         'ru_name' => 'Спальня',
         'card_media_id' => '362318_1308a2aecd554841bf37f57b627ec7cd~mv2.png',
         'subtitle' => 'PATURI, SALTELE, SETURI, DULAPURI',
-        'tagline' => 'Кухни, шкафы, офисы ...',
+        'ru_subtitle' => 'КРОВАТИ, МАТРАСЫ, ГАРНИТУРЫ, ШКАФЫ',
+        'tagline' => 'paturi, saltele, seturi complete...',
+        'ru_tagline' => 'кровати, матрасы, готовые комплекты...',
         'show_on_home' => TRUE,
       ],
-      ['name' => 'Dulapuri', 'ru_name' => 'Шкафы', 'card_media_id' => '362318_4958beb33bf740d09259a139f1355240~mv2.jpeg', 'subtitle' => 'DULAPURI CU UȘI GLISANTE, DRESSING-URI', 'tagline' => 'Кухни, шкафы, офисы ...', 'show_on_home' => TRUE],
-      ['name' => 'Mobilier living', 'ru_name' => 'Мебель для гостиной', 'card_media_id' => '362318_3042fae7f12e4d3d9c290e0c2acb533c~mv2.jpeg', 'subtitle' => 'COMODE ȘI SISTEME TV', 'tagline' => 'Кухни, шкафы, офисы ...', 'show_on_home' => TRUE],
-      ['name' => 'Home office', 'ru_name' => 'Домашний офис', 'card_media_id' => '362318_0e5c06b66b744e25bf21cfcfc80c224e~mv2.jpeg', 'subtitle' => 'BIROURI, BIBLIOTECI, MOBILIER DE STOCARE', 'tagline' => 'Кухни, шкафы, офисы ...', 'show_on_home' => TRUE],
-      ['name' => 'Mobilier comercial', 'ru_name' => 'Коммерческая мебель', 'card_media_id' => '362318_0d63de99f995457e9630adf4cafdc67e~mv2.png', 'subtitle' => 'MOBILIER DE BIROU: MESE, DULAPURI', 'tagline' => 'cabinet personal, mese, dulapuri...', 'show_on_home' => TRUE],
-      ['name' => 'Bucătării', 'ru_name' => 'Кухни', 'subtitle' => '', 'tagline' => '', 'show_on_home' => FALSE],
-      ['name' => 'Camera copiilor', 'ru_name' => 'Детская комната', 'subtitle' => '', 'tagline' => '', 'show_on_home' => FALSE],
-      ['name' => 'Hol de intrare', 'ru_name' => 'Прихожая', 'subtitle' => '', 'tagline' => '', 'show_on_home' => FALSE],
+      ['name' => 'Dulapuri', 'ru_name' => 'Шкафы', 'card_media_id' => '362318_4958beb33bf740d09259a139f1355240~mv2.jpeg', 'subtitle' => 'DULAPURI CU UȘI GLISANTE, DRESSING-URI', 'ru_subtitle' => 'ШКАФЫ-КУПЕ И ГАРДЕРОБНЫЕ', 'tagline' => 'dulapuri pe comandă, compartimentare personalizată...', 'ru_tagline' => 'шкафы на заказ, персональная компоновка...', 'show_on_home' => TRUE],
+      ['name' => 'Mobilier living', 'ru_name' => 'Мебель для гостиной', 'card_media_id' => '362318_3042fae7f12e4d3d9c290e0c2acb533c~mv2.jpeg', 'subtitle' => 'COMODE ȘI SISTEME TV', 'ru_subtitle' => 'КОМОДЫ И ТВ-ЗОНЫ', 'tagline' => 'comode, vitrine, soluții TV...', 'ru_tagline' => 'комоды, витрины, ТВ-решения...', 'show_on_home' => TRUE],
+      ['name' => 'Home office', 'ru_name' => 'Домашний офис', 'card_media_id' => '362318_0e5c06b66b744e25bf21cfcfc80c224e~mv2.jpeg', 'subtitle' => 'BIROURI, BIBLIOTECI, MOBILIER DE STOCARE', 'ru_subtitle' => 'СТОЛЫ, БИБЛИОТЕКИ, СИСТЕМЫ ХРАНЕНИЯ', 'tagline' => 'spații de lucru ergonomice pentru acasă...', 'ru_tagline' => 'эргономичные рабочие зоны для дома...', 'show_on_home' => TRUE],
+      ['name' => 'Mobilier comercial', 'ru_name' => 'Коммерческая мебель', 'card_media_id' => '362318_0d63de99f995457e9630adf4cafdc67e~mv2.png', 'subtitle' => 'MOBILIER DE BIROU: MESE, DULAPURI', 'ru_subtitle' => 'ОФИСНАЯ МЕБЕЛЬ: СТОЛЫ, ШКАФЫ', 'tagline' => 'cabinete, zone de recepție, soluții HORECA...', 'ru_tagline' => 'офисы, зоны ресепшн, решения HORECA...', 'show_on_home' => TRUE],
+      ['name' => 'Bucătării', 'ru_name' => 'Кухни', 'subtitle' => '', 'ru_subtitle' => '', 'tagline' => '', 'ru_tagline' => '', 'show_on_home' => FALSE],
+      ['name' => 'Camera copiilor', 'ru_name' => 'Детская комната', 'subtitle' => '', 'ru_subtitle' => '', 'tagline' => '', 'ru_tagline' => '', 'show_on_home' => FALSE],
+      ['name' => 'Hol de intrare', 'ru_name' => 'Прихожая', 'subtitle' => '', 'ru_subtitle' => '', 'tagline' => '', 'ru_tagline' => '', 'show_on_home' => FALSE],
     ];
 
     $terms = [];
@@ -75,7 +80,7 @@ final class IndartSeedContent {
       $term->set('field_card_subtitle', $definition['subtitle']);
       $term->set('field_card_tagline', $definition['tagline']);
       $term->set('field_intro', [
-        'value' => '<p>[RO TODO] Intro categorie din Wix.</p>',
+        'value' => '<p>Descoperă selecția INDART și alege categoria potrivită pentru spațiul tău.</p>',
         'format' => 'basic_html',
       ]);
       $term->set('field_show_on_home', (int) $definition['show_on_home']);
@@ -91,10 +96,10 @@ final class IndartSeedContent {
 
       $translation = $term->hasTranslation('ru') ? $term->getTranslation('ru') : $term->addTranslation('ru', []);
       $translation->setName($definition['ru_name']);
-      $translation->set('field_card_subtitle', $definition['subtitle'] === '' ? '' : '[RU TODO] ' . $definition['subtitle']);
-      $translation->set('field_card_tagline', $definition['tagline'] === '' ? '' : '[RU TODO] ' . $definition['tagline']);
+      $translation->set('field_card_subtitle', (string) ($definition['ru_subtitle'] ?? ''));
+      $translation->set('field_card_tagline', (string) ($definition['ru_tagline'] ?? ''));
       $translation->set('field_intro', [
-        'value' => '<p>[RU TODO] Intro categorie.</p>',
+        'value' => '<p>Ознакомьтесь с ассортиментом INDART и выберите категорию для вашего интерьера.</p>',
         'format' => 'basic_html',
       ]);
       $translation->save();
@@ -144,7 +149,12 @@ final class IndartSeedContent {
 
       $ru = $term->hasTranslation('ru') ? $term->getTranslation('ru') : $term->addTranslation('ru', []);
       $ru->setName($definition['name']);
-      $ru->set('field_properties', array_map(fn(string $item): string => '[RU TODO] ' . $item, $definition['properties']));
+      $translatedProperties = match ($definition['name']) {
+        'Allure' => ['Легко очищается', 'Приятная на ощупь', 'Высокая износостойкость'],
+        'Great' => ['Устойчива к износу', 'Ровная текстура', 'Подходит для ежедневного использования'],
+        default => [],
+      };
+      $ru->set('field_properties', $translatedProperties ?: $definition['properties']);
       $ru->save();
       $terms[$definition['name']] = $term;
     }
@@ -169,9 +179,39 @@ final class IndartSeedContent {
 
   private function seedProjects(array $categories): array {
     $definitions = [
-      ['title' => 'Dormitor modern', 'category' => 'Dormitor'],
-      ['title' => 'Canapea modulară personalizată', 'category' => 'Mobilier tapițat'],
-      ['title' => 'Dulap încorporat premium', 'category' => 'Dulapuri'],
+      [
+        'title' => 'Dormitor modern',
+        'ru_title' => 'Современная спальня',
+        'category' => 'Dormitor',
+        'image_urls' => [
+          'https://static.wixstatic.com/media/8bb438_dbc34d8b0df546e3b720b14ff670ba83~mv2.jpg',
+          'https://static.wixstatic.com/media/8bb438_f2d393d3ad61468890a2616c56fff0f5~mv2.jpg',
+          'https://static.wixstatic.com/media/8bb438_e83d8cc28a044555b7672018983789a7~mv2.jpg',
+          'https://static.wixstatic.com/media/8bb438_22ae62c08916403d955425d5e8c70a11~mv2.jpg',
+        ],
+      ],
+      [
+        'title' => 'Canapea modulară personalizată',
+        'ru_title' => 'Индивидуальный модульный диван',
+        'category' => 'Mobilier tapițat',
+        'image_urls' => [
+          'https://static.wixstatic.com/media/8bb438_189ac9d807b640ffbeca24c41d965bae~mv2.jpg',
+          'https://static.wixstatic.com/media/8bb438_02133a81229f49e09dc4c20f107f1eb6~mv2.jpg',
+          'https://static.wixstatic.com/media/8bb438_f7a5e921e855433896901546de91b43e~mv2.png',
+          'https://static.wixstatic.com/media/8bb438_927f3e749a784536afbcdd81890e8064f003.jpg',
+        ],
+      ],
+      [
+        'title' => 'Dulap încorporat premium',
+        'ru_title' => 'Премиальный встроенный шкаф',
+        'category' => 'Dulapuri',
+        'image_urls' => [
+          'https://static.wixstatic.com/media/8bb438_31254b5ad37446c8949144e34adc2113~mv2.jpg',
+          'https://static.wixstatic.com/media/8bb438_c9e1a83e7f7b43799dbe5a8d3fd81f0b~mv2.jpg',
+          'https://static.wixstatic.com/media/8bb438_324d1f8b463e45d891b5de00c83989ad~mv2.jpg',
+          'https://static.wixstatic.com/media/8bb438_f6bbdd3a41df4bcab09c7333855ba583f003.jpg',
+        ],
+      ],
     ];
 
     $nodes = [];
@@ -179,13 +219,16 @@ final class IndartSeedContent {
       $node = $this->loadOrCreateNode('project', $definition['title']);
       $node->set('field_category', ['target_id' => $categories[$definition['category']]->id()]);
       $node->set('field_description', [
-        'value' => '[RO TODO] Descriere proiect din Wix.',
+        'value' => 'Proiect realizat la comandă, adaptat dimensiunilor, stilului și nevoilor clientului.',
         'format' => 'basic_html',
       ]);
       $this->applyDeterministicNodeTimestamps($node, 100 + $index);
 
       $images = [];
-      foreach ($this->createImageMediaListFromSlug('/', 3, $definition['title']) as $media) {
+      $projectMedia = !empty($definition['image_urls'])
+        ? $this->createImageMediaListFromRemoteUrls($definition['image_urls'], $definition['title'])
+        : $this->createImageMediaListFromSlug('/', 3, $definition['title']);
+      foreach ($projectMedia as $media) {
         $images[] = ['target_id' => $media->id()];
       }
       if ($images) {
@@ -194,10 +237,13 @@ final class IndartSeedContent {
 
       $node->save();
       $ru = $node->hasTranslation('ru') ? $node->getTranslation('ru') : $node->addTranslation('ru', []);
-      $ru->setTitle($definition['title']);
+      $ru->setTitle($definition['ru_title']);
       $ru->set('field_category', ['target_id' => $categories[$definition['category']]->id()]);
+      if ($ru->hasField('field_images')) {
+        $ru->set('field_images', $node->get('field_images')->getValue());
+      }
       $ru->set('field_description', [
-        'value' => '[RU TODO] Описание проекта.',
+        'value' => 'Индивидуальный проект, выполненный с учетом размеров помещения, стиля и задач заказчика.',
         'format' => 'basic_html',
       ]);
       $ru->save();
@@ -214,21 +260,49 @@ final class IndartSeedContent {
         'slug' => '/catalog/mobilier-tapițat/pat-veneția',
         'category' => 'Mobilier tapițat',
         'kicker' => 'Patul',
-        'price_note' => 'Prețul afișat nu include salteaua.',
+        'kicker_ru' => 'Кровать',
+        'lead_ro' => 'VENEZIA – acest pat elegant, cu efect de plutire, pe picioare înalte, combină designul modern și confortul maxim. Ușurința construcției conferă senzația de spațiu în dormitor, iar spătarul confortabil asigură o odihnă confortabilă. Picioarele înalte creează spațiu suplimentar sub pat, ceea ce simplifică curățenia — robotul aspirator trece cu ușurință sub pat, fără a lăsa niciun colț necurățat.',
+        'lead_ru' => 'VENEZIA - элегантная кровать с эффектом парения на высоких ножках, сочетающая современный дизайн и максимальный комфорт. Легкость конструкции добавляет ощущение простора в спальне, а удобное изголовье обеспечивает комфортный отдых.',
+        'price_note' => '*„Prețul afișat nu include salteaua.<br>Costul final poate varia în funcție de categoria de stofă selectată.”',
+        'price_note_ru' => '*Указанная цена не включает матрас.<br>Итоговая стоимость может отличаться в зависимости от выбранной категории ткани.',
+        'video_url' => 'https://www.youtube.com/watch?v=-wOMPvRvOks',
+        'hero_image_url' => 'https://static.wixstatic.com/media/362318_570012a5f566476f8de6559be2666bbd~mv2.jpg',
+        'gallery_urls' => [
+          'https://static.wixstatic.com/media/362318_372663ebc2ad470d9e5797dbea2475a5~mv2.jpg',
+          'https://static.wixstatic.com/media/362318_7094b6aa6bca4c42b22d5eca45234541~mv2.jpg',
+          'https://static.wixstatic.com/media/362318_d6aaba88a83941b083d40bc7da64aff0~mv2.jpg',
+        ],
+        'interior_urls' => [
+          'https://static.wixstatic.com/media/362318_b6fd8ecc7b164e1fb999664bcd89d7fa~mv2.jpg',
+          'https://static.wixstatic.com/media/362318_acd375ad8d8a41ee9222213d303f4af4~mv2.jpg',
+          'https://static.wixstatic.com/media/362318_18c4e5d841444219ab297f979e24ce98~mv2.jpg',
+          'https://static.wixstatic.com/media/362318_570012a5f566476f8de6559be2666bbd~mv2.jpg',
+        ],
+        'variant_image_url' => 'https://static.wixstatic.com/media/362318_7094b6aa6bca4c42b22d5eca45234541~mv2.jpg',
       ],
       [
         'title' => 'Pat Z',
         'slug' => '/catalog/mobilă-pentru-dormitor/pat-z',
         'category' => 'Dormitor',
         'kicker' => 'Patul',
+        'kicker_ru' => 'Кровать',
+        'lead_ro' => 'Patul Z are o siluetă minimalistă, proporții echilibrate și o construcție solidă, gândită pentru utilizare zilnică. Tăblia confortabilă și materialele atent selectate oferă un plus de funcționalitate și rafinament în orice dormitor.',
+        'lead_ru' => 'Кровать Z сочетает минималистичный силуэт, сбалансированные пропорции и надежную конструкцию для ежедневного использования. Удобное изголовье и тщательно подобранные материалы добавляют функциональность и элегантность спальне.',
         'price_note' => 'Prețul poate varia în funcție de dimensiuni.',
+        'price_note_ru' => 'Цена может отличаться в зависимости от размеров.',
+        'video_url' => '',
       ],
       [
         'title' => 'Dulap Basic',
         'slug' => '/catalog/mobilier-tapițat/pat-veneția-1',
         'category' => 'Dulapuri',
         'kicker' => 'Dulap',
+        'kicker_ru' => 'Шкаф',
+        'lead_ro' => 'Dulapul Basic este conceput pentru depozitare eficientă, cu compartimentare flexibilă și fronturi curate, ușor de integrat în interioare moderne. Configurația poate fi ajustată în funcție de spațiu și de modul de utilizare.',
+        'lead_ru' => 'Шкаф Basic создан для эффективного хранения: гибкое внутреннее наполнение и лаконичные фасады легко вписываются в современные интерьеры. Конфигурацию можно адаптировать под размеры и сценарий использования.',
         'price_note' => 'Configurațiile speciale se calculează separat.',
+        'price_note_ru' => 'Специальные конфигурации рассчитываются отдельно.',
+        'video_url' => '',
       ],
     ];
 
@@ -236,42 +310,97 @@ final class IndartSeedContent {
       $node = $this->loadOrCreateNode('product', $definition['title']);
       $node->set('field_category', ['target_id' => $categories[$definition['category']]->id()]);
       $node->set('field_kicker', $definition['kicker']);
-      $node->set('field_intro', [
-        'value' => '<p>[RO TODO] Intro produs conform Wix.</p>',
-        'format' => 'basic_html',
-      ]);
+      $leadValue = '<p>' . $definition['lead_ro'] . '</p>';
+      if ($node->hasField('field_lead')) {
+        $node->set('field_lead', [
+          'value' => $leadValue,
+          'format' => 'basic_html',
+        ]);
+      }
+      if ($node->hasField('field_intro')) {
+        $node->set('field_intro', [
+          'value' => $leadValue,
+          'format' => 'basic_html',
+        ]);
+      }
       $this->applyDeterministicNodeTimestamps($node, 200 + $index);
       $node->set('field_price_note', $definition['price_note']);
 
       $gallery = [];
-      foreach ($this->createImageMediaListFromSlug($definition['slug'], 8, $definition['title']) as $media) {
+      $galleryMedia = !empty($definition['gallery_urls'])
+        ? $this->createImageMediaListFromRemoteUrls($definition['gallery_urls'], $definition['title'] . ' gallery')
+        : $this->createImageMediaListFromSlug($definition['slug'], 8, $definition['title']);
+      foreach ($galleryMedia as $media) {
         $gallery[] = ['target_id' => $media->id()];
       }
       if ($gallery) {
         $node->set('field_gallery', $gallery);
+        if ($node->hasField('field_hero_image')) {
+          $node->set('field_hero_image', $gallery[0]);
+        }
+      }
+      if ($node->hasField('field_hero_image') && !empty($definition['hero_image_url'])) {
+        $heroMedia = $this->createImageMediaFromRemoteUrl((string) $definition['hero_image_url'], $definition['title'] . ' hero');
+        if ($heroMedia) {
+          $node->set('field_hero_image', ['target_id' => $heroMedia->id()]);
+        }
       }
 
       $interior = [];
-      foreach ($this->createImageMediaListFromSlug('/blank-9', 4, $definition['title'] . ' interior') as $media) {
+      $interiorMedia = !empty($definition['interior_urls'])
+        ? $this->createImageMediaListFromRemoteUrls($definition['interior_urls'], $definition['title'] . ' interior')
+        : $this->createImageMediaListFromSlug('/blank-9', 4, $definition['title'] . ' interior');
+      foreach ($interiorMedia as $media) {
         $interior[] = ['target_id' => $media->id()];
       }
       if ($interior) {
         $node->set('field_interior_gallery', $interior);
       }
+      if ($node->hasField('field_video') && !empty($definition['video_url'])) {
+        $videoMedia = $this->createRemoteVideoMedia((string) $definition['video_url'], $definition['title'] . ' video');
+        if ($videoMedia) {
+          $node->set('field_video', ['target_id' => $videoMedia->id()]);
+        }
+      }
 
       $specs = [];
-      foreach ([
-        ['Material', 'PAL + MDF'],
-        ['Garanție', '24 luni'],
-        ['Termen de producție', '30-45 zile'],
-      ] as [$label, $value]) {
-        $specs[] = ['entity' => $this->createSpecRow($label, $value)];
+      if ($definition['title'] === 'Venezia') {
+        $specData = [
+          ['Lungime', '2200', 'Длина', '2200', 0],
+          ['Lățime', '1500, 1700, 1900', 'Ширина', '1500, 1700, 1900', 1],
+          ['Înălțime', '1200', 'Высота', '1200', 0],
+          ['Loc de dormit', '1400 x 2000, 1600 x 2000, 1800 x 2000', 'Спальное место', '1400 x 2000, 1600 x 2000, 1800 x 2000', 1],
+          ['Ladă de depozitare', 'nu', 'Ящик для хранения', 'нет', 0],
+          ['Picioare', 'h 170 mm, metal', 'Ножки', 'h 170 мм, металл', 0],
+          ['Bază', 'grilaj ortopedic', 'Основание', 'ортопедическое основание', 0],
+          ['Cadru', 'combinat, metal, lemn', 'Каркас', 'комбинированный, металл, дерево', 0],
+          ['Umplutură', 'PPU, sintepon', 'Наполнение', 'ППУ, синтепон', 0],
+        ];
+      }
+      else {
+        $specData = [
+          ['Material', 'PAL + MDF', 'Материал', 'ЛДСП + МДФ', 0],
+          ['Garanție', '24 luni', 'Гарантия', '24 месяца', 0],
+          ['Termen de producție', '30-45 zile', 'Срок производства', '30-45 дней', 0],
+        ];
+      }
+      foreach ($specData as [$label, $value, $labelRu, $valueRu, $defaultIndex]) {
+        $specs[] = ['entity' => $this->createSpecRow($label, $value, (string) $labelRu, (string) $valueRu, (int) $defaultIndex)];
       }
       $node->set('field_specs', $specs);
 
       $variants = [];
-      $variants[] = ['entity' => $this->createVariant('Standard', '160x200 cm', '15000', '17000', 'ERP-VEN-STD', $definition['slug'])];
-      $variants[] = ['entity' => $this->createVariant('King', '180x200 cm', '17000', '19500', 'ERP-VEN-KNG', $definition['slug'])];
+      if ($definition['title'] === 'Venezia') {
+        $variantImage = (string) ($definition['variant_image_url'] ?? '');
+        $variants[] = ['entity' => $this->createVariant('Venezia 1.2', '1200 x 2000 x 1200', '27000', '', 'VNZ12', $definition['slug'], 'Venezia 1.2', '1200 x 2000 x 1200', $variantImage)];
+        $variants[] = ['entity' => $this->createVariant('Venezia 1.4', '1400 x 2000 x 1200', '20990', '24690', 'VNZ14', $definition['slug'], 'Venezia 1.4', '1400 x 2000 x 1200', $variantImage)];
+        $variants[] = ['entity' => $this->createVariant('Venezia 1.6', '1600 x 2000 x 1200', '20990', '', 'VNZ16', $definition['slug'], 'Venezia 1.6', '1600 x 2000 x 1200', $variantImage)];
+        $variants[] = ['entity' => $this->createVariant('Venezia 1.8', '1800 x 2000 x 1200', '20990', '', 'VNZ18', $definition['slug'], 'Venezia 1.8', '1800 x 2000 x 1200', $variantImage)];
+      }
+      else {
+        $variants[] = ['entity' => $this->createVariant('Standard', '1600 x 2000', '15000', '17000', 'ERP-VEN-STD', $definition['slug'], 'Стандарт', '1600 x 2000')];
+        $variants[] = ['entity' => $this->createVariant('King', '1800 x 2000', '17000', '19500', 'ERP-VEN-KNG', $definition['slug'], 'King', '1800 x 2000')];
+      }
       $node->set('field_variants', $variants);
 
       $fabricTargets = [];
@@ -296,12 +425,45 @@ final class IndartSeedContent {
       $ru = $node->hasTranslation('ru') ? $node->getTranslation('ru') : $node->addTranslation('ru', []);
       $ru->setTitle($definition['title']);
       $ru->set('field_category', ['target_id' => $categories[$definition['category']]->id()]);
-      $ru->set('field_kicker', $definition['kicker']);
-      $ru->set('field_intro', [
-        'value' => '<p>[RU TODO] Вступление товара.</p>',
-        'format' => 'basic_html',
-      ]);
-      $ru->set('field_price_note', '[RU TODO] ' . $definition['price_note']);
+      $ru->set('field_kicker', $definition['kicker_ru']);
+      if ($ru->hasField('field_gallery')) {
+        $ru->set('field_gallery', $node->get('field_gallery')->getValue());
+      }
+      if ($ru->hasField('field_hero_image')) {
+        $ru->set('field_hero_image', $node->get('field_hero_image')->getValue());
+      }
+      if ($ru->hasField('field_interior_gallery')) {
+        $ru->set('field_interior_gallery', $node->get('field_interior_gallery')->getValue());
+      }
+      if ($ru->hasField('field_specs')) {
+        $ru->set('field_specs', $node->get('field_specs')->getValue());
+      }
+      if ($ru->hasField('field_variants')) {
+        $ru->set('field_variants', $node->get('field_variants')->getValue());
+      }
+      if ($ru->hasField('field_fabric_collections')) {
+        $ru->set('field_fabric_collections', $node->get('field_fabric_collections')->getValue());
+      }
+      if ($ru->hasField('field_projects')) {
+        $ru->set('field_projects', $node->get('field_projects')->getValue());
+      }
+      if ($ru->hasField('field_video')) {
+        $ru->set('field_video', $node->get('field_video')->getValue());
+      }
+      $leadRu = '<p>' . $definition['lead_ru'] . '</p>';
+      if ($ru->hasField('field_lead')) {
+        $ru->set('field_lead', [
+          'value' => $leadRu,
+          'format' => 'basic_html',
+        ]);
+      }
+      if ($ru->hasField('field_intro')) {
+        $ru->set('field_intro', [
+          'value' => $leadRu,
+          'format' => 'basic_html',
+        ]);
+      }
+      $ru->set('field_price_note', $definition['price_note_ru']);
       $ru->save();
     }
   }
@@ -315,13 +477,13 @@ final class IndartSeedContent {
     }
 
     $items = [
-      ['Cum se face măsurarea?', 'Măsurarea se face la locație de către specialistul INDART.'],
-      ['Care este termenul de producție?', 'Termenul mediu este 30-45 zile, în funcție de complexitate.'],
-      ['Oferiți garanție?', 'Da, oferim garanție și service conform contractului.'],
+      ['Cum se face măsurarea?', 'Măsurarea se face la locație de către specialistul INDART.', 'Как проходит замер?', 'Замер выполняет специалист INDART непосредственно на объекте.'],
+      ['Care este termenul de producție?', 'Termenul mediu este 30-45 zile, în funcție de complexitate.', 'Какой срок производства?', 'Средний срок производства составляет 30-45 дней в зависимости от сложности проекта.'],
+      ['Oferiți garanție?', 'Da, oferim garanție și service conform contractului.', 'Предоставляете ли гарантию?', 'Да, мы предоставляем гарантию и сервис в соответствии с договором.'],
     ];
 
     $weight = 0;
-    foreach ($items as $index => [$question, $answer]) {
+    foreach ($items as $index => [$question, $answer, $questionRu, $answerRu]) {
       $node = $this->loadOrCreateNode('faq', $question);
       $node->set('field_answer', ['value' => '<p>' . $answer . '</p>', 'format' => 'basic_html']);
       $node->set('field_faq_group', ['target_id' => $group->id()]);
@@ -330,9 +492,9 @@ final class IndartSeedContent {
       $node->save();
 
       $ru = $node->hasTranslation('ru') ? $node->getTranslation('ru') : $node->addTranslation('ru', []);
-      $ru->setTitle($question);
+      $ru->setTitle($questionRu);
       $ru->set('field_faq_group', ['target_id' => $group->id()]);
-      $ru->set('field_answer', ['value' => '<p>[RU TODO] ' . $answer . '</p>', 'format' => 'basic_html']);
+      $ru->set('field_answer', ['value' => '<p>' . $answerRu . '</p>', 'format' => 'basic_html']);
       $ru->save();
     }
   }
@@ -341,14 +503,16 @@ final class IndartSeedContent {
     $showrooms = [
       [
         'title' => 'Showroom Chișinău Centru',
-        'address' => 'Chișinău, str. [RO TODO] adresă showroom 1',
+        'address' => 'Chișinău, str. Miron Costin, 7',
+        'address_ru' => 'Кишинёв, ул. Мирон Костин, 7',
         'geo' => 'https://maps.google.com/?q=Chisinau',
         'phones' => ['+37360000001'],
         'emails' => ['showroom1@indart.md'],
       ],
       [
         'title' => 'Showroom Chișinău Botanica',
-        'address' => 'Chișinău, str. [RO TODO] adresă showroom 2',
+        'address' => 'Chișinău, bd. Dacia, 58/12',
+        'address_ru' => 'Кишинёв, бул. Дачия, 58/12',
         'geo' => 'https://maps.google.com/?q=Chisinau',
         'phones' => ['+37360000002'],
         'emails' => ['showroom2@indart.md'],
@@ -368,7 +532,7 @@ final class IndartSeedContent {
 
       $ru = $node->hasTranslation('ru') ? $node->getTranslation('ru') : $node->addTranslation('ru', []);
       $ru->setTitle($item['title']);
-      $ru->set('field_address', ['value' => '<p>[RU TODO] ' . $item['address'] . '</p>', 'format' => 'basic_html']);
+      $ru->set('field_address', ['value' => '<p>' . $item['address_ru'] . '</p>', 'format' => 'basic_html']);
       $ru->save();
     }
   }
@@ -391,15 +555,15 @@ final class IndartSeedContent {
     }
 
     $block->set('field_payment', [
-      'value' => '<p>Terminal POS: Plată cu cardul direct în showroom.</p><p>Plată în rate: Achiziționați acum prin sistemele băncilor noastre partenere.</p><p>Pentru proiectele individuale lucrăm etapizat: avans după aprobarea proiectului, apoi plata finală la recepția produsului.</p>',
+      'value' => '<h3>Modalități de plată INDART</h3><div><p>Prețurile afișate includ TVA. Fără comisioane ascunse.</p><ul><li>Card bancar online.</li><li>Numerar: achitați la primirea produselor finite (curier) sau în showroom-urile noastre.</li><li>Terminal POS: plată cu cardul direct în showroom.</li><li>Transfer bancar: opțiune pentru persoane juridice (oferim pachet complet de documente) și plăți prin internet banking.</li><li>Plată în rate: achiziționați acum prin sistemele băncilor noastre partenere.</li></ul><p>Aveți nevoie de detalii? Contactați managerii noștri pentru informații despre rate sau comenzi speciale la: <a href="tel:+37367200700">067 200 700</a></p></div>',
       'format' => 'basic_html',
     ]);
     $block->set('field_delivery', [
-      'value' => '<p>Înțelegem că mobilierul nu este un colet mic. De aceea, am organizat livrarea astfel încât să fie sigură și previzibilă.</p><p>Termene de livrare: mobilier gata în 1-3 zile lucrătoare după confirmarea plății; mobilier la comandă după finalizarea producției.</p><p>Livrarea se face până la ușa de intrare, iar urcarea la etaj se discută separat, în funcție de volum și acces.</p>',
+      'value' => '<h3>Livrare INDART</h3><div><p>Tarife:</p><ul><li>Chișinău: 300 MDL (gratuit pentru comenzi peste 20 000 MDL).</li><li>Restul țării: de la 300 MDL + 4 MDL/km.</li><li>Ridicare la etaj: 10 MDL / etaj.</li><li>La comandă: calcul individual în funcție de complexitate.</li><li>Ridicare personală: gratuit din depozitul nostru.</li></ul><p>Termene: 1–3 zile lucrătoare pentru produsele în stoc; conform contractului pentru cele la comandă.</p><p>Cum livrăm:</p><ul><li>Managerul vă contactează cu 1–2 ore înainte de sosire.</li><li>Recepție: vă rugăm să inspectați produsul la primire. Defectele trebuie consemnate în procesul-verbal înainte de semnare.</li><li>Indicați adresa exactă și un punct de reper pentru o livrare eficientă.</li></ul></div>',
       'format' => 'basic_html',
     ]);
     $block->set('field_assembly', [
-      'value' => '<p>Montarea este oferită separat de livrare, cu echipa noastră specializată.</p><p>Asamblarea include verificarea alinierii și fixarea corectă a componentelor, astfel încât produsul să fie pregătit de utilizare în condiții de siguranță.</p><p>Dacă nu este solicitată montarea la comandă, livrarea include doar predarea produsului.</p>',
+      'value' => '<h3>Montaj profesionist asigurat de echipa INDART</h3><div><ul><li>Garanția calității: specialiștii noștri cunosc în detaliu structura mobilierului INDART, prevenind orice eroare de asamblare sau deteriorare a feroneriei.</li><li>Servicii „la cheie”: asamblare, instalare, reglarea fronturilor și evacuarea ambalajelor.</li><li>Costuri: de regulă, 400 lei. Suma exactă va fi confirmată de manager la plasarea comenzii.</li><li>Siguranță: oferim garanție oficială pentru toate lucrările de montaj efectuate.</li></ul><p>Garanție de 24 de luni pentru produs.</p></div>',
       'format' => 'basic_html',
     ]);
     $block->save();
@@ -407,15 +571,15 @@ final class IndartSeedContent {
     $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
     $ru->set('info', 'Info tabs - Product defaults');
     $ru->set('field_payment', [
-      'value' => '<p>[RU TODO] Terminal POS: Plată cu cardul direct în showroom.</p><p>[RU TODO] Plată în rate: Achiziționați acum prin sistemele băncilor noastre partenere.</p>',
+      'value' => '<p>Терминал POS: оплата картой прямо в шоуруме.</p><p>Рассрочка: покупайте сейчас через системы наших банков-партнеров.</p><p>Для индивидуальных проектов мы работаем поэтапно: аванс после утверждения проекта и финальная оплата при приемке изделия.</p>',
       'format' => 'basic_html',
     ]);
     $ru->set('field_delivery', [
-      'value' => '<p>[RU TODO] Înțelegem că mobilierul nu este un colet mic. De aceea, am organizat livrarea astfel încât să fie sigură și previzibilă.</p>',
+      'value' => '<p>Мы понимаем, что мебель - это не маленькая посылка. Поэтому организовали доставку так, чтобы она была безопасной и предсказуемой.</p><p>Сроки доставки: готовая мебель - 1-3 рабочих дня после подтверждения оплаты; мебель на заказ - после завершения производства.</p><p>Доставка выполняется до входной двери, подъем на этаж обсуждается отдельно в зависимости от объема и доступа.</p>',
       'format' => 'basic_html',
     ]);
     $ru->set('field_assembly', [
-      'value' => '<p>[RU TODO] Montarea este oferită separat de livrare, cu echipa noastră specializată.</p>',
+      'value' => '<p>Монтаж предоставляется отдельно от доставки и выполняется нашей специализированной командой.</p><p>Сборка включает проверку геометрии и корректную фиксацию всех компонентов, чтобы изделие было полностью готово к эксплуатации.</p><p>Если монтаж не заказан, доставка включает только передачу продукции.</p>',
       'format' => 'basic_html',
     ]);
     $ru->save();
@@ -423,35 +587,35 @@ final class IndartSeedContent {
 
   private function seedMarketingPages(): void {
     $pages = [
-      ['type' => 'page', 'title' => 'Mobila la comanda'],
-      ['type' => 'page', 'title' => 'Despre noi'],
-      ['type' => 'page', 'title' => 'Parteneriate B2B'],
-      ['type' => 'page', 'title' => 'Arhitecți & Designeri'],
-      ['type' => 'page', 'title' => 'Bucataria la comanda'],
-      ['type' => 'page', 'title' => 'Paturi'],
-      ['type' => 'page', 'title' => 'Materiale pentru tapițerie'],
-      ['type' => 'basic_page', 'title' => 'Termeni și Condiții'],
-      ['type' => 'basic_page', 'title' => 'Garanția'],
-      ['type' => 'basic_page', 'title' => 'Plată'],
-      ['type' => 'basic_page', 'title' => 'Livrare'],
-      ['type' => 'basic_page', 'title' => 'FAQ'],
+      ['type' => 'page', 'title' => 'Mobila la comanda', 'ru_title' => 'Мебель на заказ'],
+      ['type' => 'page', 'title' => 'Despre noi', 'ru_title' => 'О нас'],
+      ['type' => 'page', 'title' => 'Parteneriate B2B', 'ru_title' => 'Партнерство B2B'],
+      ['type' => 'page', 'title' => 'Arhitecți & Designeri', 'ru_title' => 'Архитекторам и дизайнерам'],
+      ['type' => 'page', 'title' => 'Bucataria la comanda', 'ru_title' => 'Кухня на заказ'],
+      ['type' => 'page', 'title' => 'Paturi', 'ru_title' => 'Кровати'],
+      ['type' => 'page', 'title' => 'Materiale pentru tapițerie', 'ru_title' => 'Материалы для обивки'],
+      ['type' => 'basic_page', 'title' => 'Termeni și Condiții', 'ru_title' => 'Условия использования'],
+      ['type' => 'basic_page', 'title' => 'Garanția', 'ru_title' => 'Гарантия'],
+      ['type' => 'basic_page', 'title' => 'Plată', 'ru_title' => 'Оплата'],
+      ['type' => 'basic_page', 'title' => 'Livrare', 'ru_title' => 'Доставка'],
+      ['type' => 'basic_page', 'title' => 'FAQ', 'ru_title' => 'Вопросы и ответы'],
     ];
 
     foreach ($pages as $index => $page) {
       $node = $this->loadOrCreateNode($page['type'], $page['title']);
       if ($node->hasField('body')) {
         $node->set('body', [
-          'value' => '<p>[RO TODO] Conținut sincronizat din Wix.</p>',
+          'value' => '<p>Conținutul paginii este pregătit pentru revizuire și completare finală împreună cu clientul.</p>',
           'format' => 'basic_html',
         ]);
       }
       $this->applyDeterministicNodeTimestamps($node, 500 + $index);
       $node->save();
       $ru = $node->hasTranslation('ru') ? $node->getTranslation('ru') : $node->addTranslation('ru', []);
-      $ru->setTitle($page['title']);
+      $ru->setTitle($page['ru_title']);
       if ($ru->hasField('body')) {
         $ru->set('body', [
-          'value' => '<p>[RU TODO] Контент из Wix.</p>',
+          'value' => '<p>Контент страницы подготовлен для финального согласования и дополнения вместе с клиентом.</p>',
           'format' => 'basic_html',
         ]);
       }
@@ -508,19 +672,25 @@ final class IndartSeedContent {
     return $paragraph;
   }
 
-  private function createSpecRow(string $label, string $value): Paragraph {
+  private function createSpecRow(string $label, string $value, string $labelRu, string $valueRu, int $defaultOptionIndex = 0): Paragraph {
     $paragraph = Paragraph::create([
       'type' => 'spec_row',
       'langcode' => 'ro',
       'field_label' => $label,
       'field_value' => $value,
     ]);
+    if ($paragraph->hasField('field_default_option_index')) {
+      $paragraph->set('field_default_option_index', $defaultOptionIndex);
+    }
     $paragraph->save();
 
     $ru = $paragraph->addTranslation('ru', [
-      'field_label' => '[RU TODO] ' . $label,
-      'field_value' => '[RU TODO] ' . $value,
+      'field_label' => $labelRu,
+      'field_value' => $valueRu,
     ]);
+    if ($ru->hasField('field_default_option_index')) {
+      $ru->set('field_default_option_index', $defaultOptionIndex);
+    }
     $ru->save();
     return $paragraph;
   }
@@ -532,6 +702,9 @@ final class IndartSeedContent {
     string $oldPrice,
     string $erpCode,
     string $slug,
+    string $nameRu,
+    string $dimensionsRu,
+    string $imageUrl = '',
   ): Paragraph {
     $paragraph = Paragraph::create([
       'type' => 'product_variant',
@@ -543,18 +716,55 @@ final class IndartSeedContent {
       'field_erp_item_code' => $erpCode,
     ]);
 
-    $image = $this->createImageMediaFromSlug($slug, $name . ' variant');
+    $image = $imageUrl !== ''
+      ? $this->createImageMediaFromRemoteUrl($imageUrl, $name . ' variant')
+      : $this->createImageMediaFromSlug($slug, $name . ' variant');
     if ($image) {
       $paragraph->set('field_image', ['target_id' => $image->id()]);
     }
     $paragraph->save();
 
     $ru = $paragraph->addTranslation('ru', [
-      'field_name' => '[RU TODO] ' . $name,
-      'field_dimensions' => '[RU TODO] ' . $dimensions,
+      'field_name' => $nameRu,
+      'field_dimensions' => $dimensionsRu,
     ]);
     $ru->save();
     return $paragraph;
+  }
+
+  private function normalizeProductCategoryAssignments(): void {
+    $termStorage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+    $nodeStorage = \Drupal::entityTypeManager()->getStorage('node');
+    $categoryMap = [
+      'Venezia' => 'Mobilier tapițat',
+      'Pat Z' => 'Dormitor',
+      'Dulap Basic' => 'Dulapuri',
+    ];
+
+    foreach ($categoryMap as $productTitle => $categoryName) {
+      $nodes = $nodeStorage->loadByProperties([
+        'type' => 'product',
+        'title' => $productTitle,
+        'langcode' => 'ro',
+      ]);
+      $terms = $termStorage->loadByProperties([
+        'vid' => 'category',
+        'name' => $categoryName,
+        'langcode' => 'ro',
+      ]);
+      $node = $nodes ? reset($nodes) : NULL;
+      $term = $terms ? reset($terms) : NULL;
+      if (!$node instanceof Node || !$term instanceof Term) {
+        continue;
+      }
+      $node->set('field_category', ['target_id' => $term->id()]);
+      $node->save();
+      if ($node->hasTranslation('ru')) {
+        $ru = $node->getTranslation('ru');
+        $ru->set('field_category', ['target_id' => $term->id()]);
+        $ru->save();
+      }
+    }
   }
 
   private function loadOrCreateTerm(string $vid, string $name): Term {
@@ -644,6 +854,17 @@ final class IndartSeedContent {
     return $list;
   }
 
+  private function createImageMediaListFromRemoteUrls(array $urls, string $alt): array {
+    $list = [];
+    foreach ($urls as $url) {
+      $media = $this->createImageMediaFromRemoteUrl((string) $url, $alt);
+      if ($media) {
+        $list[] = $media;
+      }
+    }
+    return $list;
+  }
+
   private function findMediaBySlug(string $slug, int $limit): array {
     $matches = [];
     foreach ($this->mediaIndex as $entry) {
@@ -712,6 +933,94 @@ final class IndartSeedContent {
         'target_id' => $file->id(),
         'alt' => $alt,
       ],
+    ]);
+    $media->save();
+    return $media;
+  }
+
+  private function createImageMediaFromRemoteUrl(string $url, string $alt): ?Media {
+    $url = trim($url);
+    if ($url === '') {
+      return NULL;
+    }
+    $pathPart = (string) parse_url($url, PHP_URL_PATH);
+    $basename = basename($pathPart ?: 'remote-image.jpg');
+    $basename = preg_replace('/[^a-zA-Z0-9._-]+/', '-', $basename) ?: 'remote-image.jpg';
+    $filename = substr(sha1($url), 0, 12) . '-' . $basename;
+    $uri = 'public://seed/' . $filename;
+
+    $fileStorage = \Drupal::entityTypeManager()->getStorage('file');
+    $existing = $fileStorage->loadByProperties(['uri' => $uri]);
+    if ($existing) {
+      $file = reset($existing);
+    }
+    else {
+      try {
+        $response = \Drupal::httpClient()->request('GET', $url, ['timeout' => 20, 'connect_timeout' => 10]);
+      }
+      catch (\Throwable) {
+        return NULL;
+      }
+      if ($response->getStatusCode() < 200 || $response->getStatusCode() >= 300) {
+        return NULL;
+      }
+      $directory = dirname($uri);
+      \Drupal::service('file_system')->prepareDirectory($directory, \Drupal\Core\File\FileSystemInterface::CREATE_DIRECTORY);
+      file_put_contents(\Drupal::service('file_system')->realpath($uri), (string) $response->getBody());
+      $file = File::create([
+        'uri' => $uri,
+        'status' => 1,
+        'uid' => 1,
+      ]);
+      $file->save();
+    }
+
+    $mediaStorage = \Drupal::entityTypeManager()->getStorage('media');
+    $mediaName = 'Seed - ' . $filename;
+    $existingMedia = $mediaStorage->loadByProperties([
+      'bundle' => 'image',
+      'name' => $mediaName,
+      'langcode' => 'ro',
+    ]);
+    if ($existingMedia) {
+      return reset($existingMedia);
+    }
+
+    $media = Media::create([
+      'bundle' => 'image',
+      'langcode' => 'ro',
+      'name' => $mediaName,
+      'status' => 1,
+      'field_media_image' => [
+        'target_id' => $file->id(),
+        'alt' => $alt,
+      ],
+    ]);
+    $media->save();
+    return $media;
+  }
+
+  private function createRemoteVideoMedia(string $url, string $label): ?Media {
+    $url = trim($url);
+    if ($url === '') {
+      return NULL;
+    }
+    $storage = \Drupal::entityTypeManager()->getStorage('media');
+    $existing = $storage->loadByProperties([
+      'bundle' => 'remote_video',
+      'name' => 'Seed video - ' . $label,
+      'langcode' => 'ro',
+    ]);
+    if ($existing) {
+      return reset($existing);
+    }
+
+    $media = Media::create([
+      'bundle' => 'remote_video',
+      'langcode' => 'ro',
+      'name' => 'Seed video - ' . $label,
+      'status' => 1,
+      'field_media_oembed_video' => $url,
     ]);
     $media->save();
     return $media;

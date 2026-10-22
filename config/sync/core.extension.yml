@@ -26,6 +26,7 @@ module:
   filter: 0
   focal_point: 0
   help: 0
+  honeypot: 0
   image: 0
   imagemagick: 0
   indart_site: 0
@@ -70,6 +71,7 @@ module:
   update: 0
   user: 0
   views_ui: 0
+  webform: 0
   pathauto: 1
   content_translation: 10
   views: 10

@@ -19,3 +19,6 @@ messenger:
   viber: '+37367200500'
   whatsapp: '37367200500'
   telegram: 'indart'
+erp:
+  endpoint_url: ''
+  timeout: 10

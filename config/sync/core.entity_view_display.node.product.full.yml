@@ -5,11 +5,14 @@ dependencies:
   config:
     - core.entity_view_mode.node.full
     - field.field.node.product.field_category
+    - field.field.node.product.field_components
     - field.field.node.product.field_fabric_collections
     - field.field.node.product.field_gallery
+    - field.field.node.product.field_hero_image
     - field.field.node.product.field_interior_gallery
     - field.field.node.product.field_intro
     - field.field.node.product.field_kicker
+    - field.field.node.product.field_lead
     - field.field.node.product.field_price_note
     - field.field.node.product.field_projects
     - field.field.node.product.field_specs
@@ -101,6 +104,9 @@ content:
     region: content
 hidden:
   field_category: true
+  field_components: true
+  field_hero_image: true
   field_kicker: true
+  field_lead: true
   field_price_note: true
   langcode: true
