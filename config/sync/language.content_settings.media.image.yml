@@ -1,0 +1,16 @@
+uuid: 13379c4d-8e27-41ce-8e2d-f676a661c788
+langcode: ro
+status: true
+dependencies:
+  config:
+    - media.type.image
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: media.image
+target_entity_type_id: media
+target_bundle: image
+default_langcode: site_default
+language_alterable: true

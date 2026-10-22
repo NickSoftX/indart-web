@@ -6,10 +6,15 @@ dependencies:
     - field.storage.media.field_media_image
     - media.type.image
   module:
+    - content_translation
     - image
   enforced:
     module:
       - media
+third_party_settings:
+  content_translation:
+    translation_sync:
+      target_id: target_id
 _core:
   default_config_hash: P7CkVOgjDXiN26Fm2hniNei-XPK3iuZTlcBGqreTbJ0
 id: media.image.field_media_image

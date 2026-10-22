@@ -168,6 +168,50 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await expect(frame.locator("iframe")).toHaveCount(1);
   await expect(frame.locator("iframe")).toHaveAttribute("src", /youtube-nocookie/);
 
+  const altAudit = await page.evaluate((isRuPath) => {
+    const forbiddenPattern = /\b(hero|gallery|interior|swatch)\b/i;
+    const cyrillicPattern = /[А-Яа-яЁё]/u;
+    const collect = (selector: string) =>
+      Array.from(document.querySelectorAll(selector))
+        .map((node) => (node.getAttribute("alt") || "").trim())
+        .filter((value) => value !== "");
+
+    const groups: Record<string, string[]> = {
+      gallery: collect(".p-gallery img[alt]"),
+      interior: collect(".p-interior img[alt]"),
+      projects: collect(".p-projects img[alt]"),
+    };
+
+    const all = Object.values(groups).flat();
+    const uniqueByGroup = Object.fromEntries(
+      Object.entries(groups).map(([name, values]) => [name, new Set(values).size === values.length])
+    );
+
+    return {
+      uniqueByGroup,
+      swatchesUniquePerCollection: Array.from(document.querySelectorAll(".fabric")).every((fabric) => {
+        const swatchAlts = Array.from(fabric.querySelectorAll(".fabric__swatches img[alt]"))
+          .map((node) => (node.getAttribute("alt") || "").trim())
+          .filter((value) => value !== "");
+        return new Set(swatchAlts).size === swatchAlts.length;
+      }),
+      hasForbiddenTokens: all.some((alt) => forbiddenPattern.test(alt)),
+      swatchesNonEmpty: Array.from(document.querySelectorAll(".fabric__swatches img[alt]")).every(
+        (node) => ((node.getAttribute("alt") || "").trim() !== "")
+      ),
+      ruNonEmptyContainCyrillic: !isRuPath || all.every((alt) => cyrillicPattern.test(alt)),
+    };
+  }, path.includes("/ru/"));
+  expect(altAudit.uniqueByGroup.gallery).toBeTruthy();
+  expect(altAudit.uniqueByGroup.interior).toBeTruthy();
+  expect(altAudit.uniqueByGroup.projects).toBeTruthy();
+  expect(altAudit.swatchesUniquePerCollection).toBeTruthy();
+  expect(altAudit.hasForbiddenTokens).toBeFalsy();
+  expect(altAudit.swatchesNonEmpty).toBeTruthy();
+  if (path.includes("/ru/")) {
+    expect(altAudit.ruNonEmptyContainCyrillic).toBeTruthy();
+  }
+
   if (path.includes("/ru/")) {
     const hasRomanianDiacriticsInAccessibilityAttrs = await page.evaluate(() => {
       const regex = /[ăâîșțĂÂÎȘȚ]/u;
