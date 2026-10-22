@@ -305,6 +305,68 @@ async function assertNoHorizontalOverflow(page: Page, path: string): Promise<voi
   });
 }
 
+type SectionImageStats = {
+  gallery: number;
+  interior: number;
+  variants: number;
+  projects: number;
+  swatchesPerCollection: number[];
+  brokenImages: string[];
+};
+
+async function collectSectionImageStats(page: Page, path: string): Promise<SectionImageStats> {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(new URL(path, BASE_URL).toString(), { waitUntil: "domcontentloaded" });
+  await page.waitForLoadState("networkidle");
+
+  const materialsTab = page.locator("#t-mat");
+  if (await materialsTab.count()) {
+    await materialsTab.click();
+    await expect(materialsTab).toHaveAttribute("aria-selected", "true");
+  }
+
+  return page.evaluate(async () => {
+    const selectors = {
+      gallery: ".p-gallery__slide[role='group']:not([aria-hidden='true']) img",
+      interior: ".p-interior img",
+      variants: ".p-variants .variant__img img",
+      projects: ".p-projects__item img",
+      swatches: ".fabric__swatches img",
+    };
+    const allImages = Array.from(document.querySelectorAll<HTMLImageElement>(Object.values(selectors).join(",")));
+    for (const image of allImages) {
+      image.loading = "eager";
+    }
+    for (const image of allImages) {
+      image.scrollIntoView({ block: "center", inline: "nearest" });
+    }
+    let brokenImages: string[] = [];
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      await new Promise((resolve) => window.setTimeout(resolve, 200));
+      brokenImages = allImages
+        .filter((image) => image.naturalWidth <= 0)
+        .map((image) => image.currentSrc || image.src || image.getAttribute("src") || "unknown");
+      if (brokenImages.length === 0) {
+        break;
+      }
+      allImages.forEach((image) => image.scrollIntoView({ block: "center", inline: "nearest" }));
+    }
+
+    const swatchesPerCollection = Array.from(document.querySelectorAll(".fabric")).map((fabric) =>
+      fabric.querySelectorAll(".fabric__swatches img").length
+    );
+
+    return {
+      gallery: document.querySelectorAll(selectors.gallery).length,
+      interior: document.querySelectorAll(selectors.interior).length,
+      variants: document.querySelectorAll(selectors.variants).length,
+      projects: document.querySelectorAll(selectors.projects).length,
+      swatchesPerCollection,
+      brokenImages,
+    };
+  });
+}
+
 test.describe("Product page interactions", () => {
   test("RO interactions and mobile overflow", async ({ page }) => {
     await runProductInteractions(page, PATHS.ro);
@@ -314,5 +376,18 @@ test.describe("Product page interactions", () => {
   test("RU interactions and mobile overflow", async ({ page }) => {
     await runProductInteractions(page, PATHS.ru);
     await assertNoHorizontalOverflow(page, PATHS.ru);
+  });
+
+  test("RO/RU image section parity and decoded image widths", async ({ page }) => {
+    const roStats = await collectSectionImageStats(page, PATHS.ro);
+    const ruStats = await collectSectionImageStats(page, PATHS.ru);
+
+    expect(ruStats.gallery).toBe(roStats.gallery);
+    expect(ruStats.interior).toBe(roStats.interior);
+    expect(ruStats.variants).toBe(roStats.variants);
+    expect(ruStats.projects).toBe(roStats.projects);
+    expect(ruStats.swatchesPerCollection).toEqual(roStats.swatchesPerCollection);
+    expect(roStats.brokenImages, "RO images with naturalWidth <= 0").toEqual([]);
+    expect(ruStats.brokenImages, "RU images with naturalWidth <= 0").toEqual([]);
   });
 });

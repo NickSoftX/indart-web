@@ -156,6 +156,9 @@ final class IndartSeedContent {
 
       $ru = $term->hasTranslation('ru') ? $term->getTranslation('ru') : $term->addTranslation('ru', []);
       $ru->setName($definition['name']);
+      if ($ru->hasField('field_swatches')) {
+        $ru->set('field_swatches', $term->get('field_swatches')->getValue());
+      }
       $translatedProperties = match ($definition['name']) {
         'Allure' => ['Легко очищается', 'Приятная на ощупь', 'Высокая износостойкость'],
         'Great' => ['Устойчива к износу', 'Ровная текстура', 'Подходит для ежедневного использования'],
@@ -807,6 +810,9 @@ final class IndartSeedContent {
       'field_name' => $nameRu,
       'field_dimensions' => $dimensionsRu,
     ]);
+    if ($ru->hasField('field_image') && !$paragraph->get('field_image')->isEmpty()) {
+      $ru->set('field_image', $paragraph->get('field_image')->getValue());
+    }
     $ru->save();
     return $paragraph;
   }
