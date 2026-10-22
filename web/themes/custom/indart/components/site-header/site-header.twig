@@ -44,7 +44,7 @@
   {% endif %}
 
   {% if main_menu_tree %}
-    <nav class="hdr-nav" aria-label="{{ 'Meniu principal'|t }}">
+    <nav class="hdr-nav" aria-label="{{ 'Main menu'|t({}, {'context': 'indart'}) }}">
       {{ nav.render_nav(main_menu_tree, 1) }}
     </nav>
   {% endif %}
@@ -52,7 +52,7 @@
   <div class="hdr-actions">
     {% if current_lang %}
       <div class="lang" id="lang">
-        <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" id="langBtn" aria-label="{{ 'Limba curentă'|t }}: {{ current_lang.langcode }}">
+        <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" id="langBtn" aria-label="{{ 'Current language: @lang'|t({'@lang': current_lang.langcode}, {'context': 'indart'}) }}">
           {{ current_lang.code }}
           <svg viewBox="0 0 9.283 4.898" aria-hidden="true"><path d="M4.641 4.898a.5.5 0 0 1-.343-.136L.158.864A.5.5 0 0 1 .842.136L4.64 3.712 8.44.136a.5.5 0 0 1 .686.729L4.984 4.762a.5.5 0 0 1-.343.136"/></svg>
         </button>
@@ -69,7 +69,7 @@
         </div>
       </div>
     {% endif %}
-    <button class="burger" type="button" aria-controls="drawer" aria-expanded="false" id="burger" aria-label="{{ indart_ui_open_menu_label|default('Deschide meniul') }}">
+    <button class="burger" type="button" aria-controls="drawer" aria-expanded="false" id="burger" aria-label="{{ indart_ui_open_menu_label|default('Open menu'|t({}, {'context': 'indart'})) }}">
       <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M180 138.25V151H20v-12.75h160zM180 49v12.75H20V49h160zM180 93.625v12.75H20v-12.75h160z"/></svg>
     </button>
   </div>
@@ -80,6 +80,6 @@
   main_menu_tree: main_menu_tree,
   phone_links: phone_links|default([])|slice(0, 2),
   social_links: social_links,
-  open_menu_label: indart_ui_open_menu_label|default('Deschide meniul'),
-  close_menu_label: indart_ui_close_menu_label|default('Închide meniul')
+  open_menu_label: indart_ui_open_menu_label|default('Open menu'|t({}, {'context': 'indart'})),
+  close_menu_label: indart_ui_close_menu_label|default('Close menu'|t({}, {'context': 'indart'}))
 }) }}

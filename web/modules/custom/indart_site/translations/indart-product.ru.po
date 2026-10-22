@@ -22,6 +22,10 @@ msgid "Product gallery"
 msgstr "Галерея товара"
 
 msgctxt "indart"
+msgid "@title gallery"
+msgstr "Галерея @title"
+
+msgctxt "indart"
 msgid "slide"
 msgstr "слайд"
 
@@ -118,6 +122,10 @@ msgid "Plata, livrare, montare"
 msgstr "Оплата, доставка, монтаж"
 
 msgctxt "indart"
+msgid "Payment, delivery, assembly"
+msgstr "Оплата, доставка, монтаж"
+
+msgctxt "indart"
 msgid "Suport complet INDART: livrare sigură și montaj profesionist pentru o experiență impecabilă."
 msgstr "Полное сопровождение INDART: безопасная доставка и профессиональный монтаж для безупречного результата."
 
@@ -154,8 +162,20 @@ msgid "Închide"
 msgstr "Закрыть"
 
 msgctxt "indart"
+msgid "Close"
+msgstr "Закрыть"
+
+msgctxt "indart"
 msgid "Produs:"
 msgstr "Товар:"
+
+msgctxt "indart"
+msgid "Galerie foto"
+msgstr "Фотогалерея"
+
+msgctxt "indart"
+msgid "Photo gallery"
+msgstr "Фотогалерея"
 
 msgctxt "indart"
 msgid "Imagine mărită"
@@ -176,3 +196,23 @@ msgstr "Тип: @type"
 msgctxt "indart"
 msgid "Rich color palette: @count options"
 msgstr "Широкая палитра цветов: @count вариантов"
+
+msgctxt "indart"
+msgid "Main menu"
+msgstr "Главное меню"
+
+msgctxt "indart"
+msgid "Menu"
+msgstr "Меню"
+
+msgctxt "indart"
+msgid "Current language: @lang"
+msgstr "Текущий язык: @lang"
+
+msgctxt "indart"
+msgid "Open menu"
+msgstr "Открыть меню"
+
+msgctxt "indart"
+msgid "Close menu"
+msgstr "Закрыть меню"

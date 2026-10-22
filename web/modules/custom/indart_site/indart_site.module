@@ -5,7 +5,9 @@ declare(strict_types=1);
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Language\LanguageInterface;
+use Drupal\Core\Render\Markup;
 use Drupal\Core\Url;
+use Drupal\Component\Utility\Html;
 use Drupal\image\Entity\ImageStyle;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\Entity\Paragraph;
@@ -119,11 +121,15 @@ function indart_site_page_attachments(array &$attachments): void {
   if ($schema === []) {
     return;
   }
+  $schemaJson = json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+  if (!is_string($schemaJson)) {
+    return;
+  }
   $attachments['#attached']['html_head'][] = [
     [
       '#tag' => 'script',
       '#attributes' => ['type' => 'application/ld+json'],
-      '#value' => json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+      '#value' => Markup::create($schemaJson),
     ],
     'indart_product_schema_' . (string) $node->id(),
   ];
@@ -188,16 +194,7 @@ function indart_site_front_og_image_url(): string {
   }
 
   $style = ImageStyle::load('indart_hero_og_1200x630');
-  if (!$style) {
-    return \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
-  }
-
-  $styleUrl = $style->buildUrl($file->getFileUri());
-  if (preg_match('#^https?://#i', $styleUrl)) {
-    return $styleUrl;
-  }
-  $request = \Drupal::requestStack()->getCurrentRequest();
-  return $request ? $request->getSchemeAndHttpHost() . $styleUrl : $styleUrl;
+  return indart_site_build_absolute_image_url($file->getFileUri(), $style);
 }
 
 /**
@@ -223,15 +220,20 @@ function indart_site_product_og_image_url(NodeInterface $node): string {
     return '';
   }
   $style = ImageStyle::load('indart_hero_og_1200x630');
-  if ($style) {
-    $styleUrl = $style->buildUrl($file->getFileUri());
-    if (preg_match('#^https?://#i', $styleUrl)) {
-      return $styleUrl;
-    }
-    $request = \Drupal::requestStack()->getCurrentRequest();
-    return $request ? $request->getSchemeAndHttpHost() . $styleUrl : $styleUrl;
+  return indart_site_build_absolute_image_url($file->getFileUri(), $style);
+}
+
+/**
+ * Builds an absolute file/image-style URL without HTML entity escaping.
+ */
+function indart_site_build_absolute_image_url(string $fileUri, ?ImageStyle $style = NULL): string {
+  $url = $style ? $style->buildUrl($fileUri) : \Drupal::service('file_url_generator')->generateAbsoluteString($fileUri);
+  $url = Html::decodeEntities($url);
+  if (preg_match('#^https?://#i', $url)) {
+    return $url;
   }
-  return \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+  $request = \Drupal::requestStack()->getCurrentRequest();
+  return $request ? $request->getSchemeAndHttpHost() . $url : $url;
 }
 
 /**

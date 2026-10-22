@@ -85,6 +85,9 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await tabs.nth(1).click();
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#p-mat")).toBeVisible();
+  const fabricsButton = page.locator(".fabrics__btn");
+  await fabricsButton.hover();
+  await expect(fabricsButton).toHaveCSS("background-color", "rgb(176, 203, 31)");
   await tabs.nth(1).press("ArrowLeft");
   await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
   await tabs.nth(0).press("ArrowRight");
@@ -104,10 +107,40 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await expect(firstVariant).toBeFocused();
 
   const firstInteriorImage = page.locator(".p-interior [data-lightbox]").first();
+  await firstInteriorImage.hover();
+  await page.waitForTimeout(2300);
+  const interiorImageTransform = await firstInteriorImage.locator("img").first().evaluate((image) =>
+    window.getComputedStyle(image).transform
+  );
+  expect(interiorImageTransform).toMatch(/matrix\((1\.1|1\.09|1\.099)/);
+
+  const projectOverlayOpacity = await page.locator(".p-projects__item").first().evaluate((element) =>
+    window.getComputedStyle(element, "::after").opacity
+  );
+  expect(projectOverlayOpacity).toBe("1");
+
   await firstInteriorImage.click();
   const lightbox = page.locator("#lightbox");
   await expect(lightbox).toBeVisible();
-  await expect(lightbox.locator("#lightboxImg")).toHaveAttribute("src", /./);
+  const lightboxImage = lightbox.locator("#lightboxImg");
+  await expect(lightboxImage).toHaveAttribute("src", /./);
+  const firstLightboxSource = await lightboxImage.getAttribute("src");
+  const lightboxCounter = lightbox.locator("#lightboxCounter");
+  const counterText = (await lightboxCounter.textContent()) || "";
+  const totalInGroup = Number.parseInt(counterText.split("/")[1]?.trim() || "0", 10);
+  const lightboxNext = lightbox.locator("[data-lightbox-next]");
+  await lightboxNext.click();
+  await lightboxNext.click();
+  await lightboxNext.click();
+  if (totalInGroup === 3) {
+    await expect(lightboxImage).toHaveAttribute("src", firstLightboxSource || "");
+  } else if (totalInGroup > 0) {
+    const remaining = (totalInGroup - (3 % totalInGroup)) % totalInGroup;
+    for (let step = 0; step < remaining; step += 1) {
+      await lightboxNext.click();
+    }
+    await expect(lightboxImage).toHaveAttribute("src", firstLightboxSource || "");
+  }
   await page.keyboard.press("Escape");
   await expect(lightbox).not.toBeVisible();
 
@@ -135,7 +168,60 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await expect(frame.locator("iframe")).toHaveCount(1);
   await expect(frame.locator("iframe")).toHaveAttribute("src", /youtube-nocookie/);
 
+  const altAudit = await page.evaluate((isRuPath) => {
+    const forbiddenPattern = /\b(hero|gallery|interior|swatch)\b/i;
+    const cyrillicPattern = /[А-Яа-яЁё]/u;
+    const collect = (selector: string) =>
+      Array.from(document.querySelectorAll(selector))
+        .map((node) => (node.getAttribute("alt") || "").trim())
+        .filter((value) => value !== "");
+
+    const groups: Record<string, string[]> = {
+      gallery: collect(".p-gallery img[alt]"),
+      interior: collect(".p-interior img[alt]"),
+      projects: collect(".p-projects img[alt]"),
+    };
+
+    const all = Object.values(groups).flat();
+    const uniqueByGroup = Object.fromEntries(
+      Object.entries(groups).map(([name, values]) => [name, new Set(values).size === values.length])
+    );
+
+    return {
+      uniqueByGroup,
+      swatchesUniquePerCollection: Array.from(document.querySelectorAll(".fabric")).every((fabric) => {
+        const swatchAlts = Array.from(fabric.querySelectorAll(".fabric__swatches img[alt]"))
+          .map((node) => (node.getAttribute("alt") || "").trim())
+          .filter((value) => value !== "");
+        return new Set(swatchAlts).size === swatchAlts.length;
+      }),
+      hasForbiddenTokens: all.some((alt) => forbiddenPattern.test(alt)),
+      swatchesNonEmpty: Array.from(document.querySelectorAll(".fabric__swatches img[alt]")).every(
+        (node) => ((node.getAttribute("alt") || "").trim() !== "")
+      ),
+      ruNonEmptyContainCyrillic: !isRuPath || all.every((alt) => cyrillicPattern.test(alt)),
+    };
+  }, path.includes("/ru/"));
+  expect(altAudit.uniqueByGroup.gallery).toBeTruthy();
+  expect(altAudit.uniqueByGroup.interior).toBeTruthy();
+  expect(altAudit.uniqueByGroup.projects).toBeTruthy();
+  expect(altAudit.swatchesUniquePerCollection).toBeTruthy();
+  expect(altAudit.hasForbiddenTokens).toBeFalsy();
+  expect(altAudit.swatchesNonEmpty).toBeTruthy();
   if (path.includes("/ru/")) {
+    expect(altAudit.ruNonEmptyContainCyrillic).toBeTruthy();
+  }
+
+  if (path.includes("/ru/")) {
+    const hasRomanianDiacriticsInAccessibilityAttrs = await page.evaluate(() => {
+      const regex = /[ăâîșțĂÂÎȘȚ]/u;
+      return Array.from(document.querySelectorAll("[aria-label],[title],[alt]")).some((node) => {
+        const attrs = [node.getAttribute("aria-label"), node.getAttribute("title"), node.getAttribute("alt")];
+        return attrs.some((value) => Boolean(value) && regex.test(value || ""));
+      });
+    });
+    expect(hasRomanianDiacriticsInAccessibilityAttrs).toBeFalsy();
+
     await page.locator(".p-cta").click();
     const orderDialog = page.locator("#orderDlg");
     await expect(orderDialog).toBeVisible();
@@ -176,6 +262,15 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
     expect(hasRomanianDiacritics).toBeFalsy();
     await page.keyboard.press("Escape");
     await expect(orderDialog).not.toBeVisible();
+  } else {
+    const hasEnglishAriaLabelWords = await page.evaluate(() => {
+      const forbidden = /\b(image|previous|next|gallery|play|video|menu|close|projects)\b/i;
+      return Array.from(document.querySelectorAll("[aria-label]")).some((node) => {
+        const value = node.getAttribute("aria-label") || "";
+        return forbidden.test(value);
+      });
+    });
+    expect(hasEnglishAriaLabelWords).toBeFalsy();
   }
 
   await page.screenshot({
@@ -210,6 +305,68 @@ async function assertNoHorizontalOverflow(page: Page, path: string): Promise<voi
   });
 }
 
+type SectionImageStats = {
+  gallery: number;
+  interior: number;
+  variants: number;
+  projects: number;
+  swatchesPerCollection: number[];
+  brokenImages: string[];
+};
+
+async function collectSectionImageStats(page: Page, path: string): Promise<SectionImageStats> {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(new URL(path, BASE_URL).toString(), { waitUntil: "domcontentloaded" });
+  await page.waitForLoadState("networkidle");
+
+  const materialsTab = page.locator("#t-mat");
+  if (await materialsTab.count()) {
+    await materialsTab.click();
+    await expect(materialsTab).toHaveAttribute("aria-selected", "true");
+  }
+
+  return page.evaluate(async () => {
+    const selectors = {
+      gallery: ".p-gallery__slide[role='group']:not([aria-hidden='true']) img",
+      interior: ".p-interior img",
+      variants: ".p-variants .variant__img img",
+      projects: ".p-projects__item img",
+      swatches: ".fabric__swatches img",
+    };
+    const allImages = Array.from(document.querySelectorAll<HTMLImageElement>(Object.values(selectors).join(",")));
+    for (const image of allImages) {
+      image.loading = "eager";
+    }
+    for (const image of allImages) {
+      image.scrollIntoView({ block: "center", inline: "nearest" });
+    }
+    let brokenImages: string[] = [];
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      await new Promise((resolve) => window.setTimeout(resolve, 200));
+      brokenImages = allImages
+        .filter((image) => image.naturalWidth <= 0)
+        .map((image) => image.currentSrc || image.src || image.getAttribute("src") || "unknown");
+      if (brokenImages.length === 0) {
+        break;
+      }
+      allImages.forEach((image) => image.scrollIntoView({ block: "center", inline: "nearest" }));
+    }
+
+    const swatchesPerCollection = Array.from(document.querySelectorAll(".fabric")).map((fabric) =>
+      fabric.querySelectorAll(".fabric__swatches img").length
+    );
+
+    return {
+      gallery: document.querySelectorAll(selectors.gallery).length,
+      interior: document.querySelectorAll(selectors.interior).length,
+      variants: document.querySelectorAll(selectors.variants).length,
+      projects: document.querySelectorAll(selectors.projects).length,
+      swatchesPerCollection,
+      brokenImages,
+    };
+  });
+}
+
 test.describe("Product page interactions", () => {
   test("RO interactions and mobile overflow", async ({ page }) => {
     await runProductInteractions(page, PATHS.ro);
@@ -219,5 +376,18 @@ test.describe("Product page interactions", () => {
   test("RU interactions and mobile overflow", async ({ page }) => {
     await runProductInteractions(page, PATHS.ru);
     await assertNoHorizontalOverflow(page, PATHS.ru);
+  });
+
+  test("RO/RU image section parity and decoded image widths", async ({ page }) => {
+    const roStats = await collectSectionImageStats(page, PATHS.ro);
+    const ruStats = await collectSectionImageStats(page, PATHS.ru);
+
+    expect(ruStats.gallery).toBe(roStats.gallery);
+    expect(ruStats.interior).toBe(roStats.interior);
+    expect(ruStats.variants).toBe(roStats.variants);
+    expect(ruStats.projects).toBe(roStats.projects);
+    expect(ruStats.swatchesPerCollection).toEqual(roStats.swatchesPerCollection);
+    expect(roStats.brokenImages, "RO images with naturalWidth <= 0").toEqual([]);
+    expect(ruStats.brokenImages, "RU images with naturalWidth <= 0").toEqual([]);
   });
 });

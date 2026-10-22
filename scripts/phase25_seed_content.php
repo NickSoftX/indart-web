@@ -26,6 +26,7 @@ final class IndartSeedContent {
     $this->seedFaqGroups();
     $projects = $this->seedProjects($categories);
     $this->seedProducts($categories, $fabrics, $projects);
+    $this->enforceFabricSwatchAltTranslations($fabrics);
     $this->seedFaqItems();
     $this->seedShowrooms();
     $this->seedInfoTabsBlock();
@@ -139,7 +140,13 @@ final class IndartSeedContent {
       $term->set('field_properties', $definition['properties']);
 
       $swatches = [];
-      foreach ($this->createImageMediaListFromSlug($definition['slug'], 6, $definition['name'] . ' swatch') as $media) {
+      $swatchAltRo = [];
+      $swatchAltRu = [];
+      for ($index = 1; $index <= 6; $index++) {
+        $swatchAltRo[] = sprintf('%s, nuanța %d', $definition['name'], $index);
+        $swatchAltRu[] = sprintf('%s, оттенок %d', $definition['name'], $index);
+      }
+      foreach ($this->createImageMediaListFromSlugWithLocalizedAlts($definition['slug'], 6, $swatchAltRo, $swatchAltRu) as $media) {
         $swatches[] = ['target_id' => $media->id()];
       }
       if ($swatches) {
@@ -159,6 +166,24 @@ final class IndartSeedContent {
       $terms[$definition['name']] = $term;
     }
     return $terms;
+  }
+
+  private function enforceFabricSwatchAltTranslations(array $fabrics): void {
+    foreach ($fabrics as $name => $term) {
+      if (!$term instanceof Term || !$term->hasField('field_swatches') || $term->get('field_swatches')->isEmpty()) {
+        continue;
+      }
+      $index = 1;
+      foreach ($term->get('field_swatches')->referencedEntities() as $swatchMedia) {
+        if (!$swatchMedia instanceof Media) {
+          continue;
+        }
+        $altRo = sprintf('%s, nuanța %d', $name, $index);
+        $altRu = sprintf('%s, оттенок %d', $name, $index);
+        $this->applyLocalizedImageAlt($swatchMedia, $altRo, $altRu);
+        $index++;
+      }
+    }
   }
 
   private function seedFaqGroups(): void {
@@ -215,6 +240,7 @@ final class IndartSeedContent {
     ];
 
     $nodes = [];
+    $projectAltIndex = 1;
     foreach ($definitions as $index => $definition) {
       $node = $this->loadOrCreateNode('project', $definition['title']);
       $node->set('field_category', ['target_id' => $categories[$definition['category']]->id()]);
@@ -225,9 +251,20 @@ final class IndartSeedContent {
       $this->applyDeterministicNodeTimestamps($node, 100 + $index);
 
       $images = [];
+      $projectAltRo = [];
+      $projectAltRu = [];
+      $projectImageCount = count($definition['image_urls'] ?? []);
+      if ($projectImageCount === 0) {
+        $projectImageCount = 3;
+      }
+      for ($imageIndex = 0; $imageIndex < $projectImageCount; $imageIndex++) {
+        $projectAltRo[] = sprintf('Proiect realizat %d', $projectAltIndex);
+        $projectAltRu[] = sprintf('Реализованный проект %d', $projectAltIndex);
+        $projectAltIndex++;
+      }
       $projectMedia = !empty($definition['image_urls'])
-        ? $this->createImageMediaListFromRemoteUrls($definition['image_urls'], $definition['title'])
-        : $this->createImageMediaListFromSlug('/', 3, $definition['title']);
+        ? $this->createImageMediaListFromRemoteUrlsWithLocalizedAlts($definition['image_urls'], $projectAltRo, $projectAltRu)
+        : $this->createImageMediaListFromSlugWithLocalizedAlts('/', 3, $projectAltRo, $projectAltRu);
       foreach ($projectMedia as $media) {
         $images[] = ['target_id' => $media->id()];
       }
@@ -267,10 +304,22 @@ final class IndartSeedContent {
         'price_note_ru' => '*Указанная цена не включает матрас.<br>Итоговая стоимость может отличаться в зависимости от выбранной категории ткани.',
         'video_url' => 'https://www.youtube.com/watch?v=-wOMPvRvOks',
         'hero_image_url' => 'https://static.wixstatic.com/media/362318_570012a5f566476f8de6559be2666bbd~mv2.jpg',
+        'hero_image_alt_ro' => '',
+        'hero_image_alt_ru' => '',
         'gallery_urls' => [
           'https://static.wixstatic.com/media/362318_372663ebc2ad470d9e5797dbea2475a5~mv2.jpg',
           'https://static.wixstatic.com/media/362318_7094b6aa6bca4c42b22d5eca45234541~mv2.jpg',
           'https://static.wixstatic.com/media/362318_d6aaba88a83941b083d40bc7da64aff0~mv2.jpg',
+        ],
+        'gallery_alts_ro' => [
+          'Patul Venezia, vedere din față',
+          'Patul Venezia, vedere laterală',
+          'Patul Venezia, detaliu tăblie',
+        ],
+        'gallery_alts_ru' => [
+          'Кровать Venezia, вид спереди',
+          'Кровать Venezia, вид сбоку',
+          'Кровать Venezia, деталь изголовья',
         ],
         'interior_urls' => [
           'https://static.wixstatic.com/media/362318_b6fd8ecc7b164e1fb999664bcd89d7fa~mv2.jpg',
@@ -278,7 +327,21 @@ final class IndartSeedContent {
           'https://static.wixstatic.com/media/362318_18c4e5d841444219ab297f979e24ce98~mv2.jpg',
           'https://static.wixstatic.com/media/362318_570012a5f566476f8de6559be2666bbd~mv2.jpg',
         ],
+        'interior_alts_ro' => [
+          'Patul Venezia în dormitor, vedere generală',
+          'Patul Venezia în dormitor, vedere laterală',
+          'Patul Venezia în dormitor, detaliu tapițerie',
+          'Patul Venezia în dormitor, compoziție completă',
+        ],
+        'interior_alts_ru' => [
+          'Кровать Venezia в спальне, общий вид',
+          'Кровать Venezia в спальне, вид сбоку',
+          'Кровать Venezia в спальне, деталь обивки',
+          'Кровать Venezia в спальне, полный ракурс',
+        ],
         'variant_image_url' => 'https://static.wixstatic.com/media/362318_7094b6aa6bca4c42b22d5eca45234541~mv2.jpg',
+        'variant_image_alt_ro' => 'Patul Venezia, variantă de dimensiune',
+        'variant_image_alt_ru' => 'Кровать Venezia, размерный вариант',
       ],
       [
         'title' => 'Pat Z',
@@ -328,7 +391,11 @@ final class IndartSeedContent {
 
       $gallery = [];
       $galleryMedia = !empty($definition['gallery_urls'])
-        ? $this->createImageMediaListFromRemoteUrls($definition['gallery_urls'], $definition['title'] . ' gallery')
+        ? $this->createImageMediaListFromRemoteUrlsWithLocalizedAlts(
+          $definition['gallery_urls'],
+          $definition['gallery_alts_ro'] ?? [],
+          $definition['gallery_alts_ru'] ?? []
+        )
         : $this->createImageMediaListFromSlug($definition['slug'], 8, $definition['title']);
       foreach ($galleryMedia as $media) {
         $gallery[] = ['target_id' => $media->id()];
@@ -340,7 +407,11 @@ final class IndartSeedContent {
         }
       }
       if ($node->hasField('field_hero_image') && !empty($definition['hero_image_url'])) {
-        $heroMedia = $this->createImageMediaFromRemoteUrl((string) $definition['hero_image_url'], $definition['title'] . ' hero');
+        $heroMedia = $this->createImageMediaFromRemoteUrl(
+          (string) $definition['hero_image_url'],
+          (string) ($definition['hero_image_alt_ro'] ?? ''),
+          (string) ($definition['hero_image_alt_ru'] ?? '')
+        );
         if ($heroMedia) {
           $node->set('field_hero_image', ['target_id' => $heroMedia->id()]);
         }
@@ -348,7 +419,11 @@ final class IndartSeedContent {
 
       $interior = [];
       $interiorMedia = !empty($definition['interior_urls'])
-        ? $this->createImageMediaListFromRemoteUrls($definition['interior_urls'], $definition['title'] . ' interior')
+        ? $this->createImageMediaListFromRemoteUrlsWithLocalizedAlts(
+          $definition['interior_urls'],
+          $definition['interior_alts_ro'] ?? [],
+          $definition['interior_alts_ru'] ?? []
+        )
         : $this->createImageMediaListFromSlug('/blank-9', 4, $definition['title'] . ' interior');
       foreach ($interiorMedia as $media) {
         $interior[] = ['target_id' => $media->id()];
@@ -392,10 +467,10 @@ final class IndartSeedContent {
       $variants = [];
       if ($definition['title'] === 'Venezia') {
         $variantImage = (string) ($definition['variant_image_url'] ?? '');
-        $variants[] = ['entity' => $this->createVariant('Venezia 1.2', '1200 x 2000 x 1200', '27000', '', 'VNZ12', $definition['slug'], 'Venezia 1.2', '1200 x 2000 x 1200', $variantImage)];
-        $variants[] = ['entity' => $this->createVariant('Venezia 1.4', '1400 x 2000 x 1200', '20990', '24690', 'VNZ14', $definition['slug'], 'Venezia 1.4', '1400 x 2000 x 1200', $variantImage)];
-        $variants[] = ['entity' => $this->createVariant('Venezia 1.6', '1600 x 2000 x 1200', '20990', '', 'VNZ16', $definition['slug'], 'Venezia 1.6', '1600 x 2000 x 1200', $variantImage)];
-        $variants[] = ['entity' => $this->createVariant('Venezia 1.8', '1800 x 2000 x 1200', '20990', '', 'VNZ18', $definition['slug'], 'Venezia 1.8', '1800 x 2000 x 1200', $variantImage)];
+        $variants[] = ['entity' => $this->createVariant('Venezia 1.2', '1200 x 2000 x 1200', '27000', '', 'VNZ12', $definition['slug'], 'Venezia 1.2', '1200 x 2000 x 1200', $variantImage, (string) ($definition['variant_image_alt_ro'] ?? ''), (string) ($definition['variant_image_alt_ru'] ?? ''))];
+        $variants[] = ['entity' => $this->createVariant('Venezia 1.4', '1400 x 2000 x 1200', '20990', '24690', 'VNZ14', $definition['slug'], 'Venezia 1.4', '1400 x 2000 x 1200', $variantImage, (string) ($definition['variant_image_alt_ro'] ?? ''), (string) ($definition['variant_image_alt_ru'] ?? ''))];
+        $variants[] = ['entity' => $this->createVariant('Venezia 1.6', '1600 x 2000 x 1200', '20990', '', 'VNZ16', $definition['slug'], 'Venezia 1.6', '1600 x 2000 x 1200', $variantImage, (string) ($definition['variant_image_alt_ro'] ?? ''), (string) ($definition['variant_image_alt_ru'] ?? ''))];
+        $variants[] = ['entity' => $this->createVariant('Venezia 1.8', '1800 x 2000 x 1200', '20990', '', 'VNZ18', $definition['slug'], 'Venezia 1.8', '1800 x 2000 x 1200', $variantImage, (string) ($definition['variant_image_alt_ro'] ?? ''), (string) ($definition['variant_image_alt_ru'] ?? ''))];
       }
       else {
         $variants[] = ['entity' => $this->createVariant('Standard', '1600 x 2000', '15000', '17000', 'ERP-VEN-STD', $definition['slug'], 'Стандарт', '1600 x 2000')];
@@ -426,29 +501,11 @@ final class IndartSeedContent {
       $ru->setTitle($definition['title']);
       $ru->set('field_category', ['target_id' => $categories[$definition['category']]->id()]);
       $ru->set('field_kicker', $definition['kicker_ru']);
-      if ($ru->hasField('field_gallery')) {
-        $ru->set('field_gallery', $node->get('field_gallery')->getValue());
-      }
-      if ($ru->hasField('field_hero_image')) {
-        $ru->set('field_hero_image', $node->get('field_hero_image')->getValue());
-      }
-      if ($ru->hasField('field_interior_gallery')) {
-        $ru->set('field_interior_gallery', $node->get('field_interior_gallery')->getValue());
-      }
       if ($ru->hasField('field_specs')) {
         $ru->set('field_specs', $node->get('field_specs')->getValue());
       }
       if ($ru->hasField('field_variants')) {
         $ru->set('field_variants', $node->get('field_variants')->getValue());
-      }
-      if ($ru->hasField('field_fabric_collections')) {
-        $ru->set('field_fabric_collections', $node->get('field_fabric_collections')->getValue());
-      }
-      if ($ru->hasField('field_projects')) {
-        $ru->set('field_projects', $node->get('field_projects')->getValue());
-      }
-      if ($ru->hasField('field_video')) {
-        $ru->set('field_video', $node->get('field_video')->getValue());
       }
       $leadRu = '<p>' . $definition['lead_ru'] . '</p>';
       if ($ru->hasField('field_lead')) {
@@ -705,6 +762,8 @@ final class IndartSeedContent {
     string $nameRu,
     string $dimensionsRu,
     string $imageUrl = '',
+    string $imageAltRo = '',
+    string $imageAltRu = '',
   ): Paragraph {
     $paragraph = Paragraph::create([
       'type' => 'product_variant',
@@ -716,9 +775,11 @@ final class IndartSeedContent {
       'field_erp_item_code' => $erpCode,
     ]);
 
+    $defaultAltRo = $imageAltRo !== '' ? $imageAltRo : ($name . ' variantă');
+    $defaultAltRu = $imageAltRu !== '' ? $imageAltRu : ($nameRu . ' вариант');
     $image = $imageUrl !== ''
-      ? $this->createImageMediaFromRemoteUrl($imageUrl, $name . ' variant')
-      : $this->createImageMediaFromSlug($slug, $name . ' variant');
+      ? $this->createImageMediaFromRemoteUrl($imageUrl, $defaultAltRo, $defaultAltRu)
+      : $this->createImageMediaFromSlug($slug, $defaultAltRo, $defaultAltRu);
     if ($image) {
       $paragraph->set('field_image', ['target_id' => $image->id()]);
     }
@@ -810,19 +871,19 @@ final class IndartSeedContent {
     $node->setChangedTime($timestamp);
   }
 
-  private function createImageMediaFromSlug(string $slug, string $alt): ?Media {
+  private function createImageMediaFromSlug(string $slug, string $alt, ?string $altRu = NULL): ?Media {
     $items = $this->findMediaBySlug($slug, 1);
     if (!$items) {
       return NULL;
     }
-    return $this->createImageMediaFromLocalPath((string) $items[0]['localPath'], $alt);
+    return $this->createImageMediaFromLocalPath((string) $items[0]['localPath'], $alt, $altRu);
   }
 
-  private function createImageMediaListFromSlug(string $slug, int $limit, string $alt): array {
+  private function createImageMediaListFromSlug(string $slug, int $limit, string $alt, ?string $altRu = NULL): array {
     $items = $this->findMediaBySlug($slug, $limit);
     $list = [];
     foreach ($items as $item) {
-      $media = $this->createImageMediaFromLocalPath((string) ($item['localPath'] ?? ''), $alt);
+      $media = $this->createImageMediaFromLocalPath((string) ($item['localPath'] ?? ''), $alt, $altRu);
       if ($media) {
         $list[] = $media;
       }
@@ -830,7 +891,21 @@ final class IndartSeedContent {
     return $list;
   }
 
-  private function createImageMediaFromMediaId(string $mediaId, string $alt): ?Media {
+  private function createImageMediaListFromSlugWithLocalizedAlts(string $slug, int $limit, array $altRo, array $altRu = []): array {
+    $items = $this->findMediaBySlug($slug, $limit);
+    $list = [];
+    foreach ($items as $index => $item) {
+      $resolvedRo = $this->resolveLocalizedAlt($altRo, $index, '');
+      $resolvedRu = $this->resolveLocalizedAlt($altRu, $index, $resolvedRo);
+      $media = $this->createImageMediaFromLocalPath((string) ($item['localPath'] ?? ''), $resolvedRo, $resolvedRu);
+      if ($media) {
+        $list[] = $media;
+      }
+    }
+    return $list;
+  }
+
+  private function createImageMediaFromMediaId(string $mediaId, string $alt, ?string $altRu = NULL): ?Media {
     foreach ($this->mediaIndex as $entry) {
       if (!is_array($entry) || ($entry['mediaId'] ?? '') !== $mediaId) {
         continue;
@@ -838,7 +913,7 @@ final class IndartSeedContent {
       if (empty($entry['localPath'])) {
         return NULL;
       }
-      return $this->createImageMediaFromLocalPath((string) $entry['localPath'], $alt);
+      return $this->createImageMediaFromLocalPath((string) $entry['localPath'], $alt, $altRu);
     }
     return NULL;
   }
@@ -854,10 +929,23 @@ final class IndartSeedContent {
     return $list;
   }
 
-  private function createImageMediaListFromRemoteUrls(array $urls, string $alt): array {
+  private function createImageMediaListFromRemoteUrls(array $urls, string $alt, ?string $altRu = NULL): array {
     $list = [];
     foreach ($urls as $url) {
-      $media = $this->createImageMediaFromRemoteUrl((string) $url, $alt);
+      $media = $this->createImageMediaFromRemoteUrl((string) $url, $alt, $altRu);
+      if ($media) {
+        $list[] = $media;
+      }
+    }
+    return $list;
+  }
+
+  private function createImageMediaListFromRemoteUrlsWithLocalizedAlts(array $urls, array $altRo, array $altRu = []): array {
+    $list = [];
+    foreach ($urls as $index => $url) {
+      $resolvedRo = $this->resolveLocalizedAlt($altRo, $index, '');
+      $resolvedRu = $this->resolveLocalizedAlt($altRu, $index, $resolvedRo);
+      $media = $this->createImageMediaFromRemoteUrl((string) $url, $resolvedRo, $resolvedRu);
       if ($media) {
         $list[] = $media;
       }
@@ -888,7 +976,7 @@ final class IndartSeedContent {
     return array_values($matches);
   }
 
-  private function createImageMediaFromLocalPath(string $relativePath, string $alt): ?Media {
+  private function createImageMediaFromLocalPath(string $relativePath, string $alt, ?string $altRu = NULL): ?Media {
     if ($relativePath === '') {
       return NULL;
     }
@@ -921,7 +1009,11 @@ final class IndartSeedContent {
       'langcode' => 'ro',
     ]);
     if ($existingMedia) {
-      return reset($existingMedia);
+      $media = reset($existingMedia);
+      if ($media instanceof Media) {
+        $this->applyLocalizedImageAlt($media, $alt, $altRu);
+      }
+      return $media instanceof Media ? $media : NULL;
     }
 
     $media = Media::create([
@@ -935,10 +1027,11 @@ final class IndartSeedContent {
       ],
     ]);
     $media->save();
+    $this->applyLocalizedImageAlt($media, $alt, $altRu);
     return $media;
   }
 
-  private function createImageMediaFromRemoteUrl(string $url, string $alt): ?Media {
+  private function createImageMediaFromRemoteUrl(string $url, string $alt, ?string $altRu = NULL): ?Media {
     $url = trim($url);
     if ($url === '') {
       return NULL;
@@ -983,7 +1076,11 @@ final class IndartSeedContent {
       'langcode' => 'ro',
     ]);
     if ($existingMedia) {
-      return reset($existingMedia);
+      $media = reset($existingMedia);
+      if ($media instanceof Media) {
+        $this->applyLocalizedImageAlt($media, $alt, $altRu);
+      }
+      return $media instanceof Media ? $media : NULL;
     }
 
     $media = Media::create([
@@ -997,7 +1094,52 @@ final class IndartSeedContent {
       ],
     ]);
     $media->save();
+    $this->applyLocalizedImageAlt($media, $alt, $altRu);
     return $media;
+  }
+
+  private function applyLocalizedImageAlt(Media $media, string $altRo, ?string $altRu = NULL): void {
+    if (!$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
+      return;
+    }
+
+    $updated = FALSE;
+    $ro = $media->hasTranslation('ro') ? $media->getTranslation('ro') : $media;
+    $roItem = $ro->get('field_media_image')->first();
+    if ($roItem && (string) ($roItem->alt ?? '') !== $altRo) {
+      $ro->set('field_media_image', [
+        'target_id' => (int) $roItem->target_id,
+        'alt' => $altRo,
+      ]);
+      $ro->save();
+      $updated = TRUE;
+    }
+
+    if ($altRu !== NULL) {
+      $ru = $media->hasTranslation('ru') ? $media->getTranslation('ru') : $media->addTranslation('ru', []);
+      if (!$ru->hasField('field_media_image')) {
+        return;
+      }
+      $ruItem = !$ru->get('field_media_image')->isEmpty() ? $ru->get('field_media_image')->first() : NULL;
+      $targetId = (int) (($ruItem?->target_id) ?: ($roItem?->target_id) ?: 0);
+      if ($targetId > 0 && ((string) ($ruItem?->alt ?? '') !== $altRu || !$ruItem)) {
+        $ru->set('field_media_image', [
+          'target_id' => $targetId,
+          'alt' => $altRu,
+        ]);
+        $ru->save();
+        $updated = TRUE;
+      }
+    }
+
+    if ($updated) {
+      \Drupal::service('entity_type.manager')->getStorage('media')->resetCache([(int) $media->id()]);
+    }
+  }
+
+  private function resolveLocalizedAlt(array $values, int $index, string $fallback): string {
+    $value = trim((string) ($values[$index] ?? ''));
+    return $value !== '' ? $value : $fallback;
   }
 
   private function createRemoteVideoMedia(string $url, string $label): ?Media {

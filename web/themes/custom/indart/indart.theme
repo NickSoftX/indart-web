@@ -43,8 +43,8 @@ function indart_preprocess_page(array &$variables): void {
   $variables["indart_language_switcher_links"] = _indart_language_switcher_links();
   $contentLangcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   $variables["indart_current_language_code"] = strtoupper($contentLangcode);
-  $variables["indart_ui_open_menu_label"] = $contentLangcode === "ru" ? "Открыть меню" : "Deschide meniul";
-  $variables["indart_ui_close_menu_label"] = $contentLangcode === "ru" ? "Закрыть меню" : "Închide meniul";
+  $variables["indart_ui_open_menu_label"] = (string) \Drupal::translation()->translate("Open menu", [], ["context" => "indart"]);
+  $variables["indart_ui_close_menu_label"] = (string) \Drupal::translation()->translate("Close menu", [], ["context" => "indart"]);
   $variables["indart_footer_menu_1"] = _indart_build_menu("indart_footer_1", 2);
   $variables["indart_footer_menu_2"] = _indart_build_menu("indart_footer_2", 2);
   $variables["indart_footer_menu_3"] = _indart_build_menu("indart_footer_3", 2);
@@ -141,16 +141,17 @@ function indart_preprocess_node(array &$variables): void {
  *   Structured data for node--product--full.
  */
 function _indart_product_view_model(NodeInterface $node, string $langcode): array {
+  $sourceNode = $node->getUntranslated();
   $frontUrl = Url::fromRoute("<front>")->toString();
   $pathPrefix = trim($frontUrl, "/");
   $localizedBase = $pathPrefix === "" ? "" : "/" . $pathPrefix;
 
   $heroMedia = NULL;
-  if ($node->hasField("field_hero_image") && !$node->get("field_hero_image")->isEmpty()) {
-    $heroMedia = $node->get("field_hero_image")->entity;
+  if ($sourceNode->hasField("field_hero_image") && !$sourceNode->get("field_hero_image")->isEmpty()) {
+    $heroMedia = $sourceNode->get("field_hero_image")->entity;
   }
-  if (!$heroMedia && $node->hasField("field_gallery") && !$node->get("field_gallery")->isEmpty()) {
-    $heroMedia = $node->get("field_gallery")->entity;
+  if (!$heroMedia && $sourceNode->hasField("field_gallery") && !$sourceNode->get("field_gallery")->isEmpty()) {
+    $heroMedia = $sourceNode->get("field_gallery")->entity;
   }
 
   $leadMarkup = _indart_node_text_markup($node, "field_lead");
@@ -159,8 +160,8 @@ function _indart_product_view_model(NodeInterface $node, string $langcode): arra
   }
 
   $priceNote = _indart_node_text_markup($node, "field_price_note");
-  $gallery = _indart_media_items($node, "field_gallery", $langcode, "product_gallery", "(max-width:750px) 99vw, (max-width:1000px) 99vw, 70vw");
-  $interior = _indart_media_items($node, "field_interior_gallery", $langcode, "gallery", "(max-width:750px) 100vw, 48vw");
+  $gallery = _indart_media_items($sourceNode, "field_gallery", $langcode, "product_gallery", "(max-width:750px) 99vw, (max-width:1000px) 99vw, 70vw");
+  $interior = _indart_media_items($sourceNode, "field_interior_gallery", $langcode, "gallery", "(max-width:750px) 100vw, 48vw");
 
   $messenger = [
     "whatsapp" => "",
@@ -191,14 +192,14 @@ function _indart_product_view_model(NodeInterface $node, string $langcode): arra
     "lead" => $leadMarkup,
     "gallery" => $gallery,
     "spec_rows" => _indart_product_specs($node, $langcode),
-    "fabrics" => _indart_product_fabrics($node, $langcode),
+    "fabrics" => _indart_product_fabrics($sourceNode, $langcode),
     "interior" => $interior,
-    "video" => _indart_product_video_payload($node, $langcode),
+    "video" => _indart_product_video_payload($sourceNode, $langcode),
     "variants" => _indart_product_variants($node, $langcode),
     "price_note" => $priceNote,
     "info_tabs" => _indart_product_info_tabs($langcode),
     "messenger" => $messenger,
-    "projects" => _indart_product_project_slides($node, $langcode),
+    "projects" => _indart_product_project_slides($sourceNode, $langcode),
     "order_form" => _indart_product_order_form($node, $langcode),
     "materials_url" => $localizedBase . "/materiale",
   ];
@@ -247,9 +248,7 @@ function indart_preprocess_block_content(array &$variables): void {
       $imageRender = [];
       $media = $item->get("field_slide_image")->entity ?? NULL;
       if ($media) {
-        if ($media->hasTranslation($langcode)) {
-          $media = $media->getTranslation($langcode);
-        }
+        $media = _indart_entity_translation_context($media, $langcode);
         $imageRender = \Drupal::entityTypeManager()->getViewBuilder("media")->view($media, "default");
       }
 
@@ -286,9 +285,7 @@ function indart_preprocess_block_content(array &$variables): void {
       $iconRender = [];
       $media = $item->get("field_icon_media")->entity ?? NULL;
       if ($media) {
-        if ($media->hasTranslation($langcode)) {
-          $media = $media->getTranslation($langcode);
-        }
+        $media = _indart_entity_translation_context($media, $langcode);
         $iconRender = \Drupal::entityTypeManager()->getViewBuilder("media")->view($media, "default");
       }
 
@@ -448,8 +445,8 @@ function _indart_build_home_category_cards(string $langcode): array {
   foreach ($terms as $term) {
     $item = $term->hasTranslation($langcode) ? $term->getTranslation($langcode) : $term;
     $media = (!$item->get("field_card_image")->isEmpty()) ? $item->get("field_card_image")->entity : NULL;
-    if ($media && $media->hasTranslation($langcode)) {
-      $media = $media->getTranslation($langcode);
+    if ($media) {
+      $media = _indart_entity_translation_context($media, $langcode);
     }
     $cards[] = [
       "#type" => "inline_template",
@@ -828,12 +825,17 @@ function _indart_menu_label(string $menuName): string {
 }
 
 /**
+ * Resolve an entity translation using Drupal translation fallback context.
+ */
+function _indart_entity_translation_context(object $entity, string $langcode): object {
+  return \Drupal::service("entity.repository")->getTranslationFromContext($entity, $langcode);
+}
+
+/**
  * Render image media in current language into per-component picture markup.
  */
 function _indart_render_media_markup($media, string $langcode, ?string $preset = NULL, array $options = []) {
-  if ($media->hasTranslation($langcode)) {
-    $media = $media->getTranslation($langcode);
-  }
+  $media = _indart_entity_translation_context($media, $langcode);
 
   if ($preset === NULL || $preset === "") {
     $build = \Drupal::entityTypeManager()->getViewBuilder("media")->view($media, "default");
@@ -859,7 +861,7 @@ function _indart_render_media_markup($media, string $langcode, ?string $preset =
   $decoding = (string) ($options["decoding"] ?? "async");
   $fetchpriority = trim((string) ($options["fetchpriority"] ?? ""));
   $sizes = trim((string) ($options["sizes"] ?? $presetConfig["sizes"]));
-  $alt = trim((string) ($item->alt ?? ""));
+  $alt = trim((string) ($options["alt"] ?? (string) ($item->alt ?? "")));
   $ratio = (float) $presetConfig["ratio"];
   $candidateWidths = _indart_cap_widths_to_source($file->getFileUri(), $presetConfig["widths"]);
   if ($candidateWidths === []) {
@@ -903,9 +905,7 @@ function _indart_render_media_markup($media, string $langcode, ?string $preset =
  * Render hero poster with desktop/mobile art direction.
  */
 function _indart_render_hero_poster_markup($media, string $langcode) {
-  if ($media->hasTranslation($langcode)) {
-    $media = $media->getTranslation($langcode);
-  }
+  $media = _indart_entity_translation_context($media, $langcode);
   if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
     return "";
   }
@@ -1140,10 +1140,7 @@ function _indart_media_items(NodeInterface $node, string $fieldName, string $lan
 
   $items = [];
   foreach ($node->get($fieldName)->referencedEntities() as $delta => $media) {
-    $entity = $media;
-    if ($entity->hasTranslation($langcode)) {
-      $entity = $entity->getTranslation($langcode);
-    }
+    $entity = _indart_entity_translation_context($media, $langcode);
     if (!$entity->hasField("field_media_image") || $entity->get("field_media_image")->isEmpty()) {
       continue;
     }
@@ -1286,10 +1283,8 @@ function _indart_product_fabrics(NodeInterface $node, string $langcode): array {
 
   $items = [];
   foreach ($node->get("field_fabric_collections")->referencedEntities() as $term) {
-    $entity = $term;
-    if ($term->hasTranslation($langcode)) {
-      $entity = $term->getTranslation($langcode);
-    }
+    $sourceTerm = $term->getUntranslated();
+    $entity = _indart_entity_translation_context($term, $langcode);
 
     $props = [];
     $martindale = (int) ($entity->get("field_martindale")->value ?? 0);
@@ -1317,12 +1312,23 @@ function _indart_product_fabrics(NodeInterface $node, string $langcode): array {
     }
 
     $swatches = [];
-    if ($entity->hasField("field_swatches") && !$entity->get("field_swatches")->isEmpty()) {
-      foreach ($entity->get("field_swatches")->referencedEntities() as $swatch) {
+    $swatchSource = $entity;
+    if ((!$swatchSource->hasField("field_swatches") || $swatchSource->get("field_swatches")->isEmpty())
+      && $sourceTerm->hasField("field_swatches") && !$sourceTerm->get("field_swatches")->isEmpty()) {
+      $swatchSource = $sourceTerm;
+    }
+    if ($swatchSource->hasField("field_swatches") && !$swatchSource->get("field_swatches")->isEmpty()) {
+      $swatchIndex = 1;
+      foreach ($swatchSource->get("field_swatches")->referencedEntities() as $swatch) {
+        $swatchAlt = $langcode === "ru"
+          ? sprintf("%s, оттенок %d", $entity->label(), $swatchIndex)
+          : sprintf("%s, nuanța %d", $entity->label(), $swatchIndex);
         $swatches[] = _indart_render_media_markup($swatch, $langcode, "gallery", [
           "sizes" => "(max-width:750px) 48vw, 26vw",
           "loading" => "lazy",
+          "alt" => $swatchAlt,
         ]);
+        $swatchIndex++;
       }
     }
 
@@ -1522,9 +1528,7 @@ function _indart_product_project_slides(NodeInterface $node, string $langcode): 
       if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
         continue;
       }
-      if ($media->hasTranslation($langcode)) {
-        $media = $media->getTranslation($langcode);
-      }
+      $media = _indart_entity_translation_context($media, $langcode);
       $imageItem = $media->get("field_media_image")->first();
       $file = $imageItem?->entity;
       if (!$file) {
@@ -1681,10 +1685,8 @@ function _indart_product_variants(NodeInterface $node, string $langcode): array 
 
   $variants = [];
   foreach ($node->get("field_variants")->referencedEntities() as $paragraph) {
-    $item = $paragraph;
-    if ($paragraph->hasTranslation($langcode)) {
-      $item = $paragraph->getTranslation($langcode);
-    }
+    $sourceParagraph = $paragraph->getUntranslated();
+    $item = _indart_entity_translation_context($paragraph, $langcode);
 
     $price = _indart_numeric_value((string) $item->get("field_price")->value);
     $oldPrice = _indart_numeric_value((string) $item->get("field_old_price")->value);
@@ -1694,13 +1696,23 @@ function _indart_product_variants(NodeInterface $node, string $langcode): array 
     }
 
     $imageRender = "";
-    if ($item->hasField("field_image") && !$item->get("field_image")->isEmpty()) {
-      $media = $item->get("field_image")->entity;
+    $mediaSource = $item;
+    if ((!$mediaSource->hasField("field_image") || $mediaSource->get("field_image")->isEmpty())
+      && $sourceParagraph->hasField("field_image") && !$sourceParagraph->get("field_image")->isEmpty()) {
+      $mediaSource = $sourceParagraph;
+    }
+    if ($mediaSource->hasField("field_image") && !$mediaSource->get("field_image")->isEmpty()) {
+      $media = $mediaSource->get("field_image")->entity;
       if ($media) {
+        $variantNameForAlt = trim((string) $item->get("field_name")->value);
+        $variantAlt = $variantNameForAlt !== ""
+          ? ($langcode === "ru" ? "Кровать {$variantNameForAlt}" : "Patul {$variantNameForAlt}")
+          : "";
         $imageRender = _indart_render_media_markup($media, $langcode, "thumbnail", [
           "sizes" => "(max-width:750px) 96vw, 48vw",
           "loading" => "lazy",
           "decoding" => "async",
+          "alt" => $variantAlt,
         ]);
       }
     }

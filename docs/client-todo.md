@@ -4,3 +4,4 @@
 - Active navigation state intentionally uses INDART green highlight.
 - Homepage intentionally includes a visually-hidden H1 for accessibility and SEO parity.
 - Product variant dimensions/prices in the Venezia template are demo placeholders from the reference and must be confirmed by the client before launch.
+- Media translation audit: 69 image media items still miss RU alt text and should be completed by content editors.

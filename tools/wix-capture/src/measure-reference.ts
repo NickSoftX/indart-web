@@ -51,6 +51,7 @@ type ProductStructureDiff = {
     specSecondColumnX: boolean;
     breadcrumbDesktopX: boolean;
     breadcrumbMobileWrap: boolean;
+    breadcrumbMobileCurrentX: boolean;
     breadcrumbMobileCurrentXY: boolean;
   };
   source: ProductStructureSnapshot | null;
@@ -456,6 +457,7 @@ function compareProductStructure(
     specSecondColumnX: true,
     breadcrumbDesktopX: true,
     breadcrumbMobileWrap: true,
+    breadcrumbMobileCurrentX: true,
     breadcrumbMobileCurrentXY: true,
   };
 
@@ -463,7 +465,22 @@ function compareProductStructure(
     return { enabled, pass: true, checks, source, target };
   }
   if (!source || !target) {
-    return { enabled, pass: false, checks: { ...checks, tabs: false, specBorders: false, specSecondColumnX: false, breadcrumbDesktopX: false, breadcrumbMobileWrap: false, breadcrumbMobileCurrentXY: false }, source, target };
+    return {
+      enabled,
+      pass: false,
+      checks: {
+        ...checks,
+        tabs: false,
+        specBorders: false,
+        specSecondColumnX: false,
+        breadcrumbDesktopX: false,
+        breadcrumbMobileWrap: false,
+        breadcrumbMobileCurrentX: false,
+        breadcrumbMobileCurrentXY: false,
+      },
+      source,
+      target,
+    };
   }
 
   if (!source.tabs || !target.tabs) {
@@ -493,6 +510,7 @@ function compareProductStructure(
   if (!source.breadcrumb || !target.breadcrumb) {
     checks.breadcrumbDesktopX = false;
     checks.breadcrumbMobileWrap = false;
+    checks.breadcrumbMobileCurrentX = false;
     checks.breadcrumbMobileCurrentXY = false;
   } else {
     if (viewportWidth >= 1001) {
@@ -506,6 +524,8 @@ function compareProductStructure(
         target.breadcrumb.rowCount >= 2 &&
         source.breadcrumb.currentRowIndex > 0 &&
         target.breadcrumb.currentRowIndex > 0;
+      checks.breadcrumbMobileCurrentX =
+        Math.abs(source.breadcrumb.currentX - target.breadcrumb.currentX) <= 4;
       checks.breadcrumbMobileCurrentXY =
         Math.abs(source.breadcrumb.currentX - target.breadcrumb.currentX) <= 4 &&
         Math.abs(source.breadcrumb.currentY - target.breadcrumb.currentY) <= 4;
