@@ -30,6 +30,33 @@ type PromoCardCheck = {
   pass: boolean;
 };
 
+type ProductStructureSnapshot = {
+  tabs: { fontSize: number; lineHeight: number; height: number } | null;
+  specRows: Array<{ borderBottomWidth: number; ddX: number }>;
+  breadcrumb: {
+    items: Array<{ label: string; x: number; y: number; current: boolean }>;
+    currentX: number;
+    currentY: number;
+    currentRowIndex: number;
+    rowCount: number;
+  } | null;
+};
+
+type ProductStructureDiff = {
+  enabled: boolean;
+  pass: boolean;
+  checks: {
+    tabs: boolean;
+    specBorders: boolean;
+    specSecondColumnX: boolean;
+    breadcrumbDesktopX: boolean;
+    breadcrumbMobileWrap: boolean;
+    breadcrumbMobileCurrentXY: boolean;
+  };
+  source: ProductStructureSnapshot | null;
+  target: ProductStructureSnapshot | null;
+};
+
 const TOOL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECT_ROOT = path.resolve(TOOL_ROOT, "..", "..");
 const CAPTURE_DIR = path.join(PROJECT_ROOT, "capture");
@@ -353,6 +380,148 @@ async function extractPromoCardCheck(page: import("playwright").Page): Promise<P
   });
 }
 
+async function extractProductStructureSnapshot(page: import("playwright").Page): Promise<ProductStructureSnapshot | null> {
+  return page.evaluate(() => {
+    if (!document.querySelector(".node--type-product")) {
+      return null;
+    }
+
+    const tabsElement = document.querySelector<HTMLElement>(".tabs__tab");
+    const tabs = tabsElement ? (() => {
+      const style = window.getComputedStyle(tabsElement);
+      return {
+        fontSize: Number.parseFloat(style.fontSize || "0"),
+        lineHeight: Number.parseFloat(style.lineHeight || "0"),
+        height: Number.parseFloat(style.height || "0"),
+      };
+    })() : null;
+
+    const specRows = Array.from(document.querySelectorAll<HTMLElement>(".spec .spec__row")).map((row) => {
+      const rowStyle = window.getComputedStyle(row);
+      const dd = row.querySelector<HTMLElement>("dd");
+      const ddRect = dd?.getBoundingClientRect();
+      return {
+        borderBottomWidth: Number.parseFloat(rowStyle.borderBottomWidth || "0"),
+        ddX: ddRect ? Math.round(ddRect.left + window.scrollX) : 0,
+      };
+    });
+
+    const breadcrumbList = Array.from(document.querySelectorAll<HTMLElement>(".breadcrumb li"));
+    const breadcrumb = breadcrumbList.length > 0 ? (() => {
+      const items = breadcrumbList.map((item) => {
+        const rect = item.getBoundingClientRect();
+        return {
+          label: (item.textContent || "").replace(/\s+/g, " ").trim(),
+          x: Math.round(rect.left + window.scrollX),
+          y: Math.round(rect.top + window.scrollY),
+          current: !!item.querySelector("[aria-current='page']"),
+        };
+      });
+      const rowTops: number[] = [];
+      for (const item of items) {
+        const existing = rowTops.find((value) => Math.abs(value - item.y) <= 2);
+        if (existing === undefined) {
+          rowTops.push(item.y);
+        }
+      }
+      rowTops.sort((a, b) => a - b);
+      const current = items.find((item) => item.current);
+      const currentRowIndex = current ? rowTops.findIndex((top) => Math.abs(top - current.y) <= 2) : -1;
+      return {
+        items,
+        currentX: current ? current.x : -1,
+        currentY: current ? current.y : -1,
+        currentRowIndex,
+        rowCount: rowTops.length,
+      };
+    })() : null;
+
+    return {
+      tabs,
+      specRows,
+      breadcrumb,
+    };
+  });
+}
+
+function compareProductStructure(
+  source: ProductStructureSnapshot | null,
+  target: ProductStructureSnapshot | null,
+  viewportWidth: number
+): ProductStructureDiff {
+  const enabled = source !== null || target !== null;
+  const checks = {
+    tabs: true,
+    specBorders: true,
+    specSecondColumnX: true,
+    breadcrumbDesktopX: true,
+    breadcrumbMobileWrap: true,
+    breadcrumbMobileCurrentXY: true,
+  };
+
+  if (!enabled) {
+    return { enabled, pass: true, checks, source, target };
+  }
+  if (!source || !target) {
+    return { enabled, pass: false, checks: { ...checks, tabs: false, specBorders: false, specSecondColumnX: false, breadcrumbDesktopX: false, breadcrumbMobileWrap: false, breadcrumbMobileCurrentXY: false }, source, target };
+  }
+
+  if (!source.tabs || !target.tabs) {
+    checks.tabs = false;
+  } else {
+    checks.tabs =
+      Math.abs(source.tabs.fontSize - target.tabs.fontSize) <= 0.5 &&
+      Math.abs(source.tabs.lineHeight - target.tabs.lineHeight) <= 0.5 &&
+      Math.abs(source.tabs.height - target.tabs.height) <= 1.0;
+  }
+
+  const sourceRows = source.specRows;
+  const targetRows = target.specRows;
+  if (sourceRows.length === 0 || targetRows.length === 0) {
+    checks.specBorders = false;
+    checks.specSecondColumnX = false;
+  } else {
+    const pairCount = Math.min(sourceRows.length, targetRows.length);
+    checks.specBorders = Array.from({ length: pairCount }).every((_, index) =>
+      Math.abs(sourceRows[index].borderBottomWidth - targetRows[index].borderBottomWidth) <= 0.2
+    );
+    checks.specSecondColumnX = Array.from({ length: pairCount }).every((_, index) =>
+      Math.abs(sourceRows[index].ddX - targetRows[index].ddX) <= 4
+    );
+  }
+
+  if (!source.breadcrumb || !target.breadcrumb) {
+    checks.breadcrumbDesktopX = false;
+    checks.breadcrumbMobileWrap = false;
+    checks.breadcrumbMobileCurrentXY = false;
+  } else {
+    if (viewportWidth >= 1001) {
+      const sourceItem = source.breadcrumb.items[2];
+      const targetItem = target.breadcrumb.items[2];
+      checks.breadcrumbDesktopX = !!sourceItem && !!targetItem && Math.abs(sourceItem.x - targetItem.x) <= 4;
+    }
+    if (viewportWidth <= 390) {
+      checks.breadcrumbMobileWrap =
+        source.breadcrumb.rowCount >= 2 &&
+        target.breadcrumb.rowCount >= 2 &&
+        source.breadcrumb.currentRowIndex > 0 &&
+        target.breadcrumb.currentRowIndex > 0;
+      checks.breadcrumbMobileCurrentXY =
+        Math.abs(source.breadcrumb.currentX - target.breadcrumb.currentX) <= 4 &&
+        Math.abs(source.breadcrumb.currentY - target.breadcrumb.currentY) <= 4;
+    }
+  }
+
+  const pass = Object.values(checks).every(Boolean);
+  return {
+    enabled,
+    pass,
+    checks,
+    source,
+    target,
+  };
+}
+
 async function run(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const viewportArg = String(args.viewport || "1440");
@@ -384,6 +553,7 @@ async function run(): Promise<void> {
     const sourceShot = path.join(outDir, "source-full.png");
     await sourcePage.screenshot({ path: sourceShot, fullPage: true });
     const sourceData = await extractPage(sourcePage);
+    const sourceProductStructure = await extractProductStructureSnapshot(sourcePage);
     await sourceContext.close();
 
     const targetContext = await browser.newContext({
@@ -399,8 +569,10 @@ async function run(): Promise<void> {
     const targetShot = path.join(outDir, "target-full.png");
     await targetPage.screenshot({ path: targetShot, fullPage: true });
     const targetData = await extractPage(targetPage);
+    const targetProductStructure = await extractProductStructureSnapshot(targetPage);
     const headerOverlap = await extractHeaderOverlapCheck(targetPage);
     const promoCardCheck = await extractPromoCardCheck(targetPage);
+    const productStructure = compareProductStructure(sourceProductStructure, targetProductStructure, viewport.width);
     await targetContext.close();
 
     composeSideBySide(sourceShot, targetShot, path.join(outDir, "side-by-side.png"));
@@ -467,6 +639,7 @@ async function run(): Promise<void> {
       maxTextDelta.fontSize <= 4 &&
       (!enforceHeaderOverlap || headerOverlap.overlaps.length === 0) &&
       promoCardCheck.pass &&
+      productStructure.pass &&
       textPairs.unmatchedSource.length === 0 &&
       textPairs.unmatchedTarget.length === 0;
 
@@ -491,6 +664,7 @@ async function run(): Promise<void> {
       },
       headerOverlap,
       promoCardCheck,
+      productStructure,
       unmatched: {
         textSource: textPairs.unmatchedSource.map((item) => item.text),
         textTarget: textPairs.unmatchedTarget.map((item) => item.text),

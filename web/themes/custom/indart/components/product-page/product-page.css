@@ -1,14 +1,8 @@
-.node--type-product p,
-.node--type-product ul,
-.node--type-product ol,
-.node--type-product dl,
-.node--type-product dd{margin:0;padding:0}
-.node--type-product ul,
-.node--type-product ol{list-style:none}
-.node--type-product button{font:inherit}
-.node--type-product .field,
-.node--type-product .field__item{margin:0}
-.node--type-product .field__label{display:none}
+:where(.node--type-product) :where(p,ul,ol,dl,dd){margin:0;padding:0}
+:where(.node--type-product) :where(ul,ol){list-style:none}
+:where(.node--type-product) :where(button){font:inherit}
+:where(.node--type-product) :where(.field,.field__item){margin:0}
+:where(.node--type-product) :where(.field__label){display:none}
 
 .p-section-title,.p-head h2{text-transform:uppercase}
 
@@ -18,6 +12,7 @@
 
 .p-intro{position:relative;padding:3.75vw 0 calc(4.58vw - 7px);text-align:center}
 .breadcrumb{position:absolute;left:2vw;top:calc(8px + 1.25vw);display:flex;flex-wrap:wrap;align-items:center;font-size:15px;line-height:normal;color:var(--c-text)}
+.breadcrumb li{margin:0;padding:0}
 .breadcrumb li:not(:last-child)::after{content:"/";font-size:16px;margin:0 10px}
 .breadcrumb a:hover{color:#000}
 .breadcrumb [aria-current="page"]{font-size:.946vw;text-decoration:underline;text-underline-offset:2px}
@@ -162,8 +157,6 @@
 .lightbox{position:relative;color:#fff}
 .lightbox img{max-width:92vw;max-height:88vh;object-fit:contain}
 .lightbox .dlg__close{top:8px;right:8px;background:rgba(19,19,19,.6);border-radius:50%}
-.lightbox img[src=""]{min-width:200px;min-height:200px}
-
 @media (max-width:1000px){
   .breadcrumb{left:21px;top:20px;font-size:16px}
   .breadcrumb [aria-current="page"]{font-size:2.147vw}
@@ -233,7 +226,8 @@
 
 @media (max-width:750px){
   .p-hero{height:53.08vw}
-  .breadcrumb{left:20px;right:20px;top:14px;row-gap:16px}
+  .breadcrumb{left:20px;right:20px;top:14px;row-gap:16px;font-size:15px}
+  .breadcrumb li:last-child{flex-basis:100%}
   .breadcrumb [aria-current="page"]{font-size:16.64px}
   .p-intro{padding-top:104px}
   .p-title{font-size:10.64vw}

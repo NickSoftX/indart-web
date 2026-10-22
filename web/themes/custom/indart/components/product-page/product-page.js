@@ -193,6 +193,10 @@
         return;
       }
       dialog.addEventListener("close", () => {
+        if (dialog === lightboxDialog && lightboxImage) {
+          lightboxImage.removeAttribute("src");
+          lightboxImage.setAttribute("alt", "");
+        }
         if (opener instanceof HTMLElement) {
           opener.focus();
         }

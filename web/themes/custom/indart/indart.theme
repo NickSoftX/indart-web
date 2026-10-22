@@ -76,13 +76,11 @@ function indart_preprocess_page(array &$variables): void {
   $variables["indart_legal_data"] = (string) ($config->get("legal_data") ?? "");
   $variables["indart_copyright"] = (string) $config->get("copyright");
   $variables["indart_social_links"] = _indart_social_links($config->get("social") ?? []);
-  $variables["indart_messenger_links"] = _indart_messenger_links($config->get("messenger") ?? []);
 
   $variables["indart_dev_section_mode"] = $isSectionHarness;
   $variables["indart_dev_section_name"] = $sectionName;
   $variables["indart_hide_shell_header"] = $isSectionHarness && $sectionName !== "site-header";
   $variables["indart_hide_shell_footer"] = $isSectionHarness;
-  $variables["indart_hide_shell_messenger"] = $isSectionHarness;
 }
 
 /**
@@ -810,45 +808,6 @@ function _indart_social_links(array $raw): array {
 }
 
 /**
- * Normalize messenger config into display links.
- *
- * @param array<string, string> $raw
- *   Raw messenger config.
- *
- * @return array<int, array{label: string, type: string, url: string}>
- *   Prepared links.
- */
-function _indart_messenger_links(array $raw): array {
-  $out = [];
-  $viber = preg_replace("/[^0-9+]/", "", (string) ($raw["viber"] ?? ""));
-  $whatsapp = preg_replace("/[^0-9]/", "", (string) ($raw["whatsapp"] ?? ""));
-  $telegram = ltrim(trim((string) ($raw["telegram"] ?? "")), "@");
-
-  if ($viber !== "") {
-    $out[] = [
-      "label" => "Viber",
-      "type" => "Viber",
-      "url" => "viber://chat?number={$viber}",
-    ];
-  }
-  if ($whatsapp !== "") {
-    $out[] = [
-      "label" => "WhatsApp",
-      "type" => "WhatsApp",
-      "url" => "https://wa.me/{$whatsapp}",
-    ];
-  }
-  if ($telegram !== "") {
-    $out[] = [
-      "label" => "Telegram",
-      "type" => "Telegram",
-      "url" => "https://t.me/{$telegram}",
-    ];
-  }
-  return $out;
-}
-
-/**
  * Load menu label by machine name.
  */
 function _indart_menu_label(string $menuName): string {
@@ -1337,11 +1296,11 @@ function _indart_product_fabrics(NodeInterface $node, string $langcode): array {
     if ($martindale > 0) {
       $props[] = (string) t("Test Martindale: @value", [
         "@value" => number_format($martindale, 0, ".", " "),
-      ]);
+      ], ["context" => "indart"]);
     }
     $fabricType = trim((string) ($entity->get("field_fabric_type")->value ?? ""));
     if ($fabricType !== "") {
-      $props[] = (string) t("Type: @type", ["@type" => $fabricType]);
+      $props[] = (string) t("Type: @type", ["@type" => $fabricType], ["context" => "indart"]);
     }
     $propertyText = trim((string) ($entity->get("field_properties")->value ?? ""));
     if ($propertyText !== "") {
@@ -1354,7 +1313,7 @@ function _indart_product_fabrics(NodeInterface $node, string $langcode): array {
     }
     $colorsCount = (int) ($entity->get("field_colors_count")->value ?? 0);
     if ($colorsCount > 0) {
-      $props[] = (string) t("Rich color palette: @count options", ["@count" => $colorsCount]);
+      $props[] = (string) t("Rich color palette: @count options", ["@count" => $colorsCount], ["context" => "indart"]);
     }
 
     $swatches = [];
@@ -1368,7 +1327,7 @@ function _indart_product_fabrics(NodeInterface $node, string $langcode): array {
     }
 
     $items[] = [
-      "kicker" => (string) t("Colecție"),
+      "kicker" => (string) t("Colecție", [], ["context" => "indart"]),
       "name" => $entity->label(),
       "props" => $props,
       "swatches" => $swatches,

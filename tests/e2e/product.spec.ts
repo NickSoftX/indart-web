@@ -96,6 +96,9 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   const orderDialog = page.locator("#orderDlg");
   await expect(orderDialog).toBeVisible();
   await expect(orderDialog.locator('input[name="variant_id"]')).toHaveValue(variantId);
+  await expect(orderDialog.locator('input[name="price"]')).toHaveCount(0);
+  await expect(orderDialog.locator('input[name="erp_item_code"]')).toHaveCount(0);
+  await expect(orderDialog.locator('input[name="variant_name"]')).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(orderDialog).not.toBeVisible();
   await expect(firstVariant).toBeFocused();
@@ -131,6 +134,49 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await page.locator(".p-video__play").click();
   await expect(frame.locator("iframe")).toHaveCount(1);
   await expect(frame.locator("iframe")).toHaveAttribute("src", /youtube-nocookie/);
+
+  if (path.includes("/ru/")) {
+    await page.locator(".p-cta").click();
+    const orderDialog = page.locator("#orderDlg");
+    await expect(orderDialog).toBeVisible();
+    const hasRomanianDiacritics = await page.evaluate(() => {
+      const hasVisibleTextDiacritics = (root: Element | null): boolean => {
+        if (!root) {
+          return false;
+        }
+        const regex = /[ăâîșțĂÂÎȘȚ]/u;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode as Text;
+          const text = (node.textContent || "").trim();
+          if (!text) {
+            continue;
+          }
+          const parent = node.parentElement;
+          if (!parent) {
+            continue;
+          }
+          const style = window.getComputedStyle(parent);
+          const rect = parent.getBoundingClientRect();
+          if (style.display === "none" || style.visibility === "hidden" || Number.parseFloat(style.opacity || "1") === 0) {
+            continue;
+          }
+          if (rect.width <= 0 || rect.height <= 0) {
+            continue;
+          }
+          if (regex.test(text)) {
+            return true;
+          }
+        }
+        return false;
+      };
+      return hasVisibleTextDiacritics(document.querySelector("main")) ||
+        hasVisibleTextDiacritics(document.querySelector("#orderDlg"));
+    });
+    expect(hasRomanianDiacritics).toBeFalsy();
+    await page.keyboard.press("Escape");
+    await expect(orderDialog).not.toBeVisible();
+  }
 
   await page.screenshot({
     path: `artifacts/phase6/product-${path.includes("/ru/") ? "ru" : "ro"}-1440.png`,

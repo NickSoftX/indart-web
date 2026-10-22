@@ -28,18 +28,6 @@ elements: |-
   variant_id:
     '#type': hidden
     '#title': 'Variant ID'
-  product:
-    '#type': hidden
-    '#title': Produs
-  variant_name:
-    '#type': hidden
-    '#title': Varianta
-  erp_item_code:
-    '#type': hidden
-    '#title': 'ERP item code'
-  price:
-    '#type': hidden
-    '#title': Pret
   language:
     '#type': hidden
     '#title': Limba

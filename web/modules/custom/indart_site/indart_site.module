@@ -92,9 +92,29 @@ function indart_site_page_attachments(array &$attachments): void {
   }
 
   $node = \Drupal::routeMatch()->getParameter('node');
-  if (!$node instanceof NodeInterface || $node->bundle() !== 'product') {
+  if (!$node instanceof NodeInterface) {
     return;
   }
+
+  $defaultLangcode = \Drupal::languageManager()->getDefaultLanguage()->getId();
+  $roNode = $node->hasTranslation($defaultLangcode) ? $node->getTranslation($defaultLangcode) : $node;
+  $xDefaultUrl = $roNode->toUrl('canonical', ['absolute' => TRUE])->toString();
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#tag' => 'link',
+      '#attributes' => [
+        'rel' => 'alternate',
+        'hreflang' => 'x-default',
+        'href' => $xDefaultUrl,
+      ],
+    ],
+    'indart_xdefault_node_' . (string) $node->id(),
+  ];
+
+  if ($node->bundle() !== 'product') {
+    return;
+  }
+
   $schema = indart_site_product_schema($node);
   if ($schema === []) {
     return;
@@ -235,21 +255,26 @@ function indart_site_product_schema(NodeInterface $node): array {
   }
 
   $offers = [];
+  $prices = [];
   if ($node->hasField('field_variants') && !$node->get('field_variants')->isEmpty()) {
     foreach ($node->get('field_variants')->referencedEntities() as $paragraph) {
       $item = $paragraph->hasTranslation($langcode) ? $paragraph->getTranslation($langcode) : $paragraph;
-      $priceRaw = str_replace(',', '.', (string) ($item->get('field_price')->value ?? ''));
+      $priceFieldValue = (string) ($item->get('field_price')->value ?? $paragraph->get('field_price')->value ?? '');
+      $priceRaw = str_replace(',', '.', $priceFieldValue);
       $price = (float) preg_replace('/[^0-9.\-]/', '', $priceRaw);
       if ($price <= 0) {
         continue;
       }
+      $prices[] = $price;
+      $sku = trim((string) ($item->get('field_erp_item_code')->value ?? $paragraph->get('field_erp_item_code')->value ?? ''));
+      $name = trim((string) ($item->get('field_name')->value ?? $paragraph->get('field_name')->value ?? ''));
       $offers[] = [
         '@type' => 'Offer',
         'price' => number_format($price, 2, '.', ''),
         'priceCurrency' => 'MDL',
         'availability' => 'https://schema.org/InStock',
-        'sku' => trim((string) ($item->get('field_erp_item_code')->value ?? '')),
-        'name' => trim((string) ($item->get('field_name')->value ?? '')),
+        'sku' => $sku,
+        'name' => $name,
       ];
     }
   }
@@ -267,7 +292,16 @@ function indart_site_product_schema(NodeInterface $node): array {
     $product['image'] = $image;
   }
   if ($offers !== []) {
-    $product['offers'] = $offers;
+    $lowPrice = min($prices);
+    $highPrice = max($prices);
+    $product['offers'] = [
+      '@type' => 'AggregateOffer',
+      'priceCurrency' => 'MDL',
+      'offerCount' => count($offers),
+      'lowPrice' => number_format($lowPrice, 2, '.', ''),
+      'highPrice' => number_format($highPrice, 2, '.', ''),
+      'offers' => $offers,
+    ];
   }
 
   $breadcrumbs = [
