@@ -98,6 +98,32 @@ final class SiteSettingsForm extends ConfigFormBase {
       "#default_value" => $config->get("social.tiktok") ?? "",
     ];
 
+    $form["image_quality"] = [
+      "#type" => "details",
+      "#title" => $this->t("Image derivative quality"),
+      "#open" => TRUE,
+    ];
+    $form["image_quality"]["image_quality_webp"] = [
+      "#type" => "number",
+      "#title" => $this->t("WEBP quality"),
+      "#description" => $this->t("0-100. Used for WEBP derivatives generated via ImageMagick."),
+      "#min" => 0,
+      "#max" => 100,
+      "#step" => 1,
+      "#default_value" => (int) ($config->get("image_quality.webp") ?? 85),
+      "#required" => TRUE,
+    ];
+    $form["image_quality"]["image_quality_avif"] = [
+      "#type" => "number",
+      "#title" => $this->t("AVIF quality"),
+      "#description" => $this->t("0-100. Set to a value visually equivalent to WEBP quality for photo derivatives."),
+      "#min" => 0,
+      "#max" => 100,
+      "#step" => 1,
+      "#default_value" => (int) ($config->get("image_quality.avif") ?? 88),
+      "#required" => TRUE,
+    ];
+
     $form["messenger"] = [
       "#type" => "details",
       "#title" => $this->t("Messenger links"),
@@ -143,6 +169,8 @@ final class SiteSettingsForm extends ConfigFormBase {
       ->set("social.instagram", (string) $form_state->getValue("social_instagram"))
       ->set("social.youtube", (string) $form_state->getValue("social_youtube"))
       ->set("social.tiktok", (string) $form_state->getValue("social_tiktok"))
+      ->set("image_quality.webp", (int) $form_state->getValue("image_quality_webp"))
+      ->set("image_quality.avif", (int) $form_state->getValue("image_quality_avif"))
       ->set("messenger.viber", (string) $form_state->getValue("messenger_viber"))
       ->set("messenger.whatsapp", (string) $form_state->getValue("messenger_whatsapp"))
       ->set("messenger.telegram", (string) $form_state->getValue("messenger_telegram"))

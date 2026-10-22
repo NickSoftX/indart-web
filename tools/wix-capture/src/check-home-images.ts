@@ -324,6 +324,14 @@ async function run(): Promise<void> {
         originalWidth: originalMeta.width,
       });
     }
+    if (originalMeta?.width && meta.width > originalMeta.width) {
+      failures.push({
+        ...candidate,
+        reason: "decoded_width_exceeds_original",
+        decodedWidth: meta.width,
+        originalWidth: originalMeta.width,
+      });
+    }
     return failures;
   });
 
@@ -334,14 +342,16 @@ async function run(): Promise<void> {
     const originalWidth = originalMeta?.width || null;
     const requiredWidth = originalWidth ? Math.min(Math.round(sample.boxWidth * sample.dpr), originalWidth) : Math.round(sample.boxWidth * sample.dpr);
     const deliveredWidth = meta?.width || sample.naturalWidth;
+    const isUpscaled = originalWidth !== null && deliveredWidth > originalWidth;
     return {
       ...sample,
       deliveredWidth,
       requiredWidth,
-      passesDeliveredWidth: deliveredWidth >= requiredWidth,
+      passesDeliveredWidth: deliveredWidth >= requiredWidth && !isUpscaled,
       contentType: meta?.contentType || "",
       bytes: meta?.bytes || 0,
       originalWidth,
+      isUpscaled,
       format: (meta?.contentType || "").replace("image/", ""),
     };
   });

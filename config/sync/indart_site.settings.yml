@@ -12,6 +12,9 @@ social:
   instagram: 'https://www.instagram.com/'
   youtube: 'https://www.youtube.com/'
   tiktok: 'https://www.tiktok.com/'
+image_quality:
+  webp: 85
+  avif: 88
 messenger:
   viber: ''
   whatsapp: ''

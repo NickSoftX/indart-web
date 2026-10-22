@@ -40,6 +40,16 @@ indart_site.settings:
         tiktok:
           type: string
           label: 'TikTok URL'
+    image_quality:
+      type: mapping
+      label: 'Image derivative quality'
+      mapping:
+        webp:
+          type: integer
+          label: 'WEBP quality'
+        avif:
+          type: integer
+          label: 'AVIF quality'
     messenger:
       type: mapping
       label: 'Messenger links'
