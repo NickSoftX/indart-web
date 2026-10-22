@@ -26,6 +26,7 @@
         "drupal/field_group": "^4.0",
         "drupal/focal_point": "^2.1",
         "drupal/gin": "^5.0",
+        "drupal/honeypot": "^2.2",
         "drupal/imagemagick": "^5.0.1",
         "drupal/layout_paragraphs": "3.0.1",
         "drupal/mercury_editor": "^3.0",
@@ -38,6 +39,7 @@
         "drupal/schema_metatag": "^3.1",
         "drupal/simple_sitemap": "^4.2",
         "drupal/token": "^1.17",
+        "drupal/webform": "^6.3",
         "drush/drush": "^13"
     },
     "conflict": {

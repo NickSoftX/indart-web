@@ -1,0 +1,20 @@
+uuid: 5a76d001-fa4d-4792-8b95-9a01adaac2c1
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_default_option_index
+field_name: field_default_option_index
+entity_type: paragraph
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

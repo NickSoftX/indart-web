@@ -214,21 +214,33 @@ final class IndartSeedContent {
         'slug' => '/catalog/mobilier-tapițat/pat-veneția',
         'category' => 'Mobilier tapițat',
         'kicker' => 'Patul',
-        'price_note' => 'Prețul afișat nu include salteaua.',
+        'kicker_ru' => 'Кровать',
+        'lead_ro' => 'VENEZIA - acest pat elegant, cu efect de plutire, pe picioare inalte, combina designul modern si confortul maxim. Usurinta constructiei confera senzatia de spatiu in dormitor, iar spatarul confortabil asigura o odihna confortabila. Picioarele inalte creeaza spatiu suplimentar sub pat, ceea ce simplifica curatenia.',
+        'lead_ru' => 'VENEZIA - элегантная кровать с эффектом парения на высоких ножках, сочетающая современный дизайн и максимальный комфорт. Легкость конструкции добавляет ощущение простора в спальне, а удобное изголовье обеспечивает комфортный отдых.',
+        'price_note' => '*Pretul afisat nu include salteaua.<br>Costul final poate varia in functie de categoria de stofa selectata.',
+        'price_note_ru' => '*Указанная цена не включает матрас.<br>Итоговая стоимость может отличаться в зависимости от выбранной категории ткани.',
       ],
       [
         'title' => 'Pat Z',
         'slug' => '/catalog/mobilă-pentru-dormitor/pat-z',
         'category' => 'Dormitor',
         'kicker' => 'Patul',
+        'kicker_ru' => 'Кровать',
+        'lead_ro' => '[RO TODO] Intro produs conform referintei.',
+        'lead_ru' => '[RU TODO] Вступление товара.',
         'price_note' => 'Prețul poate varia în funcție de dimensiuni.',
+        'price_note_ru' => '[RU TODO] Цена может отличаться в зависимости от размеров.',
       ],
       [
         'title' => 'Dulap Basic',
         'slug' => '/catalog/mobilier-tapițat/pat-veneția-1',
         'category' => 'Dulapuri',
         'kicker' => 'Dulap',
+        'kicker_ru' => 'Шкаф',
+        'lead_ro' => '[RO TODO] Intro produs conform referintei.',
+        'lead_ru' => '[RU TODO] Вступление товара.',
         'price_note' => 'Configurațiile speciale se calculează separat.',
+        'price_note_ru' => '[RU TODO] Специальные конфигурации рассчитываются отдельно.',
       ],
     ];
 
@@ -236,10 +248,19 @@ final class IndartSeedContent {
       $node = $this->loadOrCreateNode('product', $definition['title']);
       $node->set('field_category', ['target_id' => $categories[$definition['category']]->id()]);
       $node->set('field_kicker', $definition['kicker']);
-      $node->set('field_intro', [
-        'value' => '<p>[RO TODO] Intro produs conform Wix.</p>',
-        'format' => 'basic_html',
-      ]);
+      $leadValue = '<p>' . $definition['lead_ro'] . '</p>';
+      if ($node->hasField('field_lead')) {
+        $node->set('field_lead', [
+          'value' => $leadValue,
+          'format' => 'basic_html',
+        ]);
+      }
+      if ($node->hasField('field_intro')) {
+        $node->set('field_intro', [
+          'value' => $leadValue,
+          'format' => 'basic_html',
+        ]);
+      }
       $this->applyDeterministicNodeTimestamps($node, 200 + $index);
       $node->set('field_price_note', $definition['price_note']);
 
@@ -249,6 +270,9 @@ final class IndartSeedContent {
       }
       if ($gallery) {
         $node->set('field_gallery', $gallery);
+        if ($node->hasField('field_hero_image')) {
+          $node->set('field_hero_image', $gallery[0]);
+        }
       }
 
       $interior = [];
@@ -260,18 +284,42 @@ final class IndartSeedContent {
       }
 
       $specs = [];
-      foreach ([
-        ['Material', 'PAL + MDF'],
-        ['Garanție', '24 luni'],
-        ['Termen de producție', '30-45 zile'],
-      ] as [$label, $value]) {
-        $specs[] = ['entity' => $this->createSpecRow($label, $value)];
+      if ($definition['title'] === 'Venezia') {
+        $specData = [
+          ['Lungime', '2200', 'Длина', '2200', 0],
+          ['Lățime', '1500, 1700, 1900', 'Ширина', '1500, 1700, 1900', 1],
+          ['Înălțime', '1200', 'Высота', '1200', 0],
+          ['Loc de dormit', '1400 x 2000, 1600 x 2000, 1800 x 2000', 'Спальное место', '1400 x 2000, 1600 x 2000, 1800 x 2000', 1],
+          ['Ladă de depozitare', 'nu', 'Ящик для хранения', 'нет', 0],
+          ['Picioare', 'h 170 mm, metal', 'Ножки', 'h 170 мм, металл', 0],
+          ['Bază', 'grilaj ortopedic', 'Основание', 'ортопедическое основание', 0],
+          ['Cadru', 'combinat, metal, lemn', 'Каркас', 'комбинированный, металл, дерево', 0],
+          ['Umplutură', 'PPU, sintepon', 'Наполнение', 'ППУ, синтепон', 0],
+        ];
+      }
+      else {
+        $specData = [
+          ['Material', 'PAL + MDF', '[RU TODO] Материал', '[RU TODO] ЛДСП + МДФ', 0],
+          ['Garanție', '24 luni', '[RU TODO] Гарантия', '[RU TODO] 24 месяца', 0],
+          ['Termen de producție', '30-45 zile', '[RU TODO] Срок производства', '[RU TODO] 30-45 дней', 0],
+        ];
+      }
+      foreach ($specData as [$label, $value, $labelRu, $valueRu, $defaultIndex]) {
+        $specs[] = ['entity' => $this->createSpecRow($label, $value, (string) $labelRu, (string) $valueRu, (int) $defaultIndex)];
       }
       $node->set('field_specs', $specs);
 
       $variants = [];
-      $variants[] = ['entity' => $this->createVariant('Standard', '160x200 cm', '15000', '17000', 'ERP-VEN-STD', $definition['slug'])];
-      $variants[] = ['entity' => $this->createVariant('King', '180x200 cm', '17000', '19500', 'ERP-VEN-KNG', $definition['slug'])];
+      if ($definition['title'] === 'Venezia') {
+        $variants[] = ['entity' => $this->createVariant('Venezia 1.2', '1200 x 2000 x 1200', '27000', '', 'VNZ12', $definition['slug'], 'Venezia 1.2', '1200 x 2000 x 1200')];
+        $variants[] = ['entity' => $this->createVariant('Venezia 1.4', '1400 x 2000 x 1200', '20990', '24690', 'VNZ14', $definition['slug'], 'Venezia 1.4', '1400 x 2000 x 1200')];
+        $variants[] = ['entity' => $this->createVariant('Venezia 1.6', '1600 x 2000 x 1200', '20990', '', 'VNZ16', $definition['slug'], 'Venezia 1.6', '1600 x 2000 x 1200')];
+        $variants[] = ['entity' => $this->createVariant('Venezia 1.8', '1800 x 2000 x 1200', '20990', '', 'VNZ18', $definition['slug'], 'Venezia 1.8', '1800 x 2000 x 1200')];
+      }
+      else {
+        $variants[] = ['entity' => $this->createVariant('Standard', '1600 x 2000', '15000', '17000', 'ERP-VEN-STD', $definition['slug'], '[RU TODO] Standard', '[RU TODO] 1600 x 2000')];
+        $variants[] = ['entity' => $this->createVariant('King', '1800 x 2000', '17000', '19500', 'ERP-VEN-KNG', $definition['slug'], '[RU TODO] King', '[RU TODO] 1800 x 2000')];
+      }
       $node->set('field_variants', $variants);
 
       $fabricTargets = [];
@@ -296,12 +344,21 @@ final class IndartSeedContent {
       $ru = $node->hasTranslation('ru') ? $node->getTranslation('ru') : $node->addTranslation('ru', []);
       $ru->setTitle($definition['title']);
       $ru->set('field_category', ['target_id' => $categories[$definition['category']]->id()]);
-      $ru->set('field_kicker', $definition['kicker']);
-      $ru->set('field_intro', [
-        'value' => '<p>[RU TODO] Вступление товара.</p>',
-        'format' => 'basic_html',
-      ]);
-      $ru->set('field_price_note', '[RU TODO] ' . $definition['price_note']);
+      $ru->set('field_kicker', $definition['kicker_ru']);
+      $leadRu = '<p>' . $definition['lead_ru'] . '</p>';
+      if ($ru->hasField('field_lead')) {
+        $ru->set('field_lead', [
+          'value' => $leadRu,
+          'format' => 'basic_html',
+        ]);
+      }
+      if ($ru->hasField('field_intro')) {
+        $ru->set('field_intro', [
+          'value' => $leadRu,
+          'format' => 'basic_html',
+        ]);
+      }
+      $ru->set('field_price_note', $definition['price_note_ru']);
       $ru->save();
     }
   }
@@ -407,15 +464,15 @@ final class IndartSeedContent {
     $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
     $ru->set('info', 'Info tabs - Product defaults');
     $ru->set('field_payment', [
-      'value' => '<p>[RU TODO] Terminal POS: Plată cu cardul direct în showroom.</p><p>[RU TODO] Plată în rate: Achiziționați acum prin sistemele băncilor noastre partenere.</p>',
+      'value' => '<p>Терминал POS: оплата картой прямо в шоуруме.</p><p>Рассрочка: покупайте сейчас через системы наших банков-партнеров.</p><p>Для индивидуальных проектов мы работаем поэтапно: аванс после утверждения проекта и финальная оплата при приемке изделия.</p>',
       'format' => 'basic_html',
     ]);
     $ru->set('field_delivery', [
-      'value' => '<p>[RU TODO] Înțelegem că mobilierul nu este un colet mic. De aceea, am organizat livrarea astfel încât să fie sigură și previzibilă.</p>',
+      'value' => '<p>Мы понимаем, что мебель - это не маленькая посылка. Поэтому организовали доставку так, чтобы она была безопасной и предсказуемой.</p><p>Сроки доставки: готовая мебель - 1-3 рабочих дня после подтверждения оплаты; мебель на заказ - после завершения производства.</p><p>Доставка выполняется до входной двери, подъем на этаж обсуждается отдельно в зависимости от объема и доступа.</p>',
       'format' => 'basic_html',
     ]);
     $ru->set('field_assembly', [
-      'value' => '<p>[RU TODO] Montarea este oferită separat de livrare, cu echipa noastră specializată.</p>',
+      'value' => '<p>Монтаж предоставляется отдельно от доставки и выполняется нашей специализированной командой.</p><p>Сборка включает проверку геометрии и корректную фиксацию всех компонентов, чтобы изделие было полностью готово к эксплуатации.</p><p>Если монтаж не заказан, доставка включает только передачу продукции.</p>',
       'format' => 'basic_html',
     ]);
     $ru->save();
@@ -508,19 +565,25 @@ final class IndartSeedContent {
     return $paragraph;
   }
 
-  private function createSpecRow(string $label, string $value): Paragraph {
+  private function createSpecRow(string $label, string $value, string $labelRu, string $valueRu, int $defaultOptionIndex = 0): Paragraph {
     $paragraph = Paragraph::create([
       'type' => 'spec_row',
       'langcode' => 'ro',
       'field_label' => $label,
       'field_value' => $value,
     ]);
+    if ($paragraph->hasField('field_default_option_index')) {
+      $paragraph->set('field_default_option_index', $defaultOptionIndex);
+    }
     $paragraph->save();
 
     $ru = $paragraph->addTranslation('ru', [
-      'field_label' => '[RU TODO] ' . $label,
-      'field_value' => '[RU TODO] ' . $value,
+      'field_label' => $labelRu,
+      'field_value' => $valueRu,
     ]);
+    if ($ru->hasField('field_default_option_index')) {
+      $ru->set('field_default_option_index', $defaultOptionIndex);
+    }
     $ru->save();
     return $paragraph;
   }
@@ -532,6 +595,8 @@ final class IndartSeedContent {
     string $oldPrice,
     string $erpCode,
     string $slug,
+    string $nameRu,
+    string $dimensionsRu,
   ): Paragraph {
     $paragraph = Paragraph::create([
       'type' => 'product_variant',
@@ -550,8 +615,8 @@ final class IndartSeedContent {
     $paragraph->save();
 
     $ru = $paragraph->addTranslation('ru', [
-      'field_name' => '[RU TODO] ' . $name,
-      'field_dimensions' => '[RU TODO] ' . $dimensions,
+      'field_name' => $nameRu,
+      'field_dimensions' => $dimensionsRu,
     ]);
     $ru->save();
     return $paragraph;

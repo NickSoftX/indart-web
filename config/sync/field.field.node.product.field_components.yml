@@ -1,0 +1,35 @@
+uuid: 5527790d-7db9-42f4-8fde-b1eac54f55e8
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_components
+    - node.type.product
+    - paragraphs.paragraphs_type.hero_video
+    - paragraphs.paragraphs_type.icon_grid
+    - paragraphs.paragraphs_type.image_card_pair
+    - paragraphs.paragraphs_type.section_heading
+    - paragraphs.paragraphs_type.views_block
+  module:
+    - entity_reference_revisions
+id: node.product.field_components
+field_name: field_components
+entity_type: node
+bundle: product
+label: Components
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      hero_video: hero_video
+      icon_grid: icon_grid
+      image_card_pair: image_card_pair
+      section_heading: section_heading
+      views_block: views_block
+    negate: 0
+field_type: entity_reference_revisions

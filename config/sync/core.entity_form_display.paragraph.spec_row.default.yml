@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.spec_row.field_default_option_index
     - field.field.paragraph.spec_row.field_label
     - field.field.paragraph.spec_row.field_value
     - paragraphs.paragraphs_type.spec_row
@@ -10,9 +11,30 @@ id: paragraph.spec_row.default
 targetEntityType: paragraph
 bundle: spec_row
 mode: default
-content: {  }
+content:
+  field_default_option_index:
+    type: number
+    weight: 2
+    region: content
+    settings:
+      placeholder: '0'
+    third_party_settings: {  }
+  field_label:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_value:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
 hidden:
   created: true
-  field_label: true
-  field_value: true
   status: true

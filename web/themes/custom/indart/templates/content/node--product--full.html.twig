@@ -1,83 +1,287 @@
-{#
-/**
- * @file
- * Product full page composed from SDCs.
- */
-#}
+{% set product = indart_product|default({}) %}
+{% set intro_title = product.title|default(label) %}
+{% set variants = product.variants|default([]) %}
+{% set info_tabs = product.info_tabs|default([]) %}
 
-{{ include('indart:product-hero', {
-  title: label,
-  kicker: node.field_kicker.value|default(''),
-  intro: content.field_intro|render,
-  gallery: indart_product_gallery_render|default(content.field_gallery|render),
-}) }}
+<article{{ attributes.addClass('node--type-product') }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
 
-{{ include('indart:spec-table', {
-  title: 'Specificații'|t,
-  content: content.field_specs|render,
-}) }}
-
-{{ include('indart:fabric-collection', {
-  title: 'Colecții de țesături'|t,
-  content: content.field_fabric_collections|render,
-}) }}
-
-{{ include('indart:interior-gallery', {
-  title: 'În interior'|t,
-  content: indart_product_interior_gallery_render|default(content.field_interior_gallery|render),
-}) }}
-
-{{ include('indart:video-block', {
-  title: 'Video'|t,
-  content: content.field_video|render,
-}) }}
-
-{% set variants_markup %}
-  {% if indart_product_variants %}
-    <div class="indart-product-variants">
-      {% for variant in indart_product_variants %}
-        <article class="indart-product-variants__card">
-          {% if variant.image %}
-            <div class="indart-product-variants__image">{{ variant.image }}</div>
-          {% endif %}
-          <h3 class="indart-product-variants__name">{{ variant.name }}</h3>
-          {% if variant.dimensions %}
-            <div class="indart-product-variants__dimensions">{{ variant.dimensions }}</div>
-          {% endif %}
-          <div class="indart-product-variants__price-wrap">
-            <span class="indart-product-variants__price">{{ variant.price|number_format(0, '.', ' ') }} MDL</span>
-            {% if variant.old_price > variant.price %}
-              <span class="indart-product-variants__old-price">{{ variant.old_price|number_format(0, '.', ' ') }} MDL</span>
-            {% endif %}
-            {% if variant.discount %}
-              <span class="indart-product-variants__discount">-{{ variant.discount }}%</span>
-            {% endif %}
-          </div>
-        </article>
-      {% endfor %}
-    </div>
-  {% else %}
-    {{ content.field_variants|render }}
+  {% if product.hero_image %}
+    <section class="p-hero">
+      {{ product.hero_image }}
+    </section>
   {% endif %}
-{% endset %}
 
-{{ include('indart:variant-price-cards', {
-  title: 'Variante și prețuri'|t,
-  content: variants_markup,
-  note: node.field_price_note.value|default(''),
-}) }}
+  <section class="p-intro">
+    {% if product.breadcrumb is not empty %}
+      <nav aria-label="{{ 'Breadcrumb'|t }}">
+        <ol class="breadcrumb">
+          {% for crumb in product.breadcrumb %}
+            <li>
+              {% if crumb.current %}
+                <span aria-current="page">{{ crumb.label }}</span>
+              {% else %}
+                <a href="{{ crumb.url }}">{{ crumb.label }}</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </nav>
+    {% endif %}
+    {% if product.kicker %}
+      <p class="p-kicker">{{ product.kicker }}</p>
+    {% endif %}
+    <h1 class="p-title">{{ intro_title }}</h1>
+    {% if product.lead %}
+      <div class="p-lead">{{ product.lead|raw }}</div>
+    {% endif %}
+  </section>
 
-{{ include('indart:info-tabs', {
-  title: 'Plată, livrare, montare'|t,
-  content: indart_info_tabs_render|default(''),
-}) }}
+  {% if product.gallery is not empty %}
+    <section class="p-gallery" aria-roledescription="{{ 'carousel'|t }}" aria-label="{{ 'Product gallery'|t }}">
+      <div class="p-gallery__viewport">
+        <div class="p-gallery__track">
+          {% for slide in product.gallery %}
+            <div class="p-gallery__slide" role="group" aria-roledescription="{{ 'slide'|t }}" aria-label="{{ loop.index }} {{ 'of'|t }} {{ product.gallery|length }}">
+              {{ slide.markup }}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      <button class="p-gallery__btn p-gallery__btn--prev" type="button" aria-label="{{ 'Previous image'|t }}">
+        <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
+      </button>
+      <button class="p-gallery__btn p-gallery__btn--next" type="button" aria-label="{{ 'Next image'|t }}">
+        <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
+      </button>
+    </section>
+  {% endif %}
 
-{{ include('indart:messenger-cta', {
-  title: 'Discută cu noi pe messenger'|t,
-  text: '',
-}) }}
+  <section class="p-specs">
+    <div class="p-specs__inner" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="{{ 'Product details'|t }}">
+        <button class="tabs__tab" role="tab" id="t-spec" aria-controls="p-spec" aria-selected="true">{{ 'Caracteristici'|t }}</button>
+        <button class="tabs__tab" role="tab" id="t-mat" aria-controls="p-mat" aria-selected="false" tabindex="-1">{{ 'Materiale'|t }}</button>
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="p-spec" aria-labelledby="t-spec">
+        {% if product.spec_rows is not empty %}
+          <dl class="spec">
+            {% for row in product.spec_rows %}
+              <div class="spec__row">
+                <dt>{{ row.label }}:</dt>
+                <dd>
+                  {% for value in row.values %}
+                    {% if not loop.first %}, {% endif %}
+                    {% if value.is_default %}
+                      {{ value.text }}
+                    {% else %}
+                      <span class="opt">{{ value.text }}</span>
+                    {% endif %}
+                  {% endfor %}
+                </dd>
+              </div>
+            {% endfor %}
+          </dl>
+        {% endif %}
+      </div>
+      <div class="tabs__panel" role="tabpanel" id="p-mat" aria-labelledby="t-mat" hidden>
+        {% if product.fabrics is not empty %}
+          <div class="fabrics">
+            {% for fabric in product.fabrics %}
+              <article class="fabric">
+                <p class="fabric__kicker">{{ fabric.kicker }}</p>
+                <h3 class="fabric__name">{{ fabric.name }}</h3>
+                {% if fabric.props is not empty %}
+                  <p class="fabric__props">
+                    {% for line in fabric.props %}
+                      {{ line }}{% if not loop.last %}<br>{% endif %}
+                    {% endfor %}
+                  </p>
+                {% endif %}
+                {% if fabric.swatches is not empty %}
+                  <div class="fabric__swatches">
+                    {% for swatch in fabric.swatches %}
+                      {{ swatch }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </article>
+            {% endfor %}
+            <p class="fabrics__note">{{ 'Sunt prezentate cele mai populare țesături. Toate variantele pot fi văzute pe pagina «Materiale de tapițerie».'|t }}</p>
+            <a class="fabrics__btn" href="{{ product.materials_url|default('/materiale') }}">{{ 'Materiale de tapițerie'|t }}</a>
+            <p class="fabrics__disclaimer">{{ 'Culorile de pe ecran pot diferi de cele reale. Vă recomandăm să vedeți mostrele fizice în showroom.'|t }}</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
 
-{{ include('indart:project-gallery', {
-  title: 'Proiecte realizate'|t,
-  content: indart_project_gallery_render|default(content.field_projects),
-}) }}
+  <header class="p-head">
+    <h2>{{ 'Fotografii de interior'|t }}</h2>
+    <p>{{ 'Atmosfera, amploarea și proporțiile.'|t }}</p>
+  </header>
+  {% if product.interior is not empty %}
+    <section class="p-interior" aria-label="{{ 'Interior photos'|t }}">
+      {% for image in product.interior %}
+        <a href="{{ image.src }}" data-lightbox>
+          {{ image.markup }}
+        </a>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  {% if product.video.youtube_id %}
+    <header class="p-head p-head--video">
+      <h2>{{ 'Recenzie video'|t }}</h2>
+      <p>{{ 'Prezentare generală a mobilierului într-un interior amenajat'|t }}</p>
+    </header>
+    <section class="p-video" data-video-title="{{ product.video.title|default('Video') }}">
+      <div class="p-video__frame" data-yt="{{ product.video.youtube_id }}">
+        {% if product.video.poster_url %}
+          <img src="{{ product.video.poster_url }}" alt="" loading="lazy">
+        {% endif %}
+        <button class="p-video__play" type="button" aria-label="{{ 'Play product video'|t }}">
+          <svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.2 34 .2 34 .2S12.7.2 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.8 34 47.8 34 47.8s21.3 0 26.6-1.5c2.9-.8 5.1-3.1 5.9-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+        </button>
+      </div>
+    </section>
+  {% endif %}
+
+  <header class="p-head p-head--dims">
+    <h2>{{ 'Dimensiuni disponibile'|t }}</h2>
+    <p>{{ 'posibile configurații și variante de execuție'|t }}</p>
+  </header>
+  {% if variants is not empty %}
+    <section class="p-variants" aria-label="{{ 'Product variants'|t }}">
+      {% for variant in variants %}
+        <a
+          class="variant"
+          href="#comanda"
+          data-order="{{ intro_title }}"
+          data-order-variant="{{ variant.name }}"
+          data-order-erp="{{ variant.erp_item_code|default('') }}"
+          data-order-price="{{ variant.price_display|default('') }}"
+        >
+          <h3 class="variant__name">{{ variant.name }}</h3>
+          {% if variant.dimensions %}
+            <p class="variant__dims">{{ variant.dimensions }}</p>
+          {% endif %}
+          {% if variant.image %}
+            <span class="variant__img">
+              {{ variant.image }}
+              {% if variant.discount %}
+                <span class="variant__badge">-{{ variant.discount }}%</span>
+              {% endif %}
+            </span>
+          {% endif %}
+          <span class="variant__price">
+            <span class="variant__now">{{ variant.price_display }}</span>
+            {% if variant.old_price > variant.price %}
+              <s class="variant__old"><span class="visually-hidden">{{ 'Old price:'|t }}</span> {{ variant.old_price_display }}</s>
+            {% else %}
+              <s class="variant__old is-empty" aria-hidden="true">—</s>
+            {% endif %}
+          </span>
+        </a>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  {% if product.price_note %}
+    <div class="p-note">{{ product.price_note|raw }}</div>
+  {% endif %}
+  <button class="p-cta" type="button" data-order="{{ intro_title }}" data-order-variant="" data-order-erp="" data-order-price="">{{ 'Solicită o ofertă'|t }}</button>
+
+  <header class="p-head p-head--info">
+    <h2>{{ 'Plata, livrare, montare'|t }}</h2>
+    <p>{{ 'Suport complet INDART: livrare sigură și montaj profesionist pentru o experiență impecabilă.'|t }}</p>
+  </header>
+  {% if info_tabs is not empty %}
+    <section class="p-info" data-tabs>
+      <div class="tabs__list" role="tablist" aria-label="{{ 'Plată, livrare, montare'|t }}">
+        {% for tab in info_tabs %}
+          <button
+            class="tabs__tab"
+            role="tab"
+            id="t-{{ tab.id }}"
+            aria-controls="p-{{ tab.id }}"
+            aria-selected="{{ loop.first ? 'true' : 'false' }}"
+            {{ not loop.first ? 'tabindex="-1"' : '' }}
+          >
+            {{ tab.label }}
+          </button>
+        {% endfor %}
+      </div>
+      {% for tab in info_tabs %}
+        <div class="tabs__panel" role="tabpanel" id="p-{{ tab.id }}" aria-labelledby="t-{{ tab.id }}"{{ not loop.first ? ' hidden' : '' }}>
+          {{ tab.content|raw }}
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  {% if product.messenger.whatsapp or product.messenger.telegram %}
+    <section class="p-msg">
+      <h2>{{ 'Discută proiectul'|t }}</h2>
+      <p>{{ 'Consultanță prin mesagerie'|t }}</p>
+      <div class="p-msg__btns">
+        {% if product.messenger.whatsapp %}
+          <a class="msg-btn msg-btn--wa" href="{{ product.messenger.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>
+        {% endif %}
+        {% if product.messenger.telegram %}
+          <a class="msg-btn msg-btn--tg" href="{{ product.messenger.telegram }}" target="_blank" rel="noopener">Telegram</a>
+        {% endif %}
+      </div>
+    </section>
+  {% endif %}
+
+  <header class="p-head p-head--proj">
+    <h2>{{ 'Proiecte realizate'|t }}</h2>
+    <p>{{ 'Variații de execuție adaptate la configurația spațiului și la cerințele clientului.'|t }}</p>
+  </header>
+  {% if product.projects is not empty %}
+    <section class="p-projects" aria-label="{{ 'Finished projects'|t }}">
+      <div class="p-projects__track">
+        {% for project in product.projects %}
+          <button class="p-projects__item" type="button" data-lightbox-src="{{ project.full }}">
+            {{ project.thumb }}
+          </button>
+        {% endfor %}
+      </div>
+      <button class="p-projects__btn p-projects__btn--prev" type="button" aria-label="{{ 'Previous projects'|t }}" hidden>
+        <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
+      </button>
+      <button class="p-projects__btn p-projects__btn--next" type="button" aria-label="{{ 'Next projects'|t }}">
+        <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
+      </button>
+    </section>
+  {% endif %}
+
+  <dialog class="dlg" id="orderDlg" aria-labelledby="orderTitle">
+    <div class="order">
+      <button class="dlg__close" type="button" data-close aria-label="{{ 'Închide'|t }}">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
+      </button>
+      <h2 id="orderTitle">{{ 'Solicită o ofertă'|t }}</h2>
+      <p class="order__product">{{ 'Produs:'|t }} <strong id="orderProduct">{{ intro_title }}</strong></p>
+      {% if product.order_form %}
+        {{ product.order_form }}
+      {% else %}
+        <p>{{ 'Formularul de comandă nu este disponibil momentan.'|t }}</p>
+      {% endif %}
+    </div>
+  </dialog>
+  <dialog class="dlg" id="lightbox" aria-label="{{ 'Imagine mărită'|t }}">
+    <div class="lightbox">
+      <button class="dlg__close" type="button" data-close aria-label="{{ 'Închide'|t }}">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
+      </button>
+      <img id="lightboxImg" src="" alt="">
+    </div>
+  </dialog>
+
+  {% if content.field_components is defined %}
+    {{ content.field_components }}
+  {% endif %}
+</article>

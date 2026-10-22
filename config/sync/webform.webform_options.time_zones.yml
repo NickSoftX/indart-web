@@ -1,0 +1,14 @@
+uuid: eec853c1-0a4e-41f0-bc94-ae193805f673
+langcode: ro
+status: true
+dependencies:
+  enforced:
+    module:
+      - webform
+_core:
+  default_config_hash: 8rVcRXLnTAEoWs7zl8du-7RIUnayqUcGYnvb3JT21-o
+id: time_zones
+label: 'Fusuri orare'
+category: 'Data și timp'
+likert: false
+options: ''

@@ -1,0 +1,22 @@
+uuid: 7440b166-b0fa-4a2b-97e4-3014900f89f6
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_lead
+    - node.type.product
+  module:
+    - text
+id: node.product.field_lead
+field_name: field_lead
+entity_type: node
+bundle: product
+label: Lead
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long
