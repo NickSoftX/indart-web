@@ -1,6 +1,6 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium, type ElementHandle, type Page } from "playwright";
+import { chromium, type Browser, type BrowserContext, type ElementHandle, type Page } from "playwright";
 import { ensureDir, parseArgs, writeJson } from "./utils.js";
 
 type CheckResult = {
@@ -302,6 +302,114 @@ async function checkSocialLinks(page: Page, outDir: string): Promise<CheckResult
   };
 }
 
+type IconAlignmentRow = {
+  scope: "footer" | "drawer";
+  viewport: 1440 | 390;
+  iconIndex: number;
+  deltaX: number;
+  deltaY: number;
+  pass: boolean;
+};
+
+async function collectIconAlignmentRows(context: BrowserContext, viewport: 1440 | 390, outDir: string): Promise<IconAlignmentRow[]> {
+  const page = await context.newPage();
+  await page.goto("https://indart-site.ddev.site/", { waitUntil: "networkidle", timeout: 120000 });
+
+  const collectRows = async (selector: string, scope: "footer" | "drawer"): Promise<IconAlignmentRow[]> => {
+    return page.$$eval(selector, (nodes, payload) => {
+      return nodes.map((node, index) => {
+        const svg = node as SVGSVGElement;
+        const circle = svg.querySelector("circle");
+        const glyphs = Array.from(svg.querySelectorAll("path"));
+        if (!circle || glyphs.length === 0) {
+          return {
+            scope: payload.scope,
+            viewport: payload.viewport,
+            iconIndex: index,
+            deltaX: Number.NaN,
+            deltaY: Number.NaN,
+            pass: false,
+          };
+        }
+
+        const circleRect = circle.getBoundingClientRect();
+        const circleCenterX = circleRect.left + circleRect.width / 2;
+        const circleCenterY = circleRect.top + circleRect.height / 2;
+
+        let minX = Number.POSITIVE_INFINITY;
+        let minY = Number.POSITIVE_INFINITY;
+        let maxX = Number.NEGATIVE_INFINITY;
+        let maxY = Number.NEGATIVE_INFINITY;
+        glyphs.forEach((glyph) => {
+          const glyphRect = glyph.getBoundingClientRect();
+          minX = Math.min(minX, glyphRect.left);
+          minY = Math.min(minY, glyphRect.top);
+          maxX = Math.max(maxX, glyphRect.right);
+          maxY = Math.max(maxY, glyphRect.bottom);
+        });
+        const glyphCenterX = (minX + maxX) / 2;
+        const glyphCenterY = (minY + maxY) / 2;
+
+        const deltaX = Math.round((glyphCenterX - circleCenterX) * 100) / 100;
+        const deltaY = Math.round((glyphCenterY - circleCenterY) * 100) / 100;
+        const pass = Math.abs(deltaX) <= 1 && Math.abs(deltaY) <= 1;
+
+        return {
+          scope: payload.scope,
+          viewport: payload.viewport,
+          iconIndex: index,
+          deltaX,
+          deltaY,
+          pass,
+        };
+      });
+    }, { scope, viewport });
+  };
+
+  const footerRows = await collectRows(".ftr-social__icon svg", "footer");
+  await screenshotElement(page, ".ftr-social", path.join(outDir, `social-footer-${viewport}.png`));
+
+  await openDrawerWithMouse(page);
+  const drawerRows = await collectRows(".drawer__social-icon svg", "drawer");
+  await screenshotElement(page, ".drawer__social", path.join(outDir, `social-drawer-${viewport}.png`));
+
+  await context.close();
+  return [...footerRows, ...drawerRows];
+}
+
+async function checkIconCentering(browser: Browser, outDir: string): Promise<CheckResult> {
+  const viewports: Array<{ width: 1440 | 390; height: number }> = [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ];
+  const rows: IconAlignmentRow[] = [];
+
+  for (const viewport of viewports) {
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      deviceScaleFactor: 1,
+      ignoreHTTPSErrors: true,
+    });
+    const viewportRows = await collectIconAlignmentRows(context, viewport.width, outDir);
+    rows.push(...viewportRows);
+  }
+
+  const pass = rows.length > 0 && rows.every((row) => row.pass);
+  return {
+    pass,
+    details: {
+      rows,
+      tolerancePx: 1,
+      screenshots: [
+        `social-footer-1440.png`,
+        `social-drawer-1440.png`,
+        `social-footer-390.png`,
+        `social-drawer-390.png`,
+      ],
+    },
+  };
+}
+
 async function run(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
   const outDir = path.join(OUTPUT_ROOT, String(args.out || "playwright-checks"));
@@ -322,6 +430,7 @@ async function run(): Promise<void> {
     const activeCatalog = await checkActiveStates(page, "/catalog/dormitor");
     const focus = await checkFocusBehavior(page, outDir);
     const social = await checkSocialLinks(page, outDir);
+    const iconCentering = await checkIconCentering(browser, outDir);
 
     const report = {
       generatedAt: new Date().toISOString(),
@@ -331,8 +440,9 @@ async function run(): Promise<void> {
         activeCatalog,
         focus,
         social,
+        iconCentering,
       },
-      pass: hover.pass && activeHome.pass && activeCatalog.pass && focus.pass && social.pass,
+      pass: hover.pass && activeHome.pass && activeCatalog.pass && focus.pass && social.pass && iconCentering.pass,
     };
 
     await writeJson(outFile, report);

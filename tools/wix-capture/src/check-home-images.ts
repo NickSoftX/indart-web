@@ -289,6 +289,8 @@ async function run(): Promise<void> {
 
   const candidateFailures = allCandidates.flatMap((candidate) => {
     const meta = metaByUrl.get(candidate.url);
+    const originalUrl = deriveOriginalUrl(candidate.url);
+    const originalMeta = originalUrl ? originalMetaByUrl.get(originalUrl) : undefined;
     if (!meta) {
       return [{ ...candidate, reason: "missing_meta" }];
     }
@@ -308,6 +310,18 @@ async function run(): Promise<void> {
         reason: "declared_width_mismatch",
         declaredWidth: candidate.declaredWidth,
         decodedWidth: meta.width,
+      });
+    }
+    if (
+      candidate.declaredWidth !== null &&
+      originalMeta?.width &&
+      candidate.declaredWidth > originalMeta.width
+    ) {
+      failures.push({
+        ...candidate,
+        reason: "declared_width_exceeds_original",
+        declaredWidth: candidate.declaredWidth,
+        originalWidth: originalMeta.width,
       });
     }
     return failures;
