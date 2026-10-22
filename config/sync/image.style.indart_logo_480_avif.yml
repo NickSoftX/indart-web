@@ -7,16 +7,16 @@ dependencies:
 name: indart_logo_480_avif
 label: 'Logo image 480w avif'
 effects:
-  184e7818-9410-4fa4-8886-dce0b645a284:
-    uuid: 184e7818-9410-4fa4-8886-dce0b645a284
+  544e12de-16cb-4537-89cf-656b8ce03d5f:
+    uuid: 544e12de-16cb-4537-89cf-656b8ce03d5f
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 480
       height: 240
       crop_type: focal_point
-  23f81884-6ad2-4c9a-8665-1e3ed3b4c498:
-    uuid: 23f81884-6ad2-4c9a-8665-1e3ed3b4c498
+  3a78c772-d1d7-485c-8a7d-ac08c2d33fc8:
+    uuid: 3a78c772-d1d7-485c-8a7d-ac08c2d33fc8
     id: image_convert_avif
     weight: 10
     data:

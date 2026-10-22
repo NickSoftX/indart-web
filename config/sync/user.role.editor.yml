@@ -12,6 +12,7 @@ dependencies:
   module:
     - block_content
     - content_translation
+    - indart_site
     - media
     - node
     - paragraphs
@@ -25,6 +26,7 @@ permissions:
   - 'access administration pages'
   - 'access content overview'
   - 'access media overview'
+  - 'administer indart site settings'
   - 'administer menu'
   - 'administer url aliases'
   - 'create content translations'

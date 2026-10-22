@@ -7,16 +7,16 @@ dependencies:
 name: indart_hero_poster_desktop_1280_avif
 label: 'Hero poster desktop 1280w avif'
 effects:
-  611c3408-5e76-44f7-9a30-d278fb94f340:
-    uuid: 611c3408-5e76-44f7-9a30-d278fb94f340
+  ff15d53c-a946-4d12-9367-27a77a4a84be:
+    uuid: ff15d53c-a946-4d12-9367-27a77a4a84be
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 1280
       height: 403
       crop_type: focal_point
-  0b3dac56-be0a-41ee-8c47-f73f2dfbddcb:
-    uuid: 0b3dac56-be0a-41ee-8c47-f73f2dfbddcb
+  d188d9dd-b392-491f-96f0-05de1a39ffe7:
+    uuid: d188d9dd-b392-491f-96f0-05de1a39ffe7
     id: image_convert_avif
     weight: 10
     data:

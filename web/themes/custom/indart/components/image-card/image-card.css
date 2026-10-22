@@ -1,6 +1,7 @@
-.card{position:relative;display:block;overflow:hidden;background:var(--c-surface)}
-.card:focus{outline:none}
+.card{position:relative;display:block;overflow:hidden;background:#000}
 .card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.card picture.indart-media{display:block;height:100%}
+.card picture.indart-media>.indart-media__img{width:100%;height:100%;object-fit:cover}
 .card img{width:100%;height:100%;object-fit:cover;opacity:1}
 .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:47.6%;background:var(--card-grad);pointer-events:none}
 .card__text{position:absolute;left:0;right:0;z-index:1;text-align:center;opacity:1}

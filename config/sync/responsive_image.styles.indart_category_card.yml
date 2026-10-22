@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - image.style.indart_category_card_1000_webp
+    - image.style.indart_category_card_1024_webp
     - image.style.indart_category_card_1200_webp
     - image.style.indart_category_card_1600_webp
     - image.style.indart_category_card_400_webp
@@ -19,6 +20,7 @@ image_style_mappings:
       sizes_image_styles:
         - indart_category_card_1600_webp
         - indart_category_card_1200_webp
+        - indart_category_card_1024_webp
         - indart_category_card_1000_webp
         - indart_category_card_800_webp
         - indart_category_card_600_webp

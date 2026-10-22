@@ -7,16 +7,16 @@ dependencies:
 name: indart_promo_card_1200_webp
 label: 'Promo card image 1200w webp'
 effects:
-  cb50d549-6292-4301-8512-fdda92f93820:
-    uuid: cb50d549-6292-4301-8512-fdda92f93820
+  3ee9536a-ce1a-42a8-8eb5-f0698cd6599a:
+    uuid: 3ee9536a-ce1a-42a8-8eb5-f0698cd6599a
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 1200
       height: 522
       crop_type: focal_point
-  8fb8207d-ae02-440b-8669-94cae6e2f9e7:
-    uuid: 8fb8207d-ae02-440b-8669-94cae6e2f9e7
+  4d68311a-fe66-4219-99c2-315155cfdeb1:
+    uuid: 4d68311a-fe66-4219-99c2-315155cfdeb1
     id: image_convert
     weight: 10
     data:

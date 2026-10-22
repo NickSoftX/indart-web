@@ -7,16 +7,16 @@ dependencies:
 name: indart_category_card_600_avif
 label: 'Category card image 600w avif'
 effects:
-  9bb7a110-efe5-4ca5-9c89-887ed9f70e72:
-    uuid: 9bb7a110-efe5-4ca5-9c89-887ed9f70e72
+  e9266f7e-3b97-48be-9080-79a49d939188:
+    uuid: e9266f7e-3b97-48be-9080-79a49d939188
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 600
       height: 255
       crop_type: focal_point
-  9886a474-cc77-488d-87e9-51df9c083668:
-    uuid: 9886a474-cc77-488d-87e9-51df9c083668
+  84946c56-a19c-4416-8319-153b9d7532b0:
+    uuid: 84946c56-a19c-4416-8319-153b9d7532b0
     id: image_convert_avif
     weight: 10
     data:

@@ -7,16 +7,16 @@ dependencies:
 name: indart_logo_320_webp
 label: 'Logo image 320w webp'
 effects:
-  e9f0ca3c-675c-4dda-99f6-4c39d4f8f912:
-    uuid: e9f0ca3c-675c-4dda-99f6-4c39d4f8f912
+  3a415a0a-22b0-4e19-beeb-e064fd0e6262:
+    uuid: 3a415a0a-22b0-4e19-beeb-e064fd0e6262
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 320
       height: 160
       crop_type: focal_point
-  e35638b8-7f96-4eb8-b87e-ba7c27eeb54d:
-    uuid: e35638b8-7f96-4eb8-b87e-ba7c27eeb54d
+  7f6442d4-a4e0-43d1-a24d-68a5a661013b:
+    uuid: 7f6442d4-a4e0-43d1-a24d-68a5a661013b
     id: image_convert
     weight: 10
     data:

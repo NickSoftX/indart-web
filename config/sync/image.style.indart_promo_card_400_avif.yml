@@ -7,16 +7,16 @@ dependencies:
 name: indart_promo_card_400_avif
 label: 'Promo card image 400w avif'
 effects:
-  e0c18670-4f11-4c69-95a0-f29b5d02f4aa:
-    uuid: e0c18670-4f11-4c69-95a0-f29b5d02f4aa
+  17804d77-4010-4eca-b0f4-0a7078567319:
+    uuid: 17804d77-4010-4eca-b0f4-0a7078567319
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 400
       height: 174
       crop_type: focal_point
-  d14225b1-ac12-4f88-94b2-7e525bea10cf:
-    uuid: d14225b1-ac12-4f88-94b2-7e525bea10cf
+  1714a868-0fe8-416c-8d0e-266c0844c1f7:
+    uuid: 1714a868-0fe8-416c-8d0e-266c0844c1f7
     id: image_convert_avif
     weight: 10
     data:

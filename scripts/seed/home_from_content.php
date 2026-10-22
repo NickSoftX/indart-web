@@ -295,10 +295,7 @@ final class IndartHomeFromContentSeeder {
       }
       $config->set('copyright', $copyright);
     }
-    $social = $this->extractSocialLinks();
-    if (count(array_filter($social, static fn(string $url): bool => trim($url) !== '')) > 0) {
-      $config->set('social', $social);
-    }
+    $config->set('social', $this->demoSocialLinks());
     $config->set('messenger', $this->extractMessengerLinks());
     $config->set('show_language_switcher', FALSE);
     $config->save();
@@ -1034,7 +1031,8 @@ final class IndartHomeFromContentSeeder {
 
   private function applyRuSiteSettings(): void {
     $footer = is_array($this->ruTranslations['footer'] ?? NULL) ? $this->ruTranslations['footer'] : [];
-    if ($footer === []) {
+    $hiddenHero = is_array($this->ruTranslations['hidden_hero'] ?? NULL) ? $this->ruTranslations['hidden_hero'] : [];
+    if ($footer === [] && $hiddenHero === []) {
       return;
     }
     $address = trim((string) ($footer['address'] ?? ''));
@@ -1047,6 +1045,11 @@ final class IndartHomeFromContentSeeder {
     }
     if ($copyright !== '') {
       $config['copyright'] = $copyright;
+    }
+    $config['social'] = $this->demoSocialLinks();
+    $heroH1 = trim((string) ($hiddenHero['h1'] ?? ''));
+    if ($heroH1 !== '') {
+      $config['home_copy']['hero_intro']['title'] = $heroH1;
     }
     $overrideStorage->write('indart_site.settings', $config);
   }
@@ -1280,28 +1283,28 @@ final class IndartHomeFromContentSeeder {
       'hero_poster_desktop' => [
         'label' => 'Hero poster desktop',
         'ratio' => 3.18,
-        'widths' => [1280, 1600, 2000],
+        'widths' => [1280, 1600, 1920, 2000],
         'sizes' => '(min-width: 1001px) 100vw, 0px',
-        'fallback_width' => 1600,
+        'fallback_width' => 1920,
       ],
       'hero_poster_mobile' => [
         'label' => 'Hero poster mobile',
         'ratio' => 0.84,
-        'widths' => [720, 900, 1200],
+        'widths' => [720, 900, 1200, 1600, 1920],
         'sizes' => '(max-width: 1000px) 100vw, 0px',
         'fallback_width' => 900,
       ],
       'promo_card' => [
         'label' => 'Promo card image',
         'ratio' => 2.3,
-        'widths' => [400, 600, 800, 1000, 1200, 1600],
+        'widths' => [400, 600, 800, 1000, 1200, 1376, 1600, 1664],
         'sizes' => '(max-width:750px) 95vw, (max-width:1000px) 48vw, 48vw',
         'fallback_width' => 1000,
       ],
       'category_card' => [
         'label' => 'Category card image',
         'ratio' => 2.35,
-        'widths' => [400, 600, 800, 1000, 1200, 1600],
+        'widths' => [400, 600, 800, 1000, 1024, 1200, 1600],
         'sizes' => '(max-width:750px) 96vw, (max-width:1000px) 48vw, 32vw',
         'fallback_width' => 1000,
       ],
@@ -1679,6 +1682,18 @@ final class IndartHomeFromContentSeeder {
       }
     }
     return $links;
+  }
+
+  /**
+   * @return array{facebook: string, instagram: string, youtube: string, tiktok: string}
+   */
+  private function demoSocialLinks(): array {
+    return [
+      'instagram' => 'https://www.instagram.com/',
+      'facebook' => 'https://www.facebook.com/',
+      'youtube' => 'https://www.youtube.com/',
+      'tiktok' => 'https://www.tiktok.com/',
+    ];
   }
 
   /**

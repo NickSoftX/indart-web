@@ -11,6 +11,8 @@
     "capture:home-final": "npm run build --silent && node dist/capture-home-final.js",
     "classify:home-visibility": "npm run build --silent && node dist/classify-home-visibility.js",
     "check:home-text": "npm run build --silent && node dist/check-home-text-presence.js",
+    "check:home-images": "npm run build --silent && node dist/check-home-images.js",
+    "check:phase4b-polish2": "npm run build --silent && node dist/check-phase4b-polish2.js",
     "measure:reference": "npm run build --silent && node dist/measure-reference.js",
     "measure:ru-structure": "npm run build --silent && node dist/measure-ru-structure.js",
     "geodiff": "npm run build --silent && node dist/geodiff.js",

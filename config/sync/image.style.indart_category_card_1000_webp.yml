@@ -7,16 +7,16 @@ dependencies:
 name: indart_category_card_1000_webp
 label: 'Category card image 1000w webp'
 effects:
-  ac9a01ec-53b4-4f83-8086-952e64d41950:
-    uuid: ac9a01ec-53b4-4f83-8086-952e64d41950
+  46b723b7-3cf1-42ba-b4b5-6e043cdf7870:
+    uuid: 46b723b7-3cf1-42ba-b4b5-6e043cdf7870
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 1000
       height: 426
       crop_type: focal_point
-  b829fe42-157f-49c5-a6b1-1ff6740a6a78:
-    uuid: b829fe42-157f-49c5-a6b1-1ff6740a6a78
+  2a2a1484-3cfd-4865-be65-1547c31c4bc0:
+    uuid: 2a2a1484-3cfd-4865-be65-1547c31c4bc0
     id: image_convert
     weight: 10
     data:

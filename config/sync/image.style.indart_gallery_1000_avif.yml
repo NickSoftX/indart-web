@@ -7,16 +7,16 @@ dependencies:
 name: indart_gallery_1000_avif
 label: 'Gallery image 1000w avif'
 effects:
-  958ecd92-8ab7-4d48-a5da-82c6cbb75bbc:
-    uuid: 958ecd92-8ab7-4d48-a5da-82c6cbb75bbc
+  526267e7-110a-4538-8802-4a42a6cecf2a:
+    uuid: 526267e7-110a-4538-8802-4a42a6cecf2a
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 1000
       height: 667
       crop_type: focal_point
-  f3b1604f-4469-4bba-b2ef-05341c45b146:
-    uuid: f3b1604f-4469-4bba-b2ef-05341c45b146
+  7ba9efc7-43e3-4cad-9a1e-73bd843cbada:
+    uuid: 7ba9efc7-43e3-4cad-9a1e-73bd843cbada
     id: image_convert_avif
     weight: 10
     data:

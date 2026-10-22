@@ -7,16 +7,16 @@ dependencies:
 name: indart_hero_poster_desktop_1600_webp
 label: 'Hero poster desktop 1600w webp'
 effects:
-  13f12f65-36c9-44b5-8dff-ceac78b3c540:
-    uuid: 13f12f65-36c9-44b5-8dff-ceac78b3c540
+  e656eee7-d5b8-4ca6-ba9c-afddde81b2e1:
+    uuid: e656eee7-d5b8-4ca6-ba9c-afddde81b2e1
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 1600
       height: 503
       crop_type: focal_point
-  ecf5ff31-5c4a-4a8b-b200-1f11cc423c5e:
-    uuid: ecf5ff31-5c4a-4a8b-b200-1f11cc423c5e
+  38439abe-4b88-463b-aa92-4c1ca743b43a:
+    uuid: 38439abe-4b88-463b-aa92-4c1ca743b43a
     id: image_convert
     weight: 10
     data:

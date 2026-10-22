@@ -15,17 +15,19 @@
           return;
         }
 
-        const setOpen = (open) => {
+        const setOpen = (open, { returnFocus = true } = {}) => {
           drawer.classList.toggle("is-open", open);
           backdrop.classList.toggle("is-open", open);
           drawer.setAttribute("aria-hidden", open ? "false" : "true");
           burger.setAttribute("aria-expanded", open ? "true" : "false");
           if (open) {
             drawer.removeAttribute("inert");
-            closeButton.focus();
+            drawer.focus({ preventScroll: true });
           } else {
             drawer.setAttribute("inert", "");
-            burger.focus();
+            if (returnFocus) {
+              burger.focus({ preventScroll: true });
+            }
           }
         };
 
@@ -37,9 +39,9 @@
           langButton.setAttribute("aria-expanded", open ? "true" : "false");
         };
 
-        burger.addEventListener("click", () => setOpen(true));
-        closeButton.addEventListener("click", () => setOpen(false));
-        backdrop.addEventListener("click", () => setOpen(false));
+        burger.addEventListener("click", () => setOpen(true, { returnFocus: false }));
+        closeButton.addEventListener("click", () => setOpen(false, { returnFocus: true }));
+        backdrop.addEventListener("click", () => setOpen(false, { returnFocus: true }));
 
         drawer.querySelectorAll(".drawer__toggle").forEach((button) => {
           button.addEventListener("click", () => {
@@ -74,7 +76,7 @@
             return;
           }
           if (drawer.classList.contains("is-open")) {
-            setOpen(false);
+            setOpen(false, { returnFocus: true });
           }
           setLang(false);
         });
@@ -86,7 +88,7 @@
           lastY = y;
         }, { passive: true });
 
-        setOpen(false);
+        setOpen(false, { returnFocus: false });
       });
     },
   };

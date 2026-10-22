@@ -241,6 +241,10 @@ function indart_preprocess_paragraph(array &$variables): void {
     }
     $variables["indart_hero_video_poster"] = $posterMedia ? _indart_render_hero_poster_markup($posterMedia, $langcode) : "";
     $variables["indart_hero_video_sources"] = _indart_hero_video_sources();
+    $variables["indart_home_h1"] = "";
+    if (\Drupal::service("path.matcher")->isFrontPage()) {
+      $variables["indart_home_h1"] = trim((string) \Drupal::config("indart_site.settings")->get("home_copy.hero_intro.title"));
+    }
   }
 
   if ($paragraph->bundle() === "icon_grid") {
@@ -688,10 +692,10 @@ function _indart_language_switcher_links(): array {
  */
 function _indart_social_links(array $raw): array {
   $labels = [
-    "instagram" => "Instagram",
-    "facebook" => "Facebook",
-    "youtube" => "YouTube",
-    "tiktok" => "TikTok",
+    "instagram" => "Instagram INDART",
+    "facebook" => "Facebook INDART",
+    "youtube" => "YouTube INDART",
+    "tiktok" => "TikTok INDART",
   ];
   $out = [];
   foreach ($labels as $key => $label) {
@@ -801,13 +805,20 @@ function _indart_render_media_markup($media, string $langcode, ?string $preset =
   $sizes = trim((string) ($options["sizes"] ?? $presetConfig["sizes"]));
   $alt = trim((string) ($item->alt ?? ""));
   $ratio = (float) $presetConfig["ratio"];
+  $candidateWidths = _indart_cap_widths_to_source($file->getFileUri(), $presetConfig["widths"]);
+  if ($candidateWidths === []) {
+    return "";
+  }
 
-  $webpSrcset = _indart_srcset_for_format($file->getFileUri(), $preset, "webp", $presetConfig["widths"]);
-  $avifSrcset = _indart_srcset_for_format($file->getFileUri(), $preset, "avif", $presetConfig["widths"]);
+  $webpSrcset = _indart_srcset_for_format($file->getFileUri(), $preset, "webp", $candidateWidths);
+  $avifSrcset = _indart_srcset_for_format($file->getFileUri(), $preset, "avif", $candidateWidths);
   if ($webpSrcset === "") {
     return "";
   }
-  $fallbackWidth = (int) ($options["fallback_width"] ?? $presetConfig["fallback_width"] ?? max($presetConfig["widths"]));
+  $fallbackWidth = (int) ($options["fallback_width"] ?? $presetConfig["fallback_width"] ?? max($candidateWidths));
+  if (!in_array($fallbackWidth, $candidateWidths, TRUE)) {
+    $fallbackWidth = max($candidateWidths);
+  }
   $fallbackHeight = max(1, (int) round($fallbackWidth / max($ratio, 0.01)));
   $fallbackSrc = _indart_style_url($file->getFileUri(), _indart_image_style_id($preset, $fallbackWidth, "webp"));
   if ($fallbackSrc === "") {
@@ -850,15 +861,23 @@ function _indart_render_hero_poster_markup($media, string $langcode) {
 
   $desktopPreset = _indart_image_presets()["hero_poster_desktop"];
   $mobilePreset = _indart_image_presets()["hero_poster_mobile"];
-  $desktopWebp = _indart_srcset_for_format($file->getFileUri(), "hero_poster_desktop", "webp", $desktopPreset["widths"]);
-  $desktopAvif = _indart_srcset_for_format($file->getFileUri(), "hero_poster_desktop", "avif", $desktopPreset["widths"]);
-  $mobileWebp = _indart_srcset_for_format($file->getFileUri(), "hero_poster_mobile", "webp", $mobilePreset["widths"]);
-  $mobileAvif = _indart_srcset_for_format($file->getFileUri(), "hero_poster_mobile", "avif", $mobilePreset["widths"]);
+  $desktopWidths = _indart_cap_widths_to_source($file->getFileUri(), $desktopPreset["widths"]);
+  $mobileWidths = _indart_cap_widths_to_source($file->getFileUri(), $mobilePreset["widths"]);
+  if ($desktopWidths === [] || $mobileWidths === []) {
+    return "";
+  }
+  $desktopWebp = _indart_srcset_for_format($file->getFileUri(), "hero_poster_desktop", "webp", $desktopWidths);
+  $desktopAvif = _indart_srcset_for_format($file->getFileUri(), "hero_poster_desktop", "avif", $desktopWidths);
+  $mobileWebp = _indart_srcset_for_format($file->getFileUri(), "hero_poster_mobile", "webp", $mobileWidths);
+  $mobileAvif = _indart_srcset_for_format($file->getFileUri(), "hero_poster_mobile", "avif", $mobileWidths);
   if ($desktopWebp === "" || $mobileWebp === "") {
     return "";
   }
 
   $desktopWidth = (int) $desktopPreset["fallback_width"];
+  if (!in_array($desktopWidth, $desktopWidths, TRUE)) {
+    $desktopWidth = max($desktopWidths);
+  }
   $desktopHeight = max(1, (int) round($desktopWidth / (float) $desktopPreset["ratio"]));
   $desktopSrc = _indart_style_url($file->getFileUri(), _indart_image_style_id("hero_poster_desktop", $desktopWidth, "webp"));
   if ($desktopSrc === "") {
@@ -893,25 +912,25 @@ function _indart_image_presets(): array {
   return [
     "hero_poster_desktop" => [
       "ratio" => 3.18,
-      "widths" => [1280, 1600, 2000],
+      "widths" => [1280, 1600, 1920, 2000],
       "sizes" => "100vw",
-      "fallback_width" => 1600,
+      "fallback_width" => 1920,
     ],
     "hero_poster_mobile" => [
       "ratio" => 0.84,
-      "widths" => [720, 900, 1200],
+      "widths" => [720, 900, 1200, 1600, 1920],
       "sizes" => "100vw",
       "fallback_width" => 900,
     ],
     "promo_card" => [
       "ratio" => 2.3,
-      "widths" => [400, 600, 800, 1000, 1200, 1600],
+      "widths" => [400, 600, 800, 1000, 1200, 1376, 1600, 1664],
       "sizes" => "(max-width:750px) 95vw, (max-width:1000px) 48vw, 48vw",
       "fallback_width" => 1000,
     ],
     "category_card" => [
       "ratio" => 2.35,
-      "widths" => [400, 600, 800, 1000, 1200, 1600],
+      "widths" => [400, 600, 800, 1000, 1024, 1200, 1600],
       "sizes" => "(max-width:750px) 96vw, (max-width:1000px) 48vw, 32vw",
       "fallback_width" => 1000,
     ],
@@ -965,6 +984,43 @@ function _indart_srcset_for_format(string $fileUri, string $preset, string $form
     $entries[] = $url . " " . (int) $width . "w";
   }
   return implode(", ", $entries);
+}
+
+/**
+ * @param array<int, int> $widths
+ *
+ * @return array<int, int>
+ */
+function _indart_cap_widths_to_source(string $fileUri, array $widths): array {
+  [$sourceWidth] = _indart_file_image_dimensions($fileUri);
+  if ($sourceWidth <= 0) {
+    return array_values(array_unique(array_map("intval", $widths)));
+  }
+  $candidates = [];
+  foreach ($widths as $width) {
+    $intWidth = (int) $width;
+    if ($intWidth > 0 && $intWidth <= $sourceWidth) {
+      $candidates[] = $intWidth;
+    }
+  }
+  $candidates = array_values(array_unique($candidates));
+  sort($candidates);
+  return $candidates;
+}
+
+/**
+ * @return array{0: int, 1: int}
+ */
+function _indart_file_image_dimensions(string $fileUri): array {
+  $realPath = \Drupal::service("file_system")->realpath($fileUri);
+  if (!is_string($realPath) || $realPath === "" || !is_file($realPath)) {
+    return [0, 0];
+  }
+  $size = @getimagesize($realPath);
+  if (!is_array($size)) {
+    return [0, 0];
+  }
+  return [(int) ($size[0] ?? 0), (int) ($size[1] ?? 0)];
 }
 
 /**

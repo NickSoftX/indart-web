@@ -1,8 +1,0 @@
-uuid: a22c329a-b385-429f-9892-78ab5e398802
-langcode: ro
-status: true
-dependencies: {  }
-name: Navigation
-configEntityTypeId: component
-weight: 0
-items: {  }

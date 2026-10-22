@@ -7,16 +7,16 @@ dependencies:
 name: indart_product_gallery_800_webp
 label: 'Product gallery image 800w webp'
 effects:
-  15c0e314-783c-4ebe-8e39-eeda98aedcfc:
-    uuid: 15c0e314-783c-4ebe-8e39-eeda98aedcfc
+  910268d4-2a38-420f-9b6d-adb2469da23a:
+    uuid: 910268d4-2a38-420f-9b6d-adb2469da23a
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 800
       height: 533
       crop_type: focal_point
-  a5de84e6-c3ba-459e-9fbc-01e65db980b0:
-    uuid: a5de84e6-c3ba-459e-9fbc-01e65db980b0
+  b765f705-9114-44a4-8f54-29dcc6b6064f:
+    uuid: b765f705-9114-44a4-8f54-29dcc6b6064f
     id: image_convert
     weight: 10
     data:

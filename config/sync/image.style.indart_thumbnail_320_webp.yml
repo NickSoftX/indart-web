@@ -7,16 +7,16 @@ dependencies:
 name: indart_thumbnail_320_webp
 label: 'Product thumbnail image 320w webp'
 effects:
-  facdf6a8-2fcc-4ae9-a481-3fb4099b9778:
-    uuid: facdf6a8-2fcc-4ae9-a481-3fb4099b9778
+  8f64b741-6159-4a8d-b903-d6dde0f8d88b:
+    uuid: 8f64b741-6159-4a8d-b903-d6dde0f8d88b
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 320
       height: 320
       crop_type: focal_point
-  97ac7ec6-14c4-4db6-b07a-538435885919:
-    uuid: 97ac7ec6-14c4-4db6-b07a-538435885919
+  28d51d82-694e-449c-81bd-97aa5eea2511:
+    uuid: 28d51d82-694e-449c-81bd-97aa5eea2511
     id: image_convert
     weight: 10
     data:

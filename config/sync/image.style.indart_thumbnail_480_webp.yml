@@ -7,16 +7,16 @@ dependencies:
 name: indart_thumbnail_480_webp
 label: 'Product thumbnail image 480w webp'
 effects:
-  ca88ef0d-90f0-48a6-b6af-136429bd556c:
-    uuid: ca88ef0d-90f0-48a6-b6af-136429bd556c
+  79a8008d-8b63-450f-ad43-235b9ac55881:
+    uuid: 79a8008d-8b63-450f-ad43-235b9ac55881
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 480
       height: 480
       crop_type: focal_point
-  049031bc-5ad7-42ac-a73a-ed01749c18db:
-    uuid: 049031bc-5ad7-42ac-a73a-ed01749c18db
+  63dbd710-c3d3-45cc-aa97-3bdc73f6574c:
+    uuid: 63dbd710-c3d3-45cc-aa97-3bdc73f6574c
     id: image_convert
     weight: 10
     data:

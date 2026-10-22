@@ -4,7 +4,7 @@ indart_site.settings:
     _form: '\Drupal\indart_site\Form\SiteSettingsForm'
     _title: 'INDART Site Settings'
   requirements:
-    _permission: 'administer site configuration'
+    _permission: 'administer indart site settings'
 
 indart_site.shell:
   path: '/indart-shell'

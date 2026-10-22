@@ -7,16 +7,16 @@ dependencies:
 name: indart_gallery_800_webp
 label: 'Gallery image 800w webp'
 effects:
-  2b73b72f-6add-4799-8268-c3e2fa09c057:
-    uuid: 2b73b72f-6add-4799-8268-c3e2fa09c057
+  18b4e010-a914-4fef-9079-9a548f210416:
+    uuid: 18b4e010-a914-4fef-9079-9a548f210416
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 800
       height: 533
       crop_type: focal_point
-  0f957128-af81-4056-8cf7-98076f63b88d:
-    uuid: 0f957128-af81-4056-8cf7-98076f63b88d
+  d988d544-be4c-4018-b2e3-dbc559117e36:
+    uuid: d988d544-be4c-4018-b2e3-dbc559117e36
     id: image_convert
     weight: 10
     data:

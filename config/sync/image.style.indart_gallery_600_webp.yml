@@ -7,16 +7,16 @@ dependencies:
 name: indart_gallery_600_webp
 label: 'Gallery image 600w webp'
 effects:
-  42bdfd8e-a3fa-410c-99a1-5b16faa9060a:
-    uuid: 42bdfd8e-a3fa-410c-99a1-5b16faa9060a
+  82ae6ac2-a61e-423b-a320-d98c69552331:
+    uuid: 82ae6ac2-a61e-423b-a320-d98c69552331
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 600
       height: 400
       crop_type: focal_point
-  597dc50b-2115-4e86-ad94-56313ef55efe:
-    uuid: 597dc50b-2115-4e86-ad94-56313ef55efe
+  9261329e-7746-46d7-a3f0-c5683c48e949:
+    uuid: 9261329e-7746-46d7-a3f0-c5683c48e949
     id: image_convert
     weight: 10
     data:

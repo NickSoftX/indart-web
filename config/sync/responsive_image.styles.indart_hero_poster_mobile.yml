@@ -4,6 +4,8 @@ status: true
 dependencies:
   config:
     - image.style.indart_hero_poster_mobile_1200_webp
+    - image.style.indart_hero_poster_mobile_1600_webp
+    - image.style.indart_hero_poster_mobile_1920_webp
     - image.style.indart_hero_poster_mobile_720_webp
     - image.style.indart_hero_poster_mobile_900_webp
 id: indart_hero_poster_mobile
@@ -14,6 +16,8 @@ image_style_mappings:
     image_mapping:
       sizes: '(max-width: 1000px) 100vw, 0px'
       sizes_image_styles:
+        - indart_hero_poster_mobile_1920_webp
+        - indart_hero_poster_mobile_1600_webp
         - indart_hero_poster_mobile_1200_webp
         - indart_hero_poster_mobile_900_webp
         - indart_hero_poster_mobile_720_webp

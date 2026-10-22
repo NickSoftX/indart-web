@@ -5,7 +5,9 @@ dependencies:
   config:
     - image.style.indart_promo_card_1000_webp
     - image.style.indart_promo_card_1200_webp
+    - image.style.indart_promo_card_1376_webp
     - image.style.indart_promo_card_1600_webp
+    - image.style.indart_promo_card_1664_webp
     - image.style.indart_promo_card_400_webp
     - image.style.indart_promo_card_600_webp
     - image.style.indart_promo_card_800_webp
@@ -17,7 +19,9 @@ image_style_mappings:
     image_mapping:
       sizes: '(max-width:750px) 95vw, (max-width:1000px) 48vw, 48vw'
       sizes_image_styles:
+        - indart_promo_card_1664_webp
         - indart_promo_card_1600_webp
+        - indart_promo_card_1376_webp
         - indart_promo_card_1200_webp
         - indart_promo_card_1000_webp
         - indart_promo_card_800_webp

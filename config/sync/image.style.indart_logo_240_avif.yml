@@ -7,16 +7,16 @@ dependencies:
 name: indart_logo_240_avif
 label: 'Logo image 240w avif'
 effects:
-  2d8033ef-acc6-4f88-9621-672db636ee7a:
-    uuid: 2d8033ef-acc6-4f88-9621-672db636ee7a
+  374354f4-7ccf-4759-ac46-eb377dc90b17:
+    uuid: 374354f4-7ccf-4759-ac46-eb377dc90b17
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 240
       height: 120
       crop_type: focal_point
-  653d7561-9d45-4259-ac56-b150b19c7595:
-    uuid: 653d7561-9d45-4259-ac56-b150b19c7595
+  8b3696ca-aa01-4851-aea6-341c97b65024:
+    uuid: 8b3696ca-aa01-4851-aea6-341c97b65024
     id: image_convert_avif
     weight: 10
     data:

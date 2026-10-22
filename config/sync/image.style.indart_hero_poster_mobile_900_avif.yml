@@ -7,16 +7,16 @@ dependencies:
 name: indart_hero_poster_mobile_900_avif
 label: 'Hero poster mobile 900w avif'
 effects:
-  e93445b6-ee5e-427f-b705-79edd576b797:
-    uuid: e93445b6-ee5e-427f-b705-79edd576b797
+  10682171-0c46-4272-a9a5-496e87543237:
+    uuid: 10682171-0c46-4272-a9a5-496e87543237
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 900
       height: 1071
       crop_type: focal_point
-  7cfd8088-bfcc-46d2-8b24-c4ead9eb16cf:
-    uuid: 7cfd8088-bfcc-46d2-8b24-c4ead9eb16cf
+  8952b489-1152-444c-a2ba-716820aacd3b:
+    uuid: 8952b489-1152-444c-a2ba-716820aacd3b
     id: image_convert_avif
     weight: 10
     data:

@@ -7,16 +7,16 @@ dependencies:
 name: indart_category_card_1200_avif
 label: 'Category card image 1200w avif'
 effects:
-  e17aa79b-7106-48c2-8042-47ad53088e31:
-    uuid: e17aa79b-7106-48c2-8042-47ad53088e31
+  82b1aba7-1ee8-4fbb-bf57-e858ff87422a:
+    uuid: 82b1aba7-1ee8-4fbb-bf57-e858ff87422a
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 1200
       height: 511
       crop_type: focal_point
-  0207673e-9f30-42ed-a284-668b73ec8670:
-    uuid: 0207673e-9f30-42ed-a284-668b73ec8670
+  9015ebb2-a2d3-4dde-9864-78418e7054b4:
+    uuid: 9015ebb2-a2d3-4dde-9864-78418e7054b4
     id: image_convert_avif
     weight: 10
     data:

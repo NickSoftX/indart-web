@@ -7,16 +7,16 @@ dependencies:
 name: indart_logo_480_webp
 label: 'Logo image 480w webp'
 effects:
-  35489dee-d527-42a6-be52-ef9026d2b626:
-    uuid: 35489dee-d527-42a6-be52-ef9026d2b626
+  cb13700a-883d-4c7d-b4ed-dbd0178c730f:
+    uuid: cb13700a-883d-4c7d-b4ed-dbd0178c730f
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 480
       height: 240
       crop_type: focal_point
-  3864529d-7f41-4d2f-90e2-9d1ed508141d:
-    uuid: 3864529d-7f41-4d2f-90e2-9d1ed508141d
+  c684f98d-2c99-445d-beba-631293583f0a:
+    uuid: c684f98d-2c99-445d-beba-631293583f0a
     id: image_convert
     weight: 10
     data:

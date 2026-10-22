@@ -7,16 +7,16 @@ dependencies:
 name: indart_thumbnail_320_avif
 label: 'Product thumbnail image 320w avif'
 effects:
-  5a492650-7e00-4fd9-8abd-8a318ea75b87:
-    uuid: 5a492650-7e00-4fd9-8abd-8a318ea75b87
+  5d8451fa-a9b0-4f19-91f6-cad58529c12c:
+    uuid: 5d8451fa-a9b0-4f19-91f6-cad58529c12c
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 320
       height: 320
       crop_type: focal_point
-  e4c51dad-5d12-4b34-9e22-e7cc4fd157da:
-    uuid: e4c51dad-5d12-4b34-9e22-e7cc4fd157da
+  66835545-2a2d-40cc-ba98-172181e9cc85:
+    uuid: 66835545-2a2d-40cc-ba98-172181e9cc85
     id: image_convert_avif
     weight: 10
     data:

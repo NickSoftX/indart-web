@@ -1,0 +1,23 @@
+uuid: f1f7646d-c505-4717-a2f8-07c53c499cb2
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_hero_poster_desktop_1920_avif
+label: 'Hero poster desktop 1920w avif'
+effects:
+  24062f3b-8108-4958-b36c-b6687eeadeeb:
+    uuid: 24062f3b-8108-4958-b36c-b6687eeadeeb
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1920
+      height: 604
+      crop_type: focal_point
+  5872d618-6f4a-479b-9fd3-eaf9b1edc830:
+    uuid: 5872d618-6f4a-479b-9fd3-eaf9b1edc830
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

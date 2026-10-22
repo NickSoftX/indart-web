@@ -7,16 +7,16 @@ dependencies:
 name: indart_promo_card_600_webp
 label: 'Promo card image 600w webp'
 effects:
-  08bb80aa-9b60-46b8-9131-772ae2361378:
-    uuid: 08bb80aa-9b60-46b8-9131-772ae2361378
+  8b21476d-0594-47ce-83c1-3894ccfb4d3e:
+    uuid: 8b21476d-0594-47ce-83c1-3894ccfb4d3e
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 600
       height: 261
       crop_type: focal_point
-  1863865d-bdb0-4a11-9cfd-bcc489646644:
-    uuid: 1863865d-bdb0-4a11-9cfd-bcc489646644
+  b019459c-bc97-4d0d-a6ca-3eb4da321bd7:
+    uuid: b019459c-bc97-4d0d-a6ca-3eb4da321bd7
     id: image_convert
     weight: 10
     data:

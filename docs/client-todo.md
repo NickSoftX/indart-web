@@ -1,1 +1,5 @@
-- Real URLs for Instagram / Facebook / YouTube / TikTok.
+- Replace the demo social URLs with the real INDART accounts (Instagram / Facebook / YouTube / TikTok).
+- Catalog submenu intentionally auto-generates from category terms (scalable, not fixed Wix sample links).
+- Drawer intentionally uses slide-in animation (desktop from right, mobile from left).
+- Active navigation state intentionally uses INDART green highlight.
+- Homepage intentionally includes a visually-hidden H1 for accessibility and SEO parity.
