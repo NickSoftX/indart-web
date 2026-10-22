@@ -158,6 +158,10 @@ msgid "Produs:"
 msgstr "Товар:"
 
 msgctxt "indart"
+msgid "Galerie foto"
+msgstr "Фотогалерея"
+
+msgctxt "indart"
 msgid "Imagine mărită"
 msgstr "Увеличенное изображение"
 

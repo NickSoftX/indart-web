@@ -176,16 +176,91 @@
     const orderDialog = contextRoot.querySelector("#orderDlg");
     const lightboxDialog = contextRoot.querySelector("#lightbox");
     const lightboxImage = contextRoot.querySelector("#lightboxImg");
+    const lightboxFrame = lightboxDialog ? lightboxDialog.querySelector(".lightbox") : null;
+    const lightboxCounter = contextRoot.querySelector("#lightboxCounter");
+    const lightboxPrevButton = contextRoot.querySelector("[data-lightbox-prev]");
+    const lightboxNextButton = contextRoot.querySelector("[data-lightbox-next]");
     const orderProductLabel = contextRoot.querySelector("#orderProduct");
     const orderForm = orderDialog ? orderDialog.querySelector("form.webform-submission-form") : null;
     let opener = null;
+    let lightboxItems = [];
+    let lightboxIndex = 0;
+    let touchStartX = null;
 
-    const openDialog = (dialog, source) => {
+    const focusableSelector = [
+      "a[href]",
+      "button:not([disabled])",
+      "input:not([disabled])",
+      "select:not([disabled])",
+      "textarea:not([disabled])",
+      "[tabindex]:not([tabindex='-1'])",
+    ].join(",");
+
+    const trapFocus = (dialog, event) => {
+      if (event.key !== "Tab") {
+        return;
+      }
+      const focusable = Array.from(dialog.querySelectorAll(focusableSelector)).filter(
+        (element) => element instanceof HTMLElement && !element.hasAttribute("hidden")
+      );
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      }
+    };
+
+    const openDialog = (dialog, source, focusTarget = null) => {
       if (!dialog || typeof dialog.showModal !== "function") {
         return;
       }
       opener = source instanceof HTMLElement ? source : document.activeElement;
       dialog.showModal();
+      if (dialog === lightboxDialog && lightboxFrame) {
+        window.requestAnimationFrame(() => {
+          lightboxFrame.classList.add("is-open");
+        });
+      }
+      const target = focusTarget instanceof HTMLElement ? focusTarget : dialog;
+      target.focus({ preventScroll: true });
+    };
+
+    const updateLightboxImage = () => {
+      if (!lightboxImage || !lightboxItems.length) {
+        return;
+      }
+      const trigger = lightboxItems[lightboxIndex];
+      const imageSource = trigger.getAttribute("data-lightbox-src") || trigger.getAttribute("href") || "";
+      const imageInTrigger = trigger.querySelector("img");
+      lightboxImage.setAttribute("src", imageSource);
+      lightboxImage.setAttribute("alt", imageInTrigger ? imageInTrigger.getAttribute("alt") || "" : "");
+      if (lightboxCounter) {
+        lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+      }
+      const hideNav = lightboxItems.length < 2;
+      if (lightboxPrevButton) {
+        lightboxPrevButton.hidden = hideNav;
+      }
+      if (lightboxNextButton) {
+        lightboxNextButton.hidden = hideNav;
+      }
+    };
+
+    const moveLightbox = (delta) => {
+      if (!lightboxItems.length) {
+        return;
+      }
+      lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
+      updateLightboxImage();
     };
 
     [orderDialog, lightboxDialog].forEach((dialog) => {
@@ -194,8 +269,16 @@
       }
       dialog.addEventListener("close", () => {
         if (dialog === lightboxDialog && lightboxImage) {
+          if (lightboxFrame) {
+            lightboxFrame.classList.remove("is-open");
+          }
           lightboxImage.removeAttribute("src");
           lightboxImage.setAttribute("alt", "");
+          if (lightboxCounter) {
+            lightboxCounter.textContent = "";
+          }
+          lightboxItems = [];
+          lightboxIndex = 0;
         }
         if (opener instanceof HTMLElement) {
           opener.focus();
@@ -208,6 +291,9 @@
       });
       dialog.querySelectorAll("[data-close]").forEach((button) => {
         button.addEventListener("click", () => dialog.close());
+      });
+      dialog.addEventListener("keydown", (event) => {
+        trapFocus(dialog, event);
       });
     });
 
@@ -230,7 +316,7 @@
           setValue("language", document.documentElement.lang || "");
           setValue("page_url", window.location.href);
         }
-        openDialog(orderDialog, trigger);
+        openDialog(orderDialog, trigger, orderDialog ? orderDialog.querySelector(".dlg__close") : null);
       });
     });
 
@@ -240,13 +326,53 @@
         if (!lightboxDialog || !lightboxImage) {
           return;
         }
-        const imageSource = trigger.getAttribute("data-lightbox-src") || trigger.getAttribute("href") || "";
-        const imageInTrigger = trigger.querySelector("img");
-        lightboxImage.setAttribute("src", imageSource);
-        lightboxImage.setAttribute("alt", imageInTrigger ? imageInTrigger.getAttribute("alt") || "" : "");
-        openDialog(lightboxDialog, trigger);
+        const group = trigger.getAttribute("data-lightbox-group") || "";
+        if (group !== "") {
+          lightboxItems = Array.from(
+            contextRoot.querySelectorAll("[data-lightbox-group][data-lightbox], [data-lightbox-group][data-lightbox-src]")
+          ).filter((item) => item.getAttribute("data-lightbox-group") === group);
+        } else {
+          lightboxItems = [trigger];
+        }
+        lightboxIndex = Math.max(lightboxItems.indexOf(trigger), 0);
+        updateLightboxImage();
+        openDialog(lightboxDialog, trigger, lightboxDialog.querySelector(".dlg__close"));
       });
     });
+
+    if (lightboxPrevButton) {
+      lightboxPrevButton.addEventListener("click", () => moveLightbox(-1));
+    }
+    if (lightboxNextButton) {
+      lightboxNextButton.addEventListener("click", () => moveLightbox(1));
+    }
+
+    if (lightboxDialog) {
+      lightboxDialog.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          moveLightbox(1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          moveLightbox(-1);
+        }
+      });
+      lightboxDialog.addEventListener("touchstart", (event) => {
+        touchStartX = event.changedTouches[0] ? event.changedTouches[0].clientX : null;
+      }, { passive: true });
+      lightboxDialog.addEventListener("touchend", (event) => {
+        if (touchStartX === null) {
+          return;
+        }
+        const touchEndX = event.changedTouches[0] ? event.changedTouches[0].clientX : touchStartX;
+        const deltaX = touchEndX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(deltaX) < 40) {
+          return;
+        }
+        moveLightbox(deltaX < 0 ? 1 : -1);
+      }, { passive: true });
+    }
   };
 
   const initProjectsSlider = (root) => {

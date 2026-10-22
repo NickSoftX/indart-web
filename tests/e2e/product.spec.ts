@@ -85,6 +85,9 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await tabs.nth(1).click();
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#p-mat")).toBeVisible();
+  const fabricsButton = page.locator(".fabrics__btn");
+  await fabricsButton.hover();
+  await expect(fabricsButton).toHaveCSS("background-color", "rgb(176, 203, 31)");
   await tabs.nth(1).press("ArrowLeft");
   await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
   await tabs.nth(0).press("ArrowRight");
@@ -104,10 +107,40 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await expect(firstVariant).toBeFocused();
 
   const firstInteriorImage = page.locator(".p-interior [data-lightbox]").first();
+  await firstInteriorImage.hover();
+  await page.waitForTimeout(2300);
+  const interiorImageTransform = await firstInteriorImage.locator("img").first().evaluate((image) =>
+    window.getComputedStyle(image).transform
+  );
+  expect(interiorImageTransform).toMatch(/matrix\((1\.1|1\.09|1\.099)/);
+
+  const projectOverlayOpacity = await page.locator(".p-projects__item").first().evaluate((element) =>
+    window.getComputedStyle(element, "::after").opacity
+  );
+  expect(projectOverlayOpacity).toBe("1");
+
   await firstInteriorImage.click();
   const lightbox = page.locator("#lightbox");
   await expect(lightbox).toBeVisible();
-  await expect(lightbox.locator("#lightboxImg")).toHaveAttribute("src", /./);
+  const lightboxImage = lightbox.locator("#lightboxImg");
+  await expect(lightboxImage).toHaveAttribute("src", /./);
+  const firstLightboxSource = await lightboxImage.getAttribute("src");
+  const lightboxCounter = lightbox.locator("#lightboxCounter");
+  const counterText = (await lightboxCounter.textContent()) || "";
+  const totalInGroup = Number.parseInt(counterText.split("/")[1]?.trim() || "0", 10);
+  const lightboxNext = lightbox.locator("[data-lightbox-next]");
+  await lightboxNext.click();
+  await lightboxNext.click();
+  await lightboxNext.click();
+  if (totalInGroup === 3) {
+    await expect(lightboxImage).toHaveAttribute("src", firstLightboxSource || "");
+  } else if (totalInGroup > 0) {
+    const remaining = (totalInGroup - (3 % totalInGroup)) % totalInGroup;
+    for (let step = 0; step < remaining; step += 1) {
+      await lightboxNext.click();
+    }
+    await expect(lightboxImage).toHaveAttribute("src", firstLightboxSource || "");
+  }
   await page.keyboard.press("Escape");
   await expect(lightbox).not.toBeVisible();
 

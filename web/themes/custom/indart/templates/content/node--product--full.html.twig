@@ -92,7 +92,7 @@
                 {% if fabric.swatches is not empty %}
                   <div class="fabric__swatches">
                     {% for swatch in fabric.swatches %}
-                      {{ swatch }}
+                      <div class="media-zoom media-zoom--swatch">{{ swatch }}</div>
                     {% endfor %}
                   </div>
                 {% endif %}
@@ -114,7 +114,7 @@
   {% if product.interior is not empty %}
     <section class="p-interior" aria-label="{{ 'Interior photos'|t({}, {'context': 'indart'}) }}">
       {% for image in product.interior %}
-        <a href="{{ image.src }}" data-lightbox>
+        <a href="{{ image.src }}" data-lightbox data-lightbox-group="interior" class="media-zoom media-zoom--interior">
           {{ image.markup }}
         </a>
       {% endfor %}
@@ -232,7 +232,7 @@
     <section class="p-projects" aria-label="{{ 'Finished projects'|t({}, {'context': 'indart'}) }}">
       <div class="p-projects__track">
         {% for project in product.projects %}
-          <button class="p-projects__item" type="button" data-lightbox-src="{{ project.full }}">
+          <button class="p-projects__item media-zoom media-zoom--project" type="button" data-lightbox-src="{{ project.full }}" data-lightbox-group="projects">
             {{ project.thumb }}
           </button>
         {% endfor %}
@@ -260,12 +260,19 @@
       {% endif %}
     </div>
   </dialog>
-  <dialog class="dlg" id="lightbox" aria-label="{{ 'Imagine mărită'|t({}, {'context': 'indart'}) }}">
+  <dialog class="dlg dlg--lightbox" id="lightbox" role="dialog" aria-label="{{ 'Galerie foto'|t({}, {'context': 'indart'}) }}">
     <div class="lightbox">
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="{{ 'Previous image'|t({}, {'context': 'indart'}) }}">
+        <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
+      </button>
       <button class="dlg__close" type="button" data-close aria-label="{{ 'Închide'|t({}, {'context': 'indart'}) }}">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
       </button>
       <img id="lightboxImg" alt="">
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="{{ 'Next image'|t({}, {'context': 'indart'}) }}">
+        <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
+      </button>
+      <p id="lightboxCounter" class="visually-hidden" aria-live="polite"></p>
     </div>
   </dialog>
 
