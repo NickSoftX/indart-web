@@ -3,6 +3,7 @@
 .ftr-logo{left:4.17vw;top:44px;width:151px;height:38px}
 .ftr-logo svg{width:100%;height:100%}
 .ftr-contacts{left:4.375vw;top:104px;font-size:18px;line-height:36px}
+.ftr-contacts a,.ftr-contacts .addr{display:block}
 .ftr-contacts .addr{display:block;max-width:210px}
 .ftr-social{left:4.17vw;top:361px;display:flex;gap:17px}
 .ftr-social__link{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;line-height:0;transition:opacity 150ms ease}

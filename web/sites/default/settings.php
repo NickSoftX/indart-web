@@ -903,6 +903,20 @@ if (getenv('IS_DDEV_PROJECT') == 'true' && file_exists(__DIR__ . '/settings.ddev
   include __DIR__ . '/settings.ddev.php';
 }
 
+// Never expose stack traces outside local hosts (including ngrok/shared URLs).
+$forwardedHostHeader = (string) ($_SERVER['HTTP_X_FORWARDED_HOST'] ?? '');
+$forwardedHost = trim((string) explode(',', $forwardedHostHeader)[0]);
+$requestHost = trim((string) ($_SERVER['HTTP_HOST'] ?? ''));
+$effectiveHost = strtolower($forwardedHost !== '' ? $forwardedHost : $requestHost);
+$isLocalRequestHost = $effectiveHost === ''
+  || $effectiveHost === 'localhost'
+  || $effectiveHost === '127.0.0.1'
+  || $effectiveHost === '[::1]'
+  || str_ends_with($effectiveHost, '.ddev.site');
+if (!$isLocalRequestHost) {
+  $config['system.logging']['error_level'] = 'hide';
+}
+
 /**
  * Load local development override configuration, if available.
  *

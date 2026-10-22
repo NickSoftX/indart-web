@@ -1,7 +1,10 @@
 label: 'Главная страница'
 tags:
+  title: 'Мебель на заказ в Кишинёве | INDART'
   canonical_url: '[site:url]'
   shortlink: '[site:url]'
   description: 'Ваша мебель. Ваша мечта. Сделано нами.'
+  og_title: 'Мебель на заказ в Кишинёве | INDART'
   og_description: 'Ваша мебель. Ваша мечта. Сделано нами.'
+  twitter_cards_title: 'Мебель на заказ в Кишинёве | INDART'
   twitter_cards_description: 'Ваша мебель. Ваша мечта. Сделано нами.'

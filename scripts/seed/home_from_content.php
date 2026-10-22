@@ -31,6 +31,7 @@ final class IndartHomeFromContentSeeder {
   private array $content = [];
   private array $mediaIndex = [];
   private array $categoryLabelMap = [];
+  private array $nodeAliasUriMap = [];
   private array $ruTranslations = [];
 
   public function run(): void {
@@ -195,6 +196,17 @@ final class IndartHomeFromContentSeeder {
   }
 
   private function seedFooterMenus(): void {
+    $mobilaLaComandaUri = $this->resolveNodeUriByAlias('/mobila-la-comanda') ?? 'route:<nolink>';
+    $bucatariaLaComandaUri = $this->resolveNodeUriByAlias('/bucataria-la-comanda') ?? 'route:<nolink>';
+    $materialeUri = $this->resolveNodeUriByAlias('/materiale-pentru-tapiterie') ?? 'route:<nolink>';
+    $despreNoiUri = $this->resolveNodeUriByAlias('/despre-noi') ?? 'route:<nolink>';
+    $garantiaUri = $this->resolveNodeUriByAlias('/garantia') ?? 'route:<nolink>';
+    $plataUri = $this->resolveNodeUriByAlias('/plata') ?? 'route:<nolink>';
+    $livrareUri = $this->resolveNodeUriByAlias('/livrare') ?? 'route:<nolink>';
+    $arhitectiUri = $this->resolveNodeUriByAlias('/arhitecti-designeri') ?? 'route:<nolink>';
+    $b2bUri = $this->resolveNodeUriByAlias('/parteneriate-b2b') ?? 'route:<nolink>';
+    $termeniUri = $this->resolveNodeUriByAlias('/termeni-si-conditii') ?? 'route:<nolink>';
+
     $menu1 = [
       ['title' => 'Mobilă tapițată', 'ru_title' => $this->resolveCategoryRuLabel('Mobilier tapițat') ?? 'Мягкая мебель', 'uri' => $this->resolveCategoryUriByLabel('mobilier tapițat') ?? 'internal:/catalog/mobilier-tapitat'],
       ['title' => 'Dormitor', 'ru_title' => $this->resolveCategoryRuLabel('Dormitor') ?? 'Спальня', 'uri' => $this->resolveCategoryUriByLabel('dormitor') ?? 'internal:/catalog/dormitor'],
@@ -205,25 +217,25 @@ final class IndartHomeFromContentSeeder {
     ];
 
     $menu2 = [
-      ['title' => 'Mobilier la comandă', 'ru_title' => 'Мебель на заказ', 'uri' => 'internal:/mobila-la-comanda'],
-      ['title' => 'Bucătărie la comandă', 'ru_title' => 'Кухня на заказ', 'uri' => 'internal:/bucataria-la-comanda'],
+      ['title' => 'Mobilier la comandă', 'ru_title' => 'Мебель на заказ', 'uri' => $mobilaLaComandaUri],
+      ['title' => 'Bucătărie la comandă', 'ru_title' => 'Кухня на заказ', 'uri' => $bucatariaLaComandaUri],
       ['title' => 'Proiectare mobilier', 'ru_title' => 'Проектирование мебели', 'uri' => 'route:<nolink>'],
       ['title' => 'Portofoliu', 'ru_title' => 'Портфолио', 'uri' => 'internal:/portofoliu'],
-      ['title' => 'Materiale', 'ru_title' => 'Материалы', 'uri' => 'internal:/materiale'],
-      ['title' => 'Calculează costul', 'ru_title' => 'Рассчитать стоимость', 'uri' => 'internal:/mobila-la-comanda', 'options' => ['fragment' => 'calculeaza']],
+      ['title' => 'Materiale', 'ru_title' => 'Материалы', 'uri' => $materialeUri],
+      ['title' => 'Calculează costul', 'ru_title' => 'Рассчитать стоимость', 'uri' => $mobilaLaComandaUri, 'options' => ['fragment' => 'calculeaza']],
     ];
 
     $menu3 = [
-      ['title' => 'Despre noi', 'ru_title' => 'О нас', 'uri' => 'internal:/despre-noi'],
+      ['title' => 'Despre noi', 'ru_title' => 'О нас', 'uri' => $despreNoiUri],
       ['title' => 'Blog', 'ru_title' => 'Блог', 'uri' => 'route:<nolink>'],
-      ['title' => 'Garanție', 'ru_title' => 'Гарантия', 'uri' => 'internal:/garantie'],
-      ['title' => 'Plată', 'ru_title' => 'Оплата', 'uri' => 'internal:/plata'],
-      ['title' => 'Livrare', 'ru_title' => 'Доставка', 'uri' => 'internal:/livrare'],
+      ['title' => 'Garanție', 'ru_title' => 'Гарантия', 'uri' => $garantiaUri],
+      ['title' => 'Plată', 'ru_title' => 'Оплата', 'uri' => $plataUri],
+      ['title' => 'Livrare', 'ru_title' => 'Доставка', 'uri' => $livrareUri],
       ['title' => 'Montare', 'ru_title' => 'Монтаж', 'uri' => 'route:<nolink>'],
-      ['title' => 'Arhitecți & Designeri', 'ru_title' => 'Архитекторы и дизайнеры', 'uri' => 'internal:/arhitecti-designeri'],
-      ['title' => 'B2B', 'ru_title' => 'B2B', 'uri' => 'internal:/parteneriate-b2b'],
-      ['title' => 'Termeni și Condiții', 'ru_title' => 'Условия и положения', 'uri' => 'internal:/termeni-si-conditii'],
-      ['title' => 'Sitemap', 'ru_title' => 'Карта сайта', 'uri' => 'internal:/sitemap'],
+      ['title' => 'Arhitecți & Designeri', 'ru_title' => 'Архитекторы и дизайнеры', 'uri' => $arhitectiUri],
+      ['title' => 'B2B', 'ru_title' => 'B2B', 'uri' => $b2bUri],
+      ['title' => 'Termeni și Condiții', 'ru_title' => 'Условия и положения', 'uri' => $termeniUri],
+      ['title' => 'Sitemap', 'ru_title' => 'Карта сайта', 'uri' => 'route:<nolink>'],
       ['title' => 'Contacte', 'ru_title' => 'Контакты', 'uri' => 'internal:/contacte'],
     ];
 
@@ -667,6 +679,15 @@ final class IndartHomeFromContentSeeder {
       ];
     }
 
+    $naturalCaseTitles = [
+      'DORMITOR' => 'Dormitor',
+      'MOBILIER TAPIȚAT' => 'Mobilier tapițat',
+      'DULAPURI' => 'Dulapuri',
+      'MOBILIER LIVING' => 'Mobilier living',
+      'HOME OFFICE' => 'Home office',
+      'MOBILIER COMERCIAL' => 'Mobilier comercial',
+    ];
+
     $termIds = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->getQuery()
       ->condition('vid', 'category')
       ->condition('status', 1)
@@ -684,8 +705,12 @@ final class IndartHomeFromContentSeeder {
         continue;
       }
       $pair = $pairs[$delta] ?? ['title' => '', 'subtitle' => ''];
+      $title = trim((string) ($pair['title'] ?? ''));
+      if ($title !== '' && isset($naturalCaseTitles[$title])) {
+        $title = $naturalCaseTitles[$title];
+      }
       if ($pair['title'] !== '') {
-        $term->setName($pair['title']);
+        $term->setName($title);
       }
       if ($pair['subtitle'] !== '' && $term->hasField('field_card_subtitle')) {
         $term->set('field_card_subtitle', $pair['subtitle']);
@@ -706,7 +731,7 @@ final class IndartHomeFromContentSeeder {
 
       $ru = $term->hasTranslation('ru') ? $term->getTranslation('ru') : $term->addTranslation('ru', []);
       if ($pair['title'] !== '') {
-        $ru->setName($pair['title']);
+        $ru->setName($title);
       }
       if ($pair['subtitle'] !== '' && $ru->hasField('field_card_subtitle')) {
         $ru->set('field_card_subtitle', $pair['subtitle']);
@@ -1558,6 +1583,32 @@ final class IndartHomeFromContentSeeder {
     return NULL;
   }
 
+  private function resolveNodeUriByAlias(string $alias): ?string {
+    $normalized = '/' . ltrim(trim($alias), '/');
+    if ($normalized === '/') {
+      return NULL;
+    }
+    if (array_key_exists($normalized, $this->nodeAliasUriMap)) {
+      return $this->nodeAliasUriMap[$normalized];
+    }
+
+    $systemPath = (string) \Drupal::service('path_alias.manager')->getPathByAlias($normalized, 'ro');
+    if (!preg_match('#^/node/(\d+)$#', $systemPath, $matches)) {
+      $this->nodeAliasUriMap[$normalized] = NULL;
+      return NULL;
+    }
+
+    $nodeId = (int) $matches[1];
+    if ($nodeId <= 0) {
+      $this->nodeAliasUriMap[$normalized] = NULL;
+      return NULL;
+    }
+
+    $node = \Drupal::entityTypeManager()->getStorage('node')->load($nodeId);
+    $this->nodeAliasUriMap[$normalized] = $node ? 'entity:node/' . $nodeId : NULL;
+    return $this->nodeAliasUriMap[$normalized];
+  }
+
   private function mapHrefToUri(string $href, string $label = ''): string {
     $href = trim($href);
     $normalizedLabel = mb_strtolower(trim($label));
@@ -1568,19 +1619,19 @@ final class IndartHomeFromContentSeeder {
     $labelMap = [
       'principala' => 'route:<front>',
       'catalog' => 'internal:/catalog',
-      'mobila la comanda' => 'internal:/mobila-la-comanda',
-      'mobilier la comandă' => 'internal:/mobila-la-comanda',
-      'bucătărie la comandă' => 'internal:/bucataria-la-comanda',
+      'mobila la comanda' => $this->resolveNodeUriByAlias('/mobila-la-comanda') ?? 'internal:/mobila-la-comanda',
+      'mobilier la comandă' => $this->resolveNodeUriByAlias('/mobila-la-comanda') ?? 'internal:/mobila-la-comanda',
+      'bucătărie la comandă' => $this->resolveNodeUriByAlias('/bucataria-la-comanda') ?? 'internal:/bucataria-la-comanda',
       'faq' => 'internal:/faq',
       'contacte' => 'internal:/contacte',
-      'despre noi' => 'internal:/despre-noi',
-      'plată' => 'internal:/plata',
-      'livrare' => 'internal:/livrare',
-      'garanție' => 'internal:/garantie',
-      'termeni și condiții' => 'internal:/termeni-si-conditii',
-      'sitemap' => 'internal:/sitemap',
-      'b2b' => 'internal:/parteneriate-b2b',
-      'arhitecți & designeri' => 'internal:/arhitecti-designeri',
+      'despre noi' => $this->resolveNodeUriByAlias('/despre-noi') ?? 'internal:/despre-noi',
+      'plată' => $this->resolveNodeUriByAlias('/plata') ?? 'internal:/plata',
+      'livrare' => $this->resolveNodeUriByAlias('/livrare') ?? 'internal:/livrare',
+      'garanție' => $this->resolveNodeUriByAlias('/garantia') ?? 'internal:/garantia',
+      'termeni și condiții' => $this->resolveNodeUriByAlias('/termeni-si-conditii') ?? 'internal:/termeni-si-conditii',
+      'sitemap' => 'route:<nolink>',
+      'b2b' => $this->resolveNodeUriByAlias('/parteneriate-b2b') ?? 'internal:/parteneriate-b2b',
+      'arhitecți & designeri' => $this->resolveNodeUriByAlias('/arhitecti-designeri') ?? 'internal:/arhitecti-designeri',
       'mobilă tapițată' => 'internal:/catalog/mobilier-tapitat',
       'dormitor' => 'internal:/catalog/dormitor',
       'livingul' => 'internal:/catalog/mobilier-living',
@@ -1607,7 +1658,7 @@ final class IndartHomeFromContentSeeder {
         '/blank-16' => '/despre-noi',
         '/blank-19' => '/plata',
         '/blank-19-1' => '/livrare',
-        '/blank-19-1-2' => '/garantie',
+        '/blank-19-1-2' => '/garantia',
         '/blank-21' => '/termeni-si-conditii',
       ];
       $path = $legacyMap[$path] ?? $path;
@@ -1631,7 +1682,7 @@ final class IndartHomeFromContentSeeder {
         '/blank-16' => '/despre-noi',
         '/blank-19' => '/plata',
         '/blank-19-1' => '/livrare',
-        '/blank-19-1-2' => '/garantie',
+        '/blank-19-1-2' => '/garantia',
         '/blank-21' => '/termeni-si-conditii',
       ];
       $path = $legacyMap[$path] ?? $path;

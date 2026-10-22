@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\ContentEntityInterface;
+use Drupal\Core\Language\LanguageInterface;
+use Drupal\image\Entity\ImageStyle;
 
 /**
  * Rebuilds translation TODO rows used by the translation_todo admin view.
@@ -83,4 +85,66 @@ function indart_site_page_attachments(array &$attachments): void {
   if (str_starts_with($routeName, 'mercury_editor.')) {
     $attachments['#attached']['library'][] = 'indart_site/mercury_admin';
   }
+}
+
+/**
+ * Implements hook_metatags_alter().
+ */
+function indart_site_metatags_alter(array &$metatags, array $context = []): void {
+  if (!\Drupal::service('path.matcher')->isFrontPage()) {
+    return;
+  }
+
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  $titles = [
+    'ro' => 'Mobilă la comandă în Chișinău | INDART',
+    'ru' => 'Мебель на заказ в Кишинёве | INDART',
+  ];
+  $title = $titles[$langcode] ?? $titles['ro'];
+  $metatags['title'] = $title;
+  $metatags['og_title'] = $title;
+  $metatags['twitter_cards_title'] = $title;
+
+  $ogImage = indart_site_front_og_image_url();
+  if ($ogImage === '') {
+    return;
+  }
+  $metatags['og_image'] = $ogImage;
+  $metatags['twitter_cards_image'] = $ogImage;
+}
+
+/**
+ * Resolve OG image URL for homepage metadata.
+ */
+function indart_site_front_og_image_url(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('media');
+  $mediaItems = $storage->loadByProperties([
+    'bundle' => 'image',
+    'name' => 'Seed - hero-poster-source.jpg',
+    'status' => 1,
+  ]);
+  if (!$mediaItems) {
+    return '';
+  }
+
+  $media = reset($mediaItems);
+  if (!$media || !$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
+    return '';
+  }
+  $file = $media->get('field_media_image')->entity;
+  if (!$file) {
+    return '';
+  }
+
+  $style = ImageStyle::load('indart_hero_og_1200x630');
+  if (!$style) {
+    return \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+  }
+
+  $styleUrl = $style->buildUrl($file->getFileUri());
+  if (preg_match('#^https?://#i', $styleUrl)) {
+    return $styleUrl;
+  }
+  $request = \Drupal::requestStack()->getCurrentRequest();
+  return $request ? $request->getSchemeAndHttpHost() . $styleUrl : $styleUrl;
 }

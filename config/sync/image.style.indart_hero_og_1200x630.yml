@@ -1,0 +1,17 @@
+uuid: e7950ba0-c7df-4df8-958f-e0df5035f7a4
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_hero_og_1200x630
+label: 'Hero OG image 1200x630'
+effects:
+  66db6e53-a4cb-44d3-86d7-4f2f07ec4af0:
+    uuid: 66db6e53-a4cb-44d3-86d7-4f2f07ec4af0
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1200
+      height: 630
+      crop_type: focal_point

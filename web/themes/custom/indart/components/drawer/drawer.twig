@@ -58,8 +58,8 @@
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
   </button>
   <div class="drawer__phones">
-    {% for phone in phones %}
-      <a href="tel:{{ phone|replace({' ': '', '-': ''}) }}">{{ phone }}</a>{% if not loop.last %}<br>{% endif %}
+    {% for phone in phone_links|default([]) %}
+      <a href="tel:{{ phone.href }}">{{ phone.label }}</a>{% if not loop.last %}<br>{% endif %}
     {% endfor %}
   </div>
   {% if social_links is not empty %}
