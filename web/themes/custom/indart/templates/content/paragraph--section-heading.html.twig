@@ -1,6 +1,6 @@
 <div{{ attributes }}>
   {{ include('indart:section-heading', {
-    title: indart_section_heading_title,
-    intro: indart_section_heading_intro
+    title: indart_section_heading_title|default(''),
+    intro: indart_section_heading_intro|default('')
   }) }}
 </div>

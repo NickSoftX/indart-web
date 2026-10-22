@@ -12,17 +12,19 @@ use Drupal\node\Entity\Node;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\paragraphs\Entity\ParagraphsType;
 use Drupal\path_alias\Entity\PathAlias;
+use Drupal\redirect\Entity\Redirect;
 
 /**
  * Builds homepage content from Mercury components.
  */
 final class IndartMercuryHomepageSeeder {
 
+  private const HOME_NODE_UUID = '9a37ae57-6301-452b-af59-4f8d4f1a4e4a';
+
   public function run(): void {
     $this->ensureParagraphSchema();
     $this->ensureNodeSchema();
     $this->seedHomepageNode();
-    $this->setFrontPage();
   }
 
   private function ensureParagraphSchema(): void {
@@ -255,21 +257,38 @@ final class IndartMercuryHomepageSeeder {
     }
 
     $storage = \Drupal::entityTypeManager()->getStorage("node");
-    $existing = $storage->loadByProperties([
-      "type" => "page",
-      "title" => "INDART Home",
-      "langcode" => "ro",
+    $existingByUuid = $storage->loadByProperties([
+      "uuid" => self::HOME_NODE_UUID,
     ]);
-    $node = $existing ? reset($existing) : NULL;
+    $node = $existingByUuid ? reset($existingByUuid) : NULL;
+    if (!$node) {
+      $existingByTitle = $storage->loadByProperties([
+        "type" => "page",
+        "title" => "INDART Home",
+        "langcode" => "ro",
+      ]);
+      if ($existingByTitle) {
+        usort($existingByTitle, static fn($a, $b): int => (int) $a->id() <=> (int) $b->id());
+        $node = reset($existingByTitle);
+      }
+    }
     if (!$node) {
       $node = Node::create([
         "type" => "page",
         "langcode" => "ro",
+        "uuid" => self::HOME_NODE_UUID,
         "title" => "INDART Home",
         "status" => 1,
       ]);
     }
+    $this->deduplicateHomepageNodes((int) $node->id());
     $node->set("field_components", $components);
+    if ($node->hasField("path")) {
+      $node->set("path", [
+        "alias" => "",
+        "pathauto" => 0,
+      ]);
+    }
     if ($node->hasField("field_needs_translation")) {
       $node->set("field_needs_translation", 1);
     }
@@ -282,10 +301,21 @@ final class IndartMercuryHomepageSeeder {
     if ($ru->hasField("field_needs_translation")) {
       $ru->set("field_needs_translation", 1);
     }
+    if ($ru->hasField("path")) {
+      $ru->set("path", [
+        "alias" => "",
+        "pathauto" => 0,
+      ]);
+    }
     $ru->save();
 
-    $this->upsertAlias("/node/" . $node->id(), "/home", "ro");
-    $this->upsertAlias("/node/" . $node->id(), "/home", "ru");
+    $this->cleanupHomepageAliases((int) $node->id());
+    $this->cleanupLegacyHomepageRedirects();
+    $this->upsertHomepageRedirect("home", "/", "ro");
+    $this->upsertHomepageRedirect("home", "/", "ru");
+    $this->upsertHomepageRedirect("indart-home-0", "/", "ro");
+    $this->upsertHomepageRedirect("indart-home-0", "/", "ru");
+    $this->setFrontPage((int) $node->id());
   }
 
   private function buildHeroParagraph(object $block): Paragraph {
@@ -512,8 +542,11 @@ final class IndartMercuryHomepageSeeder {
     return $items ? reset($items) : NULL;
   }
 
-  private function setFrontPage(): void {
-    \Drupal::configFactory()->getEditable("system.site")->set("page.front", "/home")->save();
+  private function setFrontPage(int $nodeId): void {
+    if ($nodeId <= 0) {
+      return;
+    }
+    \Drupal::configFactory()->getEditable("system.site")->set("page.front", "/node/{$nodeId}")->save();
   }
 
   private function upsertAlias(string $path, string $alias, string $langcode): void {
@@ -530,6 +563,92 @@ final class IndartMercuryHomepageSeeder {
       "alias" => $alias,
       "langcode" => $langcode,
     ])->save();
+  }
+
+  private function cleanupHomepageAliases(int $homeNodeId): void {
+    if ($homeNodeId <= 0) {
+      return;
+    }
+    $storage = \Drupal::entityTypeManager()->getStorage("path_alias");
+    $aliases = [
+      "/home",
+    ];
+    foreach ($aliases as $alias) {
+      $items = $storage->loadByProperties([
+        "alias" => $alias,
+      ]);
+      foreach ($items as $item) {
+        $item->delete();
+      }
+    }
+    $indartAliasIds = $storage->getQuery()
+      ->condition("alias", "/indart-home", "STARTS_WITH")
+      ->accessCheck(FALSE)
+      ->execute();
+    foreach ($storage->loadMultiple($indartAliasIds) as $item) {
+      $item->delete();
+    }
+    $nodeAliases = $storage->loadByProperties([
+      "path" => "/node/" . $homeNodeId,
+    ]);
+    foreach ($nodeAliases as $item) {
+      $item->delete();
+    }
+  }
+
+  private function deduplicateHomepageNodes(int $keepNid): void {
+    if ($keepNid <= 0) {
+      return;
+    }
+    $storage = \Drupal::entityTypeManager()->getStorage("node");
+    $ids = $storage->getQuery()
+      ->condition("type", "page")
+      ->condition("title", "INDART Home")
+      ->accessCheck(FALSE)
+      ->execute();
+    foreach ($storage->loadMultiple($ids) as $node) {
+      if ((int) $node->id() === $keepNid) {
+        continue;
+      }
+      $node->delete();
+    }
+  }
+
+  private function upsertHomepageRedirect(string $sourcePath, string $targetPath, string $langcode): void {
+    $sourcePath = trim($sourcePath, "/");
+    if ($sourcePath === "") {
+      return;
+    }
+    $targetPath = "/" . ltrim($targetPath, "/");
+    $langcode = trim($langcode);
+    if ($langcode === "") {
+      $langcode = "ro";
+    }
+    $storage = \Drupal::entityTypeManager()->getStorage("redirect");
+    $existing = $storage->loadByProperties([
+      "redirect_source.path" => $sourcePath,
+      "language" => $langcode,
+    ]);
+    /** @var \Drupal\redirect\RedirectInterface $redirect */
+    $redirect = $existing ? reset($existing) : Redirect::create();
+    $redirect->setSource($sourcePath);
+    $redirect->setRedirect($targetPath, []);
+    $redirect->setStatusCode(301);
+    $language = \Drupal::languageManager()->getLanguage($langcode) ?? \Drupal::languageManager()->getLanguage("ro");
+    $redirect->setLanguage($language);
+    $redirect->save();
+  }
+
+  private function cleanupLegacyHomepageRedirects(): void {
+    $storage = \Drupal::entityTypeManager()->getStorage("redirect");
+    foreach (["ru/home", "ru/indart-home-0"] as $sourcePath) {
+      $items = $storage->loadByProperties([
+        "redirect_source.path" => $sourcePath,
+      ]);
+      foreach ($items as $item) {
+        $item->delete();
+      }
+    }
   }
 
   private function ensureParagraphType(string $id, string $label, string $description): void {

@@ -1,6 +1,10 @@
 <div{{ attributes }}>
-  {{ include('indart:hero-slider', {
-    poster: indart_hero_video_poster,
-    video_sources: indart_hero_video_sources
-  }) }}
+  {% set hero_poster = indart_hero_video_poster|default('') %}
+  {% set hero_video_sources = indart_hero_video_sources|default({'desktop': '', 'tablet': '', 'mobile': ''}) %}
+  {% if hero_poster is not empty or hero_video_sources.desktop|default('') is not empty or hero_video_sources.tablet|default('') is not empty or hero_video_sources.mobile|default('') is not empty %}
+    {{ include('indart:hero-slider', {
+      poster: hero_poster,
+      video_sources: hero_video_sources
+    }) }}
+  {% endif %}
 </div>

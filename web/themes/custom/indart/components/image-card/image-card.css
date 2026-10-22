@@ -1,10 +1,18 @@
 .card{position:relative;display:block;overflow:hidden;background:var(--c-surface)}
-.card img{width:100%;height:100%;object-fit:cover}
+.card:focus{outline:none}
+.card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.card img{width:100%;height:100%;object-fit:cover;opacity:1}
 .card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:47.6%;background:var(--card-grad);pointer-events:none}
-.card__text{position:absolute;left:0;right:0;z-index:1;text-align:center;opacity:0;transition:opacity var(--hover-dur) ease-in-out}
-.card:hover .card__text,.card:focus-visible .card__text{opacity:1}
+.card__text{position:absolute;left:0;right:0;z-index:1;text-align:center;opacity:1}
 .card__title{color:var(--c-white);line-height:1.3}
 .card__sub{line-height:1.3}
+
+@media (hover:hover) and (min-width:1001px){
+  .card img{transition:opacity 100ms linear}
+  .card__text{opacity:0;transition:none}
+  .card:hover img,.card:focus-visible img{opacity:.5}
+  .card:hover .card__text,.card:focus-visible .card__text{opacity:1}
+}
 
 .promo{background:var(--c-surface);padding:calc(3.333vw - 29px) 1.25vw;display:grid;grid-template-columns:1fr 1fr;column-gap:1.04vw}
 .promo .card{height:calc(62px + 16.67vw)}
@@ -18,6 +26,10 @@
 .cat-grid .card__text{top:calc(11.25vw - 3px);padding:0 3.06vw 0 4.06vw}
 .cat-grid .card__title{font-size:2.1vw}
 .cat-grid .card__sub{margin-top:2px;font-size:16px;color:var(--c-nav)}
+
+@media (min-width:1001px){
+  html[lang="ru"] .cat-grid .card__text{top:calc(11.25vw - 14px)}
+}
 
 @media (min-width:1001px) and (max-width:1040px){
   .cat-grid .card{height:18vw}

@@ -1,0 +1,83 @@
+# DRAFT RU translations — to be reviewed by the client
+menu_main:
+  Principala: Главная
+  Catalog: Каталог
+  Mobilier tapițat: Мягкая мебель
+  Mobila pentru dormitor: Мебель для спальни
+  Patul Venezia: Кровать Venezia
+  Pat Z: Кровать Z
+  Mobila la comanda: Мебель на заказ
+  FAQ: Вопросы и ответы
+  Contacte: Контакты
+usp:
+  - 20 лет опыта
+  - Собственное производство
+  - Свобода в дизайне
+  - Гарантия и сервис
+promo:
+  - title: МЕБЕЛЬ ПОД ЗАКАЗ
+    kicker: НА ЗАКАЗ
+    subtitle: КУХНИ, ШКАФЫ, БИЗНЕС-ИНТЕРЬЕРЫ
+  - title: МЯГКАЯ МЕБЕЛЬ
+    kicker: НА ЗАКАЗ
+    subtitle: ДИВАНЫ, УГЛОВЫЕ ДИВАНЫ, МЕБЕЛЬ HORECA
+catalog_heading:
+  title: Каталог
+  intro: Приглашаем ознакомиться с нашим ассортиментом по категориям.
+category_card_subtitles:
+  Dormitor: КРОВАТИ, МАТРАСЫ, ГАРНИТУРЫ, ШКАФЫ
+  Mobilier tapițat: РАСКЛАДНЫЕ И МОДУЛЬНЫЕ ДИВАНЫ, ЛАУНЖ
+  Dulapuri: ШКАФЫ-КУПЕ, ГАРДЕРОБНЫЕ
+  Mobilier living: КОМОДЫ И ТВ-ЗОНЫ
+  Home office: СТОЛЫ, БИБЛИОТЕКИ, СИСТЕМЫ ХРАНЕНИЯ
+  Mobilier comercial: ОФИСНАЯ МЕБЕЛЬ
+why_us:
+  title: Почему выбирают нас
+  intro: Мебель — сложная и важная покупка, рассчитанная на долгие годы, поэтому при выборе компании в первую очередь стоит ориентироваться на качество и надёжность, а не на низкие цены.<br>Заказывая мебель в компании «INDART», вы получаете целый ряд преимуществ.
+  items:
+    - Большой опыт<br>и стабильность
+    - Высокое<br>качество
+    - Экологичные<br>материалы
+    - Нам доверяют
+    - Заказать<br>легко
+    - Доставка<br>по всей стране
+hidden_hero:
+  h1: Ваша мебель. Ваша мечта. Сделано нами.
+  subtitle: INDART создаёт мебель на заказ в Кишинёве, превращая ваше пространство в личный шедевр.
+  cta_1: Рассчитать стоимость
+  cta_2: Смотреть портфолио
+footer:
+  Catalog:
+    title: Каталог
+    Mobilă tapițată: Мягкая мебель
+    Dormitor: Спальня
+    Livingul: Гостиная
+    Bucataria: Кухня
+    Mobilier comercial: Коммерческая мебель
+    Dulapuri: Шкафы
+  Servicii:
+    title: Услуги
+    Mobilier la comandă: Мебель на заказ
+    Bucătărie la comandă: Кухни на заказ
+    Proiectare mobilier: Проектирование мебели
+    Portofoliu: Портфолио
+    Materiale: Материалы
+    Calculează costul: Рассчитать стоимость
+  Compania:
+    title: Компания
+    Despre noi: О нас
+    Blog: Блог
+    Garanție: Гарантия
+    Plată: Оплата
+    Livrare: Доставка
+    Montare: Монтаж
+    "Arhitecți & Designeri": Архитекторам и дизайнерам
+    B2B: B2B
+    "Termeni și Condiții": Условия использования
+    Sitemap: Карта сайта
+    Contacte: Контакты
+  address: г. Кишинёв, ул. Мирон Костин, 7
+  copyright: © 2004–2026 INDART. ВСЕ ПРАВА ЗАЩИЩЕНЫ.
+ui:
+  Deschide meniul: Открыть меню
+  Închide meniul: Закрыть меню

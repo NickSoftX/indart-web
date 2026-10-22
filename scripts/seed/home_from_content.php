@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Drupal\block_content\Entity\BlockContent;
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Entity\Entity\EntityFormDisplay;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\file\Entity\File;
@@ -12,6 +13,7 @@ use Drupal\media\Entity\Media;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\responsive_image\Entity\ResponsiveImageStyle;
+use Symfony\Component\Yaml\Yaml;
 
 /**
  * Seed homepage structures from capture/pages/home/content.json.
@@ -20,6 +22,7 @@ final class IndartHomeFromContentSeeder {
 
   private const CONTENT_PATH = DRUPAL_ROOT . '/../capture/pages/home/content.json';
   private const MEDIA_INDEX_PATH = DRUPAL_ROOT . '/../capture/media.json';
+  private const RU_TRANSLATIONS_PATH = DRUPAL_ROOT . '/../capture/translations/home.ru.yml';
   private const HERO_MEDIA_ROOT = DRUPAL_ROOT . '/../capture/media/hero';
   private const VISIBLE_STATES = ['visible', 'reveal-on-scroll', 'hover-only'];
   private const RESPONSIVE_BREAKPOINT_ID = 'responsive_image.viewport_sizing';
@@ -28,6 +31,7 @@ final class IndartHomeFromContentSeeder {
   private array $content = [];
   private array $mediaIndex = [];
   private array $categoryLabelMap = [];
+  private array $ruTranslations = [];
 
   public function run(): void {
     if (!is_file(self::CONTENT_PATH)) {
@@ -44,6 +48,7 @@ final class IndartHomeFromContentSeeder {
     $this->content = $raw;
     $this->mediaIndex = $this->loadMediaIndex();
     $this->seedHeroMediaAssets();
+    $this->seedCategoryCards();
 
     $this->seedMainMenu();
     $this->seedFooterMenus();
@@ -53,7 +58,10 @@ final class IndartHomeFromContentSeeder {
     $this->seedPromoBlocks();
     $this->seedCatalogHeadingBlock();
     $this->seedWhyUsBlock();
-    $this->seedCategoryCards();
+    $this->ruTranslations = $this->loadRuTranslations();
+    if ($this->ruTranslations !== []) {
+      $this->applyRuTranslations();
+    }
   }
 
   private function seedMainMenu(): void {
@@ -113,8 +121,10 @@ final class IndartHomeFromContentSeeder {
     $catalogParentPlugin = 'menu_link_content:' . $catalogParent->uuid();
     $categories = $this->loadHomeCategories();
     $categoryParents = [];
+    $categoryKeysByTermId = [];
     foreach ($categories as $weight => $term) {
       $categoryTitle = $term->label();
+      $categoryKeysByTermId[(int) $term->id()] = mb_strtolower(trim((string) $categoryTitle));
       $categoryUri = 'entity:taxonomy_term/' . $term->id();
       $link = MenuLinkContent::create([
         'title' => $categoryTitle,
@@ -139,8 +149,20 @@ final class IndartHomeFromContentSeeder {
       $ru->save();
     }
 
+    $featuredProductsByCategory = [
+      'dormitor' => ['Pat Z'],
+      'mobilier tapițat' => ['Venezia'],
+      'mobilier tapitat' => ['Venezia'],
+    ];
+
     foreach ($categoryParents as $termId => $parentLink) {
+      $categoryKey = $categoryKeysByTermId[(int) $termId] ?? '';
+      $allowedProducts = $featuredProductsByCategory[$categoryKey] ?? [];
+      if ($allowedProducts === []) {
+        continue;
+      }
       $products = $this->loadProductsByCategory((int) $termId);
+      $products = array_values(array_filter($products, static fn($product): bool => in_array((string) $product->label(), $allowedProducts, TRUE)));
       if ($products === []) {
         continue;
       }
@@ -708,6 +730,401 @@ final class IndartHomeFromContentSeeder {
     }
   }
 
+  private function loadRuTranslations(): array {
+    if (!is_file(self::RU_TRANSLATIONS_PATH)) {
+      return [];
+    }
+    try {
+      $parsed = Yaml::parseFile(self::RU_TRANSLATIONS_PATH);
+      return is_array($parsed) ? $parsed : [];
+    }
+    catch (\Throwable) {
+      return [];
+    }
+  }
+
+  private function applyRuTranslations(): void {
+    $this->applyRuCategoryTranslations();
+    $this->applyRuMenuTranslations();
+    $this->applyRuFooterMenuTitles();
+    $this->applyRuFooterLinkTranslations();
+    $this->applyRuHomepageBlockTranslations();
+    $this->applyRuSiteSettings();
+    $this->markHomepageEntitiesTranslationDone();
+    Cache::invalidateTags(['rendered', 'locale']);
+  }
+
+  private function applyRuMenuTranslations(): void {
+    $menuMap = is_array($this->ruTranslations['menu_main'] ?? NULL) ? $this->ruTranslations['menu_main'] : [];
+    if ($menuMap === []) {
+      return;
+    }
+    $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+    $links = $storage->loadByProperties(['menu_name' => 'main', 'langcode' => 'ro']);
+    foreach ($links as $link) {
+      $title = trim((string) $link->label());
+      if ($title === '') {
+        continue;
+      }
+      $ruTitle = trim((string) ($menuMap[$title] ?? ''));
+      if ($ruTitle === '') {
+        $uri = (string) ($link->get('link')->first()?->uri ?? '');
+        if (str_starts_with($uri, 'entity:taxonomy_term/')) {
+          $termId = (int) str_replace('entity:taxonomy_term/', '', $uri);
+          $term = $termId > 0 ? \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($termId) : NULL;
+          $ruTitle = $term && $term->hasTranslation('ru') ? (string) $term->getTranslation('ru')->label() : '';
+        }
+      }
+      if ($ruTitle === '') {
+        continue;
+      }
+      $ru = $link->hasTranslation('ru') ? $link->getTranslation('ru') : $link->addTranslation('ru', []);
+      $ru->set('title', $ruTitle);
+      $ru->save();
+    }
+  }
+
+  private function applyRuFooterMenuTitles(): void {
+    $footerMap = is_array($this->ruTranslations['footer'] ?? NULL) ? $this->ruTranslations['footer'] : [];
+    foreach (['indart_footer_1' => 'Catalog', 'indart_footer_2' => 'Servicii', 'indart_footer_3' => 'Compania'] as $menuName => $sourceLabel) {
+      $translated = trim((string) ($footerMap[$sourceLabel]['title'] ?? ''));
+      if ($translated !== '') {
+        $this->updateMenuLabel($menuName, $sourceLabel, $translated);
+      }
+    }
+  }
+
+  private function applyRuFooterLinkTranslations(): void {
+    $footer = is_array($this->ruTranslations['footer'] ?? NULL) ? $this->ruTranslations['footer'] : [];
+    if ($footer === []) {
+      return;
+    }
+    $menus = [
+      'indart_footer_1' => 'Catalog',
+      'indart_footer_2' => 'Servicii',
+      'indart_footer_3' => 'Compania',
+    ];
+    $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+    foreach ($menus as $menuName => $key) {
+      $labels = is_array($footer[$key] ?? NULL) ? $footer[$key] : [];
+      if ($labels === []) {
+        continue;
+      }
+      $links = $storage->loadByProperties(['menu_name' => $menuName, 'langcode' => 'ro']);
+      foreach ($links as $link) {
+        $roTitle = trim((string) $link->label());
+        if ($roTitle === '' || !isset($labels[$roTitle])) {
+          continue;
+        }
+        $ruTitle = trim((string) $labels[$roTitle]);
+        if ($ruTitle === '') {
+          continue;
+        }
+        $ru = $link->hasTranslation('ru') ? $link->getTranslation('ru') : $link->addTranslation('ru', []);
+        $ru->set('title', $ruTitle);
+        $ru->save();
+      }
+    }
+  }
+
+  private function applyRuHomepageBlockTranslations(): void {
+    $this->applyRuUspTranslations();
+    $this->applyRuPromoTranslations();
+    $this->applyRuCatalogHeadingTranslation();
+    $this->applyRuWhyUsTranslations();
+    $this->applyRuHeroHiddenCopy();
+  }
+
+  private function applyRuUspTranslations(): void {
+    $uspItems = is_array($this->ruTranslations['usp'] ?? NULL) ? $this->ruTranslations['usp'] : [];
+    if ($uspItems === []) {
+      return;
+    }
+    $block = $this->loadOrCreateBlock('icon_grid', 'Homepage USP row');
+    $items = $block->get('field_icon_items')->referencedEntities();
+    foreach ($items as $index => $item) {
+      $ruTitle = trim((string) ($uspItems[$index] ?? ''));
+      if ($ruTitle === '') {
+        continue;
+      }
+      $ru = $item->hasTranslation('ru') ? $item->getTranslation('ru') : $item->addTranslation('ru', []);
+      $ru->set('field_icon_title', $ruTitle);
+      $ru->set('field_icon_text', '');
+      $ru->save();
+    }
+    $ruBlock = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
+    $ruBlock->set('field_icon_heading', '');
+    $ruBlock->set('field_icon_intro', '');
+    $ruBlock->save();
+  }
+
+  private function applyRuPromoTranslations(): void {
+    $promo = is_array($this->ruTranslations['promo'] ?? NULL) ? $this->ruTranslations['promo'] : [];
+    if ($promo === []) {
+      return;
+    }
+    $definitions = [
+      ['info' => 'Homepage promo left', 'index' => 0],
+      ['info' => 'Homepage promo right', 'index' => 1],
+    ];
+    foreach ($definitions as $definition) {
+      $index = (int) $definition['index'];
+      $translation = is_array($promo[$index] ?? NULL) ? $promo[$index] : [];
+      if ($translation === []) {
+        continue;
+      }
+      $block = $this->loadOrCreateBlock('cta_banner', (string) $definition['info']);
+      $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
+      $title = trim((string) ($translation['title'] ?? ''));
+      $kicker = trim((string) ($translation['kicker'] ?? ''));
+      $subtitle = trim((string) ($translation['subtitle'] ?? ''));
+      if ($title !== '') {
+        $link = $ru->get('field_link')->first();
+        $ru->set('field_link', [
+          'uri' => $link?->uri ?? 'internal:/',
+          'title' => $title,
+        ]);
+      }
+      $text = $kicker;
+      if ($subtitle !== '') {
+        $text = $text === '' ? $subtitle : ($text . '<br>' . $subtitle);
+      }
+      $ru->set('field_text', ['value' => $text, 'format' => 'basic_html']);
+      $ru->save();
+    }
+  }
+
+  private function applyRuCatalogHeadingTranslation(): void {
+    $heading = is_array($this->ruTranslations['catalog_heading'] ?? NULL) ? $this->ruTranslations['catalog_heading'] : [];
+    if ($heading === []) {
+      return;
+    }
+    $block = $this->loadOrCreateBlock('cta_banner', 'Homepage catalog heading');
+    $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
+    $title = trim((string) ($heading['title'] ?? ''));
+    $intro = trim((string) ($heading['intro'] ?? ''));
+    if ($title !== '') {
+      $link = $ru->get('field_link')->first();
+      $ru->set('field_link', [
+        'uri' => $link?->uri ?? 'internal:/',
+        'title' => $title,
+      ]);
+    }
+    $ru->set('field_text', ['value' => $intro, 'format' => 'basic_html']);
+    $ru->save();
+  }
+
+  private function applyRuWhyUsTranslations(): void {
+    $why = is_array($this->ruTranslations['why_us'] ?? NULL) ? $this->ruTranslations['why_us'] : [];
+    if ($why === []) {
+      return;
+    }
+    $block = $this->loadOrCreateBlock('icon_grid', 'Homepage why us');
+    $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
+    $ru->set('field_icon_heading', (string) ($why['title'] ?? ''));
+    $ru->set('field_icon_intro', [
+      'value' => (string) ($why['intro'] ?? ''),
+      'format' => 'basic_html',
+    ]);
+    $ru->save();
+
+    $items = is_array($why['items'] ?? NULL) ? $why['items'] : [];
+    $paragraphs = $block->get('field_icon_items')->referencedEntities();
+    foreach ($paragraphs as $index => $item) {
+      $line = trim((string) ($items[$index] ?? ''));
+      if ($line === '') {
+        continue;
+      }
+      $segments = array_values(array_filter(array_map('trim', preg_split('/<br\\s*\\/?\\s*>/i', $line) ?: []), static fn(string $part): bool => $part !== ''));
+      $title = $segments[0] ?? $line;
+      $text = $segments[1] ?? '';
+      $ruItem = $item->hasTranslation('ru') ? $item->getTranslation('ru') : $item->addTranslation('ru', []);
+      $ruItem->set('field_icon_title', $title);
+      $ruItem->set('field_icon_text', $text);
+      $ruItem->save();
+    }
+  }
+
+  private function applyRuHeroHiddenCopy(): void {
+    $hiddenHero = is_array($this->ruTranslations['hidden_hero'] ?? NULL) ? $this->ruTranslations['hidden_hero'] : [];
+    if ($hiddenHero === []) {
+      return;
+    }
+    $block = $this->loadOrCreateBlock('hero_slider', 'Homepage hero slider');
+    $slides = $block->get('field_slides')->referencedEntities();
+    if ($slides === []) {
+      return;
+    }
+    $first = reset($slides);
+    if (!$first) {
+      return;
+    }
+    $ruSlide = $first->hasTranslation('ru') ? $first->getTranslation('ru') : $first->addTranslation('ru', []);
+    $ruSlide->set('field_slide_title', (string) ($hiddenHero['h1'] ?? $ruSlide->get('field_slide_title')->value));
+    $ruSlide->set('field_slide_text', (string) ($hiddenHero['subtitle'] ?? $ruSlide->get('field_slide_text')->value));
+    $link = $ruSlide->get('field_slide_link')->first();
+    $ruSlide->set('field_slide_link', [
+      'uri' => $link?->uri ?? 'internal:/',
+      'title' => (string) ($hiddenHero['cta_1'] ?? $link?->title ?? ''),
+    ]);
+    $ruSlide->save();
+    if (!empty($hiddenHero['cta_2']) && isset($slides[1])) {
+      $second = $slides[1];
+      $ruSecond = $second->hasTranslation('ru') ? $second->getTranslation('ru') : $second->addTranslation('ru', []);
+      $linkSecond = $ruSecond->get('field_slide_link')->first();
+      $ruSecond->set('field_slide_link', [
+        'uri' => $linkSecond?->uri ?? 'internal:/',
+        'title' => (string) $hiddenHero['cta_2'],
+      ]);
+      $ruSecond->save();
+    }
+  }
+
+  private function applyRuCategoryTranslations(): void {
+    $subtitles = is_array($this->ruTranslations['category_card_subtitles'] ?? NULL) ? $this->ruTranslations['category_card_subtitles'] : [];
+    if ($subtitles === []) {
+      return;
+    }
+    $ruNames = [
+      'Dormitor' => 'Спальня',
+      'Mobilier tapițat' => 'Мягкая мебель',
+      'Dulapuri' => 'Шкафы',
+      'Mobilier living' => 'Гостиная',
+      'Home office' => 'Домашний офис',
+      'Mobilier comercial' => 'Коммерческая мебель',
+    ];
+    $subtitleLookup = [];
+    foreach ($subtitles as $roLabel => $subtitle) {
+      $subtitleLookup[mb_strtolower(trim((string) $roLabel))] = (string) $subtitle;
+    }
+    $nameLookup = [];
+    foreach ($ruNames as $roLabel => $ruLabel) {
+      $nameLookup[mb_strtolower(trim((string) $roLabel))] = (string) $ruLabel;
+    }
+
+    $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+    $termIds = $storage->getQuery()
+      ->condition('vid', 'category')
+      ->condition('status', 1)
+      ->condition('field_show_on_home.value', 1)
+      ->accessCheck(FALSE)
+      ->execute();
+    foreach ($storage->loadMultiple($termIds) as $term) {
+      $roName = (string) $term->label();
+      $normalized = mb_strtolower(trim($roName));
+      $subtitle = trim((string) ($subtitleLookup[$normalized] ?? ''));
+      $ruName = trim((string) ($nameLookup[$normalized] ?? ''));
+      $ru = $term->hasTranslation('ru') ? $term->getTranslation('ru') : $term->addTranslation('ru', []);
+      if ($ruName !== '') {
+        $ru->setName($ruName);
+      }
+      if ($subtitle !== '' && $ru->hasField('field_card_subtitle')) {
+        $ru->set('field_card_subtitle', $subtitle);
+      }
+      if ($ru->hasField('field_needs_translation')) {
+        $ru->set('field_needs_translation', 0);
+      }
+      $ru->save();
+      if ($term->hasField('field_needs_translation')) {
+        $term->set('field_needs_translation', 0);
+        $term->save();
+      }
+    }
+  }
+
+  private function applyRuSiteSettings(): void {
+    $footer = is_array($this->ruTranslations['footer'] ?? NULL) ? $this->ruTranslations['footer'] : [];
+    if ($footer === []) {
+      return;
+    }
+    $address = trim((string) ($footer['address'] ?? ''));
+    $copyright = trim((string) ($footer['copyright'] ?? ''));
+    $overrideStorage = \Drupal::service('language.config_factory_override')->getStorage('ru');
+    $config = $overrideStorage->read('indart_site.settings') ?: [];
+    if ($address !== '') {
+      $config['main_address'] = $address;
+      $config['contact_address'] = $address;
+    }
+    if ($copyright !== '') {
+      $config['copyright'] = $copyright;
+    }
+    $overrideStorage->write('indart_site.settings', $config);
+  }
+
+  private function applyRuInterfaceStrings(): void {
+    $ui = is_array($this->ruTranslations['ui'] ?? NULL) ? $this->ruTranslations['ui'] : [];
+    if ($ui === []) {
+      return;
+    }
+    $storage = \Drupal::service('locale.storage');
+    foreach ($ui as $sourceString => $targetString) {
+      $source = $storage->findString(['source' => (string) $sourceString, 'context' => '']);
+      if (!$source) {
+        $source = $storage->createString([
+          'source' => (string) $sourceString,
+          'context' => '',
+          'version' => 'none',
+        ]);
+        $source->save();
+      }
+      $translation = $storage->findTranslation([
+        'lid' => $source->getId(),
+        'language' => 'ru',
+      ]);
+      if (!$translation) {
+        $translation = $storage->createTranslation([
+          'lid' => $source->getId(),
+          'language' => 'ru',
+        ]);
+      }
+      $translation->setString((string) $targetString);
+      $translation->setCustomized(1);
+      $translation->save();
+    }
+  }
+
+  private function markHomepageEntitiesTranslationDone(): void {
+    $homepageNodes = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties([
+      'type' => 'page',
+      'title' => 'INDART Home',
+      'langcode' => 'ro',
+    ]);
+    $homepage = $homepageNodes ? reset($homepageNodes) : NULL;
+    if ($homepage && $homepage->hasField('field_needs_translation')) {
+      $homepage->set('field_needs_translation', 0);
+      $homepage->save();
+      if ($homepage->hasTranslation('ru')) {
+        $ruNode = $homepage->getTranslation('ru');
+        if ($ruNode->hasField('field_needs_translation')) {
+          $ruNode->set('field_needs_translation', 0);
+          $ruNode->save();
+        }
+      }
+    }
+
+    foreach ([
+      ['icon_grid', 'Homepage USP row'],
+      ['cta_banner', 'Homepage promo left'],
+      ['cta_banner', 'Homepage promo right'],
+      ['cta_banner', 'Homepage catalog heading'],
+      ['icon_grid', 'Homepage why us'],
+      ['hero_slider', 'Homepage hero slider'],
+    ] as [$bundle, $info]) {
+      $block = $this->loadOrCreateBlock((string) $bundle, (string) $info);
+      if ($block->hasField('field_needs_translation')) {
+        $block->set('field_needs_translation', 0);
+      }
+      $block->save();
+      if ($block->hasTranslation('ru')) {
+        $ru = $block->getTranslation('ru');
+        if ($ru->hasField('field_needs_translation')) {
+          $ru->set('field_needs_translation', 0);
+        }
+        $ru->save();
+      }
+    }
+  }
+
   /**
    * @return array<int, \Drupal\taxonomy\TermInterface>
    */
@@ -1057,13 +1474,17 @@ final class IndartHomeFromContentSeeder {
 
     $ruLabel = trim((string) $ruLabel);
     if ($ruLabel !== '') {
-      $translation = \Drupal::configFactory()->getEditable("language.config.ru.system.menu.$menuName");
-      $translation->set('label', $ruLabel);
+      $overrideStorage = \Drupal::service('language.config_factory_override')->getStorage('ru');
+      $overrideName = "system.menu.$menuName";
+      $translation = $overrideStorage->read($overrideName) ?: [];
+      $translation['label'] = $ruLabel;
       $description = trim((string) $menu->get('description'));
       if ($description !== '') {
-        $translation->set('description', $description);
+        $translation['description'] = $description;
       }
-      $translation->save();
+      $overrideStorage->write($overrideName, $translation);
+      // Clean up legacy incorrect config objects if they exist.
+      \Drupal::service('config.storage')->delete("language.config.ru.system.menu.$menuName");
     }
   }
 
@@ -1142,7 +1563,7 @@ final class IndartHomeFromContentSeeder {
       return $categoryUri;
     }
     $labelMap = [
-      'principala' => 'internal:/',
+      'principala' => 'route:<front>',
       'catalog' => 'internal:/catalog',
       'mobila la comanda' => 'internal:/mobila-la-comanda',
       'mobilier la comandă' => 'internal:/mobila-la-comanda',

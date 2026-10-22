@@ -1,5 +1,5 @@
 <div{{ attributes }}>
   {{ include('indart:image-card-pair', {
-    cards: indart_image_card_pair_cards
+    cards: indart_image_card_pair_cards|default([])
   }) }}
 </div>

@@ -1,5 +1,5 @@
 <div{{ attributes }}>
   {{ include('indart:views-block', {
-    content: indart_views_block_content
+    content: indart_views_block_content|default([])
   }) }}
 </div>

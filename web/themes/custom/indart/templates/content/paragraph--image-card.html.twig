@@ -1,9 +1,9 @@
 <div{{ attributes }}>
   {{ include('indart:image-card', {
-    image: indart_image_card_image,
-    title: indart_image_card_title,
-    subtitle: indart_image_card_subtitle,
-    cta_label: indart_image_card_label,
-    cta_url: indart_image_card_url
+    image: indart_image_card_image|default(''),
+    title: indart_image_card_title|default(''),
+    subtitle: indart_image_card_subtitle|default(''),
+    cta_label: indart_image_card_label|default(''),
+    cta_url: indart_image_card_url|default('')
   }) }}
 </div>

@@ -38,7 +38,10 @@ function indart_preprocess_page(array &$variables): void {
   $variables["indart_main_menu_links"] = _indart_menu_links("main", 3, FALSE);
   $variables["indart_main_menu_tree"] = _indart_menu_tree_links("main", 3);
   $variables["indart_language_switcher_links"] = _indart_language_switcher_links();
-  $variables["indart_current_language_code"] = strtoupper(\Drupal::languageManager()->getCurrentLanguage()->getId());
+  $contentLangcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  $variables["indart_current_language_code"] = strtoupper($contentLangcode);
+  $variables["indart_ui_open_menu_label"] = $contentLangcode === "ru" ? "Открыть меню" : "Deschide meniul";
+  $variables["indart_ui_close_menu_label"] = $contentLangcode === "ru" ? "Закрыть меню" : "Închide meniul";
   $variables["indart_footer_menu_1"] = _indart_build_menu("indart_footer_1", 2);
   $variables["indart_footer_menu_2"] = _indart_build_menu("indart_footer_2", 2);
   $variables["indart_footer_menu_3"] = _indart_build_menu("indart_footer_3", 2);
@@ -441,8 +444,10 @@ function _indart_collect_menu_links(array $tree, bool $includeChildren = FALSE):
  */
 function _indart_load_menu_tree(string $menuName, int $depth = 2): array {
   $menuTree = \Drupal::menuTree();
+  $activeTrail = \Drupal::service("menu.active_trail")->getActiveTrailIds($menuName);
   $parameters = (new MenuTreeParameters())
     ->setMaxDepth($depth)
+    ->setActiveTrail($activeTrail)
     ->onlyEnabledLinks();
   $tree = $menuTree->load($menuName, $parameters);
   if ($tree === []) {
@@ -537,18 +542,77 @@ function _indart_collect_menu_tree_links(array $tree): array {
     if (!isset($element->link) || !method_exists($element->link, "getUrlObject")) {
       continue;
     }
+    $urlObject = $element->link->getUrlObject();
     $children = [];
     if (!empty($element->subtree) && is_array($element->subtree)) {
       $children = _indart_collect_menu_tree_links($element->subtree);
     }
+    $hasActiveChild = FALSE;
+    foreach ($children as $child) {
+      if (!empty($child["active"])) {
+        $hasActiveChild = TRUE;
+        break;
+      }
+    }
+    $isActive = _indart_menu_link_is_active($element, $urlObject) || $hasActiveChild;
     $items[] = [
       "title" => (string) $element->link->getTitle(),
-      "url" => $element->link->getUrlObject()->toString(),
-      "active" => (bool) ($element->inActiveTrail ?? FALSE),
+      "url" => $urlObject->toString(),
+      "active" => $isActive,
       "children" => $children,
     ];
   }
   return $items;
+}
+
+/**
+ * Evaluate menu-link active state for custom Twig menu rendering.
+ */
+function _indart_menu_link_is_active(object $element, Url $urlObject): bool {
+  if (!empty($element->inActiveTrail)) {
+    return TRUE;
+  }
+  if (!$urlObject->isRouted() || $urlObject->getRouteName() === "<nolink>") {
+    return FALSE;
+  }
+
+  $linkPath = trim((string) preg_replace('/[?#].*$/', "", $urlObject->toString()));
+  if ($linkPath === "") {
+    return FALSE;
+  }
+
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  $aliasManager = \Drupal::service("path_alias.manager");
+  $currentPath = \Drupal::service("path.current")->getPath();
+  $currentAlias = (string) $aliasManager->getAliasByPath($currentPath, $langcode);
+
+  $normalizedCurrent = _indart_normalize_path($currentAlias);
+  $normalizedLink = _indart_normalize_path($linkPath);
+
+  if ($normalizedCurrent === $normalizedLink) {
+    return TRUE;
+  }
+
+  if ($normalizedLink === "/") {
+    return FALSE;
+  }
+
+  return str_starts_with($normalizedCurrent . "/", $normalizedLink . "/");
+}
+
+/**
+ * Normalize a URL path for deterministic prefix comparisons.
+ */
+function _indart_normalize_path(string $path): string {
+  $path = trim($path);
+  if ($path === "") {
+    return "/";
+  }
+  if ($path[0] !== "/") {
+    $path = "/" . $path;
+  }
+  $normalized = rtrim($path, "/");
+  return $normalized === "" ? "/" : $normalized;
 }
 
 /**
@@ -566,6 +630,7 @@ function _indart_language_switcher_links(): array {
 
   $current = $languageManager->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   $routeMatch = \Drupal::routeMatch();
+  $isFrontPage = \Drupal::service("path.matcher")->isFrontPage();
   $routeEntity = $routeMatch->getParameter("node");
   if (!$routeEntity instanceof NodeInterface) {
     $routeEntity = $routeMatch->getParameter("taxonomy_term");
@@ -579,7 +644,10 @@ function _indart_language_switcher_links(): array {
   $items = [];
   foreach ($languages as $langcode => $language) {
     $url = "/";
-    if ($routeEntityHasCanonicalUrl && $routeEntity->hasTranslation($langcode)) {
+    if ($isFrontPage) {
+      $url = $langcode === $default ? "/" : "/" . $langcode;
+    }
+    elseif ($routeEntityHasCanonicalUrl && $routeEntity->hasTranslation($langcode)) {
       $entity = $routeEntity->getTranslation($langcode);
       $url = $entity->toUrl()->toString();
     }
@@ -684,15 +752,19 @@ function _indart_messenger_links(array $raw): array {
  */
 function _indart_menu_label(string $menuName): string {
   $languageManager = \Drupal::languageManager();
-  $langcode = $languageManager->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
-  if ($langcode !== "") {
-    $translated = trim((string) $languageManager->getLanguageConfigOverride($langcode, "system.menu.$menuName")->get("label"));
+  $configFactory = \Drupal::configFactory();
+  $contentLanguage = $languageManager->getCurrentLanguage(LanguageInterface::TYPE_CONTENT);
+  if ($contentLanguage) {
+    // Use core language config override resolution instead of reading
+    // language.config.* collections directly.
+    $languageManager->setConfigOverrideLanguage($contentLanguage);
+    $translated = trim((string) $configFactory->get("system.menu.$menuName")->get("label"));
+    $languageManager->setConfigOverrideLanguage(NULL);
     if ($translated !== "") {
       return $translated;
     }
   }
-  $menu = \Drupal::entityTypeManager()->getStorage("menu")->load($menuName);
-  return $menu ? trim((string) $menu->label()) : "";
+  return trim((string) $configFactory->get("system.menu.$menuName")->get("label"));
 }
 
 /**

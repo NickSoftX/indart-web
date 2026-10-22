@@ -1,8 +1,8 @@
 <div{{ attributes }}>
   {{ include('indart:icon-grid', {
-    variant: indart_icon_grid_variant,
-    heading: indart_icon_grid_heading,
-    intro: indart_icon_grid_intro,
-    items: indart_icon_grid_items
+    variant: indart_icon_grid_variant|default('usp_row'),
+    heading: indart_icon_grid_heading|default(''),
+    intro: indart_icon_grid_intro|default(''),
+    items: indart_icon_grid_items|default([])
   }) }}
 </div>

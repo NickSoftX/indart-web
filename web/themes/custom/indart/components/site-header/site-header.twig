@@ -68,7 +68,7 @@
         </div>
       </div>
     {% endif %}
-    <button class="burger" type="button" aria-controls="drawer" aria-expanded="false" id="burger" aria-label="{{ 'Deschide meniul'|t }}">
+    <button class="burger" type="button" aria-controls="drawer" aria-expanded="false" id="burger" aria-label="{{ indart_ui_open_menu_label|default('Deschide meniul') }}">
       <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M180 138.25V151H20v-12.75h160zM180 49v12.75H20V49h160zM180 93.625v12.75H20v-12.75h160z"/></svg>
     </button>
   </div>
@@ -77,6 +77,8 @@
 <div class="drawer-backdrop" id="drawerBackdrop"></div>
 {{ include('indart:drawer', {
   main_menu_tree: main_menu_tree,
-  phones: phones,
-  social_links: social_links
+  phones: phones|slice(0, 2),
+  social_links: social_links,
+  open_menu_label: indart_ui_open_menu_label|default('Deschide meniul'),
+  close_menu_label: indart_ui_close_menu_label|default('Închide meniul')
 }) }}

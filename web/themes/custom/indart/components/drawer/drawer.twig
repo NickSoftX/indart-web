@@ -11,21 +11,23 @@
 {% endmacro %}
 
 {% import _self as icons %}
+{% set drawer_open_label = open_menu_label|default('Deschide meniul') %}
+{% set drawer_close_label = close_menu_label|default('Închide meniul') %}
 
-{% macro render_drawer(items, level) %}
+{% macro render_drawer(items, level, open_label) %}
   <ul>
     {% for item in items %}
       <li{% if item.children %} class="has-sub"{% endif %}>
         <div class="row">
           <a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
           {% if item.children %}
-            <button class="drawer__toggle" type="button" aria-expanded="false" aria-label="{{ 'Deschide'|t }} {{ item.title }}">
+            <button class="drawer__toggle" type="button" aria-expanded="false" aria-label="{{ open_label }}: {{ item.title }}">
               <svg viewBox="0 0 9.283 4.898" aria-hidden="true"><path d="M4.641 4.898a.5.5 0 0 1-.343-.136L.158.864A.5.5 0 0 1 .842.136L4.64 3.712 8.44.136a.5.5 0 0 1 .686.729L4.984 4.762a.5.5 0 0 1-.343.136"/></svg>
             </button>
           {% endif %}
         </div>
         {% if item.children %}
-          <div class="drawer__sub">{{ _self.render_drawer(item.children, level + 1) }}</div>
+          <div class="drawer__sub">{{ _self.render_drawer(item.children, level + 1, open_label) }}</div>
         {% endif %}
       </li>
     {% endfor %}
@@ -35,12 +37,12 @@
 {% import _self as drawer %}
 
 <aside class="drawer" id="drawer" aria-hidden="true" inert>
-  <button class="drawer__close" type="button" id="drawerClose" aria-label="{{ 'Închide meniul'|t }}">
+  <button class="drawer__close" type="button" id="drawerClose" aria-label="{{ drawer_close_label }}">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
   </button>
   {% if main_menu_tree %}
     <nav class="drawer__nav" aria-label="{{ 'Meniu'|t }}">
-      {{ drawer.render_drawer(main_menu_tree, 1) }}
+      {{ drawer.render_drawer(main_menu_tree, 1, drawer_open_label) }}
     </nav>
   {% endif %}
   <div class="drawer__phones">
