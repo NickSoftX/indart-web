@@ -1,18 +1,24 @@
-<article class="indart-image-card indart-image-card--{{ size|default('grid') }}" data-component="image-card">
-  <a class="indart-image-card__link" href="{{ cta_url|default('#') }}">
-    {% if image %}
-      <div class="indart-image-card__media">{{ image|raw }}</div>
+{% if cta_url %}
+  <a class="card" href="{{ cta_url }}" data-component="image-card">
+{% else %}
+  <div class="card" data-component="image-card">
+{% endif %}
+  {% if image %}
+    {{ image|raw }}
+  {% endif %}
+  <div class="card__text">
+    {% if title %}
+      <h5 class="card__title">{{ title }}</h5>
     {% endif %}
-    <div class="indart-image-card__content">
-      {% if subtitle %}
-        <p class="indart-image-card__subtitle">{{ subtitle }}</p>
-      {% endif %}
-      {% if title %}
-        <h3 class="indart-image-card__title">{{ title }}</h3>
-      {% endif %}
-      {% if cta_label %}
-        <span class="indart-image-card__cta">{{ cta_label }}</span>
-      {% endif %}
-    </div>
+    {% if subtitle %}
+      <p class="card__kicker">{{ subtitle }}</p>
+    {% endif %}
+    {% if cta_label %}
+      <p class="card__sub">{{ cta_label }}</p>
+    {% endif %}
+  </div>
+{% if cta_url %}
   </a>
-</article>
+{% else %}
+  </div>
+{% endif %}

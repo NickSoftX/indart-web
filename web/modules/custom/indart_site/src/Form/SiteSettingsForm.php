@@ -92,6 +92,11 @@ final class SiteSettingsForm extends ConfigFormBase {
       "#title" => $this->t("YouTube URL"),
       "#default_value" => $config->get("social.youtube") ?? "",
     ];
+    $form["social"]["social_tiktok"] = [
+      "#type" => "url",
+      "#title" => $this->t("TikTok URL"),
+      "#default_value" => $config->get("social.tiktok") ?? "",
+    ];
 
     $form["messenger"] = [
       "#type" => "details",
@@ -137,6 +142,7 @@ final class SiteSettingsForm extends ConfigFormBase {
       ->set("social.facebook", (string) $form_state->getValue("social_facebook"))
       ->set("social.instagram", (string) $form_state->getValue("social_instagram"))
       ->set("social.youtube", (string) $form_state->getValue("social_youtube"))
+      ->set("social.tiktok", (string) $form_state->getValue("social_tiktok"))
       ->set("messenger.viber", (string) $form_state->getValue("messenger_viber"))
       ->set("messenger.whatsapp", (string) $form_state->getValue("messenger_whatsapp"))
       ->set("messenger.telegram", (string) $form_state->getValue("messenger_telegram"))

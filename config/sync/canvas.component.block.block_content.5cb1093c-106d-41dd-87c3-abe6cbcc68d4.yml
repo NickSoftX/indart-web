@@ -1,0 +1,25 @@
+uuid: 98a5d406-a3aa-4ee6-adce-57a4a5f2e444
+langcode: ro
+status: false
+dependencies:
+  content:
+    - 'block_content:icon_grid:5cb1093c-106d-41dd-87c3-abe6cbcc68d4'
+  module:
+    - block_content
+active_version: be32c426839e1de8
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'block_content:5cb1093c-106d-41dd-87c3-abe6cbcc68d4'
+        label: 'Homepage why us'
+        label_display: '0'
+        provider: block_content
+        view_mode: full
+    fallback_metadata:
+      slot_definitions: null
+label: 'Homepage why us'
+id: block.block_content.5cb1093c-106d-41dd-87c3-abe6cbcc68d4
+provider: block_content
+source: block
+source_local_id: 'block_content:5cb1093c-106d-41dd-87c3-abe6cbcc68d4'

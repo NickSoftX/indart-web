@@ -1,0 +1,50 @@
+uuid: 2da8b62f-512f-4280-9e3a-7b89e55e3558
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.icon_item.field_icon_media
+    - field.field.paragraph.icon_item.field_icon_text
+    - field.field.paragraph.icon_item.field_icon_title
+    - field.field.paragraph.icon_item.field_show_icon
+    - paragraphs.paragraphs_type.icon_item
+  module:
+    - media_library
+id: paragraph.icon_item.default
+targetEntityType: paragraph
+bundle: icon_item
+mode: default
+content:
+  field_icon_media:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_icon_text:
+    type: string_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_icon_title:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_show_icon:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

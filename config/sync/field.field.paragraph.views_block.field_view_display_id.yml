@@ -1,0 +1,19 @@
+uuid: 72c98428-a362-42cd-846c-2f9b5622e37f
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_view_display_id
+    - paragraphs.paragraphs_type.views_block
+id: paragraph.views_block.field_view_display_id
+field_name: field_view_display_id
+entity_type: paragraph
+bundle: views_block
+label: 'View display ID'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

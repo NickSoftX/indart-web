@@ -1,37 +1,72 @@
-<footer class="indart-footer" data-component="site-footer">
-  <div class="indart-footer__grid">
-    <section class="indart-footer__col">
-      {{ footer_menu_1 }}
-    </section>
-    <section class="indart-footer__col">
-      {{ footer_menu_2 }}
-    </section>
-    <section class="indart-footer__col">
-      {{ footer_menu_3 }}
-    </section>
-    <section class="indart-footer__col indart-footer__contacts">
-      {% if contact_phone %}
-        <a href="tel:{{ contact_phone|replace({' ': '', '-': ''}) }}">{{ contact_phone }}</a>
-      {% endif %}
-      {% if contact_email %}
-        <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
-      {% endif %}
-      {% if contact_address and map_url %}
-        <a href="{{ map_url }}" target="_blank" rel="noopener">{{ contact_address }}</a>
-      {% elseif contact_address %}
-        <span>{{ contact_address }}</span>
-      {% endif %}
-      {% if legal_data %}
-        <div class="indart-footer__legal">{{ legal_data }}</div>
-      {% endif %}
-      {% if social_links is not empty %}
-        <div class="indart-footer__social">
-          {% for item in social_links %}
-            <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.label }}</a>
-          {% endfor %}
-        </div>
-      {% endif %}
-    </section>
+{% macro social_icon(key) %}
+  {% if key == 'instagram' %}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.75 2h8.5A5.76 5.76 0 0 1 22 7.75v8.5A5.76 5.76 0 0 1 16.25 22h-8.5A5.76 5.76 0 0 1 2 16.25v-8.5A5.76 5.76 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95zm8.97 1.35a1.08 1.08 0 1 1 0 2.16 1.08 1.08 0 0 1 0-2.16zM12 6.8A5.2 5.2 0 1 1 6.8 12 5.2 5.2 0 0 1 12 6.8zm0 1.8A3.4 3.4 0 1 0 15.4 12 3.4 3.4 0 0 0 12 8.6z"/></svg>
+  {% elseif key == 'facebook' %}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.58 22v-8.67h2.91l.44-3.38h-3.35V7.78c0-.98.27-1.65 1.67-1.65h1.78V3.1c-.31-.04-1.36-.1-2.58-.1-2.55 0-4.29 1.56-4.29 4.42v2.53H8.25v3.38h2.91V22z"/></svg>
+  {% elseif key == 'youtube' %}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23 12s0-3.26-.42-4.84a3.05 3.05 0 0 0-2.15-2.16C18.84 4.58 12 4.58 12 4.58s-6.84 0-8.43.42A3.05 3.05 0 0 0 1.42 7.16 18.6 18.6 0 0 0 1 12c0 1.63.06 3.26.42 4.84a3.05 3.05 0 0 0 2.15 2.16c1.59.42 8.43.42 8.43.42s6.84 0 8.43-.42a3.05 3.05 0 0 0 2.15-2.16c.42-1.58.42-4.84.42-4.84zm-13.76 3.84V8.16L15.7 12z"/></svg>
+  {% elseif key == 'tiktok' %}
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.8 3c.38 1.9 1.5 3.22 3.2 3.74v2.76a7.58 7.58 0 0 1-3.2-1.06v6.24a5.68 5.68 0 1 1-5.69-5.68c.25 0 .49.02.73.05v2.81a2.9 2.9 0 1 0 2.16 2.81V3z"/></svg>
+  {% endif %}
+{% endmacro %}
+
+{% import _self as icons %}
+
+<footer class="site-footer" data-component="site-footer">
+  <a class="ftr-logo" href="{{ path('<front>') }}" aria-label="INDART">
+    <svg viewBox="0 0 76734 16983" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#fff">
+      <path d="M60883 7376h1493c392 0 668-50 827-152 160-101 239-271 239-509 0-237-75-401-225-494-152-93-452-139-903-139l-1431-1zm-11320 4124 2867-7260h3252l2603 7066V4240h5035c576 0 1037 30 1384 91 344 60 615 154 808 283 248 159 437 375 567 645 15 30 28 62 41 93V4240h7357v1841h-2401v5419h-2563V6081h-2242c1 37 2 75 2 113 0 429-96 806-290 1131-194 326-461 561-802 705 292 134 498 300 616 497 117 198 186 548 207 1049 3 55 6 133 9 230 41 950 157 1476 350 1581v113h-2849c-87-155-134-451-143-893-7-259-17-458-33-598-27-267-108-453-244-560-134-109-362-163-680-163h-1531v2214h-5303l-220-713h-2814l-237 713zm3588-2504h1641l-796-2553zM41714 4230h4240c1372 0 2417 310 3136 930 718 620 1078 1525 1078 2712q0 1777.5-1074 2703c-716 616-1762 925-3140 925h-4240zm2564 1801v3540h1274c664 0 1141-139 1428-415 288-277 432-729 432-1357 0-625-145-1076-437-1352-290-277-765-416-1423-416zm-11545 5469V4240h3031l2555 4182V4240h2482v7260h-2876l-2778-4251v4251zm-3457 0V4240h2563v7260z"/>
+      <path d="M10935 2433h6531v5369h-6531zm5797 733h-5063v3902h5063z"/><path d="M3271 2406h6530v5369H3271z"/><path d="M3267 8787h6530v5369H3267z"/><path d="M10931 8779h6530v5369h-6530z"/><path fill-rule="nonzero" d="M23867 1536v13877h-733V1536z"/>
+    </g></svg>
+  </a>
+
+  <div class="ftr-contacts">
+    {% for phone in contact_phones %}
+      <a href="tel:{{ phone|replace({' ': '', '-': ''}) }}">{{ phone }}</a><br>
+    {% endfor %}
+    {% for email in contact_emails %}
+      <a href="mailto:{{ email }}">{{ email }}</a>{% if not loop.last or contact_address %}<br>{% endif %}
+    {% endfor %}
+    {% if contact_address and map_url %}
+      <a class="addr" href="{{ map_url }}" target="_blank" rel="noopener">{{ contact_address }}</a>
+    {% elseif contact_address %}
+      <span class="addr">{{ contact_address }}</span>
+    {% endif %}
   </div>
-  <div class="indart-footer__bottom">{{ copyright }}</div>
+
+  {% if social_links is not empty %}
+    <div class="ftr-social">
+      {% for item in social_links %}
+        {% if item.url %}
+          <a class="ftr-social__link" href="{{ item.url }}" target="_blank" rel="noopener" aria-label="{{ item.label }}">
+            <span class="ftr-social__icon">{{ icons.social_icon(item.key|default('')) }}</span>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% for column in footer_columns %}
+    <div class="ftr-col ftr-col--{{ loop.index }}">
+      {% if column.title %}
+        <h4>{{ column.title }}</h4>
+      {% endif %}
+      <ul>
+        {% for link in column.links %}
+          {% set link_classes = link.classes|default([]) %}
+          <li>
+            {% if link.url %}
+              <a href="{{ link.url }}"{% if link_classes %} class="{{ link_classes|join(' ') }}"{% endif %}>{{ link.title }}</a>
+            {% else %}
+              <span{% if link_classes %} class="{{ link_classes|join(' ') }}"{% endif %}>{{ link.title }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+
+  {% if copyright %}
+    <p class="ftr-copy">{{ copyright }}</p>
+  {% endif %}
 </footer>

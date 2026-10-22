@@ -6,7 +6,6 @@ namespace Drupal\indart_site\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Render\RendererInterface;
-use Drupal\taxonomy\TermInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -47,34 +46,11 @@ final class ShellController extends ControllerBase {
    * Build homepage from structured content and reusable components.
    */
   public function home(): array {
-    $langcode = $this->languageManager()->getCurrentLanguage()->getId();
-    $copy = $this->homepageCopy($langcode);
-
     return [
-      '#type' => 'container',
-      '#attributes' => ['class' => ['indart-home']],
       'hero_slider' => $this->renderBlockContentByInfo('hero_slider', 'Homepage hero slider'),
-      'hero_intro' => [
-        '#type' => 'inline_template',
-        '#template' => "{{ include('indart:hero-intro', props) }}",
-        '#context' => [
-          'props' => $copy['hero_intro'],
-        ],
-      ],
       'usp_icons' => $this->renderBlockContentByInfo('icon_grid', 'Homepage USP row'),
-      'promo_cards' => [
-        '#type' => 'container',
-        '#attributes' => ['class' => ['indart-home__promo-grid']],
-        'left' => $this->renderPromoCard('Mobilier tapițat', $copy['promo_left'], '/mobila-la-comanda'),
-        'right' => $this->renderPromoCard('Dormitor', $copy['promo_right'], '/catalog/mobilier-tapitat'),
-      ],
-      'catalog_heading' => [
-        '#type' => 'inline_template',
-        '#template' => "{{ include('indart:section-heading', props) }}",
-        '#context' => [
-          'props' => $copy['catalog_heading'],
-        ],
-      ],
+      'promo_cards' => $this->renderPromoCards(),
+      'catalog_heading' => $this->renderSectionHeadingBlock('Homepage catalog heading'),
       'catalog_cards' => $this->renderHomeCategoryCards(),
       'why_us' => $this->renderBlockContentByInfo('icon_grid', 'Homepage why us'),
     ];
@@ -110,26 +86,18 @@ final class ShellController extends ControllerBase {
     }
 
     if ($bundle === 'hero_slider') {
-      $copyConfig = $this->config('indart_site.settings')->get('home_copy');
-      $overlayShowOn = is_array($copyConfig) && is_array($copyConfig['hero_slider'] ?? NULL)
-        ? (string) ($copyConfig['hero_slider']['overlay_show_on'] ?? 'none')
-        : 'none';
-      $videoUrl = is_array($copyConfig) && is_array($copyConfig['hero_slider'] ?? NULL)
-        ? (string) ($copyConfig['hero_slider']['video_url'] ?? '')
-        : '';
-      $videoSeek = is_array($copyConfig) && is_array($copyConfig['hero_slider'] ?? NULL)
-        ? (float) ($copyConfig['hero_slider']['video_seek_s'] ?? 2.0)
-        : 2.0;
+      $videoUrl = '';
+      if ($block->hasField('field_video_url') && !$block->get('field_video_url')->isEmpty()) {
+        $videoLink = $block->get('field_video_url')->first();
+        $videoUrl = $videoLink ? $videoLink->getUrl()->toString() : '';
+      }
       return [
         '#type' => 'inline_template',
         '#template' => "{{ include('indart:hero-slider', props) }}",
         '#context' => [
           'props' => [
             'slides' => $this->mapSliderSlides($block, $langcode),
-            'autoplay_ms' => 5000,
-            'overlay_show_on' => $overlayShowOn,
             'video_url' => $videoUrl,
-            'video_seek_s' => $videoSeek,
           ],
         ],
       ];
@@ -153,21 +121,45 @@ final class ShellController extends ControllerBase {
     return $this->entityTypeManager()->getViewBuilder('block_content')->view($block, 'full');
   }
 
-  private function renderPromoCard(string $categoryName, array $copy, string $url): array {
-    $term = $this->findCategoryTermByName($categoryName);
-    if ($term instanceof TermInterface && $term->hasTranslation($this->languageManager()->getCurrentLanguage()->getId())) {
-      $term = $term->getTranslation($this->languageManager()->getCurrentLanguage()->getId());
+  private function renderPromoCards(): array {
+    return [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['promo']],
+      'left' => $this->renderPromoCardFromBlock('Homepage promo left'),
+      'right' => $this->renderPromoCardFromBlock('Homepage promo right'),
+    ];
+  }
+
+  private function renderPromoCardFromBlock(string $info): array {
+    $block = $this->loadBlockByInfo('cta_banner', $info);
+    if (!$block) {
+      return [];
     }
 
+    $langcode = $this->languageManager()->getCurrentLanguage()->getId();
+    if ($block->hasTranslation($langcode)) {
+      $block = $block->getTranslation($langcode);
+    }
+
+    $link = $block->get('field_link')->first();
+    $textLines = $this->splitFormattedTextLines((string) $block->get('field_text')->value);
+    $subtitle = $textLines[0] ?? '';
+    $cta = $textLines[1] ?? '';
+    $imagePosition = $textLines[2] ?? '';
+
     $image = '';
-    if ($term instanceof TermInterface && !$term->get('field_card_image')->isEmpty()) {
-      $media = $term->get('field_card_image')->entity;
+    if (!$block->get('field_image')->isEmpty()) {
+      $media = $block->get('field_image')->entity;
       if ($media) {
-        if ($media->hasTranslation($this->languageManager()->getCurrentLanguage()->getId())) {
-          $media = $media->getTranslation($this->languageManager()->getCurrentLanguage()->getId());
+        if ($media->hasTranslation($langcode)) {
+          $media = $media->getTranslation($langcode);
         }
         $image = $this->renderMediaImage($media, 'eager');
       }
+    }
+    if ($image !== '' && $imagePosition !== '') {
+      $safePosition = htmlspecialchars($imagePosition, ENT_QUOTES, 'UTF-8');
+      $image = preg_replace('/<img([^>]*)>/', '<img$1 style="object-position:' . $safePosition . '">', $image, 1) ?? $image;
     }
 
     return [
@@ -175,15 +167,65 @@ final class ShellController extends ControllerBase {
       '#template' => "{{ include('indart:image-card', props) }}",
       '#context' => [
         'props' => [
-          'size' => 'large',
           'image' => $image,
-          'title' => $copy['title'],
-          'subtitle' => $copy['subtitle'],
-          'cta_label' => $copy['cta'],
-          'cta_url' => $url,
+          'title' => (string) ($link?->title ?? ''),
+          'subtitle' => $subtitle,
+          'cta_label' => $cta,
+          'cta_url' => $link ? $link->getUrl()->toString() : '',
         ],
       ],
     ];
+  }
+
+  private function renderSectionHeadingBlock(string $info): array {
+    $block = $this->loadBlockByInfo('cta_banner', $info);
+    if (!$block) {
+      return [];
+    }
+    $langcode = $this->languageManager()->getCurrentLanguage()->getId();
+    if ($block->hasTranslation($langcode)) {
+      $block = $block->getTranslation($langcode);
+    }
+    $link = $block->get('field_link')->first();
+    $textLines = $this->splitFormattedTextLines((string) $block->get('field_text')->value);
+
+    return [
+      '#type' => 'inline_template',
+      '#template' => "{{ include('indart:section-heading', props) }}",
+      '#context' => [
+        'props' => [
+          'title' => (string) ($link?->title ?? ''),
+          'intro' => $textLines[0] ?? '',
+        ],
+      ],
+    ];
+  }
+
+  private function loadBlockByInfo(string $bundle, string $info): ?object {
+    $storage = $this->entityTypeManager()->getStorage('block_content');
+    $blocks = $storage->loadByProperties([
+      'type' => $bundle,
+      'info' => $info,
+      'status' => 1,
+    ]);
+    if (!$blocks) {
+      return NULL;
+    }
+    $block = reset($blocks);
+    return $block ?: NULL;
+  }
+
+  private function splitFormattedTextLines(string $value): array {
+    if ($value === '') {
+      return [];
+    }
+    $normalized = preg_replace('/<br\\s*\\/?>/i', "\n", $value) ?? $value;
+    $plain = html_entity_decode(strip_tags($normalized), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $plain = str_replace(["\r\n", "\r"], "\n", $plain);
+    return array_values(array_filter(array_map(
+      static fn(string $line): string => trim($line),
+      explode("\n", $plain)
+    ), static fn(string $line): bool => $line !== ''));
   }
 
   private function renderHomeCategoryCards(): array {
@@ -204,7 +246,7 @@ final class ShellController extends ControllerBase {
     $terms = $this->entityTypeManager()->getStorage('taxonomy_term')->loadMultiple($ids);
     $cards = [
       '#type' => 'container',
-      '#attributes' => ['class' => ['indart-home__catalog-grid']],
+      '#attributes' => ['class' => ['cat-grid']],
     ];
 
     foreach ($terms as $term) {
@@ -223,10 +265,8 @@ final class ShellController extends ControllerBase {
           'props' => [
             'title' => (string) $item->label(),
             'subtitle' => (string) ($item->get('field_card_subtitle')->value ?? ''),
-            'tagline' => (string) ($item->get('field_card_tagline')->value ?? ''),
             'image' => $this->renderMediaImage($media, 'lazy'),
             'url' => $item->toUrl()->toString(),
-            'cta' => '',
           ],
         ],
       ];
@@ -235,83 +275,6 @@ final class ShellController extends ControllerBase {
     return $cards;
   }
 
-  private function homepageCopy(string $langcode): array {
-    $defaults = [
-      'hero_intro' => [
-        'title' => '',
-        'subtitle' => '',
-        'cta_primary_label' => '',
-        'cta_primary_url' => '',
-        'cta_secondary_label' => '',
-        'cta_secondary_url' => '',
-        'labels' => [],
-        'show_on' => 'both',
-      ],
-      'hero_slider' => [
-        'overlay_show_on' => 'none',
-        'video_url' => '',
-        'video_seek_s' => 2.0,
-      ],
-      'promo_left' => [
-        'title' => '',
-        'subtitle' => '',
-        'cta' => '',
-      ],
-      'promo_right' => [
-        'title' => '',
-        'subtitle' => '',
-        'cta' => '',
-      ],
-      'catalog_heading' => [
-        'title' => '',
-        'intro' => '',
-      ],
-    ];
-
-    $config = $this->config('indart_site.settings');
-    $fromConfig = $config->get('home_copy');
-    if (!is_array($fromConfig)) {
-      return $defaults;
-    }
-
-    $copy = array_replace_recursive($defaults, $fromConfig);
-    $copy['hero_intro']['labels'] = array_values(array_filter(array_map(
-      static fn(mixed $item): string => trim((string) $item),
-      is_array($copy['hero_intro']['labels'] ?? NULL) ? $copy['hero_intro']['labels'] : []
-    )));
-    $copy['hero_intro']['show_on'] = (string) ($copy['hero_intro']['show_on'] ?? 'both');
-    if (!in_array($copy['hero_intro']['show_on'], ['none', 'mobile', 'desktop', 'both'], TRUE)) {
-      $copy['hero_intro']['show_on'] = 'both';
-    }
-    $copy['hero_slider']['overlay_show_on'] = (string) ($copy['hero_slider']['overlay_show_on'] ?? 'none');
-
-    return $copy;
-  }
-
-  private function findCategoryTermByName(string $name): ?TermInterface {
-    $storage = $this->entityTypeManager()->getStorage('taxonomy_term');
-    $terms = $storage->loadByProperties([
-      'vid' => 'category',
-      'name' => $name,
-      'langcode' => 'ro',
-    ]);
-    if ($terms) {
-      $term = reset($terms);
-      return $term instanceof TermInterface ? $term : NULL;
-    }
-
-    $all = $storage->loadByProperties(['vid' => 'category']);
-    $target = mb_strtolower($name);
-    foreach ($all as $term) {
-      if (!$term instanceof TermInterface) {
-        continue;
-      }
-      if (mb_strtolower($term->label()) === $target) {
-        return $term;
-      }
-    }
-    return NULL;
-  }
 
   private function mapSliderSlides(object $block, string $langcode): array {
     $slides = [];

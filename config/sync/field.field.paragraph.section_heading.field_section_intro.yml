@@ -1,0 +1,22 @@
+uuid: fdf58947-7d39-45b1-8e20-283e469cdbae
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_section_intro
+    - paragraphs.paragraphs_type.section_heading
+  module:
+    - text
+id: paragraph.section_heading.field_section_intro
+field_name: field_section_intro
+entity_type: paragraph
+bundle: section_heading
+label: 'Section intro'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

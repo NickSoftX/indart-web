@@ -14,7 +14,7 @@ const CAPTURE_HOME = path.join(PROJECT_ROOT, "capture", "pages", "home");
 const SECTION_DIFF_DIR = path.join(PROJECT_ROOT, "capture", "section-diff");
 
 const VIEWPORTS: Viewport[] = [
-  { name: "mobile", width: 390, height: 844, deviceScaleFactor: 2, isMobile: true },
+  { name: "mobile", width: 390, height: 844, deviceScaleFactor: 1, isMobile: true },
   { name: "bp-535", width: 535, height: 900 },
   { name: "bp-875", width: 875, height: 900 },
   { name: "bp-1300", width: 1300, height: 900 },
@@ -24,6 +24,10 @@ const VIEWPORTS: Viewport[] = [
 const SECTION_MAP: Record<string, { index: number; routeName: string }> = {
   "site-header": { index: 0, routeName: "site-header" },
   "hero-slider": { index: 1, routeName: "hero-slider" },
+};
+
+const SECTION_CROP_HEIGHT: Partial<Record<string, number>> = {
+  "site-header": 75,
 };
 
 function sectionImagePath(viewport: string, index: number): string {
@@ -60,6 +64,31 @@ async function captureTargetSection(targetBase: string, sectionName: string, vie
     const url = `${normalizedBase}/_section/${sectionName}`;
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 90000 });
     await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => undefined);
+    await page.evaluate(async () => {
+      const seekSeconds = 2.0;
+      for (const video of Array.from(document.querySelectorAll<HTMLVideoElement>("video"))) {
+        try {
+          if (video.readyState < 2) {
+            await new Promise<void>((resolve) => {
+              const done = () => resolve();
+              video.addEventListener("loadeddata", done, { once: true });
+              setTimeout(done, 1500);
+            });
+          }
+          const duration = Number.isFinite(video.duration) ? video.duration : null;
+          const target = Math.max(0.2, duration ? Math.min(seekSeconds, Math.max(0.2, duration - 0.25)) : seekSeconds);
+          video.currentTime = target;
+          await new Promise<void>((resolve) => {
+            const done = () => resolve();
+            video.addEventListener("seeked", done, { once: true });
+            setTimeout(done, 1500);
+          });
+          video.pause();
+        } catch {
+          // Ignore seek/pause failures.
+        }
+      }
+    });
     await page.waitForTimeout(350);
     await page.screenshot({ path: outPath, fullPage: true });
   } finally {
@@ -92,7 +121,8 @@ async function run(): Promise<void> {
   const wix = PNG.sync.read(fs.readFileSync(wixPath));
   const drupal = PNG.sync.read(fs.readFileSync(targetPath));
   const width = Math.min(wix.width, drupal.width);
-  const height = Math.min(wix.height, drupal.height);
+  const forcedHeight = SECTION_CROP_HEIGHT[sectionName];
+  const height = forcedHeight ? Math.min(forcedHeight, wix.height, drupal.height) : Math.min(wix.height, drupal.height);
   const wixCrop = new PNG({ width, height });
   const drupalCrop = new PNG({ width, height });
   PNG.bitblt(wix, wixCrop, 0, 0, width, height, 0, 0);

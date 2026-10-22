@@ -4,6 +4,8 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.card
+    - field.field.node.page.field_components
+    - field.field.node.page.field_needs_translation
     - node.type.page
   module:
     - user
@@ -18,4 +20,6 @@ content:
     weight: 100
     region: content
 hidden:
+  field_components: true
+  field_needs_translation: true
   langcode: true

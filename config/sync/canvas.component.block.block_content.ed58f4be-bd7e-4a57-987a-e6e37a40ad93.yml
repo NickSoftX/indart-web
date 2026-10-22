@@ -1,0 +1,25 @@
+uuid: e1421324-9f04-4e37-a009-09e1fd1ecfb3
+langcode: ro
+status: false
+dependencies:
+  content:
+    - 'block_content:hero_slider:ed58f4be-bd7e-4a57-987a-e6e37a40ad93'
+  module:
+    - block_content
+active_version: 00eab3aad325c8d1
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'block_content:ed58f4be-bd7e-4a57-987a-e6e37a40ad93'
+        label: 'Homepage hero slider'
+        label_display: '0'
+        provider: block_content
+        view_mode: full
+    fallback_metadata:
+      slot_definitions: null
+label: 'Homepage hero slider'
+id: block.block_content.ed58f4be-bd7e-4a57-987a-e6e37a40ad93
+provider: block_content
+source: block
+source_local_id: 'block_content:ed58f4be-bd7e-4a57-987a-e6e37a40ad93'

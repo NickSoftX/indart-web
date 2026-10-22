@@ -33,6 +33,8 @@ final class IndartSeedContent {
 
     require_once __DIR__ . '/seed/home_from_content.php';
     (new IndartHomeFromContentSeeder())->run();
+    require_once __DIR__ . '/seed/mercury_homepage_from_content.php';
+    (new IndartMercuryHomepageSeeder())->run();
 
     if (function_exists("indart_site_rebuild_translation_todo")) {
       indart_site_rebuild_translation_todo();

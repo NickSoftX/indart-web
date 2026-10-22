@@ -1,71 +1,52 @@
-.indart-image-card {
-  overflow: hidden;
+.card{position:relative;display:block;overflow:hidden;background:var(--c-surface)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:47.6%;background:var(--card-grad);pointer-events:none}
+.card__text{position:absolute;left:0;right:0;z-index:1;text-align:center;opacity:0;transition:opacity var(--hover-dur) ease-in-out}
+.card:hover .card__text,.card:focus-visible .card__text{opacity:1}
+.card__title{color:var(--c-white);line-height:1.3}
+.card__sub{line-height:1.3}
+
+.promo{background:var(--c-surface);padding:calc(3.333vw - 29px) 1.25vw;display:grid;grid-template-columns:1fr 1fr;column-gap:1.04vw}
+.promo .card{height:calc(62px + 16.67vw)}
+.promo .card__text{top:calc(6px + 12.92vw);padding:0 8.96vw}
+.promo .card__title{font-size:2.1vw}
+.promo .card__kicker{margin-top:4px;font-size:max(16px,1.3125vw);line-height:1.3;color:var(--c-link)}
+.promo .card__sub{margin-top:4px;font-size:16px;color:var(--c-link)}
+
+.cat-grid{background:var(--c-surface);padding:4.12vw 1.25vw 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.07vw}
+.cat-grid .card{height:17.36vw}
+.cat-grid .card__text{top:calc(11.25vw - 3px);padding:0 3.06vw 0 4.06vw}
+.cat-grid .card__title{font-size:2.1vw}
+.cat-grid .card__sub{margin-top:2px;font-size:16px;color:var(--c-nav)}
+
+@media (min-width:1001px) and (max-width:1040px){
+  .cat-grid .card{height:18vw}
 }
 
-.indart-image-card__link {
-  display: block;
-  position: relative;
-  min-height: 100%;
+@media (max-width:1000px){
+  .card__text{opacity:1}
+  .promo{padding:1.257vw;column-gap:1.03vw}
+  .promo .card{height:21.14vw}
+  .promo .card__text{top:12.57vw;padding:0 2.17vw}
+  .promo .card__title{font-size:3.187vw}
+  .promo .card__kicker{margin-top:2px;font-size:2.39vw}
+  .promo .card__sub{display:none}
+  .cat-grid{grid-template-columns:repeat(2,1fr);padding:2.06vw 1.257vw 0;column-gap:1.94vw;row-gap:2.06vw}
+  .cat-grid .card{height:21.14vw}
+  .cat-grid .card__text{top:12.91vw;padding:0 3.89vw}
+  .cat-grid .card__title{font-size:3.31vw}
+  .cat-grid .card__sub{margin-top:1px;font-size:1.593vw}
 }
 
-.indart-image-card__media,
-.indart-image-card__media img {
-  width: 100%;
-  height: 100%;
-}
-
-.indart-image-card__media img {
-  object-fit: cover;
-  transition: transform 2200ms ease;
-}
-
-.indart-image-card__link:hover .indart-image-card__media img {
-  transform: scale(1.07);
-}
-
-.indart-image-card__content {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 20px;
-  color: #fff;
-  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.62) 100%);
-}
-
-@media (min-width: 1001px) {
-  .indart-image-card__content {
-    opacity: 0;
-    transition: opacity 260ms ease;
-  }
-
-  .indart-image-card__link:hover .indart-image-card__content,
-  .indart-image-card__link:focus-visible .indart-image-card__content {
-    opacity: 1;
-  }
-}
-
-.indart-image-card__subtitle {
-  margin: 0 0 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 12px;
-}
-
-.indart-image-card__title {
-  margin: 0;
-  font-size: clamp(20px, 2vw, 34px);
-  line-height: 1.15;
-}
-
-.indart-image-card__cta {
-  display: inline-block;
-  margin-top: 12px;
-  font-weight: 600;
-}
-
-.indart-image-card--large .indart-image-card__link {
-  min-height: clamp(280px, 40vw, 580px);
-}
-
-.indart-image-card--grid .indart-image-card__link {
-  min-height: clamp(240px, 25vw, 400px);
+@media (max-width:750px){
+  .promo{grid-template-columns:1fr;row-gap:19px;padding:23px 2.56vw 0}
+  .promo .card{height:53.08vw}
+  .promo .card__text{top:34.36vw;padding:0}
+  .promo .card__title{font-size:26px;line-height:1.1}
+  .promo .card__kicker{margin-top:5px;font-size:4.8vw;line-height:1.1}
+  .cat-grid{grid-template-columns:1fr;padding:46px 2.05vw 11.28vw 2.05vw;row-gap:5.38vw}
+  .cat-grid .card{height:53.08vw}
+  .cat-grid .card__text{top:32.31vw;padding:0 3.85vw}
+  .cat-grid .card__title{font-size:7.446vw}
+  .cat-grid .card__sub{margin-top:0;font-size:3.467vw}
 }

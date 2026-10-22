@@ -8,7 +8,7 @@ declare(strict_types=1);
 function indart_site_schema(): array {
   return [
     'indart_translation_todo' => [
-      'description' => 'Tracks fields that still contain translation TODO markers.',
+      'description' => 'Tracks entities flagged as needing translation.',
       'fields' => [
         'id' => [
           'type' => 'serial',

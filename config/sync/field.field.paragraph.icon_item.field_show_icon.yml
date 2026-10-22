@@ -1,0 +1,21 @@
+uuid: e981ba61-a85e-42c2-82d6-53d7e55272c0
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_show_icon
+    - paragraphs.paragraphs_type.icon_item
+id: paragraph.icon_item.field_show_icon
+field_name: field_show_icon
+entity_type: paragraph
+bundle: icon_item
+label: 'Show icon'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Pornit
+  off_label: Oprit
+field_type: boolean

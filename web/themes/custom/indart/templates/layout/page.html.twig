@@ -48,8 +48,9 @@
       home_url: indart_home_url,
       logo_src: indart_logo_src,
       phones: indart_phones,
-      main_menu: indart_main_menu,
-      language_switcher: indart_language_switcher,
+      main_menu_tree: indart_main_menu_tree,
+      current_language_code: indart_current_language_code,
+      language_switcher_links: indart_language_switcher_links,
       social_links: indart_social_links
     }) }}
   {% endif %}
@@ -63,10 +64,10 @@
 
   {% if not indart_hide_shell_footer %}
     {{ include('indart:site-footer', {
-      footer_menu_1: indart_footer_menu_1,
-      footer_menu_2: indart_footer_menu_2,
-      footer_menu_3: indart_footer_menu_3,
+      footer_columns: indart_footer_columns,
+      contact_phones: indart_contact_phones,
       contact_phone: indart_contact_phone,
+      contact_emails: indart_contact_emails,
       contact_email: indart_contact_email,
       contact_address: indart_contact_address,
       legal_data: indart_legal_data,

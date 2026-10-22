@@ -3,6 +3,6 @@ langcode: ro
 status: true
 dependencies: {  }
 id: indart_footer_3
-label: 'INDART Footer Column 3'
+label: Compania
 description: 'Footer links column 3'
 locked: false

@@ -1,0 +1,16 @@
+uuid: beb168d0-2517-4ad3-844e-ee501d02f3eb
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.hero_video
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.hero_video
+target_entity_type_id: paragraph
+target_bundle: hero_video
+default_langcode: site_default
+language_alterable: true

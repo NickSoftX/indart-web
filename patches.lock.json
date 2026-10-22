@@ -1,0 +1,17 @@
+{
+    "_hash": "38b94770d64f7b62d5c456bf37f1f9e9609d263d3c3e65090b521c00b0d2a4b4",
+    "patches": {
+        "drupal/layout_paragraphs": [
+            {
+                "package": "drupal/layout_paragraphs",
+                "description": "Issue #3305070 https://www.drupal.org/project/layout_paragraphs/issues/3305070 - translation handler fix for Mercury/LP symmetric translation flow",
+                "url": "patches/layout_paragraphs-3305070-translation.patch",
+                "sha256": "bbd919631f1d79eb8f185b5c990a18b4d30aadb0364f63cffa5e4e722a5682da",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}

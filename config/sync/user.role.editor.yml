@@ -1,0 +1,77 @@
+uuid: 703a04a3-a6f5-4b14-918b-4610808c6a0d
+langcode: ro
+status: true
+dependencies:
+  config:
+    - node.type.faq
+    - node.type.page
+    - node.type.product
+    - node.type.project
+    - node.type.showroom
+    - taxonomy.vocabulary.category
+  module:
+    - block_content
+    - content_translation
+    - media
+    - node
+    - paragraphs
+    - path
+    - system
+id: editor
+label: Editor
+weight: 4
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access content overview'
+  - 'access media overview'
+  - 'administer menu'
+  - 'administer url aliases'
+  - 'create content translations'
+  - 'create faq content'
+  - 'create media'
+  - 'create page content'
+  - 'create product content'
+  - 'create project content'
+  - 'create showroom content'
+  - 'create url aliases'
+  - 'delete any faq content'
+  - 'delete any page content'
+  - 'delete any product content'
+  - 'delete any project content'
+  - 'delete any showroom content'
+  - 'delete faq revisions'
+  - 'delete media'
+  - 'delete page revisions'
+  - 'delete product revisions'
+  - 'delete project revisions'
+  - 'delete showroom revisions'
+  - 'edit any faq content'
+  - 'edit any page content'
+  - 'edit any product content'
+  - 'edit any project content'
+  - 'edit any showroom content'
+  - 'revert faq revisions'
+  - 'revert page revisions'
+  - 'revert product revisions'
+  - 'revert project revisions'
+  - 'revert showroom revisions'
+  - 'translate any entity'
+  - 'translate block_content'
+  - 'translate category taxonomy_term'
+  - 'translate editable entities'
+  - 'translate faq node'
+  - 'translate page node'
+  - 'translate paragraph'
+  - 'translate product node'
+  - 'translate project node'
+  - 'translate showroom node'
+  - 'update content translations'
+  - 'update media'
+  - 'view all revisions'
+  - 'view faq revisions'
+  - 'view media'
+  - 'view page revisions'
+  - 'view product revisions'
+  - 'view project revisions'
+  - 'view showroom revisions'

@@ -6,9 +6,21 @@ dependencies:
     - system.menu.indart_footer_3
   module:
     - system
-active_version: 3ea55fe4769e389a
+active_version: 73f6cece41b08b48
 versioned_properties:
   active:
+    settings:
+      default_settings:
+        id: 'system_menu_block:indart_footer_3'
+        label: Compania
+        label_display: '0'
+        provider: system
+        level: 1
+        depth: null
+        expand_all_items: false
+    fallback_metadata:
+      slot_definitions: null
+  3ea55fe4769e389a:
     settings:
       default_settings:
         id: 'system_menu_block:indart_footer_3'
@@ -20,7 +32,7 @@ versioned_properties:
         expand_all_items: false
     fallback_metadata:
       slot_definitions: null
-label: 'INDART Footer Column 3'
+label: Compania
 id: block.system_menu_block.indart_footer_3
 provider: system
 source: block

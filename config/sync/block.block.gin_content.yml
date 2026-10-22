@@ -1,0 +1,22 @@
+uuid: 68bbc9e1-6f3f-4afc-85f3-f2fb2eda2a92
+langcode: ro
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - gin
+_core:
+  default_config_hash: hBHXB7hC05XU7pDYzETt-GUcpFlogK1gkjyAsg0Ym58
+id: gin_content
+theme: gin
+region: content
+weight: 0
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Conținut principal pagină'
+  label_display: '0'
+  provider: system
+visibility: {  }

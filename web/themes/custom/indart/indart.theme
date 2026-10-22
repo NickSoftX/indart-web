@@ -5,7 +5,10 @@ declare(strict_types=1);
 use Drupal\Core\Menu\MenuTreeParameters;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Url;
+use Drupal\Core\Language\LanguageInterface;
 use Drupal\node\NodeInterface;
+use Drupal\taxonomy\TermInterface;
+use Drupal\views\Views;
 
 /**
  * @file
@@ -22,7 +25,7 @@ function indart_preprocess_page(array &$variables): void {
 
   $variables["indart_home_url"] = Url::fromRoute("<front>")->toString();
   $themePath = \Drupal::service("extension.list.theme")->getPath("indart");
-  $variables["indart_logo_src"] = base_path() . $themePath . "/logo.svg";
+  $variables["indart_logo_src"] = base_path() . $themePath . "/images/logo-indart.svg";
   $config = \Drupal::config("indart_site.settings");
 
   $phones = _indart_string_list($config->get("phones"));
@@ -30,17 +33,36 @@ function indart_preprocess_page(array &$variables): void {
 
   $variables["indart_phones"] = $phones;
   $variables["indart_main_menu"] = _indart_build_menu("main", 3);
-  $variables["indart_language_switcher"] = (bool) $config->get("show_language_switcher")
-    ? _indart_build_language_switcher()
-    : [];
+  $variables["indart_main_menu_links"] = _indart_menu_links("main", 3, FALSE);
+  $variables["indart_main_menu_tree"] = _indart_menu_tree_links("main", 3);
+  $variables["indart_language_switcher_links"] = _indart_language_switcher_links();
+  $variables["indart_current_language_code"] = strtoupper(\Drupal::languageManager()->getCurrentLanguage()->getId());
   $variables["indart_footer_menu_1"] = _indart_build_menu("indart_footer_1", 2);
   $variables["indart_footer_menu_2"] = _indart_build_menu("indart_footer_2", 2);
   $variables["indart_footer_menu_3"] = _indart_build_menu("indart_footer_3", 2);
+  $variables["indart_footer_links_1"] = _indart_menu_links("indart_footer_1", 2, TRUE);
+  $variables["indart_footer_links_2"] = _indart_menu_links("indart_footer_2", 2, TRUE);
+  $variables["indart_footer_links_3"] = _indart_menu_links("indart_footer_3", 2, TRUE);
+  $variables["indart_footer_columns"] = [
+    [
+      "title" => _indart_menu_label("indart_footer_1"),
+      "links" => $variables["indart_footer_links_1"],
+    ],
+    [
+      "title" => _indart_menu_label("indart_footer_2"),
+      "links" => $variables["indart_footer_links_2"],
+    ],
+    [
+      "title" => _indart_menu_label("indart_footer_3"),
+      "links" => $variables["indart_footer_links_3"],
+    ],
+  ];
 
   $variables["indart_contact_phone"] = $phones[0] ?? "";
+  $variables["indart_contact_phones"] = $phones;
   $variables["indart_contact_email"] = $emails[0] ?? "";
   $variables["indart_contact_emails"] = $emails;
-  $variables["indart_contact_address"] = (string) ($config->get("main_address") ?? "");
+  $variables["indart_contact_address"] = trim((string) ($config->get("main_address") ?? ""));
   $variables["indart_map_url"] = (string) $config->get("map_url");
   $variables["indart_legal_data"] = (string) ($config->get("legal_data") ?? "");
   $variables["indart_copyright"] = (string) $config->get("copyright");
@@ -64,6 +86,9 @@ function indart_preprocess_node(array &$variables): void {
 
   /** @var \Drupal\node\NodeInterface $node */
   $node = $variables["node"];
+  if ($node->bundle() === "page" && isset($variables["content"]["field_needs_translation"])) {
+    unset($variables["content"]["field_needs_translation"]);
+  }
   if ($node->bundle() !== "product") {
     return;
   }
@@ -129,7 +154,8 @@ function indart_preprocess_block_content(array &$variables): void {
   if ($entity->bundle() === "icon_grid") {
     $variables["indart_icon_grid_variant"] = (string) ($entity->get("field_icon_variant")->value ?: "usp_row");
     $variables["indart_icon_grid_heading"] = (string) $entity->get("field_icon_heading")->value;
-    $variables["indart_icon_grid_intro"] = (string) $entity->get("field_icon_intro")->value;
+    $intro = $entity->get("field_icon_intro")->first();
+    $variables["indart_icon_grid_intro"] = $intro ? (string) $intro->processed : "";
     $variables["indart_icon_grid_items"] = [];
 
     foreach ($entity->get("field_icon_items")->referencedEntities() as $paragraph) {
@@ -153,9 +179,252 @@ function indart_preprocess_block_content(array &$variables): void {
 }
 
 /**
+ * Implements hook_preprocess_paragraph().
+ */
+function indart_preprocess_paragraph(array &$variables): void {
+  $paragraph = $variables["paragraph"] ?? NULL;
+  if (!$paragraph) {
+    return;
+  }
+
+  $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  if ($paragraph->hasTranslation($langcode)) {
+    $paragraph = $paragraph->getTranslation($langcode);
+  }
+
+  if ($paragraph->bundle() === "section_heading") {
+    $variables["indart_section_heading_title"] = (string) $paragraph->get("field_section_title")->value;
+    $variables["indart_section_heading_intro"] = (string) $paragraph->get("field_section_intro")->value;
+  }
+
+  if ($paragraph->bundle() === "image_card") {
+    $mapped = _indart_map_image_card_paragraph($paragraph, $langcode);
+    $variables["indart_image_card_title"] = $mapped["title"];
+    $variables["indart_image_card_subtitle"] = $mapped["subtitle"];
+    $variables["indart_image_card_url"] = $mapped["cta_url"];
+    $variables["indart_image_card_label"] = $mapped["cta_label"];
+    $variables["indart_image_card_image"] = $mapped["image"];
+  }
+
+  if ($paragraph->bundle() === "hero_video") {
+    $videoUrl = "";
+    $link = $paragraph->get("field_hero_video_url")->first();
+    if ($link) {
+      $videoUrl = $link->getUrl()->toString();
+    }
+    $imageMarkup = "";
+    $media = $paragraph->get("field_hero_image_media")->entity ?? NULL;
+    if ($media) {
+      $imageMarkup = _indart_render_media_markup($media, $langcode);
+    }
+    $variables["indart_hero_video_url"] = $videoUrl;
+    $variables["indart_hero_video_slides"] = [
+      [
+        "image" => $imageMarkup,
+      ],
+    ];
+  }
+
+  if ($paragraph->bundle() === "icon_grid") {
+    $variables["indart_icon_grid_variant"] = (string) ($paragraph->get("field_grid_variant")->value ?: "usp_row");
+    $variables["indart_icon_grid_heading"] = (string) $paragraph->get("field_grid_heading")->value;
+    $intro = $paragraph->get("field_grid_intro")->first();
+    $variables["indart_icon_grid_intro"] = $intro ? (string) $intro->processed : "";
+    $variables["indart_icon_grid_items"] = [];
+
+    foreach ($paragraph->get("field_grid_items")->referencedEntities() as $item) {
+      if ($item->hasTranslation($langcode)) {
+        $item = $item->getTranslation($langcode);
+      }
+      $showIcon = !$item->hasField("field_show_icon") || (bool) $item->get("field_show_icon")->value;
+      $iconRender = "";
+      $media = $item->get("field_icon_media")->entity ?? NULL;
+      if ($media && $showIcon) {
+        $iconRender = _indart_render_media_markup($media, $langcode);
+      }
+      $variables["indart_icon_grid_items"][] = [
+        "icon" => $iconRender,
+        "title" => (string) $item->get("field_icon_title")->value,
+        "text" => (string) $item->get("field_icon_text")->value,
+      ];
+    }
+  }
+
+  if ($paragraph->bundle() === "image_card_pair") {
+    $cards = [];
+    foreach ($paragraph->get("field_pair_cards")->referencedEntities() as $card) {
+      $cards[] = _indart_map_image_card_paragraph($card, $langcode);
+    }
+    $variables["indart_image_card_pair_cards"] = $cards;
+  }
+
+  if ($paragraph->bundle() === "views_block") {
+    $viewId = trim((string) $paragraph->get("field_view_machine_name")->value);
+    $displayId = trim((string) $paragraph->get("field_view_display_id")->value);
+    $variables["indart_views_block_content"] = [];
+    if ($viewId === "category_cards" && $displayId === "block_home") {
+      $variables["indart_views_block_content"] = _indart_build_home_category_cards($langcode);
+    }
+    elseif ($viewId !== "" && $displayId !== "") {
+      $variables["indart_views_block_content"] = _indart_build_view_renderable($viewId, $displayId);
+    }
+  }
+}
+
+/**
+ * Map an image card paragraph into SDC properties.
+ *
+ * @return array{image: string, title: string, subtitle: string, cta_label: string, cta_url: string}
+ *   Image card payload.
+ */
+function _indart_map_image_card_paragraph($paragraph, string $langcode): array {
+  if ($paragraph->hasTranslation($langcode)) {
+    $paragraph = $paragraph->getTranslation($langcode);
+  }
+
+  $link = $paragraph->get("field_card_link")->first();
+  $url = "";
+  $label = "";
+  if ($link) {
+    $url = $link->getUrl()->toString();
+    $label = (string) ($link->title ?? "");
+  }
+
+  $imageMarkup = "";
+  $media = $paragraph->get("field_card_image_media")->entity ?? NULL;
+  if ($media) {
+    $imageMarkup = _indart_render_media_markup($media, $langcode);
+  }
+
+  return [
+    "image" => $imageMarkup,
+    "title" => (string) $paragraph->get("field_card_title")->value,
+    "subtitle" => (string) $paragraph->get("field_card_subtitle")->value,
+    "cta_label" => $label,
+    "cta_url" => $url,
+  ];
+}
+
+/**
+ * Build homepage category cards render array.
+ */
+function _indart_build_home_category_cards(string $langcode): array {
+  $query = \Drupal::entityTypeManager()->getStorage("taxonomy_term")->getQuery()
+    ->condition("vid", "category")
+    ->condition("status", 1)
+    ->condition("parent", 0)
+    ->condition("field_show_on_home.value", 1)
+    ->sort("weight", "ASC")
+    ->sort("tid", "ASC")
+    ->accessCheck(TRUE);
+  $ids = $query->execute();
+  if ($ids === []) {
+    return [];
+  }
+
+  $terms = \Drupal::entityTypeManager()->getStorage("taxonomy_term")->loadMultiple($ids);
+  $cards = [
+    "#type" => "container",
+    "#attributes" => ["class" => ["cat-grid"]],
+  ];
+
+  foreach ($terms as $term) {
+    $item = $term->hasTranslation($langcode) ? $term->getTranslation($langcode) : $term;
+    $media = (!$item->get("field_card_image")->isEmpty()) ? $item->get("field_card_image")->entity : NULL;
+    if ($media && $media->hasTranslation($langcode)) {
+      $media = $media->getTranslation($langcode);
+    }
+    $cards[] = [
+      "#type" => "inline_template",
+      "#template" => "{{ include('indart:category-card', props) }}",
+      "#context" => [
+        "props" => [
+          "title" => (string) $item->label(),
+          "subtitle" => (string) ($item->get("field_card_subtitle")->value ?? ""),
+          "image" => $media ? _indart_render_media_markup($media, $langcode) : "",
+          "url" => $item->toUrl()->toString(),
+        ],
+      ],
+      "#cache" => [
+        "tags" => $item->getCacheTags(),
+      ],
+    ];
+  }
+
+  return $cards;
+}
+
+/**
  * Build menu render array by machine name.
  */
 function _indart_build_menu(string $menuName, int $depth = 2): array {
+  $tree = _indart_load_menu_tree($menuName, $depth);
+  if ($tree === []) {
+    return [];
+  }
+  return \Drupal::menuTree()->build($tree);
+}
+
+/**
+ * Build flat menu links for custom Twig output.
+ */
+function _indart_menu_links(string $menuName, int $depth = 2, bool $includeChildren = FALSE): array {
+  $tree = _indart_load_menu_tree($menuName, $depth);
+  if ($tree === []) {
+    return [];
+  }
+  return _indart_collect_menu_links($tree, $includeChildren);
+}
+
+/**
+ * Extract plain links from menu tree.
+ *
+ * @param array $tree
+ *   Menu tree.
+ * @param bool $includeChildren
+ *   TRUE to flatten subtree entries.
+ *
+ * @return array<int, array{title: string, url: string, active: bool, classes: array<int, string>}>
+ *   Link items.
+ */
+function _indart_collect_menu_links(array $tree, bool $includeChildren = FALSE): array {
+  $links = [];
+  foreach ($tree as $element) {
+    if (!isset($element->link) || !method_exists($element->link, "getUrlObject")) {
+      continue;
+    }
+    $urlObject = $element->link->getUrlObject();
+    $options = $urlObject->getOptions();
+    $classes = [];
+    if (!empty($options["attributes"]["class"]) && is_array($options["attributes"]["class"])) {
+      foreach ($options["attributes"]["class"] as $class) {
+        $value = trim((string) $class);
+        if ($value !== "") {
+          $classes[] = $value;
+        }
+      }
+    }
+    $url = "";
+    if (!$urlObject->isRouted() || $urlObject->getRouteName() !== "<nolink>") {
+      $url = $urlObject->toString();
+    }
+    $links[] = [
+      "title" => (string) $element->link->getTitle(),
+      "url" => $url,
+      "active" => (bool) ($element->inActiveTrail ?? FALSE),
+      "classes" => $classes,
+    ];
+    if ($includeChildren && !empty($element->subtree) && is_array($element->subtree)) {
+      $links = array_merge($links, _indart_collect_menu_links($element->subtree, TRUE));
+    }
+  }
+  return $links;
+}
+
+/**
+ * Load and filter menu tree.
+ */
+function _indart_load_menu_tree(string $menuName, int $depth = 2): array {
   $menuTree = \Drupal::menuTree();
   $parameters = (new MenuTreeParameters())
     ->setMaxDepth($depth)
@@ -172,7 +441,7 @@ function _indart_build_menu(string $menuName, int $depth = 2): array {
   if ($tree === []) {
     return [];
   }
-  return $menuTree->build($tree);
+  return $tree;
 }
 
 /**
@@ -215,29 +484,143 @@ function _indart_build_language_switcher(): array {
 }
 
 /**
+ * Build nested menu tree links for custom Twig components.
+ *
+ * @return array<int, array{
+ *   title: string,
+ *   url: string,
+ *   active: bool,
+ *   children: array
+ * }>
+ *   Structured menu items.
+ */
+function _indart_menu_tree_links(string $menuName, int $depth = 3): array {
+  $tree = _indart_load_menu_tree($menuName, $depth);
+  if ($tree === []) {
+    return [];
+  }
+  return _indart_collect_menu_tree_links($tree);
+}
+
+/**
+ * Recursively map a menu tree into plain link arrays.
+ *
+ * @param array $tree
+ *   Menu tree elements.
+ *
+ * @return array<int, array{
+ *   title: string,
+ *   url: string,
+ *   active: bool,
+ *   children: array
+ * }>
+ *   Structured menu tree for Twig.
+ */
+function _indart_collect_menu_tree_links(array $tree): array {
+  $items = [];
+  foreach ($tree as $element) {
+    if (!isset($element->link) || !method_exists($element->link, "getUrlObject")) {
+      continue;
+    }
+    $children = [];
+    if (!empty($element->subtree) && is_array($element->subtree)) {
+      $children = _indart_collect_menu_tree_links($element->subtree);
+    }
+    $items[] = [
+      "title" => (string) $element->link->getTitle(),
+      "url" => $element->link->getUrlObject()->toString(),
+      "active" => (bool) ($element->inActiveTrail ?? FALSE),
+      "children" => $children,
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Build language switcher links for custom header dropdown markup.
+ *
+ * @return array<int, array{code: string, langcode: string, url: string, active: bool}>
+ *   Language options for the current route.
+ */
+function _indart_language_switcher_links(): array {
+  $languageManager = \Drupal::languageManager();
+  $languages = $languageManager->getLanguages(LanguageInterface::STATE_CONFIGURABLE);
+  if ($languages === []) {
+    return [];
+  }
+
+  $current = $languageManager->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  $routeMatch = \Drupal::routeMatch();
+  $routeEntity = $routeMatch->getParameter("node");
+  if (!$routeEntity instanceof NodeInterface) {
+    $routeEntity = $routeMatch->getParameter("taxonomy_term");
+  }
+  $routeEntityHasCanonicalUrl = ($routeEntity instanceof NodeInterface || $routeEntity instanceof TermInterface)
+    && !$routeEntity->isNew()
+    && $routeEntity->id() !== NULL;
+
+  $requestPath = \Drupal::requestStack()->getCurrentRequest()->getPathInfo();
+  $default = $languageManager->getDefaultLanguage()->getId();
+  $items = [];
+  foreach ($languages as $langcode => $language) {
+    $url = "/";
+    if ($routeEntityHasCanonicalUrl && $routeEntity->hasTranslation($langcode)) {
+      $entity = $routeEntity->getTranslation($langcode);
+      $url = $entity->toUrl()->toString();
+    }
+    elseif ($routeEntityHasCanonicalUrl) {
+      $url = $routeEntity->toUrl()->toString();
+    }
+    else {
+      $basePath = preg_replace('#^/ru(?=/|$)#', "", $requestPath) ?: "/";
+      if ($basePath === "") {
+        $basePath = "/";
+      }
+      if ($langcode === $default) {
+        $url = $basePath;
+      }
+      else {
+        $url = "/" . $langcode . ($basePath === "/" ? "" : $basePath);
+      }
+    }
+
+    $items[] = [
+      "code" => strtoupper((string) $langcode),
+      "langcode" => (string) $langcode,
+      "url" => $url,
+      "active" => $langcode === $current,
+    ];
+  }
+  return $items;
+}
+
+/**
  * Normalize social links payload.
  *
  * @param array<string, string> $raw
  *   Raw social links from config.
  *
- * @return array<int, array{label: string, url: string}>
+ * @return array<int, array{key: string, label: string, url: string}>
  *   Prepared links.
  */
 function _indart_social_links(array $raw): array {
   $labels = [
-    "facebook" => "Facebook",
     "instagram" => "Instagram",
+    "facebook" => "Facebook",
     "youtube" => "YouTube",
+    "tiktok" => "TikTok",
   ];
   $out = [];
   foreach ($labels as $key => $label) {
     $url = trim((string) ($raw[$key] ?? ""));
-    if ($url !== "") {
-      $out[] = [
-        "label" => $label,
-        "url" => $url,
-      ];
+    if ($url === "") {
+      continue;
     }
+    $out[] = [
+      "key" => $key,
+      "label" => $label,
+      "url" => $url,
+    ];
   }
   return $out;
 }
@@ -279,6 +662,33 @@ function _indart_messenger_links(array $raw): array {
     ];
   }
   return $out;
+}
+
+/**
+ * Load menu label by machine name.
+ */
+function _indart_menu_label(string $menuName): string {
+  $languageManager = \Drupal::languageManager();
+  $langcode = $languageManager->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  if ($langcode !== "") {
+    $translated = trim((string) $languageManager->getLanguageConfigOverride($langcode, "system.menu.$menuName")->get("label"));
+    if ($translated !== "") {
+      return $translated;
+    }
+  }
+  $menu = \Drupal::entityTypeManager()->getStorage("menu")->load($menuName);
+  return $menu ? trim((string) $menu->label()) : "";
+}
+
+/**
+ * Render media in current language into markup for SDC includes.
+ */
+function _indart_render_media_markup($media, string $langcode): string {
+  if ($media->hasTranslation($langcode)) {
+    $media = $media->getTranslation($langcode);
+  }
+  $build = \Drupal::entityTypeManager()->getViewBuilder("media")->view($media, "default");
+  return (string) \Drupal::service("renderer")->render($build);
 }
 
 /**
@@ -418,12 +828,11 @@ function _indart_product_projects_render(NodeInterface $node, array $content): a
     return [];
   }
   $termId = (int) $node->get("field_category")->target_id;
-  if ($termId <= 0 || !function_exists("views_embed_view")) {
+  if ($termId <= 0) {
     return [];
   }
 
-  $fallback = views_embed_view("projects", "block_by_category", $termId);
-  return is_array($fallback) ? $fallback : [];
+  return _indart_build_view_renderable("projects", "block_by_category", [$termId]);
 }
 
 /**
@@ -434,4 +843,31 @@ function _indart_numeric_value(string $raw): float {
   $normalized = str_replace(",", ".", $normalized);
   $normalized = preg_replace("/[^0-9.\\-]/", "", $normalized) ?: "0";
   return (float) $normalized;
+}
+
+/**
+ * Build a renderable view display without using deprecated wrappers.
+ *
+ * @param string $viewId
+ *   View machine name.
+ * @param string $displayId
+ *   Display machine name.
+ * @param array<int, scalar|null> $args
+ *   Optional display arguments.
+ *
+ * @return array
+ *   Render array for the requested display.
+ */
+function _indart_build_view_renderable(string $viewId, string $displayId, array $args = []): array {
+  $view = Views::getView($viewId);
+  if (!$view) {
+    return [];
+  }
+
+  if (!$view->access($displayId)) {
+    return [];
+  }
+
+  $build = $view->buildRenderable($displayId, $args);
+  return is_array($build) ? $build : [];
 }

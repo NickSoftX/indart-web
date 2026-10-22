@@ -1,0 +1,27 @@
+uuid: cedccd6e-e67e-44a3-a13f-74522406351a
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_grid_items
+    - paragraphs.paragraphs_type.icon_grid
+    - paragraphs.paragraphs_type.icon_item
+  module:
+    - entity_reference_revisions
+id: paragraph.icon_grid.field_grid_items
+field_name: field_grid_items
+entity_type: paragraph
+bundle: icon_grid
+label: Items
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      icon_item: icon_item
+    negate: 0
+field_type: entity_reference_revisions

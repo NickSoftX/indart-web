@@ -1,0 +1,16 @@
+uuid: d67871de-c210-4736-a512-d88c35b731cc
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.section_heading
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.section_heading
+target_entity_type_id: paragraph
+target_bundle: section_heading
+default_langcode: site_default
+language_alterable: true

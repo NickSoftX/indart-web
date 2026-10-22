@@ -1,0 +1,43 @@
+uuid: 1cc7e32e-c3cf-4fcd-b96a-957cfc6245e4
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.section_heading.field_section_intro
+    - field.field.paragraph.section_heading.field_section_title
+    - field.field.paragraph.section_heading.field_tight_letter_spacing
+    - paragraphs.paragraphs_type.section_heading
+  module:
+    - text
+id: paragraph.section_heading.default
+targetEntityType: paragraph
+bundle: section_heading
+mode: default
+content:
+  field_section_intro:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_section_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_tight_letter_spacing:
+    type: boolean
+    label: hidden
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden: {  }

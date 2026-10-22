@@ -1,21 +1,21 @@
-<section class="indart-icon-grid indart-icon-grid--{{ variant|default('usp_row') }}" data-component="icon-grid">
-  {% if heading %}
-    <h2 class="indart-icon-grid__heading">{{ heading }}</h2>
-  {% endif %}
-  {% if intro %}
-    <p class="indart-icon-grid__intro">{{ intro }}</p>
-  {% endif %}
-  <div class="indart-icon-grid__items">
+{% if variant == 'why_us_grid' %}
+  <section class="why" data-component="icon-grid">
+    {% if heading %}
+      <h2 class="sec-title">{{ heading }}</h2>
+    {% endif %}
+    {% if intro %}
+      <div class="sec-intro">{{ intro|raw }}</div>
+    {% endif %}
+    <div class="why__grid">
+      {% for item in items %}
+        <p class="why__item">{% if item.text %}{{ item.title }}<br>{{ item.text }}{% else %}{{ item.title }}{% endif %}</p>
+      {% endfor %}
+    </div>
+  </section>
+{% else %}
+  <section class="usp" data-component="icon-grid">
     {% for item in items %}
-      <article class="indart-icon-grid__item">
-        {% if item.icon %}
-          <div class="indart-icon-grid__icon">{{ item.icon|raw }}</div>
-        {% endif %}
-        <h3 class="indart-icon-grid__title">{{ item.title }}</h3>
-        {% if item.text %}
-          <p class="indart-icon-grid__text">{{ item.text }}</p>
-        {% endif %}
-      </article>
+      <p class="usp__item">{{ item.title }}</p>
     {% endfor %}
-  </div>
-</section>
+  </section>
+{% endif %}

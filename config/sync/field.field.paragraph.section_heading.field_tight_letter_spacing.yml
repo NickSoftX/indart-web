@@ -1,0 +1,21 @@
+uuid: 964a67fb-a7bf-46c3-92d9-db938d3c4129
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_tight_letter_spacing
+    - paragraphs.paragraphs_type.section_heading
+id: paragraph.section_heading.field_tight_letter_spacing
+field_name: field_tight_letter_spacing
+entity_type: paragraph
+bundle: section_heading
+label: 'Tight letter spacing'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Pornit
+  off_label: Oprit
+field_type: boolean

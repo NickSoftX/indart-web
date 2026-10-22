@@ -1,0 +1,19 @@
+uuid: 2a9d8d26-d4d2-42fd-8692-6ff19c8e3a20
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_grid_heading
+    - paragraphs.paragraphs_type.icon_grid
+id: paragraph.icon_grid.field_grid_heading
+field_name: field_grid_heading
+entity_type: paragraph
+bundle: icon_grid
+label: Heading
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

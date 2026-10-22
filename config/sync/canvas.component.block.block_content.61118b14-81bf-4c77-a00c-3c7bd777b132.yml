@@ -1,0 +1,25 @@
+uuid: 0c6e2fa2-1241-46ce-ac12-ea77a343c931
+langcode: ro
+status: false
+dependencies:
+  content:
+    - 'block_content:cta_banner:61118b14-81bf-4c77-a00c-3c7bd777b132'
+  module:
+    - block_content
+active_version: 200a5905d7e74d38
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'block_content:61118b14-81bf-4c77-a00c-3c7bd777b132'
+        label: 'Homepage catalog heading'
+        label_display: '0'
+        provider: block_content
+        view_mode: full
+    fallback_metadata:
+      slot_definitions: null
+label: 'Homepage catalog heading'
+id: block.block_content.61118b14-81bf-4c77-a00c-3c7bd777b132
+provider: block_content
+source: block
+source_local_id: 'block_content:61118b14-81bf-4c77-a00c-3c7bd777b132'

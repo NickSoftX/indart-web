@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\ContentEntityInterface;
-use Drupal\Core\Field\FieldDefinitionInterface;
 
 /**
  * Rebuilds translation TODO rows used by the translation_todo admin view.
@@ -16,10 +15,8 @@ function indart_site_rebuild_translation_todo(): int {
   $count = 0;
   $entityTypeManager = \Drupal::entityTypeManager();
   $targets = [
-    'node' => ['product', 'project', 'faq', 'showroom', 'page', 'basic_page'],
-    'taxonomy_term' => ['category', 'fabric_collection', 'faq_group'],
-    'paragraph' => ['spec_row', 'product_variant'],
-    'block_content' => ['info_tabs', 'cta_banner', 'brand_logos', 'stats_counters'],
+    'taxonomy_term' => ['category'],
+    'block_content' => ['hero_slider', 'icon_grid', 'cta_banner'],
   ];
 
   foreach ($targets as $entityTypeId => $bundles) {
@@ -35,10 +32,7 @@ function indart_site_rebuild_translation_todo(): int {
         if (!$entity instanceof ContentEntityInterface) {
           continue;
         }
-        foreach ($entity->getTranslationLanguages() as $language) {
-          $translation = $entity->getTranslation($language->getId());
-          $count += indart_site_collect_entity_todos($database, $translation);
-        }
+        $count += indart_site_collect_entity_todos($database, $entity);
       }
     }
   }
@@ -47,62 +41,46 @@ function indart_site_rebuild_translation_todo(): int {
 }
 
 /**
- * Scan one content entity translation and persist TODO hits.
+ * Scan one content entity and persist translation-needed hits.
  */
 function indart_site_collect_entity_todos(Connection $database, ContentEntityInterface $entity): int {
-  $inserted = 0;
-  foreach ($entity->getFieldDefinitions() as $fieldName => $definition) {
-    if (!indart_site_is_text_field($definition)) {
-      continue;
-    }
-
-    $items = $entity->get($fieldName);
-    if ($items->isEmpty()) {
-      continue;
-    }
-    $mainProperty = $items->getFieldDefinition()->getFieldStorageDefinition()->getMainPropertyName() ?: 'value';
-    foreach ($items as $item) {
-      $value = trim((string) ($item->get($mainProperty)->getValue() ?? ''));
-      if ($value === '') {
-        continue;
-      }
-      $todoType = str_contains($value, '[RU TODO]') ? 'RU' : (str_contains($value, '[RO TODO]') ? 'RO' : '');
-      if ($todoType === '') {
-        continue;
-      }
-
-      $database->insert('indart_translation_todo')
-        ->fields([
-          'entity_type' => $entity->getEntityTypeId(),
-          'bundle' => $entity->bundle(),
-          'entity_id' => (int) $entity->id(),
-          'langcode' => $entity->language()->getId(),
-          'entity_label' => mb_substr((string) $entity->label(), 0, 255),
-          'field_name' => $fieldName,
-          'todo_type' => $todoType,
-          'field_value' => $value,
-          'changed' => \Drupal::time()->getRequestTime(),
-        ])
-        ->execute();
-      $inserted++;
-    }
+  if (!$entity->hasField('field_needs_translation')) {
+    return 0;
   }
+
+  $inserted = 0;
+  foreach ($entity->getTranslationLanguages() as $language) {
+    $translation = $entity->getTranslation($language->getId());
+    $needsTranslation = (int) ($translation->get('field_needs_translation')->value ?? 0);
+    if ($needsTranslation !== 1) {
+      continue;
+    }
+
+    $database->insert('indart_translation_todo')
+      ->fields([
+        'entity_type' => $translation->getEntityTypeId(),
+        'bundle' => $translation->bundle(),
+        'entity_id' => (int) $translation->id(),
+        'langcode' => $translation->language()->getId(),
+        'entity_label' => mb_substr((string) $translation->label(), 0, 255),
+        'field_name' => 'field_needs_translation',
+        'todo_type' => 'RU',
+        'field_value' => 'Needs translation',
+        'changed' => \Drupal::time()->getRequestTime(),
+      ])
+      ->execute();
+    $inserted++;
+  }
+
   return $inserted;
 }
 
 /**
- * Limit scanning to relevant text-like fields.
+ * Implements hook_page_attachments().
  */
-function indart_site_is_text_field(FieldDefinitionInterface $definition): bool {
-  $type = $definition->getType();
-  return in_array($type, [
-    'string',
-    'string_long',
-    'text',
-    'text_long',
-    'text_with_summary',
-    'email',
-    'telephone',
-    'link',
-  ], TRUE);
+function indart_site_page_attachments(array &$attachments): void {
+  $routeName = (string) \Drupal::routeMatch()->getRouteName();
+  if (str_starts_with($routeName, 'mercury_editor.')) {
+    $attachments['#attached']['library'][] = 'indart_site/mercury_admin';
+  }
 }

@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - canvas.component.sdc.indart.category-card
+    - canvas.component.sdc.indart.drawer
     - canvas.component.sdc.indart.fabric-collection
     - canvas.component.sdc.indart.info-tabs
     - canvas.component.sdc.indart.interior-gallery
@@ -18,14 +19,13 @@ dependencies:
     - canvas.component.sdc.indart.spec-table
     - canvas.component.sdc.indart.variant-price-cards
     - canvas.component.sdc.indart.video-block
-    - canvas.component.sdc.navigation.message
-    - canvas.component.sdc.navigation.title
     - canvas.component.sdc.olivero.teaser
 name: Altele
 configEntityTypeId: component
 weight: 0
 items:
   - sdc.indart.category-card
+  - sdc.indart.drawer
   - sdc.indart.fabric-collection
   - sdc.indart.info-tabs
   - sdc.indart.interior-gallery
@@ -40,6 +40,4 @@ items:
   - sdc.indart.spec-table
   - sdc.indart.variant-price-cards
   - sdc.indart.video-block
-  - sdc.navigation.message
-  - sdc.navigation.title
   - sdc.olivero.teaser

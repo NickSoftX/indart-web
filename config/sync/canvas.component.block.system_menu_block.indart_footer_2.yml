@@ -6,9 +6,21 @@ dependencies:
     - system.menu.indart_footer_2
   module:
     - system
-active_version: 056efce7dbd412e3
+active_version: 0301af87b7137dd2
 versioned_properties:
   active:
+    settings:
+      default_settings:
+        id: 'system_menu_block:indart_footer_2'
+        label: Servicii
+        label_display: '0'
+        provider: system
+        level: 1
+        depth: null
+        expand_all_items: false
+    fallback_metadata:
+      slot_definitions: null
+  056efce7dbd412e3:
     settings:
       default_settings:
         id: 'system_menu_block:indart_footer_2'
@@ -20,7 +32,7 @@ versioned_properties:
         expand_all_items: false
     fallback_metadata:
       slot_definitions: null
-label: 'INDART Footer Column 2'
+label: Servicii
 id: block.system_menu_block.indart_footer_2
 provider: system
 source: block

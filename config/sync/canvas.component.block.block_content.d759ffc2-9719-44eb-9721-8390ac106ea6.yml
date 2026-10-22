@@ -1,0 +1,25 @@
+uuid: dbd88f86-d38f-41ab-90a0-d71adbb54593
+langcode: ro
+status: false
+dependencies:
+  content:
+    - 'block_content:cta_banner:d759ffc2-9719-44eb-9721-8390ac106ea6'
+  module:
+    - block_content
+active_version: 44a678cd61512054
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'block_content:d759ffc2-9719-44eb-9721-8390ac106ea6'
+        label: 'Homepage promo right'
+        label_display: '0'
+        provider: block_content
+        view_mode: full
+    fallback_metadata:
+      slot_definitions: null
+label: 'Homepage promo right'
+id: block.block_content.d759ffc2-9719-44eb-9721-8390ac106ea6
+provider: block_content
+source: block
+source_local_id: 'block_content:d759ffc2-9719-44eb-9721-8390ac106ea6'

@@ -26,19 +26,20 @@ module:
   focal_point: 0
   help: 0
   image: 0
+  indart_dev: 0
   indart_site: 0
   language: 0
-  layout_builder: 0
   layout_discovery: 0
+  layout_paragraphs: 0
   link: 0
   locale: 0
   media: 0
   media_library: 0
   menu_link_content: 0
   menu_ui: 0
+  mercury_editor: 0
   metatag: 0
   mysql: 0
-  navigation: 0
   node: 0
   office_hours: 0
   options: 0
@@ -48,6 +49,7 @@ module:
   redirect: 0
   responsive_image: 0
   simple_sitemap: 0
+  style_options: 0
   system: 0
   taxonomy: 0
   telephone: 0
@@ -66,4 +68,5 @@ theme:
   claro: 0
   indart: 0
   canvas_stark: 0
+  gin: 0
 profile: standard

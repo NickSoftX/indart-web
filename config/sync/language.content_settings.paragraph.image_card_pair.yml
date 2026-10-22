@@ -1,0 +1,16 @@
+uuid: aa65bcae-a2f5-451c-b5f2-81fd197edea4
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.image_card_pair
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.image_card_pair
+target_entity_type_id: paragraph
+target_bundle: image_card_pair
+default_langcode: site_default
+language_alterable: true

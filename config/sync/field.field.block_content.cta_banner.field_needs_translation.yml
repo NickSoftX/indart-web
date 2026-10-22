@@ -1,0 +1,21 @@
+uuid: f89fbe8b-97f4-43dc-9573-02d9739873f1
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.cta_banner
+    - field.storage.block_content.field_needs_translation
+id: block_content.cta_banner.field_needs_translation
+field_name: field_needs_translation
+entity_type: block_content
+bundle: cta_banner
+label: 'Needs translation'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Pornit
+  off_label: Oprit
+field_type: boolean

@@ -1,0 +1,21 @@
+uuid: b5e08cf7-0204-4af0-9eb3-4dcb22567f91
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.icon_grid
+    - field.storage.block_content.field_needs_translation
+id: block_content.icon_grid.field_needs_translation
+field_name: field_needs_translation
+entity_type: block_content
+bundle: icon_grid
+label: 'Needs translation'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Pornit
+  off_label: Oprit
+field_type: boolean

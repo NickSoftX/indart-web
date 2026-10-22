@@ -11,10 +11,15 @@
     "capture:home-final": "npm run build --silent && node dist/capture-home-final.js",
     "classify:home-visibility": "npm run build --silent && node dist/classify-home-visibility.js",
     "check:home-text": "npm run build --silent && node dist/check-home-text-presence.js",
+    "measure:reference": "npm run build --silent && node dist/measure-reference.js",
+    "measure:ru-structure": "npm run build --silent && node dist/measure-ru-structure.js",
     "geodiff": "npm run build --silent && node dist/geodiff.js",
     "diff:section": "npm run build --silent && node dist/diff-section.js",
     "diff": "npm run build --silent && node dist/diff-phase11.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:translation-mercury": "playwright test -c playwright.config.ts --headed translation-mercury.spec.ts",
+    "test:translation-mercury:3x": "for i in 1 2 3; do echo \"\\n--- translation-mercury run $i/3 ---\"; npm run test:translation-mercury || exit 1; done",
+    "test:translation-mercury:ci": "xvfb-run -a npm run test:translation-mercury:3x"
   },
   "keywords": [],
   "author": "",
@@ -29,6 +34,7 @@
     "pngjs": "^7.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.5",
     "@types/pngjs": "^6.0.5",
     "ts-node": "^10.9.2",

@@ -1,0 +1,21 @@
+uuid: c238e782-0a5e-40b3-85db-f7cbd6e1298b
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_view_display_id
+field_name: field_view_display_id
+entity_type: paragraph
+type: string
+settings:
+  max_length: 128
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

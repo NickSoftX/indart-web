@@ -15,6 +15,7 @@
         }
     ],
     "require": {
+        "cweagans/composer-patches": "^2.0",
         "composer/installers": "^2.3",
         "drupal/canvas": "^1.12",
         "drupal/core-composer-scaffold": "^11.4",
@@ -23,6 +24,9 @@
         "drupal/core-recommended": "^11.4",
         "drupal/field_group": "^4.0",
         "drupal/focal_point": "^2.1",
+        "drupal/gin": "^5.0",
+        "drupal/layout_paragraphs": "3.0.1",
+        "drupal/mercury_editor": "^3.0",
         "drupal/metatag": "^2.2",
         "drupal/office_hours": "^1.29",
         "drupal/paragraphs": "^1.23",
@@ -43,6 +47,7 @@
             "drupal/core-composer-scaffold": true,
             "drupal/core-recipe-unpack": true,
             "drupal/core-project-message": true,
+            "cweagans/composer-patches": true,
             "phpstan/extension-installer": true,
             "dealerdirect/phpcodesniffer-composer-installer": true,
             "php-http/discovery": true,
@@ -109,6 +114,11 @@
                 "  * Remove the plugin that prints this message:",
                 "      composer remove drupal/core-project-message"
             ]
-        }
+        },
+        "composer-exit-on-patch-failure": true,
+        "patches": {}
+    },
+    "require-dev": {
+        "drupal/core-dev": "^11.4"
     }
 }

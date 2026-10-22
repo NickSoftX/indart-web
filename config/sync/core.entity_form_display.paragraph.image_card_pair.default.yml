@@ -1,0 +1,29 @@
+uuid: c49555b4-b52d-4dd9-9f64-dbe79a8ac8bd
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.image_card_pair.field_pair_cards
+    - paragraphs.paragraphs_type.image_card_pair
+  module:
+    - paragraphs
+id: paragraph.image_card_pair.default
+targetEntityType: paragraph
+bundle: image_card_pair
+mode: default
+content:
+  field_pair_cards:
+    type: entity_reference_paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

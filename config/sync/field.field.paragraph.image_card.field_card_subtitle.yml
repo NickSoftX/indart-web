@@ -1,0 +1,19 @@
+uuid: f0209322-0c87-4474-bf95-deee44e446d7
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_card_subtitle
+    - paragraphs.paragraphs_type.image_card
+id: paragraph.image_card.field_card_subtitle
+field_name: field_card_subtitle
+entity_type: paragraph
+bundle: image_card
+label: 'Card subtitle'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

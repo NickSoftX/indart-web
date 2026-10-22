@@ -1,0 +1,18 @@
+uuid: 2cda85a8-bf2e-4a4e-9f2a-7f35c8c0b9f8
+langcode: ro
+status: true
+dependencies:
+  module:
+    - block_content
+id: block_content.field_needs_translation
+field_name: field_needs_translation
+entity_type: block_content
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

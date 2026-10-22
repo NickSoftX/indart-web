@@ -3,6 +3,6 @@ langcode: ro
 status: true
 dependencies: {  }
 id: indart_footer_1
-label: 'INDART Footer Column 1'
+label: Catalog
 description: 'Footer links column 1'
 locked: false

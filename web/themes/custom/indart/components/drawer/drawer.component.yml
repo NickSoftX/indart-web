@@ -1,0 +1,3 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/modules/sdc/src/metadata.schema.json
+name: Drawer
+description: Homepage off-canvas drawer matching the Wix reference.

@@ -1,0 +1,43 @@
+uuid: c4f500e1-40cd-43d7-bc01-947827e013fd
+langcode: ro
+status: true
+dependencies:
+  config:
+    - node.type.faq
+    - node.type.page
+    - node.type.product
+    - node.type.project
+    - node.type.showroom
+    - taxonomy.vocabulary.category
+  module:
+    - block_content
+    - content_translation
+    - node
+    - paragraphs
+    - system
+id: translator
+label: Translator
+weight: 5
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access content overview'
+  - 'administer menu'
+  - 'create content translations'
+  - 'translate any entity'
+  - 'translate block_content'
+  - 'translate category taxonomy_term'
+  - 'translate editable entities'
+  - 'translate faq node'
+  - 'translate page node'
+  - 'translate paragraph'
+  - 'translate product node'
+  - 'translate project node'
+  - 'translate showroom node'
+  - 'update content translations'
+  - 'view all revisions'
+  - 'view faq revisions'
+  - 'view page revisions'
+  - 'view product revisions'
+  - 'view project revisions'
+  - 'view showroom revisions'

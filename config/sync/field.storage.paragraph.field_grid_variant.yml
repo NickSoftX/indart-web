@@ -1,0 +1,27 @@
+uuid: dc13a797-bf75-4e84-8d72-490f09d2bbc5
+langcode: ro
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_grid_variant
+field_name: field_grid_variant
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: usp_row
+      label: 'USP row'
+    -
+      value: why_us_grid
+      label: 'Why us grid'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

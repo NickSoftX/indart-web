@@ -1,0 +1,10 @@
+uuid: 388295c6-e748-4db6-a6f0-265a33f2b8f0
+langcode: ro
+status: true
+dependencies: {  }
+id: icon_grid
+label: 'Icon grid'
+icon_uuid: null
+icon_default: null
+description: 'USP or Why us section with nested items.'
+behavior_plugins: {  }

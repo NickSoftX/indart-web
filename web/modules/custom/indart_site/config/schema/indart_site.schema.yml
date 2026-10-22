@@ -37,6 +37,9 @@ indart_site.settings:
         youtube:
           type: string
           label: 'YouTube URL'
+        tiktok:
+          type: string
+          label: 'TikTok URL'
     messenger:
       type: mapping
       label: 'Messenger links'

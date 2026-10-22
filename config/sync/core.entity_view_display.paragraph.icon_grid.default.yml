@@ -1,0 +1,52 @@
+uuid: 90fd5502-83d9-4188-a3cf-51770a628f62
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.icon_grid.field_grid_heading
+    - field.field.paragraph.icon_grid.field_grid_intro
+    - field.field.paragraph.icon_grid.field_grid_items
+    - field.field.paragraph.icon_grid.field_grid_variant
+    - paragraphs.paragraphs_type.icon_grid
+  module:
+    - entity_reference_revisions
+    - options
+    - text
+id: paragraph.icon_grid.default
+targetEntityType: paragraph
+bundle: icon_grid
+mode: default
+content:
+  field_grid_heading:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_grid_intro:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_grid_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_grid_variant:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

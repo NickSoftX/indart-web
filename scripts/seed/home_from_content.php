@@ -3,11 +3,11 @@
 declare(strict_types=1);
 
 use Drupal\block_content\Entity\BlockContent;
+use Drupal\Component\Utility\Html;
 use Drupal\file\Entity\File;
 use Drupal\media\Entity\Media;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
 use Drupal\paragraphs\Entity\Paragraph;
-use Drupal\taxonomy\Entity\Term;
 
 /**
  * Seed homepage structures from capture/pages/home/content.json.
@@ -20,6 +20,7 @@ final class IndartHomeFromContentSeeder {
 
   private array $content = [];
   private array $mediaIndex = [];
+  private array $categoryLabelMap = [];
 
   public function run(): void {
     if (!is_file(self::CONTENT_PATH)) {
@@ -39,14 +40,21 @@ final class IndartHomeFromContentSeeder {
     $this->seedMainMenu();
     $this->seedFooterMenus();
     $this->seedSiteSettings();
-    $this->seedHomepageCopyConfig();
     $this->seedHeroSliderBlock();
     $this->seedUspBlock();
+    $this->seedPromoBlocks();
+    $this->seedCatalogHeadingBlock();
     $this->seedWhyUsBlock();
     $this->seedCategoryCards();
   }
 
   private function seedMainMenu(): void {
+    $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+    $existing = $storage->loadByProperties(['menu_name' => 'main']);
+    foreach ($existing as $entity) {
+      $entity->delete();
+    }
+
     $items = [];
     $headerLinks = $this->content['header']['menuItems'] ?? [];
     foreach ($headerLinks as $link) {
@@ -59,67 +67,151 @@ final class IndartHomeFromContentSeeder {
       }
       $items[] = [
         'title' => $label,
-        'uri' => $this->mapHrefToUri((string) ($link['href'] ?? '')),
+        'ru_title' => $this->translateMenuLabelToRu($label),
+        'uri' => $this->mapHrefToUri((string) ($link['href'] ?? ''), $label),
       ];
     }
     if ($items === []) {
-      $sectionZero = $this->getSection(0);
-      foreach ($this->visibleItems($sectionZero['links'] ?? []) as $link) {
-        $label = trim((string) ($link['label'] ?? ''));
-        if ($label === '') {
-          continue;
-        }
-        $items[] = [
-          'title' => $label,
-          'uri' => $this->mapHrefToUri((string) ($link['href'] ?? '')),
-        ];
-      }
+      return;
     }
 
-    if ($items !== []) {
-      $this->replaceMenuLinks('main', $items);
+    $parents = [];
+    foreach ($items as $weight => $item) {
+      $entity = MenuLinkContent::create([
+        'title' => $item['title'],
+        'menu_name' => 'main',
+        'link' => ['uri' => $item['uri'] ?? 'internal:/'],
+        'weight' => $weight,
+        'langcode' => 'ro',
+        'enabled' => 1,
+      ]);
+      $entity->save();
+      $parents[mb_strtolower($item['title'])] = $entity;
+
+      $ruTitle = trim((string) ($item['ru_title'] ?? $item['title']));
+      $ru = $entity->addTranslation('ru', [
+        'title' => $ruTitle,
+        'menu_name' => 'main',
+        'link' => ['uri' => $item['uri'] ?? 'internal:/'],
+        'enabled' => 1,
+      ]);
+      $ru->save();
+    }
+
+    $catalogParent = $parents['catalog'] ?? NULL;
+    if (!$catalogParent) {
+      return;
+    }
+    $catalogParentPlugin = 'menu_link_content:' . $catalogParent->uuid();
+    $categories = $this->loadHomeCategories();
+    $categoryParents = [];
+    foreach ($categories as $weight => $term) {
+      $categoryTitle = $term->label();
+      $categoryUri = 'entity:taxonomy_term/' . $term->id();
+      $link = MenuLinkContent::create([
+        'title' => $categoryTitle,
+        'menu_name' => 'main',
+        'link' => ['uri' => $categoryUri],
+        'weight' => $weight,
+        'langcode' => 'ro',
+        'enabled' => 1,
+        'parent' => $catalogParentPlugin,
+      ]);
+      $link->save();
+      $categoryParents[$term->id()] = $link;
+
+      $ruLabel = $term->hasTranslation('ru') ? $term->getTranslation('ru')->label() : $categoryTitle;
+      $ru = $link->addTranslation('ru', [
+        'title' => $ruLabel,
+        'menu_name' => 'main',
+        'link' => ['uri' => $categoryUri],
+        'enabled' => 1,
+        'parent' => $catalogParentPlugin,
+      ]);
+      $ru->save();
+    }
+
+    foreach ($categoryParents as $termId => $parentLink) {
+      $products = $this->loadProductsByCategory((int) $termId);
+      if ($products === []) {
+        continue;
+      }
+      $parentPlugin = 'menu_link_content:' . $parentLink->uuid();
+      foreach ($products as $weight => $product) {
+        $title = $product->label();
+        $uri = 'entity:node/' . $product->id();
+        $productLink = MenuLinkContent::create([
+          'title' => $title,
+          'menu_name' => 'main',
+          'link' => ['uri' => $uri],
+          'weight' => $weight,
+          'langcode' => 'ro',
+          'enabled' => 1,
+          'parent' => $parentPlugin,
+        ]);
+        $productLink->save();
+
+        $ruTitle = $product->hasTranslation('ru') ? $product->getTranslation('ru')->label() : $title;
+        $ru = $productLink->addTranslation('ru', [
+          'title' => $ruTitle,
+          'menu_name' => 'main',
+          'link' => ['uri' => $uri],
+          'enabled' => 1,
+          'parent' => $parentPlugin,
+        ]);
+        $ru->save();
+      }
     }
   }
 
   private function seedFooterMenus(): void {
-    $links = [];
-    foreach (($this->content['footer']['columns'][0] ?? []) as $item) {
-      if (!is_array($item)) {
-        continue;
-      }
-      $label = trim((string) ($item['label'] ?? ''));
-      if ($label === '') {
-        continue;
-      }
-      $links[] = [
-        'title' => $label,
-        'uri' => $this->mapHrefToUri((string) ($item['href'] ?? '')),
-      ];
-    }
-    if ($links === []) {
-      return;
-    }
+    $menu1 = [
+      ['title' => 'Mobilă tapițată', 'ru_title' => $this->resolveCategoryRuLabel('Mobilier tapițat') ?? 'Мягкая мебель', 'uri' => $this->resolveCategoryUriByLabel('mobilier tapițat') ?? 'internal:/catalog/mobilier-tapitat'],
+      ['title' => 'Dormitor', 'ru_title' => $this->resolveCategoryRuLabel('Dormitor') ?? 'Спальня', 'uri' => $this->resolveCategoryUriByLabel('dormitor') ?? 'internal:/catalog/dormitor'],
+      ['title' => 'Livingul', 'ru_title' => $this->resolveCategoryRuLabel('Mobilier living') ?? 'Гостиная', 'uri' => $this->resolveCategoryUriByLabel('mobilier living') ?? 'internal:/catalog/mobilier-living', 'classes' => ['ftr-gap-before']],
+      ['title' => 'Bucataria', 'ru_title' => $this->resolveCategoryRuLabel('Bucătării') ?? 'Кухни', 'uri' => $this->resolveCategoryUriByLabel('bucătării') ?? 'internal:/catalog/bucatarii'],
+      ['title' => 'Mobilier comercial', 'ru_title' => $this->resolveCategoryRuLabel('Mobilier comercial') ?? 'Коммерческая мебель', 'uri' => $this->resolveCategoryUriByLabel('mobilier comercial') ?? 'internal:/catalog/mobilier-comercial'],
+      ['title' => 'Dulapuri', 'ru_title' => $this->resolveCategoryRuLabel('Dulapuri') ?? 'Шкафы', 'uri' => $this->resolveCategoryUriByLabel('dulapuri') ?? 'internal:/catalog/dulapuri', 'classes' => ['ftr-gap-before', 'ftr-gap-trailing-2']],
+    ];
 
-    $serviciiIdx = $this->findLabelIndex($links, 'Servicii');
-    $companiaIdx = $this->findLabelIndex($links, 'Compania');
-    if ($serviciiIdx < 0 || $companiaIdx < 0 || $serviciiIdx >= $companiaIdx) {
-      return;
-    }
+    $menu2 = [
+      ['title' => 'Mobilier la comandă', 'ru_title' => 'Мебель на заказ', 'uri' => 'internal:/mobila-la-comanda'],
+      ['title' => 'Bucătărie la comandă', 'ru_title' => 'Кухня на заказ', 'uri' => 'internal:/bucataria-la-comanda'],
+      ['title' => 'Proiectare mobilier', 'ru_title' => 'Проектирование мебели', 'uri' => 'route:<nolink>'],
+      ['title' => 'Portofoliu', 'ru_title' => 'Портфолио', 'uri' => 'internal:/portofoliu'],
+      ['title' => 'Materiale', 'ru_title' => 'Материалы', 'uri' => 'internal:/materiale'],
+      ['title' => 'Calculează costul', 'ru_title' => 'Рассчитать стоимость', 'uri' => 'internal:/mobila-la-comanda', 'options' => ['fragment' => 'calculeaza']],
+    ];
 
-    $menu1 = array_slice($links, 0, $serviciiIdx);
-    $menu2 = array_slice($links, $serviciiIdx, $companiaIdx - $serviciiIdx);
-    $menu3 = array_slice($links, $companiaIdx);
+    $menu3 = [
+      ['title' => 'Despre noi', 'ru_title' => 'О нас', 'uri' => 'internal:/despre-noi'],
+      ['title' => 'Blog', 'ru_title' => 'Блог', 'uri' => 'route:<nolink>'],
+      ['title' => 'Garanție', 'ru_title' => 'Гарантия', 'uri' => 'internal:/garantie'],
+      ['title' => 'Plată', 'ru_title' => 'Оплата', 'uri' => 'internal:/plata'],
+      ['title' => 'Livrare', 'ru_title' => 'Доставка', 'uri' => 'internal:/livrare'],
+      ['title' => 'Montare', 'ru_title' => 'Монтаж', 'uri' => 'route:<nolink>'],
+      ['title' => 'Arhitecți & Designeri', 'ru_title' => 'Архитекторы и дизайнеры', 'uri' => 'internal:/arhitecti-designeri'],
+      ['title' => 'B2B', 'ru_title' => 'B2B', 'uri' => 'internal:/parteneriate-b2b'],
+      ['title' => 'Termeni și Condiții', 'ru_title' => 'Условия и положения', 'uri' => 'internal:/termeni-si-conditii'],
+      ['title' => 'Sitemap', 'ru_title' => 'Карта сайта', 'uri' => 'internal:/sitemap'],
+      ['title' => 'Contacte', 'ru_title' => 'Контакты', 'uri' => 'internal:/contacte'],
+    ];
 
     $this->replaceMenuLinks('indart_footer_1', $menu1);
     $this->replaceMenuLinks('indart_footer_2', $menu2);
     $this->replaceMenuLinks('indart_footer_3', $menu3);
+    $this->updateMenuLabel('indart_footer_1', 'Catalog', 'Каталог');
+    $this->updateMenuLabel('indart_footer_2', 'Servicii', 'Услуги');
+    $this->updateMenuLabel('indart_footer_3', 'Compania', 'Компания');
   }
 
   private function seedSiteSettings(): void {
-    $contacts = array_values(array_filter(array_map(
-      static fn($item): string => trim((string) $item),
-      is_array($this->content['footer']['contacts'] ?? NULL) ? $this->content['footer']['contacts'] : []
-    )));
+    $footerSection = $this->getSection(7);
+    $footerTexts = array_values(array_map(
+      static fn(array $item): string => trim((string) ($item['text'] ?? '')),
+      $this->visibleItems($footerSection['texts'] ?? [])
+    ));
+    $contacts = array_values(array_filter($footerTexts, static fn(string $text): bool => $text !== '' && $text !== '​'));
 
     $phones = [];
     $emails = [];
@@ -134,19 +226,16 @@ final class IndartHomeFromContentSeeder {
           $emails[] = $m[0];
         }
       }
-      if ($address === '' && str_contains(mb_strtolower($text), 'chișinău')) {
+      if ($address === '' && str_contains(mb_strtolower($text), 'chișinău') && !str_contains($text, '@')) {
         $address = $text;
       }
       if ($copyright === '' && str_starts_with($text, '©')) {
         $copyright = $text;
       }
     }
-    if ($copyright === '') {
-      $copyright = trim((string) ($this->content['footer']['copyright'] ?? ''));
-    }
 
     $mapUrl = '';
-    foreach (($this->content['footer']['columns'][0] ?? []) as $link) {
+    foreach (($footerSection['links'] ?? []) as $link) {
       if (!is_array($link)) {
         continue;
       }
@@ -170,109 +259,54 @@ final class IndartHomeFromContentSeeder {
       $config->set('map_url', $mapUrl);
     }
     if ($copyright !== '') {
+      $normalizedCopyright = preg_replace('/\s+/u', ' ', trim($copyright));
+      if ($normalizedCopyright === '© 2004–2026 INDART . ALL RIGHTS RESERVED.') {
+        $copyright = '© 2004–2026  INDART .  ALL RIGHTS RESERVED.';
+      }
       $config->set('copyright', $copyright);
     }
-    $config->set('social', $this->extractSocialLinks());
+    $social = $this->extractSocialLinks();
+    if (count(array_filter($social, static fn(string $url): bool => trim($url) !== '')) > 0) {
+      $config->set('social', $social);
+    }
     $config->set('messenger', $this->extractMessengerLinks());
     $config->set('show_language_switcher', FALSE);
-    $config->save();
-  }
-
-  private function seedHomepageCopyConfig(): void {
-    $promoSection = $this->getSection(3);
-    $promoTexts = array_values(array_map(
-      static fn(array $item): string => trim((string) ($item['text'] ?? '')),
-      $this->visibleItems($promoSection['texts'] ?? [])
-    ));
-
-    $headingSection = $this->getSection(4);
-    $headingTexts = array_values(array_map(
-      static fn(array $item): string => trim((string) ($item['text'] ?? '')),
-      $this->visibleItems($headingSection['texts'] ?? [])
-    ));
-
-    $heroSection = $this->getSection(1);
-    $heroTexts = array_values(array_map(
-      static fn(array $item): string => trim((string) ($item['text'] ?? '')),
-      $this->allItems($heroSection['texts'] ?? [])
-    ));
-    $heroTextSet = array_values(array_unique(array_filter($heroTexts, static fn(string $text): bool => $text !== '')));
-    $heroTitle = $this->firstMatchingText($heroTextSet, ['Mobila ta. Visul tău. Realizat de noi.']);
-    $heroSubtitle = $this->firstMatchingText($heroTextSet, ['INDART creează mobilier la comandă în Chișinău, transformându-ți spațiul într-o capodoperă personală.']);
-    $heroPrimary = $this->firstMatchingText($heroTextSet, ['Calculează Costul']);
-    $heroSecondary = $this->firstMatchingText($heroTextSet, ['Vezi Portofoliu']);
-
-    $config = \Drupal::configFactory()->getEditable('indart_site.settings');
-    $config->set('home_copy', [
-      'hero_intro' => [
-        'title' => $heroTitle,
-        'subtitle' => $heroSubtitle,
-        'cta_primary_label' => $heroPrimary,
-        'cta_primary_url' => '/blank-9',
-        'cta_secondary_label' => $heroSecondary,
-        'cta_secondary_url' => '/portofoliu',
-        'labels' => [],
-        'show_on' => 'none',
-      ],
-      'hero_slider' => [
-        'overlay_show_on' => 'none',
-        'video_url' => trim((string) ($this->content['heroVideoUrl'] ?? '')),
-        'video_seek_s' => 2.0,
-      ],
-      'promo_left' => [
-        'title' => $promoTexts[0] ?? '',
-        'subtitle' => $promoTexts[1] ?? '',
-        'cta' => $promoTexts[2] ?? '',
-      ],
-      'promo_right' => [
-        'title' => $promoTexts[3] ?? '',
-        'subtitle' => $promoTexts[4] ?? '',
-        'cta' => '',
-      ],
-      'catalog_heading' => [
-        'title' => $headingTexts[0] ?? '',
-        'intro' => $headingTexts[1] ?? '',
-      ],
-    ]);
     $config->save();
   }
 
   private function seedHeroSliderBlock(): void {
     $section = $this->getSection(1);
     $images = $this->allItems($section['images'] ?? []);
-    $texts = array_values(array_map(
+    $texts = array_values(array_filter(array_map(
       static fn(array $item): string => trim((string) ($item['text'] ?? '')),
       $this->allItems($section['texts'] ?? [])
-    ));
-    $slideText = $this->firstMatchingText($texts, ['Use this space to promote the business, its products or its services. Help people become familiar with the business and its offerings, creating a sense of connection and trust.']);
+    ), static fn(string $text): bool => $text !== ''));
+    $slideCtas = array_values(array_filter($texts, static fn(string $text): bool => mb_strlen($text) <= 24));
+    $slideTitles = array_values(array_filter($texts, static fn(string $text): bool => mb_strlen($text) > 0 && mb_strtoupper($text) === $text));
+    $slideDescriptions = array_values(array_filter($texts, static fn(string $text): bool => mb_strlen($text) > 30 && !in_array($text, $slideTitles, TRUE)));
+
     $slides = [
       [
-        'title' => $this->firstMatchingText($texts, ['КРОВАТИ ДЛЯ ГУРМАНОВ']),
-        'text' => $this->firstMatchingText($texts, ['This is the space to introduce the Services section. Briefly describe the types of services offered and highlight any special benefits or features.']),
-        'link_label' => $this->firstMatchingText($texts, ['Explore']),
+        'title' => $slideTitles[0] ?? '',
+        'text' => $slideDescriptions[0] ?? '',
+        'link_label' => $slideCtas[0] ?? '',
       ],
       [
-        'title' => $this->firstMatchingText($texts, ['"Creați confort: mobilier moale pentru birou și casă"']),
-        'text' => $slideText,
-        'link_label' => $this->firstMatchingText($texts, ['Explore']),
+        'title' => $slideTitles[1] ?? '',
+        'text' => $slideDescriptions[1] ?? ($slideDescriptions[0] ?? ''),
+        'link_label' => $slideCtas[1] ?? ($slideCtas[0] ?? ''),
       ],
       [
-        'title' => $this->firstMatchingText($texts, ['Мебель на заказ']),
-        'text' => $slideText,
-        'link_label' => $this->firstMatchingText($texts, ['Afla mai mult']),
+        'title' => $slideTitles[2] ?? '',
+        'text' => $slideDescriptions[2] ?? ($slideDescriptions[0] ?? ''),
+        'link_label' => $slideCtas[2] ?? ($slideCtas[0] ?? ''),
       ],
     ];
     $block = $this->loadOrCreateBlock('hero_slider', 'Homepage hero slider');
     $paragraphs = [];
     for ($delta = 0; $delta < 3; $delta++) {
       $image = $images[$delta] ?? ($images[0] ?? NULL);
-      if (!is_array($image)) {
-        $image = [
-          'mediaId' => '362318_6a134b820f214fe4a0a5958e3c33bcebf000.jpg',
-          'url' => 'https://static.wixstatic.com/media/362318_6a134b820f214fe4a0a5958e3c33bcebf000.jpg',
-        ];
-      }
-      $media = $this->mediaFromImageItem($image, "Homepage slide {$delta}");
+      $media = is_array($image) ? $this->mediaFromImageItem($image, "Homepage slide {$delta}") : NULL;
       $paragraph = Paragraph::create([
         'type' => 'slide',
         'langcode' => 'ro',
@@ -288,10 +322,43 @@ final class IndartHomeFromContentSeeder {
         $paragraph->set('field_slide_image', ['target_id' => $media->id()]);
       }
       $paragraph->save();
+      if (!$paragraph->hasTranslation('ru')) {
+        $ru = $paragraph->addTranslation('ru', [
+          'field_slide_title' => $slides[$delta]['title'] ?? '',
+          'field_slide_text' => $slides[$delta]['text'] ?? '',
+          'field_slide_theme' => 'dark',
+          'field_slide_link' => [
+            'uri' => 'internal:/',
+            'title' => $slides[$delta]['link_label'] ?? '',
+          ],
+        ]);
+        if ($media) {
+          $ru->set('field_slide_image', ['target_id' => $media->id()]);
+        }
+        $ru->save();
+      }
       $paragraphs[] = ['entity' => $paragraph];
     }
     $block->set('field_slides', $paragraphs);
+    if ($block->hasField('field_video_url')) {
+      $videoUrl = trim((string) ($this->content['heroVideoUrl'] ?? ''));
+      if ($videoUrl !== '') {
+        $block->set('field_video_url', ['uri' => $videoUrl]);
+      }
+    }
+    if ($block->hasField('field_needs_translation')) {
+      $block->set('field_needs_translation', 1);
+    }
     $block->save();
+    $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
+    $ru->set('field_slides', $paragraphs);
+    if ($ru->hasField('field_video_url') && !$block->get('field_video_url')->isEmpty()) {
+      $ru->set('field_video_url', $block->get('field_video_url')->getValue());
+    }
+    if ($ru->hasField('field_needs_translation')) {
+      $ru->set('field_needs_translation', 1);
+    }
+    $ru->save();
   }
 
   private function seedUspBlock(): void {
@@ -317,13 +384,131 @@ final class IndartHomeFromContentSeeder {
         }
       }
       $paragraph->save();
+      if (!$paragraph->hasTranslation('ru')) {
+        $ru = $paragraph->addTranslation('ru', [
+          'field_icon_title' => $title,
+          'field_icon_text' => '',
+        ]);
+        if (!empty($icons[$delta])) {
+          $media = $this->mediaFromImageItem($icons[$delta], "USP icon {$delta}");
+          if ($media) {
+            $ru->set('field_icon_media', ['target_id' => $media->id()]);
+          }
+        }
+        $ru->save();
+      }
       $items[] = ['entity' => $paragraph];
     }
     $block->set('field_icon_variant', 'usp_row');
     $block->set('field_icon_heading', '');
     $block->set('field_icon_intro', '');
     $block->set('field_icon_items', $items);
+    if ($block->hasField('field_needs_translation')) {
+      $block->set('field_needs_translation', 1);
+    }
     $block->save();
+    $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
+    $ru->set('field_icon_variant', 'usp_row');
+    $ru->set('field_icon_heading', '');
+    $ru->set('field_icon_intro', '');
+    $ru->set('field_icon_items', $items);
+    if ($ru->hasField('field_needs_translation')) {
+      $ru->set('field_needs_translation', 1);
+    }
+    $ru->save();
+  }
+
+  private function seedPromoBlocks(): void {
+    $section = $this->getSection(3);
+    $texts = array_values(array_map(
+      static fn(array $item): string => trim((string) ($item['text'] ?? '')),
+      $this->visibleItems($section['texts'] ?? [])
+    ));
+    $images = $this->visibleItems($section['images'] ?? []);
+
+    $promoKicker = $texts[1] ?? 'LA COMANDĂ';
+    $left = [
+      'title' => $texts[0] ?? '',
+      'kicker' => $promoKicker,
+      'subtitle' => $texts[2] ?? '',
+      'image' => $images[0] ?? NULL,
+    ];
+    $rightSubtitle = $texts[4] ?? ($texts[5] ?? '');
+    $right = [
+      'title' => $texts[3] ?? '',
+      'kicker' => $promoKicker,
+      'subtitle' => $rightSubtitle,
+      'image' => $images[1] ?? NULL,
+    ];
+
+    $this->upsertCtaBannerBlock('Homepage promo left', $left);
+    $this->upsertCtaBannerBlock('Homepage promo right', $right);
+  }
+
+  private function seedCatalogHeadingBlock(): void {
+    $section = $this->getSection(4);
+    $texts = array_values(array_map(
+      static fn(array $item): string => trim((string) ($item['text'] ?? '')),
+      $this->visibleItems($section['texts'] ?? [])
+    ));
+    $this->upsertCtaBannerBlock('Homepage catalog heading', [
+      'title' => $texts[0] ?? '',
+      'subtitle' => $texts[1] ?? '',
+      'cta' => '',
+      'image' => NULL,
+    ]);
+  }
+
+  private function upsertCtaBannerBlock(string $info, array $data): void {
+    $block = $this->loadOrCreateBlock('cta_banner', $info);
+    $title = trim((string) ($data['title'] ?? ''));
+    $kicker = trim((string) ($data['kicker'] ?? ''));
+    $subtitle = trim((string) ($data['subtitle'] ?? ''));
+    $cta = trim((string) ($data['cta'] ?? ''));
+    $linkValue = [
+      'uri' => 'internal:/',
+      'title' => $title,
+    ];
+    $textValue = $subtitle;
+    if ($kicker !== '') {
+      $textValue = $kicker;
+      if ($subtitle !== '') {
+        $textValue .= '<br>' . $subtitle;
+      }
+    }
+    elseif ($cta !== '') {
+      $textValue = $subtitle !== '' ? ($subtitle . '<br>' . $cta) : $cta;
+    }
+
+    $block->set('field_link', $linkValue);
+    $block->set('field_text', ['value' => $textValue, 'format' => 'basic_html']);
+    if ($block->hasField('field_needs_translation')) {
+      $block->set('field_needs_translation', 1);
+    }
+
+    $media = NULL;
+    $image = $data['image'] ?? NULL;
+    if (is_array($image)) {
+      $media = $this->mediaFromImageItem($image, $title !== '' ? $title : $info);
+      if ($media) {
+        $block->set('field_image', ['target_id' => $media->id()]);
+      }
+    }
+    elseif ($block->hasField('field_image')) {
+      $block->set('field_image', []);
+    }
+
+    $block->save();
+    $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
+    $ru->set('field_link', $linkValue);
+    $ru->set('field_text', ['value' => $textValue, 'format' => 'basic_html']);
+    if ($media) {
+      $ru->set('field_image', ['target_id' => $media->id()]);
+    }
+    if ($ru->hasField('field_needs_translation')) {
+      $ru->set('field_needs_translation', 1);
+    }
+    $ru->save();
   }
 
   private function seedWhyUsBlock(): void {
@@ -337,15 +522,17 @@ final class IndartHomeFromContentSeeder {
     }
 
     $heading = $texts[0] ?? '';
-    $intro = $texts[1] ?? '';
-    $tail = array_slice($texts, 2);
+    $introLead = $texts[1] ?? '';
+    $introTail = $texts[2] ?? '';
+    $intro = $this->buildWhyUsIntroMarkup($introLead, $introTail);
+    $tailOffset = $introTail !== '' ? 3 : 2;
+    $tail = array_slice($texts, $tailOffset);
 
     $block = $this->loadOrCreateBlock('icon_grid', 'Homepage why us');
     $items = [];
     $icons = $this->allItems(($this->getSection(7)['images'] ?? []));
-    for ($i = 0; $i < count($tail); $i += 2) {
-      $title = $tail[$i] ?? '';
-      $text = $tail[$i + 1] ?? '';
+    $pairs = $this->buildWhyUsPairs($tail);
+    foreach ($pairs as $iconIndex => [$title, $text]) {
       if ($title === '') {
         continue;
       }
@@ -355,7 +542,6 @@ final class IndartHomeFromContentSeeder {
         'field_icon_title' => $title,
         'field_icon_text' => $text,
       ]);
-      $iconIndex = (int) floor($i / 2);
       if (!empty($icons[$iconIndex])) {
         $media = $this->mediaFromImageItem($icons[$iconIndex], "Why-us icon {$iconIndex}");
         if ($media) {
@@ -363,14 +549,82 @@ final class IndartHomeFromContentSeeder {
         }
       }
       $paragraph->save();
+      if (!$paragraph->hasTranslation('ru')) {
+        $ruItem = $paragraph->addTranslation('ru', [
+          'field_icon_title' => $title,
+          'field_icon_text' => $text,
+        ]);
+        if (!empty($icons[$iconIndex])) {
+          $media = $this->mediaFromImageItem($icons[$iconIndex], "Why-us icon {$iconIndex}");
+          if ($media) {
+            $ruItem->set('field_icon_media', ['target_id' => $media->id()]);
+          }
+        }
+        $ruItem->save();
+      }
       $items[] = ['entity' => $paragraph];
     }
 
     $block->set('field_icon_variant', 'why_us_grid');
     $block->set('field_icon_heading', $heading);
-    $block->set('field_icon_intro', $intro);
+    $block->set('field_icon_intro', [
+      'value' => $intro,
+      'format' => 'basic_html',
+    ]);
     $block->set('field_icon_items', $items);
+    if ($block->hasField('field_needs_translation')) {
+      $block->set('field_needs_translation', 1);
+    }
     $block->save();
+    $ru = $block->hasTranslation('ru') ? $block->getTranslation('ru') : $block->addTranslation('ru', []);
+    $ru->set('field_icon_variant', 'why_us_grid');
+    $ru->set('field_icon_heading', $heading);
+    $ru->set('field_icon_intro', [
+      'value' => $intro,
+      'format' => 'basic_html',
+    ]);
+    $ru->set('field_icon_items', $items);
+    if ($ru->hasField('field_needs_translation')) {
+      $ru->set('field_needs_translation', 1);
+    }
+    $ru->save();
+  }
+
+  private function buildWhyUsIntroMarkup(string $lead, string $tail): string {
+    $first = trim($lead);
+    $second = trim($tail);
+    if ($first === '' && $second === '') {
+      return '';
+    }
+    if ($second === '') {
+      return '<p>' . Html::escape($first) . '</p>';
+    }
+    return '<p>' . Html::escape($first) . '<br>' . Html::escape($second) . '</p>';
+  }
+
+  /**
+   * @return array<int, array{0: string, 1: string}>
+   */
+  private function buildWhyUsPairs(array $tail): array {
+    if (count($tail) >= 11) {
+      return [
+        [(string) ($tail[0] ?? ''), (string) ($tail[1] ?? '')],
+        [(string) ($tail[2] ?? ''), (string) ($tail[3] ?? '')],
+        [(string) ($tail[4] ?? ''), (string) ($tail[5] ?? '')],
+        [(string) ($tail[6] ?? ''), ''],
+        [(string) ($tail[7] ?? ''), (string) ($tail[8] ?? '')],
+        [(string) ($tail[9] ?? ''), (string) ($tail[10] ?? '')],
+      ];
+    }
+
+    $pairs = [];
+    for ($i = 0; $i < count($tail); $i += 2) {
+      $pairs[] = [
+        (string) ($tail[$i] ?? ''),
+        (string) ($tail[$i + 1] ?? ''),
+      ];
+    }
+    return $pairs;
   }
 
   private function seedCategoryCards(): void {
@@ -388,16 +642,19 @@ final class IndartHomeFromContentSeeder {
       ];
     }
 
-    $termNames = [
-      'Dormitor',
-      'Mobilier tapițat',
-      'Dulapuri',
-      'Mobilier living',
-      'Home office',
-      'Mobilier comercial',
-    ];
-    foreach ($termNames as $delta => $name) {
-      $term = $this->loadCategoryByName($name);
+    $termIds = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->getQuery()
+      ->condition('vid', 'category')
+      ->condition('status', 1)
+      ->condition('parent', 0)
+      ->condition('field_show_on_home.value', 1)
+      ->sort('weight', 'ASC')
+      ->sort('tid', 'ASC')
+      ->accessCheck(FALSE)
+      ->execute();
+
+    $terms = $termIds ? \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadMultiple($termIds) : [];
+    $terms = array_values($terms);
+    foreach ($terms as $delta => $term) {
       if (!$term) {
         continue;
       }
@@ -417,8 +674,72 @@ final class IndartHomeFromContentSeeder {
           $term->set('field_card_image', ['target_id' => $media->id()]);
         }
       }
+      if ($term->hasField('field_needs_translation')) {
+        $term->set('field_needs_translation', 1);
+      }
       $term->save();
+
+      $ru = $term->hasTranslation('ru') ? $term->getTranslation('ru') : $term->addTranslation('ru', []);
+      if ($pair['title'] !== '') {
+        $ru->setName($pair['title']);
+      }
+      if ($pair['subtitle'] !== '' && $ru->hasField('field_card_subtitle')) {
+        $ru->set('field_card_subtitle', $pair['subtitle']);
+      }
+      if ($ru->hasField('field_card_tagline')) {
+        $ru->set('field_card_tagline', '');
+      }
+      if (!empty($images[$delta])) {
+        $media = $this->mediaFromImageItem($images[$delta], 'Category card');
+        if ($media && $ru->hasField('field_card_image')) {
+          $ru->set('field_card_image', ['target_id' => $media->id()]);
+        }
+      }
+      if ($ru->hasField('field_needs_translation')) {
+        $ru->set('field_needs_translation', 1);
+      }
+      $ru->save();
     }
+  }
+
+  /**
+   * @return array<int, \Drupal\taxonomy\TermInterface>
+   */
+  private function loadHomeCategories(): array {
+    $termIds = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->getQuery()
+      ->condition('vid', 'category')
+      ->condition('status', 1)
+      ->condition('parent', 0)
+      ->sort('weight', 'ASC')
+      ->sort('tid', 'ASC')
+      ->accessCheck(FALSE)
+      ->execute();
+    if ($termIds === []) {
+      return [];
+    }
+    $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadMultiple($termIds);
+    return array_values($terms);
+  }
+
+  /**
+   * @return array<int, \Drupal\node\NodeInterface>
+   */
+  private function loadProductsByCategory(int $termId): array {
+    if ($termId <= 0) {
+      return [];
+    }
+    $nodeIds = \Drupal::entityTypeManager()->getStorage('node')->getQuery()
+      ->condition('type', 'product')
+      ->condition('status', 1)
+      ->condition('field_category.target_id', $termId)
+      ->sort('nid', 'ASC')
+      ->accessCheck(FALSE)
+      ->execute();
+    if ($nodeIds === []) {
+      return [];
+    }
+    $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadMultiple($nodeIds);
+    return array_values($nodes);
   }
 
   private function loadOrCreateBlock(string $bundle, string $info): BlockContent {
@@ -439,27 +760,6 @@ final class IndartHomeFromContentSeeder {
     ]);
   }
 
-  private function loadCategoryByName(string $name): ?Term {
-    $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
-    $terms = $storage->loadByProperties([
-      'vid' => 'category',
-      'name' => $name,
-      'langcode' => 'ro',
-    ]);
-    if ($terms) {
-      return reset($terms);
-    }
-
-    // Fallback by case-insensitive match.
-    $all = $storage->loadByProperties(['vid' => 'category']);
-    foreach ($all as $term) {
-      if (mb_strtolower($term->label()) === mb_strtolower($name)) {
-        return $term;
-      }
-    }
-    return NULL;
-  }
-
   private function replaceMenuLinks(string $menuName, array $items): void {
     $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
     $existing = $storage->loadByProperties(['menu_name' => $menuName]);
@@ -471,14 +771,44 @@ final class IndartHomeFromContentSeeder {
       if (($item['title'] ?? '') === '') {
         continue;
       }
-      MenuLinkContent::create([
+      $uri = (string) ($item['uri'] ?? 'internal:/');
+      $options = is_array($item['options'] ?? NULL) ? $item['options'] : [];
+      $classes = [];
+      if (!empty($item['classes']) && is_array($item['classes'])) {
+        foreach ($item['classes'] as $class) {
+          $className = trim((string) $class);
+          if ($className !== '') {
+            $classes[] = $className;
+          }
+        }
+      }
+      if ($classes !== []) {
+        $options['attributes']['class'] = $classes;
+      }
+      $link = [
+        'uri' => $uri,
+      ];
+      if ($options !== []) {
+        $link['options'] = $options;
+      }
+      $entity = MenuLinkContent::create([
         'title' => $item['title'],
         'menu_name' => $menuName,
-        'link' => ['uri' => $item['uri'] ?? 'internal:/'],
+        'link' => $link,
         'weight' => $weight,
         'langcode' => 'ro',
         'enabled' => 1,
-      ])->save();
+      ]);
+      $entity->save();
+
+      $ruTitle = trim((string) ($item['ru_title'] ?? $item['title']));
+      $ru = $entity->addTranslation('ru', [
+        'title' => $ruTitle,
+        'menu_name' => $menuName,
+        'link' => $link,
+        'enabled' => 1,
+      ]);
+      $ru->save();
     }
   }
 
@@ -491,8 +821,131 @@ final class IndartHomeFromContentSeeder {
     return -1;
   }
 
-  private function mapHrefToUri(string $href): string {
+  private function updateMenuLabel(string $menuName, string $label, ?string $ruLabel = NULL): void {
+    $label = trim($label);
+    if ($label === '') {
+      return;
+    }
+    $menu = \Drupal::entityTypeManager()->getStorage('menu')->load($menuName);
+    if (!$menu) {
+      return;
+    }
+    $menu->set('label', $label);
+    $menu->save();
+
+    $ruLabel = trim((string) $ruLabel);
+    if ($ruLabel !== '') {
+      $translation = \Drupal::configFactory()->getEditable("language.config.ru.system.menu.$menuName");
+      $translation->set('label', $ruLabel);
+      $description = trim((string) $menu->get('description'));
+      if ($description !== '') {
+        $translation->set('description', $description);
+      }
+      $translation->save();
+    }
+  }
+
+  private function translateMenuLabelToRu(string $label): string {
+    $map = [
+      'principala' => 'Главная',
+      'catalog' => 'Каталог',
+      'mobila la comanda' => 'Мебель на заказ',
+      'faq' => 'FAQ',
+      'contacte' => 'Контакты',
+      'servicii' => 'Услуги',
+      'compania' => 'Компания',
+      'despre noi' => 'О нас',
+      'plată' => 'Оплата',
+      'livrare' => 'Доставка',
+      'garanție' => 'Гарантия',
+      'termeni și condiții' => 'Условия и положения',
+      'sitemap' => 'Карта сайта',
+      'b2b' => 'B2B',
+      'arhitecți & designeri' => 'Архитекторы и дизайнеры',
+    ];
+    $key = mb_strtolower(trim($label));
+    return $map[$key] ?? $label;
+  }
+
+  private function resolveCategoryUriByLabel(string $normalizedLabel): ?string {
+    if ($normalizedLabel === '') {
+      return NULL;
+    }
+    if ($this->categoryLabelMap === []) {
+      $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+      $termIds = $storage->getQuery()
+        ->condition('vid', 'category')
+        ->condition('status', 1)
+        ->accessCheck(FALSE)
+        ->execute();
+      foreach ($storage->loadMultiple($termIds) as $term) {
+        $this->categoryLabelMap[mb_strtolower($term->label())] = (int) $term->id();
+        if ($term->hasTranslation('ru')) {
+          $this->categoryLabelMap[mb_strtolower($term->getTranslation('ru')->label())] = (int) $term->id();
+        }
+      }
+    }
+    $termId = (int) ($this->categoryLabelMap[$normalizedLabel] ?? 0);
+    return $termId > 0 ? 'entity:taxonomy_term/' . $termId : NULL;
+  }
+
+  private function resolveCategoryRuLabel(string $label): ?string {
+    $normalized = mb_strtolower(trim($label));
+    if ($normalized === '') {
+      return NULL;
+    }
+    $uri = $this->resolveCategoryUriByLabel($normalized);
+    if (!$uri || !str_starts_with($uri, 'entity:taxonomy_term/')) {
+      return NULL;
+    }
+    $termId = (int) str_replace('entity:taxonomy_term/', '', $uri);
+    if ($termId <= 0) {
+      return NULL;
+    }
+    $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($termId);
+    if (!$term) {
+      return NULL;
+    }
+    if ($term->hasTranslation('ru')) {
+      return $term->getTranslation('ru')->label();
+    }
+    return NULL;
+  }
+
+  private function mapHrefToUri(string $href, string $label = ''): string {
     $href = trim($href);
+    $normalizedLabel = mb_strtolower(trim($label));
+    $categoryUri = $this->resolveCategoryUriByLabel($normalizedLabel);
+    if ($categoryUri) {
+      return $categoryUri;
+    }
+    $labelMap = [
+      'principala' => 'internal:/',
+      'catalog' => 'internal:/catalog',
+      'mobila la comanda' => 'internal:/mobila-la-comanda',
+      'mobilier la comandă' => 'internal:/mobila-la-comanda',
+      'bucătărie la comandă' => 'internal:/bucataria-la-comanda',
+      'faq' => 'internal:/faq',
+      'contacte' => 'internal:/contacte',
+      'despre noi' => 'internal:/despre-noi',
+      'plată' => 'internal:/plata',
+      'livrare' => 'internal:/livrare',
+      'garanție' => 'internal:/garantie',
+      'termeni și condiții' => 'internal:/termeni-si-conditii',
+      'sitemap' => 'internal:/sitemap',
+      'b2b' => 'internal:/parteneriate-b2b',
+      'arhitecți & designeri' => 'internal:/arhitecti-designeri',
+      'mobilă tapițată' => 'internal:/catalog/mobilier-tapitat',
+      'dormitor' => 'internal:/catalog/dormitor',
+      'livingul' => 'internal:/catalog/mobilier-living',
+      'bucataria' => 'internal:/catalog/bucatarii',
+      'mobilier comercial' => 'internal:/catalog/mobilier-comercial',
+      'dulapuri' => 'internal:/catalog/dulapuri',
+    ];
+    if (isset($labelMap[$normalizedLabel])) {
+      return $labelMap[$normalizedLabel];
+    }
+
     if ($href === '') {
       return 'internal:/';
     }
@@ -500,7 +953,19 @@ final class IndartHomeFromContentSeeder {
       return $href;
     }
     if (str_starts_with($href, '/')) {
-      return 'internal:' . $href;
+      $path = preg_replace('#^/dnt-concept#', '', $href) ?: $href;
+      $legacyMap = [
+        '/blank-9' => '/mobila-la-comanda',
+        '/blank-3' => '/faq',
+        '/blank-6' => '/contacte',
+        '/blank-16' => '/despre-noi',
+        '/blank-19' => '/plata',
+        '/blank-19-1' => '/livrare',
+        '/blank-19-1-2' => '/garantie',
+        '/blank-21' => '/termeni-si-conditii',
+      ];
+      $path = $legacyMap[$path] ?? $path;
+      return 'internal:' . ($path === '' ? '/' : $path);
     }
     $parsed = parse_url($href);
     if (!is_array($parsed)) {
@@ -512,6 +977,18 @@ final class IndartHomeFromContentSeeder {
       $path = '/';
     }
     if ($host === '' || str_contains($host, 'wixstudio.com') || str_contains($host, 'new.indart.md')) {
+      $path = preg_replace('#^/dnt-concept#', '', $path) ?: $path;
+      $legacyMap = [
+        '/blank-9' => '/mobila-la-comanda',
+        '/blank-3' => '/faq',
+        '/blank-6' => '/contacte',
+        '/blank-16' => '/despre-noi',
+        '/blank-19' => '/plata',
+        '/blank-19-1' => '/livrare',
+        '/blank-19-1-2' => '/garantie',
+        '/blank-21' => '/termeni-si-conditii',
+      ];
+      $path = $legacyMap[$path] ?? $path;
       return 'internal:' . $path;
     }
     if (str_starts_with($href, 'http://') || str_starts_with($href, 'https://')) {
@@ -521,15 +998,21 @@ final class IndartHomeFromContentSeeder {
   }
 
   /**
-   * @return array{facebook: string, instagram: string, youtube: string}
+   * @return array{facebook: string, instagram: string, youtube: string, tiktok: string}
    */
   private function extractSocialLinks(): array {
     $links = [
       'facebook' => '',
       'instagram' => '',
       'youtube' => '',
+      'tiktok' => '',
     ];
-    foreach (($this->content['footer']['socialLinks'] ?? []) as $item) {
+    $socialItems = $this->content['footer']['socialLinks'] ?? [];
+    if (!is_array($socialItems) || $socialItems === []) {
+      $footerSection = $this->getSection(7);
+      $socialItems = $footerSection['links'] ?? [];
+    }
+    foreach ($socialItems as $item) {
       if (!is_array($item)) {
         continue;
       }
@@ -538,14 +1021,18 @@ final class IndartHomeFromContentSeeder {
       if ($href === '') {
         continue;
       }
-      if (str_contains($label, 'facebook')) {
+      $needle = $label . ' ' . mb_strtolower($href);
+      if (str_contains($needle, 'facebook')) {
         $links['facebook'] = $href;
       }
-      elseif (str_contains($label, 'instagram')) {
+      elseif (str_contains($needle, 'instagram')) {
         $links['instagram'] = $href;
       }
-      elseif (str_contains($label, 'youtube')) {
+      elseif (str_contains($needle, 'youtube') || str_contains($needle, 'youtu.be')) {
         $links['youtube'] = $href;
+      }
+      elseif (str_contains($needle, 'tiktok')) {
+        $links['tiktok'] = $href;
       }
     }
     return $links;
@@ -600,19 +1087,6 @@ final class IndartHomeFromContentSeeder {
       }
     }
     return $out;
-  }
-
-  private function firstMatchingText(array $texts, array $candidates): string {
-    foreach ($candidates as $candidate) {
-      $needle = mb_strtolower(trim((string) $candidate));
-      foreach ($texts as $text) {
-        $value = trim((string) $text);
-        if ($value !== '' && mb_strtolower($value) === $needle) {
-          return $value;
-        }
-      }
-    }
-    return '';
   }
 
   private function visibleItems(array $items): array {

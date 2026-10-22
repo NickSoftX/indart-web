@@ -1,0 +1,10 @@
+uuid: a31a0ab8-7941-425d-95b1-3869f65a7d20
+langcode: ro
+status: true
+dependencies: {  }
+id: image_card
+label: 'Image card'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

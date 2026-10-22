@@ -3,6 +3,6 @@ langcode: ro
 status: true
 dependencies: {  }
 id: indart_footer_2
-label: 'INDART Footer Column 2'
+label: Servicii
 description: 'Footer links column 2'
 locked: false

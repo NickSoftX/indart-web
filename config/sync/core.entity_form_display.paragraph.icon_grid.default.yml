@@ -1,0 +1,55 @@
+uuid: d0277a5a-e25f-45c1-8209-095140b1c2e7
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.icon_grid.field_grid_heading
+    - field.field.paragraph.icon_grid.field_grid_intro
+    - field.field.paragraph.icon_grid.field_grid_items
+    - field.field.paragraph.icon_grid.field_grid_variant
+    - paragraphs.paragraphs_type.icon_grid
+  module:
+    - paragraphs
+    - text
+id: paragraph.icon_grid.default
+targetEntityType: paragraph
+bundle: icon_grid
+mode: default
+content:
+  field_grid_heading:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_grid_intro:
+    type: text_textarea
+    weight: 2
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_grid_items:
+    type: entity_reference_paragraphs
+    weight: 3
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+    third_party_settings: {  }
+  field_grid_variant:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

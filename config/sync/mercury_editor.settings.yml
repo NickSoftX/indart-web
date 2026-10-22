@@ -1,0 +1,36 @@
+_core:
+  default_config_hash: 1F4KdCJuy_AgTOuGYcG26qsvGluqFuPYvwv70w458NI
+langcode: ro
+content_types:
+  - page
+edit_screen_theme: gin
+state_history_limit: 20
+skip_create_form: {  }
+mobile_presets:
+  -
+    name: 'Phone (390)'
+    width: 390
+    height: 844
+  -
+    name: 'Tablet (875)'
+    width: 875
+    height: 1180
+  -
+    name: 'Desktop (1440)'
+    width: 1440
+    height: 900
+dialog_settings:
+  _defaults:
+    height: fit-content
+    drupalAutoButtons: false
+    dialogClass: lpb-dialog
+    resizable: true
+dialog_tray_width: 400
+rollover_padding_block: 10
+rollover_padding_inline: 0
+bundles:
+  node:
+    page: page
+auto_update:
+  enabled: true
+  paragraphs: {  }

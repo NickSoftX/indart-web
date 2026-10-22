@@ -1,43 +1,82 @@
-<header class="indart-header" data-component="site-header">
-  <div class="indart-header__top">
-    <div class="indart-header__phones">
-      {% for phone in phones %}
-        <a class="indart-header__phone" href="tel:{{ phone|replace({' ': '', '-': ''}) }}">{{ phone }}</a>
-      {% endfor %}
-    </div>
-    <div class="indart-header__lang">
-      {{ language_switcher }}
-    </div>
-  </div>
-  <div class="indart-header__bar">
-    <a class="indart-header__brand" href="{{ home_url }}" aria-label="INDART home">
-      <img src="{{ logo_src }}" alt="INDART" loading="eager" />
+{% macro render_nav(items, level) %}
+  <ul>
+    {% for item in items %}
+      <li>
+        <a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}{% if item.children %} aria-haspopup="true"{% endif %}>{{ item.title }}</a>
+        {% if item.children %}
+          <div class="sub">{{ _self.render_nav(item.children, level + 1) }}</div>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+
+{% import _self as nav %}
+{% set current_lang = null %}
+{% for lang in language_switcher_links %}
+  {% if lang.active %}
+    {% set current_lang = lang %}
+  {% endif %}
+{% endfor %}
+{% if current_lang is null and language_switcher_links is not empty %}
+  {% set current_lang = language_switcher_links|first %}
+{% endif %}
+
+<header class="site-header" id="siteHeader" data-component="site-header">
+  <a class="hdr-logo" href="{{ home_url }}" aria-label="INDART">
+    <svg viewBox="0 0 166 33" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g>
+      <path fill="#fefefe" d="M134 16h6v-3h-6zm-29 11 7-19h9l6 18V8h17c0 1 1 1 2 1 0 1 1 1 1 2V8h19v5h-6v14h-7V13h-5c0 1-1 2-1 3l-2 2c1 0 1 1 1 1 1 1 1 1 1 3 0 3 0 4 1 4v1h-7c-1-1-1-1-1-3v-1c0-1 0-1-1-2h-5v6h-14v-2h-7l-1 2zm9-7h4l-2-6zM85 8h11c3 0 6 1 8 2 2 2 2 4 2 7s0 6-2 7c-2 2-5 3-8 3H85zm6 5v9h4c1 0 3-1 3-1 1-1 1-2 1-4 0-1 0-3-1-3 0-1-2-1-3-1zM62 27V8h8l6 11V8h7v19h-8l-7-11v11zm-9 0V8h7v19z"/>
+      <path fill="#fefefe" d="M17 4h14v12H17z"/><path fill="#b0ca1f" d="M0 4h14v12H0z"/><path fill="#b0ca1f" d="M0 18h14v12H0z"/><path fill="#b0ca1f" d="M17 18h14v12H17z"/><path fill="#fefefe" d="M42 0h1v33h-1z"/>
+    </g></svg>
+  </a>
+
+  {% if phones is not empty %}
+    <a class="hdr-phone" href="tel:{{ phones[0]|replace({' ': '', '-': ''}) }}">
+      <svg viewBox="0 0 52 52" aria-hidden="true"><g>
+        <path d="M8 2h36c4 0 7 3 7 6v36c0 4-3 7-7 7H8c-3 0-6-3-6-7V8c0-3 3-6 6-6z" stroke="#fff" stroke-width="3.51" fill="none"/>
+        <path fill="#fff" d="M27 35c-1 0-3-2-4-2s-2 2-3 3-2 2-3 4c-1 1-2 2-1 3 0 1 3 3 3 3 1 0 3-3 3-3 1-1 2-3 3-4 0 0 1-1 1-2 1 0 1-1 1-2"/>
+        <path fill="#fff" d="M11 38v-2c0-5 4-12 7-16S28 8 33 8c2 0 5 1 6 2-1 0-7 9-7 9-1 0-1-1-3-1-4 1-10 8-9 12 0 2 1 2 1 3l-6 9c-1-1-2-2-3-2z"/>
+        <path fill="#fff" d="M43 12s-2-2-3-2-5 6-6 7c-2 3-2 3 1 5 2 2 2 1 4-2 1-1 2-3 3-4s2-2 1-4"/>
+      </g></svg>
+      {{ phones[0] }}
     </a>
-    <button class="indart-header__toggle" type="button" aria-expanded="false" aria-controls="indart-side-menu">
-      <span class="indart-header__toggle-label" aria-hidden="true"></span>
-    </button>
-    <nav id="indart-main-nav" class="indart-header__nav" aria-label="Primary">
-      {{ main_menu }}
+  {% endif %}
+
+  {% if main_menu_tree %}
+    <nav class="hdr-nav" aria-label="{{ 'Meniu principal'|t }}">
+      {{ nav.render_nav(main_menu_tree, 1) }}
     </nav>
-  </div>
-  <div class="indart-header__backdrop" hidden></div>
-  <aside id="indart-side-menu" class="indart-header__drawer" aria-hidden="true" inert>
-    <div class="indart-header__drawer-inner">
-      <button class="indart-header__drawer-close" type="button" aria-label="Close menu">×</button>
-      <div class="indart-header__drawer-phones">
-        {% for phone in phones %}
-          <a class="indart-header__phone" href="tel:{{ phone|replace({' ': '', '-': ''}) }}">{{ phone }}</a>
-        {% endfor %}
-      </div>
-      {% if social_links is not empty %}
-        <ul class="indart-header__drawer-social">
-          {% for item in social_links %}
-            <li>
-              <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.label }}</a>
-            </li>
+  {% endif %}
+
+  <div class="hdr-actions">
+    {% if current_lang %}
+      <div class="lang" id="lang">
+        <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" id="langBtn" aria-label="{{ 'Limba curentă'|t }}: {{ current_lang.langcode }}">
+          {{ current_lang.code }}
+          <svg viewBox="0 0 9.283 4.898" aria-hidden="true"><path d="M4.641 4.898a.5.5 0 0 1-.343-.136L.158.864A.5.5 0 0 1 .842.136L4.64 3.712 8.44.136a.5.5 0 0 1 .686.729L4.984 4.762a.5.5 0 0 1-.343.136"/></svg>
+        </button>
+        <div class="lang-menu" role="menu">
+          <span class="lang-current" role="menuitem" aria-current="true" id="langCurrent">
+            {{ current_lang.code }}
+            <svg viewBox="0 0 9.283 4.898" aria-hidden="true"><path d="M4.641 4.898a.5.5 0 0 1-.343-.136L.158.864A.5.5 0 0 1 .842.136L4.64 3.712 8.44.136a.5.5 0 0 1 .686.729L4.984 4.762a.5.5 0 0 1-.343.136"/></svg>
+          </span>
+          {% for lang in language_switcher_links %}
+            {% if not lang.active and lang.url %}
+              <a href="{{ lang.url }}" role="menuitem" hreflang="{{ lang.langcode }}" lang="{{ lang.langcode }}">{{ lang.code }}</a>
+            {% endif %}
           {% endfor %}
-        </ul>
-      {% endif %}
-    </div>
-  </aside>
+        </div>
+      </div>
+    {% endif %}
+    <button class="burger" type="button" aria-controls="drawer" aria-expanded="false" id="burger" aria-label="{{ 'Deschide meniul'|t }}">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M180 138.25V151H20v-12.75h160zM180 49v12.75H20V49h160zM180 93.625v12.75H20v-12.75h160z"/></svg>
+    </button>
+  </div>
 </header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+{{ include('indart:drawer', {
+  main_menu_tree: main_menu_tree,
+  phones: phones,
+  social_links: social_links
+}) }}

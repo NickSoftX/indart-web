@@ -14,7 +14,7 @@ function indart_site_views_data(): array {
     'base' => [
       'field' => 'id',
       'title' => t('Translation TODO'),
-      'help' => t('Fields that still contain RO/RU TODO placeholders.'),
+      'help' => t('Entities flagged as needing translation.'),
     ],
   ];
 

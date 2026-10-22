@@ -1,0 +1,19 @@
+uuid: 3c5dc780-68df-4f2b-89f1-d470edaeba17
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+id: paragraph.field_grid_intro
+field_name: field_grid_intro
+entity_type: paragraph
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

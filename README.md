@@ -15,3 +15,9 @@ ddev exec ./vendor/bin/drush config:status
 ```
 
 Expected result: no config differences.
+
+## Layout Paragraphs translation patch
+
+- `drupal/layout_paragraphs` is pinned to `3.0.1`.
+- Local patch `patches/layout_paragraphs-3305070-translation.patch` is required for issue [#3305070](https://www.drupal.org/project/layout_paragraphs/issues/3305070).
+- Remove this patch only after #3305070 is committed upstream for our target LP release, then re-run translation steps 1-5 before upgrading `drupal/layout_paragraphs`.

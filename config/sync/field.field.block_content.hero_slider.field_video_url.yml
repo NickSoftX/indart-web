@@ -1,0 +1,23 @@
+uuid: c0a89178-f470-45ff-9d9e-df4ea23f8f95
+langcode: ro
+status: true
+dependencies:
+  config:
+    - block_content.type.hero_slider
+    - field.storage.block_content.field_video_url
+  module:
+    - link
+id: block_content.hero_slider.field_video_url
+field_name: field_video_url
+entity_type: block_content
+bundle: hero_slider
+label: 'Video URL'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 18
+field_type: link

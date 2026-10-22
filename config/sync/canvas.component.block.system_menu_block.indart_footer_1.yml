@@ -6,9 +6,21 @@ dependencies:
     - system.menu.indart_footer_1
   module:
     - system
-active_version: d73573a4e22baf90
+active_version: fbf4976c57d51fb6
 versioned_properties:
   active:
+    settings:
+      default_settings:
+        id: 'system_menu_block:indart_footer_1'
+        label: Catalog
+        label_display: '0'
+        provider: system
+        level: 1
+        depth: null
+        expand_all_items: false
+    fallback_metadata:
+      slot_definitions: null
+  d73573a4e22baf90:
     settings:
       default_settings:
         id: 'system_menu_block:indart_footer_1'
@@ -20,7 +32,7 @@ versioned_properties:
         expand_all_items: false
     fallback_metadata:
       slot_definitions: null
-label: 'INDART Footer Column 1'
+label: Catalog
 id: block.system_menu_block.indart_footer_1
 provider: system
 source: block

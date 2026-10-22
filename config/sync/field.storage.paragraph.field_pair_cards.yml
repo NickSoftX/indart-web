@@ -1,0 +1,20 @@
+uuid: bf0da943-293a-44b9-9570-bf24bf8fb880
+langcode: ro
+status: true
+dependencies:
+  module:
+    - entity_reference_revisions
+    - paragraphs
+id: paragraph.field_pair_cards
+field_name: field_pair_cards
+entity_type: paragraph
+type: entity_reference_revisions
+settings:
+  target_type: paragraph
+module: entity_reference_revisions
+locked: false
+cardinality: 2
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

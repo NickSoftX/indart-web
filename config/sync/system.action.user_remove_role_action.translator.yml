@@ -1,0 +1,14 @@
+uuid: 2b98466b-ec47-4fef-bbd1-637b719a8f97
+langcode: ro
+status: true
+dependencies:
+  config:
+    - user.role.translator
+  module:
+    - user
+id: user_remove_role_action.translator
+label: 'Remove the Translator role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: translator

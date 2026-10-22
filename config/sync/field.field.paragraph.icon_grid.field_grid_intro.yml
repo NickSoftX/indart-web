@@ -1,0 +1,22 @@
+uuid: 9aa556f6-f6f4-49e5-a2b9-20e3be3f3929
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_grid_intro
+    - paragraphs.paragraphs_type.icon_grid
+  module:
+    - text
+id: paragraph.icon_grid.field_grid_intro
+field_name: field_grid_intro
+entity_type: paragraph
+bundle: icon_grid
+label: Intro
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

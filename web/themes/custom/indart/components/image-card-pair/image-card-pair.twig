@@ -1,0 +1,11 @@
+<section class="promo" data-component="image-card-pair">
+  {% for card in cards %}
+    {{ include('indart:image-card', {
+      image: card.image,
+      title: card.title,
+      subtitle: card.subtitle,
+      cta_label: card.cta_label,
+      cta_url: card.cta_url
+    }) }}
+  {% endfor %}
+</section>

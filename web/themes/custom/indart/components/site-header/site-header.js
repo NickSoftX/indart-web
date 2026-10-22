@@ -1,42 +1,93 @@
 ((Drupal, once) => {
   Drupal.behaviors.indartHeader = {
     attach(context) {
-      once("indart-header", ".indart-header", context).forEach((header) => {
-        const toggle = header.querySelector(".indart-header__toggle");
-        const drawer = header.querySelector(".indart-header__drawer");
-        const close = header.querySelector(".indart-header__drawer-close");
-        const backdrop = header.querySelector(".indart-header__backdrop");
-        if (!toggle) {
+      once("indart-header", "body", context).forEach(() => {
+        const drawer = document.getElementById("drawer");
+        const backdrop = document.getElementById("drawerBackdrop");
+        const burger = document.getElementById("burger");
+        const closeButton = document.getElementById("drawerClose");
+        const header = document.getElementById("siteHeader");
+        const lang = document.getElementById("lang");
+        const langButton = document.getElementById("langBtn");
+        const langCurrent = document.getElementById("langCurrent");
+
+        if (!drawer || !backdrop || !burger || !closeButton || !header) {
           return;
         }
-        const setOpen = (isOpenRequested) => {
-          if (typeof isOpenRequested === "boolean") {
-            header.classList.toggle("is-open", isOpenRequested);
-          }
-          const isOpen = header.classList.contains("is-open");
-          toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-          if (drawer) {
-            drawer.setAttribute("aria-hidden", isOpen ? "false" : "true");
-            if (isOpen) {
-              drawer.removeAttribute("inert");
-            } else {
-              drawer.setAttribute("inert", "");
-            }
-          }
-          if (backdrop) {
-            backdrop.hidden = !isOpen;
+
+        const setOpen = (open) => {
+          drawer.classList.toggle("is-open", open);
+          backdrop.classList.toggle("is-open", open);
+          drawer.setAttribute("aria-hidden", open ? "false" : "true");
+          burger.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) {
+            drawer.removeAttribute("inert");
+            closeButton.focus();
+          } else {
+            drawer.setAttribute("inert", "");
+            burger.focus();
           }
         };
 
-        toggle.addEventListener("click", () => setOpen(!header.classList.contains("is-open")));
-        close?.addEventListener("click", () => setOpen(false));
-        backdrop?.addEventListener("click", () => setOpen(false));
+        const setLang = (open) => {
+          if (!lang || !langButton) {
+            return;
+          }
+          lang.classList.toggle("is-open", open);
+          langButton.setAttribute("aria-expanded", open ? "true" : "false");
+        };
+
+        burger.addEventListener("click", () => setOpen(true));
+        closeButton.addEventListener("click", () => setOpen(false));
+        backdrop.addEventListener("click", () => setOpen(false));
+
+        drawer.querySelectorAll(".drawer__toggle").forEach((button) => {
+          button.addEventListener("click", () => {
+            const item = button.closest("li");
+            if (!item) {
+              return;
+            }
+            const open = !item.classList.contains("is-open");
+            item.classList.toggle("is-open", open);
+            button.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+        });
+
+        if (lang && langButton && langCurrent) {
+          langButton.addEventListener("click", (event) => {
+            event.stopPropagation();
+            setLang(true);
+          });
+          langCurrent.addEventListener("click", (event) => {
+            event.stopPropagation();
+            setLang(false);
+          });
+          document.addEventListener("click", (event) => {
+            if (!lang.contains(event.target)) {
+              setLang(false);
+            }
+          });
+        }
+
         document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") {
+          if (event.key !== "Escape") {
+            return;
+          }
+          if (drawer.classList.contains("is-open")) {
             setOpen(false);
           }
+          setLang(false);
         });
+
+        let lastY = window.scrollY;
+        window.addEventListener("scroll", () => {
+          const y = window.scrollY;
+          header.classList.toggle("is-hidden", y > 75 && y > lastY);
+          lastY = y;
+        }, { passive: true });
+
+        setOpen(false);
       });
-    }
+    },
   };
 })(Drupal, once);

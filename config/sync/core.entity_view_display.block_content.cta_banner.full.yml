@@ -16,5 +16,6 @@ content: {  }
 hidden:
   field_image: true
   field_link: true
+  field_needs_translation: true
   field_text: true
   langcode: true

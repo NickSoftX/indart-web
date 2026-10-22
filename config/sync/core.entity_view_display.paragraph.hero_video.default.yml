@@ -1,0 +1,37 @@
+uuid: b9357c21-3c04-4834-84e5-5fcc2625e835
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero_video.field_hero_image_media
+    - field.field.paragraph.hero_video.field_hero_video_url
+    - paragraphs.paragraphs_type.hero_video
+  module:
+    - link
+id: paragraph.hero_video.default
+targetEntityType: paragraph
+bundle: hero_video
+mode: default
+content:
+  field_hero_image_media:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_hero_video_url:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

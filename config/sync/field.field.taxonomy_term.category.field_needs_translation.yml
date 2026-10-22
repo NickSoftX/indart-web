@@ -1,0 +1,21 @@
+uuid: 51cf70cd-f58d-4c90-8928-53ef38f6c5ec
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_needs_translation
+    - taxonomy.vocabulary.category
+id: taxonomy_term.category.field_needs_translation
+field_name: field_needs_translation
+entity_type: taxonomy_term
+bundle: category
+label: 'Needs translation'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Pornit
+  off_label: Oprit
+field_type: boolean

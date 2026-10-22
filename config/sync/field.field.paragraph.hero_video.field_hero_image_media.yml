@@ -1,0 +1,24 @@
+uuid: 221d78c9-8ec2-4377-82cd-49f978ee48af
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hero_image_media
+    - media.type.image
+    - paragraphs.paragraphs_type.hero_video
+id: paragraph.hero_video.field_hero_image_media
+field_name: field_hero_image_media
+entity_type: paragraph
+bundle: hero_video
+label: 'Poster image'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

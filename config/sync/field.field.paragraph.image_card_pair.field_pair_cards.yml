@@ -1,0 +1,27 @@
+uuid: 879a8148-6f52-473f-9aa1-8be3dd091cdf
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_pair_cards
+    - paragraphs.paragraphs_type.image_card
+    - paragraphs.paragraphs_type.image_card_pair
+  module:
+    - entity_reference_revisions
+id: paragraph.image_card_pair.field_pair_cards
+field_name: field_pair_cards
+entity_type: paragraph
+bundle: image_card_pair
+label: Cards
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      image_card: image_card
+    negate: 0
+field_type: entity_reference_revisions

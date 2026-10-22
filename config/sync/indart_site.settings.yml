@@ -1,13 +1,46 @@
-map_url: 'https://maps.google.com'
-copyright: '© 2004–2026 INDART. ALL RIGHTS RESERVED.'
+phones:
+  - '067 200 500'
+  - '079 300 700'
+  - '022 92 19 00'
+emails:
+  - info@indart.md
+main_address: 'or. Chișinău, str. Miron Costin 7'
+map_url: 'https://www.google.com/maps/place/INDART/@47.050651,28.8619451,747m/data=!3m2!1e3!4b1!4m6!3m5!1s0x40c97cfc60022879:0xa35c206950e7c32e!8m2!3d47.050651!4d28.8619451!16s%2Fg%2F11clwk8dsg?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoASAFQAw%3D%3D'
+copyright: '© 2004–2026  INDART .  ALL RIGHTS RESERVED.'
 social:
   facebook: ''
   instagram: ''
   youtube: ''
 messenger:
-  viber: '+37367200500'
-  whatsapp: '37367200500'
-  telegram: indart
+  viber: ''
+  whatsapp: ''
+  telegram: ''
 contact_phone: '+373 67 200 500'
 contact_email: office@indart.md
 contact_address: 'Chișinău, Republica Moldova'
+show_language_switcher: false
+home_copy:
+  hero_intro:
+    title: 'Mobila ta. Visul tău. Realizat de noi.'
+    subtitle: 'INDART creează mobilier la comandă în Chișinău, transformându-ți spațiul într-o capodoperă personală.'
+    cta_primary_label: 'Calculează Costul'
+    cta_primary_url: /blank-9
+    cta_secondary_label: 'Vezi Portofoliu'
+    cta_secondary_url: /portofoliu
+    labels: {  }
+    show_on: none
+  hero_slider:
+    overlay_show_on: none
+    video_url: 'https://video.wixstatic.com/video/362318_6a134b820f214fe4a0a5958e3c33bceb/1080p/mp4/file.mp4'
+    video_seek_s: 2.0
+  promo_left:
+    title: 'MOBILIER PERSONALIZAT'
+    subtitle: 'LA COMANDĂ'
+    cta: 'BUCĂTĂRII, DULAPURI, AMENAJĂRI COMERCIALE'
+  promo_right:
+    title: 'MOBILIER TAPIȚAT'
+    subtitle: 'СANAPELE, COLȚARE, MOBILIER HORECA'
+    cta: ''
+  catalog_heading:
+    title: CATALOG
+    intro: 'Vă invităm să descoperiți gama noastră de produse din categoriile prezentate.'
