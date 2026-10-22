@@ -9,3 +9,28 @@ label: Global
 tags:
   canonical_url: '[current-page:url]'
   title: '[current-page:title] | [site:name]'
+  schema_web_site_type: WebSite
+  schema_web_site_name: '[site:name]'
+  schema_web_site_url: '[site:url]'
+  hreflang_xdefault: '[site:base-url]/'
+  og_type: website
+  og_site_name: '[site:name]'
+  og_title: '[current-page:title]'
+  og_description: '[current-page:title]'
+  twitter_cards_type: summary_large_image
+  twitter_cards_title: '[current-page:title]'
+  twitter_cards_description: '[current-page:title]'
+  schema_web_site_in_language: '[language:language_interface]'
+  schema_web_page_type: WebPage
+  schema_web_page_breadcrumb: 'Yes'
+  schema_web_page_description: '[current-page:title]'
+  schema_organization_type: FurnitureStore
+  schema_organization_name: INDART
+  schema_organization_legal_name: INDART
+  schema_organization_description: 'Mobilier la comandă, mobilier tapițat și showroom-uri INDART în Chișinău.'
+  schema_organization_url: '[site:url]'
+  schema_organization_telephone: '+373 67 200 500,+373 79 300 700'
+  schema_organization_same_as: 'https://www.instagram.com/,https://www.facebook.com/,https://www.youtube.com/,https://www.tiktok.com/'
+  schema_organization_address: 'a:4:{s:5:"@type";s:13:"PostalAddress";s:13:"streetAddress";s:19:"str. Miron Costin 7";s:15:"addressLocality";s:10:"Chișinău";s:14:"addressCountry";s:2:"MD";}'
+  schema_organization_sub_organization: 'a:4:{s:5:"@type";a:2:{i:0;s:14:"FurnitureStore";i:1;s:14:"FurnitureStore";}s:4:"name";a:2:{i:0;s:26:"Showroom Chișinău Centru";i:1;s:28:"Showroom Chișinău Botanica";}s:7:"address";a:5:{s:5:"@type";a:2:{i:0;s:13:"PostalAddress";i:1;s:13:"PostalAddress";}s:13:"streetAddress";a:2:{i:0;s:19:"str. Miron Costin 7";i:1;s:15:"bd. Dacia 58/12";}s:15:"addressLocality";a:2:{i:0;s:10:"Chișinău";i:1;s:10:"Chișinău";}s:14:"addressCountry";a:2:{i:0;s:2:"MD";i:1;s:2:"MD";}s:5:"pivot";i:1;}s:5:"pivot";i:1;}'
+  description: '[current-page:title]'

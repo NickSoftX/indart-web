@@ -710,6 +710,11 @@ $settings['update_free_access'] = FALSE;
 # $config['user.settings']['anonymous'] = 'Visitor';
 $config['system.logging']['error_level'] = 'hide';
 
+// Ensure staging environments stay non-indexable by default.
+if (getenv('INDART_ENV') === 'staging') {
+  $config['robotstxt.settings']['content'] = "User-agent: *\nDisallow: /\n";
+}
+
 /**
  * Enable HTML5 form validation.
  *

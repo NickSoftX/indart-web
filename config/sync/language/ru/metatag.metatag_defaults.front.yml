@@ -2,3 +2,6 @@ label: 'Главная страница'
 tags:
   canonical_url: '[site:url]'
   shortlink: '[site:url]'
+  description: 'Ваша мебель. Ваша мечта. Сделано нами.'
+  og_description: 'Ваша мебель. Ваша мечта. Сделано нами.'
+  twitter_cards_description: 'Ваша мебель. Ваша мечта. Сделано нами.'
