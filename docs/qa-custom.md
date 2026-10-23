@@ -193,6 +193,7 @@
   - `artifacts/phase7/screenshots/custom-ro-390.png`
   - `artifacts/phase7/screenshots/custom-ru-1440.png`
   - `artifacts/phase7/screenshots/custom-ru-390.png`
+  - Component reuse test page (created in Mercury, captured, then deleted): `artifacts/phase7/component-test/tmp-components-1440.png`, `artifacts/phase7/component-test/tmp-components-390.png`
 - Lighthouse accessibility:
   - `artifacts/phase7/lighthouse-custom-ro.json` (score: 95)
   - `artifacts/phase7/lighthouse-custom-ru.json` (score: 95)
