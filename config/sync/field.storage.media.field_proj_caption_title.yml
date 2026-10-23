@@ -1,0 +1,21 @@
+uuid: 558f7fa2-fce0-49af-bf3f-4886f63727fd
+langcode: ro
+status: true
+dependencies:
+  module:
+    - media
+id: media.field_proj_caption_title
+field_name: field_proj_caption_title
+entity_type: media
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

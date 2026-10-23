@@ -1,11 +1,13 @@
-uuid: e6226a75-c139-434c-af54-89ffa66c7438
+uuid: 6442753e-ba0c-47d2-b36b-13912743e0d1
 langcode: ro
 status: true
 dependencies:
   config:
     - field.storage.taxonomy_term.field_swatches
-    - media.type.image
+    - paragraphs.paragraphs_type.fabric_swatch
     - taxonomy.vocabulary.fabric_collection
+  module:
+    - entity_reference_revisions
 id: taxonomy_term.fabric_collection.field_swatches
 field_name: field_swatches
 entity_type: taxonomy_term
@@ -17,8 +19,8 @@ translatable: false
 default_value: {  }
 default_value_callback: ''
 settings:
-  handler: 'default:media'
+  handler: 'default:paragraph'
   handler_settings:
     target_bundles:
-      image: image
-field_type: entity_reference
+      fabric_swatch: fabric_swatch
+field_type: entity_reference_revisions

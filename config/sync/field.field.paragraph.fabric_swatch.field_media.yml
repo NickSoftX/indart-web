@@ -1,0 +1,24 @@
+uuid: 130c3860-0abe-4511-88b4-5efcf1e83923
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_media
+    - media.type.image
+    - paragraphs.paragraphs_type.fabric_swatch
+id: paragraph.fabric_swatch.field_media
+field_name: field_media
+entity_type: paragraph
+bundle: fabric_swatch
+label: 'Swatch image'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

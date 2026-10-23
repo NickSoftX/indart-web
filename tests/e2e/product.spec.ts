@@ -101,6 +101,41 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await tabs.nth(1).click();
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
   await expect(page.locator("#p-mat")).toBeVisible();
+  const fabricsAudit = await page.evaluate(() => {
+    const forbiddenCaptionPattern = /(\.webp|362318_|shade)/i;
+    const fabrics = Array.from(document.querySelectorAll(".fabric"));
+    const swatchCaptionTexts = Array.from(document.querySelectorAll(".fabric__swatches figcaption"))
+      .map((node) => (node.textContent || "").trim())
+      .filter((value) => value !== "");
+    const swatchSourcesByCollection = fabrics.map((fabric) =>
+      Array.from(fabric.querySelectorAll<HTMLImageElement>(".fabric__swatches img"))
+        .map((image) => image.currentSrc || image.getAttribute("src") || "")
+        .filter((src) => src !== "")
+    );
+    const propertyLineCounts = fabrics.map((fabric) => {
+      const props = fabric.querySelector(".fabric__props") as HTMLElement | null;
+      if (!props) {
+        return 0;
+      }
+      return props.innerText
+        .split(/\r?\n/u)
+        .map((line) => line.trim())
+        .filter((line) => line !== "").length;
+    });
+    return {
+      captions: swatchCaptionTexts,
+      captionsContainForbidden: swatchCaptionTexts.some((caption) => forbiddenCaptionPattern.test(caption)),
+      swatchSourcesByCollection,
+      propertyLineCounts,
+    };
+  });
+  expect(fabricsAudit.captionsContainForbidden).toBeFalsy();
+  expect(fabricsAudit.propertyLineCounts[0]).toBe(6);
+  expect(fabricsAudit.propertyLineCounts[1]).toBe(6);
+  const allureSet = new Set(fabricsAudit.swatchSourcesByCollection[0] || []);
+  const greatSet = new Set(fabricsAudit.swatchSourcesByCollection[1] || []);
+  const overlap = Array.from(greatSet).filter((value) => allureSet.has(value));
+  expect(overlap.length).toBe(0);
   const firstSwatch = page.locator(".media-zoom--swatch").first();
   const swatchCaption = firstSwatch.locator(".swatch__caption");
   await expect(swatchCaption).toHaveCSS("opacity", "0");
@@ -150,6 +185,12 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
     window.getComputedStyle(element, "::after").opacity
   );
   expect(projectOverlayOpacity).toBe("1");
+  const firstProjectMeta = page.locator(".p-projects__item .p-projects__meta").first();
+  await expect(firstProjectMeta).toBeVisible();
+  await expect(firstProjectMeta).toHaveCSS("opacity", "1");
+  if (path.includes("/ru/")) {
+    await expect(firstProjectMeta).toContainText(/[А-Яа-яЁё]/);
+  }
 
   await firstInteriorImage.click();
   const lightbox = page.locator("#lightbox");

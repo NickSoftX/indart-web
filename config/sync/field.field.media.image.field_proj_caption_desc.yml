@@ -1,0 +1,19 @@
+uuid: b3bc7701-47b8-4148-85e8-acab10fd8a68
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_proj_caption_desc
+    - media.type.image
+id: media.image.field_proj_caption_desc
+field_name: field_proj_caption_desc
+entity_type: media
+bundle: image
+label: 'Project caption description'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

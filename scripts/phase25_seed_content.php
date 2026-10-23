@@ -130,7 +130,7 @@ final class IndartSeedContent {
           'Тест Мартиндейла: 80 000',
           'Тип: велюр',
           'Водоотталкивающая',
-          'Повышенная износостойкость',
+          'Повышенная прочность',
           'Легко чистится',
           'Богатая палитра цветов: 15 вариантов',
         ],
@@ -150,7 +150,14 @@ final class IndartSeedContent {
           'Allure графит',
           'Allure светло-серый',
         ],
-        'slug' => '/blank-23',
+        'wix_ids' => [
+          '3c9f72d3',
+          'eaa350e2',
+          '0fdf243e',
+          '932d7d97',
+          '88c4a198',
+          '3c9f72d3',
+        ],
       ],
       [
         'name' => 'Great',
@@ -169,27 +176,34 @@ final class IndartSeedContent {
           'Тест Мартиндейла: 69 998',
           'Тип: велюр',
           'Водоотталкивающая',
-          'Повышенная износостойкость',
+          'Повышенная прочность',
           'Легко чистится',
           'Богатая палитра цветов: 12 вариантов',
         ],
         'swatch_names_ro' => [
+          '',
+          '',
+          '',
+          '',
           'Great Light Grey',
-          'Great Shade 2',
-          'Great Shade 3',
-          'Great Shade 4',
-          'Great Shade 5',
-          'Great Light Grey',
+          '',
         ],
         'swatch_names_ru' => [
-          'Great светло-серый',
-          'Great оттенок 2',
-          'Great оттенок 3',
-          'Great оттенок 4',
-          'Great оттенок 5',
-          'Great светло-серый',
+          '',
+          '',
+          '',
+          '',
+          'Great Light Grey',
+          '',
         ],
-        'slug' => '/blank-23',
+        'wix_ids' => [
+          'c4bc5f1d',
+          '9f857634',
+          '72ea3eeb',
+          'cf020889',
+          'c54a1679',
+          '9f857634',
+        ],
       ],
     ];
 
@@ -204,31 +218,35 @@ final class IndartSeedContent {
         $definition['properties_ro']
       ));
 
-      $swatches = [];
-      $swatchAltRo = [];
-      $swatchAltRu = [];
-      for ($index = 1; $index <= 6; $index++) {
-        $swatchAltRo[] = sprintf('%s, nuanța %d', $definition['name'], $index);
-        $swatchAltRu[] = sprintf('%s, оттенок %d', $definition['name'], $index);
-      }
-      $sourceSwatches = $this->createImageMediaListFromSlugWithLocalizedAlts($definition['slug'], 5, $swatchAltRo, $swatchAltRu);
-      if ($sourceSwatches) {
-        $mediaPool = $sourceSwatches;
-        while (count($mediaPool) < 5) {
-          $mediaPool[] = $sourceSwatches[count($mediaPool) % count($sourceSwatches)];
+      $swatchParagraphs = [];
+      $existingSwatches = $term->hasField('field_swatches')
+        ? array_values($term->get('field_swatches')->referencedEntities())
+        : [];
+      foreach ($definition['wix_ids'] as $index => $wixId) {
+        $altRo = sprintf('%s, nuanța %d', $definition['name'], $index + 1);
+        $altRu = sprintf('%s, оттенок %d', $definition['name'], $index + 1);
+        $media = $this->createImageMediaFromWixAssetId((string) $wixId, $altRo, $altRu);
+        if (!$media instanceof Media) {
+          continue;
         }
-        $mediaPool[] = $sourceSwatches[0];
-        foreach (array_slice($mediaPool, 0, 6) as $index => $media) {
-          $this->applyLocalizedMediaName(
-            $media,
-            (string) ($definition['swatch_names_ro'][$index] ?? ''),
-            (string) ($definition['swatch_names_ru'][$index] ?? '')
-          );
-          $swatches[] = ['target_id' => $media->id()];
+        $existingParagraph = $existingSwatches[$index] ?? NULL;
+        if (!$existingParagraph instanceof Paragraph || $existingParagraph->bundle() !== 'fabric_swatch') {
+          $existingParagraph = NULL;
         }
+        $swatchParagraphs[] = $this->upsertFabricSwatchParagraph(
+          $existingParagraph,
+          $media,
+          (string) ($definition['swatch_names_ro'][$index] ?? ''),
+          (string) ($definition['swatch_names_ru'][$index] ?? '')
+        );
       }
-      if ($swatches) {
-        $term->set('field_swatches', $swatches);
+      if ($swatchParagraphs) {
+        $term->set('field_swatches', array_map(static function (Paragraph $swatch): array {
+          return [
+            'target_id' => (int) $swatch->id(),
+            'target_revision_id' => (int) $swatch->getRevisionId(),
+          ];
+        }, $swatchParagraphs));
       }
       $term->save();
 
@@ -250,7 +268,14 @@ final class IndartSeedContent {
         continue;
       }
       $index = 1;
-      foreach ($term->get('field_swatches')->referencedEntities() as $swatchMedia) {
+      foreach ($term->get('field_swatches')->referencedEntities() as $swatchEntity) {
+        $swatchMedia = NULL;
+        if ($swatchEntity instanceof Paragraph && $swatchEntity->hasField('field_media') && !$swatchEntity->get('field_media')->isEmpty()) {
+          $swatchMedia = $swatchEntity->get('field_media')->entity;
+        }
+        elseif ($swatchEntity instanceof Media) {
+          $swatchMedia = $swatchEntity;
+        }
         if (!$swatchMedia instanceof Media) {
           continue;
         }
@@ -279,6 +304,21 @@ final class IndartSeedContent {
   }
 
   private function seedProjects(array $categories): array {
+    $projectCaptions = [
+      ['ro_title' => 'Dormitor în tonuri calde', 'ro_desc' => 'Pat tapițat și dulap la comandă', 'ru_title' => 'Спальня в тёплых тонах', 'ru_desc' => 'Мягкая кровать и шкаф на заказ'],
+      ['ro_title' => 'Living minimalist', 'ro_desc' => 'Zonă TV cu fronturi mate', 'ru_title' => 'Минималистичная гостиная', 'ru_desc' => 'ТВ-зона с матовыми фасадами'],
+      ['ro_title' => 'Bucătărie cu insulă', 'ro_desc' => 'Blat compact, accesorii Blum', 'ru_title' => 'Кухня с островом', 'ru_desc' => 'Компакт-столешница, фурнитура Blum'],
+      ['ro_title' => 'Dressing integrat', 'ro_desc' => 'Sistem de depozitare pe toată înălțimea', 'ru_title' => 'Встроенная гардеробная', 'ru_desc' => 'Система хранения во всю высоту'],
+      ['ro_title' => 'Cameră pentru copii', 'ro_desc' => 'Pat, birou și dulap într-un singur proiect', 'ru_title' => 'Детская комната', 'ru_desc' => 'Кровать, стол и шкаф в одном проекте'],
+      ['ro_title' => 'Hol de intrare', 'ro_desc' => 'Dulap cu uși glisante și oglindă', 'ru_title' => 'Прихожая', 'ru_desc' => 'Шкаф-купе с зеркалом'],
+      ['ro_title' => 'Birou acasă', 'ro_desc' => 'Bibliotecă și masă de lucru din MDF', 'ru_title' => 'Домашний кабинет', 'ru_desc' => 'Стеллаж и рабочий стол из МДФ'],
+      ['ro_title' => 'Prezentare video', 'ro_desc' => 'Proiect realizat, vedere de ansamblu', 'ru_title' => 'Видеообзор', 'ru_desc' => 'Реализованный проект, общий вид'],
+      ['ro_title' => 'Spațiu comercial', 'ro_desc' => 'Mobilier pentru showroom', 'ru_title' => 'Коммерческое пространство', 'ru_desc' => 'Мебель для шоурума'],
+      ['ro_title' => 'Dormitor modern', 'ro_desc' => 'Tăblie tapițată și noptiere suspendate', 'ru_title' => 'Современная спальня', 'ru_desc' => 'Мягкое изголовье и подвесные тумбы'],
+      ['ro_title' => 'Bucătărie albă', 'ro_desc' => 'Fronturi lucioase, blat din piatră', 'ru_title' => 'Белая кухня', 'ru_desc' => 'Глянцевые фасады, каменная столешница'],
+      ['ro_title' => 'Prezentare video', 'ro_desc' => 'Mobilier tapițat la comandă', 'ru_title' => 'Видеообзор', 'ru_desc' => 'Мягкая мебель на заказ'],
+    ];
+
     $definitions = [
       [
         'title' => 'Dormitor modern',
@@ -316,6 +356,7 @@ final class IndartSeedContent {
     ];
 
     $nodes = [];
+    $captionIndex = 0;
     $projectAltIndex = 1;
     foreach ($definitions as $index => $definition) {
       $node = $this->loadOrCreateNode('project', $definition['title']);
@@ -342,7 +383,18 @@ final class IndartSeedContent {
         ? $this->createImageMediaListFromRemoteUrlsWithLocalizedAlts($definition['image_urls'], $projectAltRo, $projectAltRu)
         : $this->createImageMediaListFromSlugWithLocalizedAlts('/', 3, $projectAltRo, $projectAltRu);
       foreach ($projectMedia as $media) {
+        $caption = $projectCaptions[$captionIndex] ?? NULL;
+        if (is_array($caption)) {
+          $this->applyProjectCaption(
+            $media,
+            (string) ($caption['ro_title'] ?? ''),
+            (string) ($caption['ro_desc'] ?? ''),
+            (string) ($caption['ru_title'] ?? ''),
+            (string) ($caption['ru_desc'] ?? '')
+          );
+        }
         $images[] = ['target_id' => $media->id()];
+        $captionIndex++;
       }
       if ($images) {
         $node->set('field_images', $images);
@@ -997,6 +1049,50 @@ final class IndartSeedContent {
     return NULL;
   }
 
+  private function createImageMediaFromWixAssetId(string $assetId, string $alt, ?string $altRu = NULL): ?Media {
+    $assetId = trim($assetId);
+    if ($assetId === '') {
+      return NULL;
+    }
+    $needle = '362318_' . $assetId;
+    foreach ($this->mediaIndex as $entry) {
+      if (!is_array($entry) || empty($entry['mediaId']) || empty($entry['localPath'])) {
+        continue;
+      }
+      if (str_contains((string) $entry['mediaId'], $needle)) {
+        $media = $this->createImageMediaFromLocalPath((string) $entry['localPath'], $alt, $altRu);
+        if ($media instanceof Media) {
+          return $media;
+        }
+      }
+    }
+
+    foreach (['webp', 'jpg', 'jpeg', 'png'] as $extension) {
+      $url = sprintf('https://static.wixstatic.com/media/362318_%s~mv2.%s', $assetId, $extension);
+      $media = $this->createImageMediaFromRemoteUrl($url, $alt, $altRu);
+      if ($media instanceof Media) {
+        return $media;
+      }
+    }
+    return NULL;
+  }
+
+  private function upsertFabricSwatchParagraph(?Paragraph $paragraph, Media $media, string $nameRo, string $nameRu): Paragraph {
+    $paragraph = $paragraph instanceof Paragraph ? $paragraph : Paragraph::create([
+      'type' => 'fabric_swatch',
+      'langcode' => 'ro',
+    ]);
+    $paragraph->set('field_media', ['target_id' => $media->id()]);
+    $paragraph->set('field_name', trim($nameRo));
+    $paragraph->save();
+
+    $ru = $paragraph->hasTranslation('ru') ? $paragraph->getTranslation('ru') : $paragraph->addTranslation('ru', []);
+    $ru->set('field_name', trim($nameRu) !== '' ? trim($nameRu) : trim($nameRo));
+    $ru->save();
+
+    return $paragraph;
+  }
+
   private function createImageMediaListFromMediaIds(array $mediaIds, string $alt): array {
     $list = [];
     foreach ($mediaIds as $mediaId) {
@@ -1269,6 +1365,39 @@ final class IndartSeedContent {
         $ru->save();
         $updated = TRUE;
       }
+    }
+
+    if ($updated) {
+      \Drupal::service('entity_type.manager')->getStorage('media')->resetCache([(int) $media->id()]);
+    }
+  }
+
+  private function applyProjectCaption(Media $media, string $titleRo, string $descriptionRo, string $titleRu, string $descriptionRu): void {
+    $titleRo = trim($titleRo);
+    $descriptionRo = trim($descriptionRo);
+    $titleRu = trim($titleRu);
+    $descriptionRu = trim($descriptionRu);
+    if (!$media->hasField('field_proj_caption_title') || !$media->hasField('field_proj_caption_desc')) {
+      return;
+    }
+
+    $updated = FALSE;
+    $ro = $media->hasTranslation('ro') ? $media->getTranslation('ro') : $media;
+    if ((string) ($ro->get('field_proj_caption_title')->value ?? '') !== $titleRo
+      || (string) ($ro->get('field_proj_caption_desc')->value ?? '') !== $descriptionRo) {
+      $ro->set('field_proj_caption_title', $titleRo);
+      $ro->set('field_proj_caption_desc', $descriptionRo);
+      $ro->save();
+      $updated = TRUE;
+    }
+
+    $ru = $media->hasTranslation('ru') ? $media->getTranslation('ru') : $media->addTranslation('ru', []);
+    if ((string) ($ru->get('field_proj_caption_title')->value ?? '') !== $titleRu
+      || (string) ($ru->get('field_proj_caption_desc')->value ?? '') !== $descriptionRu) {
+      $ru->set('field_proj_caption_title', $titleRu !== '' ? $titleRu : $titleRo);
+      $ru->set('field_proj_caption_desc', $descriptionRu !== '' ? $descriptionRu : $descriptionRo);
+      $ru->save();
+      $updated = TRUE;
     }
 
     if ($updated) {

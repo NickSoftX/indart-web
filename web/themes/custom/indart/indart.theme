@@ -1380,16 +1380,35 @@ function _indart_product_fabrics(NodeInterface $node, string $langcode): array {
     if ($swatchSource->hasField("field_swatches") && !$swatchSource->get("field_swatches")->isEmpty()) {
       $swatchIndex = 1;
       foreach ($swatchSource->get("field_swatches")->referencedEntities() as $swatch) {
-        $swatchEntity = _indart_entity_translation_context($swatch, $langcode);
+        $swatchMedia = NULL;
+        $swatchCaption = "";
+        if ($swatch instanceof \Drupal\paragraphs\ParagraphInterface) {
+          $sourceSwatch = $swatch->getUntranslated();
+          $swatchEntity = _indart_entity_translation_context($swatch, $langcode);
+          $mediaSource = $swatchEntity;
+          if ((!$mediaSource->hasField("field_media") || $mediaSource->get("field_media")->isEmpty())
+            && $sourceSwatch->hasField("field_media") && !$sourceSwatch->get("field_media")->isEmpty()) {
+            $mediaSource = $sourceSwatch;
+          }
+          $swatchMedia = $mediaSource->hasField("field_media") ? $mediaSource->get("field_media")->entity : NULL;
+          $swatchCaption = trim((string) ($swatchEntity->get("field_name")->value ?? ""));
+        }
+        else {
+          $swatchMedia = $swatch;
+        }
+        if (!$swatchMedia) {
+          $swatchIndex++;
+          continue;
+        }
         $swatchAlt = $langcode === "ru"
           ? sprintf("%s, оттенок %d", $entity->label(), $swatchIndex)
           : sprintf("%s, nuanța %d", $entity->label(), $swatchIndex);
-        $swatchCaption = trim((string) $swatchEntity->label());
-        if (str_starts_with($swatchCaption, "Seed - ")) {
+        // Never expose file/hash names as UI caption.
+        if ($swatchCaption !== "" && preg_match('/(\.webp|362318_|shade)/i', $swatchCaption)) {
           $swatchCaption = "";
         }
         $swatches[] = [
-          "markup" => _indart_render_media_markup($swatchEntity, $langcode, "gallery", [
+          "markup" => _indart_render_media_markup($swatchMedia, $langcode, "gallery", [
             "sizes" => "(max-width:750px) 48vw, 26vw",
             "loading" => "lazy",
             "alt" => $swatchAlt,
@@ -1616,7 +1635,7 @@ function _indart_product_project_slides(NodeInterface $node, string $langcode): 
         "full" => \Drupal::service("file_url_generator")->generateString($file->getFileUri()),
         "alt" => trim((string) ($imageItem->alt ?? "")),
         "title" => _indart_media_overlay_title($media),
-        "description" => trim((string) ($imageItem->title ?? "")),
+        "description" => _indart_media_overlay_description($media),
       ];
     }
   }
@@ -1628,11 +1647,20 @@ function _indart_product_project_slides(NodeInterface $node, string $langcode): 
  * Build optional project overlay title from media metadata.
  */
 function _indart_media_overlay_title(object $media): string {
-  $title = trim((string) $media->label());
-  if ($title === "" || str_starts_with($title, "Seed - ")) {
-    return "";
+  if ($media->hasField("field_proj_caption_title")) {
+    return trim((string) ($media->get("field_proj_caption_title")->value ?? ""));
   }
-  return $title;
+  return "";
+}
+
+/**
+ * Build optional project overlay description from dedicated caption field.
+ */
+function _indart_media_overlay_description(object $media): string {
+  if ($media->hasField("field_proj_caption_desc")) {
+    return trim((string) ($media->get("field_proj_caption_desc")->value ?? ""));
+  }
+  return "";
 }
 
 /**

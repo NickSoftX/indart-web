@@ -1,0 +1,32 @@
+uuid: 0c9b053e-aa8d-48b7-a0d6-42c3e492ff9d
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.fabric_swatch.field_media
+    - field.field.paragraph.fabric_swatch.field_name
+    - paragraphs.paragraphs_type.fabric_swatch
+id: paragraph.fabric_swatch.default
+targetEntityType: paragraph
+bundle: fabric_swatch
+mode: default
+content:
+  field_media:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

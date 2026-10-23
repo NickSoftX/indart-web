@@ -6,3 +6,4 @@
 - Product variant dimensions/prices in the Venezia template are demo placeholders from the reference and must be confirmed by the client before launch.
 - Media translation audit: 69 image media items still miss RU alt text and should be completed by content editors.
 - Fabric swatch naming: for collection "Great", only "Great Light Grey" is confirmed; final client-approved names for shades 2-5 are still pending.
+- Product-page project captions and photos are DEMO content and must be replaced with real projects (title, description, photos) before launch.

@@ -1,17 +1,18 @@
-uuid: fe4b1803-321d-4870-8d0b-2dbd000b9d59
+uuid: 12f507ad-871a-4186-91c3-81e1a61763ad
 langcode: ro
 status: true
 dependencies:
   module:
-    - media
+    - entity_reference_revisions
+    - paragraphs
     - taxonomy
 id: taxonomy_term.field_swatches
 field_name: field_swatches
 entity_type: taxonomy_term
-type: entity_reference
+type: entity_reference_revisions
 settings:
-  target_type: media
-module: core
+  target_type: paragraph
+module: entity_reference_revisions
 locked: false
 cardinality: -1
 translatable: true

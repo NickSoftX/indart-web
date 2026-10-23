@@ -5,6 +5,8 @@ dependencies:
   config:
     - core.entity_form_mode.media.media_library
     - field.field.media.image.field_media_image
+    - field.field.media.image.field_proj_caption_desc
+    - field.field.media.image.field_proj_caption_title
     - image.style.thumbnail
     - media.type.image
   module:
@@ -33,6 +35,8 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
+  field_proj_caption_desc: true
+  field_proj_caption_title: true
   name: true
   path: true
   status: true
