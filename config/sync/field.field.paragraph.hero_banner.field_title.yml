@@ -1,0 +1,19 @@
+uuid: 886ca042-3e70-425f-88d6-813cba92ee68
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.hero_banner
+id: paragraph.hero_banner.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: hero_banner
+label: Title
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

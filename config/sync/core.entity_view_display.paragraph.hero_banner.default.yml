@@ -1,0 +1,20 @@
+uuid: 484d3f1f-232d-4415-9978-c8341f82e42e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.hero_banner.field_items
+    - field.field.paragraph.hero_banner.field_media
+    - field.field.paragraph.hero_banner.field_subtitle
+    - field.field.paragraph.hero_banner.field_title
+    - paragraphs.paragraphs_type.hero_banner
+id: paragraph.hero_banner.default
+targetEntityType: paragraph
+bundle: hero_banner
+mode: default
+content: {  }
+hidden:
+  field_items: true
+  field_media: true
+  field_subtitle: true
+  field_title: true

@@ -1,0 +1,20 @@
+uuid: ea8beb6e-5959-40b1-99a1-ddad8c1b8190
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - webform
+id: paragraph.field_webform
+field_name: field_webform
+entity_type: paragraph
+type: entity_reference
+settings:
+  target_type: webform
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,16 @@
+uuid: d943fb3d-1036-48c5-b5b9-d3ed205bc77c
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.video_grid
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.video_grid
+target_entity_type_id: paragraph
+target_bundle: video_grid
+default_langcode: site_default
+language_alterable: true

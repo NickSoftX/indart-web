@@ -115,6 +115,13 @@ function indart_preprocess_node(array &$variables): void {
   if ($node->bundle() === "page" && isset($variables["content"]["field_needs_translation"])) {
     unset($variables["content"]["field_needs_translation"]);
   }
+  if ($node->bundle() === "page" && _indart_is_custom_furniture_page($node)) {
+    $variables["#attached"]["library"][] = "indart/custom-furniture-page";
+    $variables["attributes"]["class"][] = "custom-furniture-page";
+    $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+    $pageNode = $node->hasTranslation($langcode) ? $node->getTranslation($langcode) : $node;
+    $variables["indart_cf_breadcrumb"] = _indart_page_breadcrumb($pageNode, $langcode);
+  }
   if ($node->bundle() !== "product") {
     return;
   }
@@ -378,6 +385,120 @@ function indart_preprocess_paragraph(array &$variables): void {
     elseif ($viewId !== "" && $displayId !== "") {
       $variables["indart_views_block_content"] = _indart_build_view_renderable($viewId, $displayId);
     }
+  }
+
+  $parent = method_exists($paragraph, "getParentEntity") ? $paragraph->getParentEntity() : NULL;
+  $isCustomFurnitureContext = $parent instanceof NodeInterface
+    && $parent->bundle() === "page"
+    && _indart_is_custom_furniture_page($parent);
+
+  if (!$isCustomFurnitureContext) {
+    return;
+  }
+
+  if ($paragraph->bundle() === "hero_banner") {
+    $heroMedia = $paragraph->get("field_media")->entity ?? NULL;
+    $variables["indart_cf_hero_image"] = $heroMedia ? _indart_render_product_hero_markup($heroMedia, $langcode) : "";
+    $variables["indart_cf_hero_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
+    $variables["indart_cf_hero_subtitle"] = trim((string) ($paragraph->get("field_subtitle")->value ?? ""));
+    $variables["indart_cf_hero_stats"] = [];
+    foreach ($paragraph->get("field_items")->referencedEntities() as $item) {
+      $entity = _indart_entity_translation_context($item, $langcode);
+      $variables["indart_cf_hero_stats"][] = [
+        "number" => trim((string) ($entity->get("field_number")->value ?? "")),
+        "label" => trim((string) ($entity->get("field_label")->value ?? "")),
+      ];
+    }
+  }
+
+  if ($paragraph->bundle() === "text_block") {
+    $variables["indart_cf_text"] = _indart_entity_text_markup($paragraph, "field_lead");
+    $variables["indart_cf_text_heading"] = $paragraph->hasField("field_title")
+      ? trim((string) ($paragraph->get("field_title")->value ?? ""))
+      : "";
+    $variables["indart_cf_breadcrumb"] = $parent instanceof NodeInterface ? _indart_page_breadcrumb($parent, $langcode) : [];
+  }
+
+  if ($paragraph->bundle() === "section_heading") {
+    $variables["indart_cf_section_heading"] = [
+      "title" => trim((string) ($paragraph->get("field_section_title")->value ?? "")),
+      "intro" => _indart_entity_text_markup($paragraph, "field_section_intro"),
+      "tight" => (bool) ($paragraph->get("field_tight_letter_spacing")->value ?? FALSE),
+      "intro_variant" => (string) ($paragraph->get("field_intro_variant")->value ?? "default"),
+      "wrapper_class" => trim((string) ($paragraph->get("field_section_class")->value ?? "c-steps-head")),
+    ];
+  }
+
+  if ($paragraph->bundle() === "accordion_gallery") {
+    $variables["indart_cf_accordion_gallery_items"] = _indart_cf_accordion_gallery_items($paragraph, $langcode);
+  }
+
+  if ($paragraph->bundle() === "accordion_steps") {
+    $variables["indart_cf_accordion_step_items"] = _indart_cf_accordion_step_items($paragraph, $langcode);
+  }
+
+  if ($paragraph->bundle() === "video") {
+    $variables["indart_cf_video_url"] = _indart_cf_video_url($paragraph);
+    $variables["indart_cf_video_poster"] = _indart_cf_video_poster($paragraph);
+    $variables["indart_cf_video_aria"] = (string) t("Video prezentare", [], ["context" => "indart"]);
+  }
+
+  if ($paragraph->bundle() === "image_text") {
+    $media = $paragraph->get("field_image")->entity ?? NULL;
+    $variables["indart_cf_image_text_image"] = $media ? _indart_render_media_markup($media, $langcode, "cf_image_text", [
+      "sizes" => "(max-width:750px) 100vw, 56.25vw",
+      "loading" => "lazy",
+    ]) : "";
+    $variables["indart_cf_image_text_paragraphs"] = _indart_entity_multivalue_text_markup($paragraph, "field_text");
+  }
+
+  if ($paragraph->bundle() === "image_grid") {
+    $group = trim((string) ($paragraph->get("field_lightbox_group")->value ?? ""));
+    $variables["indart_cf_image_grid_group"] = $group !== "" ? $group : "grid-" . $paragraph->id();
+    $variables["indart_cf_image_grid_mobile_limit"] = max(0, (int) ($paragraph->get("field_mobile_limit")->value ?? 0));
+    $variables["indart_cf_image_grid_images"] = _indart_cf_image_grid_items($paragraph, $langcode);
+    $variables["indart_cf_image_grid_more_label"] = (string) t("Vezi toate imaginile", [], ["context" => "indart"]);
+    $variables["indart_cf_image_grid_aria"] = $paragraph->hasField("field_title")
+      ? trim((string) ($paragraph->get("field_title")->value ?? ""))
+      : "";
+  }
+
+  if ($paragraph->bundle() === "cta_buttons") {
+    $variables["indart_cf_cta_buttons"] = _indart_cf_cta_buttons($paragraph, $langcode);
+  }
+
+  if ($paragraph->bundle() === "logo_grid") {
+    $variables["indart_cf_logo_items"] = _indart_cf_logo_items($paragraph, $langcode);
+  }
+
+  if ($paragraph->bundle() === "brand_list") {
+    $fieldName = $paragraph->hasField("field_brand_names") ? "field_brand_names" : "field_items";
+    $variables["indart_cf_brands"] = array_map(
+      static fn(array $item): string => trim((string) ($item["value"] ?? "")),
+      $paragraph->get($fieldName)->getValue()
+    );
+    $variables["indart_cf_brands"] = array_values(array_filter($variables["indart_cf_brands"], static fn(string $value): bool => $value !== ""));
+  }
+
+  if ($paragraph->bundle() === "video_grid") {
+    $variables["indart_cf_video_grid"] = _indart_cf_video_grid_items($paragraph);
+  }
+
+  if ($paragraph->bundle() === "webform_block") {
+    $variables["indart_cf_webform_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
+    $variables["indart_cf_webform_lead"] = _indart_entity_text_markup($paragraph, "field_lead");
+    $variables["indart_cf_webform"] = _indart_cf_webform_render($paragraph, $langcode);
+  }
+
+  if ($paragraph->bundle() === "faq_tabs") {
+    $variables["indart_cf_faq_tabs"] = _indart_cf_faq_tabs_payload($paragraph, $langcode);
+  }
+
+  if ($paragraph->bundle() === "cta_banner") {
+    $variables["indart_cf_cta_banner_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
+    $link = $paragraph->get("field_link")->first();
+    $variables["indart_cf_cta_banner_url"] = $link ? $link->getUrl()->toString() : "";
+    $variables["indart_cf_cta_banner_label"] = trim((string) ($link?->title ?? "")) ?: (string) t("Contactați-ne", [], ["context" => "indart"]);
   }
 }
 
@@ -828,6 +949,362 @@ function _indart_entity_translation_context(object $entity, string $langcode): o
 }
 
 /**
+ * Detect whether a page node is the custom furniture landing.
+ */
+function _indart_is_custom_furniture_page(NodeInterface $node): bool {
+  if (!$node->hasField("field_components")) {
+    return FALSE;
+  }
+
+  $bundles = [
+    "hero_banner",
+    "accordion_gallery",
+    "accordion_steps",
+    "video_grid",
+    "faq_tabs",
+  ];
+  foreach ($node->get("field_components")->referencedEntities() as $component) {
+    if (in_array($component->bundle(), $bundles, TRUE)) {
+      return TRUE;
+    }
+  }
+
+  $aliasManager = \Drupal::service("path_alias.manager");
+  $path = "/node/" . $node->id();
+  foreach (["ro", "ru"] as $langcode) {
+    $alias = (string) $aliasManager->getAliasByPath($path, $langcode);
+    if (in_array($alias, ["/mobila-la-comanda", "/ru/mebel-na-zakaz"], TRUE)) {
+      return TRUE;
+    }
+  }
+
+  return FALSE;
+}
+
+/**
+ * Build simple breadcrumb for custom furniture landing.
+ *
+ * @return array<int, array{label: string, url: string, current: bool}>
+ *   Breadcrumb items.
+ */
+function _indart_page_breadcrumb(NodeInterface $node, string $langcode): array {
+  return [
+    [
+      "label" => $langcode === "ru" ? "Главная" : "Principala",
+      "url" => Url::fromRoute("<front>")->toString(),
+      "current" => FALSE,
+    ],
+    [
+      "label" => $node->label(),
+      "url" => "",
+      "current" => TRUE,
+    ],
+  ];
+}
+
+/**
+ * Render a text field item from any content entity.
+ */
+function _indart_entity_text_markup(object $entity, string $fieldName): string {
+  if (!method_exists($entity, "hasField") || !$entity->hasField($fieldName) || $entity->get($fieldName)->isEmpty()) {
+    return "";
+  }
+  $item = $entity->get($fieldName)->first();
+  if (!$item) {
+    return "";
+  }
+  $value = trim((string) ($item->value ?? ""));
+  if ($value === "") {
+    return "";
+  }
+  $build = [
+    "#type" => "processed_text",
+    "#text" => $value,
+    "#format" => (string) ($item->format ?: "basic_html"),
+  ];
+  return (string) \Drupal::service("renderer")->render($build);
+}
+
+/**
+ * Render a multi-value text field as processed markup rows.
+ *
+ * @return array<int, string>
+ *   Markup rows.
+ */
+function _indart_entity_multivalue_text_markup(object $entity, string $fieldName): array {
+  if (!method_exists($entity, "hasField") || !$entity->hasField($fieldName) || $entity->get($fieldName)->isEmpty()) {
+    return [];
+  }
+  $rows = [];
+  foreach ($entity->get($fieldName) as $item) {
+    $value = trim((string) ($item->value ?? ""));
+    if ($value === "") {
+      continue;
+    }
+    $build = [
+      "#type" => "processed_text",
+      "#text" => $value,
+      "#format" => (string) ($item->format ?: "basic_html"),
+    ];
+    $rows[] = (string) \Drupal::service("renderer")->render($build);
+  }
+  return $rows;
+}
+
+/**
+ * Build accordion-gallery payload.
+ *
+ * @return array<int, array{id: string, title: string, text: string, images: array, link_url: string, link_label: string, group: string}>
+ *   Accordion items.
+ */
+function _indart_cf_accordion_gallery_items(object $paragraph, string $langcode): array {
+  $items = [];
+  foreach ($paragraph->get("field_items")->referencedEntities() as $delta => $item) {
+    $entity = _indart_entity_translation_context($item, $langcode);
+    $title = trim((string) ($entity->get("field_title")->value ?? ""));
+    $group = trim((string) preg_replace("/[^a-z0-9]+/i", "-", mb_strtolower($title)));
+    if ($group === "") {
+      $group = "gallery-" . $paragraph->id() . "-" . $delta;
+    }
+    $link = $entity->get("field_link")->first();
+    $images = [];
+    foreach ($entity->get("field_gallery")->referencedEntities() as $media) {
+      $mediaEntity = _indart_entity_translation_context($media, $langcode);
+      if (!$mediaEntity->hasField("field_media_image") || $mediaEntity->get("field_media_image")->isEmpty()) {
+        continue;
+      }
+      $imageItem = $mediaEntity->get("field_media_image")->first();
+      $file = $imageItem?->entity;
+      if (!$file) {
+        continue;
+      }
+      $images[] = [
+        "markup" => _indart_render_media_markup($mediaEntity, $langcode, "cf_slider", [
+          "sizes" => "(max-width:750px) 100vw, 490px",
+          "loading" => "lazy",
+        ]),
+        "full" => \Drupal::service("file_url_generator")->generateString($file->getFileUri()),
+      ];
+    }
+    $items[] = [
+      "id" => (string) ($paragraph->id() . "-" . $delta),
+      "title" => $title,
+      "text" => _indart_entity_text_markup($entity, "field_text"),
+      "images" => $images,
+      "link_url" => $link ? $link->getUrl()->toString() : "",
+      "link_label" => trim((string) ($link?->title ?? "")) ?: (string) t("Vezi toate proiectele", [], ["context" => "indart"]),
+      "group" => $group,
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Build steps accordion payload.
+ *
+ * @return array<int, array{id: string, title: string, text: string}>
+ *   Step items.
+ */
+function _indart_cf_accordion_step_items(object $paragraph, string $langcode): array {
+  $items = [];
+  foreach ($paragraph->get("field_items")->referencedEntities() as $delta => $item) {
+    $entity = _indart_entity_translation_context($item, $langcode);
+    $items[] = [
+      "id" => (string) ($paragraph->id() . "-" . $delta),
+      "title" => trim((string) ($entity->get("field_title")->value ?? "")),
+      "text" => _indart_entity_text_markup($entity, "field_text"),
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Resolve local video URL from video paragraph media reference.
+ */
+function _indart_cf_video_url(object $paragraph): string {
+  $media = $paragraph->get("field_video_media")->entity ?? NULL;
+  if (!$media || !$media->hasField("field_media_video_file") || $media->get("field_media_video_file")->isEmpty()) {
+    return "";
+  }
+  $file = $media->get("field_media_video_file")->entity;
+  return $file ? \Drupal::service("file_url_generator")->generateString($file->getFileUri()) : "";
+}
+
+/**
+ * Resolve poster URL from referenced video media.
+ */
+function _indart_cf_video_poster(object $paragraph): string {
+  $media = $paragraph->get("field_video_media")->entity ?? NULL;
+  if (!$media || !$media->hasField("thumbnail") || $media->get("thumbnail")->isEmpty()) {
+    return "";
+  }
+  $file = $media->get("thumbnail")->entity;
+  return $file ? \Drupal::service("file_url_generator")->generateString($file->getFileUri()) : "";
+}
+
+/**
+ * Build image-grid payload.
+ *
+ * @return array<int, array{markup: mixed}>
+ *   Grid items.
+ */
+function _indart_cf_image_grid_items(object $paragraph, string $langcode): array {
+  $items = [];
+  foreach ($paragraph->get("field_images")->referencedEntities() as $media) {
+    $items[] = [
+      "markup" => _indart_render_media_markup($media, $langcode, "cf_grid", [
+        "sizes" => "(max-width:750px) 100vw, (max-width:1000px) 32vw, 33vw",
+        "loading" => "lazy",
+      ]),
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Build CTA buttons payload.
+ *
+ * @return array<int, array{label: string, url: string, style: string}>
+ *   CTA links.
+ */
+function _indart_cf_cta_buttons(object $paragraph, string $langcode): array {
+  $buttons = [];
+  foreach ($paragraph->get("field_items")->referencedEntities() as $item) {
+    $entity = _indart_entity_translation_context($item, $langcode);
+    $link = $entity->get("field_link")->first();
+    if (!$link) {
+      continue;
+    }
+    $buttons[] = [
+      "label" => trim((string) ($entity->get("field_label")->value ?? "")) ?: trim((string) ($link->title ?? "")),
+      "url" => $link->getUrl()->toString(),
+      "style" => (string) ($entity->get("field_button_style")->value ?? "dark"),
+    ];
+  }
+  return $buttons;
+}
+
+/**
+ * Build logo-grid payload.
+ *
+ * @return array<int, array{logo: mixed, name: string}>
+ *   Logo items.
+ */
+function _indart_cf_logo_items(object $paragraph, string $langcode): array {
+  $items = [];
+  foreach ($paragraph->get("field_items")->referencedEntities() as $item) {
+    $entity = _indart_entity_translation_context($item, $langcode);
+    $media = $entity->get("field_media")->entity ?? NULL;
+    $items[] = [
+      "logo" => $media ? _indart_render_media_markup($media, $langcode, "logo", [
+        "sizes" => "(max-width:750px) 95px, (max-width:1000px) 150px, 10.9vw",
+      ]) : "",
+      "name" => trim((string) ($entity->get("field_name")->value ?? "")),
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Build video-grid payload.
+ *
+ * @return array<int, array{url: string, poster: string}>
+ *   Video rows.
+ */
+function _indart_cf_video_grid_items(object $paragraph): array {
+  $items = [];
+  foreach ($paragraph->get("field_videos")->referencedEntities() as $media) {
+    if (!$media->hasField("field_media_video_file") || $media->get("field_media_video_file")->isEmpty()) {
+      continue;
+    }
+    $file = $media->get("field_media_video_file")->entity;
+    if (!$file) {
+      continue;
+    }
+    $poster = "";
+    if ($media->hasField("thumbnail") && !$media->get("thumbnail")->isEmpty()) {
+      $posterFile = $media->get("thumbnail")->entity;
+      $poster = $posterFile ? \Drupal::service("file_url_generator")->generateString($posterFile->getFileUri()) : "";
+    }
+    $items[] = [
+      "url" => \Drupal::service("file_url_generator")->generateString($file->getFileUri()),
+      "poster" => $poster,
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Render configured webform in custom furniture context.
+ */
+function _indart_cf_webform_render(object $paragraph, string $langcode): array {
+  $webform = $paragraph->get("field_webform")->entity ?? NULL;
+  if (!$webform instanceof Webform) {
+    return [];
+  }
+  $submission = WebformSubmission::create([
+    "webform_id" => $webform->id(),
+    "langcode" => $langcode,
+  ]);
+  $submission->setData([
+    "language" => $langcode,
+    "page_url" => Url::fromRoute("<current>", [], ["absolute" => TRUE])->toString(),
+  ]);
+  $form = \Drupal::service("entity.form_builder")->getForm($submission, "add");
+  if (!is_array($form)) {
+    return [];
+  }
+  $form["#attributes"]["class"] = array_merge($form["#attributes"]["class"] ?? [], ["calc-form"]);
+  return $form;
+}
+
+/**
+ * Build FAQ tabs payload from FAQ nodes and taxonomy categories.
+ *
+ * @return array<int, array{id: string, title: string, items: array<int, array{question: string, answer: string}>}>
+ *   Tabs payload.
+ */
+function _indart_cf_faq_tabs_payload(object $paragraph, string $langcode): array {
+  $tabs = [];
+  $categories = $paragraph->get("field_categories")->referencedEntities();
+  if ($categories === []) {
+    $ids = \Drupal::entityTypeManager()->getStorage("taxonomy_term")->getQuery()
+      ->condition("vid", "faq_category")
+      ->sort("weight", "ASC")
+      ->sort("tid", "ASC")
+      ->accessCheck(TRUE)
+      ->execute();
+    $categories = \Drupal::entityTypeManager()->getStorage("taxonomy_term")->loadMultiple($ids);
+  }
+
+  foreach ($categories as $index => $term) {
+    $category = _indart_entity_translation_context($term, $langcode);
+    $ids = \Drupal::entityTypeManager()->getStorage("node")->getQuery()
+      ->condition("type", "faq")
+      ->condition("status", 1)
+      ->condition("field_faq_category.target_id", (int) $term->id())
+      ->sort("field_weight.value", "ASC")
+      ->sort("nid", "ASC")
+      ->accessCheck(TRUE)
+      ->execute();
+    $items = [];
+    foreach (\Drupal::entityTypeManager()->getStorage("node")->loadMultiple($ids) as $node) {
+      $entity = _indart_entity_translation_context($node, $langcode);
+      $items[] = [
+        "question" => (string) $entity->label(),
+        "answer" => _indart_entity_text_markup($entity, "field_answer"),
+      ];
+    }
+    $tabs[] = [
+      "id" => (string) ($index + 1),
+      "title" => $category->label(),
+      "items" => $items,
+    ];
+  }
+  return $tabs;
+}
+
+/**
  * Render image media in current language into per-component picture markup.
  */
 function _indart_render_media_markup($media, string $langcode, ?string $preset = NULL, array $options = []) {
@@ -1078,6 +1555,24 @@ function _indart_image_presets(): array {
       "widths" => [600, 800, 1000, 1200, 1600, 2000],
       "sizes" => "100vw",
       "fallback_width" => 1600,
+    ],
+    "cf_slider" => [
+      "ratio" => 1.0,
+      "widths" => [490, 700, 960, 980],
+      "sizes" => "(max-width:750px) 100vw, 490px",
+      "fallback_width" => 960,
+    ],
+    "cf_grid" => [
+      "ratio" => 1.3333,
+      "widths" => [480, 960, 1400],
+      "sizes" => "(max-width:750px) 100vw, (max-width:1000px) 32vw, 33vw",
+      "fallback_width" => 960,
+    ],
+    "cf_image_text" => [
+      "ratio" => 1.5,
+      "widths" => [810, 1620],
+      "sizes" => "(max-width:750px) 100vw, 56.25vw",
+      "fallback_width" => 810,
     ],
     "project_portrait" => [
       "ratio" => 0.75,

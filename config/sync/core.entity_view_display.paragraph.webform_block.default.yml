@@ -1,0 +1,18 @@
+uuid: c74f6b1f-6d0d-48b9-9da1-21c6386cf1f8
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.webform_block.field_lead
+    - field.field.paragraph.webform_block.field_title
+    - field.field.paragraph.webform_block.field_webform
+    - paragraphs.paragraphs_type.webform_block
+id: paragraph.webform_block.default
+targetEntityType: paragraph
+bundle: webform_block
+mode: default
+content: {  }
+hidden:
+  field_lead: true
+  field_title: true
+  field_webform: true

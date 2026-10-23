@@ -1,0 +1,19 @@
+uuid: a5526ea5-93b7-4ca5-bfe4-de28323f2a47
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_brand_names
+    - paragraphs.paragraphs_type.brand_list
+id: paragraph.brand_list.field_brand_names
+field_name: field_brand_names
+entity_type: paragraph
+bundle: brand_list
+label: 'Brand names'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

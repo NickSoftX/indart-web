@@ -1,0 +1,11 @@
+<div{{ attributes }}>
+  <section class="c-calc" id="calculeaza">
+    {% if indart_cf_webform_title %}
+      <h2 class="h-sec">{{ indart_cf_webform_title }}</h2>
+    {% endif %}
+    {% if indart_cf_webform_lead %}
+      <div class="t-lead">{{ indart_cf_webform_lead|raw }}</div>
+    {% endif %}
+    {{ indart_cf_webform|default('') }}
+  </section>
+</div>

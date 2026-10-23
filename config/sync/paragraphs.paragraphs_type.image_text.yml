@@ -1,0 +1,10 @@
+uuid: ffa59e28-a825-4443-ad8d-a7dc02539721
+langcode: ro
+status: true
+dependencies: {  }
+id: image_text
+label: 'Image + text'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

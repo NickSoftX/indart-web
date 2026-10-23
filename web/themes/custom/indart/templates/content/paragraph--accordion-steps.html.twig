@@ -1,0 +1,25 @@
+<div{{ attributes }}>
+  <section class="c-steps">
+    <div class="acc">
+      {% for item in indart_cf_accordion_step_items|default([]) %}
+        <div class="acc__item">
+          <h3>
+            <button class="acc__btn" type="button" aria-expanded="false" aria-controls="step-{{ item.id }}" id="step-{{ item.id }}-btn">
+              <span class="acc__title">{{ item.title }}</span>
+              <span class="chev">
+                <svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="acc__panel" id="step-{{ item.id }}" role="region" aria-labelledby="step-{{ item.id }}-btn">
+            <div>
+              {% if item.text %}
+                <div class="acc__text">{{ item.text|raw }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>

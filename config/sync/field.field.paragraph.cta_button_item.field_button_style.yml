@@ -1,0 +1,21 @@
+uuid: 37ad1201-9956-47da-86be-d0dcf2e343f3
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_button_style
+    - paragraphs.paragraphs_type.cta_button_item
+  module:
+    - options
+id: paragraph.cta_button_item.field_button_style
+field_name: field_button_style
+entity_type: paragraph
+bundle: cta_button_item
+label: 'Button style'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

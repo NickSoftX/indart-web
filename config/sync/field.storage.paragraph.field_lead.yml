@@ -1,0 +1,19 @@
+uuid: 516ad137-ad4f-45c3-b0d4-b5e28807e0aa
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+id: paragraph.field_lead
+field_name: field_lead
+entity_type: paragraph
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

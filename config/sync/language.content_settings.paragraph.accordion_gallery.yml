@@ -1,0 +1,16 @@
+uuid: c339f7e2-087b-48de-82a8-fbaadf0fdeab
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.accordion_gallery
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.accordion_gallery
+target_entity_type_id: paragraph
+target_bundle: accordion_gallery
+default_langcode: site_default
+language_alterable: true

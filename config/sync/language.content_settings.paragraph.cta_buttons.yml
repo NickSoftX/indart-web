@@ -1,0 +1,16 @@
+uuid: 31a19415-ad2e-4d7b-9970-da396f04b1d4
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.cta_buttons
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.cta_buttons
+target_entity_type_id: paragraph
+target_bundle: cta_buttons
+default_langcode: site_default
+language_alterable: true

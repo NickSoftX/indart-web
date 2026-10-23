@@ -1,0 +1,18 @@
+uuid: 6f70cba7-7c0c-484f-a8b5-7f2562593089
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.logo_item.field_media
+    - field.field.paragraph.logo_item.field_name
+    - paragraphs.paragraphs_type.logo_item
+id: paragraph.logo_item.default
+targetEntityType: paragraph
+bundle: logo_item
+mode: default
+content: {  }
+hidden:
+  created: true
+  field_media: true
+  field_name: true
+  status: true

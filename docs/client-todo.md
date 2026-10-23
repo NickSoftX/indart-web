@@ -7,3 +7,6 @@
 - Media translation audit: 69 image media items still miss RU alt text and should be completed by content editors.
 - Fabric swatch naming: for collection "Great", only "Great Light Grey" is confirmed; final client-approved names for shades 2-5 are still pending.
 - Product-page project captions and photos are DEMO content and must be replaced with real projects (title, description, photos) before launch.
+- Custom furniture landing: "Producție" step copy is editorial placeholder and requires final client-approved wording.
+- Custom furniture landing: partner logo grid currently uses placeholder names/wordmarks until client-provided SVG logos are delivered.
+- Custom furniture landing: showroom section still includes stock clips and must be replaced with real INDART footage.

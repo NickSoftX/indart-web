@@ -355,14 +355,15 @@ function indart_site_product_schema(NodeInterface $node): array {
  * Implements hook_webform_submission_insert().
  */
 function indart_site_webform_submission_insert(WebformSubmissionInterface $webform_submission): void {
-  if ($webform_submission->getWebform()->id() !== 'comanda') {
+  $webformId = $webform_submission->getWebform()->id();
+  if (!in_array($webformId, ['comanda', 'calcul_pret'], TRUE)) {
     return;
   }
 
   $queue = \Drupal::queue('indart_site_softxerp_lead');
   $queue->createItem([
     'sid' => (int) $webform_submission->id(),
-    'webform_id' => $webform_submission->getWebform()->id(),
+    'webform_id' => $webformId,
     'data' => $webform_submission->getData(),
     'created' => \Drupal::time()->getRequestTime(),
   ]);
@@ -372,24 +373,91 @@ function indart_site_webform_submission_insert(WebformSubmissionInterface $webfo
  * Implements hook_webform_submission_presave().
  */
 function indart_site_webform_submission_presave(WebformSubmissionInterface $webform_submission): void {
-  if ($webform_submission->getWebform()->id() !== 'comanda') {
+  $webformId = $webform_submission->getWebform()->id();
+  if (!in_array($webformId, ['comanda', 'calcul_pret'], TRUE)) {
     return;
   }
 
   $data = $webform_submission->getData();
   $langcode = (string) ($data['language'] ?? \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId());
-  $variantId = (int) ($data['variant_id'] ?? 0);
-  $resolved = indart_site_resolve_variant_payload($variantId, $langcode);
+  if ($webformId === 'comanda') {
+    $variantId = (int) ($data['variant_id'] ?? 0);
+    $resolved = indart_site_resolve_variant_payload($variantId, $langcode);
 
-  $data['variant_id'] = $variantId > 0 ? (string) $variantId : '';
-  $data['product'] = $resolved['product'];
-  $data['variant_name'] = $resolved['variant_name'];
-  $data['erp_item_code'] = $resolved['erp_item_code'];
-  // Ignore any client-provided price and always derive it server-side.
-  $data['price'] = $resolved['price'];
-  unset($data['variant']);
+    $data['variant_id'] = $variantId > 0 ? (string) $variantId : '';
+    $data['product'] = $resolved['product'];
+    $data['variant_name'] = $resolved['variant_name'];
+    $data['erp_item_code'] = $resolved['erp_item_code'];
+    // Ignore any client-provided price and always derive it server-side.
+    $data['price'] = $resolved['price'];
+    unset($data['variant']);
+  }
+  elseif ($webformId === 'calcul_pret') {
+    $data = indart_site_sanitize_calcul_pret_data($data, $langcode);
+  }
 
   $webform_submission->setData($data);
+}
+
+/**
+ * Sanitize "calcul_pret" submission payload server-side.
+ *
+ * @param array<string, mixed> $data
+ *   Raw submission data.
+ *
+ * @return array<string, mixed>
+ *   Trusted queue payload.
+ */
+function indart_site_sanitize_calcul_pret_data(array $data, string $langcode): array {
+  $allowedCategories = [
+    'kitchen',
+    'kids_room',
+    'office',
+    'hallway',
+    'wardrobes',
+    'storage',
+    'other',
+  ];
+
+  $categoryValues = $data['category'] ?? [];
+  if (!is_array($categoryValues)) {
+    $categoryValues = $categoryValues !== '' ? [(string) $categoryValues] : [];
+  }
+  $categoryValues = array_values(array_filter(array_map(
+    static fn(string $value): string => trim($value),
+    $categoryValues
+  ), static fn(string $value): bool => in_array($value, $allowedCategories, TRUE)));
+
+  $fileId = 0;
+  $fileField = $data['attachment'] ?? NULL;
+  if (is_array($fileField)) {
+    $candidate = reset($fileField);
+    $fileId = (int) $candidate;
+  }
+  else {
+    $fileId = (int) $fileField;
+  }
+
+  $file = $fileId > 0 ? \Drupal\file\Entity\File::load($fileId) : NULL;
+  $privateUri = '';
+  $securedLink = '';
+  if ($file && is_string($file->getFileUri()) && str_starts_with($file->getFileUri(), 'private://')) {
+    $privateUri = $file->getFileUri();
+    $securedLink = Url::fromRoute('system.private_file_download', ['filepath' => substr($privateUri, 10)], ['absolute' => TRUE])->toString();
+  }
+
+  return [
+    'name' => trim((string) ($data['name'] ?? '')),
+    'phone' => trim((string) ($data['phone'] ?? '')),
+    'category' => $categoryValues,
+    'message' => trim((string) ($data['message'] ?? '')),
+    'attachment' => $fileId > 0 ? [$fileId] : [],
+    'attachment_filename' => $file ? $file->getFilename() : '',
+    'attachment_private_uri' => $privateUri,
+    'attachment_private_link' => $securedLink,
+    'language' => $langcode,
+    'page_url' => trim((string) ($data['page_url'] ?? '')),
+  ];
 }
 
 /**
@@ -446,7 +514,29 @@ function indart_site_resolve_variant_payload(int $variantId, string $langcode): 
  *   Optional manager email list. Uses site settings when omitted.
  */
 function indart_site_sync_comanda_email_handler(?array $emails = NULL): void {
-  $webform = Webform::load('comanda');
+  indart_site_sync_lead_email_handler('comanda', $emails);
+}
+
+/**
+ * Sync manager email handler for the "calcul_pret" webform.
+ *
+ * @param array<int, string>|null $emails
+ *   Optional manager email list. Uses site settings when omitted.
+ */
+function indart_site_sync_calcul_pret_email_handler(?array $emails = NULL): void {
+  indart_site_sync_lead_email_handler('calcul_pret', $emails);
+}
+
+/**
+ * Ensure manager-notification handlers for lead webforms are aligned to settings.
+ *
+ * @param string $webformId
+ *   Webform machine name.
+ * @param array<int, string>|null $emails
+ *   Optional manager email list.
+ */
+function indart_site_sync_lead_email_handler(string $webformId, ?array $emails = NULL): void {
+  $webform = Webform::load($webformId);
   if (!$webform) {
     return;
   }
@@ -495,8 +585,12 @@ function indart_site_sync_comanda_email_handler(?array $emails = NULL): void {
       'return_path' => '',
       'sender_mail' => '',
       'sender_name' => '',
-      'subject' => '[INDART] Solicitare produs: [webform_submission:values:product]',
-      'body' => "Produs: [webform_submission:values:product]\nVarianta: [webform_submission:values:variant_name]\nSKU: [webform_submission:values:erp_item_code]\nPret: [webform_submission:values:price]\nTelefon: [webform_submission:values:phone]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]",
+      'subject' => $webformId === 'calcul_pret'
+        ? '[INDART] Cerere calcul preț'
+        : '[INDART] Solicitare produs: [webform_submission:values:product]',
+      'body' => $webformId === 'calcul_pret'
+        ? "Nume: [webform_submission:values:name]\nTelefon: [webform_submission:values:phone]\nCategorii: [webform_submission:values:category]\nFișier: [webform_submission:values:attachment_filename]\nLink securizat: [webform_submission:values:attachment_private_link]\nURI intern: [webform_submission:values:attachment_private_uri]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]"
+        : "Produs: [webform_submission:values:product]\nVarianta: [webform_submission:values:variant_name]\nSKU: [webform_submission:values:erp_item_code]\nPret: [webform_submission:values:price]\nTelefon: [webform_submission:values:phone]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]",
       'excluded_elements' => [],
       'ignore_access' => FALSE,
       'exclude_empty' => TRUE,

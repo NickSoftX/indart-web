@@ -1,0 +1,23 @@
+uuid: 22aad1bd-c6c1-4935-ba20-ac9894820817
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_cf_image_text_810_avif
+label: 'CF IMAGE TEXT 810w avif'
+effects:
+  9a3c2938-91b8-40c8-b2e7-fabe73a538da:
+    uuid: 9a3c2938-91b8-40c8-b2e7-fabe73a538da
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 810
+      height: 540
+      crop_type: focal_point
+  15b443d6-82c1-441d-bbbd-ae70b4d2d2ab:
+    uuid: 15b443d6-82c1-441d-bbbd-ae70b4d2d2ab
+    id: image_convert
+    weight: 10
+    data:
+      extension: avif

@@ -1,0 +1,22 @@
+uuid: ca3fd96c-14f5-4099-9806-8a4ee7a814b2
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.accordion_gallery_item
+  module:
+    - text
+id: paragraph.accordion_gallery_item.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: accordion_gallery_item
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

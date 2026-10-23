@@ -1,0 +1,10 @@
+uuid: 09aed6f4-7d8e-4358-adb7-c4bf0c42523b
+langcode: ro
+status: true
+dependencies: {  }
+id: logo_grid
+label: 'Logo grid'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

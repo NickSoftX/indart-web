@@ -1,0 +1,26 @@
+uuid: 89cde20c-df48-4799-bbf5-d305c52ee8af
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.hero_banner
+    - paragraphs.paragraphs_type.stat_item
+  module:
+    - entity_reference_revisions
+id: paragraph.hero_banner.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: hero_banner
+label: Stats
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      stat_item: stat_item
+field_type: entity_reference_revisions

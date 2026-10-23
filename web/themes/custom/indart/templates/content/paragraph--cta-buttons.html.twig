@@ -1,0 +1,7 @@
+<div{{ attributes }}>
+  <section class="c-cta2">
+    {% for button in indart_cf_cta_buttons|default([]) %}
+      <a class="btn {{ button.style == 'light' ? 'btn--light' : 'btn--dark' }}" href="{{ button.url }}">{{ button.label }}</a>
+    {% endfor %}
+  </section>
+</div>

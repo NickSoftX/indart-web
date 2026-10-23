@@ -1,0 +1,16 @@
+uuid: 310a7a4d-095f-404c-a799-ec6da19b9b78
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.logo_grid
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.logo_grid
+target_entity_type_id: paragraph
+target_bundle: logo_grid
+default_langcode: site_default
+language_alterable: true

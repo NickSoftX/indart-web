@@ -1,0 +1,23 @@
+uuid: 2ada154b-553e-4457-b5b0-8c1085314b8c
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_cf_slider_980_avif
+label: 'CF SLIDER 980w avif'
+effects:
+  abae38c5-bc01-4532-932a-c4bc47baa775:
+    uuid: abae38c5-bc01-4532-932a-c4bc47baa775
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 980
+      height: 980
+      crop_type: focal_point
+  e3112faa-ce23-4c61-849b-1a73830d929c:
+    uuid: e3112faa-ce23-4c61-849b-1a73830d929c
+    id: image_convert
+    weight: 10
+    data:
+      extension: avif

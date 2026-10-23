@@ -1,0 +1,16 @@
+uuid: 15e3ac43-5c8a-48fd-a571-708a6e39dc90
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.cta_banner
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.cta_banner
+target_entity_type_id: paragraph
+target_bundle: cta_banner
+default_langcode: site_default
+language_alterable: true

@@ -1,0 +1,16 @@
+uuid: 82807af0-b914-42e9-a158-f9999b3e9485
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.image_text.field_image
+    - field.field.paragraph.image_text.field_text
+    - paragraphs.paragraphs_type.image_text
+id: paragraph.image_text.default
+targetEntityType: paragraph
+bundle: image_text
+mode: default
+content: {  }
+hidden:
+  field_image: true
+  field_text: true

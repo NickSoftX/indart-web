@@ -5,11 +5,25 @@ dependencies:
   config:
     - field.storage.node.field_components
     - node.type.page
+    - paragraphs.paragraphs_type.accordion_gallery
+    - paragraphs.paragraphs_type.accordion_steps
+    - paragraphs.paragraphs_type.brand_list
+    - paragraphs.paragraphs_type.cta_banner
+    - paragraphs.paragraphs_type.cta_buttons
+    - paragraphs.paragraphs_type.faq_tabs
+    - paragraphs.paragraphs_type.hero_banner
     - paragraphs.paragraphs_type.hero_video
     - paragraphs.paragraphs_type.icon_grid
     - paragraphs.paragraphs_type.image_card_pair
+    - paragraphs.paragraphs_type.image_grid
+    - paragraphs.paragraphs_type.image_text
+    - paragraphs.paragraphs_type.logo_grid
     - paragraphs.paragraphs_type.section_heading
+    - paragraphs.paragraphs_type.text_block
+    - paragraphs.paragraphs_type.video
+    - paragraphs.paragraphs_type.video_grid
     - paragraphs.paragraphs_type.views_block
+    - paragraphs.paragraphs_type.webform_block
   module:
     - entity_reference_revisions
 id: node.page.field_components
@@ -19,7 +33,7 @@ bundle: page
 label: Components
 description: ''
 required: false
-translatable: false
+translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:
@@ -31,5 +45,19 @@ settings:
       image_card_pair: image_card_pair
       section_heading: section_heading
       views_block: views_block
+      hero_banner: hero_banner
+      text_block: text_block
+      accordion_gallery: accordion_gallery
+      accordion_steps: accordion_steps
+      video: video
+      image_text: image_text
+      image_grid: image_grid
+      cta_buttons: cta_buttons
+      logo_grid: logo_grid
+      brand_list: brand_list
+      video_grid: video_grid
+      webform_block: webform_block
+      faq_tabs: faq_tabs
+      cta_banner: cta_banner
     negate: 0
 field_type: entity_reference_revisions

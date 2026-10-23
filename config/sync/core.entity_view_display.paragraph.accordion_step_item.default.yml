@@ -1,0 +1,16 @@
+uuid: 682ca5a7-e7f6-4365-8634-7c0beefd8bb6
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.accordion_step_item.field_text
+    - field.field.paragraph.accordion_step_item.field_title
+    - paragraphs.paragraphs_type.accordion_step_item
+id: paragraph.accordion_step_item.default
+targetEntityType: paragraph
+bundle: accordion_step_item
+mode: default
+content: {  }
+hidden:
+  field_text: true
+  field_title: true

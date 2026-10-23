@@ -1,0 +1,24 @@
+uuid: 3c60048a-d1d5-4de1-b821-55a41491c894
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_video_media
+    - media.type.video
+    - paragraphs.paragraphs_type.video
+id: paragraph.video.field_video_media
+field_name: field_video_media
+entity_type: paragraph
+bundle: video
+label: 'Video media'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      video: video
+field_type: entity_reference

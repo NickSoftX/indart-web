@@ -1,0 +1,23 @@
+uuid: 39167107-9ec1-447e-9047-f5d5b989c580
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_cf_slider_700_avif
+label: 'CF SLIDER 700w avif'
+effects:
+  050e4f53-c149-449d-8534-a55d5baa52c9:
+    uuid: 050e4f53-c149-449d-8534-a55d5baa52c9
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 700
+      height: 700
+      crop_type: focal_point
+  cebd1b22-fcbc-45e0-b37e-793c270ee98e:
+    uuid: cebd1b22-fcbc-45e0-b37e-793c270ee98e
+    id: image_convert
+    weight: 10
+    data:
+      extension: avif

@@ -1,0 +1,23 @@
+uuid: 6a073677-279a-4fd7-9c2a-b940a5cad143
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_cf_image_text_810_webp
+label: 'CF IMAGE TEXT 810w webp'
+effects:
+  a2e9b7ff-4ab5-403c-894d-8073183485fa:
+    uuid: a2e9b7ff-4ab5-403c-894d-8073183485fa
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 810
+      height: 540
+      crop_type: focal_point
+  303bfae5-32b4-4125-884e-f9f1dec94084:
+    uuid: 303bfae5-32b4-4125-884e-f9f1dec94084
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

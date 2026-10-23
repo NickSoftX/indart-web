@@ -1,0 +1,20 @@
+uuid: 47e35e48-cb01-48ec-aff0-e3231436d4e2
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - taxonomy
+id: paragraph.field_categories
+field_name: field_categories
+entity_type: paragraph
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

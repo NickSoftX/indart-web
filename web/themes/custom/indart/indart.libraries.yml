@@ -30,3 +30,14 @@ product-page:
   dependencies:
     - core/drupal
     - core/once
+
+custom-furniture-page:
+  version: VERSION
+  css:
+    theme:
+      components/custom-furniture-page/custom-furniture-page.css: {}
+  js:
+    components/custom-furniture-page/custom-furniture-page.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

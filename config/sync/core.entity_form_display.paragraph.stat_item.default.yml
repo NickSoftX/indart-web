@@ -1,0 +1,18 @@
+uuid: 88df2914-1838-45a5-a7e6-180a118fbb71
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.stat_item.field_label
+    - field.field.paragraph.stat_item.field_number
+    - paragraphs.paragraphs_type.stat_item
+id: paragraph.stat_item.default
+targetEntityType: paragraph
+bundle: stat_item
+mode: default
+content: {  }
+hidden:
+  created: true
+  field_label: true
+  field_number: true
+  status: true

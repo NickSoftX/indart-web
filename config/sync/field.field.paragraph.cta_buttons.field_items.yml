@@ -1,0 +1,26 @@
+uuid: 0776476c-315e-42d7-b703-529bd068c889
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.cta_button_item
+    - paragraphs.paragraphs_type.cta_buttons
+  module:
+    - entity_reference_revisions
+id: paragraph.cta_buttons.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: cta_buttons
+label: Buttons
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      cta_button_item: cta_button_item
+field_type: entity_reference_revisions

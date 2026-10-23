@@ -1,0 +1,24 @@
+uuid: d6d56a93-a741-4ed9-a43c-2c643f614f34
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image
+    - media.type.image
+    - paragraphs.paragraphs_type.image_text
+id: paragraph.image_text.field_image
+field_name: field_image
+entity_type: paragraph
+bundle: image_text
+label: Image
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

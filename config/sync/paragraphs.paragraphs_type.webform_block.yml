@@ -1,0 +1,10 @@
+uuid: 5254f1a5-222e-4447-8a30-ace85e7469b6
+langcode: ro
+status: true
+dependencies: {  }
+id: webform_block
+label: 'Webform block'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

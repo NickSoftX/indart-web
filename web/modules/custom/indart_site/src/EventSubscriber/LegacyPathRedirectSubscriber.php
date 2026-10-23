@@ -62,7 +62,7 @@ final class LegacyPathRedirectSubscriber implements EventSubscriberInterface {
     ],
     "mobila-la-comanda" => [
       "ro" => "/mobila-la-comanda",
-      "ru" => "/ru/mobila-la-comanda",
+      "ru" => "/ru/mebel-na-zakaz",
     ],
   ];
 
@@ -74,7 +74,7 @@ final class LegacyPathRedirectSubscriber implements EventSubscriberInterface {
   private const PAGE_MAP = [
     "mebel-na-zakaz" => [
       "ro" => "/mobila-la-comanda",
-      "ru" => "/ru/mobila-la-comanda",
+      "ru" => "/ru/mebel-na-zakaz",
     ],
     "nashi-rabotyi" => [
       "ro" => "/portofoliu",

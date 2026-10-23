@@ -1,0 +1,16 @@
+uuid: ffd01c0f-72ba-4a2d-9d26-fda3609979ba
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.webform_block
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.webform_block
+target_entity_type_id: paragraph
+target_bundle: webform_block
+default_langcode: site_default
+language_alterable: true

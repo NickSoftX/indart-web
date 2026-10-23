@@ -1,0 +1,23 @@
+uuid: d844a425-a8c5-48fb-a1c0-2629b7918fc6
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_limit
+    - paragraphs.paragraphs_type.faq_tabs
+id: paragraph.faq_tabs.field_limit
+field_name: field_limit
+entity_type: paragraph
+bundle: faq_tabs
+label: 'Limit per tab'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

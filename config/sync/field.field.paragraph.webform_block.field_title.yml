@@ -1,0 +1,19 @@
+uuid: 563a638e-1ecd-4558-a14f-94ffddc5d290
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.webform_block
+id: paragraph.webform_block.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: webform_block
+label: Title
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

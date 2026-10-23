@@ -1,0 +1,22 @@
+uuid: 0880d2ce-c670-4ed5-a024-57435ba192f9
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.accordion_step_item
+  module:
+    - text
+id: paragraph.accordion_step_item.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: accordion_step_item
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

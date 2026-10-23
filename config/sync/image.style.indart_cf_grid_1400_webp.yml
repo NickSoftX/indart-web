@@ -1,0 +1,23 @@
+uuid: d6e9b5c3-2163-461e-bd64-4b452cb1bd7f
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_cf_grid_1400_webp
+label: 'CF GRID 1400w webp'
+effects:
+  d2b1e65a-3fd5-44dc-af2c-41bbb91bc3e6:
+    uuid: d2b1e65a-3fd5-44dc-af2c-41bbb91bc3e6
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1400
+      height: 1050
+      crop_type: focal_point
+  336bfb2a-360a-4e73-b3ab-9b9d84d42ede:
+    uuid: 336bfb2a-360a-4e73-b3ab-9b9d84d42ede
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

@@ -1,0 +1,21 @@
+uuid: abe98120-4529-4d08-a492-415b895dcede
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_intro_variant
+    - paragraphs.paragraphs_type.section_heading
+  module:
+    - options
+id: paragraph.section_heading.field_intro_variant
+field_name: field_intro_variant
+entity_type: paragraph
+bundle: section_heading
+label: 'Intro style variant'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

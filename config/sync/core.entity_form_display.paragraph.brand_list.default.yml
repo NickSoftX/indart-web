@@ -1,0 +1,18 @@
+uuid: e39eefd6-9c61-4e11-907a-04fa94b3c199
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.brand_list.field_brand_names
+    - field.field.paragraph.brand_list.field_items
+    - paragraphs.paragraphs_type.brand_list
+id: paragraph.brand_list.default
+targetEntityType: paragraph
+bundle: brand_list
+mode: default
+content: {  }
+hidden:
+  created: true
+  field_brand_names: true
+  field_items: true
+  status: true

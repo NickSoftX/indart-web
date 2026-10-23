@@ -1,0 +1,10 @@
+uuid: 448b6d27-f71d-489f-be27-3d6c13c79ab5
+langcode: ro
+status: true
+dependencies: {  }
+id: image_grid
+label: 'Image grid'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

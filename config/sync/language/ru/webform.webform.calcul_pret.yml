@@ -1,0 +1,88 @@
+title: 'Рассчитать стоимость'
+elements: |-
+  name:
+    '#type': textfield
+    '#title': Имя
+    '#required': true
+    '#title_display': before
+    '#wrapper_attributes':
+      class:
+        - row
+    '#attributes':
+      class:
+        - in
+  phone:
+    '#type': tel
+    '#title': Телефон
+    '#required': true
+    '#wrapper_attributes':
+      class:
+        - row
+    '#attributes':
+      class:
+        - in
+  category:
+    '#type': checkboxes
+    '#title': Категория
+    '#options':
+      kitchen: КУХНЯ
+      kids_room: 'МЕБЕЛЬ ДЛЯ ДЕТСКОЙ КОМНАТЫ'
+      office: 'ОФИСНАЯ МЕБЕЛЬ'
+      hallway: ПРИХОЖАЯ
+      wardrobes: ШКАФЫ
+      storage: ХРАНЕНИЕ
+      other: Другое
+    '#wrapper_attributes':
+      class:
+        - row
+  attachment:
+    '#type': managed_file
+    '#title': 'Загрузить файл'
+    '#description': ''
+    '#upload_location': 'private://calcul-pret'
+    '#file_extensions': 'jpg jpeg png webp pdf dwg dxf skp doc docx'
+    '#max_filesize': '20 MB'
+    '#required': false
+    '#wrapper_attributes':
+      class:
+        - row
+    '#attributes':
+      class:
+        - upload
+  message:
+    '#type': textarea
+    '#title': Сообщение
+    '#rows': 3
+    '#wrapper_attributes':
+      class:
+        - row
+    '#attributes':
+      class:
+        - in
+  language:
+    '#type': hidden
+    '#title': Язык
+  page_url:
+    '#type': hidden
+    '#title': URL
+  company_website:
+    '#type': textfield
+    '#title': Website
+    '#title_display': invisible
+    '#wrapper_attributes':
+      class:
+        - visually-hidden
+    '#attributes':
+      autocomplete: 'off'
+  consent:
+    '#type': checkbox
+    '#title': 'Я согласен(на) на обработку персональных данных'
+    '#required': true
+    '#wrapper_attributes':
+      class:
+        - row
+  actions:
+    '#type': webform_actions
+    '#submit__label': Отправить
+settings:
+  confirmation_message: '<p>Спасибо! Мы вернемся с расчетом в ближайшее время.</p>'

@@ -3,6 +3,8 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.section_heading.field_intro_variant
+    - field.field.paragraph.section_heading.field_section_class
     - field.field.paragraph.section_heading.field_section_intro
     - field.field.paragraph.section_heading.field_section_title
     - field.field.paragraph.section_heading.field_tight_letter_spacing
@@ -40,4 +42,6 @@ content:
     third_party_settings: {  }
     weight: 2
     region: content
-hidden: {  }
+hidden:
+  field_intro_variant: true
+  field_section_class: true

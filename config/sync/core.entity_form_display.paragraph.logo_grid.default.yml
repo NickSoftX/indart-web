@@ -1,0 +1,16 @@
+uuid: d6f81cfa-3074-45a6-85d8-732c2ffce45b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.logo_grid.field_items
+    - paragraphs.paragraphs_type.logo_grid
+id: paragraph.logo_grid.default
+targetEntityType: paragraph
+bundle: logo_grid
+mode: default
+content: {  }
+hidden:
+  created: true
+  field_items: true
+  status: true

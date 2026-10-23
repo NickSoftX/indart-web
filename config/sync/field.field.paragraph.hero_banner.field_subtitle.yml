@@ -1,0 +1,19 @@
+uuid: 2a2c5480-83e3-492a-aa50-cf8b6dfb1090
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_subtitle
+    - paragraphs.paragraphs_type.hero_banner
+id: paragraph.hero_banner.field_subtitle
+field_name: field_subtitle
+entity_type: paragraph
+bundle: hero_banner
+label: Subtitle
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

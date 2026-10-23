@@ -1,0 +1,14 @@
+uuid: f60ac2cf-d183-40b7-912c-dd56e64682ee
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.video.field_video_media
+    - paragraphs.paragraphs_type.video
+id: paragraph.video.default
+targetEntityType: paragraph
+bundle: video
+mode: default
+content: {  }
+hidden:
+  field_video_media: true
