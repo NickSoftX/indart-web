@@ -1,0 +1,23 @@
+uuid: a3a84294-bc53-4406-ac12-79c77d388566
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.brand_list
+  module:
+    - entity_reference_revisions
+id: paragraph.brand_list.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: brand_list
+label: 'Brand names'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings: {  }
+field_type: entity_reference_revisions

@@ -1,0 +1,16 @@
+uuid: 7d62d258-ecc5-4064-a9d6-55081a5a9f6d
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.cta_buttons.field_items
+    - paragraphs.paragraphs_type.cta_buttons
+id: paragraph.cta_buttons.default
+targetEntityType: paragraph
+bundle: cta_buttons
+mode: default
+content: {  }
+hidden:
+  created: true
+  field_items: true
+  status: true

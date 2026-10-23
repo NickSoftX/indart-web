@@ -1,0 +1,20 @@
+uuid: f39dda70-4803-412c-b3d3-085ca89b2014
+langcode: ro
+status: true
+dependencies:
+  module:
+    - media
+    - paragraphs
+id: paragraph.field_gallery
+field_name: field_gallery
+entity_type: paragraph
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: -1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,22 @@
+uuid: da5548e0-5681-40aa-b363-592360c3b9d5
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.image_text
+  module:
+    - text
+id: paragraph.image_text.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: image_text
+label: Paragraphs
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

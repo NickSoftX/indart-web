@@ -1,0 +1,23 @@
+uuid: fd0d0895-6f76-4060-a661-631db656cd05
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_cf_slider_490_webp
+label: 'CF SLIDER 490w webp'
+effects:
+  cd1e1f81-898c-41b4-9f8c-3501b98faf57:
+    uuid: cd1e1f81-898c-41b4-9f8c-3501b98faf57
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 490
+      height: 490
+      crop_type: focal_point
+  a704fbc1-c746-4f64-9cf1-111962b7d69b:
+    uuid: a704fbc1-c746-4f64-9cf1-111962b7d69b
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

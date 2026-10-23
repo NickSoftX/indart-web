@@ -1,0 +1,21 @@
+uuid: 19641a60-ee30-417e-97b1-7f882d6ad58c
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_lightbox_group
+field_name: field_lightbox_group
+entity_type: paragraph
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

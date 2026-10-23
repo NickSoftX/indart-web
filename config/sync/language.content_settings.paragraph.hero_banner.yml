@@ -1,0 +1,16 @@
+uuid: 94d7a6f2-1590-4123-a910-208e806bb635
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.hero_banner
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.hero_banner
+target_entity_type_id: paragraph
+target_bundle: hero_banner
+default_langcode: site_default
+language_alterable: true

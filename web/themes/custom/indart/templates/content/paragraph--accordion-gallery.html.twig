@@ -1,0 +1,45 @@
+<div{{ attributes }}>
+  <section class="c-acc">
+    <div class="acc" data-acc>
+      {% for item in indart_cf_accordion_gallery_items|default([]) %}
+        <div class="acc__item">
+          <h3>
+            <button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-{{ item.id }}" id="acc-{{ item.id }}-btn">
+              <span class="acc__title">{{ item.title }}</span>
+              <span class="chev">
+                <svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg>
+              </span>
+            </button>
+          </h3>
+          <div class="acc__panel" id="acc-{{ item.id }}" role="region" aria-labelledby="acc-{{ item.id }}-btn">
+            <div>
+              {% if item.text %}
+                <div class="acc__text">{{ item.text|raw }}</div>
+              {% endif %}
+              {% if item.images is not empty %}
+                <div class="slider" data-slider="{{ item.group }}">
+                  <div class="slider__track">
+                    {% for image in item.images %}
+                      <button class="slider__item" type="button" data-lb="{{ item.group }}">
+                        {{ image.markup }}
+                      </button>
+                    {% endfor %}
+                  </div>
+                  <button class="slider__btn slider__btn--prev" type="button" aria-label="{{ 'Previous image'|t({}, {'context': 'indart'}) }}" hidden>
+                    <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
+                  </button>
+                  <button class="slider__btn slider__btn--next" type="button" aria-label="{{ 'Next image'|t({}, {'context': 'indart'}) }}">
+                    <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
+                  </button>
+                </div>
+              {% endif %}
+              {% if item.link_url %}
+                <a class="btn btn--dark acc__cta" href="{{ item.link_url }}">{{ item.link_label }}</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>

@@ -16,6 +16,7 @@
     "check:images-dpr": "npm run build --silent && node dist/check-images-dpr.js",
     "check:phase4b-polish2": "npm run build --silent && node dist/check-phase4b-polish2.js",
     "measure:reference": "npm run build --silent && node dist/measure-reference.js",
+    "measure:custom": "npm run build --silent && node dist/measure-custom-furniture.js",
     "measure:ru-structure": "npm run build --silent && node dist/measure-ru-structure.js",
     "geodiff": "npm run build --silent && node dist/geodiff.js",
     "diff:section": "npm run build --silent && node dist/diff-section.js",

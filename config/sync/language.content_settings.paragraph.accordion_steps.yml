@@ -1,0 +1,16 @@
+uuid: ace2460d-c33f-4b1a-a58b-3aa2a29a056e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.accordion_steps
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.accordion_steps
+target_entity_type_id: paragraph
+target_bundle: accordion_steps
+default_langcode: site_default
+language_alterable: true

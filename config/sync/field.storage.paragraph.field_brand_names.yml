@@ -1,0 +1,21 @@
+uuid: 8a3f2280-8540-4bdf-9579-212249512457
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_brand_names
+field_name: field_brand_names
+entity_type: paragraph
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

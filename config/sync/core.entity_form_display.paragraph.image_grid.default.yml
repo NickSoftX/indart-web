@@ -1,0 +1,22 @@
+uuid: 9c6bf898-0747-44fd-8c26-a3973cb50a5a
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.image_grid.field_images
+    - field.field.paragraph.image_grid.field_lightbox_group
+    - field.field.paragraph.image_grid.field_mobile_limit
+    - field.field.paragraph.image_grid.field_title
+    - paragraphs.paragraphs_type.image_grid
+id: paragraph.image_grid.default
+targetEntityType: paragraph
+bundle: image_grid
+mode: default
+content: {  }
+hidden:
+  created: true
+  field_images: true
+  field_lightbox_group: true
+  field_mobile_limit: true
+  field_title: true
+  status: true

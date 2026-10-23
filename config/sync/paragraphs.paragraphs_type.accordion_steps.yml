@@ -1,0 +1,10 @@
+uuid: 8f5fce5f-d428-4128-8205-f537dd760ab6
+langcode: ro
+status: true
+dependencies: {  }
+id: accordion_steps
+label: 'Accordion steps'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

@@ -1,0 +1,8 @@
+<div{{ attributes }}>
+  <section class="c-design">
+    {{ indart_cf_image_text_image|default('') }}
+    {% for paragraph in indart_cf_image_text_paragraphs|default([]) %}
+      <div class="t-lead">{{ paragraph|raw }}</div>
+    {% endfor %}
+  </section>
+</div>

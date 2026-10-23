@@ -1,0 +1,22 @@
+uuid: d41505d9-9a99-4972-a1b8-21b299e945ba
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.accordion_gallery_item.field_gallery
+    - field.field.paragraph.accordion_gallery_item.field_link
+    - field.field.paragraph.accordion_gallery_item.field_text
+    - field.field.paragraph.accordion_gallery_item.field_title
+    - paragraphs.paragraphs_type.accordion_gallery_item
+id: paragraph.accordion_gallery_item.default
+targetEntityType: paragraph
+bundle: accordion_gallery_item
+mode: default
+content: {  }
+hidden:
+  created: true
+  field_gallery: true
+  field_link: true
+  field_text: true
+  field_title: true
+  status: true

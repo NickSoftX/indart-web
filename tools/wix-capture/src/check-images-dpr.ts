@@ -79,6 +79,7 @@ async function run(): Promise<void> {
     String(args.home || "/"),
     String(args.catalog || "/catalog"),
     String(args.product || "/catalog/mobilier-tapitat/venezia"),
+    String(args.custom || "/mobila-la-comanda"),
   ];
 
   const browser = await chromium.launch({ headless: true });

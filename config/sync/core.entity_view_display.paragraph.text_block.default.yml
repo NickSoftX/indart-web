@@ -1,0 +1,16 @@
+uuid: 8badb78c-4742-4a70-9253-09491a8b4c27
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.text_block.field_lead
+    - field.field.paragraph.text_block.field_title
+    - paragraphs.paragraphs_type.text_block
+id: paragraph.text_block.default
+targetEntityType: paragraph
+bundle: text_block
+mode: default
+content: {  }
+hidden:
+  field_lead: true
+  field_title: true

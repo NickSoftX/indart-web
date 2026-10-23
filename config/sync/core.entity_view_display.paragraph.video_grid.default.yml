@@ -1,0 +1,14 @@
+uuid: cd55adb2-5088-473b-859f-5578d1a38f9d
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.video_grid.field_videos
+    - paragraphs.paragraphs_type.video_grid
+id: paragraph.video_grid.default
+targetEntityType: paragraph
+bundle: video_grid
+mode: default
+content: {  }
+hidden:
+  field_videos: true

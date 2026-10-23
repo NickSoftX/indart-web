@@ -1,0 +1,26 @@
+uuid: f5b8563c-c1ea-4409-a1fa-202f73dd702a
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.accordion_step_item
+    - paragraphs.paragraphs_type.accordion_steps
+  module:
+    - entity_reference_revisions
+id: paragraph.accordion_steps.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: accordion_steps
+label: Items
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      accordion_step_item: accordion_step_item
+field_type: entity_reference_revisions

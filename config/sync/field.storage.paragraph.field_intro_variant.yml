@@ -1,0 +1,27 @@
+uuid: 91f6ee20-c518-4c9e-84bf-cfcd302e61f4
+langcode: ro
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_intro_variant
+field_name: field_intro_variant
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: default
+      label: Default
+    -
+      value: lead_20
+      label: 'Lead 20px'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

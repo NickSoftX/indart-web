@@ -1,0 +1,16 @@
+uuid: ddcfe660-f183-4211-a82e-0209492413d7
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.brand_list
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.brand_list
+target_entity_type_id: paragraph
+target_bundle: brand_list
+default_langcode: site_default
+language_alterable: true

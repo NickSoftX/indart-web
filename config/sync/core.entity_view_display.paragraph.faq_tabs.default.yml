@@ -1,0 +1,16 @@
+uuid: a6aa49c3-1426-4d66-bb39-ad512daaa068
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.faq_tabs.field_categories
+    - field.field.paragraph.faq_tabs.field_limit
+    - paragraphs.paragraphs_type.faq_tabs
+id: paragraph.faq_tabs.default
+targetEntityType: paragraph
+bundle: faq_tabs
+mode: default
+content: {  }
+hidden:
+  field_categories: true
+  field_limit: true

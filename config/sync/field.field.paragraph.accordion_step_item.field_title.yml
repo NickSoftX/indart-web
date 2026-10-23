@@ -1,0 +1,19 @@
+uuid: 9f5e1fb2-9c2b-4691-8d5e-ac8a39c0d519
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.accordion_step_item
+id: paragraph.accordion_step_item.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: accordion_step_item
+label: Title
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,23 @@
+uuid: cbb8f58b-f5ce-4242-8c92-b3df898b7441
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_cf_slider_960_avif
+label: 'CF SLIDER 960w avif'
+effects:
+  fb103ba2-3581-418f-9c02-c8528e2b77b4:
+    uuid: fb103ba2-3581-418f-9c02-c8528e2b77b4
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 960
+      height: 960
+      crop_type: focal_point
+  2c84708b-ef01-45f9-a364-5e94e726fda7:
+    uuid: 2c84708b-ef01-45f9-a364-5e94e726fda7
+    id: image_convert
+    weight: 10
+    data:
+      extension: avif

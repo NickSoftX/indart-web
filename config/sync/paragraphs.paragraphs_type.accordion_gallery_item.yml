@@ -1,0 +1,10 @@
+uuid: a48699e2-84af-43ba-b824-bdfda09fd453
+langcode: ro
+status: true
+dependencies: {  }
+id: accordion_gallery_item
+label: 'Accordion gallery item'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

@@ -1,0 +1,16 @@
+uuid: ec6816a1-3834-4dd1-8704-782b584f4fae
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.logo_item
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.logo_item
+target_entity_type_id: paragraph
+target_bundle: logo_item
+default_langcode: site_default
+language_alterable: true

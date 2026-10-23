@@ -1,0 +1,1403 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobilă la comandă | INDART</title>
+<!--
+  INDART — "Mobilă la comandă" landing page. Pixel reference built from real-browser measurements of
+  https://micasamoldova.wixstudio.com/dnt-concept/blank-9 at 1440, 1200, 875 and 390 (2026-10-23).
+  Header, drawer and footer are identical to the homepage / product references.
+
+  HOW TO READ THIS FILE (for the Drupal implementation):
+  - Breakpoints = Wix Studio: desktop >= 1001px, tablet 751–1000px, mobile <= 750px.
+  - Desktop values FITTED from 1440 + 1200 (vw or calc(Apx + Bvw)); tablet from 875; mobile from 390.
+  - This page is a Mercury Editor landing page (node type "page" + field_components). Each block = one
+    paragraph type / SDC, all reusable on other landing pages:
+      .c-hero         -> hero_banner (image, title, subtitle, stats: number + label, repeatable)
+      .c-intro        -> breadcrumb + text + section_heading
+      .c-acc          -> accordion_gallery (items: title, text, media gallery, link)
+      .c-video        -> video (local media, poster, controls)
+      .c-steps-head / .c-steps -> section_heading + accordion (items: title, rich text)
+      .c-design-head / .c-design -> section_heading + text, image_text (image + paragraphs)
+      .grid3          -> image_grid (3 cols, 4:3, lightbox group); "show all" on mobile
+      .c-cta2         -> cta_buttons (1–2 links, dark/light)
+      .logos / .brands -> logo_grid (logo media or name) / brand_list
+      .c-show         -> video_grid (2×2 muted loop)
+      .c-calc         -> webform "calcul_pret" block
+      .c-faq          -> faq_tabs (tabs = taxonomy faq_category, items = faq nodes, shared with /faq)
+      .c-final        -> cta_banner (heading + button)
+  - All texts are RO and cleaned. The Wix page mixes Russian (stats, 3 of 4 FAQ tabs) — translated here.
+  - [DEVIATION] list (intentional, report to client):
+      1. Mobile keeps the desktop section order (Wix shuffles sections on mobile: projects before the
+         accordion, video after the 42-image gallery, etc.).
+      2. Mobile accordion slider uses full-width square slides (Wix keeps 490px slides wider than the screen).
+      3. Mobile 42-image gallery shows 9 images + "Vezi toate cele 42 de imagini" (Wix: ~12 000px column).
+      4. Mobile CTA pair: two full-width stacked buttons (Wix renders 72px buttons with 9px text).
+      5. Mobile showroom videos keep the 2×2 grid like Wix but are lazy (preload="none").
+      6. "Vezi toate proiectele" is a real link (Wix: inert div).
+      7. Upload button text "Încarcă fișierul" (Wix: "Descărcați fișierul" = download, wrong verb).
+      8. Steps: "PRODUCȚIE" had the same text as "ÎNCHEIEREA CONTRACTULUI" on Wix — new text written ([CONTENT]).
+      9. Logo grid: the Wix logos are template placeholders (Imoge, Polar, Ocean…). Here: wordmark
+         placeholders of real partners until the client provides SVG logos ([CONTENT]).
+     10. 3 of 4 showroom videos are Wix stock clips (11062b_…) — replace with real footage ([CONTENT]).
+     11. Inputs get 12px inner padding (Wix: text touches the rounded edge). Nume + Telefon required.
+     12. FAQ tab scroll arrows are omitted (the tab list scrolls natively when it overflows).
+     13. Mobile FAQ: Wix leaves ~1100px of empty band under the last question; here 150px.
+     14. Mobile accordion/step titles wrap to 2 lines when long (Wix lets them run past the edge).
+  - VERIFIED (2026-10-23) against Wix with the same Montserrat build:
+      1440 — every section top/height identical to Wix ±1px, page height 16409 = 16409;
+      1200 — ±3px, page height 14326 vs 14317 (footer top 13781 vs 13780);
+       875 — ±9px cumulative, FAQ band 1201 = 1201, footer top 13060 vs 13066;
+       390 — per-section heights ±3px except the intentional deviations above, +27px in the intro and
+             +30px in the showroom text (one extra wrapped line each — text, not layout).
+  - Images/videos are hot-linked from Wix for reference only; Drupal uses local media + responsive styles
+    (2× densities, see check:images-dpr).
+  - [CHECK] = not measured precisely.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap&subset=latin-ext,cyrillic" rel="stylesheet">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --c-page:#f0f0f0;      /* page background behind sections */
+  --c-surface:#ffffff;   /* section bands */
+  --c-dark:#131313;      /* header, RO button */
+  --c-footer:rgba(19,19,19,.95);
+  --c-heading:#000000;
+  --c-text:#6e6e6e;      /* body, intros, labels, active nav */
+  --c-nav:#f0f0f0;
+  --c-link:#c2c2c2;      /* footer links, promo card sublines */
+  --c-white:#ffffff;
+  --c-accent:#b0ca1f;    /* logo squares */
+  --font:"Montserrat",sans-serif;
+  --card-grad:linear-gradient(0deg, rgba(19,19,19,.84) 0%, rgba(242,242,242,0) 100%);
+  --hover-dur:0s;        /* Wix transition-duration is 0s on the overlay texts */
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--c-page);font-family:var(--font);font-weight:400;color:var(--c-text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6,p,ul{margin:0;padding:0;font-weight:400}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+img,video,svg{display:block}
+
+/* =========================================================
+   SITE HEADER  (height 75 at all breakpoints)
+   ========================================================= */
+.site-header{position:sticky;top:0;z-index:50;height:75px;background:var(--c-dark);transition:opacity .3s cubic-bezier(.5,0,.75,0)}
+.site-header.is-hidden{opacity:0;pointer-events:none} /* Wix: header fades out when scrolled down, back at top / on scroll up [CHECK timing] */
+.site-header > *{position:absolute;top:50%;transform:translateY(-50%)}
+.hdr-logo{width:150px;height:33px}
+.hdr-logo svg{width:150px;height:33px}
+.hdr-phone{display:flex;align-items:center;color:var(--c-white);font-size:20px;line-height:32px}
+.hdr-phone svg{width:18px;height:18px;margin-right:11px;flex:none}
+/* --- main nav (3 levels, from the Drupal main menu) — measured on Wix @1440 --- */
+.hdr-nav > ul{display:flex;gap:30px;font-size:16px;line-height:normal;color:var(--c-nav)}
+.hdr-nav li{position:relative}
+.hdr-nav a{display:block;transition:color .08s linear}
+.hdr-nav > ul > li > a:hover,.hdr-nav > ul > li:hover > a,.hdr-nav > ul > li:focus-within > a,
+.hdr-nav a[aria-current="page"]{color:var(--c-text)}          /* hover + active = #6e6e6e */
+/* level 2: white panel 256px wide, centred under the item, top edge at header y=74 */
+.hdr-nav .sub{position:absolute;left:50%;top:100%;transform:translateX(-50%);padding-top:26.5px;display:none;z-index:60}
+.hdr-nav li:hover > .sub,.hdr-nav li:focus-within > .sub{display:block}
+.hdr-nav .sub > ul{width:256px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:4px}
+.hdr-nav .sub a{height:28px;padding:4px 15px;font-size:16px;line-height:20px;color:var(--c-text);white-space:nowrap}
+.hdr-nav .sub li:hover > a,.hdr-nav .sub li:focus-within > a{color:#000}
+/* level 3: flyout to the right of the level-2 panel, top aligned to the hovered row (-10px) */
+.hdr-nav .sub .sub{left:100%;top:-10px;transform:none;padding:0 0 0 10px}   /* 10px = level-2 panel padding, so the flyout touches the panel edge */
+.hdr-nav .sub .sub > ul{width:169px;gap:3px}
+
+.hdr-actions{display:flex;align-items:flex-start}
+/* --- language switcher: the 70px box grows downward to show both options --- */
+.lang{position:relative;width:70px;height:47px}
+.lang-btn{display:flex;align-items:center;justify-content:space-between;width:70px;height:47px;padding:0 13px 0 12px;background:var(--c-dark);border:1px solid rgba(0,0,0,.6);color:var(--c-white);font:16px/25.6px var(--font);cursor:pointer}
+.lang-btn svg{width:12px;height:6px;fill:currentColor;transition:transform .2s ease}
+.lang-menu{position:absolute;top:0;left:0;width:70px;background:var(--c-dark);border:1px solid rgba(0,0,0,.6);display:none;z-index:61}
+.lang.is-open .lang-menu{display:block}
+.lang-menu a,.lang-menu .lang-current{display:flex;align-items:center;justify-content:space-between;height:45px;padding:0 12px;font-size:16px;line-height:25.6px;color:var(--c-white)}
+.lang-menu .lang-current{background:rgba(194,194,194,.5);color:#000;cursor:pointer}
+.lang-menu .lang-current svg{width:12px;height:6px;fill:#000;transform:rotate(180deg)}
+.lang-menu a{justify-content:center}
+.burger{display:flex;align-items:center;justify-content:center;width:47px;height:47px;margin-left:4px;background:none;border:0;cursor:pointer;color:var(--c-white)}
+.burger svg{width:20px;height:20px;fill:currentColor}
+
+/* desktop positions (fitted 1440/1200) */
+.hdr-logo{left:calc(7.92vw - 38px)}
+.hdr-phone{left:calc(141px + 7.92vw)}          /* icon start; text starts 29px later */
+.hdr-nav{left:calc(38px + 32.08vw)}
+.hdr-actions{right:3.125vw}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer{position:relative;background:var(--c-footer);height:calc(510px + 2.917vw);color:var(--c-white)}
+.site-footer > *{position:absolute}
+.ftr-logo{left:4.17vw;top:44px;width:151px;height:38px}
+.ftr-logo svg{width:100%;height:100%}
+.ftr-contacts{left:4.375vw;top:104px;font-size:18px;line-height:36px}
+.ftr-contacts .addr{display:block;max-width:210px}
+.ftr-social{left:4.17vw;top:361px;display:flex;gap:17px}
+.ftr-social img{width:34px;height:34px}
+.ftr-col{top:44.6px}
+.ftr-col h4{font-size:18px;line-height:28.8px;color:var(--c-white);margin-bottom:20px}
+.ftr-col li{font-size:18px;line-height:28.8px;color:var(--c-link);min-height:28.8px}
+.ftr-col--1{left:32.57vw}.ftr-col--2{left:54.86vw}.ftr-col--3{left:76.875vw}
+.ftr-copy{left:4.17vw;bottom:calc(2.5vw + 8px);font-size:12px;line-height:16.8px;color:var(--c-nav);white-space:pre}
+
+/* =========================================================
+   OFF-CANVAS DRAWER — measured on Wix @1440 and @390 (tablet: desktop variant assumed [CHECK])
+   ========================================================= */
+/* Desktop: 365px panel on the RIGHT, full viewport height, #131313. Measured @1440.
+   Wix opens it with no slide animation (instant). Click outside / Esc closes. */
+.drawer-backdrop{position:fixed;inset:0;z-index:99;background:transparent;display:none}
+.drawer-backdrop.is-open{display:block}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:365px;z-index:100;background:var(--c-dark);display:none;overflow-y:auto}
+.drawer.is-open{display:block}
+.drawer__close{position:absolute;left:254px;top:45px;width:71px;height:48px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;color:var(--c-white)}
+.drawer__close svg{width:19px;height:19px;fill:currentColor}
+.drawer__nav{position:absolute;left:40px;top:42px;width:284px}
+.drawer__nav > ul{display:flex;flex-direction:column;gap:18px}                 /* rows every 43px */
+.drawer__nav > ul > li > .row > a{font-size:18px;line-height:25.2px;color:var(--c-white)}
+.drawer__nav a[aria-current="page"]{color:#b0cb1f}                               /* active = lime */
+.drawer__nav .row{display:flex;align-items:center;gap:6px}
+.drawer__toggle{width:10px;height:10px;padding:0;background:none;border:0;cursor:pointer;color:var(--c-white);display:flex}
+.drawer__toggle svg{width:10px;height:10px;fill:currentColor;transition:transform .2s ease}
+.drawer__nav li.is-open > .row > a{color:#b0cb1f}
+.drawer__nav li.is-open > .row .drawer__toggle{color:#b0cb1f}
+.drawer__nav li.is-open > .row .drawer__toggle svg{transform:rotate(180deg)}
+.drawer__sub{display:none;margin-top:16px}                                      /* first child 41px below parent top */
+.drawer__nav li.is-open > .drawer__sub{display:block}
+.drawer__sub > ul{display:flex;flex-direction:column;gap:13px}                  /* level 2 every 38px */
+.drawer__sub a{display:block}
+.drawer__sub > ul > li > a{font-size:18px;line-height:25.2px;color:var(--c-link)}
+.drawer__sub .drawer__sub{display:block;margin-top:8px}                          /* level 3 always shown under its parent */
+.drawer__sub .drawer__sub > ul{gap:4px}                                          /* level 3 every 26px */
+.drawer__sub .drawer__sub a{font-size:18px;line-height:normal;color:var(--c-nav)}
+.drawer__nav li.is-open{margin-bottom:10px}                                      /* next item 50px after the last child */
+.drawer__phones{position:absolute;left:52px;top:470px;font-size:24.24px;line-height:38.79px;color:var(--c-text)}
+.drawer__social{position:absolute;left:51px;top:593px;display:flex;gap:29px}
+.drawer__social img{width:47px;height:47px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:1000px){
+  .hdr-nav{display:none}
+  .hdr-logo{left:5.257vw}
+  .hdr-phone{left:27.66vw;font-size:2.397vw;line-height:1.6}
+  .hdr-phone svg{margin-right:calc(31.77vw - 27.66vw - 18px)}
+  .hdr-actions{right:3.77vw}
+  .lang-btn{height:38px}
+  .burger{width:40px;height:40px;margin-left:3px}
+  .burger svg{width:30px;height:30px}
+  .site-footer{height:539px}
+  .ftr-logo{left:4.23vw;top:38px} /* [CHECK] */
+  .ftr-contacts{left:4.34vw;top:92px;font-size:15px;line-height:30px}
+  .ftr-contacts .addr{max-width:130px}
+  .ftr-social{left:4.23vw;top:342px;gap:9px}
+  .ftr-social img{width:41px;height:41px}
+  .ftr-col{top:38px}
+  .ftr-col h4{font-size:15px;line-height:24px;margin-bottom:17px}
+  .ftr-col li{font-size:16px;line-height:25.6px;min-height:25.6px}
+  .ftr-col--1{left:32.69vw}.ftr-col--2{left:55.2vw}.ftr-col--3{left:76.34vw}
+  .ftr-copy{left:4.23vw;bottom:28px}
+}
+@media (max-width:750px){
+  .hdr-phone{display:none}
+  .hdr-logo{left:5.13vw}
+  .hdr-actions{right:3.85vw}
+  .burger{margin-left:1px}
+  .site-footer{height:1578px}
+  .ftr-logo{left:4.1vw;top:40px} /* [CHECK] */
+  .ftr-contacts{left:4.36vw;top:98px;font-size:16px;line-height:32px}
+  .ftr-contacts .addr{max-width:none}
+  .ftr-social{left:4.1vw;top:299px;gap:21px}
+  .ftr-col{left:4.1vw}
+  .ftr-col h4{font-size:16px;line-height:25.6px;margin-bottom:18px}
+  .ftr-col--1{top:401px}.ftr-col--2{top:762px}.ftr-col--3{top:1022px}
+  .ftr-copy{left:0;right:0;bottom:39px;text-align:center}
+
+  /* Mobile drawer: panel on the LEFT, 90vw (351px @390), measured @390 */
+  .drawer{left:0;right:auto;width:90vw}
+  .drawer__close{left:260px;top:25px}
+  .drawer__nav{top:33px;width:auto;right:20px}
+  .drawer__nav > ul{gap:30px}                                                   /* rows every 58px */
+  .drawer__nav > ul > li > .row > a{font-size:20px;line-height:28px}
+  .drawer__nav a[aria-current="page"]{color:var(--c-link)}                       /* active = #c2c2c2 on mobile */
+  .drawer__phones{left:40px;top:606px;font-size:24.12px;line-height:38.6px;color:var(--c-nav)}
+  .drawer__social{left:40px;top:717px;gap:31px}
+  .drawer__social img{width:46px;height:46px}
+}
+/* ---- shared header/footer active trail ---- */
+.hdr-nav > ul > li > a.is-active-trail{color:var(--c-text)}
+.drawer__nav a.is-active-trail{color:#b0cb1f}
+
+/* =========================================================
+   MOBILĂ LA COMANDĂ (landing) — measured on Wix /blank-9
+   Desktop values fitted from 1440 + 1200. Page background #f2f2f2 (intro band #f3f3f5).
+   ========================================================= */
+:root{--c-band:#f2f2f2;--c-band-2:#f3f3f5;--c-body:#464646}
+main{background:var(--c-band)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- shared heading / text ---------- */
+.h-sec{margin:0 auto;font-size:3.785vw;line-height:1.3;letter-spacing:-.04em;color:#000;text-align:center;text-transform:uppercase}
+.h-sec--tight{letter-spacing:-.03em}
+.t-lead{width:75vw;margin:0 auto;font-size:1.262vw;line-height:1.6;color:var(--c-text);text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font);font-size:1.1356vw;line-height:1.6;border:0;cursor:pointer;text-align:center;transition:background-color .4s,color .4s,border-color .4s}
+.btn--dark{background:#000;color:#fff}
+.btn--dark:hover{background:#131313}
+.btn--light{background:#fff;color:#000;border:.5px solid #000}
+.btn--light:hover{background:#000;color:#fff}
+.btn:focus-visible{outline:2px solid #b0cb1f;outline-offset:3px}
+
+/* ---------- chevron used by accordions ---------- */
+.chev{flex:none;width:16px;height:16px;display:flex;align-items:center;justify-content:center;transition:transform .25s ease-out}
+.chev svg{width:16px;height:11px;fill:currentColor}
+[aria-expanded="true"] > .chev{transform:rotate(180deg)}
+
+/* =========================================================
+   1. HERO (hero-banner: image + title + subtitle + stats)
+   ========================================================= */
+.c-hero{position:relative;height:calc(30.42vw + 107px);overflow:hidden;background:#6e6e6e;color:#fff;text-align:center}
+.c-hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.c-hero__title{position:relative;padding:3.33vw 6.25vw 0;font-size:6.309vw;line-height:normal;letter-spacing:-.03em;text-transform:uppercase}
+.c-hero__sub{position:relative;margin-top:.76vw;font-size:3.125vw;line-height:1.3;letter-spacing:-.04em}
+.c-stats{position:absolute;left:0;right:0;top:calc(32.08vw - 5px);display:flex;justify-content:center;gap:1.94vw}
+.c-stats li{width:17.6vw}
+.c-stats__num{display:block;font-size:calc(.9vw + 25.2px);line-height:.9}
+.c-stats__label{display:block;margin-top:8px;font-size:16px;line-height:25.6px}
+
+/* =========================================================
+   2. INTRO (breadcrumb + lead + "PRODUCEM:")
+   ========================================================= */
+.c-intro{position:relative;background:var(--c-band-2);padding:calc(3.75vw + 36px) 0 calc(3.33vw - 33px)}
+.breadcrumb{position:absolute;left:0;top:calc(8px + 1.25vw);margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:center;font-size:16px;line-height:normal;color:var(--c-text);text-align:left}
+.breadcrumb li{padding:0 10px}
+.breadcrumb li:not(:last-child)::after{content:"/";margin:0 -4px 0 16px}
+.breadcrumb a:hover{color:#000}
+.breadcrumb [aria-current="page"]{font-size:1.0095vw}
+.c-intro .h-sec{margin-top:calc(2.5vw - 8px)}
+
+/* =========================================================
+   3. ACCORDION "PRODUCEM" (category accordion: title, text, image slider, button)
+   ========================================================= */
+.c-acc{padding:3.68vw 12.5vw calc(20.62vw - 152.5px)}
+.acc{display:flex;flex-direction:column;gap:15px}
+.acc__btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:8px 0;background:none;border:0;border-bottom:1px solid #000;font:inherit;color:#000;text-align:left;cursor:pointer}
+.acc__btn:focus-visible{outline:2px solid #b0cb1f;outline-offset:2px}
+.acc__title{font-size:3.125vw;line-height:.9;letter-spacing:-.03em;text-transform:uppercase}
+.acc__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease-out}
+.acc__panel > div{overflow:hidden}
+.acc__item.is-open .acc__panel{grid-template-rows:1fr}
+.acc__text{margin-top:22px;font-size:1.262vw;line-height:1.6;color:var(--c-text)}
+.acc__cta{width:17.99vw;height:3.89vw;margin:37px 0 5px}
+
+/* slider inside accordion (fixed 490px squares, like Wix) */
+.slider{position:relative;margin-top:58px}
+.slider__track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.slider__track::-webkit-scrollbar{display:none}
+.slider__item{position:relative;flex:0 0 490px;height:490px;overflow:hidden;scroll-snap-align:start;padding:0;border:0;background:#000;cursor:zoom-in}
+.slider__item img{width:100%;height:100%;object-fit:cover;transition:transform 2.2s cubic-bezier(.14,.4,.09,.99)}
+.slider__item::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.3);opacity:1;transition:opacity .4s;pointer-events:none}   /* Wix invert-hover: dim at rest */
+.slider__btn{position:absolute;top:50%;width:50px;height:50px;margin-top:-25px;border-radius:50%;background:#fff;border:0;display:flex;align-items:center;justify-content:center;color:#131313;cursor:pointer}
+.slider__btn svg{width:12px;height:21px;fill:currentColor}
+.slider__btn--next{right:23px}
+.slider__btn--prev{left:23px}
+.slider__btn--prev svg{transform:scaleX(-1)}
+.slider__btn[hidden]{display:none}
+.slider__btn:focus-visible{outline:2px solid #b0cb1f;outline-offset:2px}
+
+/* =========================================================
+   4. VIDEO (video-embed, local mp4, controls)
+   ========================================================= */
+.c-video{height:52.99vw;padding-top:5.42vw}
+.c-video__frame{width:75vw;height:42.22vw;margin:0 auto;background:#000}
+.c-video__frame video{display:block;width:100%;height:100%;object-fit:cover}
+
+/* =========================================================
+   5–6. ETAPELE DE LUCRU (heading + steps accordion)
+   ========================================================= */
+.c-steps-head{padding:max(0px,calc(7.92vw - 93px)) 0 max(0px,calc(7.92vw - 95px))}
+.c-steps-head p{max-width:40vw;margin:.76vw auto 0;font-size:20px;line-height:32px;color:var(--c-text);text-align:center}
+.c-steps{min-height:602px;padding-top:1.6vw}
+.c-steps .acc{width:63vw;margin:0 auto}
+.c-steps .acc__title{font-size:32px;line-height:28.8px}
+.c-steps .acc__text{margin:30px 0 0;padding-bottom:48px;font-size:1.05vw}
+
+/* =========================================================
+   7–8. DESIGN & PROIECTARE (heading + text, image + texts)
+   ========================================================= */
+.c-design-head{padding:1.04vw 0 3.04vw}
+.c-design-head .t-lead{margin-top:.98vw}
+.c-design{padding-bottom:4.58vw}
+.c-design img{display:block;width:56.25vw;height:37.5vw;margin-left:22.15vw;object-fit:cover}
+.c-design .t-lead:first-of-type{margin-top:.35vw}
+
+/* =========================================================
+   9 + 11. IMAGE GRIDS (design gallery 42, projects 12) — 3 cols 4:3, gap 20, full width
+   Wix hover: shrink-on-hover scale(.985) .4s + overlay rgba(0,0,0,.3) fade-in .4s; click = fullscreen
+   ========================================================= */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:19.5px 20px}
+.grid3__item{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;padding:0;border:0;background:var(--c-band);cursor:zoom-in}
+.grid3__item img{width:100%;height:100%;object-fit:cover}
+.grid3__inner{position:absolute;inset:0;transition:transform .4s}
+.grid3__inner::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.3);opacity:0;transition:opacity .4s}
+.grid3__item:focus-visible{outline:2px solid #b0cb1f;outline-offset:2px}
+.grid3__more{display:none}
+
+.c-proj-head{padding:4.375vw 0 calc(6.87vw - 3px)}
+.c-proj-head .t-lead{margin-top:.985vw}
+
+/* =========================================================
+   12. CTA PAIR
+   ========================================================= */
+.c-cta2{display:flex;justify-content:center;gap:4.72vw;padding:7.85vw 0 3.61vw}
+.c-cta2 .btn{width:18.96vw;height:3.96vw}
+
+/* =========================================================
+   13–15. MATERIALE ȘI ACCESORII (heading, logo grid, brand names grid)
+   ========================================================= */
+.c-mat-head{padding:4.375vw 0 4.65vw}
+.c-mat-head .t-lead{margin-top:.775vw}
+.c-logos{padding:3.125vw 0}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:75vw;height:12.85vw;margin:0 auto;background:var(--c-band)}
+.logos li{display:flex;align-items:center;justify-content:center}
+.logos img,.logos .logo-ph{width:10.9vw;max-height:3.4vw;object-fit:contain}
+.logo-ph{display:flex;align-items:center;justify-content:center;height:3.4vw;font-size:1.6vw;letter-spacing:.06em;color:#8c8c8c;text-transform:uppercase}   /* [CONTENT] placeholder until real SVG logos are uploaded */
+.c-brands{padding:3.125vw 0 max(0px,calc(10vw - 94px))}
+.brands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:75vw;margin:0 auto}
+.brands li{overflow-wrap:anywhere}
+.brands li{display:flex;align-items:center;min-height:calc(1.67vw + 67px);padding:11px calc(1.67vw + 16px);font-size:28px;line-height:36.4px;color:#000}
+
+/* =========================================================
+   16–17. SHOWROOM / PRODUCȚIE (heading + text, 2×2 video grid)
+   ========================================================= */
+.c-show-head{padding:5.2vw 0 calc(22.08vw - 10.97vw - 6.06vw)}
+.c-show-head .t-lead{margin-top:.85vw}
+.c-show{display:grid;grid-template-columns:repeat(2,37.22vw);gap:1.25vw;justify-content:center;padding:3.125vw 0 calc(48.6vw - 3.125vw - 42.37vw)}
+.c-show video{display:block;width:100%;aspect-ratio:536/296;object-fit:cover;background:#000}
+
+/* =========================================================
+   18. CALCULEAZĂ PREȚUL (webform "calcul_pret": name, phone, categories, file, message)
+   ========================================================= */
+.c-calc{padding:10px 0 1px;text-align:center}
+.c-calc .h-sec{line-height:1.3}
+.c-calc .t-lead{width:71.46vw;margin-top:12px}
+.calc-form{width:33.75vw;margin:8px auto 0;padding:35px;text-align:left}
+.calc-form .f{display:block;margin-bottom:8px;font-size:18px;line-height:22px;color:var(--c-text)}
+.calc-form fieldset + .row{margin-top:30px}
+.calc-form .in{display:block;width:100%;height:47px;padding:0 12px;border:0;border-radius:10px;background:rgba(255,255,255,.69);font:25px/31px var(--font);color:#131313}
+.calc-form .in:focus{outline:2px solid #b0cb1f;outline-offset:0}
+.calc-form .row + .row{margin-top:30px}
+.calc-form fieldset{margin:30px 0 0;padding:0;border:0}
+.cb{display:flex;align-items:center;gap:12px;font-size:25px;line-height:31px;color:#131313;cursor:pointer}
+.cb + .cb{margin-top:12px}
+.cb input{appearance:none;-webkit-appearance:none;flex:none;width:16px;height:16px;margin:0;border:1px solid rgba(0,0,0,.6);background:transparent;cursor:pointer}
+.cb input:checked{background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M6.3 11.3 3 8l1-1 2.3 2.3L12 3.6l1 1z'/%3E%3C/svg%3E") center/12px no-repeat;border-color:#000}
+.cb input:focus-visible{outline:2px solid #b0cb1f;outline-offset:2px}
+.upload{position:relative;display:inline-flex;align-items:center;justify-content:center;width:201px;height:40px;background:#000;color:#fff;font-size:16px;line-height:24px;cursor:pointer}
+.upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload:focus-within{outline:2px solid #b0cb1f;outline-offset:3px}
+.upload__name{display:block;margin-top:6px;font-size:14px;color:var(--c-text)}
+.calc-form textarea.in{height:47px;padding:8px 12px;resize:vertical;font-size:18px;line-height:31px}
+.calc-form .submit{display:flex;width:100%;height:41px;margin-top:30px;background:#000;color:#fff;border:0;font:16px/19.2px var(--font);align-items:center;justify-content:center;cursor:pointer}
+.calc-form .submit:hover{background:#131313}
+
+/* =========================================================
+   19–20. FAQ (heading + tabbed accordions; 4 tabs = FAQ categories)
+   ========================================================= */
+.c-faq-head{padding:2.36vw 0 calc(12.6vw - 8.1vw - 32px)}
+.c-faq-head p{width:75vw;margin:calc(8.1vw - 2.36vw - 4.92vw) auto 0;font-size:20px;line-height:32px;color:var(--c-text);text-align:center}
+.c-faq{max-width:1200px;margin:0 auto;padding:57px 32px 157px}
+.faq-tabs{display:flex;overflow-x:auto;scrollbar-width:none}
+.faq-tabs::-webkit-scrollbar{display:none}
+.faq-tab{flex:none;padding:14px 34px 11px;background:none;border:0;border-bottom:3px solid transparent;font:20px/30px var(--font);color:#000;white-space:nowrap;cursor:pointer}
+.faq-tab[aria-selected="true"]{color:rgba(110,110,110,.93);border-bottom-color:rgba(110,110,110,.93)}
+.faq-tab:hover{color:var(--c-text)}
+.faq-tab:focus-visible{outline:2px solid #b0cb1f;outline-offset:-2px}
+.faq-panel{margin-top:23px}
+.faq-panel[hidden]{display:none}
+.faq-item{border-bottom:1px solid var(--c-text)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:27px 0;background:none;border:0;font:22px/30.8px var(--font);color:#000;text-align:left;cursor:pointer}
+.faq-q .chev{width:33px;height:33px}
+.faq-q .chev svg{width:24px;height:24px}
+.faq-q:focus-visible{outline:2px solid #b0cb1f;outline-offset:2px}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease-out}
+.faq-a > div{overflow:hidden}
+.faq-item.is-open .faq-a{grid-template-rows:1fr}
+.faq-a__body{margin-top:2px;padding:0 41px 118px 0;font-size:18px;line-height:27px;color:var(--c-body)}
+.faq-item.is-open .faq-q{padding-bottom:27px}
+
+/* =========================================================
+   21. FINAL CTA
+   ========================================================= */
+.c-final{padding:2.64vw 0 8.13vw;text-align:center}
+.c-final .h-sec{width:60.56vw;text-transform:none}   /* sentence case on Wix */
+.c-final .btn{width:18.75vw;height:3.89vw;margin-top:3.36vw}
+
+/* ---------- lightbox (shared with product page) ---------- */
+.lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:#fff;opacity:0;transition:opacity .6s}
+.lb.is-open{display:flex}
+.lb.is-visible{opacity:1}
+.lb img{max-width:69vw;max-height:84vh;object-fit:contain}
+.lb__btn{position:absolute;top:50%;width:50px;height:50px;margin-top:-25px;background:none;border:0;color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb__btn svg{width:23px;height:39px;fill:currentColor}
+.lb__prev{left:20px}.lb__prev svg{transform:scaleX(-1)}
+.lb__next{right:20px}
+.lb__close{position:absolute;top:30px;right:5px;width:38px;height:44px;background:none;border:0;color:#000;cursor:pointer}
+.lb__close svg{width:19px;height:19px;fill:currentColor}
+.lb button:focus-visible{outline:2px solid #b0cb1f}
+
+/* ---------- hover effects (pointer devices only) ---------- */
+@media (hover:hover) and (pointer:fine){
+  .slider__item:hover img{transform:scale(1.1)}
+  .slider__item:hover::after{opacity:0}
+  .grid3__item:hover .grid3__inner{transform:scale(.985)}
+  .grid3__item:hover .grid3__inner::after{opacity:1}
+}
+
+/* =========================================================
+   TABLET 751–1000 (measured @875)
+   ========================================================= */
+@media (max-width:1000px){
+  .h-sec{font-size:5.312vw}
+  .t-lead{width:79.77vw;font-size:2.125vw}
+  .btn{font-size:2.334vw}
+
+  .c-hero{height:42.74vw}
+  .c-hero__title{padding:2.51vw 4vw 0}
+  .c-hero__sub{margin-top:8px;font-size:28px;line-height:36.4px}
+  .c-stats{top:27.89vw;gap:28px}
+  .c-stats li{width:20.11vw}
+  .c-stats__num{font-size:36px}
+
+  .c-intro{padding:71px 0 12px}
+  .breadcrumb{left:30px;top:20px}
+  .breadcrumb [aria-current="page"]{font-size:2.125vw}
+  .c-intro .t-lead{width:79.77vw}
+  .c-intro .h-sec{margin-top:29px;max-width:69.7vw}
+
+  .c-acc{padding:32px 10.11vw 68px}
+  .acc__text{margin-top:13px;font-size:2.125vw}
+  .slider{margin-top:35px}
+  .acc__cta{width:268px;height:48px;margin-top:35px;font-size:16px}
+
+  .c-video{height:auto;padding:99px 0}
+  .c-video__frame{width:79.77vw;height:43.77vw}
+
+  .c-steps-head{padding:2px 0 0}
+  .c-steps-head p{max-width:79.77vw;margin-top:7px;font-size:16px;line-height:25.6px}
+  .c-steps{min-height:784px;padding-top:34px}
+  .c-steps .acc{width:79.77vw}
+  .c-steps .acc__text{font-size:2.125vw}
+
+  .c-design-head{padding:66px 0}
+  .c-design-head .t-lead{margin-top:8px}
+  .c-design{padding-bottom:107px}
+  .c-design img{width:79.77vw;height:49.94vw;margin-left:10.06vw}
+  .c-design .t-lead:first-of-type{margin-top:4px}
+
+  .grid3{padding:0 1.49vw;row-gap:19.75px}
+  .grid3__item{aspect-ratio:270/202}
+  .c-proj-head{padding:125px 0}
+  .c-proj-head .t-lead{margin-top:9px}
+
+  .c-cta2{gap:46px;padding:68px 0 42px}
+  .c-cta2 .btn{width:38.63vw;height:7.31vw}
+
+  .c-mat-head .h-sec,.c-show-head .h-sec,.c-calc .h-sec,.c-faq-head .h-sec,.c-final .h-sec{font-size:40px;line-height:52px}
+  .c-mat-head{padding:39px 0 136px}
+  .c-mat-head .t-lead{margin-top:6px;font-size:16px;line-height:25.6px}
+  .c-logos{padding:46px 0 45px}
+  .logos{grid-template-columns:repeat(2,minmax(0,1fr));width:79.77vw;height:auto;padding:0}
+  .logos li{height:94px}
+  .logos img,.logos .logo-ph{width:150px;max-height:60px}
+  .logo-ph{height:60px;font-size:20px}
+  .c-brands{padding:46px 0 45px}
+  .brands{grid-template-columns:repeat(2,minmax(0,1fr));width:79.77vw;padding:0}
+  .brands li{display:block;min-height:94px;padding:15px 0 0 calc((39.89vw - 243px)/2)}
+  .c-show-head{padding:25px 0 23px}
+  .c-show-head .t-lead{margin-top:7px}
+  .c-show{grid-template-columns:339px 347px;gap:12px 11px;padding:59px 0}
+  .c-show video{aspect-ratio:auto;height:180px}
+
+  .c-calc{padding:14px 0 177px}
+  .c-calc .t-lead{width:79.77vw;margin-top:6px}
+  .calc-form{width:53.14vw;margin-top:0}
+
+  .c-faq-head{padding:42px 0 41px}
+  .c-faq-head p{width:79.77vw;margin-top:7px}
+  .c-faq .faq-tabs{margin-left:-10px}
+  .faq-a__body{padding-right:0}
+  .c-faq{padding-bottom:102px}   /* Wix FAQ section is a fixed 1201px band; content is taller on tablet */
+
+  .c-final{padding:24px 0 22px}
+  .c-final .h-sec{width:73.14vw}
+  .c-final .btn{width:214px;height:46px;margin-top:23px}
+}
+
+/* =========================================================
+   MOBILE <= 750 (measured @390). Wix reorders and breaks several blocks on mobile;
+   we keep the desktop order (see [DEVIATION] list).
+   ========================================================= */
+@media (max-width:750px){
+  .h-sec{font-size:41.6px;line-height:54.08px}
+  .t-lead{width:auto;margin:0 13px;font-size:16.64px;line-height:26.62px}
+  .btn{font-size:16px}
+
+  .c-hero{height:127.44vw}
+  .c-hero__title{padding:13px 13px 0;font-size:52px}
+  .c-hero__sub{margin-top:8px;padding:0 13px}
+  .c-stats{top:108.46vw;left:7px;right:7px;gap:12px;justify-content:space-between}
+  .c-stats li{width:auto;flex:1}
+  .c-stats__num{font-size:22.88px}
+  .c-stats__label{margin-top:10px;font-size:13px;line-height:normal}
+
+  .c-intro{padding:67px 0 62px}
+  .breadcrumb{left:26px;top:13px}
+  .breadcrumb [aria-current="page"]{font-size:16.64px}
+  .c-intro .t-lead{margin:0 25.5px}
+  .c-intro .h-sec{margin-top:22px;max-width:none}
+
+  .c-acc{padding:14px 13px 100px}
+  .acc__title{font-size:25px;line-height:25px}
+  .acc__text{margin-top:20px;font-size:16.64px}
+  .slider{margin-top:20px}
+  .slider__item{flex-basis:100%;height:auto;aspect-ratio:1}
+  .slider__btn{width:40px;height:40px;margin-top:-20px}
+  .acc__cta{display:flex;width:216px;height:48px;margin:36px auto 5px}
+
+  .c-video{padding:11px 13px 60px}
+  .c-video__frame{width:100%;height:54.6vw}
+
+  .c-steps-head{padding:2px 13px 1px}
+  .c-steps-head p{max-width:none;margin-top:2px}
+  .c-steps{min-height:0;padding:20px 13px 75px}
+  .c-steps .acc{width:auto}
+  .c-steps .acc__title{font-size:25px;line-height:25px}
+  .c-steps .acc__text{font-size:15px}
+
+  .c-design-head{padding:26px 13px}
+  .c-design-head .t-lead{margin:16px 0 0}
+  .c-design{padding:0 0 0}
+  .c-design img{width:calc(100% - 26px);height:50vw;margin:0 13px}
+  .c-design .t-lead:first-of-type{margin-top:38px}
+
+  .grid3{grid-template-columns:1fr;padding:0 13px;row-gap:19.5px}
+  .grid3__item{aspect-ratio:4/3}
+  .grid3--more .grid3__item:nth-child(n+10){display:none}     /* [DEVIATION] 42 images in one column = 12 000px on Wix; show 9 + button */
+  .grid3--more.is-expanded .grid3__item{display:block}
+  .grid3__more{display:flex;width:100%;max-width:330px;height:48px;margin:20px auto 0}
+  .grid3--more.is-expanded + .grid3__more{display:none}
+  .c-proj-head{padding:26px 0 35px}
+  .c-proj-head .t-lead{margin-top:16px}
+
+  .c-cta2{flex-direction:column;align-items:center;gap:12px;padding:30px 13px}   /* [DEVIATION] Wix renders 72px-wide buttons with 9px text here */
+  .c-cta2 .btn{width:100%;max-width:330px;height:50px}
+
+  .c-mat-head .h-sec,.c-show-head .h-sec,.c-calc .h-sec,.c-faq-head .h-sec,.c-final .h-sec{font-size:40px;line-height:52px;padding:0 13px}
+  .c-mat-head{padding:18px 0 141px}
+  .c-mat-head .t-lead{margin-top:14px;font-size:16.64px;line-height:26.62px}
+  .c-logos{padding:30px}
+  .logos{width:auto;padding:1px 0}
+  .logos li{height:52.7px}
+  .logos img,.logos .logo-ph{width:95px;max-height:38px}
+  .logo-ph{height:38px;font-size:13px}
+  .c-brands{padding:30px}
+  .brands{width:auto;padding:0 0 0}
+  .brands li{display:block;min-height:53px;padding:8px 25px 0}
+  .c-show-head{padding:33px 0 32px}
+  .c-show-head .t-lead{margin-top:17px}
+  .c-show{grid-template-columns:1fr 1fr;gap:11px 10px;padding:23px 37px 66px}
+  .c-show video{height:auto;aspect-ratio:151/80}
+
+  .c-calc{padding:7px 0 63px}
+  .c-calc .t-lead{margin:5px 13px 0}
+  .calc-form{width:100%;padding:35px 28px 0 32px}
+
+  .c-faq-head{padding:2px 0 0}
+  .c-faq-head p{width:auto;margin:5px 13px 0}
+  .c-faq{padding:53px 16px 150px}
+  .c-faq .faq-tabs{margin-left:0}
+  .faq-tab{padding:14px 13px;font-size:18px;line-height:25.7px}
+  .faq-panel{margin-top:19px}
+  .faq-q{padding:20px 0;font-size:20px;line-height:28px}
+  .faq-q .chev{width:30px;height:30px}
+  .faq-item.is-open .faq-q{padding-bottom:22px}
+  .faq-a__body{padding:0 0 111px;font-size:16px;line-height:24px}
+
+  .c-final{padding:11px 18px 162px}
+  .c-final .h-sec{width:auto;padding:0}
+  .c-final .btn{width:233px;height:39px;margin-top:26px;font-size:21.4px;line-height:34.25px}
+
+  .lb img{max-width:100vw;max-height:80vh}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<!-- ================= SITE HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <a class="hdr-logo" href="#" aria-label="INDART">
+    <svg viewBox="0 0 166 33" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g>
+      <path fill="#fefefe" d="M134 16h6v-3h-6zm-29 11 7-19h9l6 18V8h17c0 1 1 1 2 1 0 1 1 1 1 2V8h19v5h-6v14h-7V13h-5c0 1-1 2-1 3l-2 2c1 0 1 1 1 1 1 1 1 1 1 3 0 3 0 4 1 4v1h-7c-1-1-1-1-1-3v-1c0-1 0-1-1-2h-5v6h-14v-2h-7l-1 2zm9-7h4l-2-6zM85 8h11c3 0 6 1 8 2 2 2 2 4 2 7s0 6-2 7c-2 2-5 3-8 3H85zm6 5v9h4c1 0 3-1 3-1 1-1 1-2 1-4 0-1 0-3-1-3 0-1-2-1-3-1zM62 27V8h8l6 11V8h7v19h-8l-7-11v11zm-9 0V8h7v19z"/>
+      <path fill="#fefefe" d="M17 4h14v12H17z"/><path fill="#b0ca1f" d="M0 4h14v12H0z"/><path fill="#b0ca1f" d="M0 18h14v12H0z"/><path fill="#b0ca1f" d="M17 18h14v12H17z"/><path fill="#fefefe" d="M42 0h1v33h-1z"/>
+    </g></svg>
+  </a>
+
+  <a class="hdr-phone" href="tel:+37367200500">
+    <svg viewBox="0 0 52 52" aria-hidden="true"><g>
+      <path d="M8 2h36c4 0 7 3 7 6v36c0 4-3 7-7 7H8c-3 0-6-3-6-7V8c0-3 3-6 6-6z" stroke="#fff" stroke-width="3.51" fill="none"/>
+      <path fill="#fff" d="M27 35c-1 0-3-2-4-2s-2 2-3 3-2 2-3 4c-1 1-2 2-1 3 0 1 3 3 3 3 1 0 3-3 3-3 1-1 2-3 3-4 0 0 1-1 1-2 1 0 1-1 1-2"/>
+      <path fill="#fff" d="M11 38v-2c0-5 4-12 7-16S28 8 33 8c2 0 5 1 6 2-1 0-7 9-7 9-1 0-1-1-3-1-4 1-10 8-9 12 0 2 1 2 1 3l-6 9c-1-1-2-2-3-2z"/>
+      <path fill="#fff" d="M43 12s-2-2-3-2-5 6-6 7c-2 3-2 3 1 5 2 2 2 1 4-2 1-1 2-3 3-4s2-2 1-4"/>
+    </g></svg>
+    067 200 500
+  </a>
+
+  <!-- Drupal: main menu (3 levels), rendered by a menu--main.html.twig template. Same tree feeds the drawer. -->
+  <nav class="hdr-nav" aria-label="Meniu principal">
+    <ul>
+      <li><a href="/">Principala</a></li>
+      <li><a href="/catalog" aria-haspopup="true">Catalog</a>
+        <div class="sub"><ul>
+          <li><a href="#">Mobilier tapițat</a></li>
+          <li><a href="#" aria-haspopup="true">Mobila pentru dormitor</a>
+            <div class="sub"><ul>
+              <li><a href="#">Patul Venezia</a></li>
+              <li><a href="#">Шкаф</a></li>
+              <li><a href="#">Pat Z</a></li>
+            </ul></div>
+          </li>
+        </ul></div>
+      </li>
+      <li><a href="/mobila-la-comanda" aria-current="page">Mobila la comanda</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Contacte</a></li>
+    </ul>
+  </nav>
+
+  <div class="hdr-actions">
+    <!-- Drupal: language switcher block (language_interface), links keep the current page -->
+    <div class="lang" id="lang">
+      <button class="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" id="langBtn" aria-label="Limba: română">RO
+        <svg viewBox="0 0 9.283 4.898" aria-hidden="true"><path d="M4.641 4.898a.5.5 0 0 1-.343-.136L.158.864A.5.5 0 0 1 .842.136L4.64 3.712 8.44.136a.5.5 0 0 1 .686.729L4.984 4.762a.5.5 0 0 1-.343.136"/></svg>
+      </button>
+      <div class="lang-menu" role="menu">
+        <span class="lang-current" role="menuitem" aria-current="true" id="langCurrent">RO
+          <svg viewBox="0 0 9.283 4.898" aria-hidden="true"><path d="M4.641 4.898a.5.5 0 0 1-.343-.136L.158.864A.5.5 0 0 1 .842.136L4.64 3.712 8.44.136a.5.5 0 0 1 .686.729L4.984 4.762a.5.5 0 0 1-.343.136"/></svg>
+        </span>
+        <a href="/ru/mebel-na-zakaz" role="menuitem" hreflang="ru" lang="ru">RU</a>
+      </div>
+    </div>
+    <button class="burger" type="button" aria-controls="drawer" aria-expanded="false" id="burger" aria-label="Deschide meniul">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M180 138.25V151H20v-12.75h160zM180 49v12.75H20V49h160zM180 93.625v12.75H20v-12.75h160z"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ================= OFF-CANVAS DRAWER ================= -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" inert>
+  <button class="drawer__close" type="button" id="drawerClose" aria-label="Închide meniul">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
+  </button>
+  <!-- Drupal: SAME main menu tree as the header, accordion for items with children -->
+  <nav class="drawer__nav" aria-label="Meniu">
+    <ul>
+      <li><div class="row"><a href="/">Principala</a></div></li>
+      <li class="has-sub"><div class="row"><a href="/catalog">Catalog</a>
+          <button class="drawer__toggle" type="button" aria-expanded="false" aria-label="Deschide Catalog">
+            <svg viewBox="0 0 9.283 4.898" aria-hidden="true"><path d="M4.641 4.898a.5.5 0 0 1-.343-.136L.158.864A.5.5 0 0 1 .842.136L4.64 3.712 8.44.136a.5.5 0 0 1 .686.729L4.984 4.762a.5.5 0 0 1-.343.136"/></svg>
+          </button></div>
+        <div class="drawer__sub"><ul>
+          <li><a href="#">Mobilier tapițat</a></li>
+          <li><a href="#">Mobila pentru dormitor</a>
+            <div class="drawer__sub"><ul>
+              <li><a href="#">Patul Venezia</a></li>
+              <li><a href="#">Шкаф</a></li>
+              <li><a href="#">Pat Z</a></li>
+            </ul></div>
+          </li>
+        </ul></div>
+      </li>
+      <li><div class="row"><a href="/mobila-la-comanda" aria-current="page">Mobila la comanda</a></div></li>
+      <li><div class="row"><a href="#">FAQ</a></div></li>
+      <li><div class="row"><a href="#">Contacte</a></div></li>
+    </ul>
+  </nav>
+  <div class="drawer__phones">067 200 500<br>079 300 700</div>
+  <div class="drawer__social">
+    <img src="https://static.wixstatic.com/media/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png" alt="Instagram">
+    <img src="https://static.wixstatic.com/media/11062b_f4e3e7f537ff4762a1914aa14e3e36b9~mv2.png" alt="Facebook">
+    <img src="https://static.wixstatic.com/media/11062b_c67939a99eaf442d95d3f851857ceedf~mv2.png" alt="YouTube">
+    <img src="https://static.wixstatic.com/media/11062b_7edd292d29b34c309100535a26dc5033~mv2.png" alt="TikTok">
+  </div>
+</aside>
+
+
+<main>
+<!-- ================= 1. HERO (paragraph "hero_banner": image, title, subtitle, stats[]) ================= -->
+<section class="c-hero">
+  <img src="https://static.wixstatic.com/media/362318_153f6201ee5343de872aaaff4b0db9d0~mv2.png" alt="" fetchpriority="high">
+  <h1 class="c-hero__title">Mobilier la comandă</h1>
+  <p class="c-hero__sub">pentru casa și afacerea dumneavoastră</p>
+  <ul class="c-stats">
+    <li><span class="c-stats__num">20 ani</span><span class="c-stats__label">de experiență</span></li>
+    <li><span class="c-stats__num">3000 m²</span><span class="c-stats__label">suprafață de producție</span></li>
+    <li><span class="c-stats__num">10 000</span><span class="c-stats__label">proiecte realizate</span></li>
+  </ul>
+</section>
+
+<!-- ================= 2. INTRO (breadcrumb + text paragraph + section heading) ================= -->
+<section class="c-intro">
+  <nav aria-label="Breadcrumb"><ol class="breadcrumb">
+    <li><a href="/">Principala</a></li>
+    <li><span aria-current="page">Mobila la comanda</span></li>
+  </ol></nav>
+  <p class="t-lead">Uneori este foarte dificil să creezi un interior perfect și armonios folosind mobilierul standard de serie. Mobilierul la comandă îți permite să te îndepărtezi de proiectele stereotipe și îți oferă posibilitatea de a crea ceva nou, cât mai confortabil, practic și original.</p>
+  <h2 class="h-sec">Producem:</h2>
+</section>
+
+<!-- ================= 3. CATEGORY ACCORDION (paragraph "accordion" → items: title, text, gallery, link) ================= -->
+<section class="c-acc">
+  <div class="acc" data-acc>
+    <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-1" id="acc-1-btn"><span class="acc__title">Bucătării</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="acc-1" role="region" aria-labelledby="acc-1-btn"><div>
+        <p class="acc__text">Bucătării realizate după proiecte personalizate, concepute special pentru un anumit spațiu, stil și mod de viață. Proiectăm, producem și montăm bucătării ținând cont de ergonomie, materiale și nevoile concrete ale clientului.</p>
+        <div class="slider" data-slider="bucatarii"><div class="slider__track">
+          <button class="slider__item" type="button" data-lb="bucatarii"><img loading="lazy" alt="Bucătărie la comandă, proiect 1" src="https://static.wixstatic.com/media/362318_f7500f07da6d45298d8c0edcf8b5a0b0~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="bucatarii"><img loading="lazy" alt="Bucătărie la comandă, proiect 2" src="https://static.wixstatic.com/media/362318_16409fba167b42f9bec130d8b27e1085~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="bucatarii"><img loading="lazy" alt="Bucătărie la comandă, proiect 3" src="https://static.wixstatic.com/media/362318_fca0f3143f7d401a89f2bbd44d6a9e15~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="bucatarii"><img loading="lazy" alt="Bucătărie la comandă, proiect 4" src="https://static.wixstatic.com/media/362318_51e55cffbf854cbabb17c7cfef1fd68a~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="bucatarii"><img loading="lazy" alt="Bucătărie la comandă, proiect 5" src="https://static.wixstatic.com/media/362318_89242a0822f8423bb5d7298481f9c423~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="bucatarii"><img loading="lazy" alt="Bucătărie la comandă, proiect 6" src="https://static.wixstatic.com/media/362318_9715c1ae65b944179d433ee127942131~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="bucatarii"><img loading="lazy" alt="Bucătărie la comandă, proiect 7" src="https://static.wixstatic.com/media/362318_dbe3128684b84211a913fb88b3aeb0c8~mv2.jpg"></button>
+        </div>
+        <button class="slider__btn slider__btn--prev" type="button" aria-label="Imaginile precedente" hidden><svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg></button>
+        <button class="slider__btn slider__btn--next" type="button" aria-label="Imaginile următoare"><svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg></button></div>
+        <a class="btn btn--dark acc__cta" href="/proiecte?categorie=bucatarii">Vezi toate proiectele</a>
+      </div></div>
+    </div>
+        <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-2" id="acc-2-btn"><span class="acc__title">Mobilier comercial</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="acc-2" role="region" aria-labelledby="acc-2-btn"><div>
+        <p class="acc__text">Mobilier pentru mediul de afaceri, realizat după proiecte personalizate, ținând cont de funcționalitate, rezistență la uzură și stilul corporativ. Proiectăm și producem soluții pentru birouri, spații comerciale și publice, asigurând o calitate constantă și respectarea termenelor de livrare.</p>
+        <div class="slider" data-slider="comercial"><div class="slider__track">
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 1" src="https://static.wixstatic.com/media/362318_f445558f495a4e75850dbe6a519841b6~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 2" src="https://static.wixstatic.com/media/362318_3f831814d4ab4ea7bfbab4409e1bfa26~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 3" src="https://static.wixstatic.com/media/362318_1544d95c59014aa6bdbac311721aec45~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 4" src="https://static.wixstatic.com/media/362318_d9490b84b2384fb08d28ed871aa933d7~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 5" src="https://static.wixstatic.com/media/362318_ae266dcd81e34397a3cf16c1c3617768~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 6" src="https://static.wixstatic.com/media/362318_10908aeae8dd418dabda8f6b2d81f6bc~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 7" src="https://static.wixstatic.com/media/362318_4ccf7aed04f8446d9038ae953849d4de~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 8" src="https://static.wixstatic.com/media/362318_098e7d53f15644859af6272ef56bc5f1~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 9" src="https://static.wixstatic.com/media/362318_5d697c95b4e14474b4ae879f9be889e8~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 10" src="https://static.wixstatic.com/media/362318_9fc3754948134d90a2edcee290391dbf~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 11" src="https://static.wixstatic.com/media/362318_1fe04f1354ad402da4c7cd0930d0d57a~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 12" src="https://static.wixstatic.com/media/362318_c11dd28d19004e009c039f780b8f2d80~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 13" src="https://static.wixstatic.com/media/362318_b2d1eebdb05e48deb5b931a189cdf325~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 14" src="https://static.wixstatic.com/media/362318_6f8bfb7be3e34a75af7569632af7b6f9~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 15" src="https://static.wixstatic.com/media/362318_52a52517061b49b8a880995843685682~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 16" src="https://static.wixstatic.com/media/362318_4fd40a1da8a74536a4d73f9ddfe54fca~mv2.png"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 17" src="https://static.wixstatic.com/media/362318_cd622af3c9c042689471015fe806be59~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 18" src="https://static.wixstatic.com/media/362318_ef00273a916f45cba1ed415471776a7c~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 19" src="https://static.wixstatic.com/media/362318_7c1f253d657a4feb8ec91c07cbebacfd~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 20" src="https://static.wixstatic.com/media/362318_ac5990038f7441799dfa8dcfe316a3dc~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="comercial"><img loading="lazy" alt="Mobilier comercial, proiect 21" src="https://static.wixstatic.com/media/362318_b89bfbdc7b37406499550fa91feaf771~mv2.jpg"></button>
+        </div>
+        <button class="slider__btn slider__btn--prev" type="button" aria-label="Imaginile precedente" hidden><svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg></button>
+        <button class="slider__btn slider__btn--next" type="button" aria-label="Imaginile următoare"><svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg></button></div>
+        <a class="btn btn--dark acc__cta" href="/proiecte?categorie=comercial">Vezi toate proiectele</a>
+      </div></div>
+    </div>
+        <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-3" id="acc-3-btn"><span class="acc__title">Living, zona TV</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="acc-3" role="region" aria-labelledby="acc-3-btn"><div>
+        <p class="acc__text">Camere de zi și zone TV proiectate individual, adaptate la configurația spațiului, stilul interiorului și amplasarea echipamentelor. Elaborăm soluții funcționale și estetice, în care fiecare element este gândit până în cele mai mici detalii.</p>
+        <div class="slider" data-slider="living"><div class="slider__track">
+          <button class="slider__item" type="button" data-lb="living"><img loading="lazy" alt="Living, zona TV, proiect 1" src="https://static.wixstatic.com/media/362318_853464dd3bfa439cb7f019d27067deb3~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="living"><img loading="lazy" alt="Living, zona TV, proiect 2" src="https://static.wixstatic.com/media/362318_89a3c4544db740b2b888adafe06b3992~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="living"><img loading="lazy" alt="Living, zona TV, proiect 3" src="https://static.wixstatic.com/media/362318_618679007fbc44a1b452df05a1a0bf46~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="living"><img loading="lazy" alt="Living, zona TV, proiect 4" src="https://static.wixstatic.com/media/362318_37e1c70d6e07446983b89e3c40316663~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="living"><img loading="lazy" alt="Living, zona TV, proiect 5" src="https://static.wixstatic.com/media/362318_6cff13fc39cb4385b0856fe04db51c94~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="living"><img loading="lazy" alt="Living, zona TV, proiect 6" src="https://static.wixstatic.com/media/362318_24ffba2e1906436fa872af80c485b95e~mv2.jpg"></button>
+        </div>
+        <button class="slider__btn slider__btn--prev" type="button" aria-label="Imaginile precedente" hidden><svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg></button>
+        <button class="slider__btn slider__btn--next" type="button" aria-label="Imaginile următoare"><svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg></button></div>
+        <a class="btn btn--dark acc__cta" href="/proiecte?categorie=living">Vezi toate proiectele</a>
+      </div></div>
+    </div>
+        <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-4" id="acc-4-btn"><span class="acc__title">Dulapuri, depozitare</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="acc-4" role="region" aria-labelledby="acc-4-btn"><div>
+        <p class="acc__text">Dulapuri glisante și sisteme de depozitare realizate după proiect personalizat, adaptate perfect la dimensiunile încăperii și la nevoile de depozitare. Realizăm soluții de mobilier încastrat și mobilier cu corpuri, dotate cu accesorii bine gândite, care asigură confort, ordine și un aspect estetic plăcut.</p>
+        <div class="slider" data-slider="dulapuri"><div class="slider__track">
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 1" src="https://static.wixstatic.com/media/362318_17cd24df0667470d9a20faaf45df04fd~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 2" src="https://static.wixstatic.com/media/362318_f946ea9efdf148578ae318db005df68a~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 3" src="https://static.wixstatic.com/media/362318_cbe29908105c4eff9a55409d0e0c7336~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 4" src="https://static.wixstatic.com/media/362318_15c87c12169344dbbbeccab4564f9a69~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 5" src="https://static.wixstatic.com/media/362318_103e41c8247e4c4d84d9849e58f40c8c~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 6" src="https://static.wixstatic.com/media/362318_8d66bbe48f7c4a2898dc55c2861cb3ca~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 7" src="https://static.wixstatic.com/media/362318_8beea4a92e0e486eb3bbb33b148e2047~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 8" src="https://static.wixstatic.com/media/362318_8f57c44818c348568dc7ebf724cefa6d~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 9" src="https://static.wixstatic.com/media/362318_74449a5c5c3146829d19a1ed643b49d8~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 10" src="https://static.wixstatic.com/media/362318_ceb78291977a4235b9d51b7a9db0885e~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 11" src="https://static.wixstatic.com/media/362318_1a94cac914c04319a1f7842b7c939f94~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 12" src="https://static.wixstatic.com/media/362318_f173bbbc299c444981f64c53acc00ad1~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 13" src="https://static.wixstatic.com/media/362318_3d38a8de03674cf097cb8ae7c270320b~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 14" src="https://static.wixstatic.com/media/362318_6818f0991bd54f64a4f31fe894ef3a2a~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="dulapuri"><img loading="lazy" alt="Dulapuri, depozitare, proiect 15" src="https://static.wixstatic.com/media/362318_59b089fa577f4308bf54100564786d69~mv2.jpg"></button>
+        </div>
+        <button class="slider__btn slider__btn--prev" type="button" aria-label="Imaginile precedente" hidden><svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg></button>
+        <button class="slider__btn slider__btn--next" type="button" aria-label="Imaginile următoare"><svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg></button></div>
+        <a class="btn btn--dark acc__cta" href="/proiecte?categorie=dulapuri">Vezi toate proiectele</a>
+      </div></div>
+    </div>
+        <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-5" id="acc-5-btn"><span class="acc__title">Mobilier pentru camera copiilor</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="acc-5" role="region" aria-labelledby="acc-5-btn"><div>
+        <p class="acc__text">Mobilier pentru camera copiilor, realizat după un proiect personalizat, ținând cont de vârstă, siguranță și funcționalitate. Creăm soluții bine gândite pentru învățare, depozitare și odihnă, adaptate înălțimii și nevoilor copilului.</p>
+        <div class="slider" data-slider="copii"><div class="slider__track">
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 1" src="https://static.wixstatic.com/media/362318_fc12dba0bb7a4a6a8cf1ba47b9fccb23~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 2" src="https://static.wixstatic.com/media/362318_2c4ecd55bb6f41e0a313f97a6b8bbc29~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 3" src="https://static.wixstatic.com/media/362318_d46b900f707e426eab08b9f7b3f7c53d~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 4" src="https://static.wixstatic.com/media/362318_cc6fe21ade77469cb930afc04eb2727a~mv2.png"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 5" src="https://static.wixstatic.com/media/362318_570e895ef7a54a3fa1322f0e417f9ee4~mv2.png"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 6" src="https://static.wixstatic.com/media/362318_b3600c9602cb452bab96bbe4dc868b3e~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 7" src="https://static.wixstatic.com/media/362318_a9d941c2dff44fd0bc45d9f01087fed8~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 8" src="https://static.wixstatic.com/media/362318_279f9e3ca60d41e98f70d57c7d9bc01e~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 9" src="https://static.wixstatic.com/media/362318_74d60e6c9c6c475bac22df8cc9aa6bc5~mv2.png"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 10" src="https://static.wixstatic.com/media/362318_f9ba9ce5502449c4963360a69d632bdd~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 11" src="https://static.wixstatic.com/media/362318_62e64a0128a84ff78c77af412462ea1a~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 12" src="https://static.wixstatic.com/media/362318_035aeb6e5630489c9a840b468b87da65~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 13" src="https://static.wixstatic.com/media/362318_c4169d612e2d4d0dbf9326bb775a5446~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 14" src="https://static.wixstatic.com/media/362318_3d74e679c78548779bd32307e46e727f~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 15" src="https://static.wixstatic.com/media/362318_be42920d089841b59384110f22135c82~mv2.jpg"></button>
+          <button class="slider__item" type="button" data-lb="copii"><img loading="lazy" alt="Mobilier pentru camera copiilor, proiect 16" src="https://static.wixstatic.com/media/362318_5b7af941c0de4a7fb00b344b63b622ab~mv2.jpg"></button>
+        </div>
+        <button class="slider__btn slider__btn--prev" type="button" aria-label="Imaginile precedente" hidden><svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg></button>
+        <button class="slider__btn slider__btn--next" type="button" aria-label="Imaginile următoare"><svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg></button></div>
+        <a class="btn btn--dark acc__cta" href="/proiecte?categorie=copii">Vezi toate proiectele</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. VIDEO (paragraph "video": local mp4 media, poster, controls) ================= -->
+<section class="c-video" aria-label="Video prezentare">
+  <div class="c-video__frame">
+    <video src="https://video.wixstatic.com/video/362318_6a134b820f214fe4a0a5958e3c33bceb/1080p/mp4/file.mp4" poster="https://static.wixstatic.com/media/362318_6a134b820f214fe4a0a5958e3c33bcebf000.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+  </div>
+</section>
+
+<!-- ================= 5–6. ETAPELE DE LUCRU (section heading + accordion) ================= -->
+<header class="c-steps-head">
+  <h2 class="h-sec h-sec--tight">Etapele de lucru</h2>
+  <p>Este foarte simplu să comandați mobilă de la noi</p>
+</header>
+<section class="c-steps">
+  <div class="acc" data-acc>
+        <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="st-1" id="st-1-btn"><span class="acc__title">Măsurare</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="st-1" role="region" aria-labelledby="st-1-btn"><div><p class="acc__text">În etapa de măsurare, înregistrăm cu precizie dimensiunile încăperii, particularitățile amenajării și condițiile tehnice. Acest lucru ne permite să evităm erorile în faza de proiectare și să realizăm mobilier care se va integra perfect în spațiu.</p></div></div>
+    </div>
+        <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="st-2" id="st-2-btn"><span class="acc__title">Proiectare</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="st-2" role="region" aria-labelledby="st-2-btn"><div><p class="acc__text">În etapa de proiectare, elaborăm o soluție personalizată, ținând cont de măsurători, de planul spațiului și de dorințele dumneavoastră. Veți primi un proiect de design bine gândit, în care funcționalitatea, ergonomia și estetica se îmbină într-un tot unitar.</p></div></div>
+    </div>
+        <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="st-3" id="st-3-btn"><span class="acc__title">Calculul costului</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="st-3" role="region" aria-labelledby="st-3-btn"><div><p class="acc__text"><strong>O estimare transparentă, adaptată bugetului dumneavoastră.</strong> Întocmim o estimare precisă numai după ce ne punem de acord asupra materialelor și accesoriilor, alegând soluțiile optime pentru bugetul dumneavoastră. Dumneavoastră aprobați personal configurația finală, ceea ce exclude orice cheltuieli ascunse.</p></div></div>
+    </div>
+        <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="st-4" id="st-4-btn"><span class="acc__title">Coordonare</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="st-4" role="region" aria-labelledby="st-4-btn"><div><p class="acc__text">În etapa de coordonare, discutăm în detaliu proiectul, materialele și dotările, aducem modificările necesare și aprobăm soluția finală. Acest lucru garantează că viitoarele piese de mobilier vor corespunde pe deplin așteptărilor dumneavoastră și bugetului convenit.</p></div></div>
+    </div>
+        <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="st-5" id="st-5-btn"><span class="acc__title">Încheierea contractului</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="st-5" role="region" aria-labelledby="st-5-btn"><div><p class="acc__text">După aprobarea proiectului, întocmim un contract în care se specifică termenele, costurile, materialele și toate condițiile colaborării. Acest lucru asigură transparență, protecție juridică și siguranță în fiecare etapă a executării comenzii.</p></div></div>
+    </div>
+        <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="st-6" id="st-6-btn"><span class="acc__title">Producție</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="st-6" role="region" aria-labelledby="st-6-btn"><div><p class="acc__text">În etapa de producție, mobilierul este fabricat în atelierul nostru propriu, pe echipamente moderne, cu control al calității la fiecare etapă. Respectăm cu strictețe proiectul aprobat, materialele alese și termenele stabilite în contract.</p></div></div>
+    </div>
+        <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="st-7" id="st-7-btn"><span class="acc__title">Livrare și montare</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="st-7" role="region" aria-labelledby="st-7-btn"><div><p class="acc__text">Livrăm mobilierul în termenele convenite și asigurăm montarea profesională la fața locului. Fiecare element este instalat exact conform proiectului, asigurând o potrivire perfectă și o soluție completă, „la cheie”.</p></div></div>
+    </div>
+        <div class="acc__item">
+      <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="st-8" id="st-8-btn"><span class="acc__title">Garanție</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="acc__panel" id="st-8" role="region" aria-labelledby="st-8-btn"><div><p class="acc__text">Oferim garanție oficială pentru toate produsele și componentele, pentru ca dumneavoastră să aveți încredere în calitatea și durabilitatea mobilierului. În caz de nevoie, echipa noastră rezolvă rapid orice problemă, asigurând un serviciu complet.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7–8. DESIGN & PROIECTARE (section heading + text; image + texts) ================= -->
+<header class="c-design-head">
+  <h2 class="h-sec">Design &amp; proiectare</h2>
+  <p class="t-lead">Proiectul de design al mobilierului este un set de documente care conține o reprezentare grafică clară a viitorului ansamblu de mobilier, date privind configurația și dimensiunile fiecărui element, precum și informații despre materiale; acesta permite evaluarea tuturor caracteristicilor compoziției mobilierului, de la aspectul exterior până la funcționalitate.</p>
+</header>
+<section class="c-design">
+  <img loading="lazy" src="https://static.wixstatic.com/media/362318_77e2fdc6767046c3859c26d5485e3bd5~mv2.webp" alt="Proiect de design 3D pentru mobilier la comandă">
+  <p class="t-lead">Oferim posibilitatea unei abordări personalizate pentru fiecare proiect:</p>
+  <p class="t-lead">de la alegerea materialelor și a culorilor până la adaptarea dimensiunilor și a funcționalității mobilierului.</p>
+  <p class="t-lead">Soluțiile modulare permit adaptarea cu ușurință a mobilierului la nevoile specifice ale clienților, creând soluții de amenajare interioară unice.</p>
+</section>
+
+<!-- ================= 9. DESIGN GALLERY (paragraph "image_grid", 42 renders) ================= -->
+<section aria-label="Galerie proiecte de design">
+  <div class="grid3 grid3--more" data-grid="design">
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 1" src="https://static.wixstatic.com/media/362318_405bbb7301444928a71dd1b65a688708~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 2" src="https://static.wixstatic.com/media/362318_7aee1e0117634ffd8ccad2f9889a568c~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 3" src="https://static.wixstatic.com/media/362318_25bf33b22bf6423686dd7a89d552d247~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 4" src="https://static.wixstatic.com/media/362318_c418005020d44022af9956195ae7e1f1~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 5" src="https://static.wixstatic.com/media/362318_c8b02401a28a485296dc944ea65a05c3~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 6" src="https://static.wixstatic.com/media/362318_dff3a7d158ba415b8da94904366b9df0~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 7" src="https://static.wixstatic.com/media/362318_79ca3e5a5eeb42b7813f2839b9e0a4ed~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 8" src="https://static.wixstatic.com/media/362318_139969404bf7408a9cb97ad6e7b7b94c~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 9" src="https://static.wixstatic.com/media/362318_6e2cdc0d817e46cf9d4e8d0feef2f0da~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 10" src="https://static.wixstatic.com/media/362318_b056d45b504f455ab970e4c19bf5ca5b~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 11" src="https://static.wixstatic.com/media/362318_6f118e66eda643fda2e44395cd58a9ee~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 12" src="https://static.wixstatic.com/media/362318_e0cba50aacad464e961710fa1f31762d~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 13" src="https://static.wixstatic.com/media/362318_5020a3021edd4d688b7422396ac3f5f7~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 14" src="https://static.wixstatic.com/media/362318_cc9558204a4f4cc4b6645fccb45653a3~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 15" src="https://static.wixstatic.com/media/362318_a3ae432f90534d15a643d72ed2bc1db8~mv2.webp"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 16" src="https://static.wixstatic.com/media/362318_ce7a6473db2d480daade07e1459fbafe~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 17" src="https://static.wixstatic.com/media/362318_be34a27d8325460cb70a7f3db77b0953~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 18" src="https://static.wixstatic.com/media/362318_919fb85df2cb47aab272430c022e6c0c~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 19" src="https://static.wixstatic.com/media/362318_98a59f35610240cc85eeacdb6d6669d6~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 20" src="https://static.wixstatic.com/media/362318_5810b8c6efd846019f557ec657bfa5af~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 21" src="https://static.wixstatic.com/media/362318_b48dbc4d7542434d91f3684c960f90df~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 22" src="https://static.wixstatic.com/media/362318_e9f60f65acfa407094703701a3c6b1e2~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 23" src="https://static.wixstatic.com/media/362318_50e1c230b16945539f0d594fb9cec46c~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 24" src="https://static.wixstatic.com/media/362318_cd3df99b53774e74b360ee7b53a02148~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 25" src="https://static.wixstatic.com/media/362318_781f12bdda9446f2a53b7cb34f82dec6~mv2.webp"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 26" src="https://static.wixstatic.com/media/362318_d8207c5e391546f9b123c35264368067~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 27" src="https://static.wixstatic.com/media/362318_7ebbd065bb1740c0a8380940833c65b8~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 28" src="https://static.wixstatic.com/media/362318_b9e030b374594783b0d904b25799cbe7~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 29" src="https://static.wixstatic.com/media/362318_a037661a1342475e98644dd3520d6754~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 30" src="https://static.wixstatic.com/media/362318_190377e0b4b84e02a891f516e467d23a~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 31" src="https://static.wixstatic.com/media/362318_6d70e6d87a824b01be0b4d4bcea7a349~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 32" src="https://static.wixstatic.com/media/362318_b38e2d5766864da4a2a9eaf26cbebe45~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 33" src="https://static.wixstatic.com/media/362318_17dae5b968d6430cb9feaf95ecd855e0~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 34" src="https://static.wixstatic.com/media/362318_c362036b1bc94345b2b183c62760998a~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 35" src="https://static.wixstatic.com/media/362318_45f0a921d28d4bfd8a619f0167b2e118~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 36" src="https://static.wixstatic.com/media/362318_2085f948ab424474a0d3e6c7ab45b144~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 37" src="https://static.wixstatic.com/media/362318_33344b68f88546dd87c79fdbc40efc86~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 38" src="https://static.wixstatic.com/media/362318_0a8f97de43734f4a816ff9d5d155bac6~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 39" src="https://static.wixstatic.com/media/362318_53c42ea29f534cbf88a44a8e21ecc423~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 40" src="https://static.wixstatic.com/media/362318_11de321bea97462aa99d71460896f818~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 41" src="https://static.wixstatic.com/media/362318_6f0d7516a08b4d3784d4ba2629fd91e9~mv2.png"></span></button>
+    <button class="grid3__item" type="button" data-lb="design"><span class="grid3__inner"><img loading="lazy" alt="Proiect de design, randare 42" src="https://static.wixstatic.com/media/362318_4943e2c38ae24ca6824295bd399a87e2~mv2.png"></span></button>
+  </div>
+  <button class="btn btn--dark grid3__more" type="button" data-more>Vezi toate cele 42 de imagini</button>
+</section>
+
+<!-- ================= 10–11. PROIECTE REALIZATE (section heading + image grid; view "projects" or field) ================= -->
+<header class="c-proj-head">
+  <h2 class="h-sec">Proiecte realizate</h2>
+  <p class="t-lead">Vedeți cum se integrează mobila INDART în casele clienților noștri.</p>
+</header>
+<section aria-label="Proiecte realizate">
+  <div class="grid3" data-grid="proiecte">
+    <button class="grid3__item" type="button" data-lb="proiecte"><span class="grid3__inner"><img loading="lazy" alt="Proiect realizat INDART 1" src="https://static.wixstatic.com/media/362318_5d6f8f26f59d42f1a14e32a38317f51a~mv2.jpg"></span></button>
+    <button class="grid3__item" type="button" data-lb="proiecte"><span class="grid3__inner"><img loading="lazy" alt="Proiect realizat INDART 2" src="https://static.wixstatic.com/media/362318_db783d7eff1d4deba95f2e91805c0d25~mv2.jpg"></span></button>
+    <button class="grid3__item" type="button" data-lb="proiecte"><span class="grid3__inner"><img loading="lazy" alt="Proiect realizat INDART 3" src="https://static.wixstatic.com/media/362318_90d5df85d8814e1298e0692c92d4dd0a~mv2.jpg"></span></button>
+    <button class="grid3__item" type="button" data-lb="proiecte"><span class="grid3__inner"><img loading="lazy" alt="Proiect realizat INDART 4" src="https://static.wixstatic.com/media/362318_70f36c499f09497a9254e743c5568eca~mv2.jpg"></span></button>
+    <button class="grid3__item" type="button" data-lb="proiecte"><span class="grid3__inner"><img loading="lazy" alt="Proiect realizat INDART 5" src="https://static.wixstatic.com/media/362318_d47e6176677448769c524a15606e661c~mv2.jpg"></span></button>
+    <button class="grid3__item" type="button" data-lb="proiecte"><span class="grid3__inner"><img loading="lazy" alt="Proiect realizat INDART 6" src="https://static.wixstatic.com/media/362318_703285af154e4c86a28772c60f2a2ac0~mv2.jpg"></span></button>
+    <button class="grid3__item" type="button" data-lb="proiecte"><span class="grid3__inner"><img loading="lazy" alt="Proiect realizat INDART 7" src="https://static.wixstatic.com/media/362318_fd03dc95e7d742d1aa555a9b1120f331~mv2.jpg"></span></button>
+    <button class="grid3__item" type="button" data-lb="proiecte"><span class="grid3__inner"><img loading="lazy" alt="Proiect realizat INDART 8" src="https://static.wixstatic.com/media/362318_2b2ad46f75b148b59e4ab44378376651~mv2.jpg"></span></button>
+    <button class="grid3__item" type="button" data-lb="proiecte"><span class="grid3__inner"><img loading="lazy" alt="Proiect realizat INDART 9" src="https://static.wixstatic.com/media/362318_397efaded7e64f22985816ed89a04e13~mv2.jpg"></span></button>
+    <button class="grid3__item" type="button" data-lb="proiecte"><span class="grid3__inner"><img loading="lazy" alt="Proiect realizat INDART 10" src="https://static.wixstatic.com/media/362318_f4d7fa4079e1435a96a49f73a03e53a4~mv2.jpg"></span></button>
+    <button class="grid3__item" type="button" data-lb="proiecte"><span class="grid3__inner"><img loading="lazy" alt="Proiect realizat INDART 11" src="https://static.wixstatic.com/media/362318_a1af6421b233402ba66e4b465f5ed17a~mv2.jpg"></span></button>
+    <button class="grid3__item" type="button" data-lb="proiecte"><span class="grid3__inner"><img loading="lazy" alt="Proiect realizat INDART 12" src="https://static.wixstatic.com/media/362318_b53f3009039343c6b0256d5084b2383b~mv2.jpg"></span></button>
+  </div>
+</section>
+
+<!-- ================= 12. CTA PAIR (paragraph "cta_buttons") ================= -->
+<section class="c-cta2">
+  <a class="btn btn--dark" href="#calculeaza">„Află prețul proiectului tău”</a>
+  <a class="btn btn--light" href="/contacte">„Solicită o consultanță”</a>
+</section>
+
+<!-- ================= 13–15. MATERIALE ȘI ACCESORII (heading; logo grid; brand names) ================= -->
+<header class="c-mat-head">
+  <h2 class="h-sec">Materiale și accesorii</h2>
+  <p class="t-lead">Pentru mobilierul INDART, utilizăm doar componente de la furnizori de încredere, lideri mondiali în domeniu.</p>
+</header>
+<section class="c-logos" aria-label="Parteneri">
+  <ul class="logos">
+    <li><span class="logo-ph">Blum</span></li><li><span class="logo-ph">Hettich</span></li><li><span class="logo-ph">Egger</span></li><li><span class="logo-ph">Häfele</span></li>
+    <li><span class="logo-ph">Fundermax</span></li><li><span class="logo-ph">Kronospan</span></li><li><span class="logo-ph">Kesseböhmer</span></li><li><span class="logo-ph">Cleaf</span></li>
+  </ul>
+</section>
+<section class="c-brands" aria-label="Furnizori">
+  <ul class="brands">
+    <li>Fundermax</li><li>GTV</li><li>Häfele</li><li>Gamet</li>
+    <li>Blum</li><li>AGT</li><li>Hettich</li><li>Kesseböhmer</li>
+    <li>Egger</li><li>Kronospan</li><li>Cleaf</li><li>Starax</li>
+  </ul>
+</section>
+
+<!-- ================= 16–17. SHOWROOM / PRODUCȚIE (heading + text; 2×2 muted loop videos) ================= -->
+<header class="c-show-head">
+  <h2 class="h-sec">Showroom / producție</h2>
+  <p class="t-lead">Propria noastră unitate de producție asigură respectarea strictă a tehnologiilor, calitatea superioară a materialelor și controlul în fiecare etapă a procesului de fabricație.<br>Acest lucru ne permite să realizăm mobilier care se potrivește perfect proiectului și așteptărilor dumneavoastră.</p>
+</header>
+<section class="c-show" aria-label="Showroom și producție">
+  <video src="https://video.wixstatic.com/video/55d98a_024cecfa726846cc9421d621095e3e9d/360p/mp4/file.mp4" poster="https://static.wixstatic.com/media/55d98a_024cecfa726846cc9421d621095e3e9df000.jpg" autoplay muted loop playsinline preload="none" aria-label="Producție"></video>
+  <video src="https://video.wixstatic.com/video/11062b_0e4141e6fc50463bb5978154a208c36e/360p/mp4/file.mp4" poster="https://static.wixstatic.com/media/11062b_0e4141e6fc50463bb5978154a208c36ef000.jpg" autoplay muted loop playsinline preload="none" aria-label="Showroom"></video>
+  <video src="https://video.wixstatic.com/video/11062b_802873a9c69b4642966143da07b8ea88/360p/mp4/file.mp4" poster="https://static.wixstatic.com/media/11062b_802873a9c69b4642966143da07b8ea88f000.jpg" autoplay muted loop playsinline preload="none" aria-label="Atelier"></video>
+  <video src="https://video.wixstatic.com/video/11062b_953b517691e34052afc53ccacc33fc67/360p/mp4/file.mp4" poster="https://static.wixstatic.com/media/11062b_953b517691e34052afc53ccacc33fc67f000.jpg" autoplay muted loop playsinline preload="none" aria-label="Materiale"></video>
+</section>
+
+<!-- ================= 18. CALCULEAZĂ PREȚUL (webform "calcul_pret" → lead in softxERP) ================= -->
+<section class="c-calc" id="calculeaza">
+  <h2 class="h-sec">Calculează prețul</h2>
+  <p class="t-lead">Urmați câțiva pași simpli, iar noi vă vom pregăti o ofertă personalizată, ținând cont de dimensiuni, materiale și preferințele dumneavoastră.</p>
+  <form class="calc-form" action="#" method="post" enctype="multipart/form-data">
+    <div class="row"><label class="f" for="cf-name">Nume</label><input class="in" id="cf-name" name="name" autocomplete="name" required></div>
+    <div class="row"><label class="f" for="cf-phone">Telefon</label><input class="in" id="cf-phone" name="phone" type="tel" autocomplete="tel" required></div>
+    <fieldset>
+      <legend class="visually-hidden">Ce categorie vă interesează?</legend>
+      <label class="cb"><input type="checkbox" name="category[]" value="bucatarie">BUCĂTĂRIE</label>
+      <label class="cb"><input type="checkbox" name="category[]" value="copii">MOBILIER PENTRU CAMERA COPIILOR</label>
+      <label class="cb"><input type="checkbox" name="category[]" value="birou">MOBILIER DE BIROU</label>
+      <label class="cb"><input type="checkbox" name="category[]" value="hol">HOLUL DE INTRARE</label>
+      <label class="cb"><input type="checkbox" name="category[]" value="dulapuri">DULAPURI, DEPOZITARE</label>
+      <label class="cb"><input type="checkbox" name="category[]" value="altceva">Altceva</label>
+    </fieldset>
+    <div class="row"><span class="f" id="cf-file-l">schiță sau fotografie</span>
+      <label class="upload">Încarcă fișierul<input type="file" name="file" accept="image/*,.pdf,.dwg,.dxf,.skp,.doc,.docx" aria-labelledby="cf-file-l"></label>
+      <span class="upload__name" aria-live="polite"></span></div>
+    <div class="row"><label class="f" for="cf-msg">Scurtă descriere</label><textarea class="in" id="cf-msg" name="message" rows="1"></textarea></div>
+    <button class="submit" type="submit">Trimite</button>
+  </form>
+</section>
+
+<!-- ================= 19–20. FAQ (heading; tabs = faq_category terms, items = faq nodes or paragraphs) ================= -->
+<header class="c-faq-head">
+  <h2 class="h-sec">Întrebări frecvente (FAQ)</h2>
+  <p>Răspunsuri rapide la cele mai frecvente întrebări despre mobilă.</p>
+</header>
+<section class="c-faq" data-tabs>
+  <div class="faq-tabs" role="tablist" aria-label="Categorii de întrebări">
+    <button class="faq-tab" role="tab" id="ft-1" aria-controls="fp-1" aria-selected="true">Mobila la comandă</button>
+    <button class="faq-tab" role="tab" id="ft-2" aria-controls="fp-2" aria-selected="false" tabindex="-1">Mobilier tapițat</button>
+    <button class="faq-tab" role="tab" id="ft-3" aria-controls="fp-3" aria-selected="false" tabindex="-1">Soluții gata</button>
+    <button class="faq-tab" role="tab" id="ft-4" aria-controls="fp-4" aria-selected="false" tabindex="-1">Bucătării la comandă</button>
+  </div>
+  <div class="faq-panel" role="tabpanel" id="fp-1" aria-labelledby="ft-1">
+    <div class="faq-item is-open">
+      <h3><button class="faq-q" type="button" aria-expanded="true" aria-controls="fa-1-0" id="fq-1-0"><span>1. Cât costă mobilierul realizat la comandă?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-1-0" role="region" aria-labelledby="fq-1-0"><div><div class="faq-a__body"><p>Costul se calculează individual și depinde de dimensiuni, de materialele alese, de accesorii și de complexitatea proiectului.</p><p>Vă oferim soluții adaptate la diferite bugete și vă explicăm întotdeauna pentru ce plătiți.</p><p>Veți primi o estimare preliminară încă din faza de consultare.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-1-1" id="fq-1-1"><span>2. Cum se realizează o comandă de mobilier „la cheie”?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-1-1" role="region" aria-labelledby="fq-1-1"><div><div class="faq-a__body"><p>Procesul este cât se poate de transparent:</p><ol><li>Cerere și consultare</li><li>Măsurători și discutarea cerințelor</li><li>Proiect de design</li><li>Aprobarea și contractul</li><li>Fabricare</li><li>Livrare și instalare</li></ol><p>Veți cunoaște dinainte termenele, etapele și costurile.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-1-2" id="fq-1-2"><span>3. Cât durează fabricarea mobilierului?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-1-2" role="region" aria-labelledby="fq-1-2"><div><div class="faq-a__body"><p>Termenele depind de proiect și de materiale.</p><p>În medie, realizarea durează câteva săptămâni de la aprobarea proiectului.</p><p>Termenele exacte sunt stabilite în contract.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-1-3" id="fq-1-3"><span>4. Realizați măsurători și proiecte de amenajare?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-1-3" role="region" aria-labelledby="fq-1-3"><div><div class="faq-a__body"><p>Da. Efectuăm măsurători profesionale și elaborăm un proiect de design care ține cont de configurația spațiului, de ergonomie și de stilul interiorului.</p><p>Veți putea vedea cum va arăta mobilierul înainte de începerea producției.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-1-4" id="fq-1-4"><span>5. Se pot realiza piese de mobilier care să se încadreze într-un anumit buget?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-1-4" role="region" aria-labelledby="fq-1-4"><div><div class="faq-a__body"><p>Da. Vă oferim mai multe variante de soluții și, dacă este necesar, optimizăm proiectul — alegem materiale și configurații alternative fără a afecta funcționalitatea și aspectul estetic.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-1-5" id="fq-1-5"><span>6. Ce materiale și accesorii folosiți?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-1-5" role="region" aria-labelledby="fq-1-5"><div><div class="faq-a__body"><p>Lucrăm cu materiale de încredere și accesorii de calitate, alegându-le în funcție de cerințele proiectului și de bugetul clientului.</p><p>Înainte de a începe producția, dumneavoastră aprobați toate materialele.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-1-6" id="fq-1-6"><span>7. Există garanție și servicii de asistență tehnică?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-1-6" role="region" aria-labelledby="fq-1-6"><div><div class="faq-a__body"><p>Da. Toate piesele de mobilier beneficiază de garanție, ale cărei condiții sunt specificate în contract.</p><p>Dacă este necesar, asigurăm servicii și asistență după instalare.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-1-7" id="fq-1-7"><span>8. Se poate comanda mobilierul în rate sau pe credit?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-1-7" role="region" aria-labelledby="fq-1-7"><div><div class="faq-a__body"><p>Da. Vă oferim posibilitatea de a contracta un credit sau o rată prin intermediul programelor financiare ale partenerilor noștri.</p><p>Condițiile se stabilesc individual — managerul nostru va alege varianta optimă pentru proiectul dumneavoastră.</p></div></div></div>
+    </div>
+  </div>
+  <div class="faq-panel" role="tabpanel" id="fp-2" aria-labelledby="ft-2" hidden>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-2-0" id="fq-2-0"><span>1. Mobilierul tapițat este potrivit pentru utilizarea zilnică?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-2-0" role="region" aria-labelledby="fq-2-0"><div><div class="faq-a__body"><p>Da. Gama noastră include modele concepute atât pentru utilizare zilnică, cât și pentru odihnă ocazională.</p><p>Vă ajutăm să alegeți varianta potrivită în funcție de nevoile dumneavoastră și de intensitatea utilizării.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-2-1" id="fq-2-1"><span>2. Canapeaua poate fi folosită pentru somn zilnic?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-2-1" role="region" aria-labelledby="fq-2-1"><div><div class="faq-a__body"><p>Da. Multe modele sunt concepute pentru somn regulat.</p><p>Confortul și fermitatea depind de structură și de umplutură — vă recomandăm varianta optimă.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-2-2" id="fq-2-2"><span>3. Ce materiale și tapițerii pot fi alese?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-2-2" role="region" aria-labelledby="fq-2-2"><div><div class="faq-a__body"><p>Pentru mobilierul tapițat sunt disponibile diverse variante de tapițerie și umplutură — ca nuanță, textură și rezistență la uzură.</p><p>Alegerea se face în funcție de stilul interiorului și de condițiile de utilizare.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-2-3" id="fq-2-3"><span>4. Există dimensiuni standard și cum aflu dacă modelul se potrivește?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-2-3" role="region" aria-labelledby="fq-2-3"><div><div class="faq-a__body"><p>Toate modelele au dimensiunile indicate.</p><p>Înainte de achiziție, vă ajutăm să verificați dacă mobilierul ales se potrivește în încăperea dumneavoastră.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-2-4" id="fq-2-4"><span>5. Se poate schimba tapițeria sau configurația?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-2-4" role="region" aria-labelledby="fq-2-4"><div><div class="faq-a__body"><p>Pentru majoritatea modelelor se poate alege tapițeria și culoarea.</p><p>Modificările de structură sau de dimensiuni se discută individual.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-2-5" id="fq-2-5"><span>6. Care sunt condițiile de garanție și service?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-2-5" role="region" aria-labelledby="fq-2-5"><div><div class="faq-a__body"><p>Mobilierul tapițat beneficiază de garanție.</p><p>Condițiile de garanție și service sunt precizate la plasarea comenzii.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-2-6" id="fq-2-6"><span>7. Pot plăti mobilierul tapițat în credit sau în rate?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-2-6" role="region" aria-labelledby="fq-2-6"><div><div class="faq-a__body"><p>Da. Sunt disponibile variante de plată în credit sau în rate prin programele partenerilor noștri.</p><p>Managerul vă va ajuta să alegeți varianta cea mai convenabilă.</p></div></div></div>
+    </div>
+  </div>
+  <div class="faq-panel" role="tabpanel" id="fp-3" aria-labelledby="ft-3" hidden>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-3-0" id="fq-3-0"><span>1. Mobilierul este în stoc sau se produce la comandă?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-3-0" role="region" aria-labelledby="fq-3-0"><div><div class="faq-a__body"><p>În secțiunea „Soluții gata” sunt prezentate modele cu dimensiuni standard.</p><p>Disponibilitatea și termenele se precizează pentru fiecare produs — unele modele sunt disponibile din stoc, altele se produc la comandă.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-3-1" id="fq-3-1"><span>2. Ce dimensiuni are mobilierul gata?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-3-1" role="region" aria-labelledby="fq-3-1"><div><div class="faq-a__body"><p>Fiecare produs are dimensiuni standard fixe, indicate în fișa produsului.</p><p>Înainte de achiziție, vă ajutăm să verificați dacă modelul se potrivește în încăperea dumneavoastră.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-3-2" id="fq-3-2"><span>3. Se pot modifica dimensiunile sau configurația mobilierului gata?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-3-2" role="region" aria-labelledby="fq-3-2"><div><div class="faq-a__body"><p>Soluțiile gata se produc la dimensiuni standard.</p><p>Dacă aveți nevoie de alte dimensiuni, materiale sau de o altă structură, vă propunem un proiect personalizat.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-3-3" id="fq-3-3"><span>4. Din ce materiale este realizat mobilierul?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-3-3" role="region" aria-labelledby="fq-3-3"><div><div class="faq-a__body"><p>În fișa fiecărui produs sunt indicate materialele și accesoriile utilizate.</p><p>La nevoie, managerul vă oferă consultanță detaliată și vă ajută să comparați variantele.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-3-4" id="fq-3-4"><span>5. Cât costă mobilierul gata și este inclusă livrarea?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-3-4" role="region" aria-labelledby="fq-3-4"><div><div class="faq-a__body"><p>Prețul este indicat pentru configurația standard.</p><p>Costul livrării și al montajului se calculează separat și depinde de adresă și de volumul comenzii.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-3-5" id="fq-3-5"><span>6. Cât durează livrarea și montajul?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-3-5" role="region" aria-labelledby="fq-3-5"><div><div class="faq-a__body"><p>Termenele depind de disponibilitatea produsului și de regiunea de livrare.</p><p>Montajul este realizat de specialiștii noștri la data convenită cu dumneavoastră.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-3-6" id="fq-3-6"><span>7. Pot vedea mobilierul pe viu sau mostrele de materiale?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-3-6" role="region" aria-labelledby="fq-3-6"><div><div class="faq-a__body"><p>Da. Puteți vedea mostrele de materiale și accesorii pentru a vă convinge de calitatea și aspectul mobilierului.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-3-7" id="fq-3-7"><span>8. Mobilierul gata beneficiază de garanție?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-3-7" role="region" aria-labelledby="fq-3-7"><div><div class="faq-a__body"><p>Da. Toate piesele de mobilier beneficiază de garanție.</p><p>Condițiile de garanție sunt specificate în contract.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-3-8" id="fq-3-8"><span>9. Pot plăti mobilierul gata în credit sau în rate?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-3-8" role="region" aria-labelledby="fq-3-8"><div><div class="faq-a__body"><p>Da. Plata este posibilă în credit sau în rate prin programele financiare ale partenerilor.</p><p>Managerul va alege varianta de plată potrivită.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-3-9" id="fq-3-9"><span>10. Ce fac dacă mobilierul nu se potrivește?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-3-9" role="region" aria-labelledby="fq-3-9"><div><div class="faq-a__body"><p>Condițiile de returnare sau schimb depind de tipul produsului și se discută individual.</p><p>Încercăm întotdeauna să găsim soluția optimă pentru client.</p></div></div></div>
+    </div>
+  </div>
+  <div class="faq-panel" role="tabpanel" id="fp-4" aria-labelledby="ft-4" hidden>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-4-0" id="fq-4-0"><span>1. Cât costă o bucătărie la comandă?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-4-0" role="region" aria-labelledby="fq-4-0"><div><div class="faq-a__body"><p>Costul se calculează individual și depinde de dimensiuni, materiale, accesorii și configurație.</p><p>Alegem soluții pentru bugete diferite și facem un calcul preliminar încă din etapa de consultare.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-4-1" id="fq-4-1"><span>2. Cum se comandă o bucătărie „la cheie”?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-4-1" role="region" aria-labelledby="fq-4-1"><div><div class="faq-a__body"><p>Procesul este simplu și clar:</p><p>cerere → măsurare → proiect de design → contract → producție → montaj.</p><p>Cunoașteți mereu etapele, termenele și costul.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-4-2" id="fq-4-2"><span>3. Cât durează fabricarea bucătăriei?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-4-2" role="region" aria-labelledby="fq-4-2"><div><div class="faq-a__body"><p>Termenele depind de proiect și de materialele alese.</p><p>În medie — câteva săptămâni de la aprobarea designului.</p><p>Termenele exacte sunt stabilite în contract.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-4-3" id="fq-4-3"><span>4. Faceți măsurători și proiect de design pentru bucătărie?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-4-3" role="region" aria-labelledby="fq-4-3"><div><div class="faq-a__body"><p>Da. Efectuăm măsurători profesionale și elaborăm proiectul de design ținând cont de amenajare, ergonomie și dorințele dumneavoastră.</p><p>Vedeți viitoarea bucătărie înainte de începerea producției.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-4-4" id="fq-4-4"><span>5. Se poate realiza bucătăria în bugetul meu?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-4-4" role="region" aria-labelledby="fq-4-4"><div><div class="faq-a__body"><p>Da. Vă propunem mai multe variante și, dacă este necesar, optimizăm proiectul — schimbăm materialele sau dotările fără a pierde din aspect și confort.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-4-5" id="fq-4-5"><span>6. Ce materiale și accesorii folosiți?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-4-5" role="region" aria-labelledby="fq-4-5"><div><div class="faq-a__body"><p>Lucrăm cu materiale și accesorii de calitate, verificate.</p><p>Înainte de lansarea în producție, aprobați toate materialele și soluțiile.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-4-6" id="fq-4-6"><span>7. Bucătăria are garanție?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-4-6" role="region" aria-labelledby="fq-4-6"><div><div class="faq-a__body"><p>Da. Bucătăriile beneficiază de garanție, ale cărei condiții sunt prevăzute în contract.</p><p>De asemenea, asigurăm service după montaj.</p></div></div></div>
+    </div>
+    <div class="faq-item">
+      <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa-4-7" id="fq-4-7"><span>8. Pot comanda bucătăria în credit sau în rate?</span><span class="chev"><svg viewBox="0 0 16 11" aria-hidden="true"><path d="M8 10.6.3 2.9 1.8 1.4 8 7.6l6.2-6.2 1.5 1.5z"/></svg></span></button></h3>
+      <div class="faq-a" id="fa-4-7" role="region" aria-labelledby="fq-4-7"><div><div class="faq-a__body"><p>Da. Plata bucătăriei este posibilă în credit sau în rate prin programele partenerilor.</p><p>Managerul nostru va alege varianta optimă pentru proiectul dumneavoastră.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 21. FINAL CTA ================= -->
+<section class="c-final">
+  <h2 class="h-sec">Gata să transformăm ideile tale în realitate? Contactează-ne pentru o consultanță gratuită!</h2>
+  <a class="btn btn--dark" href="#calculeaza">Solicită o ofertă</a>
+</section>
+</main>
+
+<!-- ================= LIGHTBOX (shared with product page) ================= -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galerie foto" hidden>
+  <img id="lbImg" alt="">
+  <span class="visually-hidden" id="lbCounter" aria-live="polite"></span>
+  <button class="lb__btn lb__prev" type="button" aria-label="Imaginea precedentă"><svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg></button>
+  <button class="lb__btn lb__next" type="button" aria-label="Imaginea următoare"><svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg></button>
+  <button class="lb__close" type="button" aria-label="Închide"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg></button>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <a class="ftr-logo" href="#" aria-label="INDART">
+    <svg viewBox="0 0 76734 16983" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="#fff">
+      <path d="M60883 7376h1493c392 0 668-50 827-152 160-101 239-271 239-509 0-237-75-401-225-494-152-93-452-139-903-139l-1431-1zm-11320 4124 2867-7260h3252l2603 7066V4240h5035c576 0 1037 30 1384 91 344 60 615 154 808 283 248 159 437 375 567 645 15 30 28 62 41 93V4240h7357v1841h-2401v5419h-2563V6081h-2242c1 37 2 75 2 113 0 429-96 806-290 1131-194 326-461 561-802 705 292 134 498 300 616 497 117 198 186 548 207 1049 3 55 6 133 9 230 41 950 157 1476 350 1581v113h-2849c-87-155-134-451-143-893-7-259-17-458-33-598-27-267-108-453-244-560-134-109-362-163-680-163h-1531v2214h-5303l-220-713h-2814l-237 713zm3588-2504h1641l-796-2553zM41714 4230h4240c1372 0 2417 310 3136 930 718 620 1078 1525 1078 2712q0 1777.5-1074 2703c-716 616-1762 925-3140 925h-4240zm2564 1801v3540h1274c664 0 1141-139 1428-415 288-277 432-729 432-1357 0-625-145-1076-437-1352-290-277-765-416-1423-416zm-11545 5469V4240h3031l2555 4182V4240h2482v7260h-2876l-2778-4251v4251zm-3457 0V4240h2563v7260z"/>
+      <path d="M10935 2433h6531v5369h-6531zm5797 733h-5063v3902h5063z"/><path d="M3271 2406h6530v5369H3271z"/><path d="M3267 8787h6530v5369H3267z"/><path d="M10931 8779h6530v5369h-6530z"/><path fill-rule="nonzero" d="M23867 1536v13877h-733V1536z"/>
+    </g></svg>
+  </a>
+
+  <div class="ftr-contacts">
+    <a href="tel:+37367200500">067 200 500</a><br>
+    <a href="tel:+37379300700">079 300 700</a><br>
+    <a href="tel:+37322921900">022 92 19 00</a><br>
+    <a href="mailto:info@indart.md">info@indart.md</a><br>
+    <a class="addr" href="#">or. Chișinău,  str. Miron Costin 7</a>
+  </div>
+
+  <div class="ftr-social">
+    <a href="#"><img src="https://static.wixstatic.com/media/11062b_603340b7bcb14e7785c7b65b233cd9f9~mv2.png" alt="Instagram"></a>
+    <a href="#"><img src="https://static.wixstatic.com/media/11062b_f4e3e7f537ff4762a1914aa14e3e36b9~mv2.png" alt="Facebook"></a>
+    <a href="#"><img src="https://static.wixstatic.com/media/11062b_c67939a99eaf442d95d3f851857ceedf~mv2.png" alt="YouTube"></a>
+    <a href="#"><img src="https://static.wixstatic.com/media/11062b_7edd292d29b34c309100535a26dc5033~mv2.png" alt="TikTok"></a>
+  </div>
+
+  <!-- Wix footer columns contain intentional empty lines; keep them (they define the vertical rhythm). -->
+  <div class="ftr-col ftr-col--1"><h4>Catalog</h4><ul>
+    <li><a href="#">Mobilă tapițată</a></li><li><a href="#">Dormitor</a></li><li></li>
+    <li><a href="#">Livingul</a></li><li><a href="#">Bucataria</a></li><li><a href="#">Mobilier comercial</a></li><li></li>
+    <li><a href="#">Dulapuri</a></li><li></li><li></li></ul></div>
+  <div class="ftr-col ftr-col--2"><h4>Servicii</h4><ul>
+    <li><a href="#">Mobilier la comandă</a></li><li><a href="#">Bucătărie la comandă</a></li><li><a href="#">Proiectare mobilier</a></li>
+    <li><a href="#">Portofoliu</a></li><li><a href="#">Materiale</a></li><li><a href="#">Calculează costul</a></li></ul></div>
+  <div class="ftr-col ftr-col--3"><h4>Compania</h4><ul>
+    <li><a href="#">Despre noi</a></li><li><a href="#">Blog</a></li><li><a href="#">Garanție</a></li><li><a href="#">Plată</a></li>
+    <li><a href="#">Livrare</a></li><li><a href="#">Montare</a></li><li><a href="#">Arhitecți &amp; Designeri</a></li><li><a href="#">B2B</a></li>
+    <li><a href="#">Termeni și Condiții</a></li><li><a href="#">Sitemap</a></li><li><a href="#">Contacte</a></li></ul></div>
+
+  <p class="ftr-copy">© 2004–2026  INDART .  ALL RIGHTS RESERVED.</p>
+</footer>
+<script>
+(function(){
+  // ---- Off-canvas drawer (instant open/close like Wix; backdrop click + Esc close) ----
+  var drawer=document.getElementById('drawer'), backdrop=document.getElementById('drawerBackdrop'),
+      burger=document.getElementById('burger'), closeBtn=document.getElementById('drawerClose');
+  function setOpen(open){
+    drawer.classList.toggle('is-open',open); backdrop.classList.toggle('is-open',open);
+    drawer.setAttribute('aria-hidden',open?'false':'true');
+    if(open){drawer.removeAttribute('inert');closeBtn.focus();}else{drawer.setAttribute('inert','');burger.focus();}
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  }
+  burger.addEventListener('click',function(){setOpen(true)});
+  closeBtn.addEventListener('click',function(){setOpen(false)});
+  backdrop.addEventListener('click',function(){setOpen(false)});
+
+  // ---- Drawer accordion (items with children) ----
+  drawer.querySelectorAll('.drawer__toggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var li=btn.closest('li'), open=!li.classList.contains('is-open');
+      li.classList.toggle('is-open',open); btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  // ---- Language dropdown: the box grows down; click outside / Esc closes ----
+  var lang=document.getElementById('lang'), langBtn=document.getElementById('langBtn'), langCur=document.getElementById('langCurrent');
+  function setLang(open){lang.classList.toggle('is-open',open);langBtn.setAttribute('aria-expanded',open?'true':'false');}
+  langBtn.addEventListener('click',function(e){e.stopPropagation();setLang(true)});
+  langCur.addEventListener('click',function(e){e.stopPropagation();setLang(false)});
+  document.addEventListener('click',function(e){if(!lang.contains(e.target))setLang(false)});
+
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    if(drawer.classList.contains('is-open'))setOpen(false);
+    setLang(false);
+  });
+
+  // ---- Header: Wix fades it out (opacity .3s cubic-bezier(.5,0,.75,0)) while scrolled down, back at top / on scroll up ----
+  var hdr=document.getElementById('siteHeader'), lastY=window.scrollY;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY;
+    hdr.classList.toggle('is-hidden', y>75 && y>lastY);
+    lastY=y;
+  },{passive:true});
+})();
+
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- Accordions (category + steps + FAQ items): aria-expanded + grid-template-rows .25s ----
+  function bindAcc(btn,item){
+    btn.addEventListener('click',function(){
+      var open=btn.getAttribute('aria-expanded')!=='true';
+      btn.setAttribute('aria-expanded',open);item.classList.toggle('is-open',open);
+      if(open){var s=item.querySelector('[data-slider]');if(s&&s._upd)s._upd();}
+    });
+  }
+  document.querySelectorAll('.acc__item').forEach(function(it){bindAcc(it.querySelector('.acc__btn'),it)});
+  document.querySelectorAll('.faq-item').forEach(function(it){bindAcc(it.querySelector('.faq-q'),it)});
+
+  // ---- Sliders inside accordion panels (scroll by one slide; prev appears once scrolled) ----
+  document.querySelectorAll('[data-slider]').forEach(function(s){
+    var t=s.querySelector('.slider__track'),prev=s.querySelector('.slider__btn--prev'),next=s.querySelector('.slider__btn--next');
+    function step(){var c=t.children[0];return c.getBoundingClientRect().width+(parseFloat(getComputedStyle(t).columnGap)||0)}
+    prev.addEventListener('click',function(){t.scrollBy({left:-step()})});
+    next.addEventListener('click',function(){t.scrollBy({left:step()})});
+    function upd(){prev.hidden=t.scrollLeft<4;next.hidden=t.scrollLeft+t.clientWidth>=t.scrollWidth-4}
+    s._upd=upd;t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
+  });
+
+  // ---- "Show all" for the 42-image grid on mobile ----
+  document.querySelectorAll('[data-more]').forEach(function(b){
+    b.addEventListener('click',function(){var g=b.previousElementSibling;g.classList.add('is-expanded');var f=g.children[9];if(f)f.focus();});
+  });
+
+  // ---- FAQ tabs (WAI-ARIA tabs, arrows/Home/End) ----
+  document.querySelectorAll('[data-tabs]').forEach(function(box){
+    var tabs=[].slice.call(box.querySelectorAll('[role=tab]'));
+    function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus();t.scrollIntoView({block:'nearest',inline:'nearest'});}
+    tabs.forEach(function(t,k){
+      t.addEventListener('click',function(){sel(t)});
+      t.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?k+1:e.key==='ArrowLeft'?k-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;if(j===null)return;e.preventDefault();sel(tabs[(j+tabs.length)%tabs.length],true);});
+    });
+  });
+
+  // ---- Upload: show the chosen file name ----
+  document.querySelectorAll('.upload input').forEach(function(i){
+    i.addEventListener('change',function(){var n=i.closest('.row').querySelector('.upload__name');n.textContent=i.files.length?i.files[0].name:'';});
+  });
+
+  // ---- Lightbox (Wix fullscreen style: white, contain, prev/next in group, Esc, swipe, focus trap) ----
+  var lb=document.getElementById('lb'),img=document.getElementById('lbImg'),cnt=document.getElementById('lbCounter'),group=[],idx=0,opener=null;
+  function show(i){idx=(i+group.length)%group.length;var src=group[idx].querySelector('img');img.src=src.currentSrc||src.src;img.alt=src.alt;cnt.textContent=(idx+1)+' / '+group.length;}
+  function open(el){
+    group=[].slice.call(document.querySelectorAll('[data-lb="'+el.dataset.lb+'"]'));opener=el;show(group.indexOf(el));
+    lb.hidden=false;lb.classList.add('is-open');requestAnimationFrame(function(){lb.classList.add('is-visible')});
+    document.documentElement.style.overflow='hidden';lb.querySelector('.lb__close').focus();
+  }
+  function close(){lb.classList.remove('is-visible','is-open');lb.hidden=true;img.removeAttribute('src');document.documentElement.style.overflow='';if(opener)opener.focus();}
+  document.addEventListener('click',function(e){var el=e.target.closest('[data-lb]');if(el){e.preventDefault();open(el);}});
+  lb.querySelector('.lb__prev').addEventListener('click',function(){show(idx-1)});
+  lb.querySelector('.lb__next').addEventListener('click',function(){show(idx+1)});
+  lb.querySelector('.lb__close').addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){
+    if(lb.hidden)return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(idx-1);else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='Tab'){var f=[].slice.call(lb.querySelectorAll('button')),a=document.activeElement,i=f.indexOf(a);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();}
+  });
+  var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(idx+(dx<0?1:-1));x0=null;});
+})();
+</script>
+</body>
+</html>

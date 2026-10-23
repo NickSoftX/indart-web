@@ -1,0 +1,23 @@
+uuid: a67c1b32-0e53-4da3-b7e7-7d7acca57243
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_cf_image_text_1620_webp
+label: 'CF IMAGE TEXT 1620w webp'
+effects:
+  723f6766-d738-4b01-8526-184682b836f3:
+    uuid: 723f6766-d738-4b01-8526-184682b836f3
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1620
+      height: 1080
+      crop_type: focal_point
+  2d224ed8-f9ae-4b8c-a1aa-55468bb71a00:
+    uuid: 2d224ed8-f9ae-4b8c-a1aa-55468bb71a00
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

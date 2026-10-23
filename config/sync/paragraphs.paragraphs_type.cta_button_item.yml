@@ -1,0 +1,10 @@
+uuid: bc9c02e2-9156-4d92-a920-db32ab14f685
+langcode: ro
+status: true
+dependencies: {  }
+id: cta_button_item
+label: 'CTA button item'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

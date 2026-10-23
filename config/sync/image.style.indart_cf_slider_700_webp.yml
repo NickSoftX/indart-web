@@ -1,0 +1,23 @@
+uuid: 4628963e-c095-4019-b003-e3bba2c4ba55
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_cf_slider_700_webp
+label: 'CF SLIDER 700w webp'
+effects:
+  a7cd9670-be94-4c86-b4f3-d194b60630be:
+    uuid: a7cd9670-be94-4c86-b4f3-d194b60630be
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 700
+      height: 700
+      crop_type: focal_point
+  68eff09b-2c4d-412d-9811-f886034ee5ff:
+    uuid: 68eff09b-2c4d-412d-9811-f886034ee5ff
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

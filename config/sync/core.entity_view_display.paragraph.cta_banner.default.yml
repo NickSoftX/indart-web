@@ -1,0 +1,16 @@
+uuid: a90cbcd1-5a20-4f41-b975-bd1d54258ecc
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.cta_banner.field_link
+    - field.field.paragraph.cta_banner.field_title
+    - paragraphs.paragraphs_type.cta_banner
+id: paragraph.cta_banner.default
+targetEntityType: paragraph
+bundle: cta_banner
+mode: default
+content: {  }
+hidden:
+  field_link: true
+  field_title: true

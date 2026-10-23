@@ -1,0 +1,10 @@
+uuid: 44bf7720-9670-4804-8cb3-80640d987fae
+langcode: ro
+status: true
+dependencies: {  }
+id: faq_tabs
+label: 'FAQ tabs'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

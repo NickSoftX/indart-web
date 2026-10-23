@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.teaser
     - field.field.node.faq.field_answer
+    - field.field.node.faq.field_faq_category
     - field.field.node.faq.field_faq_group
     - field.field.node.faq.field_weight
     - node.type.faq
@@ -22,6 +23,7 @@ content:
     region: content
 hidden:
   field_answer: true
+  field_faq_category: true
   field_faq_group: true
   field_weight: true
   langcode: true

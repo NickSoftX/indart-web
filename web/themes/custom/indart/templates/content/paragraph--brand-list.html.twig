@@ -1,0 +1,9 @@
+<div{{ attributes }}>
+  <section class="c-brands" aria-label="{{ 'Furnizori'|t({}, {'context': 'indart'}) }}">
+    <ul class="brands">
+      {% for item in indart_cf_brands|default([]) %}
+        <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>

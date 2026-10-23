@@ -1,0 +1,23 @@
+uuid: c9ff454d-a057-431c-a148-2b985876a5dd
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_mobile_limit
+    - paragraphs.paragraphs_type.image_grid
+id: paragraph.image_grid.field_mobile_limit
+field_name: field_mobile_limit
+entity_type: paragraph
+bundle: image_grid
+label: 'Mobile limit'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer
