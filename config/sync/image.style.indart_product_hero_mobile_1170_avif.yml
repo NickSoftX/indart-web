@@ -1,0 +1,23 @@
+uuid: 81fcd462-d68b-467d-865a-8dbdc911c23c
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_product_hero_mobile_1170_avif
+label: 'Product hero mobile 1170w avif'
+effects:
+  838e1c0c-c7f2-4b24-96b8-ea683ed89edd:
+    uuid: 838e1c0c-c7f2-4b24-96b8-ea683ed89edd
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1170
+      height: 621
+      crop_type: focal_point
+  bb3a65bd-9acd-4375-b157-de7d023ac41b:
+    uuid: bb3a65bd-9acd-4375-b157-de7d023ac41b
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

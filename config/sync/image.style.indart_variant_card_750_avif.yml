@@ -1,0 +1,23 @@
+uuid: aeaf9116-be3a-41c6-a7b3-0d79e88d7ab5
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_variant_card_750_avif
+label: 'Variant card 750w avif'
+effects:
+  f15a15ff-00aa-45c1-8273-32c5156404fc:
+    uuid: f15a15ff-00aa-45c1-8273-32c5156404fc
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 750
+      height: 437
+      crop_type: focal_point
+  79743062-c639-4e77-b886-ffeccf306446:
+    uuid: 79743062-c639-4e77-b886-ffeccf306446
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

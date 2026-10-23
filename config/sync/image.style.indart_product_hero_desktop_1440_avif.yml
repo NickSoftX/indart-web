@@ -1,0 +1,23 @@
+uuid: 45b6afd0-18c0-40ae-8eb2-489624bf9ee9
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_product_hero_desktop_1440_avif
+label: 'Product hero desktop 1440w avif'
+effects:
+  15ba32a9-da4d-46f1-912b-32cc3f66a133:
+    uuid: 15ba32a9-da4d-46f1-912b-32cc3f66a133
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1440
+      height: 591
+      crop_type: focal_point
+  7ee0f8e0-f1ff-435f-b459-f1011081756d:
+    uuid: 7ee0f8e0-f1ff-435f-b459-f1011081756d
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

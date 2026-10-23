@@ -1,0 +1,23 @@
+uuid: 19838f27-c0b0-44de-9742-7148180bb9db
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_product_hero_desktop_2880_webp
+label: 'Product hero desktop 2880w webp'
+effects:
+  435cf4eb-a107-4e47-9995-cf84ddb58b54:
+    uuid: 435cf4eb-a107-4e47-9995-cf84ddb58b54
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 2880
+      height: 1182
+      crop_type: focal_point
+  67f5010b-1fd6-4410-bca4-3c9c5f058448:
+    uuid: 67f5010b-1fd6-4410-bca4-3c9c5f058448
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

@@ -1,4 +1,4 @@
-uuid: 844f36d8-bf4e-4575-8497-9cd6f93bf2f6
+uuid: c5a3bf2b-7ba8-43ed-a75a-c33d624233b3
 langcode: ro
 status: true
 dependencies:
@@ -7,16 +7,16 @@ dependencies:
 name: indart_product_hero_desktop_2000_avif
 label: 'Product hero desktop 2000w avif'
 effects:
-  c5cad95c-6390-47a0-b6cf-6bc8e57ed9b1:
-    uuid: c5cad95c-6390-47a0-b6cf-6bc8e57ed9b1
+  98901c0f-c33e-49e0-b1f4-111086676676:
+    uuid: 98901c0f-c33e-49e0-b1f4-111086676676
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 2000
       height: 821
       crop_type: focal_point
-  44e6bcb6-44d7-4eff-a168-ab748d0ee2e2:
-    uuid: 44e6bcb6-44d7-4eff-a168-ab748d0ee2e2
+  acf38f20-df32-495d-be06-8176ef7d1a8f:
+    uuid: acf38f20-df32-495d-be06-8176ef7d1a8f
     id: image_convert_avif
     weight: 10
     data:

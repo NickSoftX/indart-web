@@ -13,6 +13,7 @@
     "check:home-text": "npm run build --silent && node dist/check-home-text-presence.js",
     "check:home-images": "npm run build --silent && node dist/check-home-images.js",
     "check:home-links": "npm run build --silent && node dist/check-home-links.js",
+    "check:images-dpr": "npm run build --silent && node dist/check-images-dpr.js",
     "check:phase4b-polish2": "npm run build --silent && node dist/check-phase4b-polish2.js",
     "measure:reference": "npm run build --silent && node dist/measure-reference.js",
     "measure:ru-structure": "npm run build --silent && node dist/measure-ru-structure.js",

@@ -1,0 +1,23 @@
+uuid: dc306565-9dc6-4aab-88da-8325b9dd81d5
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_variant_card_375_webp
+label: 'Variant card 375w webp'
+effects:
+  fc008b0b-3850-4d16-bd70-659fcc6d6597:
+    uuid: fc008b0b-3850-4d16-bd70-659fcc6d6597
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 375
+      height: 218
+      crop_type: focal_point
+  037f8787-45d6-4054-9fd8-a57a44f6c92e:
+    uuid: 037f8787-45d6-4054-9fd8-a57a44f6c92e
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

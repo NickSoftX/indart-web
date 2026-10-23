@@ -1,0 +1,23 @@
+uuid: dbe73fa1-c443-4a02-adb1-fa7a97ee3fe6
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_project_portrait_330_avif
+label: 'Project portrait 330w avif'
+effects:
+  cae0cc4d-f4d9-4a47-a033-c6cfc5f07af1:
+    uuid: cae0cc4d-f4d9-4a47-a033-c6cfc5f07af1
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 330
+      height: 440
+      crop_type: focal_point
+  cb1f3ca5-2c77-48de-ba4c-7e311e6e143d:
+    uuid: cb1f3ca5-2c77-48de-ba4c-7e311e6e143d
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

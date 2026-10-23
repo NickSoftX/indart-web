@@ -1,0 +1,23 @@
+uuid: 437fb48a-db2d-453c-b38d-e4438b9af8c1
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_project_portrait_623_webp
+label: 'Project portrait 623w webp'
+effects:
+  adaf82cf-52c3-4884-8846-51ea389765a8:
+    uuid: adaf82cf-52c3-4884-8846-51ea389765a8
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 623
+      height: 831
+      crop_type: focal_point
+  d3d245fe-af1a-4e02-9d71-692c6fea1cc0:
+    uuid: d3d245fe-af1a-4e02-9d71-692c6fea1cc0
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

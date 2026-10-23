@@ -1,0 +1,23 @@
+uuid: ce4362cb-fc0e-4da3-b63d-5da6ff280ea8
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_product_hero_desktop_2880_avif
+label: 'Product hero desktop 2880w avif'
+effects:
+  5f2a7adc-1ff0-4665-af33-5cb44a38aea8:
+    uuid: 5f2a7adc-1ff0-4665-af33-5cb44a38aea8
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 2880
+      height: 1182
+      crop_type: focal_point
+  7d789e44-0d94-41dd-b71d-8db41eec7624:
+    uuid: 7d789e44-0d94-41dd-b71d-8db41eec7624
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

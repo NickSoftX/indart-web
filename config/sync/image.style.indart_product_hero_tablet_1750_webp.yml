@@ -1,0 +1,23 @@
+uuid: 11a8c9de-802f-4ad1-b4a6-6325bebda7f8
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_product_hero_tablet_1750_webp
+label: 'Product hero tablet 1750w webp'
+effects:
+  36799411-456a-4d14-950a-c4fedd04a026:
+    uuid: 36799411-456a-4d14-950a-c4fedd04a026
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1750
+      height: 718
+      crop_type: focal_point
+  122a747f-acd8-461e-bfd5-2ecef5ca5875:
+    uuid: 122a747f-acd8-461e-bfd5-2ecef5ca5875
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

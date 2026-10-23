@@ -1,0 +1,23 @@
+uuid: dbc1662c-70d9-4b95-8f35-4a42d4e4397a
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_product_hero_mobile_780_webp
+label: 'Product hero mobile 780w webp'
+effects:
+  70aecb07-94c4-421a-9e77-af676418e7e2:
+    uuid: 70aecb07-94c4-421a-9e77-af676418e7e2
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 780
+      height: 414
+      crop_type: focal_point
+  ecec4a17-1ef7-4404-9682-24a2fb242fa0:
+    uuid: ecec4a17-1ef7-4404-9682-24a2fb242fa0
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

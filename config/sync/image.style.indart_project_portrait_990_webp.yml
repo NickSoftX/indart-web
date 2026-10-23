@@ -1,0 +1,23 @@
+uuid: e3b2ba70-edf6-4b4b-b2ee-03dd37cf7ee6
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_project_portrait_990_webp
+label: 'Project portrait 990w webp'
+effects:
+  b2b725fa-911d-4eb1-b5d0-c84ba3d64cdf:
+    uuid: b2b725fa-911d-4eb1-b5d0-c84ba3d64cdf
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 990
+      height: 1320
+      crop_type: focal_point
+  9b2d8994-ed44-4ebe-8974-a6446e781eca:
+    uuid: 9b2d8994-ed44-4ebe-8974-a6446e781eca
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp

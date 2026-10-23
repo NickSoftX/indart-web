@@ -1,0 +1,23 @@
+uuid: 1133be35-9857-4082-96f7-86e2dc2620ee
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_project_portrait_660_avif
+label: 'Project portrait 660w avif'
+effects:
+  5ed451f3-90a8-4d5d-88b1-a3633fb4a84e:
+    uuid: 5ed451f3-90a8-4d5d-88b1-a3633fb4a84e
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 660
+      height: 880
+      crop_type: focal_point
+  3d2b2ffa-ce0c-4c5f-ad64-88f33f32aa12:
+    uuid: 3d2b2ffa-ce0c-4c5f-ad64-88f33f32aa12
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

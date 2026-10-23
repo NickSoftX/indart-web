@@ -1,0 +1,23 @@
+uuid: 604bbc42-1d48-4b6f-82fe-173eab31ca4a
+langcode: ro
+status: true
+dependencies:
+  module:
+    - focal_point
+name: indart_variant_card_1380_avif
+label: 'Variant card 1380w avif'
+effects:
+  621f0c5e-e2c5-4077-8134-6eef47b5e18d:
+    uuid: 621f0c5e-e2c5-4077-8134-6eef47b5e18d
+    id: focal_point_scale_and_crop
+    weight: 0
+    data:
+      width: 1380
+      height: 804
+      crop_type: focal_point
+  c319a501-5d36-4022-8c1d-e0355048fed6:
+    uuid: c319a501-5d36-4022-8c1d-e0355048fed6
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null

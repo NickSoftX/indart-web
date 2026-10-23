@@ -911,13 +911,37 @@ function _indart_render_product_hero_markup($media, string $langcode) {
     return "";
   }
 
-  $desktopWebp = _indart_style_url($file->getFileUri(), "indart_product_hero_desktop_2000_webp");
-  $desktopAvif = _indart_style_url($file->getFileUri(), "indart_product_hero_desktop_2000_avif");
-  $tabletWebp = _indart_style_url($file->getFileUri(), "indart_product_hero_tablet_875_webp");
-  $tabletAvif = _indart_style_url($file->getFileUri(), "indart_product_hero_tablet_875_avif");
-  $mobileWebp = _indart_style_url($file->getFileUri(), "indart_product_hero_mobile_390_webp");
-  $mobileAvif = _indart_style_url($file->getFileUri(), "indart_product_hero_mobile_390_avif");
-  if ($desktopWebp === "" || $tabletWebp === "" || $mobileWebp === "") {
+  $mobileWidths = _indart_cap_widths_to_source($file->getFileUri(), [390, 780, 1170]);
+  $tabletWidths = _indart_cap_widths_to_source($file->getFileUri(), [875, 1750]);
+  $desktopWidths = _indart_cap_widths_to_source($file->getFileUri(), [1440, 2000, 2880]);
+  if ($mobileWidths === [] || $tabletWidths === [] || $desktopWidths === []) {
+    return _indart_render_media_markup($media, $langcode, "product_gallery", [
+      "sizes" => "100vw",
+      "loading" => "eager",
+      "fetchpriority" => "high",
+      "class" => "indart-media--product-hero",
+    ]);
+  }
+
+  $mobileWebp = _indart_srcset_for_format($file->getFileUri(), "product_hero_mobile", "webp", $mobileWidths);
+  $mobileAvif = _indart_srcset_for_format($file->getFileUri(), "product_hero_mobile", "avif", $mobileWidths);
+  $tabletWebp = _indart_srcset_for_format($file->getFileUri(), "product_hero_tablet", "webp", $tabletWidths);
+  $tabletAvif = _indart_srcset_for_format($file->getFileUri(), "product_hero_tablet", "avif", $tabletWidths);
+  $desktopWebp = _indart_srcset_for_format($file->getFileUri(), "product_hero_desktop", "webp", $desktopWidths);
+  $desktopAvif = _indart_srcset_for_format($file->getFileUri(), "product_hero_desktop", "avif", $desktopWidths);
+  if ($mobileWebp === "" || $tabletWebp === "" || $desktopWebp === "") {
+    return _indart_render_media_markup($media, $langcode, "product_gallery", [
+      "sizes" => "100vw",
+      "loading" => "eager",
+      "fetchpriority" => "high",
+      "class" => "indart-media--product-hero",
+    ]);
+  }
+
+  $desktopFallbackWidth = max($desktopWidths);
+  $desktopFallbackHeight = max(1, (int) round($desktopFallbackWidth / (2000 / 821)));
+  $desktopFallbackSrc = _indart_style_url($file->getFileUri(), _indart_image_style_id("product_hero_desktop", $desktopFallbackWidth, "webp"));
+  if ($desktopFallbackSrc === "") {
     return _indart_render_media_markup($media, $langcode, "product_gallery", [
       "sizes" => "100vw",
       "loading" => "eager",
@@ -940,15 +964,15 @@ function _indart_render_product_hero_markup($media, string $langcode) {
   }
   $markup .= '<source media="(max-width: 750px)" type="image/webp" srcset="' . Html::escape($mobileWebp) . '" sizes="100vw">';
   if ($tabletAvif !== "") {
-    $markup .= '<source media="(max-width: 1000px)" type="image/avif" srcset="' . Html::escape($tabletAvif) . '" sizes="100vw">';
+    $markup .= '<source media="(min-width: 751px) and (max-width: 1000px)" type="image/avif" srcset="' . Html::escape($tabletAvif) . '" sizes="100vw">';
   }
-  $markup .= '<source media="(max-width: 1000px)" type="image/webp" srcset="' . Html::escape($tabletWebp) . '" sizes="100vw">';
+  $markup .= '<source media="(min-width: 751px) and (max-width: 1000px)" type="image/webp" srcset="' . Html::escape($tabletWebp) . '" sizes="100vw">';
   if ($desktopAvif !== "") {
     $markup .= '<source media="(min-width: 1001px)" type="image/avif" srcset="' . Html::escape($desktopAvif) . '" sizes="100vw">';
   }
   $markup .= '<source media="(min-width: 1001px)" type="image/webp" srcset="' . Html::escape($desktopWebp) . '" sizes="100vw">';
-  $markup .= '<img class="indart-media__img" src="' . Html::escape($desktopWebp) . '" alt="' . Html::escape($alt) . '"'
-    . ' width="2000" height="821" loading="eager" decoding="async" fetchpriority="high"'
+  $markup .= '<img class="indart-media__img" src="' . Html::escape($desktopFallbackSrc) . '" alt="' . Html::escape($alt) . '"'
+    . ' width="' . $desktopFallbackWidth . '" height="' . $desktopFallbackHeight . '" loading="eager" decoding="async" fetchpriority="high"'
     . ' style="object-position:' . Html::escape((string) $posX) . "% " . Html::escape((string) $posY) . '%">';
   $markup .= "</picture>";
   return Markup::create($markup);
@@ -1054,6 +1078,18 @@ function _indart_image_presets(): array {
       "widths" => [600, 800, 1000, 1200, 1600, 2000],
       "sizes" => "100vw",
       "fallback_width" => 1600,
+    ],
+    "project_portrait" => [
+      "ratio" => 0.75,
+      "widths" => [330, 623, 660, 990],
+      "sizes" => "330px",
+      "fallback_width" => 660,
+    ],
+    "variant_card" => [
+      "ratio" => 1.7164,
+      "widths" => [375, 750, 1380],
+      "sizes" => "(max-width:750px) 96vw, 48vw",
+      "fallback_width" => 750,
     ],
     "thumbnail" => [
       "ratio" => 1.0,
@@ -1628,7 +1664,7 @@ function _indart_product_project_slides(NodeInterface $node, string $langcode): 
         continue;
       }
       $items[] = [
-        "thumb" => _indart_render_media_markup($media, $langcode, "thumbnail", [
+        "thumb" => _indart_render_media_markup($media, $langcode, "project_portrait", [
           "sizes" => "330px",
           "loading" => "lazy",
         ]),
@@ -1823,7 +1859,7 @@ function _indart_product_variants(NodeInterface $node, string $langcode): array 
         $variantAlt = $variantNameForAlt !== ""
           ? ($langcode === "ru" ? "Кровать {$variantNameForAlt}" : "Patul {$variantNameForAlt}")
           : "";
-        $imageRender = _indart_render_media_markup($media, $langcode, "thumbnail", [
+        $imageRender = _indart_render_media_markup($media, $langcode, "variant_card", [
           "sizes" => "(max-width:750px) 96vw, 48vw",
           "loading" => "lazy",
           "decoding" => "async",

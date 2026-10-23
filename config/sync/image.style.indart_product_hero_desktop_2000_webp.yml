@@ -1,4 +1,4 @@
-uuid: 5cf28679-2306-4378-a6e7-4bb48f1c90cc
+uuid: 1e74e65c-f6e4-4f87-adcb-2058cab27b7b
 langcode: ro
 status: true
 dependencies:
@@ -7,16 +7,16 @@ dependencies:
 name: indart_product_hero_desktop_2000_webp
 label: 'Product hero desktop 2000w webp'
 effects:
-  1c4ffc6d-4d86-45f9-9884-a81cf294f0bb:
-    uuid: 1c4ffc6d-4d86-45f9-9884-a81cf294f0bb
+  28f94a0d-7834-4c2b-a61c-15db5b2e7494:
+    uuid: 28f94a0d-7834-4c2b-a61c-15db5b2e7494
     id: focal_point_scale_and_crop
     weight: 0
     data:
       width: 2000
       height: 821
       crop_type: focal_point
-  dcc5a510-6194-4752-b0d5-2df03be29978:
-    uuid: dcc5a510-6194-4752-b0d5-2df03be29978
+  5dcc6469-e3af-42bc-b897-1d9dbf8d50d6:
+    uuid: 5dcc6469-e3af-42bc-b897-1d9dbf8d50d6
     id: image_convert
     weight: 10
     data:

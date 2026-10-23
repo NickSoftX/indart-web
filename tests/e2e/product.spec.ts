@@ -1,5 +1,5 @@
 import { mkdirSync } from "node:fs";
-import { expect, test, type Page } from "../../tools/wix-capture/node_modules/@playwright/test";
+import { expect, test, type Browser, type Page } from "../../tools/wix-capture/node_modules/@playwright/test";
 
 const BASE_URL = process.env.E2E_BASE_URL ?? "https://indart-site.ddev.site";
 const PATHS = {
@@ -191,6 +191,10 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   if (path.includes("/ru/")) {
     await expect(firstProjectMeta).toContainText(/[А-Яа-яЁё]/);
   }
+  const firstProjectImageBox = await page.locator(".p-projects__item img").first().boundingBox();
+  expect(firstProjectImageBox).not.toBeNull();
+  expect(Math.round(firstProjectImageBox?.width ?? 0)).toBe(330);
+  expect(Math.round(firstProjectImageBox?.height ?? 0)).toBe(440);
 
   await firstInteriorImage.click();
   const lightbox = page.locator("#lightbox");
@@ -372,10 +376,58 @@ async function assertNoHorizontalOverflow(page: Page, path: string): Promise<voi
     await page.waitForTimeout(400);
     await expect(projectsPrev).toBeVisible();
   }
+  const projectTitleReadable = await page.evaluate(() => {
+    const titles = Array.from(document.querySelectorAll<HTMLElement>(".p-projects__item .p-projects__meta-title"));
+    const title = titles.find((candidate) => {
+      const rect = candidate.getBoundingClientRect();
+      return rect.width > 0
+        && rect.height > 0
+        && rect.bottom > 0
+        && rect.top < window.innerHeight
+        && rect.right > 0
+        && rect.left < window.innerWidth;
+    });
+    if (!title) {
+      return false;
+    }
+    title.scrollIntoView({ block: "center", inline: "nearest" });
+    const rect = title.getBoundingClientRect();
+    const pointX = rect.left + rect.width / 2;
+    const pointY = rect.top + rect.height / 2;
+    const topElement = document.elementFromPoint(pointX, pointY);
+    return Boolean(topElement && topElement.closest(".p-projects__meta"));
+  });
+  expect(projectTitleReadable).toBeTruthy();
   await page.screenshot({
     path: `artifacts/phase6/product-${path.includes("/ru/") ? "ru" : "ro"}-390.png`,
     fullPage: true,
   });
+}
+
+async function assertMobileDpr2HeroDensity(browser: Browser, path: string): Promise<void> {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    ignoreHTTPSErrors: true,
+  });
+  const page = await context.newPage();
+  await page.goto(new URL(path, BASE_URL).toString(), { waitUntil: "domcontentloaded" });
+  await page.waitForLoadState("networkidle");
+  const hero = page.locator(".p-hero .indart-media__img").first();
+  await expect(hero).toBeVisible();
+  const heroDensity = await hero.evaluate((image) => {
+    const src = (image as HTMLImageElement).currentSrc || "";
+    const parsed =
+      src.match(/\/styles\/[^/]*?_(\d+)_(?:webp|avif)\//i) ??
+      src.match(/_(\d+)_(?:webp|avif)(?:[/?]|$)/i);
+    return {
+      src,
+      declaredWidth: parsed ? Number.parseInt(parsed[1], 10) : 0,
+      naturalWidth: (image as HTMLImageElement).naturalWidth || 0,
+    };
+  });
+  expect(Math.max(heroDensity.declaredWidth, heroDensity.naturalWidth)).toBeGreaterThanOrEqual(780);
+  await context.close();
 }
 
 type SectionImageStats = {
@@ -462,5 +514,9 @@ test.describe("Product page interactions", () => {
     expect(ruStats.swatchesPerCollection).toEqual(roStats.swatchesPerCollection);
     expect(roStats.brokenImages, "RO images with naturalWidth <= 0").toEqual([]);
     expect(ruStats.brokenImages, "RU images with naturalWidth <= 0").toEqual([]);
+  });
+
+  test("Hero density at mobile DPR2", async ({ browser }) => {
+    await assertMobileDpr2HeroDensity(browser, PATHS.ro);
   });
 });
