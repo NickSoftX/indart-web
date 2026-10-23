@@ -24,20 +24,20 @@ elements: |-
   category:
     '#type': checkboxes
     '#title': Категория
+    '#title_display': invisible
     '#options':
-      kitchen: КУХНЯ
-      kids_room: 'МЕБЕЛЬ ДЛЯ ДЕТСКОЙ КОМНАТЫ'
-      office: 'ОФИСНАЯ МЕБЕЛЬ'
-      hallway: ПРИХОЖАЯ
-      wardrobes: ШКАФЫ
-      storage: ХРАНЕНИЕ
-      other: Другое
+      bucatarie: КУХНЯ
+      copii: 'МЕБЕЛЬ ДЛЯ ДЕТСКОЙ КОМНАТЫ'
+      birou: 'ОФИСНАЯ МЕБЕЛЬ'
+      hol: ПРИХОЖАЯ
+      dulapuri: 'ШКАФЫ, ХРАНЕНИЕ'
+      altceva: Другое
     '#wrapper_attributes':
       class:
         - row
   attachment:
     '#type': managed_file
-    '#title': 'Загрузить файл'
+    '#title': 'эскиз или фото'
     '#description': ''
     '#upload_location': 'private://calcul-pret'
     '#file_extensions': 'jpg jpeg png webp pdf dwg dxf skp doc docx'
@@ -51,7 +51,7 @@ elements: |-
         - upload
   message:
     '#type': textarea
-    '#title': Сообщение
+    '#title': 'Краткое описание'
     '#rows': 3
     '#wrapper_attributes':
       class:
@@ -76,7 +76,7 @@ elements: |-
       autocomplete: 'off'
   consent:
     '#type': checkbox
-    '#title': 'Я согласен(на) на обработку персональных данных'
+    '#title': 'Я согласен(на) на обработку персональных данных согласно <a href="/ru/politika-konfidentsialnosti">политике конфиденциальности</a>'
     '#required': true
     '#wrapper_attributes':
       class:

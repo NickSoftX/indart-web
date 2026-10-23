@@ -1,5 +1,6 @@
-<div{{ attributes }}>
-  <section class="c-hero">
+{{ attach_library('indart/custom-furniture-page') }}
+<div{{ attributes.addClass('custom-furniture-page') }}>
+  <section class="c-hero" data-cf-hero>
     {{ indart_cf_hero_image|default('') }}
     {% if indart_cf_hero_title %}
       <h1 class="c-hero__title">{{ indart_cf_hero_title }}</h1>

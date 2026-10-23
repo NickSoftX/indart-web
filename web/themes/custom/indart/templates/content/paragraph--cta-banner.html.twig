@@ -1,12 +1,29 @@
-<div{{ attributes }}>
-  <section class="c-final">
+{{ attach_library('indart/custom-furniture-page') }}
+<div{{ attributes.addClass('custom-furniture-page') }} data-cf-lightbox-scope>
+  <section class="c-final" data-cf-cta-banner>
     {% if indart_cf_cta_banner_title %}
       <h2 class="h-sec h-sec--sentence">{{ indart_cf_cta_banner_title }}</h2>
     {% endif %}
     {% if indart_cf_cta_banner_url %}
-      <a class="btn btn--dark" href="{{ indart_cf_cta_banner_url }}">{{ indart_cf_cta_banner_label }}</a>
+      {% set is_dialog = indart_cf_cta_banner_action == 'dialog' %}
+      <a
+        class="btn btn--dark"
+        href="{{ is_dialog ? '/contacte' : indart_cf_cta_banner_url }}"
+        {{ is_dialog ? 'data-cf-consult-trigger data-cf-consult-context="cta-banner"' : '' }}
+      >{{ indart_cf_cta_banner_label }}</a>
     {% endif %}
   </section>
+
+  {% if indart_cf_consult_form is not empty %}
+    <dialog class="lf-dlg" id="cfConsultDialog" aria-label="{{ 'Solicită o consultanță'|t({}, {'context': 'indart'}) }}">
+      <div class="lf-wrap">
+        <button class="lf__close" type="button" data-cf-consult-close aria-label="{{ 'Close'|t({}, {'context': 'indart'}) }}">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
+        </button>
+        {{ indart_cf_consult_form }}
+      </div>
+    </dialog>
+  {% endif %}
 
   <div class="lb" id="cfLightbox" hidden role="dialog" aria-label="{{ 'Photo gallery'|t({}, {'context': 'indart'}) }}">
     <button class="lb__btn lb__prev" type="button" aria-label="{{ 'Previous image'|t({}, {'context': 'indart'}) }}">

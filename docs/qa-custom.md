@@ -7,6 +7,12 @@
 
 ## Rezumat
 
+- Update 2026-10-23 (fixuri post-ngrok + lead-form/dialog):
+  - `npx playwright test -c tools/wix-capture/playwright.config.ts custom-furniture.spec.ts` -> **2 passed**.
+  - `npm run check:images-dpr` -> **pass=true, failures=0**.
+  - `npm run measure:custom` rerulat; secțiunea `c-calc` rămâne intenționat în afara parității stricte din cauza deviației 15 (lead-form redesign) și deplasează segmentele următoare.
+  - Screenshots regenerate: `artifacts/phase7/screenshots/custom-ro-1440.png`, `artifacts/phase7/screenshots/custom-ro-390.png`, `artifacts/phase7/screenshots/custom-ru-1440.png`, `artifacts/phase7/screenshots/custom-ru-390.png`.
+
 - 1440px: RO în toleranță 21/31, overflow RO=0px, RU=0px, RU-vs-RO outliers=15
 - 1200px: RO în toleranță 23/31, overflow RO=0px, RU=0px, RU-vs-RO outliers=24
 - 875px: RO în toleranță 19/31, overflow RO=0px, RU=0px, RU-vs-RO outliers=29
@@ -183,10 +189,10 @@
 ## Artefacte
 
 - Screenshots:
-  - `artifacts/phase7/screenshots/ro-1440.png`
-  - `artifacts/phase7/screenshots/ro-390.png`
-  - `artifacts/phase7/screenshots/ru-1440.png`
-  - `artifacts/phase7/screenshots/ru-390.png`
+  - `artifacts/phase7/screenshots/custom-ro-1440.png`
+  - `artifacts/phase7/screenshots/custom-ro-390.png`
+  - `artifacts/phase7/screenshots/custom-ru-1440.png`
+  - `artifacts/phase7/screenshots/custom-ru-390.png`
 - Lighthouse accessibility:
   - `artifacts/phase7/lighthouse-custom-ro.json` (score: 95)
   - `artifacts/phase7/lighthouse-custom-ru.json` (score: 95)

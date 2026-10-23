@@ -1,0 +1,27 @@
+uuid: 08502e99-f49c-4fec-868f-52af4eeb65a6
+langcode: ro
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_action
+field_name: field_action
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: link
+      label: Link
+    -
+      value: dialog
+      label: 'Dialog consultanță'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

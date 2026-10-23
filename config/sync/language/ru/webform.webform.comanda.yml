@@ -20,7 +20,7 @@ elements: |-
     '#title': Язык
   consent:
     '#type': checkbox
-    '#title': 'Я согласен(на) на обработку персональных данных'
+    '#title': 'Я согласен(на) на обработку персональных данных согласно <a href="/ru/politika-konfidentsialnosti">политике конфиденциальности</a>'
     '#required': true
   actions:
     '#type': webform_actions
@@ -28,5 +28,8 @@ elements: |-
   page_url:
     '#type': hidden
     '#title': URL
+  source:
+    '#type': hidden
+    '#title': Источник
 settings:
   confirmation_message: '<p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>'

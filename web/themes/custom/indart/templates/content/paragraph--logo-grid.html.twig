@@ -1,5 +1,6 @@
-<div{{ attributes }}>
-  <section class="c-logos" aria-label="{{ 'Parteneri'|t({}, {'context': 'indart'}) }}">
+{{ attach_library('indart/custom-furniture-page') }}
+<div{{ attributes.addClass('custom-furniture-page') }}>
+  <section class="c-logos" data-cf-logo-grid aria-label="{{ 'Parteneri'|t({}, {'context': 'indart'}) }}">
     <ul class="logos">
       {% for item in indart_cf_logo_items|default([]) %}
         <li>

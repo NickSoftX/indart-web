@@ -1,0 +1,21 @@
+uuid: 60b39a14-7d59-4e51-8781-0d2ebc788fc7
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_action
+    - paragraphs.paragraphs_type.cta_button_item
+  module:
+    - options
+id: paragraph.cta_button_item.field_action
+field_name: field_action
+entity_type: paragraph
+bundle: cta_button_item
+label: Action
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

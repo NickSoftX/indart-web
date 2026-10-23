@@ -172,6 +172,12 @@ final class IndartPhase7CustomFurnitureModel {
         'light' => 'light',
       ],
     ], [], 'Button style');
+    $this->ensureField('paragraph', 'cta_button_item', 'field_action', 'list_string', [
+      'allowed_values' => [
+        'link' => 'Link',
+        'dialog' => 'Dialog consultanță',
+      ],
+    ], [], 'Action', 1, FALSE, FALSE);
 
     $this->ensureField('paragraph', 'logo_grid', 'field_items', 'entity_reference_revisions', [
       'target_type' => 'paragraph',
@@ -215,6 +221,12 @@ final class IndartPhase7CustomFurnitureModel {
 
     $this->ensureField('paragraph', 'cta_banner', 'field_title', 'string_long', [], [], 'Heading');
     $this->ensureField('paragraph', 'cta_banner', 'field_link', 'link', [], [], 'Button link');
+    $this->ensureField('paragraph', 'cta_banner', 'field_action', 'list_string', [
+      'allowed_values' => [
+        'link' => 'Link',
+        'dialog' => 'Dialog consultanță',
+      ],
+    ], [], 'Action', 1, FALSE, FALSE);
 
     // Extend existing section_heading.
     $this->ensureField('paragraph', 'section_heading', 'field_intro_variant', 'list_string', [

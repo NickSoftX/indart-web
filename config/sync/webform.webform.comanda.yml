@@ -33,7 +33,7 @@ elements: |-
     '#title': Limba
   consent:
     '#type': checkbox
-    '#title': 'Sunt de acord cu prelucrarea datelor personale'
+    '#title': 'Sunt de acord cu prelucrarea datelor personale conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>'
     '#required': true
   actions:
     '#type': webform_actions
@@ -41,6 +41,9 @@ elements: |-
   page_url:
     '#type': hidden
     '#title': URL
+  source:
+    '#type': hidden
+    '#title': Sursă
 css: ''
 javascript: ''
 settings:

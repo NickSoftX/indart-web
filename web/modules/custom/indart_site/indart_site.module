@@ -385,6 +385,7 @@ function indart_site_webform_submission_presave(WebformSubmissionInterface $webf
     $resolved = indart_site_resolve_variant_payload($variantId, $langcode);
 
     $data['variant_id'] = $variantId > 0 ? (string) $variantId : '';
+    $data['source'] = indart_site_resolve_lead_source((string) ($data['page_url'] ?? ''));
     $data['product'] = $resolved['product'];
     $data['variant_name'] = $resolved['variant_name'];
     $data['erp_item_code'] = $resolved['erp_item_code'];
@@ -400,6 +401,20 @@ function indart_site_webform_submission_presave(WebformSubmissionInterface $webf
 }
 
 /**
+ * Resolve source slug from page URL for lead attribution.
+ */
+function indart_site_resolve_lead_source(string $pageUrl): string {
+  $path = trim((string) parse_url($pageUrl, PHP_URL_PATH), '/');
+  if ($path === '') {
+    return '';
+  }
+  if (str_starts_with($path, 'ru/')) {
+    $path = substr($path, 3);
+  }
+  return trim($path, '/');
+}
+
+/**
  * Sanitize "calcul_pret" submission payload server-side.
  *
  * @param array<string, mixed> $data
@@ -410,13 +425,12 @@ function indart_site_webform_submission_presave(WebformSubmissionInterface $webf
  */
 function indart_site_sanitize_calcul_pret_data(array $data, string $langcode): array {
   $allowedCategories = [
-    'kitchen',
-    'kids_room',
-    'office',
-    'hallway',
-    'wardrobes',
-    'storage',
-    'other',
+    'bucatarie',
+    'copii',
+    'birou',
+    'hol',
+    'dulapuri',
+    'altceva',
   ];
 
   $categoryValues = $data['category'] ?? [];

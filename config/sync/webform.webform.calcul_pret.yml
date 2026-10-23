@@ -37,25 +37,26 @@ elements: |-
   category:
     '#type': checkboxes
     '#title': Categorie
+    '#title_display': invisible
     '#options':
-      kitchen: BUCĂTĂRIE
-      kids_room: 'MOBILIER PENTRU CAMERA COPIILOR'
-      office: 'MOBILIER DE BIROU'
-      hallway: 'HOLUL DE INTRARE'
-      wardrobes: DULAPURI
-      storage: DEPOZITARE
-      other: Altceva
+      bucatarie: BUCĂTĂRIE
+      copii: 'MOBILIER PENTRU CAMERA COPIILOR'
+      birou: 'MOBILIER DE BIROU'
+      hol: 'HOLUL DE INTRARE'
+      dulapuri: 'DULAPURI, DEPOZITARE'
+      altceva: Altceva
     '#wrapper_attributes':
       class:
         - row
   attachment:
     '#type': managed_file
-    '#title': 'Încarcă fișierul'
+    '#title': 'schiță sau fotografie'
     '#description': ''
     '#upload_location': 'private://calcul-pret'
     '#file_extensions': 'jpg jpeg png webp pdf dwg dxf skp doc docx'
     '#max_filesize': '20 MB'
     '#required': false
+    '#upload_button_label': 'Încarcă fișierul'
     '#wrapper_attributes':
       class:
         - row
@@ -64,7 +65,7 @@ elements: |-
         - upload
   message:
     '#type': textarea
-    '#title': Mesaj
+    '#title': 'Scurtă descriere'
     '#rows': 3
     '#wrapper_attributes':
       class:
@@ -89,7 +90,7 @@ elements: |-
       autocomplete: 'off'
   consent:
     '#type': checkbox
-    '#title': 'Sunt de acord cu prelucrarea datelor personale'
+    '#title': 'Sunt de acord cu prelucrarea datelor personale conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>'
     '#required': true
     '#wrapper_attributes':
       class:
