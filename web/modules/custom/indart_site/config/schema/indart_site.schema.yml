@@ -167,3 +167,48 @@ indart_site.settings:
                 type: float
               lng:
                 type: float
+
+webform.handler.indart_softxerp_lead:
+  type: mapping
+  label: 'INDART softxERP lead queue'
+  mapping:
+    lead_type:
+      type: string
+      label: 'Lead type'
+    states:
+      type: sequence
+      label: 'Submission states'
+      sequence:
+        type: string
+        label: 'Submission state'
+    field_map:
+      type: mapping
+      label: 'Field mapping'
+      mapping:
+        name:
+          type: string
+          label: Name
+        phone:
+          type: string
+          label: Phone
+        message:
+          type: string
+          label: Message
+        language:
+          type: string
+          label: Language
+        page_url:
+          type: string
+          label: 'Page URL'
+        source:
+          type: string
+          label: Source
+        variant_id:
+          type: string
+          label: 'Variant ID'
+        category:
+          type: string
+          label: Category
+        attachment:
+          type: string
+          label: Attachment

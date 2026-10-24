@@ -68,13 +68,17 @@ elements: |-
     '#default_value': contacte
   company_website:
     '#type': textfield
-    '#title': Website
+    '#title': ''
     '#title_display': invisible
     '#wrapper_attributes':
       class:
         - visually-hidden
+      aria-hidden: 'true'
+      hidden: hidden
     '#attributes':
       autocomplete: 'off'
+      tabindex: '-1'
+      aria-hidden: 'true'
   consent:
     '#type': checkbox
     '#title': 'Sunt de acord cu prelucrarea datelor personale conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>.'
@@ -270,18 +274,18 @@ access:
     users: {  }
     permissions: {  }
 handlers:
-  email_confirmation:
+  manager_notification:
     id: email
-    handler_id: email_confirmation
-    label: 'Email confirmation'
+    handler_id: manager_notification
+    label: 'Manager notification'
     notes: ''
     status: true
     conditions: {  }
-    weight: 1
+    weight: 10
     settings:
       states:
         - completed
-      to_mail: '[current-user:mail]'
+      to_mail: '[indart:manager_emails]'
       to_options: {  }
       bcc_mail: ''
       bcc_options: {  }
@@ -294,56 +298,44 @@ handlers:
       return_path: ''
       sender_mail: ''
       sender_name: ''
-      subject: '[webform_submission:values:subject:raw]'
-      body: '[webform_submission:values:message:value]'
+      subject: '[INDART] Cerere contact'
+      body: |-
+        Nume: [webform_submission:values:name]
+        Telefon: [webform_submission:values:phone]
+        Pagina: [webform_submission:values:page_url]
+        Mesaj: [webform_submission:values:message]
       excluded_elements: {  }
       ignore_access: false
       exclude_empty: true
       exclude_empty_checkbox: false
       exclude_attachments: false
-      html: true
+      html: false
       attachments: false
       twig: false
       theme_name: ''
       langcode: ''
       parameters: {  }
       debug: false
-  email_notification:
-    id: email
-    handler_id: email_notification
-    label: 'Email notification'
+  softxerp_lead_queue:
+    id: indart_softxerp_lead
+    handler_id: softxerp_lead_queue
+    label: 'INDART softxERP lead queue'
     notes: ''
     status: true
     conditions: {  }
-    weight: 2
+    weight: 20
     settings:
+      lead_type: contact
       states:
         - completed
-      to_mail: _default
-      to_options: {  }
-      bcc_mail: ''
-      bcc_options: {  }
-      cc_mail: ''
-      cc_options: {  }
-      from_mail: '[webform_submission:values:email:raw]'
-      from_options: {  }
-      from_name: '[webform_submission:values:name:raw]'
-      reply_to: ''
-      return_path: ''
-      sender_mail: ''
-      sender_name: ''
-      subject: '[webform_submission:values:subject:raw]'
-      body: '[webform_submission:values:message:value]'
-      excluded_elements: {  }
-      ignore_access: false
-      exclude_empty: true
-      exclude_empty_checkbox: false
-      exclude_attachments: false
-      html: true
-      attachments: false
-      twig: false
-      theme_name: ''
-      langcode: ''
-      parameters: {  }
-      debug: false
+      field_map:
+        name: name
+        phone: phone
+        message: message
+        language: language
+        page_url: page_url
+        source: source
+        variant_id: variant_id
+        category: category
+        attachment: attachment
 variants: {  }

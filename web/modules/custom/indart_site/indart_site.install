@@ -162,3 +162,132 @@ function indart_site_update_9002(): string {
 
   return sprintf('Cleaned deprecated footer classes on %d menu links.', $updated);
 }
+
+/**
+ * Migrate lead webforms to config-driven handlers.
+ */
+function indart_site_update_9003(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('webform')) {
+    return 'Webform module is not enabled.';
+  }
+
+  $definitions = [
+    'comanda' => [
+      'lead_type' => 'order',
+      'subject' => '[INDART] Solicitare produs: [webform_submission:values:product]',
+      'body' => "Produs: [webform_submission:values:product]\nVarianta: [webform_submission:values:variant_name]\nSKU: [webform_submission:values:erp_item_code]\nPret: [webform_submission:values:price]\nTelefon: [webform_submission:values:phone]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]",
+    ],
+    'calcul_pret' => [
+      'lead_type' => 'estimate',
+      'subject' => '[INDART] Cerere calcul preț',
+      'body' => "Nume: [webform_submission:values:name]\nTelefon: [webform_submission:values:phone]\nCategorii: [webform_submission:values:category]\nFișier: [webform_submission:values:attachment_filename]\nLink securizat: [webform_submission:values:attachment_private_link]\nURI intern: [webform_submission:values:attachment_private_uri]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]",
+    ],
+    'contact' => [
+      'lead_type' => 'contact',
+      'subject' => '[INDART] Cerere contact',
+      'body' => "Nume: [webform_submission:values:name]\nTelefon: [webform_submission:values:phone]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]",
+    ],
+  ];
+
+  $updated = [];
+  foreach ($definitions as $webformId => $definition) {
+    $configName = 'webform.webform.' . $webformId;
+    $editable = \Drupal::configFactory()->getEditable($configName);
+    if ($editable->isNew()) {
+      continue;
+    }
+
+    $existingHandlers = (array) ($editable->get('handlers') ?? []);
+    $existingManager = [];
+    if (isset($existingHandlers['manager_notification']) && is_array($existingHandlers['manager_notification'])) {
+      $existingManager = $existingHandlers['manager_notification'];
+    }
+
+    $managerHandler = [
+      'id' => 'email',
+      'handler_id' => 'manager_notification',
+      'label' => 'Manager notification',
+      'notes' => '',
+      'status' => TRUE,
+      'conditions' => [],
+      'weight' => 10,
+      'settings' => [
+        'states' => ['completed'],
+        'to_mail' => '[indart:manager_emails]',
+        'to_options' => [],
+        'bcc_mail' => '',
+        'bcc_options' => [],
+        'cc_mail' => '',
+        'cc_options' => [],
+        'from_mail' => '_default',
+        'from_options' => [],
+        'from_name' => '_default',
+        'reply_to' => '',
+        'return_path' => '',
+        'sender_mail' => '',
+        'sender_name' => '',
+        'subject' => $definition['subject'],
+        'body' => $definition['body'],
+        'excluded_elements' => [],
+        'ignore_access' => FALSE,
+        'exclude_empty' => TRUE,
+        'exclude_empty_checkbox' => FALSE,
+        'exclude_attachments' => FALSE,
+        'html' => FALSE,
+        'attachments' => FALSE,
+        'twig' => FALSE,
+        'theme_name' => '',
+        'langcode' => '',
+        'parameters' => [],
+        'debug' => FALSE,
+      ],
+    ];
+    if ($existingManager !== []) {
+      $managerHandler = array_replace_recursive($managerHandler, $existingManager);
+      $managerHandler['id'] = 'email';
+      $managerHandler['handler_id'] = 'manager_notification';
+      $managerHandler['label'] = 'Manager notification';
+      $managerHandler['status'] = (bool) ($managerHandler['status'] ?? TRUE);
+      $managerHandler['weight'] = 10;
+      $managerHandler['settings']['to_mail'] = '[indart:manager_emails]';
+      $managerHandler['settings']['states'] = ['completed'];
+    }
+
+    $handlers = [
+      'manager_notification' => $managerHandler,
+      'softxerp_lead_queue' => [
+        'id' => 'indart_softxerp_lead',
+        'handler_id' => 'softxerp_lead_queue',
+        'label' => 'INDART softxERP lead queue',
+        'notes' => '',
+        'status' => TRUE,
+        'conditions' => [],
+        'weight' => 20,
+        'settings' => [
+          'lead_type' => $definition['lead_type'],
+          'states' => ['completed'],
+          'field_map' => [
+            'name' => 'name',
+            'phone' => 'phone',
+            'message' => 'message',
+            'language' => 'language',
+            'page_url' => 'page_url',
+            'source' => 'source',
+            'variant_id' => 'variant_id',
+            'category' => 'category',
+            'attachment' => 'attachment',
+          ],
+        ],
+      ],
+    ];
+
+    $editable->set('handlers', $handlers)->save(TRUE);
+    $updated[] = $webformId;
+  }
+
+  if ($updated === []) {
+    return 'No lead webforms required handler migration.';
+  }
+
+  return 'Migrated lead handlers to config-driven setup for: ' . implode(', ', $updated) . '.';
+}

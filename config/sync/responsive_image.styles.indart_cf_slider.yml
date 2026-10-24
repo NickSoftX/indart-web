@@ -1,0 +1,25 @@
+uuid: c6f6966f-f96f-46d1-b654-3d6f3cb2bb64
+langcode: ro
+status: true
+dependencies:
+  config:
+    - image.style.indart_cf_slider_490_webp
+    - image.style.indart_cf_slider_700_webp
+    - image.style.indart_cf_slider_960_webp
+    - image.style.indart_cf_slider_980_webp
+id: indart_cf_slider
+label: 'Custom furniture slider image'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(max-width:750px) 100vw, 490px'
+      sizes_image_styles:
+        - indart_cf_slider_980_webp
+        - indart_cf_slider_960_webp
+        - indart_cf_slider_700_webp
+        - indart_cf_slider_490_webp
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: indart_cf_slider_960_webp

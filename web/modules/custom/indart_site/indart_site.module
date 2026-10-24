@@ -8,13 +8,11 @@ use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Url;
-use Drupal\file\Entity\File;
 use Drupal\image\Entity\ImageStyle;
 use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\Entity\Paragraph;
-use Drupal\webform\Entity\Webform;
-use Drupal\webform\WebformSubmissionInterface;
+use Drupal\Core\Render\BubbleableMetadata;
 
 /**
  * Rebuilds translation TODO rows used by the translation_todo admin view.
@@ -887,332 +885,54 @@ function indart_site_opening_hours_schema(array $rows): array {
 }
 
 /**
- * Implements hook_webform_submission_insert().
+ * Implements hook_token_info().
  */
-function indart_site_webform_submission_insert(WebformSubmissionInterface $webform_submission): void {
-  $webformId = $webform_submission->getWebform()->id();
-  if (!in_array($webformId, ['comanda', 'calcul_pret', 'contact'], TRUE)) {
-    return;
-  }
-
-  $leadType = match ($webformId) {
-    'comanda' => 'order',
-    'calcul_pret' => 'estimate',
-    default => 'contact',
-  };
-  $queue = \Drupal::queue('indart_site_softxerp_lead');
-  $queue->createItem([
-    'sid' => (int) $webform_submission->id(),
-    'webform_id' => $webformId,
-    'lead_type' => $leadType,
-    'data' => $webform_submission->getData(),
-    'created' => \Drupal::time()->getRequestTime(),
-  ]);
-}
-
-/**
- * Implements hook_webform_submission_presave().
- */
-function indart_site_webform_submission_presave(WebformSubmissionInterface $webform_submission): void {
-  $webformId = $webform_submission->getWebform()->id();
-  if (!in_array($webformId, ['comanda', 'calcul_pret', 'contact'], TRUE)) {
-    return;
-  }
-
-  $data = $webform_submission->getData();
-  $langcode = (string) ($data['language'] ?? \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId());
-  if ($webformId === 'comanda') {
-    $variantId = (int) ($data['variant_id'] ?? 0);
-    $resolved = indart_site_resolve_variant_payload($variantId, $langcode);
-
-    $data['variant_id'] = $variantId > 0 ? (string) $variantId : '';
-    $data['source'] = indart_site_resolve_lead_source((string) ($data['page_url'] ?? ''));
-    $data['product'] = $resolved['product'];
-    $data['variant_name'] = $resolved['variant_name'];
-    $data['erp_item_code'] = $resolved['erp_item_code'];
-    // Ignore any client-provided price and always derive it server-side.
-    $data['price'] = $resolved['price'];
-    unset($data['variant']);
-  }
-  elseif ($webformId === 'calcul_pret') {
-    $data = indart_site_sanitize_calcul_pret_data($data, $langcode);
-  }
-  elseif ($webformId === 'contact') {
-    $data = indart_site_sanitize_contact_data($data, $langcode);
-  }
-
-  $webform_submission->setData($data);
-}
-
-/**
- * Resolve source slug from page URL for lead attribution.
- */
-function indart_site_resolve_lead_source(string $pageUrl): string {
-  $path = trim((string) parse_url($pageUrl, PHP_URL_PATH), '/');
-  if ($path === '') {
-    return '';
-  }
-  if (str_starts_with($path, 'ru/')) {
-    $path = substr($path, 3);
-  }
-  return trim($path, '/');
-}
-
-/**
- * Sanitize "calcul_pret" submission payload server-side.
- *
- * @param array<string, mixed> $data
- *   Raw submission data.
- *
- * @return array<string, mixed>
- *   Trusted queue payload.
- */
-function indart_site_sanitize_calcul_pret_data(array $data, string $langcode): array {
-  $allowedCategories = [
-    'bucatarie',
-    'copii',
-    'birou',
-    'hol',
-    'dulapuri',
-    'altceva',
-  ];
-
-  $categoryValues = $data['category'] ?? [];
-  if (!is_array($categoryValues)) {
-    $categoryValues = $categoryValues !== '' ? [(string) $categoryValues] : [];
-  }
-  $categoryValues = array_values(array_filter(array_map(
-    static fn(string $value): string => trim($value),
-    $categoryValues
-  ), static fn(string $value): bool => in_array($value, $allowedCategories, TRUE)));
-
-  $fileId = 0;
-  $fileField = $data['attachment'] ?? NULL;
-  if (is_array($fileField)) {
-    $candidate = reset($fileField);
-    $fileId = (int) $candidate;
-  }
-  else {
-    $fileId = (int) $fileField;
-  }
-
-  $file = $fileId > 0 ? File::load($fileId) : NULL;
-  $privateUri = '';
-  $securedLink = '';
-  if ($file && is_string($file->getFileUri()) && str_starts_with($file->getFileUri(), 'private://')) {
-    $privateUri = $file->getFileUri();
-    $securedLink = Url::fromRoute('system.private_file_download', ['filepath' => substr($privateUri, 10)], ['absolute' => TRUE])->toString();
-  }
-
+function indart_site_token_info(): array {
   return [
-    'name' => trim((string) ($data['name'] ?? '')),
-    'phone' => trim((string) ($data['phone'] ?? '')),
-    'category' => $categoryValues,
-    'message' => trim((string) ($data['message'] ?? '')),
-    'attachment' => $fileId > 0 ? [$fileId] : [],
-    'attachment_filename' => $file ? $file->getFilename() : '',
-    'attachment_private_uri' => $privateUri,
-    'attachment_private_link' => $securedLink,
-    'language' => $langcode,
-    'page_url' => trim((string) ($data['page_url'] ?? '')),
-  ];
-}
-
-/**
- * Sanitize contact form submission payload server-side.
- *
- * @param array<string, mixed> $data
- *   Raw submission data.
- *
- * @return array<string, mixed>
- *   Trusted queue payload.
- */
-function indart_site_sanitize_contact_data(array $data, string $langcode): array {
-  $pageUrl = trim((string) ($data['page_url'] ?? ''));
-  $source = trim((string) ($data['source'] ?? ''));
-  if ($source === '') {
-    $source = indart_site_resolve_lead_source($pageUrl);
-  }
-  if ($source === '') {
-    $source = 'contacte';
-  }
-  return [
-    'name' => trim((string) ($data['name'] ?? '')),
-    'phone' => trim((string) ($data['phone'] ?? '')),
-    'message' => trim((string) ($data['message'] ?? '')),
-    'language' => $langcode,
-    'page_url' => $pageUrl,
-    'source' => $source,
-    'lead_type' => 'contact',
-  ];
-}
-
-/**
- * Resolve trusted variant payload from paragraph/node entities.
- *
- * @return array{product: string, variant_name: string, erp_item_code: string, price: string}
- *   Sanitized payload.
- */
-function indart_site_resolve_variant_payload(int $variantId, string $langcode): array {
-  $empty = [
-    'product' => '',
-    'variant_name' => '',
-    'erp_item_code' => '',
-    'price' => '',
-  ];
-  if ($variantId <= 0) {
-    return $empty;
-  }
-
-  $variant = Paragraph::load($variantId);
-  if (!$variant || $variant->bundle() !== 'product_variant') {
-    return $empty;
-  }
-  if ($variant->hasTranslation($langcode)) {
-    $variant = $variant->getTranslation($langcode);
-  }
-
-  $ids = \Drupal::entityQuery('node')
-    ->accessCheck(FALSE)
-    ->condition('type', 'product')
-    ->condition('field_variants.target_id', $variantId)
-    ->range(0, 1)
-    ->execute();
-  $product = $ids ? Node::load((int) reset($ids)) : NULL;
-  if ($product instanceof NodeInterface && $product->hasTranslation($langcode)) {
-    $product = $product->getTranslation($langcode);
-  }
-
-  $priceRaw = str_replace(',', '.', trim((string) ($variant->get('field_price')->value ?? '')));
-  $price = (float) preg_replace('/[^0-9.\-]/', '', $priceRaw);
-
-  return [
-    'product' => $product instanceof NodeInterface ? (string) $product->label() : '',
-    'variant_name' => trim((string) ($variant->get('field_name')->value ?? '')),
-    'erp_item_code' => trim((string) ($variant->get('field_erp_item_code')->value ?? '')),
-    'price' => $price > 0 ? number_format($price, 2, '.', '') : '',
-  ];
-}
-
-/**
- * Sync manager email handler for the "comanda" webform.
- *
- * @param array<int, string>|null $emails
- *   Optional manager email list. Uses site settings when omitted.
- */
-function indart_site_sync_comanda_email_handler(?array $emails = NULL): void {
-  indart_site_sync_lead_email_handler('comanda', $emails);
-}
-
-/**
- * Sync manager email handler for the "calcul_pret" webform.
- *
- * @param array<int, string>|null $emails
- *   Optional manager email list. Uses site settings when omitted.
- */
-function indart_site_sync_calcul_pret_email_handler(?array $emails = NULL): void {
-  indart_site_sync_lead_email_handler('calcul_pret', $emails);
-}
-
-/**
- * Sync manager email handler for the "contact" webform.
- *
- * @param array<int, string>|null $emails
- *   Optional manager email list. Uses site settings when omitted.
- */
-function indart_site_sync_contact_email_handler(?array $emails = NULL): void {
-  indart_site_sync_lead_email_handler('contact', $emails);
-}
-
-/**
- * Ensure manager-notification handlers for lead webforms are aligned to settings.
- *
- * @param string $webformId
- *   Webform machine name.
- * @param array<int, string>|null $emails
- *   Optional manager email list.
- */
-function indart_site_sync_lead_email_handler(string $webformId, ?array $emails = NULL): void {
-  $webform = Webform::load($webformId);
-  if (!$webform) {
-    return;
-  }
-
-  if ($emails === NULL) {
-    $emails = (array) (\Drupal::config('indart_site.settings')->get('emails') ?? []);
-  }
-  $emails = array_values(array_filter(array_map(static fn(string $mail): string => trim($mail), $emails)));
-  $toMail = implode(',', $emails);
-
-  $handlerId = 'manager_notification';
-  $existing = NULL;
-  foreach ($webform->getHandlers() as $handler) {
-    if ($handler->getHandlerId() === $handlerId) {
-      $existing = $handler;
-      break;
-    }
-  }
-  if ($toMail === '') {
-    if ($existing) {
-      $webform->deleteWebformHandler($existing);
-    }
-    return;
-  }
-
-  $configuration = [
-    'id' => 'email',
-    'handler_id' => $handlerId,
-    'label' => 'Manager notification',
-    'notes' => '',
-    'status' => TRUE,
-    'conditions' => [],
-    'weight' => 10,
-    'settings' => [
-      'states' => ['completed'],
-      'to_mail' => $toMail,
-      'to_options' => [],
-      'bcc_mail' => '',
-      'bcc_options' => [],
-      'cc_mail' => '',
-      'cc_options' => [],
-      'from_mail' => '_default',
-      'from_options' => [],
-      'from_name' => '_default',
-      'reply_to' => '',
-      'return_path' => '',
-      'sender_mail' => '',
-      'sender_name' => '',
-      'subject' => $webformId === 'calcul_pret'
-        ? '[INDART] Cerere calcul preț'
-        : ($webformId === 'contact'
-          ? '[INDART] Contact'
-          : '[INDART] Solicitare produs: [webform_submission:values:product]'),
-      'body' => $webformId === 'calcul_pret'
-        ? "Nume: [webform_submission:values:name]\nTelefon: [webform_submission:values:phone]\nCategorii: [webform_submission:values:category]\nFișier: [webform_submission:values:attachment_filename]\nLink securizat: [webform_submission:values:attachment_private_link]\nURI intern: [webform_submission:values:attachment_private_uri]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]"
-        : ($webformId === 'contact'
-          ? "Nume: [webform_submission:values:name]\nTelefon: [webform_submission:values:phone]\nPagina: [webform_submission:values:page_url]\nSursă: [webform_submission:values:source]\nMesaj: [webform_submission:values:message]"
-          : "Produs: [webform_submission:values:product]\nVarianta: [webform_submission:values:variant_name]\nSKU: [webform_submission:values:erp_item_code]\nPret: [webform_submission:values:price]\nTelefon: [webform_submission:values:phone]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]"),
-      'excluded_elements' => [],
-      'ignore_access' => FALSE,
-      'exclude_empty' => TRUE,
-      'exclude_empty_checkbox' => FALSE,
-      'exclude_attachments' => FALSE,
-      'html' => FALSE,
-      'attachments' => FALSE,
-      'twig' => FALSE,
-      'theme_name' => '',
-      'langcode' => '',
-      'parameters' => [],
-      'debug' => FALSE,
+    'types' => [
+      'indart' => [
+        'name' => t('INDART'),
+        'description' => t('INDART site settings tokens.'),
+      ],
+    ],
+    'tokens' => [
+      'indart' => [
+        'manager_emails' => [
+          'name' => t('Manager emails'),
+          'description' => t('Comma-separated manager email list from INDART settings.'),
+        ],
+      ],
     ],
   ];
+}
 
-  if ($existing) {
-    $existing->setConfiguration($configuration);
-    $webform->updateWebformHandler($existing);
-    return;
+/**
+ * Implements hook_tokens().
+ *
+ * @param array<string, mixed> $data
+ *   Unused token data.
+ * @param array<string, array<int, string>>|null $options
+ *   Token options.
+ */
+function indart_site_tokens(string $type, array $tokens, array $data, array $options = [], ?BubbleableMetadata $bubbleable_metadata = NULL): array {
+  if ($type !== 'indart') {
+    return [];
   }
 
-  $handler = \Drupal::service('plugin.manager.webform.handler')->createInstance('email', $configuration);
-  $webform->addWebformHandler($handler);
+  $replacements = [];
+  foreach ($tokens as $name => $original) {
+    if ($name === 'manager_emails') {
+      $replacements[$original] = indart_site_manager_emails_csv();
+    }
+  }
+  return $replacements;
+}
+
+/**
+ * Build CSV of manager emails from site settings.
+ */
+function indart_site_manager_emails_csv(): string {
+  $emails = (array) (\Drupal::config('indart_site.settings')->get('emails') ?? []);
+  $emails = array_values(array_filter(array_map(static fn(string $mail): string => trim($mail), $emails)));
+  return implode(',', $emails);
 }

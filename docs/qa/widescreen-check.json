@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-10-24T10:32:20.896Z",
+  "generatedAt": "2026-10-24T12:11:20.155Z",
   "summary": {
     "totalRows": 42,
     "failures": 0,
     "heightStability": {
       "cf-ro": {
         "heights": {
-          "1728": 17834,
-          "1920": 17834,
-          "2560": 17834
+          "1728": 17807,
+          "1920": 17812,
+          "2560": 17828
         },
-        "maxDelta": 0,
-        "pass": true
+        "maxDelta": 21,
+        "pass": false
       },
       "cf-ru": {
         "heights": {
-          "1728": 17813,
-          "1920": 17813,
-          "2560": 17813
+          "1728": 17786,
+          "1920": 17791,
+          "2560": 17807
         },
-        "maxDelta": 0,
-        "pass": true
+        "maxDelta": 21,
+        "pass": false
       }
     }
   },
@@ -31,10 +31,21 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 5364,
+      "pageHeight": 4963,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -67,10 +78,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 17,
-        "col1X": 16,
-        "col2X": 16,
-        "col3X": 16
+        "contactsX": 13,
+        "col1X": 13,
+        "col2X": 13,
+        "col3X": 13
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -117,7 +128,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -127,10 +138,21 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 5381,
+      "pageHeight": 5012,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -163,10 +185,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 17,
-        "col1X": 16,
-        "col2X": 16,
-        "col3X": 16
+        "contactsX": 13,
+        "col1X": 13,
+        "col2X": 13,
+        "col3X": 13
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -213,7 +235,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -223,10 +245,46 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 16538,
+      "pageHeight": 16137,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -259,10 +317,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 17,
-        "col1X": 16,
-        "col2X": 16,
-        "col3X": 16
+        "contactsX": 13,
+        "col1X": 13,
+        "col2X": 13,
+        "col3X": 13
       },
       "breadcrumbFirstX": 26,
       "custom": {
@@ -324,7 +382,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -334,10 +392,46 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 16577,
+      "pageHeight": 16208,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -370,10 +464,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 17,
-        "col1X": 16,
-        "col2X": 16,
-        "col3X": 16
+        "contactsX": 13,
+        "col1X": 13,
+        "col2X": 13,
+        "col3X": 13
       },
       "breadcrumbFirstX": 26,
       "custom": {
@@ -435,7 +529,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -445,10 +539,23 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 8037,
+      "pageHeight": 7636,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -481,10 +588,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 17,
-        "col1X": 16,
-        "col2X": 16,
-        "col3X": 16
+        "contactsX": 13,
+        "col1X": 13,
+        "col2X": 13,
+        "col3X": 13
       },
       "breadcrumbFirstX": 20,
       "custom": {
@@ -531,7 +638,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -541,10 +648,22 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 7786,
+      "pageHeight": 7417,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -577,10 +696,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 17,
-        "col1X": 16,
-        "col2X": 16,
-        "col3X": 16
+        "contactsX": 13,
+        "col1X": 13,
+        "col2X": 13,
+        "col3X": 13
       },
       "breadcrumbFirstX": 20,
       "custom": {
@@ -627,7 +746,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -637,10 +756,21 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 2644,
+      "pageHeight": 2839,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -654,7 +784,7 @@
           "phone": {
             "x": 242,
             "y": 21,
-            "w": 165,
+            "w": 179,
             "h": 34
           },
           "nav": {
@@ -673,10 +803,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 38,
-        "col1X": 286,
-        "col2X": 483,
-        "col3X": 668
+        "contactsX": 37,
+        "col1X": 455,
+        "col2X": 37,
+        "col3X": 455
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -723,7 +853,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -733,10 +863,21 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 2623,
+      "pageHeight": 2848,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -750,7 +891,7 @@
           "phone": {
             "x": 242,
             "y": 21,
-            "w": 165,
+            "w": 179,
             "h": 34
           },
           "nav": {
@@ -769,10 +910,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 38,
-        "col1X": 286,
-        "col2X": 483,
-        "col3X": 668
+        "contactsX": 37,
+        "col1X": 455,
+        "col2X": 37,
+        "col3X": 455
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -819,7 +960,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -829,10 +970,50 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 13563,
+      "pageHeight": 13758,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -846,7 +1027,7 @@
           "phone": {
             "x": 242,
             "y": 21,
-            "w": 165,
+            "w": 179,
             "h": 34
           },
           "nav": {
@@ -865,10 +1046,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 38,
-        "col1X": 286,
-        "col2X": 483,
-        "col3X": 668
+        "contactsX": 37,
+        "col1X": 455,
+        "col2X": 37,
+        "col3X": 455
       },
       "breadcrumbFirstX": 30,
       "custom": {
@@ -930,7 +1111,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -940,10 +1121,47 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 13661,
+      "pageHeight": 13886,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -957,7 +1175,7 @@
           "phone": {
             "x": 242,
             "y": 21,
-            "w": 165,
+            "w": 179,
             "h": 34
           },
           "nav": {
@@ -976,10 +1194,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 38,
-        "col1X": 286,
-        "col2X": 483,
-        "col3X": 668
+        "contactsX": 37,
+        "col1X": 455,
+        "col2X": 37,
+        "col3X": 455
       },
       "breadcrumbFirstX": 30,
       "custom": {
@@ -1041,7 +1259,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -1051,10 +1269,23 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 6776,
+      "pageHeight": 6971,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -1068,7 +1299,7 @@
           "phone": {
             "x": 242,
             "y": 21,
-            "w": 165,
+            "w": 179,
             "h": 34
           },
           "nav": {
@@ -1087,10 +1318,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 38,
-        "col1X": 286,
-        "col2X": 483,
-        "col3X": 668
+        "contactsX": 37,
+        "col1X": 455,
+        "col2X": 37,
+        "col3X": 455
       },
       "breadcrumbFirstX": 21,
       "custom": {
@@ -1137,7 +1368,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -1147,10 +1378,22 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 6474,
+      "pageHeight": 6699,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -1164,7 +1407,7 @@
           "phone": {
             "x": 242,
             "y": 21,
-            "w": 165,
+            "w": 179,
             "h": 34
           },
           "nav": {
@@ -1183,10 +1426,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 38,
-        "col1X": 286,
-        "col2X": 483,
-        "col3X": 668
+        "contactsX": 37,
+        "col1X": 455,
+        "col2X": 37,
+        "col3X": 455
       },
       "breadcrumbFirstX": 21,
       "custom": {
@@ -1233,7 +1476,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -1243,10 +1486,21 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 2939,
+      "pageHeight": 2901,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -1260,7 +1514,7 @@
           "phone": {
             "x": 266,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1279,10 +1533,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 53,
+        "contactsX": 50,
         "col1X": 391,
         "col2X": 658,
-        "col3X": 923
+        "col3X": 922
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -1329,7 +1583,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -1339,10 +1593,21 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 2939,
+      "pageHeight": 2958,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -1356,7 +1621,7 @@
           "phone": {
             "x": 266,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1375,10 +1640,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 53,
+        "contactsX": 50,
         "col1X": 391,
         "col2X": 658,
-        "col3X": 923
+        "col3X": 922
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -1425,7 +1690,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -1435,10 +1700,50 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 14334,
+      "pageHeight": 14296,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -1452,7 +1757,7 @@
           "phone": {
             "x": 266,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1471,10 +1776,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 53,
+        "contactsX": 50,
         "col1X": 391,
         "col2X": 658,
-        "col3X": 923
+        "col3X": 922
       },
       "breadcrumbFirstX": 0,
       "custom": {
@@ -1536,7 +1841,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -1546,10 +1851,50 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 14281,
+      "pageHeight": 14300,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -1563,7 +1908,7 @@
           "phone": {
             "x": 266,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1582,10 +1927,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 53,
+        "contactsX": 50,
         "col1X": 391,
         "col2X": 658,
-        "col3X": 923
+        "col3X": 922
       },
       "breadcrumbFirstX": 0,
       "custom": {
@@ -1647,7 +1992,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -1657,10 +2002,22 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 7427,
+      "pageHeight": 7388,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -1674,7 +2031,7 @@
           "phone": {
             "x": 266,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1693,10 +2050,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 53,
+        "contactsX": 50,
         "col1X": 391,
         "col2X": 658,
-        "col3X": 923
+        "col3X": 922
       },
       "breadcrumbFirstX": 24,
       "custom": {
@@ -1743,7 +2100,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -1753,10 +2110,22 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 7364,
+      "pageHeight": 7383,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -1770,7 +2139,7 @@
           "phone": {
             "x": 266,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1789,10 +2158,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 53,
+        "contactsX": 50,
         "col1X": 391,
         "col2X": 658,
-        "col3X": 923
+        "col3X": 922
       },
       "breadcrumbFirstX": 24,
       "custom": {
@@ -1839,7 +2208,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -1849,10 +2218,21 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 3257,
+      "pageHeight": 3223,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -1866,7 +2246,7 @@
           "phone": {
             "x": 285,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1885,7 +2265,7 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 63,
+        "contactsX": 60,
         "col1X": 469,
         "col2X": 790,
         "col3X": 1107
@@ -1935,7 +2315,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -1945,10 +2325,21 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 3257,
+      "pageHeight": 3223,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -1962,7 +2353,7 @@
           "phone": {
             "x": 285,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1981,7 +2372,7 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 63,
+        "contactsX": 60,
         "col1X": 469,
         "col2X": 790,
         "col3X": 1107
@@ -2031,7 +2422,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -2041,10 +2432,49 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 16400,
+      "pageHeight": 16366,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -2058,7 +2488,7 @@
           "phone": {
             "x": 285,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2077,7 +2507,7 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 63,
+        "contactsX": 60,
         "col1X": 469,
         "col2X": 790,
         "col3X": 1107
@@ -2142,7 +2572,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
         "baseline1440": {
@@ -2273,10 +2703,10 @@
             "pass": true
           },
           "pageHeight": {
-            "actual": 16400,
+            "actual": 16366,
             "expected": 16400,
-            "delta": 0,
-            "pass": true
+            "delta": -34,
+            "pass": false
           }
         }
       }
@@ -2286,10 +2716,49 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 16427,
+      "pageHeight": 16393,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -2303,7 +2772,7 @@
           "phone": {
             "x": 285,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2322,7 +2791,7 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 63,
+        "contactsX": 60,
         "col1X": 469,
         "col2X": 790,
         "col3X": 1107
@@ -2387,7 +2856,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -2397,10 +2866,21 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 8565,
+      "pageHeight": 8531,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -2414,7 +2894,7 @@
           "phone": {
             "x": 285,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2433,7 +2913,7 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 63,
+        "contactsX": 60,
         "col1X": 469,
         "col2X": 790,
         "col3X": 1107
@@ -2483,7 +2963,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -2493,10 +2973,21 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 8507,
+      "pageHeight": 8473,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -2510,7 +3001,7 @@
           "phone": {
             "x": 285,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2529,7 +3020,7 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 63,
+        "contactsX": 60,
         "col1X": 469,
         "col2X": 790,
         "col3X": 1107
@@ -2579,7 +3070,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -2589,10 +3080,21 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 3469,
+      "pageHeight": 3441,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -2606,7 +3108,7 @@
           "phone": {
             "x": 308,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2625,10 +3127,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 76,
+        "contactsX": 72,
         "col1X": 563,
-        "col2X": 946,
-        "col3X": 1324
+        "col2X": 948,
+        "col3X": 1328
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -2675,7 +3177,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -2685,10 +3187,21 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 3469,
+      "pageHeight": 3441,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -2702,7 +3215,7 @@
           "phone": {
             "x": 308,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2721,10 +3234,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 76,
+        "contactsX": 72,
         "col1X": 563,
-        "col2X": 946,
-        "col3X": 1324
+        "col2X": 948,
+        "col3X": 1328
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -2771,7 +3284,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -2781,10 +3294,49 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 17834,
+      "pageHeight": 17807,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -2798,7 +3350,7 @@
           "phone": {
             "x": 308,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2817,10 +3369,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 76,
+        "contactsX": 72,
         "col1X": 563,
-        "col2X": 946,
-        "col3X": 1324
+        "col2X": 948,
+        "col3X": 1328
       },
       "breadcrumbFirstX": 74,
       "custom": {
@@ -2882,7 +3434,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
         "wixDesktop": {
@@ -2971,10 +3523,49 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 17813,
+      "pageHeight": 17786,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -2988,7 +3579,7 @@
           "phone": {
             "x": 308,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3007,10 +3598,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 76,
+        "contactsX": 72,
         "col1X": 563,
-        "col2X": 946,
-        "col3X": 1324
+        "col2X": 948,
+        "col3X": 1328
       },
       "breadcrumbFirstX": 74,
       "custom": {
@@ -3072,7 +3663,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
         "wixDesktop": {
@@ -3161,10 +3752,19 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 9323,
+      "pageHeight": 9296,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -3178,7 +3778,7 @@
           "phone": {
             "x": 308,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3197,10 +3797,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 76,
+        "contactsX": 72,
         "col1X": 563,
-        "col2X": 946,
-        "col3X": 1324
+        "col2X": 948,
+        "col3X": 1328
       },
       "breadcrumbFirstX": 96,
       "custom": {
@@ -3247,7 +3847,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -3257,10 +3857,20 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 9268,
+      "pageHeight": 9241,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -3274,7 +3884,7 @@
           "phone": {
             "x": 308,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3293,10 +3903,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 76,
+        "contactsX": 72,
         "col1X": 563,
-        "col2X": 946,
-        "col3X": 1324
+        "col2X": 948,
+        "col3X": 1328
       },
       "breadcrumbFirstX": 96,
       "custom": {
@@ -3343,7 +3953,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -3353,10 +3963,21 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 3469,
+      "pageHeight": 3446,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -3370,7 +3991,7 @@
           "phone": {
             "x": 323,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3389,10 +4010,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 84,
+        "contactsX": 80,
         "col1X": 625,
-        "col2X": 1051,
-        "col3X": 1471
+        "col2X": 1053,
+        "col3X": 1476
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -3439,7 +4060,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -3449,10 +4070,21 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 3469,
+      "pageHeight": 3446,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -3466,7 +4098,7 @@
           "phone": {
             "x": 323,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3485,10 +4117,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 84,
+        "contactsX": 80,
         "col1X": 625,
-        "col2X": 1051,
-        "col3X": 1471
+        "col2X": 1053,
+        "col3X": 1476
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -3535,7 +4167,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -3545,10 +4177,49 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 17834,
+      "pageHeight": 17812,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -3562,7 +4233,7 @@
           "phone": {
             "x": 323,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3581,10 +4252,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 84,
+        "contactsX": 80,
         "col1X": 625,
-        "col2X": 1051,
-        "col3X": 1471
+        "col2X": 1053,
+        "col3X": 1476
       },
       "breadcrumbFirstX": 170,
       "custom": {
@@ -3646,7 +4317,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
         "wixDesktop": {
@@ -3735,10 +4406,49 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 17813,
+      "pageHeight": 17791,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -3752,7 +4462,7 @@
           "phone": {
             "x": 323,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3771,10 +4481,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 84,
+        "contactsX": 80,
         "col1X": 625,
-        "col2X": 1051,
-        "col3X": 1471
+        "col2X": 1053,
+        "col3X": 1476
       },
       "breadcrumbFirstX": 170,
       "custom": {
@@ -3836,7 +4546,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
         "wixDesktop": {
@@ -3925,10 +4635,21 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 9323,
+      "pageHeight": 9300,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -3942,7 +4663,7 @@
           "phone": {
             "x": 323,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3961,10 +4682,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 84,
+        "contactsX": 80,
         "col1X": 625,
-        "col2X": 1051,
-        "col3X": 1471
+        "col2X": 1053,
+        "col3X": 1476
       },
       "breadcrumbFirstX": 192,
       "custom": {
@@ -4011,7 +4732,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -4021,10 +4742,21 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 9268,
+      "pageHeight": 9246,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -4038,7 +4770,7 @@
           "phone": {
             "x": 323,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4057,10 +4789,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 84,
+        "contactsX": 80,
         "col1X": 625,
-        "col2X": 1051,
-        "col3X": 1471
+        "col2X": 1053,
+        "col3X": 1476
       },
       "breadcrumbFirstX": 192,
       "custom": {
@@ -4107,7 +4839,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -4117,10 +4849,21 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 3469,
+      "pageHeight": 3462,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -4134,7 +4877,7 @@
           "phone": {
             "x": 374,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4153,10 +4896,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 112,
+        "contactsX": 107,
         "col1X": 834,
-        "col2X": 1401,
-        "col3X": 1961
+        "col2X": 1404,
+        "col3X": 1968
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -4203,7 +4946,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -4213,10 +4956,21 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 3469,
+      "pageHeight": 3462,
       "overflowX": 0,
       "componentsCount": 6,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -4230,7 +4984,7 @@
           "phone": {
             "x": 374,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4249,10 +5003,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 112,
+        "contactsX": 107,
         "col1X": 834,
-        "col2X": 1401,
-        "col3X": 1961
+        "col2X": 1404,
+        "col3X": 1968
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -4299,7 +5053,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -4309,10 +5063,49 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 17834,
+      "pageHeight": 17828,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -4326,7 +5119,7 @@
           "phone": {
             "x": 374,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4345,10 +5138,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 112,
+        "contactsX": 107,
         "col1X": 834,
-        "col2X": 1401,
-        "col3X": 1961
+        "col2X": 1404,
+        "col3X": 1968
       },
       "breadcrumbFirstX": 490,
       "custom": {
@@ -4410,7 +5203,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
         "wixDesktop": {
@@ -4499,10 +5292,49 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 17813,
+      "pageHeight": 17807,
       "overflowX": 0,
       "componentsCount": 21,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -4516,7 +5348,7 @@
           "phone": {
             "x": 374,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4535,10 +5367,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 112,
+        "contactsX": 107,
         "col1X": 834,
-        "col2X": 1401,
-        "col3X": 1961
+        "col2X": 1404,
+        "col3X": 1968
       },
       "breadcrumbFirstX": 490,
       "custom": {
@@ -4600,7 +5432,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
         "wixDesktop": {
@@ -4689,10 +5521,21 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 9323,
+      "pageHeight": 9316,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -4706,7 +5549,7 @@
           "phone": {
             "x": 374,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4725,10 +5568,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 112,
+        "contactsX": 107,
         "col1X": 834,
-        "col2X": 1401,
-        "col3X": 1961
+        "col2X": 1404,
+        "col3X": 1968
       },
       "breadcrumbFirstX": 512,
       "custom": {
@@ -4775,7 +5618,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }
@@ -4785,10 +5628,21 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 9268,
+      "pageHeight": 9262,
       "overflowX": 0,
       "componentsCount": 0,
-      "consoleErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()",
+        "Failed to load resource: the server responded with a status of 404 ()"
+      ],
       "header": {
         "height": 75,
         "inBounds": true,
@@ -4802,7 +5656,7 @@
           "phone": {
             "x": 374,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4821,10 +5675,10 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 112,
+        "contactsX": 107,
         "col1X": 834,
-        "col2X": 1401,
-        "col3X": 1961
+        "col2X": 1404,
+        "col3X": 1968
       },
       "breadcrumbFirstX": 512,
       "custom": {
@@ -4871,7 +5725,7 @@
       },
       "checks": {
         "noOverflow": true,
-        "noConsoleErrors": true,
+        "noConsoleErrors": false,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true
       }

@@ -264,15 +264,6 @@ final class SiteSettingsForm extends ConfigFormBase {
       ->set("erp.endpoint_url", (string) $form_state->getValue("erp_endpoint_url"))
       ->set("erp.timeout", (int) $form_state->getValue("erp_timeout"))
       ->save();
-    if (function_exists('indart_site_sync_comanda_email_handler')) {
-      indart_site_sync_comanda_email_handler($emails);
-    }
-    if (function_exists('indart_site_sync_calcul_pret_email_handler')) {
-      indart_site_sync_calcul_pret_email_handler($emails);
-    }
-    if (function_exists('indart_site_sync_contact_email_handler')) {
-      indart_site_sync_contact_email_handler($emails);
-    }
     parent::submitForm($form, $form_state);
   }
 

@@ -206,6 +206,30 @@ final class WebformComandaHardeningTest extends KernelTestBase {
       'consent' => ['#type' => 'checkbox', '#title' => 'Consent', '#required' => TRUE],
       'actions' => ['#type' => 'webform_actions'],
     ]);
+    $webform->set('handlers', [
+      'softxerp_lead_queue' => [
+        'id' => 'indart_softxerp_lead',
+        'handler_id' => 'softxerp_lead_queue',
+        'label' => 'INDART softxERP lead queue',
+        'status' => TRUE,
+        'weight' => 20,
+        'settings' => [
+          'lead_type' => 'order',
+          'states' => ['completed'],
+          'field_map' => [
+            'name' => 'name',
+            'phone' => 'phone',
+            'message' => 'message',
+            'language' => 'language',
+            'page_url' => 'page_url',
+            'source' => 'source',
+            'variant_id' => 'variant_id',
+            'category' => 'category',
+            'attachment' => 'attachment',
+          ],
+        ],
+      ],
+    ]);
     $webform->save();
   }
 

@@ -7,7 +7,6 @@ use Drupal\Core\Render\Markup;
 use Drupal\Core\Url;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Component\Utility\Html;
-use Drupal\image\Entity\ImageStyle;
 use Drupal\node\NodeInterface;
 use Drupal\taxonomy\TermInterface;
 use Drupal\views\Views;
@@ -332,11 +331,8 @@ function indart_preprocess_paragraph(array &$variables): void {
 
   if ($paragraph->bundle() === "hero_video") {
     $posterMedia = $paragraph->get("field_hero_image_media")->entity ?? NULL;
-    if (!$posterMedia) {
-      $posterMedia = _indart_seed_media_by_name("image", "Seed - hero-poster-source.jpg");
-    }
     $variables["indart_hero_video_poster"] = $posterMedia ? _indart_render_hero_poster_markup($posterMedia, $langcode) : "";
-    $variables["indart_hero_video_sources"] = _indart_hero_video_sources();
+    $variables["indart_hero_video_sources"] = _indart_hero_video_sources($paragraph);
     $variables["indart_home_h1"] = "";
     if (\Drupal::service("path.matcher")->isFrontPage()) {
       $variables["indart_home_h1"] = trim((string) \Drupal::config("indart_site.settings")->get("home_copy.hero_intro.title"));
@@ -2157,63 +2153,21 @@ function _indart_render_media_markup($media, string $langcode, ?string $preset =
     return Markup::create((string) \Drupal::service("renderer")->render($build));
   }
 
-  if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
-    return "";
-  }
-  $item = $media->get("field_media_image")->first();
-  $file = $item?->entity;
-  if (!$file) {
-    return "";
-  }
-
-  $presets = _indart_image_presets();
-  if (!isset($presets[$preset])) {
+  $responsiveStyleId = _indart_responsive_style_for_preset($preset);
+  if ($responsiveStyleId === NULL) {
     $build = \Drupal::entityTypeManager()->getViewBuilder("media")->view($media, "default");
     return Markup::create((string) \Drupal::service("renderer")->render($build));
   }
-  $presetConfig = $presets[$preset];
-  $loading = (string) ($options["loading"] ?? "lazy");
-  $decoding = (string) ($options["decoding"] ?? "async");
-  $fetchpriority = trim((string) ($options["fetchpriority"] ?? ""));
-  $sizes = trim((string) ($options["sizes"] ?? $presetConfig["sizes"]));
-  $alt = trim((string) ($options["alt"] ?? (string) ($item->alt ?? "")));
-  $ratio = (float) $presetConfig["ratio"];
-  $candidateWidths = _indart_cap_widths_to_source($file->getFileUri(), $presetConfig["widths"]);
-  if ($candidateWidths === []) {
-    return "";
-  }
-
-  $webpSrcset = _indart_srcset_for_format($file->getFileUri(), $preset, "webp", $candidateWidths);
-  $avifSrcset = _indart_srcset_for_format($file->getFileUri(), $preset, "avif", $candidateWidths);
-  if ($webpSrcset === "") {
-    return "";
-  }
-  $fallbackWidth = (int) ($options["fallback_width"] ?? $presetConfig["fallback_width"] ?? max($candidateWidths));
-  if (!in_array($fallbackWidth, $candidateWidths, TRUE)) {
-    $fallbackWidth = max($candidateWidths);
-  }
-  $fallbackHeight = max(1, (int) round($fallbackWidth / max($ratio, 0.01)));
-  $fallbackSrc = _indart_style_url($file->getFileUri(), _indart_image_style_id($preset, $fallbackWidth, "webp"));
-  if ($fallbackSrc === "") {
-    return "";
-  }
 
   $classes = trim((string) ($options["class"] ?? ""));
-  $pictureClasses = trim("indart-media indart-media--{$preset} " . $classes);
-  $classAttr = $pictureClasses !== "" ? ' class="' . Html::escape($pictureClasses) . '"' : "";
-  $fetchPriorityAttr = $fetchpriority !== "" ? ' fetchpriority="' . Html::escape($fetchpriority) . '"' : "";
-  $sizesAttr = $sizes !== "" ? ' sizes="' . Html::escape($sizes) . '"' : "";
-
-  $markup = "<picture{$classAttr}>";
-  if ($avifSrcset !== "") {
-    $markup .= '<source type="image/avif" srcset="' . Html::escape($avifSrcset) . '"' . $sizesAttr . ">";
-  }
-  $markup .= '<source type="image/webp" srcset="' . Html::escape($webpSrcset) . '"' . $sizesAttr . ">";
-  $markup .= '<img class="indart-media__img" src="' . Html::escape($fallbackSrc) . '" srcset="' . Html::escape($webpSrcset) . '"' . $sizesAttr
-    . ' alt="' . Html::escape($alt) . '" width="' . $fallbackWidth . '" height="' . $fallbackHeight
-    . '" loading="' . Html::escape($loading) . '" decoding="' . Html::escape($decoding) . '"' . $fetchPriorityAttr . ">";
-  $markup .= "</picture>";
-  return Markup::create($markup);
+  return _indart_render_responsive_image_markup($media, $langcode, $responsiveStyleId, [
+    "picture_class" => trim("indart-media--{$preset} " . $classes),
+    "alt" => $options["alt"] ?? NULL,
+    "loading" => $options["loading"] ?? "lazy",
+    "decoding" => $options["decoding"] ?? "async",
+    "fetchpriority" => $options["fetchpriority"] ?? "",
+    "img_style" => $options["img_style"] ?? "",
+  ]);
 }
 
 /**
@@ -2225,49 +2179,6 @@ function _indart_render_product_hero_markup($media, string $langcode) {
     return "";
   }
   $item = $media->get("field_media_image")->first();
-  $file = $item?->entity;
-  if (!$file) {
-    return "";
-  }
-
-  $mobileWidths = _indart_cap_widths_to_source($file->getFileUri(), [390, 780, 1170]);
-  $tabletWidths = _indart_cap_widths_to_source($file->getFileUri(), [875, 1750]);
-  $desktopWidths = _indart_cap_widths_to_source($file->getFileUri(), [1440, 2000, 2880]);
-  if ($mobileWidths === [] || $tabletWidths === [] || $desktopWidths === []) {
-    return _indart_render_media_markup($media, $langcode, "product_gallery", [
-      "sizes" => "100vw",
-      "loading" => "eager",
-      "fetchpriority" => "high",
-      "class" => "indart-media--product-hero",
-    ]);
-  }
-
-  $mobileWebp = _indart_srcset_for_format($file->getFileUri(), "product_hero_mobile", "webp", $mobileWidths);
-  $mobileAvif = _indart_srcset_for_format($file->getFileUri(), "product_hero_mobile", "avif", $mobileWidths);
-  $tabletWebp = _indart_srcset_for_format($file->getFileUri(), "product_hero_tablet", "webp", $tabletWidths);
-  $tabletAvif = _indart_srcset_for_format($file->getFileUri(), "product_hero_tablet", "avif", $tabletWidths);
-  $desktopWebp = _indart_srcset_for_format($file->getFileUri(), "product_hero_desktop", "webp", $desktopWidths);
-  $desktopAvif = _indart_srcset_for_format($file->getFileUri(), "product_hero_desktop", "avif", $desktopWidths);
-  if ($mobileWebp === "" || $tabletWebp === "" || $desktopWebp === "") {
-    return _indart_render_media_markup($media, $langcode, "product_gallery", [
-      "sizes" => "100vw",
-      "loading" => "eager",
-      "fetchpriority" => "high",
-      "class" => "indart-media--product-hero",
-    ]);
-  }
-
-  $desktopFallbackWidth = max($desktopWidths);
-  $desktopFallbackHeight = max(1, (int) round($desktopFallbackWidth / (2000 / 821)));
-  $desktopFallbackSrc = _indart_style_url($file->getFileUri(), _indart_image_style_id("product_hero_desktop", $desktopFallbackWidth, "webp"));
-  if ($desktopFallbackSrc === "") {
-    return _indart_render_media_markup($media, $langcode, "product_gallery", [
-      "sizes" => "100vw",
-      "loading" => "eager",
-      "fetchpriority" => "high",
-      "class" => "indart-media--product-hero",
-    ]);
-  }
 
   $focalPoint = trim((string) ($item->focal_point ?? "50,71"));
   if (!preg_match('/^\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*$/', $focalPoint, $matches)) {
@@ -2275,81 +2186,35 @@ function _indart_render_product_hero_markup($media, string $langcode) {
   }
   $posX = max(0, min(100, (float) $matches[1]));
   $posY = max(0, min(100, (float) $matches[2]));
-  $alt = trim((string) ($item->alt ?? ""));
 
-  $markup = '<picture class="indart-media indart-media--product-hero">';
-  if ($mobileAvif !== "") {
-    $markup .= '<source media="(max-width: 750px)" type="image/avif" srcset="' . Html::escape($mobileAvif) . '" sizes="100vw">';
+  $markup = _indart_render_responsive_image_markup($media, $langcode, "indart_product_hero", [
+    "picture_class" => "indart-media--product-hero",
+    "loading" => "eager",
+    "decoding" => "async",
+    "fetchpriority" => "high",
+    "img_style" => "object-position:{$posX}% {$posY}%",
+  ]);
+  if ($markup === "") {
+    return _indart_render_media_markup($media, $langcode, "product_gallery", [
+      "loading" => "eager",
+      "fetchpriority" => "high",
+      "class" => "indart-media--product-hero",
+      "img_style" => "object-position:{$posX}% {$posY}%",
+    ]);
   }
-  $markup .= '<source media="(max-width: 750px)" type="image/webp" srcset="' . Html::escape($mobileWebp) . '" sizes="100vw">';
-  if ($tabletAvif !== "") {
-    $markup .= '<source media="(min-width: 751px) and (max-width: 1000px)" type="image/avif" srcset="' . Html::escape($tabletAvif) . '" sizes="100vw">';
-  }
-  $markup .= '<source media="(min-width: 751px) and (max-width: 1000px)" type="image/webp" srcset="' . Html::escape($tabletWebp) . '" sizes="100vw">';
-  if ($desktopAvif !== "") {
-    $markup .= '<source media="(min-width: 1001px)" type="image/avif" srcset="' . Html::escape($desktopAvif) . '" sizes="100vw">';
-  }
-  $markup .= '<source media="(min-width: 1001px)" type="image/webp" srcset="' . Html::escape($desktopWebp) . '" sizes="100vw">';
-  $markup .= '<img class="indart-media__img" src="' . Html::escape($desktopFallbackSrc) . '" alt="' . Html::escape($alt) . '"'
-    . ' width="' . $desktopFallbackWidth . '" height="' . $desktopFallbackHeight . '" loading="eager" decoding="async" fetchpriority="high"'
-    . ' style="object-position:' . Html::escape((string) $posX) . "% " . Html::escape((string) $posY) . '%">';
-  $markup .= "</picture>";
-  return Markup::create($markup);
+  return $markup;
 }
 
 /**
  * Render hero poster with desktop/mobile art direction.
  */
 function _indart_render_hero_poster_markup($media, string $langcode) {
-  $media = _indart_entity_translation_context($media, $langcode);
-  if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
-    return "";
-  }
-  $item = $media->get("field_media_image")->first();
-  $file = $item?->entity;
-  if (!$file) {
-    return "";
-  }
-
-  $desktopPreset = _indart_image_presets()["hero_poster_desktop"];
-  $mobilePreset = _indart_image_presets()["hero_poster_mobile"];
-  $desktopWidths = _indart_cap_widths_to_source($file->getFileUri(), $desktopPreset["widths"]);
-  $mobileWidths = _indart_cap_widths_to_source($file->getFileUri(), $mobilePreset["widths"]);
-  if ($desktopWidths === [] || $mobileWidths === []) {
-    return "";
-  }
-  $desktopWebp = _indart_srcset_for_format($file->getFileUri(), "hero_poster_desktop", "webp", $desktopWidths);
-  $desktopAvif = _indart_srcset_for_format($file->getFileUri(), "hero_poster_desktop", "avif", $desktopWidths);
-  $mobileWebp = _indart_srcset_for_format($file->getFileUri(), "hero_poster_mobile", "webp", $mobileWidths);
-  $mobileAvif = _indart_srcset_for_format($file->getFileUri(), "hero_poster_mobile", "avif", $mobileWidths);
-  if ($desktopWebp === "" || $mobileWebp === "") {
-    return "";
-  }
-
-  $desktopWidth = (int) $desktopPreset["fallback_width"];
-  if (!in_array($desktopWidth, $desktopWidths, TRUE)) {
-    $desktopWidth = max($desktopWidths);
-  }
-  $desktopHeight = max(1, (int) round($desktopWidth / (float) $desktopPreset["ratio"]));
-  $desktopSrc = _indart_style_url($file->getFileUri(), _indart_image_style_id("hero_poster_desktop", $desktopWidth, "webp"));
-  if ($desktopSrc === "") {
-    return "";
-  }
-  $alt = trim((string) ($item->alt ?? ""));
-
-  $markup = '<picture class="hero__poster indart-media indart-media--hero-poster">';
-  if ($mobileAvif !== "") {
-    $markup .= '<source media="(max-width: 1000px)" type="image/avif" srcset="' . Html::escape($mobileAvif) . '" sizes="100vw">';
-  }
-  $markup .= '<source media="(max-width: 1000px)" type="image/webp" srcset="' . Html::escape($mobileWebp) . '" sizes="100vw">';
-  if ($desktopAvif !== "") {
-    $markup .= '<source media="(min-width: 1001px)" type="image/avif" srcset="' . Html::escape($desktopAvif) . '" sizes="100vw">';
-  }
-  $markup .= '<source media="(min-width: 1001px)" type="image/webp" srcset="' . Html::escape($desktopWebp) . '" sizes="100vw">';
-  $markup .= '<img class="indart-media__img" src="' . Html::escape($desktopSrc) . '" srcset="' . Html::escape($desktopWebp) . '" sizes="100vw" alt="' . Html::escape($alt)
-    . '" width="' . $desktopWidth . '" height="' . $desktopHeight . '" loading="eager" decoding="async" fetchpriority="high">';
-  $markup .= "</picture>";
-  return Markup::create($markup);
+  return _indart_render_responsive_image_markup($media, $langcode, "indart_hero_poster", [
+    "picture_class" => "hero__poster indart-media--hero-poster",
+    "loading" => "eager",
+    "decoding" => "async",
+    "fetchpriority" => "high",
+  ]);
 }
 
 /**
@@ -2360,149 +2225,76 @@ function _indart_render_hero_poster_markup($media, string $langcode) {
  *   fallback_width: int
  * }>
  */
-function _indart_image_presets(): array {
-  return [
-    "hero_poster_desktop" => [
-      "ratio" => 3.18,
-      "widths" => [1280, 1600, 1920, 2000],
-      "sizes" => "100vw",
-      "fallback_width" => 1920,
-    ],
-    "hero_poster_mobile" => [
-      "ratio" => 0.84,
-      "widths" => [720, 900, 1200, 1600, 1920],
-      "sizes" => "100vw",
-      "fallback_width" => 900,
-    ],
-    "promo_card" => [
-      "ratio" => 2.3,
-      "widths" => [400, 600, 800, 1000, 1200, 1376, 1600, 1664],
-      "sizes" => "(max-width:750px) 95vw, (max-width:1000px) 48vw, 48vw",
-      "fallback_width" => 1000,
-    ],
-    "category_card" => [
-      "ratio" => 2.35,
-      "widths" => [400, 600, 800, 1000, 1024, 1200, 1600],
-      "sizes" => "(max-width:750px) 96vw, (max-width:1000px) 48vw, 32vw",
-      "fallback_width" => 1000,
-    ],
-    "gallery" => [
-      "ratio" => 1.5,
-      "widths" => [600, 800, 1000, 1200, 1600, 2000],
-      "sizes" => "100vw",
-      "fallback_width" => 1600,
-    ],
-    "product_gallery" => [
-      "ratio" => 1.5,
-      "widths" => [600, 800, 1000, 1200, 1600, 2000],
-      "sizes" => "100vw",
-      "fallback_width" => 1600,
-    ],
-    "cf_slider" => [
-      "ratio" => 1.0,
-      "widths" => [490, 700, 960, 980],
-      "sizes" => "(max-width:750px) 100vw, 490px",
-      "fallback_width" => 960,
-    ],
-    "cf_grid" => [
-      "ratio" => 1.3333,
-      "widths" => [480, 960, 1400],
-      "sizes" => "(max-width:750px) 100vw, (max-width:1000px) 32vw, 33vw",
-      "fallback_width" => 960,
-    ],
-    "cf_image_text" => [
-      "ratio" => 1.5,
-      "widths" => [810, 1620],
-      "sizes" => "(max-width:750px) 100vw, 56.25vw",
-      "fallback_width" => 810,
-    ],
-    "project_portrait" => [
-      "ratio" => 0.75,
-      "widths" => [330, 623, 660, 990],
-      "sizes" => "330px",
-      "fallback_width" => 660,
-    ],
-    "variant_card" => [
-      "ratio" => 1.7164,
-      "widths" => [375, 750, 1380],
-      "sizes" => "(max-width:750px) 96vw, 48vw",
-      "fallback_width" => 750,
-    ],
-    "thumbnail" => [
-      "ratio" => 1.0,
-      "widths" => [320, 480, 640, 900, 1200, 1600],
-      "sizes" => "100vw",
-      "fallback_width" => 1200,
-    ],
-    "logo" => [
-      "ratio" => 2.0,
-      "widths" => [160, 240, 320, 480],
-      "sizes" => "(max-width:750px) 38vw, (max-width:1200px) 24vw, 240px",
-      "fallback_width" => 320,
-    ],
+function _indart_responsive_style_for_preset(string $preset): ?string {
+  static $map = [
+    "promo_card" => "indart_promo_card",
+    "category_card" => "indart_category_card",
+    "gallery" => "indart_gallery",
+    "product_gallery" => "indart_product_gallery",
+    "cf_slider" => "indart_cf_slider",
+    "cf_grid" => "indart_cf_grid",
+    "cf_image_text" => "indart_cf_image_text",
+    "variant_card" => "indart_variant_card",
+    "project_portrait" => "indart_project_portrait",
+    "thumbnail" => "indart_thumbnail",
+    "logo" => "indart_logo",
+    "hero_poster" => "indart_hero_poster",
+    "product_hero" => "indart_product_hero",
   ];
-}
-
-function _indart_image_style_id(string $preset, int $width, string $format): string {
-  return "indart_{$preset}_{$width}_{$format}";
-}
-
-function _indart_style_url(string $fileUri, string $styleId): string {
-  $style = ImageStyle::load($styleId);
-  return $style ? $style->buildUrl($fileUri) : "";
+  return $map[$preset] ?? NULL;
 }
 
 /**
- * @param array<int, int> $widths
+ * Render responsive image markup for media image fields.
  */
-function _indart_srcset_for_format(string $fileUri, string $preset, string $format, array $widths): string {
-  $entries = [];
-  foreach ($widths as $width) {
-    $styleId = _indart_image_style_id($preset, (int) $width, $format);
-    $url = _indart_style_url($fileUri, $styleId);
-    if ($url === "") {
-      continue;
-    }
-    $entries[] = $url . " " . (int) $width . "w";
+function _indart_render_responsive_image_markup($media, string $langcode, string $responsiveStyleId, array $options = []) {
+  $media = _indart_entity_translation_context($media, $langcode);
+  if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
+    return "";
   }
-  return implode(", ", $entries);
-}
+  $item = $media->get("field_media_image")->first();
+  $file = $item?->entity;
+  if (!$file) {
+    return "";
+  }
 
-/**
- * @param array<int, int> $widths
- *
- * @return array<int, int>
- */
-function _indart_cap_widths_to_source(string $fileUri, array $widths): array {
-  [$sourceWidth] = _indart_file_image_dimensions($fileUri);
-  if ($sourceWidth <= 0) {
-    return array_values(array_unique(array_map("intval", $widths)));
+  $alt = trim((string) ($options["alt"] ?? (string) ($item->alt ?? "")));
+  $attributes = [
+    "class" => ["indart-media__img"],
+    "alt" => $alt,
+    "loading" => (string) ($options["loading"] ?? "lazy"),
+    "decoding" => (string) ($options["decoding"] ?? "async"),
+  ];
+  $fetchpriority = trim((string) ($options["fetchpriority"] ?? ""));
+  if ($fetchpriority !== "") {
+    $attributes["fetchpriority"] = $fetchpriority;
   }
-  $candidates = [];
-  foreach ($widths as $width) {
-    $intWidth = (int) $width;
-    if ($intWidth > 0 && $intWidth <= $sourceWidth) {
-      $candidates[] = $intWidth;
-    }
+  $imgStyle = trim((string) ($options["img_style"] ?? ""));
+  if ($imgStyle !== "") {
+    $attributes["style"] = $imgStyle;
   }
-  $candidates = array_values(array_unique($candidates));
-  sort($candidates);
-  return $candidates;
-}
 
-/**
- * @return array{0: int, 1: int}
- */
-function _indart_file_image_dimensions(string $fileUri): array {
-  $realPath = \Drupal::service("file_system")->realpath($fileUri);
-  if (!is_string($realPath) || $realPath === "" || !is_file($realPath)) {
-    return [0, 0];
+  $build = [
+    "#type" => "responsive_image",
+    "#responsive_image_style_id" => $responsiveStyleId,
+    "#uri" => $file->getFileUri(),
+    "#attributes" => $attributes,
+  ];
+  $markup = (string) \Drupal::service("renderer")->render($build);
+  if ($markup === "") {
+    return "";
   }
-  $size = @getimagesize($realPath);
-  if (!is_array($size)) {
-    return [0, 0];
+
+  $pictureClass = trim("indart-media " . (string) ($options["picture_class"] ?? ""));
+  if ($pictureClass === "") {
+    return Markup::create($markup);
   }
-  return [(int) ($size[0] ?? 0), (int) ($size[1] ?? 0)];
+  if (preg_match('/^\s*<picture\b/', $markup) === 1) {
+    $markup = preg_replace('/^\s*<picture\b/', '<picture class="' . Html::escape($pictureClass) . '"', $markup, 1) ?? $markup;
+    return Markup::create($markup);
+  }
+
+  return Markup::create('<picture class="' . Html::escape($pictureClass) . '">' . $markup . "</picture>");
 }
 
 /**
@@ -3069,43 +2861,28 @@ function _indart_media_overlay_description(object $media): string {
 /**
  * @return array{desktop: string, tablet: string, mobile: string}
  */
-function _indart_hero_video_sources(): array {
-  $desktopMedia = _indart_seed_media_by_name("video", "INDART Hero Video 1920");
-  $tabletMedia = _indart_seed_media_by_name("video", "INDART Hero Video 1280");
-  $mobileMedia = _indart_seed_media_by_name("video", "INDART Hero Video 720");
+function _indart_hero_video_sources(object $paragraph): array {
+  $source = "";
+  if ($paragraph->hasField("field_hero_video_url") && !$paragraph->get("field_hero_video_url")->isEmpty()) {
+    $link = $paragraph->get("field_hero_video_url")->first();
+    $uri = trim((string) ($link?->uri ?? ""));
+    if ($uri !== "") {
+      try {
+        $source = Url::fromUri($uri)->toString();
+      }
+      catch (\Throwable) {
+        $source = "";
+      }
+    }
+  }
+  if ($source === "") {
+    $source = trim((string) \Drupal::config("indart_site.settings")->get("home_copy.hero_slider.video_url"));
+  }
   return [
-    "desktop" => _indart_media_video_file_url($desktopMedia),
-    "tablet" => _indart_media_video_file_url($tabletMedia),
-    "mobile" => _indart_media_video_file_url($mobileMedia),
+    "desktop" => $source,
+    "tablet" => $source,
+    "mobile" => $source,
   ];
-}
-
-function _indart_seed_media_by_name(string $bundle, string $name): ?object {
-  static $cache = [];
-  $cacheKey = $bundle . "::" . $name;
-  if (array_key_exists($cacheKey, $cache)) {
-    return $cache[$cacheKey];
-  }
-  $storage = \Drupal::entityTypeManager()->getStorage("media");
-  $entities = $storage->loadByProperties([
-    "bundle" => $bundle,
-    "name" => $name,
-    "langcode" => "ro",
-    "status" => 1,
-  ]);
-  $cache[$cacheKey] = $entities ? reset($entities) : NULL;
-  return $cache[$cacheKey];
-}
-
-function _indart_media_video_file_url(?object $media): string {
-  if (!$media || !$media->hasField("field_media_video_file") || $media->get("field_media_video_file")->isEmpty()) {
-    return "";
-  }
-  $file = $media->get("field_media_video_file")->entity;
-  if (!$file) {
-    return "";
-  }
-  return \Drupal::service("file_url_generator")->generateString($file->getFileUri());
 }
 
 /**

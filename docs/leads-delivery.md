@@ -3,11 +3,11 @@
 ## Flow
 
 - `webform` submission (`comanda`) is stored in Drupal first.
-- `indart_site_webform_submission_presave()` sanitizes payload server-side:
+- `indart_softxerp_lead` Webform handler sanitizes payload server-side:
   - accepts client-side `variant_id`, `page_url`, `language`
   - resolves trusted `product`, `variant_name`, `erp_item_code`, `price` from `paragraph.product_variant`
   - ignores any client-provided `price` / `erp_item_code` spoofing
-- `indart_site_webform_submission_insert()` enqueues payload to `indart_site_softxerp_lead`.
+- The same handler enqueues payload to `indart_site_softxerp_lead`.
 - Queue worker `SoftxErpLeadQueueWorker` sends the payload to softxERP endpoint.
 
 ## Safety Rules
@@ -19,8 +19,8 @@
 
 ## Email Fallback
 
-- Webform handler `manager_notification` sends manager email notifications to addresses from `indart_site.settings: emails`.
-- The handler is synced by `indart_site_sync_comanda_email_handler()` and refreshed whenever site settings are saved.
+- Webform handler `manager_notification` is config-driven (`webform.webform.comanda.yml`) and sends manager notifications.
+- `to_mail` uses token `[indart:manager_emails]`, resolved from `indart_site.settings: emails`.
 
 ## Retention
 

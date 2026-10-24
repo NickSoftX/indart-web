@@ -76,10 +76,18 @@ $webform->setElements([
   ],
   'company_website' => [
     '#type' => 'textfield',
-    '#title' => 'Website',
+    '#title' => '',
     '#title_display' => 'invisible',
-    '#wrapper_attributes' => ['class' => ['visually-hidden']],
-    '#attributes' => ['autocomplete' => 'off'],
+    '#wrapper_attributes' => [
+      'class' => ['visually-hidden'],
+      'aria-hidden' => 'true',
+      'hidden' => 'hidden',
+    ],
+    '#attributes' => [
+      'autocomplete' => 'off',
+      'tabindex' => '-1',
+      'aria-hidden' => 'true',
+    ],
   ],
   'consent' => [
     '#type' => 'checkbox',
@@ -103,10 +111,5 @@ $settings['purge_days'] = 180;
 $webform->setSettings($settings);
 $webform->set('description', '');
 $webform->save();
-
-if (function_exists('indart_site_sync_calcul_pret_email_handler')) {
-  indart_site_sync_calcul_pret_email_handler();
-  $webform->save();
-}
 
 print "calcul_pret webform configured.\n";
