@@ -1,17 +1,17 @@
-:where(.custom-furniture-page) :where(p, ul, ol, dl, dd, button, h1, h2, h3, h4, h5, h6) {
+:where(.indart-cf-page) :where(p, ul, ol, dl, dd, button, h1, h2, h3, h4, h5, h6) {
   margin: 0;
   padding: 0;
 }
 
-:where(.custom-furniture-page) :where(ul) {
+:where(.indart-cf-page) :where(ul) {
   list-style: none;
 }
 
-:where(.custom-furniture-page) :where(img, video, svg) {
+:where(.indart-cf-page) :where(img, video, svg) {
   display: block;
 }
 
-.custom-furniture-page {
+.indart-cf-page {
   --c-band: #f2f2f2;
   --c-band-2: #f3f3f5;
   --c-text: #6e6e6e;
@@ -19,11 +19,11 @@
   overflow-x: hidden;
 }
 
-.custom-furniture-page main {
+.indart-cf-page main {
   background: var(--c-band);
 }
 
-.custom-furniture-page .h-sec {
+.indart-cf-page .h-sec {
   margin: 0 auto;
   font-size: 3.785vw;
   line-height: 1.3;
@@ -33,15 +33,15 @@
   text-transform: uppercase;
 }
 
-.custom-furniture-page .h-sec--tight {
+.indart-cf-page .h-sec--tight {
   letter-spacing: -.03em;
 }
 
-.custom-furniture-page .h-sec--sentence {
+.indart-cf-page .h-sec--sentence {
   text-transform: none;
 }
 
-.custom-furniture-page .t-lead {
+.indart-cf-page .t-lead {
   width: 75vw;
   margin: 0 auto;
   font-size: 1.262vw;
@@ -50,7 +50,7 @@
   text-align: center;
 }
 
-.custom-furniture-page .btn {
+.indart-cf-page .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -63,32 +63,32 @@
   transition: background-color .4s, color .4s, border-color .4s;
 }
 
-.custom-furniture-page .btn--dark {
+.indart-cf-page .btn--dark {
   background: #000;
   color: #fff;
 }
 
-.custom-furniture-page .btn--dark:hover {
+.indart-cf-page .btn--dark:hover {
   background: #131313;
 }
 
-.custom-furniture-page .btn--light {
+.indart-cf-page .btn--light {
   background: #fff;
   color: #000;
   border: .5px solid #000;
 }
 
-.custom-furniture-page .btn--light:hover {
+.indart-cf-page .btn--light:hover {
   background: #000;
   color: #fff;
 }
 
-.custom-furniture-page .btn:focus-visible {
+.indart-cf-page .btn:focus-visible {
   outline: 2px solid #b0cb1f;
   outline-offset: 3px;
 }
 
-.custom-furniture-page .chev {
+.indart-cf-page .chev {
   flex: none;
   width: 16px;
   height: 16px;
@@ -98,17 +98,17 @@
   transition: transform .25s ease-out;
 }
 
-.custom-furniture-page .chev svg {
+.indart-cf-page .chev svg {
   width: 16px;
   height: 11px;
   fill: currentColor;
 }
 
-.custom-furniture-page [aria-expanded="true"] > .chev {
+.indart-cf-page [aria-expanded="true"] > .chev {
   transform: rotate(180deg);
 }
 
-.custom-furniture-page .c-hero {
+.indart-cf-page .c-hero {
   position: relative;
   height: calc(30.42vw + 107px);
   overflow: hidden;
@@ -117,8 +117,8 @@
   text-align: center;
 }
 
-.custom-furniture-page .c-hero > .indart-media,
-.custom-furniture-page .c-hero > .indart-media .indart-media__img {
+.indart-cf-page .c-hero > .indart-media,
+.indart-cf-page .c-hero > .indart-media .indart-media__img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -127,7 +127,7 @@
   object-position: 50% 50%;
 }
 
-.custom-furniture-page .c-hero__title {
+.indart-cf-page .c-hero__title {
   position: relative;
   padding: 3.33vw 6.25vw 0;
   font-size: 6.309vw;
@@ -136,7 +136,7 @@
   text-transform: uppercase;
 }
 
-.custom-furniture-page .c-hero__sub {
+.indart-cf-page .c-hero__sub {
   position: relative;
   margin-top: .76vw;
   font-size: 3.125vw;
@@ -144,7 +144,7 @@
   letter-spacing: -.04em;
 }
 
-.custom-furniture-page .c-stats {
+.indart-cf-page .c-stats {
   position: absolute;
   left: 0;
   right: 0;
@@ -154,30 +154,30 @@
   gap: 1.94vw;
 }
 
-.custom-furniture-page .c-stats li {
+.indart-cf-page .c-stats li {
   width: 17.6vw;
 }
 
-.custom-furniture-page .c-stats__num {
+.indart-cf-page .c-stats__num {
   display: block;
   font-size: calc(.9vw + 25.2px);
   line-height: .9;
 }
 
-.custom-furniture-page .c-stats__label {
+.indart-cf-page .c-stats__label {
   display: block;
   margin-top: 8px;
   font-size: 16px;
   line-height: 25.6px;
 }
 
-.custom-furniture-page .c-intro {
+.indart-cf-page .c-intro {
   position: relative;
   background: var(--c-band-2);
   padding: calc(3.75vw + 36px) 0 calc(3.33vw - 33px);
 }
 
-.custom-furniture-page .breadcrumb {
+.indart-cf-page .breadcrumb {
   position: absolute;
   left: 0;
   top: calc(8px + 1.25vw);
@@ -193,7 +193,7 @@
   text-align: left;
 }
 
-.custom-furniture-page .breadcrumb li {
+.indart-cf-page .breadcrumb li {
   flex: 0 0 auto;
   width: auto;
   padding: 0 10px;
@@ -201,35 +201,35 @@
   list-style: none;
 }
 
-.custom-furniture-page .breadcrumb li:not(:last-child)::after {
+.indart-cf-page .breadcrumb li:not(:last-child)::after {
   content: "/";
   margin: 0 -4px 0 16px;
   font-size: 16px;
 }
 
-.custom-furniture-page .breadcrumb a:hover {
+.indart-cf-page .breadcrumb a:hover {
   color: #000;
 }
 
-.custom-furniture-page .breadcrumb [aria-current="page"] {
+.indart-cf-page .breadcrumb [aria-current="page"] {
   font-size: 1.0095vw;
 }
 
-.custom-furniture-page .c-intro .h-sec {
+.indart-cf-page .c-intro .h-sec {
   margin-top: calc(2.5vw - 8px);
 }
 
-.custom-furniture-page .c-acc {
+.indart-cf-page .c-acc {
   padding: 3.68vw 12.5vw calc(20.62vw - 152.5px);
 }
 
-.custom-furniture-page .acc {
+.indart-cf-page .acc {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-.custom-furniture-page .acc__btn {
+.indart-cf-page .acc__btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -245,51 +245,51 @@
   cursor: pointer;
 }
 
-.custom-furniture-page .acc__btn:focus-visible {
+.indart-cf-page .acc__btn:focus-visible {
   outline: 2px solid #b0cb1f;
   outline-offset: 2px;
 }
 
-.custom-furniture-page .acc__title {
+.indart-cf-page .acc__title {
   font-size: 3.125vw;
   line-height: .9;
   letter-spacing: -.03em;
   text-transform: uppercase;
 }
 
-.custom-furniture-page .acc__panel {
+.indart-cf-page .acc__panel {
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows .25s ease-out;
 }
 
-.custom-furniture-page .acc__panel > div {
+.indart-cf-page .acc__panel > div {
   overflow: hidden;
 }
 
-.custom-furniture-page .acc__item.is-open .acc__panel {
+.indart-cf-page .acc__item.is-open .acc__panel {
   grid-template-rows: 1fr;
 }
 
-.custom-furniture-page .acc__text {
+.indart-cf-page .acc__text {
   margin-top: 22px;
   font-size: 1.262vw;
   line-height: 1.6;
   color: var(--c-text);
 }
 
-.custom-furniture-page .acc__cta {
+.indart-cf-page .acc__cta {
   width: 17.99vw;
   height: 3.89vw;
   margin: 37px 0 5px;
 }
 
-.custom-furniture-page .slider {
+.indart-cf-page .slider {
   position: relative;
   margin-top: 58px;
 }
 
-.custom-furniture-page .slider__track {
+.indart-cf-page .slider__track {
   display: flex;
   gap: 20px;
   overflow-x: auto;
@@ -298,11 +298,11 @@
   scrollbar-width: none;
 }
 
-.custom-furniture-page .slider__track::-webkit-scrollbar {
+.indart-cf-page .slider__track::-webkit-scrollbar {
   display: none;
 }
 
-.custom-furniture-page .slider__item {
+.indart-cf-page .slider__item {
   position: relative;
   flex: 0 0 490px;
   height: 490px;
@@ -314,14 +314,14 @@
   cursor: zoom-in;
 }
 
-.custom-furniture-page .slider__item img {
+.indart-cf-page .slider__item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 2.2s cubic-bezier(.14, .4, .09, .99);
 }
 
-.custom-furniture-page .slider__item::after {
+.indart-cf-page .slider__item::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -331,7 +331,7 @@
   pointer-events: none;
 }
 
-.custom-furniture-page .slider__btn {
+.indart-cf-page .slider__btn {
   position: absolute;
   top: 50%;
   width: 50px;
@@ -347,57 +347,57 @@
   cursor: pointer;
 }
 
-.custom-furniture-page .slider__btn svg {
+.indart-cf-page .slider__btn svg {
   width: 12px;
   height: 21px;
   fill: currentColor;
 }
 
-.custom-furniture-page .slider__btn--next {
+.indart-cf-page .slider__btn--next {
   right: 23px;
 }
 
-.custom-furniture-page .slider__btn--prev {
+.indart-cf-page .slider__btn--prev {
   left: 23px;
 }
 
-.custom-furniture-page .slider__btn--prev svg {
+.indart-cf-page .slider__btn--prev svg {
   transform: scaleX(-1);
 }
 
-.custom-furniture-page .slider__btn[hidden] {
+.indart-cf-page .slider__btn[hidden] {
   display: none;
 }
 
-.custom-furniture-page .slider__btn:focus-visible {
+.indart-cf-page .slider__btn:focus-visible {
   outline: 2px solid #b0cb1f;
   outline-offset: 2px;
 }
 
-.custom-furniture-page .c-video {
+.indart-cf-page .c-video {
   height: 52.99vw;
   padding-top: 5.42vw;
 }
 
-.custom-furniture-page .c-video__frame {
+.indart-cf-page .c-video__frame {
   width: 75vw;
   height: 42.22vw;
   margin: 0 auto;
   background: #000;
 }
 
-.custom-furniture-page .c-video__frame video {
+.indart-cf-page .c-video__frame video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.custom-furniture-page .c-steps-head {
+.indart-cf-page .c-steps-head {
   padding: max(0px, calc(7.92vw - 93px)) 0 max(0px, calc(7.92vw - 95px));
 }
 
-.custom-furniture-page .c-steps-head p {
+.indart-cf-page .c-steps-head p {
   max-width: 40vw;
   margin: .76vw auto 0;
   font-size: 20px;
@@ -406,63 +406,63 @@
   text-align: center;
 }
 
-.custom-furniture-page .c-steps {
+.indart-cf-page .c-steps {
   min-height: 602px;
   padding-top: 1.6vw;
 }
 
-.custom-furniture-page .c-steps .acc {
+.indart-cf-page .c-steps .acc {
   width: 63vw;
   margin: 0 auto;
 }
 
-.custom-furniture-page .c-steps .acc__title {
+.indart-cf-page .c-steps .acc__title {
   font-size: 32px;
   line-height: 28.8px;
 }
 
-.custom-furniture-page .c-steps .acc__text {
+.indart-cf-page .c-steps .acc__text {
   margin: 30px 0 0;
   padding-bottom: 48px;
   font-size: 1.05vw;
 }
 
-.custom-furniture-page .c-design-head {
+.indart-cf-page .c-design-head {
   padding: 1.04vw 0 3.04vw;
 }
 
-.custom-furniture-page .c-design-head .t-lead {
+.indart-cf-page .c-design-head .t-lead {
   margin-top: .98vw;
 }
 
-.custom-furniture-page .c-design {
+.indart-cf-page .c-design {
   padding-bottom: 4.58vw;
 }
 
-.custom-furniture-page .c-design .indart-media {
+.indart-cf-page .c-design .indart-media {
   display: block;
   width: 56.25vw;
   height: 37.5vw;
   margin-left: 22.15vw;
 }
 
-.custom-furniture-page .c-design .indart-media .indart-media__img {
+.indart-cf-page .c-design .indart-media .indart-media__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.custom-furniture-page .c-design .t-lead:first-of-type {
+.indart-cf-page .c-design .t-lead:first-of-type {
   margin-top: .35vw;
 }
 
-.custom-furniture-page .grid3 {
+.indart-cf-page .grid3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 19.5px 20px;
 }
 
-.custom-furniture-page .grid3__item {
+.indart-cf-page .grid3__item {
   position: relative;
   display: block;
   aspect-ratio: 4 / 3;
@@ -473,19 +473,19 @@
   cursor: zoom-in;
 }
 
-.custom-furniture-page .grid3__item img {
+.indart-cf-page .grid3__item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.custom-furniture-page .grid3__inner {
+.indart-cf-page .grid3__inner {
   position: absolute;
   inset: 0;
   transition: transform .4s;
 }
 
-.custom-furniture-page .grid3__inner::after {
+.indart-cf-page .grid3__inner::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -494,48 +494,48 @@
   transition: opacity .4s;
 }
 
-.custom-furniture-page .grid3__item:focus-visible {
+.indart-cf-page .grid3__item:focus-visible {
   outline: 2px solid #b0cb1f;
   outline-offset: 2px;
 }
 
-.custom-furniture-page .grid3__more {
+.indart-cf-page .grid3__more {
   display: none;
 }
 
-.custom-furniture-page .c-proj-head {
+.indart-cf-page .c-proj-head {
   padding: 4.375vw 0 calc(6.87vw - 3px);
 }
 
-.custom-furniture-page .c-proj-head .t-lead {
+.indart-cf-page .c-proj-head .t-lead {
   margin-top: .985vw;
 }
 
-.custom-furniture-page .c-cta2 {
+.indart-cf-page .c-cta2 {
   display: flex;
   justify-content: center;
   gap: 4.72vw;
   padding: 7.85vw 0 3.61vw;
 }
 
-.custom-furniture-page .c-cta2 .btn {
+.indart-cf-page .c-cta2 .btn {
   width: 18.96vw;
   height: 3.96vw;
 }
 
-.custom-furniture-page .c-mat-head {
+.indart-cf-page .c-mat-head {
   padding: 4.375vw 0 4.65vw;
 }
 
-.custom-furniture-page .c-mat-head .t-lead {
+.indart-cf-page .c-mat-head .t-lead {
   margin-top: .775vw;
 }
 
-.custom-furniture-page .c-logos {
+.indart-cf-page .c-logos {
   padding: 3.125vw 0;
 }
 
-.custom-furniture-page .logos {
+.indart-cf-page .logos {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   width: 75vw;
@@ -544,25 +544,25 @@
   background: var(--c-band);
 }
 
-.custom-furniture-page .logos li {
+.indart-cf-page .logos li {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.custom-furniture-page .logos .indart-media {
+.indart-cf-page .logos .indart-media {
   display: block;
   width: 10.9vw;
   max-height: 3.4vw;
 }
 
-.custom-furniture-page .logos .indart-media__img {
+.indart-cf-page .logos .indart-media__img {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.custom-furniture-page .logo-ph {
+.indart-cf-page .logo-ph {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -574,18 +574,18 @@
   text-transform: uppercase;
 }
 
-.custom-furniture-page .c-brands {
+.indart-cf-page .c-brands {
   padding: 3.125vw 0 max(0px, calc(10vw - 94px));
 }
 
-.custom-furniture-page .brands {
+.indart-cf-page .brands {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   width: 75vw;
   margin: 0 auto;
 }
 
-.custom-furniture-page .brands li {
+.indart-cf-page .brands li {
   overflow-wrap: anywhere;
   display: flex;
   align-items: center;
@@ -596,15 +596,15 @@
   color: #000;
 }
 
-.custom-furniture-page .c-show-head {
+.indart-cf-page .c-show-head {
   padding: 5.2vw 0 calc(22.08vw - 10.97vw - 6.06vw);
 }
 
-.custom-furniture-page .c-show-head .t-lead {
+.indart-cf-page .c-show-head .t-lead {
   margin-top: .85vw;
 }
 
-.custom-furniture-page .c-show {
+.indart-cf-page .c-show {
   display: grid;
   grid-template-columns: repeat(2, 37.22vw);
   gap: 1.25vw;
@@ -612,7 +612,7 @@
   padding: 3.125vw 0 calc(48.6vw - 3.125vw - 42.37vw);
 }
 
-.custom-furniture-page .c-show video {
+.indart-cf-page .c-show video {
   display: block;
   width: 100%;
   aspect-ratio: 536 / 296;
@@ -620,26 +620,26 @@
   background: #000;
 }
 
-.custom-furniture-page .c-calc {
+.indart-cf-page .c-calc {
   padding: 10px 0 60px;
   text-align: center;
 }
 
-.custom-furniture-page .c-calc .h-sec {
+.indart-cf-page .c-calc .h-sec {
   line-height: 1.3;
 }
 
-.custom-furniture-page .c-calc .t-lead {
+.indart-cf-page .c-calc .t-lead {
   width: 71.46vw;
   margin-top: 12px;
 }
 
-.custom-furniture-page .c-calc .lf {
+.indart-cf-page .c-calc .lf {
   width: clamp(340px, 40vw, 600px);
   margin: 32px auto 0;
 }
 
-.custom-furniture-page .lf {
+.indart-cf-page .lf {
   position: relative;
   padding: 40px;
   background: #fff;
@@ -649,18 +649,18 @@
   font-family: "Montserrat", sans-serif;
 }
 
-.custom-furniture-page .lf .form-item {
+.indart-cf-page .lf .form-item {
   margin: 0;
 }
 
-.custom-furniture-page .lf .form-item + .form-item,
-.custom-furniture-page .lf fieldset + .form-item,
-.custom-furniture-page .lf .form-item + fieldset,
-.custom-furniture-page .lf fieldset + fieldset {
+.indart-cf-page .lf .form-item + .form-item,
+.indart-cf-page .lf fieldset + .form-item,
+.indart-cf-page .lf .form-item + fieldset,
+.indart-cf-page .lf fieldset + fieldset {
   margin-top: 22px;
 }
 
-.custom-furniture-page .lf label {
+.indart-cf-page .lf label {
   display: block;
   margin: 0 0 8px;
   font-size: 13px;
@@ -670,7 +670,7 @@
   color: var(--c-text);
 }
 
-.custom-furniture-page .lf .fieldset-legend {
+.indart-cf-page .lf .fieldset-legend {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -682,10 +682,10 @@
   white-space: nowrap;
 }
 
-.custom-furniture-page .lf .lf__input,
-.custom-furniture-page .lf input[type="text"],
-.custom-furniture-page .lf input[type="tel"],
-.custom-furniture-page .lf textarea {
+.indart-cf-page .lf .lf__input,
+.indart-cf-page .lf input[type="text"],
+.indart-cf-page .lf input[type="tel"],
+.indart-cf-page .lf textarea {
   display: block;
   width: 100%;
   height: 52px;
@@ -698,55 +698,55 @@
   transition: border-color .2s, background-color .2s, box-shadow .2s;
 }
 
-.custom-furniture-page .lf textarea {
+.indart-cf-page .lf textarea {
   min-height: 104px;
   height: auto;
   padding: 14px 16px;
   resize: vertical;
 }
 
-.custom-furniture-page .lf input::placeholder,
-.custom-furniture-page .lf textarea::placeholder {
+.indart-cf-page .lf input::placeholder,
+.indart-cf-page .lf textarea::placeholder {
   color: #a8a8a8;
 }
 
-.custom-furniture-page .lf .lf__input:hover,
-.custom-furniture-page .lf input[type="text"]:hover,
-.custom-furniture-page .lf input[type="tel"]:hover,
-.custom-furniture-page .lf textarea:hover {
+.indart-cf-page .lf .lf__input:hover,
+.indart-cf-page .lf input[type="text"]:hover,
+.indart-cf-page .lf input[type="tel"]:hover,
+.indart-cf-page .lf textarea:hover {
   border-color: #c2c2c2;
 }
 
-.custom-furniture-page .lf .lf__input:focus,
-.custom-furniture-page .lf input[type="text"]:focus,
-.custom-furniture-page .lf input[type="tel"]:focus,
-.custom-furniture-page .lf textarea:focus {
+.indart-cf-page .lf .lf__input:focus,
+.indart-cf-page .lf input[type="text"]:focus,
+.indart-cf-page .lf input[type="tel"]:focus,
+.indart-cf-page .lf textarea:focus {
   outline: 0;
   border-color: #131313;
   background: #fff;
   box-shadow: 0 0 0 3px rgba(176, 203, 31, .45);
 }
 
-.custom-furniture-page .lf fieldset {
+.indart-cf-page .lf fieldset {
   margin: 22px 0 0;
   padding: 0;
   border: 0;
   min-width: 0;
 }
 
-.custom-furniture-page .lf .form-checkboxes {
+.indart-cf-page .lf .form-checkboxes {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.custom-furniture-page .lf .form-checkboxes .form-type-checkbox {
+.indart-cf-page .lf .form-checkboxes .form-type-checkbox {
   position: relative;
   display: inline-flex;
   margin: 0;
 }
 
-.custom-furniture-page .lf .form-checkboxes .form-type-checkbox input[type="checkbox"] {
+.indart-cf-page .lf .form-checkboxes .form-type-checkbox input[type="checkbox"] {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -756,7 +756,7 @@
   cursor: pointer;
 }
 
-.custom-furniture-page .lf .form-checkboxes .form-type-checkbox label {
+.indart-cf-page .lf .form-checkboxes .form-type-checkbox label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -775,7 +775,7 @@
   cursor: pointer;
 }
 
-.custom-furniture-page .lf .form-checkboxes .form-type-checkbox label::before {
+.indart-cf-page .lf .form-checkboxes .form-type-checkbox label::before {
   content: "";
   width: 14px;
   height: 14px;
@@ -785,27 +785,27 @@
   background: center / 10px no-repeat;
 }
 
-.custom-furniture-page .lf .form-checkboxes .form-type-checkbox:hover label {
+.indart-cf-page .lf .form-checkboxes .form-type-checkbox:hover label {
   border-color: #131313;
 }
 
-.custom-furniture-page .lf .form-checkboxes .form-type-checkbox input[type="checkbox"]:checked + label {
+.indart-cf-page .lf .form-checkboxes .form-type-checkbox input[type="checkbox"]:checked + label {
   background: #131313;
   border-color: #131313;
   color: #fff;
 }
 
-.custom-furniture-page .lf .form-checkboxes .form-type-checkbox input[type="checkbox"]:checked + label::before {
+.indart-cf-page .lf .form-checkboxes .form-type-checkbox input[type="checkbox"]:checked + label::before {
   background-color: #b0cb1f;
   border-color: #b0cb1f;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23131313' d='M6.3 11.8 2.5 8l1.4-1.4 2.4 2.4 5.8-5.8 1.4 1.4z'/%3E%3C/svg%3E");
 }
 
-.custom-furniture-page .lf .form-checkboxes .form-type-checkbox input[type="checkbox"]:focus-visible + label {
+.indart-cf-page .lf .form-checkboxes .form-type-checkbox input[type="checkbox"]:focus-visible + label {
   box-shadow: 0 0 0 3px rgba(176, 203, 31, .6);
 }
 
-.custom-furniture-page .lf__drop {
+.indart-cf-page .lf__drop {
   position: relative;
   display: flex;
   align-items: center;
@@ -817,14 +817,14 @@
   transition: border-color .2s, background-color .2s;
 }
 
-.custom-furniture-page .lf__drop svg {
+.indart-cf-page .lf__drop svg {
   flex: none;
   width: 28px;
   height: 28px;
   color: #131313;
 }
 
-.custom-furniture-page .lf__drop b {
+.indart-cf-page .lf__drop b {
   display: block;
   font-weight: 400;
   font-size: 15px;
@@ -832,7 +832,7 @@
   color: #131313;
 }
 
-.custom-furniture-page .lf__drop small {
+.indart-cf-page .lf__drop small {
   display: block;
   margin-top: 2px;
   font-size: 12px;
@@ -840,37 +840,37 @@
   color: var(--c-text);
 }
 
-.custom-furniture-page .lf__drop .form-managed-file {
+.indart-cf-page .lf__drop .form-managed-file {
   position: absolute;
   inset: 0;
 }
 
-.custom-furniture-page .lf__drop input[type="file"] {
+.indart-cf-page .lf__drop input[type="file"] {
   position: absolute;
   inset: 0;
   opacity: 0;
   cursor: pointer;
 }
 
-.custom-furniture-page .lf .form-managed-file .button {
+.indart-cf-page .lf .form-managed-file .button {
   display: none !important;
 }
 
-.custom-furniture-page .lf .form-item-attachment .description {
+.indart-cf-page .lf .form-item-attachment .description {
   display: none;
 }
 
-.custom-furniture-page .lf__drop:hover,
-.custom-furniture-page .lf__drop:focus-within {
+.indart-cf-page .lf__drop:hover,
+.indart-cf-page .lf__drop:focus-within {
   border-color: #131313;
   background: #fff;
 }
 
-.custom-furniture-page .lf__drop:focus-within {
+.indart-cf-page .lf__drop:focus-within {
   box-shadow: 0 0 0 3px rgba(176, 203, 31, .45);
 }
 
-.custom-furniture-page .lf__file {
+.indart-cf-page .lf__file {
   display: none;
   align-items: center;
   justify-content: space-between;
@@ -883,17 +883,17 @@
   color: #131313;
 }
 
-.custom-furniture-page .lf__file.is-on {
+.indart-cf-page .lf__file.is-on {
   display: flex;
 }
 
-.custom-furniture-page .lf__file span {
+.indart-cf-page .lf__file span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.custom-furniture-page .lf__file button {
+.indart-cf-page .lf__file button {
   flex: none;
   width: 28px;
   height: 28px;
@@ -906,7 +906,7 @@
   cursor: pointer;
 }
 
-.custom-furniture-page .lf .form-item-consent {
+.indart-cf-page .lf .form-item-consent {
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -914,7 +914,7 @@
   text-align: left;
 }
 
-.custom-furniture-page .lf .form-item-consent input[type="checkbox"] {
+.indart-cf-page .lf .form-item-consent input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
   flex: none;
@@ -927,18 +927,18 @@
   cursor: pointer;
 }
 
-.custom-furniture-page .lf .form-item-consent input[type="checkbox"]:checked {
+.indart-cf-page .lf .form-item-consent input[type="checkbox"]:checked {
   background-color: #131313;
   border-color: #131313;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M6.3 11.8 2.5 8l1.4-1.4 2.4 2.4 5.8-5.8 1.4 1.4z'/%3E%3C/svg%3E");
 }
 
-.custom-furniture-page .lf .form-item-consent input[type="checkbox"]:focus-visible {
+.indart-cf-page .lf .form-item-consent input[type="checkbox"]:focus-visible {
   outline: 2px solid #b0cb1f;
   outline-offset: 2px;
 }
 
-.custom-furniture-page .lf .form-item-consent label {
+.indart-cf-page .lf .form-item-consent label {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
@@ -947,13 +947,13 @@
   color: var(--c-text);
 }
 
-.custom-furniture-page .lf .form-item-consent a {
+.indart-cf-page .lf .form-item-consent a {
   color: #131313;
   text-decoration: underline;
 }
 
-.custom-furniture-page .lf .webform-button--submit,
-.custom-furniture-page .lf .lf__submit {
+.indart-cf-page .lf .webform-button--submit,
+.indart-cf-page .lf .lf__submit {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -971,20 +971,20 @@
   transition: background-color .2s, color .2s;
 }
 
-.custom-furniture-page .lf .webform-button--submit:hover,
-.custom-furniture-page .lf .lf__submit:hover {
+.indart-cf-page .lf .webform-button--submit:hover,
+.indart-cf-page .lf .lf__submit:hover {
   background: #b0cb1f;
   color: #131313;
 }
 
-.custom-furniture-page .lf .webform-button--submit:focus-visible,
-.custom-furniture-page .lf .lf__submit:focus-visible {
+.indart-cf-page .lf .webform-button--submit:focus-visible,
+.indart-cf-page .lf .lf__submit:focus-visible {
   outline: 2px solid #b0cb1f;
   outline-offset: 3px;
 }
 
-.custom-furniture-page .lf .webform-confirmation__message,
-.custom-furniture-page .lf .messages--status {
+.indart-cf-page .lf .webform-confirmation__message,
+.indart-cf-page .lf .messages--status {
   padding: 24px 0 8px;
   text-align: center;
   font-size: 16px;
@@ -992,19 +992,19 @@
   color: #131313;
 }
 
-.custom-furniture-page .lf .form-item--error-message {
+.indart-cf-page .lf .form-item--error-message {
   margin-top: 6px;
   font-size: 13px;
   color: #c0392b;
 }
 
-.custom-furniture-page .lf input[aria-invalid="true"],
-.custom-furniture-page .lf textarea[aria-invalid="true"] {
+.indart-cf-page .lf input[aria-invalid="true"],
+.indart-cf-page .lf textarea[aria-invalid="true"] {
   border-color: #c0392b;
   box-shadow: none;
 }
 
-.custom-furniture-page .lf-dlg {
+.indart-cf-page .lf-dlg {
   width: min(520px, calc(100vw - 32px));
   max-height: calc(100vh - 32px);
   padding: 0;
@@ -1014,11 +1014,11 @@
   overflow: auto;
 }
 
-.custom-furniture-page .lf-dlg::backdrop {
+.indart-cf-page .lf-dlg::backdrop {
   background: rgba(19, 19, 19, .72);
 }
 
-.custom-furniture-page .lf-dlg[open] {
+.indart-cf-page .lf-dlg[open] {
   animation: lfIn .25s ease-out;
 }
 
@@ -1034,11 +1034,11 @@
   }
 }
 
-.custom-furniture-page .lf-wrap {
+.indart-cf-page .lf-wrap {
   position: relative;
 }
 
-.custom-furniture-page .lf__close {
+.indart-cf-page .lf__close {
   position: absolute;
   top: 14px;
   right: 14px;
@@ -1055,25 +1055,25 @@
   z-index: 2;
 }
 
-.custom-furniture-page .lf__close svg {
+.indart-cf-page .lf__close svg {
   width: 14px;
   height: 14px;
   fill: currentColor;
 }
 
-.custom-furniture-page .lf__close:hover {
+.indart-cf-page .lf__close:hover {
   background: #e1e1e1;
 }
 
-.custom-furniture-page .lf .webform-submission-form {
+.indart-cf-page .lf .webform-submission-form {
   margin: 0;
 }
 
-.custom-furniture-page .c-faq-head {
+.indart-cf-page .c-faq-head {
   padding: 2.36vw 0 calc(12.6vw - 8.1vw - 32px);
 }
 
-.custom-furniture-page .c-faq-head p {
+.indart-cf-page .c-faq-head p {
   width: 75vw;
   margin: calc(8.1vw - 2.36vw - 4.92vw) auto 0;
   font-size: 20px;
@@ -1082,23 +1082,23 @@
   text-align: center;
 }
 
-.custom-furniture-page .c-faq {
+.indart-cf-page .c-faq {
   max-width: 1200px;
   margin: 0 auto;
   padding: 57px 32px 157px;
 }
 
-.custom-furniture-page .faq-tabs {
+.indart-cf-page .faq-tabs {
   display: flex;
   overflow-x: auto;
   scrollbar-width: none;
 }
 
-.custom-furniture-page .faq-tabs::-webkit-scrollbar {
+.indart-cf-page .faq-tabs::-webkit-scrollbar {
   display: none;
 }
 
-.custom-furniture-page .faq-tab {
+.indart-cf-page .faq-tab {
   flex: none;
   padding: 14px 34px 11px;
   background: none;
@@ -1110,33 +1110,33 @@
   cursor: pointer;
 }
 
-.custom-furniture-page .faq-tab[aria-selected="true"] {
+.indart-cf-page .faq-tab[aria-selected="true"] {
   color: rgba(110, 110, 110, .93);
   border-bottom-color: rgba(110, 110, 110, .93);
 }
 
-.custom-furniture-page .faq-tab:hover {
+.indart-cf-page .faq-tab:hover {
   color: var(--c-text);
 }
 
-.custom-furniture-page .faq-tab:focus-visible {
+.indart-cf-page .faq-tab:focus-visible {
   outline: 2px solid #b0cb1f;
   outline-offset: -2px;
 }
 
-.custom-furniture-page .faq-panel {
+.indart-cf-page .faq-panel {
   margin-top: 23px;
 }
 
-.custom-furniture-page .faq-panel[hidden] {
+.indart-cf-page .faq-panel[hidden] {
   display: none;
 }
 
-.custom-furniture-page .faq-item {
+.indart-cf-page .faq-item {
   border-bottom: 1px solid var(--c-text);
 }
 
-.custom-furniture-page .faq-q {
+.indart-cf-page .faq-q {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1151,36 +1151,36 @@
   cursor: pointer;
 }
 
-.custom-furniture-page .faq-q .chev {
+.indart-cf-page .faq-q .chev {
   width: 33px;
   height: 33px;
 }
 
-.custom-furniture-page .faq-q .chev svg {
+.indart-cf-page .faq-q .chev svg {
   width: 24px;
   height: 24px;
 }
 
-.custom-furniture-page .faq-q:focus-visible {
+.indart-cf-page .faq-q:focus-visible {
   outline: 2px solid #b0cb1f;
   outline-offset: 2px;
 }
 
-.custom-furniture-page .faq-a {
+.indart-cf-page .faq-a {
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows .25s ease-out;
 }
 
-.custom-furniture-page .faq-a > div {
+.indart-cf-page .faq-a > div {
   overflow: hidden;
 }
 
-.custom-furniture-page .faq-item.is-open .faq-a {
+.indart-cf-page .faq-item.is-open .faq-a {
   grid-template-rows: 1fr;
 }
 
-.custom-furniture-page .faq-a__body {
+.indart-cf-page .faq-a__body {
   margin-top: 2px;
   padding: 0 41px 118px 0;
   font-size: 18px;
@@ -1188,26 +1188,26 @@
   color: var(--c-body);
 }
 
-.custom-furniture-page .faq-item.is-open .faq-q {
+.indart-cf-page .faq-item.is-open .faq-q {
   padding-bottom: 27px;
 }
 
-.custom-furniture-page .c-final {
+.indart-cf-page .c-final {
   padding: 2.64vw 0 8.13vw;
   text-align: center;
 }
 
-.custom-furniture-page .c-final .h-sec {
+.indart-cf-page .c-final .h-sec {
   width: 60.56vw;
 }
 
-.custom-furniture-page .c-final .btn {
+.indart-cf-page .c-final .btn {
   width: 18.75vw;
   height: 3.89vw;
   margin-top: 3.36vw;
 }
 
-.custom-furniture-page .lb {
+.indart-cf-page .lb {
   position: fixed;
   inset: 0;
   z-index: 200;
@@ -1219,21 +1219,21 @@
   transition: opacity .6s;
 }
 
-.custom-furniture-page .lb.is-open {
+.indart-cf-page .lb.is-open {
   display: flex;
 }
 
-.custom-furniture-page .lb.is-visible {
+.indart-cf-page .lb.is-visible {
   opacity: 1;
 }
 
-.custom-furniture-page .lb img {
+.indart-cf-page .lb img {
   max-width: 69vw;
   max-height: 84vh;
   object-fit: contain;
 }
 
-.custom-furniture-page .lb__btn {
+.indart-cf-page .lb__btn {
   position: absolute;
   top: 50%;
   width: 50px;
@@ -1248,25 +1248,25 @@
   justify-content: center;
 }
 
-.custom-furniture-page .lb__btn svg {
+.indart-cf-page .lb__btn svg {
   width: 23px;
   height: 39px;
   fill: currentColor;
 }
 
-.custom-furniture-page .lb__prev {
+.indart-cf-page .lb__prev {
   left: 20px;
 }
 
-.custom-furniture-page .lb__prev svg {
+.indart-cf-page .lb__prev svg {
   transform: scaleX(-1);
 }
 
-.custom-furniture-page .lb__next {
+.indart-cf-page .lb__next {
   right: 20px;
 }
 
-.custom-furniture-page .lb__close {
+.indart-cf-page .lb__close {
   position: absolute;
   top: 30px;
   right: 5px;
@@ -1278,321 +1278,321 @@
   cursor: pointer;
 }
 
-.custom-furniture-page .lb__close svg {
+.indart-cf-page .lb__close svg {
   width: 19px;
   height: 19px;
   fill: currentColor;
 }
 
-.custom-furniture-page .lb button:focus-visible {
+.indart-cf-page .lb button:focus-visible {
   outline: 2px solid #b0cb1f;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .custom-furniture-page .slider__item:hover img {
+  .indart-cf-page .slider__item:hover img {
     transform: scale(1.1);
   }
 
-  .custom-furniture-page .slider__item:hover::after {
+  .indart-cf-page .slider__item:hover::after {
     opacity: 0;
   }
 
-  .custom-furniture-page .grid3__item:hover .grid3__inner {
+  .indart-cf-page .grid3__item:hover .grid3__inner {
     transform: scale(.985);
   }
 
-  .custom-furniture-page .grid3__item:hover .grid3__inner::after {
+  .indart-cf-page .grid3__item:hover .grid3__inner::after {
     opacity: 1;
   }
 }
 
 @media (max-width: 1000px) {
-  .custom-furniture-page .h-sec {
+  .indart-cf-page .h-sec {
     font-size: 5.312vw;
   }
 
-  .custom-furniture-page .t-lead {
+  .indart-cf-page .t-lead {
     width: 79.77vw;
     font-size: 2.125vw;
   }
 
-  .custom-furniture-page .btn {
+  .indart-cf-page .btn {
     font-size: 2.334vw;
   }
 
-  .custom-furniture-page .c-hero {
+  .indart-cf-page .c-hero {
     height: 42.74vw;
   }
 
-  .custom-furniture-page .c-hero__title {
+  .indart-cf-page .c-hero__title {
     padding: 2.51vw 4vw 0;
   }
 
-  .custom-furniture-page .c-hero__sub {
+  .indart-cf-page .c-hero__sub {
     margin-top: 8px;
     font-size: 28px;
     line-height: 36.4px;
   }
 
-  .custom-furniture-page .c-stats {
+  .indart-cf-page .c-stats {
     top: 27.89vw;
     gap: 28px;
   }
 
-  .custom-furniture-page .c-stats li {
+  .indart-cf-page .c-stats li {
     width: 20.11vw;
   }
 
-  .custom-furniture-page .c-stats__num {
+  .indart-cf-page .c-stats__num {
     font-size: 36px;
   }
 
-  .custom-furniture-page .c-intro {
+  .indart-cf-page .c-intro {
     padding: 71px 0 12px;
   }
 
-  .custom-furniture-page .breadcrumb {
+  .indart-cf-page .breadcrumb {
     left: 30px;
     top: 20px;
   }
 
-  .custom-furniture-page .breadcrumb [aria-current="page"] {
+  .indart-cf-page .breadcrumb [aria-current="page"] {
     font-size: 2.125vw;
   }
 
-  .custom-furniture-page .c-intro .t-lead {
+  .indart-cf-page .c-intro .t-lead {
     width: 79.77vw;
   }
 
-  .custom-furniture-page .c-intro .h-sec {
+  .indart-cf-page .c-intro .h-sec {
     margin-top: 29px;
     max-width: 69.7vw;
   }
 
-  .custom-furniture-page .c-acc {
+  .indart-cf-page .c-acc {
     padding: 32px 10.11vw 68px;
   }
 
-  .custom-furniture-page .acc__text {
+  .indart-cf-page .acc__text {
     margin-top: 13px;
     font-size: 2.125vw;
   }
 
-  .custom-furniture-page .slider {
+  .indart-cf-page .slider {
     margin-top: 35px;
   }
 
-  .custom-furniture-page .acc__cta {
+  .indart-cf-page .acc__cta {
     width: 268px;
     height: 48px;
     margin-top: 35px;
     font-size: 16px;
   }
 
-  .custom-furniture-page .c-video {
+  .indart-cf-page .c-video {
     height: auto;
     padding: 99px 0;
   }
 
-  .custom-furniture-page .c-video__frame {
+  .indart-cf-page .c-video__frame {
     width: 79.77vw;
     height: 43.77vw;
   }
 
-  .custom-furniture-page .c-steps-head {
+  .indart-cf-page .c-steps-head {
     padding: 2px 0 0;
   }
 
-  .custom-furniture-page .c-steps-head p {
+  .indart-cf-page .c-steps-head p {
     max-width: 79.77vw;
     margin-top: 7px;
     font-size: 16px;
     line-height: 25.6px;
   }
 
-  .custom-furniture-page .c-steps {
+  .indart-cf-page .c-steps {
     min-height: 784px;
     padding-top: 34px;
   }
 
-  .custom-furniture-page .c-steps .acc {
+  .indart-cf-page .c-steps .acc {
     width: 79.77vw;
   }
 
-  .custom-furniture-page .c-steps .acc__text {
+  .indart-cf-page .c-steps .acc__text {
     font-size: 2.125vw;
   }
 
-  .custom-furniture-page .c-design-head {
+  .indart-cf-page .c-design-head {
     padding: 66px 0;
   }
 
-  .custom-furniture-page .c-design-head .t-lead {
+  .indart-cf-page .c-design-head .t-lead {
     margin-top: 8px;
   }
 
-  .custom-furniture-page .c-design {
+  .indart-cf-page .c-design {
     padding-bottom: 107px;
   }
 
-  .custom-furniture-page .c-design .indart-media {
+  .indart-cf-page .c-design .indart-media {
     width: 79.77vw;
     height: 49.94vw;
     margin-left: 10.06vw;
   }
 
-  .custom-furniture-page .c-design .t-lead:first-of-type {
+  .indart-cf-page .c-design .t-lead:first-of-type {
     margin-top: 4px;
   }
 
-  .custom-furniture-page .grid3 {
+  .indart-cf-page .grid3 {
     padding: 0 1.49vw;
     row-gap: 19.75px;
   }
 
-  .custom-furniture-page .grid3__item {
+  .indart-cf-page .grid3__item {
     aspect-ratio: 270 / 202;
   }
 
-  .custom-furniture-page .c-proj-head {
+  .indart-cf-page .c-proj-head {
     padding: 125px 0;
   }
 
-  .custom-furniture-page .c-proj-head .t-lead {
+  .indart-cf-page .c-proj-head .t-lead {
     margin-top: 9px;
   }
 
-  .custom-furniture-page .c-cta2 {
+  .indart-cf-page .c-cta2 {
     gap: 46px;
     padding: 68px 0 42px;
   }
 
-  .custom-furniture-page .c-cta2 .btn {
+  .indart-cf-page .c-cta2 .btn {
     width: 38.63vw;
     height: 7.31vw;
   }
 
-  .custom-furniture-page .c-mat-head .h-sec,
-  .custom-furniture-page .c-show-head .h-sec,
-  .custom-furniture-page .c-calc .h-sec,
-  .custom-furniture-page .c-faq-head .h-sec,
-  .custom-furniture-page .c-final .h-sec {
+  .indart-cf-page .c-mat-head .h-sec,
+  .indart-cf-page .c-show-head .h-sec,
+  .indart-cf-page .c-calc .h-sec,
+  .indart-cf-page .c-faq-head .h-sec,
+  .indart-cf-page .c-final .h-sec {
     font-size: 40px;
     line-height: 52px;
   }
 
-  .custom-furniture-page .c-mat-head {
+  .indart-cf-page .c-mat-head {
     padding: 39px 0 136px;
   }
 
-  .custom-furniture-page .c-mat-head .t-lead {
+  .indart-cf-page .c-mat-head .t-lead {
     margin-top: 6px;
     font-size: 16px;
     line-height: 25.6px;
   }
 
-  .custom-furniture-page .c-logos {
+  .indart-cf-page .c-logos {
     padding: 46px 0 45px;
   }
 
-  .custom-furniture-page .logos {
+  .indart-cf-page .logos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 79.77vw;
     height: auto;
     padding: 0;
   }
 
-  .custom-furniture-page .logos li {
+  .indart-cf-page .logos li {
     height: 94px;
   }
 
-  .custom-furniture-page .logos .indart-media,
-  .custom-furniture-page .logo-ph {
+  .indart-cf-page .logos .indart-media,
+  .indart-cf-page .logo-ph {
     width: 150px;
     max-height: 60px;
     height: 60px;
     font-size: 20px;
   }
 
-  .custom-furniture-page .c-brands {
+  .indart-cf-page .c-brands {
     padding: 46px 0 45px;
   }
 
-  .custom-furniture-page .brands {
+  .indart-cf-page .brands {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 79.77vw;
     padding: 0;
   }
 
-  .custom-furniture-page .brands li {
+  .indart-cf-page .brands li {
     display: block;
     min-height: 94px;
     padding: 15px 0 0 calc((39.89vw - 243px) / 2);
   }
 
-  .custom-furniture-page .c-show-head {
+  .indart-cf-page .c-show-head {
     padding: 25px 0 23px;
   }
 
-  .custom-furniture-page .c-show-head .t-lead {
+  .indart-cf-page .c-show-head .t-lead {
     margin-top: 7px;
   }
 
-  .custom-furniture-page .c-show {
+  .indart-cf-page .c-show {
     grid-template-columns: 339px 347px;
     gap: 12px 11px;
     padding: 59px 0;
   }
 
-  .custom-furniture-page .c-show video {
+  .indart-cf-page .c-show video {
     aspect-ratio: auto;
     height: 180px;
   }
 
-  .custom-furniture-page .c-calc {
+  .indart-cf-page .c-calc {
     padding: 14px 0 120px;
   }
 
-  .custom-furniture-page .c-calc .t-lead {
+  .indart-cf-page .c-calc .t-lead {
     width: 79.77vw;
     margin-top: 6px;
   }
 
-  .custom-furniture-page .c-calc .lf {
+  .indart-cf-page .c-calc .lf {
     width: min(600px, calc(100% - 64px));
     margin-top: 28px;
   }
 
-  .custom-furniture-page .c-faq-head {
+  .indart-cf-page .c-faq-head {
     padding: 42px 0 41px;
   }
 
-  .custom-furniture-page .c-faq-head p {
+  .indart-cf-page .c-faq-head p {
     width: 79.77vw;
     margin-top: 7px;
   }
 
-  .custom-furniture-page .c-faq .faq-tabs {
+  .indart-cf-page .c-faq .faq-tabs {
     margin-left: -10px;
   }
 
-  .custom-furniture-page .faq-a__body {
+  .indart-cf-page .faq-a__body {
     padding-right: 0;
   }
 
-  .custom-furniture-page .c-faq {
+  .indart-cf-page .c-faq {
     padding-bottom: 102px;
   }
 
-  .custom-furniture-page .c-final {
+  .indart-cf-page .c-final {
     padding: 24px 0 22px;
   }
 
-  .custom-furniture-page .c-final .h-sec {
+  .indart-cf-page .c-final .h-sec {
     width: 73.14vw;
   }
 
-  .custom-furniture-page .c-final .btn {
+  .indart-cf-page .c-final .btn {
     width: 214px;
     height: 46px;
     margin-top: 23px;
@@ -1600,37 +1600,37 @@
 }
 
 @media (max-width: 750px) {
-  .custom-furniture-page .h-sec {
+  .indart-cf-page .h-sec {
     font-size: 41.6px;
     line-height: 54.08px;
   }
 
-  .custom-furniture-page .t-lead {
+  .indart-cf-page .t-lead {
     width: auto;
     margin: 0 13px;
     font-size: 16.64px;
     line-height: 26.62px;
   }
 
-  .custom-furniture-page .btn {
+  .indart-cf-page .btn {
     font-size: 16px;
   }
 
-  .custom-furniture-page .c-hero {
+  .indart-cf-page .c-hero {
     height: 127.44vw;
   }
 
-  .custom-furniture-page .c-hero__title {
+  .indart-cf-page .c-hero__title {
     padding: 13px 13px 0;
     font-size: 52px;
   }
 
-  .custom-furniture-page .c-hero__sub {
+  .indart-cf-page .c-hero__sub {
     margin-top: 8px;
     padding: 0 13px;
   }
 
-  .custom-furniture-page .c-stats {
+  .indart-cf-page .c-stats {
     top: 108.46vw;
     left: 7px;
     right: 7px;
@@ -1638,157 +1638,157 @@
     justify-content: space-between;
   }
 
-  .custom-furniture-page .c-stats li {
+  .indart-cf-page .c-stats li {
     width: auto;
     flex: 1;
   }
 
-  .custom-furniture-page .c-stats__num {
+  .indart-cf-page .c-stats__num {
     font-size: 22.88px;
   }
 
-  .custom-furniture-page .c-stats__label {
+  .indart-cf-page .c-stats__label {
     margin-top: 10px;
     font-size: 13px;
     line-height: normal;
   }
 
-  .custom-furniture-page .c-intro {
+  .indart-cf-page .c-intro {
     padding: 67px 0 62px;
   }
 
-  .custom-furniture-page .breadcrumb {
+  .indart-cf-page .breadcrumb {
     left: 26px;
     top: 13px;
   }
 
-  .custom-furniture-page .breadcrumb [aria-current="page"] {
+  .indart-cf-page .breadcrumb [aria-current="page"] {
     font-size: 16.64px;
   }
 
-  .custom-furniture-page .c-intro .t-lead {
+  .indart-cf-page .c-intro .t-lead {
     margin: 0 25.5px;
   }
 
-  .custom-furniture-page .c-intro .h-sec {
+  .indart-cf-page .c-intro .h-sec {
     margin-top: 22px;
     max-width: none;
   }
 
-  .custom-furniture-page .c-acc {
+  .indart-cf-page .c-acc {
     padding: 14px 13px 100px;
   }
 
-  .custom-furniture-page .acc__title {
+  .indart-cf-page .acc__title {
     font-size: 25px;
     line-height: 25px;
   }
 
-  .custom-furniture-page .acc__text {
+  .indart-cf-page .acc__text {
     margin-top: 20px;
     font-size: 16.64px;
   }
 
-  .custom-furniture-page .slider {
+  .indart-cf-page .slider {
     margin-top: 20px;
   }
 
-  .custom-furniture-page .slider__item {
+  .indart-cf-page .slider__item {
     flex-basis: 100%;
     height: auto;
     aspect-ratio: 1;
   }
 
-  .custom-furniture-page .slider__btn {
+  .indart-cf-page .slider__btn {
     width: 40px;
     height: 40px;
     margin-top: -20px;
   }
 
-  .custom-furniture-page .acc__cta {
+  .indart-cf-page .acc__cta {
     display: flex;
     width: 216px;
     height: 48px;
     margin: 36px auto 5px;
   }
 
-  .custom-furniture-page .c-video {
+  .indart-cf-page .c-video {
     padding: 11px 13px 60px;
   }
 
-  .custom-furniture-page .c-video__frame {
+  .indart-cf-page .c-video__frame {
     width: 100%;
     height: 54.6vw;
   }
 
-  .custom-furniture-page .c-steps-head {
+  .indart-cf-page .c-steps-head {
     padding: 2px 13px 1px;
   }
 
-  .custom-furniture-page .c-steps-head p {
+  .indart-cf-page .c-steps-head p {
     max-width: none;
     margin-top: 2px;
   }
 
-  .custom-furniture-page .c-steps {
+  .indart-cf-page .c-steps {
     min-height: 0;
     padding: 20px 13px 75px;
   }
 
-  .custom-furniture-page .c-steps .acc {
+  .indart-cf-page .c-steps .acc {
     width: auto;
   }
 
-  .custom-furniture-page .c-steps .acc__title {
+  .indart-cf-page .c-steps .acc__title {
     font-size: 25px;
     line-height: 25px;
   }
 
-  .custom-furniture-page .c-steps .acc__text {
+  .indart-cf-page .c-steps .acc__text {
     font-size: 15px;
   }
 
-  .custom-furniture-page .c-design-head {
+  .indart-cf-page .c-design-head {
     padding: 26px 13px;
   }
 
-  .custom-furniture-page .c-design-head .t-lead {
+  .indart-cf-page .c-design-head .t-lead {
     margin: 16px 0 0;
   }
 
-  .custom-furniture-page .c-design {
+  .indart-cf-page .c-design {
     padding: 0;
   }
 
-  .custom-furniture-page .c-design .indart-media {
+  .indart-cf-page .c-design .indart-media {
     width: calc(100% - 26px);
     height: 50vw;
     margin: 0 13px;
   }
 
-  .custom-furniture-page .c-design .t-lead:first-of-type {
+  .indart-cf-page .c-design .t-lead:first-of-type {
     margin-top: 38px;
   }
 
-  .custom-furniture-page .grid3 {
+  .indart-cf-page .grid3 {
     grid-template-columns: 1fr;
     padding: 0 13px;
     row-gap: 19.5px;
   }
 
-  .custom-furniture-page .grid3__item {
+  .indart-cf-page .grid3__item {
     aspect-ratio: 4 / 3;
   }
 
-  .custom-furniture-page .grid3--more .grid3__item:nth-child(n+10) {
+  .indart-cf-page .grid3--more .grid3__item:nth-child(n+10) {
     display: none;
   }
 
-  .custom-furniture-page .grid3--more.is-expanded .grid3__item {
+  .indart-cf-page .grid3--more.is-expanded .grid3__item {
     display: block;
   }
 
-  .custom-furniture-page .grid3__more {
+  .indart-cf-page .grid3__more {
     display: flex;
     width: 100%;
     max-width: 330px;
@@ -1796,190 +1796,190 @@
     margin: 20px auto 0;
   }
 
-  .custom-furniture-page .grid3--more.is-expanded + .grid3__more {
+  .indart-cf-page .grid3--more.is-expanded + .grid3__more {
     display: none;
   }
 
-  .custom-furniture-page .c-proj-head {
+  .indart-cf-page .c-proj-head {
     padding: 26px 0 35px;
   }
 
-  .custom-furniture-page .c-proj-head .t-lead {
+  .indart-cf-page .c-proj-head .t-lead {
     margin-top: 16px;
   }
 
-  .custom-furniture-page .c-cta2 {
+  .indart-cf-page .c-cta2 {
     flex-direction: column;
     align-items: center;
     gap: 12px;
     padding: 30px 13px;
   }
 
-  .custom-furniture-page .c-cta2 .btn {
+  .indart-cf-page .c-cta2 .btn {
     width: 100%;
     max-width: 330px;
     height: 50px;
   }
 
-  .custom-furniture-page .c-mat-head .h-sec,
-  .custom-furniture-page .c-show-head .h-sec,
-  .custom-furniture-page .c-calc .h-sec,
-  .custom-furniture-page .c-faq-head .h-sec,
-  .custom-furniture-page .c-final .h-sec {
+  .indart-cf-page .c-mat-head .h-sec,
+  .indart-cf-page .c-show-head .h-sec,
+  .indart-cf-page .c-calc .h-sec,
+  .indart-cf-page .c-faq-head .h-sec,
+  .indart-cf-page .c-final .h-sec {
     font-size: 40px;
     line-height: 52px;
     padding: 0 13px;
   }
 
-  .custom-furniture-page .c-mat-head {
+  .indart-cf-page .c-mat-head {
     padding: 18px 0 141px;
   }
 
-  .custom-furniture-page .c-mat-head .t-lead {
+  .indart-cf-page .c-mat-head .t-lead {
     margin-top: 14px;
     font-size: 16.64px;
     line-height: 26.62px;
   }
 
-  .custom-furniture-page .c-logos {
+  .indart-cf-page .c-logos {
     padding: 30px;
   }
 
-  .custom-furniture-page .logos {
+  .indart-cf-page .logos {
     width: auto;
     padding: 1px 0;
   }
 
-  .custom-furniture-page .logos li {
+  .indart-cf-page .logos li {
     height: 52.7px;
   }
 
-  .custom-furniture-page .logos .indart-media,
-  .custom-furniture-page .logo-ph {
+  .indart-cf-page .logos .indart-media,
+  .indart-cf-page .logo-ph {
     width: 95px;
     max-height: 38px;
     height: 38px;
     font-size: 13px;
   }
 
-  .custom-furniture-page .c-brands {
+  .indart-cf-page .c-brands {
     padding: 30px;
   }
 
-  .custom-furniture-page .brands {
+  .indart-cf-page .brands {
     width: auto;
     padding: 0;
   }
 
-  .custom-furniture-page .brands li {
+  .indart-cf-page .brands li {
     display: block;
     min-height: 53px;
     padding: 8px 25px 0;
   }
 
-  .custom-furniture-page .c-show-head {
+  .indart-cf-page .c-show-head {
     padding: 33px 0 32px;
   }
 
-  .custom-furniture-page .c-show-head .t-lead {
+  .indart-cf-page .c-show-head .t-lead {
     margin-top: 17px;
   }
 
-  .custom-furniture-page .c-show {
+  .indart-cf-page .c-show {
     grid-template-columns: 1fr 1fr;
     gap: 11px 10px;
     padding: 23px 37px 66px;
   }
 
-  .custom-furniture-page .c-show video {
+  .indart-cf-page .c-show video {
     height: auto;
     aspect-ratio: 151 / 80;
   }
 
-  .custom-furniture-page .c-calc {
+  .indart-cf-page .c-calc {
     padding: 7px 0 48px;
   }
 
-  .custom-furniture-page .c-calc .t-lead {
+  .indart-cf-page .c-calc .t-lead {
     margin: 5px 13px 0;
   }
 
-  .custom-furniture-page .c-calc .lf {
+  .indart-cf-page .c-calc .lf {
     width: auto;
     margin: 24px 13px 0;
   }
 
-  .custom-furniture-page .lf {
+  .indart-cf-page .lf {
     padding: 28px 20px;
   }
 
-  .custom-furniture-page .lf label {
+  .indart-cf-page .lf label {
     font-size: 12px;
   }
 
-  .custom-furniture-page .lf .webform-button--submit,
-  .custom-furniture-page .lf .lf__submit {
+  .indart-cf-page .lf .webform-button--submit,
+  .indart-cf-page .lf .lf__submit {
     height: 50px;
   }
 
-  .custom-furniture-page .c-faq-head {
+  .indart-cf-page .c-faq-head {
     padding: 2px 0 0;
   }
 
-  .custom-furniture-page .c-faq-head p {
+  .indart-cf-page .c-faq-head p {
     width: auto;
     margin: 5px 13px 0;
   }
 
-  .custom-furniture-page .c-faq {
+  .indart-cf-page .c-faq {
     padding: 53px 16px 150px;
   }
 
-  .custom-furniture-page .c-faq .faq-tabs {
+  .indart-cf-page .c-faq .faq-tabs {
     margin-left: 0;
   }
 
-  .custom-furniture-page .faq-tab {
+  .indart-cf-page .faq-tab {
     padding: 14px 13px;
     font-size: 18px;
     line-height: 25.7px;
   }
 
-  .custom-furniture-page .faq-panel {
+  .indart-cf-page .faq-panel {
     margin-top: 19px;
   }
 
-  .custom-furniture-page .faq-q {
+  .indart-cf-page .faq-q {
     padding: 20px 0;
     font-size: 20px;
     line-height: 28px;
   }
 
-  .custom-furniture-page .faq-q .chev {
+  .indart-cf-page .faq-q .chev {
     width: 30px;
     height: 30px;
   }
 
-  .custom-furniture-page .faq-item.is-open .faq-q {
+  .indart-cf-page .faq-item.is-open .faq-q {
     padding-bottom: 22px;
   }
 
-  .custom-furniture-page .faq-a__body {
+  .indart-cf-page .faq-a__body {
     padding: 0 0 111px;
     font-size: 16px;
     line-height: 24px;
   }
 
-  .custom-furniture-page .c-final {
+  .indart-cf-page .c-final {
     padding: 11px 18px 162px;
   }
 
-  .custom-furniture-page .c-final .h-sec {
+  .indart-cf-page .c-final .h-sec {
     width: auto;
     padding: 0;
   }
 
-  .custom-furniture-page .c-final .btn {
+  .indart-cf-page .c-final .btn {
     width: 233px;
     height: 39px;
     margin-top: 26px;
@@ -1987,14 +1987,14 @@
     line-height: 34.25px;
   }
 
-  .custom-furniture-page .lb img {
+  .indart-cf-page .lb img {
     max-width: 100vw;
     max-height: 80vh;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .custom-furniture-page * {
+  .indart-cf-page * {
     transition: none !important;
     scroll-behavior: auto !important;
   }

@@ -31,13 +31,13 @@ product-page:
     - core/drupal
     - core/once
 
-custom-furniture-page:
+custom-furniture:
   version: VERSION
   css:
     theme:
-      components/custom-furniture-page/custom-furniture-page.css: {}
+      components/custom-furniture/custom-furniture.css: {}
   js:
-    components/custom-furniture-page/custom-furniture-page.js: {}
+    components/custom-furniture/custom-furniture.js: {}
   dependencies:
     - core/drupal
     - core/once

@@ -409,7 +409,7 @@ function indart_preprocess_paragraph(array &$variables): void {
     "cta_banner",
   ];
   if (in_array($paragraph->bundle(), $customFurnitureBundles, TRUE)) {
-    $variables["#attached"]["library"][] = "indart/custom-furniture-page";
+    $variables["#attached"]["library"][] = "indart/custom-furniture";
   }
 
   if ($paragraph->bundle() === "hero_banner") {

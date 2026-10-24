@@ -1,5 +1,5 @@
-{{ attach_library('indart/custom-furniture-page') }}
-<div{{ attributes.addClass('custom-furniture-page') }}>
+{{ attach_library('indart/custom-furniture') }}
+<div{{ attributes.addClass('indart-cf-page') }}>
   <section class="c-brands" data-cf-brand-list aria-label="{{ 'Furnizori'|t({}, {'context': 'indart'}) }}">
     <ul class="brands">
       {% for item in indart_cf_brands|default([]) %}

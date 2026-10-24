@@ -1,5 +1,5 @@
-{{ attach_library('indart/custom-furniture-page') }}
-<div{{ attributes.addClass('custom-furniture-page') }}>
+{{ attach_library('indart/custom-furniture') }}
+<div{{ attributes.addClass('indart-cf-page') }}>
   <section class="c-steps" data-cf-accordion>
     <div class="acc">
       {% for item in indart_cf_accordion_step_items|default([]) %}
