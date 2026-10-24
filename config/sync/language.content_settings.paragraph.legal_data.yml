@@ -1,0 +1,16 @@
+uuid: 23ad6785-6d68-43f0-8593-dad8db0b63b4
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.legal_data
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.legal_data
+target_entity_type_id: paragraph
+target_bundle: legal_data
+default_langcode: site_default
+language_alterable: true

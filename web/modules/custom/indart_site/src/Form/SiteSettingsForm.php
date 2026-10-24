@@ -204,6 +204,9 @@ final class SiteSettingsForm extends ConfigFormBase {
     if (function_exists('indart_site_sync_calcul_pret_email_handler')) {
       indart_site_sync_calcul_pret_email_handler($emails);
     }
+    if (function_exists('indart_site_sync_contact_email_handler')) {
+      indart_site_sync_contact_email_handler($emails);
+    }
     parent::submitForm($form, $form_state);
   }
 

@@ -1,0 +1,21 @@
+uuid: bd793169-3d2c-4c09-b250-c88ff9b29c8f
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_webform
+    - paragraphs.paragraphs_type.lead_form
+id: paragraph.lead_form.field_webform
+field_name: field_webform
+entity_type: paragraph
+bundle: lead_form
+label: Webform
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:webform'
+  handler_settings: {  }
+field_type: entity_reference

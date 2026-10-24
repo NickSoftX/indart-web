@@ -1,0 +1,22 @@
+uuid: 82707932-63d7-4bed-a8f7-3420c4f24bda
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_address
+    - paragraphs.paragraphs_type.store_location
+  module:
+    - text
+id: paragraph.store_location.field_address
+field_name: field_address
+entity_type: paragraph
+bundle: store_location
+label: Address
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

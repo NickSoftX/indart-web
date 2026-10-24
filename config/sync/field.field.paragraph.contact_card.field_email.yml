@@ -1,0 +1,19 @@
+uuid: f27d4765-a8ab-436c-9c42-fd0e7bf510f9
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_email
+    - paragraphs.paragraphs_type.contact_card
+id: paragraph.contact_card.field_email
+field_name: field_email
+entity_type: paragraph
+bundle: contact_card
+label: Email
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

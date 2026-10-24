@@ -4,6 +4,7 @@ phones:
   - '022 92 19 00'
 emails:
   - info@indart.md
+  - director@indart.md
 main_address: 'or. Chișinău, str. Miron Costin 7'
 map_url: 'https://www.google.com/maps/place/INDART/@47.050651,28.8619451,747m/data=!3m2!1e3!4b1!4m6!3m5!1s0x40c97cfc60022879:0xa35c206950e7c32e!8m2!3d47.050651!4d28.8619451!16s%2Fg%2F11clwk8dsg?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoASAFQAw%3D%3D'
 copyright: '© 2004–2026  INDART .  ALL RIGHTS RESERVED.'
@@ -22,6 +23,143 @@ messenger:
 erp:
   endpoint_url: ''
   timeout: 10
+organization_name: 'INDART SRL'
+legal_title: 'Date juridice'
+legal_rows:
+  -
+    label: Compania
+    value: 'S.C. „INDART” S.R.L.'
+    uri: ''
+  -
+    label: 'Codul fiscal'
+    value: '1004600064948'
+    uri: ''
+  -
+    label: 'Cod TVA'
+    value: '0403649'
+    uri: ''
+  -
+    label: Adresa
+    value: 'MD-2068, or. Chișinău, str. Miron Costin, 7'
+    uri: ''
+  -
+    label: 'Adresa juridică'
+    value: 'or. Chișinău, str. Meșterul Manole, 9'
+    uri: ''
+  -
+    label: Telefon
+    value: '067 200 500'
+    uri: 'tel:+37367200500'
+  -
+    label: E-mail
+    value: info@indart.md
+    uri: 'mailto:info@indart.md'
+  -
+    label: Banca
+    value: 'OTP BANK S.A.'
+    uri: ''
+  -
+    label: 'Codul IBAN'
+    value: MD56MO2224ASV12080007100
+    uri: ''
+  -
+    label: 'Codul băncii'
+    value: MOBBMD22
+    uri: ''
+stores:
+  -
+    key: hq
+    modifier: store--1
+    title: |-
+      Showroom
+      Sediul central
+    address: 'or. Chișinău, r. Rîșcani, str. Miron Costin, 7'
+    lines:
+      -
+        text: '(067) 200 500; (079) 300 700'
+        uri: 'tel:+37367200500'
+      -
+        text: '(0)22 92-19-00; (0)22 92-39-00'
+        uri: 'tel:+37322921900'
+      -
+        text: info@indart.md
+        uri: 'mailto:info@indart.md'
+      -
+        text: director@indart.md
+        uri: 'mailto:director@indart.md'
+    phones:
+      -
+        label: '(067) 200 500'
+        href: '+37367200500'
+      -
+        label: '(079) 300 700'
+        href: '+37379300700'
+      -
+        label: '(0)22 92-19-00'
+        href: '+37322921900'
+      -
+        label: '(0)22 92-39-00'
+        href: '+37322923900'
+    emails:
+      - info@indart.md
+      - director@indart.md
+    hours:
+      -
+        day: 'Luni – Vineri'
+        hours: '09:00 – 18:00'
+      -
+        day: Sâmbătă
+        hours: '09:00 – 15:00'
+      -
+        day: Duminică
+        hours: Închis
+    map_embed: 'https://maps.google.com/maps?q=str.+Miron+Costin+7,+Chi%C8%99in%C4%83u&z=16&output=embed'
+    map_open: 'https://www.google.com/maps/search/?api=1&query=str.+Miron+Costin+7,+Chi%C8%99in%C4%83u'
+    map_title: 'Hartă: INDART Showroom, str. Miron Costin 7, Chișinău'
+    geo:
+      lat: 47.050651
+      lng: 28.8619451
+  -
+    key: creator
+    modifier: store--2
+    title: 'Showroom INDART CreatorMOLL'
+    address: 'or. Chișinău, str. Calea Ieșilor 91'
+    lines:
+      -
+        text: CreatorMOLL
+        uri: ''
+      -
+        text: '(078) 661 111'
+        uri: 'tel:+37378661111'
+      -
+        text: '(079) 300 700'
+        uri: 'tel:+37379300700'
+      -
+        text: info@indart.md
+        uri: 'mailto:info@indart.md'
+    phones:
+      -
+        label: '(078) 661 111'
+        href: '+37378661111'
+      -
+        label: '(079) 300 700'
+        href: '+37379300700'
+    emails:
+      - info@indart.md
+    hours:
+      -
+        day: 'Luni – Vineri'
+        hours: '09:00 – 19:00'
+      -
+        day: Sâmbătă
+        hours: '09:00 – 19:00'
+      -
+        day: Duminică
+        hours: '09:00 – 17:00'
+    map_embed: 'https://maps.google.com/maps?q=CreatorMOLL,+Calea+Ie%C8%99ilor+91,+Chi%C8%99in%C4%83u&z=16&output=embed'
+    map_open: 'https://www.google.com/maps/search/?api=1&query=CreatorMOLL,+Calea+Ie%C8%99ilor+91,+Chi%C8%99in%C4%83u'
+    map_title: 'Hartă: INDART CreatorMOLL, str. Calea Ieșilor 91, Chișinău'
+    geo: {  }
 contact_phone: '+373 67 200 500'
 contact_email: office@indart.md
 contact_address: 'Chișinău, Republica Moldova'

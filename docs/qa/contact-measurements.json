@@ -1,0 +1,314 @@
+{
+  "generatedAt": "2026-10-24T10:59:04.230Z",
+  "base": "https://indart-site.ddev.site",
+  "results": [
+    {
+      "lang": "ro",
+      "width": 1440,
+      "url": "/contacte",
+      "metrics": {
+        "title": "Contacte | INDART",
+        "head": 161,
+        "company": 201,
+        "shops": 156,
+        "store1": 602,
+        "store2": 618,
+        "legal": 564,
+        "form": 672,
+        "pageHeight": 3603,
+        "overflow": false,
+        "formWidth": 720,
+        "formX": 360
+      },
+      "diff": {
+        "head": 0,
+        "company": 0,
+        "shops": 0,
+        "store1": 1,
+        "store2": 1,
+        "legal": 0
+      },
+      "consoleErrors": []
+    },
+    {
+      "lang": "ru",
+      "width": 1440,
+      "url": "/ru/kontakty",
+      "metrics": {
+        "title": "Контакты | INDART",
+        "head": 161,
+        "company": 201,
+        "shops": 156,
+        "store1": 549,
+        "store2": 618,
+        "legal": 564,
+        "form": 692,
+        "pageHeight": 3570,
+        "overflow": false,
+        "formWidth": 720,
+        "formX": 360
+      },
+      "diff": {
+        "head": 0,
+        "company": 0,
+        "shops": 0,
+        "store1": -52,
+        "store2": 1,
+        "legal": 0
+      },
+      "consoleErrors": []
+    },
+    {
+      "lang": "ro",
+      "width": 1200,
+      "url": "/contacte",
+      "metrics": {
+        "title": "Contacte | INDART",
+        "head": 134,
+        "company": 168,
+        "shops": 130,
+        "store1": 559,
+        "store2": 597,
+        "legal": 470,
+        "form": 668,
+        "pageHeight": 3347,
+        "overflow": false,
+        "formWidth": 600,
+        "formX": 300
+      },
+      "diff": {
+        "head": 0,
+        "company": 0,
+        "shops": 0,
+        "store1": 1,
+        "store2": 1,
+        "legal": 0
+      },
+      "consoleErrors": []
+    },
+    {
+      "lang": "ru",
+      "width": 1200,
+      "url": "/ru/kontakty",
+      "metrics": {
+        "title": "Контакты | INDART",
+        "head": 134,
+        "company": 168,
+        "shops": 130,
+        "store1": 545,
+        "store2": 567,
+        "legal": 470,
+        "form": 668,
+        "pageHeight": 3303,
+        "overflow": false,
+        "formWidth": 600,
+        "formX": 300
+      },
+      "diff": {
+        "head": 0,
+        "company": 0,
+        "shops": 0,
+        "store1": -13,
+        "store2": -29,
+        "legal": 0
+      },
+      "consoleErrors": []
+    },
+    {
+      "lang": "ro",
+      "width": 875,
+      "url": "/contacte",
+      "metrics": {
+        "title": "Contacte | INDART",
+        "head": 146,
+        "company": 165,
+        "shops": 145,
+        "store1": 610,
+        "store2": 643,
+        "legal": 381,
+        "form": 613,
+        "pageHeight": 3317,
+        "overflow": false,
+        "formWidth": 814,
+        "formX": 31
+      },
+      "diff": {
+        "head": 0,
+        "company": 0,
+        "shops": 0,
+        "store1": 0,
+        "store2": 0,
+        "legal": 0
+      },
+      "consoleErrors": []
+    },
+    {
+      "lang": "ru",
+      "width": 875,
+      "url": "/ru/kontakty",
+      "metrics": {
+        "title": "Контакты | INDART",
+        "head": 146,
+        "company": 165,
+        "shops": 145,
+        "store1": 610,
+        "store2": 643,
+        "legal": 381,
+        "form": 613,
+        "pageHeight": 3317,
+        "overflow": false,
+        "formWidth": 814,
+        "formX": 31
+      },
+      "diff": {
+        "head": 0,
+        "company": 0,
+        "shops": 0,
+        "store1": 0,
+        "store2": 0,
+        "legal": 0
+      },
+      "consoleErrors": []
+    },
+    {
+      "lang": "ro",
+      "width": 390,
+      "url": "/contacte",
+      "metrics": {
+        "title": "Contacte | INDART",
+        "head": 124,
+        "company": 142,
+        "shops": 173,
+        "store1": 913,
+        "store2": 883,
+        "legal": 384,
+        "form": 600,
+        "pageHeight": 4873,
+        "overflow": false,
+        "formWidth": 364,
+        "formX": 13
+      },
+      "diff": {
+        "head": 0,
+        "company": 0,
+        "shops": 0,
+        "store1": 1,
+        "store2": 1,
+        "legal": 0
+      },
+      "consoleErrors": []
+    },
+    {
+      "lang": "ru",
+      "width": 390,
+      "url": "/ru/kontakty",
+      "metrics": {
+        "title": "Контакты | INDART",
+        "head": 124,
+        "company": 142,
+        "shops": 159,
+        "store1": 879,
+        "store2": 883,
+        "legal": 384,
+        "form": 634,
+        "pageHeight": 4859,
+        "overflow": false,
+        "formWidth": 364,
+        "formX": 13
+      },
+      "diff": {
+        "head": 0,
+        "company": 0,
+        "shops": -14,
+        "store1": -33,
+        "store2": 1,
+        "legal": 0
+      },
+      "consoleErrors": []
+    },
+    {
+      "lang": "ro",
+      "width": 1920,
+      "url": "/contacte",
+      "metrics": {
+        "title": "Contacte | INDART",
+        "head": 179,
+        "company": 223,
+        "shops": 173,
+        "store1": 631,
+        "store2": 652,
+        "legal": 627,
+        "form": 688,
+        "pageHeight": 3806,
+        "overflow": false,
+        "formWidth": 800,
+        "formX": 560
+      },
+      "diff": null,
+      "consoleErrors": []
+    },
+    {
+      "lang": "ru",
+      "width": 1920,
+      "url": "/ru/kontakty",
+      "metrics": {
+        "title": "Контакты | INDART",
+        "head": 179,
+        "company": 223,
+        "shops": 173,
+        "store1": 572,
+        "store2": 652,
+        "legal": 627,
+        "form": 688,
+        "pageHeight": 3748,
+        "overflow": false,
+        "formWidth": 800,
+        "formX": 560
+      },
+      "diff": null,
+      "consoleErrors": []
+    },
+    {
+      "lang": "ro",
+      "width": 2560,
+      "url": "/contacte",
+      "metrics": {
+        "title": "Contacte | INDART",
+        "head": 179,
+        "company": 223,
+        "shops": 173,
+        "store1": 631,
+        "store2": 652,
+        "legal": 627,
+        "form": 688,
+        "pageHeight": 3806,
+        "overflow": false,
+        "formWidth": 800,
+        "formX": 880
+      },
+      "diff": null,
+      "consoleErrors": []
+    },
+    {
+      "lang": "ru",
+      "width": 2560,
+      "url": "/ru/kontakty",
+      "metrics": {
+        "title": "Контакты | INDART",
+        "head": 179,
+        "company": 223,
+        "shops": 173,
+        "store1": 572,
+        "store2": 652,
+        "legal": 627,
+        "form": 688,
+        "pageHeight": 3748,
+        "overflow": false,
+        "formWidth": 800,
+        "formX": 880
+      },
+      "diff": null,
+      "consoleErrors": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+uuid: d98baea4-3f2d-4d4b-95f3-7daafc06d2b5
+langcode: ro
+status: true
+dependencies: {  }
+id: page_header
+label: 'Page header'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

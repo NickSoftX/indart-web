@@ -15,37 +15,80 @@ template: false
 archive: false
 id: contact
 title: Contact
-description: 'Basic email contact webform.'
+description: ''
 categories: {  }
-elements: |
+elements: |-
   name:
-    '#title': 'Your Name'
     '#type': textfield
+    '#title': Nume
     '#required': true
-    '#default_value': '[current-user:display-name]'
-  email:
-    '#title': 'Your Email'
-    '#type': email
+    '#title_display': before
+    '#wrapper_attributes':
+      class:
+        - lf__row
+    '#attributes':
+      class:
+        - lf__input
+  phone:
+    '#type': tel
+    '#title': Telefon
     '#required': true
-    '#default_value': '[current-user:mail]'
-  subject:
-    '#title': Subject
-    '#type': textfield
-    '#required': true
-    '#test': 'Testing contact webform from [site:name]'
+    '#title_display': before
+    '#wrapper_attributes':
+      class:
+        - lf__row
+    '#attributes':
+      class:
+        - lf__input
+      inputmode: tel
+      autocomplete: tel
+      placeholder: '+373 ___ __ ___'
   message:
-    '#title': Message
     '#type': textarea
+    '#title': Mesaj
     '#required': true
-    '#test': 'Please ignore this email.'
+    '#rows': 4
+    '#title_display': before
+    '#wrapper_attributes':
+      class:
+        - lf__row
+    '#attributes':
+      class:
+        - lf__input
+      placeholder: 'Cu ce vă putem ajuta?'
+  language:
+    '#type': hidden
+    '#title': Limba
+  page_url:
+    '#type': hidden
+    '#title': URL
+  source:
+    '#type': hidden
+    '#title': Sursă
+    '#default_value': contacte
+  company_website:
+    '#type': textfield
+    '#title': Website
+    '#title_display': invisible
+    '#wrapper_attributes':
+      class:
+        - visually-hidden
+    '#attributes':
+      autocomplete: 'off'
+  consent:
+    '#type': checkbox
+    '#title': 'Sunt de acord cu prelucrarea datelor personale conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>.'
+    '#required': true
+    '#wrapper_attributes':
+      class:
+        - lf__row
   actions:
     '#type': webform_actions
-    '#title': 'Submit button(s)'
-    '#submit__label': 'Send message'
+    '#submit__label': 'Trimite mesajul'
 css: ''
 javascript: ''
 settings:
-  ajax: false
+  ajax: true
   ajax_scroll_top: form
   ajax_progress_type: ''
   ajax_effect: ''
@@ -64,7 +107,7 @@ settings:
   form_confidential_message: ''
   form_disable_remote_addr: false
   form_convert_anonymous: false
-  form_prepopulate: false
+  form_prepopulate: true
   form_prepopulate_source_entity: false
   form_prepopulate_source_entity_required: false
   form_prepopulate_source_entity_type: ''
@@ -83,6 +126,7 @@ settings:
   form_access_denied_message: ''
   form_access_denied_attributes: {  }
   form_file_limit: ''
+  form_file_limit_message: ''
   form_attributes: {  }
   form_method: ''
   form_action: ''
@@ -146,10 +190,10 @@ settings:
   draft_loaded_message: ''
   draft_pending_single_message: ''
   draft_pending_multiple_message: ''
-  confirmation_type: url_message
+  confirmation_type: inline
   confirmation_url: '<front>'
   confirmation_title: ''
-  confirmation_message: 'Mesajul tău a fost trimis.'
+  confirmation_message: '<p>Mulțumim! Am primit mesajul și revenim în curând.</p>'
   confirmation_attributes: {  }
   confirmation_back: true
   confirmation_back_label: ''
@@ -169,8 +213,8 @@ settings:
   entity_limit_total_interval: null
   entity_limit_user: null
   entity_limit_user_interval: null
-  purge: none
-  purge_days: null
+  purge: days
+  purge_days: 180
   results_disabled: false
   results_disabled_ignore: false
   results_customize: false

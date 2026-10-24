@@ -1,0 +1,19 @@
+uuid: 4dd0ddfd-b6c0-42bd-89a9-bb814ca5f52e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.store_location
+id: paragraph.store_location.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: store_location
+label: 'Store title'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

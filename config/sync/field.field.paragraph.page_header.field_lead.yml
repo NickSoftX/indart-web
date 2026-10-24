@@ -1,0 +1,22 @@
+uuid: a016b865-6234-4395-a9e9-a0e7233f5b0e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_lead
+    - paragraphs.paragraphs_type.page_header
+  module:
+    - text
+id: paragraph.page_header.field_lead
+field_name: field_lead
+entity_type: paragraph
+bundle: page_header
+label: 'Lead text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

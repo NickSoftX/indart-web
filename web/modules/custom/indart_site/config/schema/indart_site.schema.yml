@@ -73,3 +73,83 @@ indart_site.settings:
         timeout:
           type: integer
           label: 'ERP timeout seconds'
+    organization_name:
+      type: string
+      label: 'Organization name'
+    legal_title:
+      type: string
+      label: 'Legal section title'
+    legal_rows:
+      type: sequence
+      label: 'Legal rows'
+      sequence:
+        type: mapping
+        mapping:
+          label:
+            type: string
+          value:
+            type: string
+          uri:
+            type: string
+    stores:
+      type: sequence
+      label: 'Store records'
+      sequence:
+        type: mapping
+        mapping:
+          key:
+            type: string
+          modifier:
+            type: string
+          title:
+            type: string
+          address:
+            type: string
+          lines:
+            type: sequence
+            sequence:
+              type: mapping
+              mapping:
+                text:
+                  type: string
+                uri:
+                  type: string
+          extra_lines:
+            type: sequence
+            sequence:
+              type: string
+          phones:
+            type: sequence
+            sequence:
+              type: mapping
+              mapping:
+                label:
+                  type: string
+                href:
+                  type: string
+          emails:
+            type: sequence
+            sequence:
+              type: string
+          hours:
+            type: sequence
+            sequence:
+              type: mapping
+              mapping:
+                day:
+                  type: string
+                hours:
+                  type: string
+          map_embed:
+            type: string
+          map_open:
+            type: string
+          map_title:
+            type: string
+          geo:
+            type: mapping
+            mapping:
+              lat:
+                type: float
+              lng:
+                type: float

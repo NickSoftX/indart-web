@@ -42,3 +42,25 @@ custom-furniture:
   dependencies:
     - core/drupal
     - core/once
+
+lead-form:
+  version: VERSION
+  css:
+    theme:
+      components/lead-form/lead-form.css: {}
+  js:
+    components/lead-form/lead-form.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+contact-page:
+  version: VERSION
+  css:
+    theme:
+      components/contact-page/contact-page.css: {}
+  js:
+    components/contact-page/contact-page.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
