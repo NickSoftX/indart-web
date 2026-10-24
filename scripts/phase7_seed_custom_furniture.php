@@ -148,9 +148,11 @@ final class IndartPhase7CustomFurnitureSeed {
    * @param array<string, array{faq_category: \Drupal\taxonomy\Entity\Term, faq_group: \Drupal\taxonomy\Entity\Term}> $faqTerms
    */
   private function seedCustomFurniturePage(array $faqTerms): void {
-    $node = $this->loadOrCreatePage("Mobila la comanda");
+    $node = $this->loadOrCreatePage("Mobilă la comandă");
     $node->setPublished(TRUE);
+    $node->setTitle("Mobilă la comandă");
     $node->set("field_needs_translation", 0);
+    $this->deleteExistingComponents($node);
 
     $components = [];
 
@@ -748,13 +750,29 @@ final class IndartPhase7CustomFurnitureSeed {
   }
 
   private function loadOrCreatePage(string $title): Node {
+    $aliasPath = (string) \Drupal::service("path_alias.manager")->getPathByAlias("/mobila-la-comanda", "ro");
+    if (preg_match("/^\\/node\\/(\\d+)$/", $aliasPath, $matches)) {
+      $existingByAlias = \Drupal::entityTypeManager()->getStorage("node")->load((int) ($matches[1] ?? 0));
+      if ($existingByAlias instanceof Node && $existingByAlias->bundle() === "page") {
+        return $existingByAlias;
+      }
+    }
+
     $storage = \Drupal::entityTypeManager()->getStorage("node");
-    $nodes = $storage->loadByProperties([
-      "type" => "page",
-      "title" => $title,
-    ]);
-    if ($nodes) {
-      return reset($nodes);
+    $candidates = [
+      "Mobilă la comandă",
+      "Mobila la comanda",
+      "Mobila la comandă",
+      $title,
+    ];
+    foreach (array_unique($candidates) as $candidate) {
+      $nodes = $storage->loadByProperties([
+        "type" => "page",
+        "title" => $candidate,
+      ]);
+      if ($nodes) {
+        return reset($nodes);
+      }
     }
     return Node::create([
       "type" => "page",
@@ -762,6 +780,19 @@ final class IndartPhase7CustomFurnitureSeed {
       "langcode" => "ro",
       "status" => 1,
     ]);
+  }
+
+  private function deleteExistingComponents(Node $node): void {
+    if (!$node->hasField("field_components") || $node->get("field_components")->isEmpty()) {
+      return;
+    }
+    foreach ($node->get("field_components")->referencedEntities() as $paragraph) {
+      if ($paragraph instanceof Paragraph) {
+        $paragraph->delete();
+      }
+    }
+    $node->set("field_components", []);
+    $node->save();
   }
 
   private function loadOrCreateFaqNode(Term $category, int $number, string $title): Node {
@@ -966,12 +997,30 @@ final class IndartPhase7CustomFurnitureSeed {
 
   private function ensureAliases(): void {
     $storage = \Drupal::entityTypeManager()->getStorage("node");
-    $nodes = $storage->loadByProperties(["type" => "page", "title" => "Mobila la comanda"]);
-    if (!$nodes) {
+    $path = (string) \Drupal::service("path_alias.manager")->getPathByAlias("/mobila-la-comanda", "ro");
+    $node = NULL;
+    if (preg_match("/^\\/node\\/(\\d+)$/", $path, $matches)) {
+      $loaded = $storage->load((int) ($matches[1] ?? 0));
+      if ($loaded instanceof Node) {
+        $node = $loaded;
+      }
+    }
+    if (!$node) {
+      $nodes = $storage->loadByProperties(["type" => "page", "title" => "Mobilă la comandă"]);
+      if ($nodes) {
+        $node = reset($nodes);
+      }
+    }
+    if (!$node) {
+      $nodes = $storage->loadByProperties(["type" => "page", "title" => "Mobila la comanda"]);
+      if ($nodes) {
+        $node = reset($nodes);
+      }
+    }
+    if (!$node instanceof Node) {
       return;
     }
-    $node = reset($nodes);
-    if (!$node instanceof Node || !$node->id()) {
+    if (!$node->id()) {
       return;
     }
     $this->upsertAlias("/node/" . $node->id(), "/mobila-la-comanda", "ro");
@@ -1004,6 +1053,7 @@ final class IndartPhase7CustomFurnitureSeed {
 
   private function toRu(string $text): string {
     $map = [
+      "Mobilă la comandă" => "Мебель на заказ",
       "Mobila la comandă" => "Мебель на заказ",
       "Mobila la comanda" => "Мебель на заказ",
       "Producem:" => "Производим:",

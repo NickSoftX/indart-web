@@ -7,6 +7,11 @@
 
 ## Rezumat
 
+- Update 2026-10-24 (regresie post-ștergere pagină de test, remediată):
+  - Cauză confirmată în DB: componentele reutilizate pe pagina de test au fost reparentate pe nodul temporar (`parent_id=85`), apoi nodul a fost șters; pentru acele paragrafe `getParentEntity()` nu mai indica nodul live (`12`), iar payload-urile CF din preprocess nu se mai populau (accordion/design-grid/form/faq goale).
+  - Restaurare: rerulat seed Phase 7 (rebuild complet `field_components` pentru nodul `/mobila-la-comanda`), toate componentele regenerate cu `parent_id=12` pe RO+RU.
+  - Prevenție: test Kernel nou `CustomFurnitureTestPageIsolationTest` validează fluxul clone->create test page->delete test page, fără mutarea/referințierea arborelui sursă.
+
 - Update 2026-10-23 (fixuri post-ngrok + lead-form/dialog):
   - `npx playwright test -c tools/wix-capture/playwright.config.ts custom-furniture.spec.ts` -> **2 passed**.
   - `npm run check:images-dpr` -> **pass=true, failures=0**.
