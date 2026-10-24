@@ -55,9 +55,7 @@ stores:
   -
     key: hq
     modifier: store--1
-    title: |-
-      Шоурум
-      Офис
+    title: 'Шоурум / Главный офис'
     address: 'г. Кишинёв, р-н Рышкановка, ул. Мирон Костин, 7'
     lines:
       -
@@ -108,7 +106,7 @@ stores:
     key: creator
     modifier: store--2
     title: 'Шоурум INDART CreatorMOLL'
-    address: 'г. Кишинёв, Calea Ieșilor 91'
+    address: 'г. Кишинёв, ул. Каля Ешилор, 91'
     lines:
       -
         text: CreatorMOLL

@@ -1822,6 +1822,11 @@ function _indart_cf_lead_form_prepare(array $form, string $webformId, string $la
       $elements["phone"]["#attributes"]["placeholder"] = $langcode === "ru" ? "+373 ___ __ ___" : "+373 ___ __ ___";
     }
   }
+
+  if ($webformId === "contact" && isset($elements["name"], $elements["phone"]) && is_array($elements["name"]) && is_array($elements["phone"])) {
+    $elements["name"]["#prefix"] = ($elements["name"]["#prefix"] ?? "") . '<div class="lf__grid2">';
+    $elements["phone"]["#suffix"] = ($elements["phone"]["#suffix"] ?? "") . "</div>";
+  }
   if (isset($elements["message"]) && is_array($elements["message"])) {
     $elements["message"]["#wrapper_attributes"]["class"] = array_merge($elements["message"]["#wrapper_attributes"]["class"] ?? [], ["lf__row"]);
     if (in_array($webformId, ["calcul_pret", "comanda"], TRUE)) {
@@ -1846,6 +1851,28 @@ function _indart_cf_lead_form_prepare(array $form, string $webformId, string $la
     $elements["category"]["#attributes"]["class"] = array_merge($elements["category"]["#attributes"]["class"] ?? [], ["lf__chips"]);
     $elements["category"]["#title"] = $langcode === "ru" ? "Что вы хотите заказать?" : "Ce doriți să comandați?";
     $elements["category"]["#title_display"] = "before";
+  }
+
+  if (isset($elements["company_website"]) && is_array($elements["company_website"])) {
+    $elements["company_website"]["#title"] = "";
+    $elements["company_website"]["#title_display"] = "invisible";
+    $elements["company_website"]["#wrapper_attributes"] = array_merge(
+      $elements["company_website"]["#wrapper_attributes"] ?? [],
+      [
+        "class" => array_merge($elements["company_website"]["#wrapper_attributes"]["class"] ?? [], ["visually-hidden", "indart-hp"]),
+        "aria-hidden" => "true",
+        "hidden" => "hidden",
+      ]
+    );
+    $elements["company_website"]["#attributes"] = array_merge(
+      $elements["company_website"]["#attributes"] ?? [],
+      [
+        "autocomplete" => "off",
+        "tabindex" => "-1",
+        "aria-hidden" => "true",
+      ]
+    );
+    $elements["company_website"]["#weight"] = 999;
   }
 
   if (isset($elements["attachment"]) && is_array($elements["attachment"])) {
@@ -2763,6 +2790,31 @@ function _indart_product_order_form(NodeInterface $node, string $langcode): arra
   $form = \Drupal::service("entity.form_builder")->getForm($submission, "add");
   if (!is_array($form)) {
     return [];
+  }
+  $elements =& $form;
+  if (isset($form["elements"]) && is_array($form["elements"])) {
+    $elements =& $form["elements"];
+  }
+  if (isset($elements["company_website"]) && is_array($elements["company_website"])) {
+    $elements["company_website"]["#title"] = "";
+    $elements["company_website"]["#title_display"] = "invisible";
+    $elements["company_website"]["#wrapper_attributes"] = array_merge(
+      $elements["company_website"]["#wrapper_attributes"] ?? [],
+      [
+        "class" => array_merge($elements["company_website"]["#wrapper_attributes"]["class"] ?? [], ["visually-hidden", "indart-hp"]),
+        "aria-hidden" => "true",
+        "hidden" => "hidden",
+      ]
+    );
+    $elements["company_website"]["#attributes"] = array_merge(
+      $elements["company_website"]["#attributes"] ?? [],
+      [
+        "autocomplete" => "off",
+        "tabindex" => "-1",
+        "aria-hidden" => "true",
+      ]
+    );
+    $elements["company_website"]["#weight"] = 999;
   }
   $form["#attributes"]["class"] = array_merge($form["#attributes"]["class"] ?? [], ["order__webform"]);
   $form["source"] = [

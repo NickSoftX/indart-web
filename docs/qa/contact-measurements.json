@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-24T10:59:04.230Z",
+  "generatedAt": "2026-10-24T11:13:30.627Z",
   "base": "https://indart-site.ddev.site",
   "results": [
     {
@@ -14,11 +14,12 @@
         "store1": 602,
         "store2": 618,
         "legal": 564,
-        "form": 672,
-        "pageHeight": 3603,
-        "overflow": false,
+        "formSection": 593,
+        "formCard": 453,
         "formWidth": 720,
-        "formX": 360
+        "formX": 360,
+        "pageHeight": 3524,
+        "overflow": false
       },
       "diff": {
         "head": 0,
@@ -26,7 +27,8 @@
         "shops": 0,
         "store1": 1,
         "store2": 1,
-        "legal": 0
+        "legal": 0,
+        "formCard": 0
       },
       "consoleErrors": []
     },
@@ -39,22 +41,24 @@
         "head": 161,
         "company": 201,
         "shops": 156,
-        "store1": 549,
-        "store2": 618,
+        "store1": 655,
+        "store2": 648,
         "legal": 564,
-        "form": 692,
-        "pageHeight": 3570,
-        "overflow": false,
+        "formSection": 613,
+        "formCard": 472,
         "formWidth": 720,
-        "formX": 360
+        "formX": 360,
+        "pageHeight": 3626,
+        "overflow": false
       },
       "diff": {
         "head": 0,
         "company": 0,
         "shops": 0,
-        "store1": -52,
-        "store2": 1,
-        "legal": 0
+        "store1": 54,
+        "store2": 31,
+        "legal": 0,
+        "formCard": 19
       },
       "consoleErrors": []
     },
@@ -70,11 +74,12 @@
         "store1": 559,
         "store2": 597,
         "legal": 470,
-        "form": 668,
-        "pageHeight": 3347,
-        "overflow": false,
+        "formSection": 589,
+        "formCard": 472,
         "formWidth": 600,
-        "formX": 300
+        "formX": 300,
+        "pageHeight": 3268,
+        "overflow": false
       },
       "diff": {
         "head": 0,
@@ -82,7 +87,8 @@
         "shops": 0,
         "store1": 1,
         "store2": 1,
-        "legal": 0
+        "legal": 0,
+        "formCard": null
       },
       "consoleErrors": []
     },
@@ -95,22 +101,24 @@
         "head": 134,
         "company": 168,
         "shops": 130,
-        "store1": 545,
-        "store2": 567,
+        "store1": 633,
+        "store2": 597,
         "legal": 470,
-        "form": 668,
-        "pageHeight": 3303,
-        "overflow": false,
+        "formSection": 589,
+        "formCard": 472,
         "formWidth": 600,
-        "formX": 300
+        "formX": 300,
+        "pageHeight": 3342,
+        "overflow": false
       },
       "diff": {
         "head": 0,
         "company": 0,
         "shops": 0,
-        "store1": -13,
-        "store2": -29,
-        "legal": 0
+        "store1": 75,
+        "store2": 1,
+        "legal": 0,
+        "formCard": null
       },
       "consoleErrors": []
     },
@@ -126,11 +134,12 @@
         "store1": 610,
         "store2": 643,
         "legal": 381,
-        "form": 613,
-        "pageHeight": 3317,
-        "overflow": false,
+        "formSection": 534,
+        "formCard": 453,
         "formWidth": 814,
-        "formX": 31
+        "formX": 31,
+        "pageHeight": 3238,
+        "overflow": false
       },
       "diff": {
         "head": 0,
@@ -138,7 +147,8 @@
         "shops": 0,
         "store1": 0,
         "store2": 0,
-        "legal": 0
+        "legal": 0,
+        "formCard": null
       },
       "consoleErrors": []
     },
@@ -154,11 +164,12 @@
         "store1": 610,
         "store2": 643,
         "legal": 381,
-        "form": 613,
-        "pageHeight": 3317,
-        "overflow": false,
+        "formSection": 534,
+        "formCard": 453,
         "formWidth": 814,
-        "formX": 31
+        "formX": 31,
+        "pageHeight": 3238,
+        "overflow": false
       },
       "diff": {
         "head": 0,
@@ -166,7 +177,8 @@
         "shops": 0,
         "store1": 0,
         "store2": 0,
-        "legal": 0
+        "legal": 0,
+        "formCard": null
       },
       "consoleErrors": []
     },
@@ -182,11 +194,12 @@
         "store1": 913,
         "store2": 883,
         "legal": 384,
-        "form": 600,
-        "pageHeight": 4873,
-        "overflow": false,
+        "formSection": 621,
+        "formCard": 568,
         "formWidth": 364,
-        "formX": 13
+        "formX": 13,
+        "pageHeight": 4894,
+        "overflow": false
       },
       "diff": {
         "head": 0,
@@ -194,7 +207,8 @@
         "shops": 0,
         "store1": 1,
         "store2": 1,
-        "legal": 0
+        "legal": 0,
+        "formCard": null
       },
       "consoleErrors": []
     },
@@ -207,22 +221,24 @@
         "head": 124,
         "company": 142,
         "shops": 159,
-        "store1": 879,
-        "store2": 883,
+        "store1": 913,
+        "store2": 913,
         "legal": 384,
-        "form": 634,
-        "pageHeight": 4859,
-        "overflow": false,
+        "formSection": 655,
+        "formCard": 568,
         "formWidth": 364,
-        "formX": 13
+        "formX": 13,
+        "pageHeight": 4944,
+        "overflow": false
       },
       "diff": {
         "head": 0,
         "company": 0,
         "shops": -14,
-        "store1": -33,
-        "store2": 1,
-        "legal": 0
+        "store1": 1,
+        "store2": 31,
+        "legal": 0,
+        "formCard": null
       },
       "consoleErrors": []
     },
@@ -238,11 +254,12 @@
         "store1": 631,
         "store2": 652,
         "legal": 627,
-        "form": 688,
-        "pageHeight": 3806,
-        "overflow": false,
+        "formSection": 609,
+        "formCard": 453,
         "formWidth": 800,
-        "formX": 560
+        "formX": 560,
+        "pageHeight": 3727,
+        "overflow": false
       },
       "diff": null,
       "consoleErrors": []
@@ -256,56 +273,15 @@
         "head": 179,
         "company": 223,
         "shops": 173,
-        "store1": 572,
-        "store2": 652,
+        "store1": 689,
+        "store2": 682,
         "legal": 627,
-        "form": 688,
-        "pageHeight": 3748,
-        "overflow": false,
+        "formSection": 609,
+        "formCard": 453,
         "formWidth": 800,
-        "formX": 560
-      },
-      "diff": null,
-      "consoleErrors": []
-    },
-    {
-      "lang": "ro",
-      "width": 2560,
-      "url": "/contacte",
-      "metrics": {
-        "title": "Contacte | INDART",
-        "head": 179,
-        "company": 223,
-        "shops": 173,
-        "store1": 631,
-        "store2": 652,
-        "legal": 627,
-        "form": 688,
-        "pageHeight": 3806,
-        "overflow": false,
-        "formWidth": 800,
-        "formX": 880
-      },
-      "diff": null,
-      "consoleErrors": []
-    },
-    {
-      "lang": "ru",
-      "width": 2560,
-      "url": "/ru/kontakty",
-      "metrics": {
-        "title": "Контакты | INDART",
-        "head": 179,
-        "company": 223,
-        "shops": 173,
-        "store1": 572,
-        "store2": 652,
-        "legal": 627,
-        "form": 688,
-        "pageHeight": 3748,
-        "overflow": false,
-        "formWidth": 800,
-        "formX": 880
+        "formX": 560,
+        "pageHeight": 3816,
+        "overflow": false
       },
       "diff": null,
       "consoleErrors": []

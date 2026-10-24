@@ -125,7 +125,7 @@ final class IndartPhase8ContactSeed {
       [
         "key" => "hq",
         "modifier" => "store--1",
-        "title" => "Шоурум\nОфис",
+        "title" => "Шоурум / Главный офис",
         "address" => "г. Кишинёв, р-н Рышкановка, ул. Мирон Костин, 7",
         "lines" => [
           ["text" => "(067) 200 500; (079) 300 700", "uri" => "tel:+37367200500"],
@@ -160,7 +160,7 @@ final class IndartPhase8ContactSeed {
         "key" => "creator",
         "modifier" => "store--2",
         "title" => "Шоурум INDART CreatorMOLL",
-        "address" => "г. Кишинёв, Calea Ieșilor 91",
+        "address" => "г. Кишинёв, ул. Каля Ешилор, 91",
         "lines" => [
           ["text" => "CreatorMOLL", "uri" => ""],
           ["text" => "(078) 661 111", "uri" => "tel:+37378661111"],

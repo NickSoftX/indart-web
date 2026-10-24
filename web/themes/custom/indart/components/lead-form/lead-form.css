@@ -80,6 +80,15 @@
   resize: vertical;
 }
 
+.lf--contact textarea.lf__input {
+  min-height: 125px;
+  padding: 14px 16px;
+}
+
+.lf--contact .lf__grid2 + .form-item {
+  margin-top: 22px;
+}
+
 .lf input::placeholder,
 .lf textarea::placeholder {
   color: #a8a8a8;
@@ -272,20 +281,29 @@
 
 /* Contact form specific 2-column layout. */
 @media (min-width: 751px) {
-  .lf--contact .js-form-item-name,
-  .lf--contact .js-form-item-phone {
-    display: inline-block;
-    width: calc(50% - 10px);
-    vertical-align: top;
+  .lf--contact .lf__grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
   }
 
-  .lf--contact .js-form-item-name {
-    margin-right: 20px;
+  .lf--contact .lf__grid2 > .form-item + .form-item {
+    margin-top: 0;
   }
 }
 
 @media (max-width: 750px) {
   .lf {
     padding: 28px 20px;
+  }
+
+  .lf--contact .lf__grid2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .lf--contact .lf__grid2 > .form-item + .form-item {
+    margin-top: 22px;
   }
 }
