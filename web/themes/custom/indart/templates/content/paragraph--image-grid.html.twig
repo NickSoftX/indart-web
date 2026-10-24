@@ -1,15 +1,17 @@
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>
   <section data-cf-image-grid{% if indart_cf_image_grid_aria %} aria-label="{{ indart_cf_image_grid_aria }}"{% endif %}>
-    <div class="grid3{{ indart_cf_image_grid_mobile_limit ? ' grid3--more' : '' }}"{% if indart_cf_image_grid_group %} data-grid="{{ indart_cf_image_grid_group }}"{% endif %}>
-      {% for image in indart_cf_image_grid_images|default([]) %}
-        <button class="grid3__item" type="button" data-lb="{{ indart_cf_image_grid_group }}">
-          <span class="grid3__inner">{{ image.markup }}</span>
-        </button>
-      {% endfor %}
+    <div class="container-wide">
+      <div class="grid3{{ indart_cf_image_grid_mobile_limit ? ' grid3--more' : '' }}"{% if indart_cf_image_grid_group %} data-grid="{{ indart_cf_image_grid_group }}"{% endif %}>
+        {% for image in indart_cf_image_grid_images|default([]) %}
+          <button class="grid3__item" type="button" data-lb="{{ indart_cf_image_grid_group }}">
+            <span class="grid3__inner">{{ image.markup }}</span>
+          </button>
+        {% endfor %}
+      </div>
+      {% if indart_cf_image_grid_mobile_limit and (indart_cf_image_grid_images|length) > indart_cf_image_grid_mobile_limit %}
+        <button class="btn btn--dark grid3__more" type="button" data-more>{{ indart_cf_image_grid_more_label }}</button>
+      {% endif %}
     </div>
-    {% if indart_cf_image_grid_mobile_limit and (indart_cf_image_grid_images|length) > indart_cf_image_grid_mobile_limit %}
-      <button class="btn btn--dark grid3__more" type="button" data-more>{{ indart_cf_image_grid_more_label }}</button>
-    {% endif %}
   </section>
 </div>

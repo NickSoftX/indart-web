@@ -4,13 +4,15 @@
 <div{{ attributes.addClass(indart_cf_section_heading ? 'ind-c' : '') }}>
   {% if indart_cf_section_heading %}
     <section class="{{ indart_cf_section_heading.wrapper_class }}">
-      {% if indart_cf_section_heading.title %}
-        <h2 class="h-sec{{ indart_cf_section_heading.tight ? ' h-sec--tight' : '' }}">{{ indart_cf_section_heading.title }}</h2>
-      {% endif %}
-      {% if indart_cf_section_heading.intro %}
-        {% set intro_has_lead_class = indart_cf_section_heading.intro_variant != 'lead_20' %}
-        <p{{ intro_has_lead_class ? ' class="t-lead"' : '' }}>{{ indart_cf_section_heading.intro|raw }}</p>
-      {% endif %}
+      <div class="container-narrow">
+        {% if indart_cf_section_heading.title %}
+          <h2 class="h-sec{{ indart_cf_section_heading.tight ? ' h-sec--tight' : '' }}">{{ indart_cf_section_heading.title }}</h2>
+        {% endif %}
+        {% if indart_cf_section_heading.intro %}
+          {% set intro_has_lead_class = indart_cf_section_heading.intro_variant != 'lead_20' %}
+          <p{{ intro_has_lead_class ? ' class="t-lead"' : '' }}>{{ indart_cf_section_heading.intro|raw }}</p>
+        {% endif %}
+      </div>
     </section>
   {% else %}
     {{ include('indart:section-heading', {

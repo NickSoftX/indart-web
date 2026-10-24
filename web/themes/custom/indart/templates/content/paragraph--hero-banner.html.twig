@@ -2,21 +2,23 @@
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-hero c-hero--overlay-{{ indart_cf_hero_overlay|default('none') }}" data-cf-hero>
     {{ indart_cf_hero_image|default('') }}
-    {% if indart_cf_hero_title %}
-      <h1 class="c-hero__title">{{ indart_cf_hero_title }}</h1>
-    {% endif %}
-    {% if indart_cf_hero_subtitle %}
-      <p class="c-hero__sub">{{ indart_cf_hero_subtitle }}</p>
-    {% endif %}
-    {% if indart_cf_hero_stats is not empty %}
-      <ul class="c-stats">
-        {% for stat in indart_cf_hero_stats %}
-          <li>
-            <span class="c-stats__num">{{ stat.number }}</span>
-            <span class="c-stats__label">{{ stat.label }}</span>
-          </li>
-        {% endfor %}
-      </ul>
-    {% endif %}
+    <div class="container-narrow c-hero__inner">
+      {% if indart_cf_hero_title %}
+        <h1 class="c-hero__title">{{ indart_cf_hero_title }}</h1>
+      {% endif %}
+      {% if indart_cf_hero_subtitle %}
+        <p class="c-hero__sub">{{ indart_cf_hero_subtitle }}</p>
+      {% endif %}
+      {% if indart_cf_hero_stats is not empty %}
+        <ul class="c-stats">
+          {% for stat in indart_cf_hero_stats %}
+            <li>
+              <span class="c-stats__num">{{ stat.number }}</span>
+              <span class="c-stats__label">{{ stat.label }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
   </section>
 </div>

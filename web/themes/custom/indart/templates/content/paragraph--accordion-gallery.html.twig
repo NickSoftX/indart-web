@@ -1,9 +1,10 @@
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-acc" data-cf-accordion>
-    <div class="acc" data-acc>
-      {% for item in indart_cf_accordion_gallery_items|default([]) %}
-        <div class="acc__item">
+    <div class="container-narrow">
+      <div class="acc" data-acc>
+        {% for item in indart_cf_accordion_gallery_items|default([]) %}
+          <div class="acc__item">
           <h3>
             <button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-{{ item.id }}" id="acc-{{ item.id }}-btn">
               <span class="acc__title">{{ item.title }}</span>
@@ -39,8 +40,9 @@
               {% endif %}
             </div>
           </div>
-        </div>
-      {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
     </div>
   </section>
 </div>

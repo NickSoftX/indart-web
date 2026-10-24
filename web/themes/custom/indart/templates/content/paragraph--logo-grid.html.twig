@@ -1,16 +1,18 @@
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-logos" data-cf-logo-grid aria-label="{{ 'Parteneri'|t({}, {'context': 'indart'}) }}">
-    <ul class="logos">
-      {% for item in indart_cf_logo_items|default([]) %}
-        <li>
-          {% if item.logo %}
-            {{ item.logo }}
-          {% else %}
-            <span class="logo-ph">{{ item.name }}</span>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
+    <div class="container-wide">
+      <ul class="logos">
+        {% for item in indart_cf_logo_items|default([]) %}
+          <li>
+            {% if item.logo %}
+              {{ item.logo }}
+            {% else %}
+              <span class="logo-ph">{{ item.name }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
   </section>
 </div>

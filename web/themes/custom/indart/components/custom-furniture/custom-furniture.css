@@ -208,51 +208,15 @@
   padding: calc(calc(3.75 * var(--vw)) + 36px) 0 calc(calc(3.33 * var(--vw)) - 33px);
 }
 
-.ind-c .breadcrumb {
+.ind-c .c-intro .breadcrumb {
   position: absolute;
   left: 0;
   top: calc(8px + calc(1.25 * var(--vw)));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   font-size: 16px;
-  line-height: normal;
-  color: var(--c-text);
-  text-align: left;
-}
-
-.ind-c .breadcrumb li {
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-  width: auto;
-  padding: 0 10px;
-  margin: 0;
-  list-style: none;
-  white-space: nowrap;
-}
-
-.ind-c .breadcrumb li:not(:last-child)::after {
-  content: "/";
-  margin: 0 -4px 0 16px;
-  font-size: 16px;
-}
-
-.ind-c .breadcrumb a:hover {
-  color: #000;
 }
 
 .ind-c .breadcrumb [aria-current="page"] {
   font-size: calc(1.0095 * var(--vw));
-}
-
-@media (min-width: 1601px) {
-  .ind-c .breadcrumb {
-    left: calc(var(--container-offset) + 10px);
-  }
 }
 
 .ind-c .c-intro .h-sec {
@@ -452,7 +416,7 @@
 }
 
 .ind-c .c-steps .acc {
-  width: calc(63 * var(--vw));
+  width: 100%;
   margin: 0 auto;
 }
 
@@ -676,7 +640,7 @@
 
 .ind-c .c-calc .lf {
   width: clamp(340px, calc(40 * var(--vw)), 600px);
-  margin: 0 auto 0;
+  margin: 20px auto 0;
 }
 
 .ind-c .lf {
@@ -1282,7 +1246,8 @@
 }
 
 .ind-c .c-final .h-sec {
-  width: calc(60.56 * var(--vw));
+  width: 100%;
+  max-width: 1200px;
 }
 
 .ind-c .c-final .btn {
@@ -1644,7 +1609,7 @@
 
   .ind-c .c-calc .lf {
     width: min(600px, calc(100% - 64px));
-    margin-top: 28px;
+    margin-top: 20px;
   }
 
   .ind-c .c-faq-head {
@@ -1990,7 +1955,7 @@
 
   .ind-c .c-calc .lf {
     width: auto;
-    margin: 12px 13px 0;
+    margin: 20px 13px 0;
   }
 
   .ind-c .lf {

@@ -1,17 +1,19 @@
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }} data-cf-lightbox-scope>
   <section class="c-final" data-cf-cta-banner>
-    {% if indart_cf_cta_banner_title %}
-      <h2 class="h-sec h-sec--sentence">{{ indart_cf_cta_banner_title }}</h2>
-    {% endif %}
-    {% if indart_cf_cta_banner_url %}
-      {% set is_dialog = indart_cf_cta_banner_action == 'dialog' %}
-      <a
-        class="btn btn--dark"
-        href="{{ is_dialog ? indart_cf_contact_url|default('/contacte') : indart_cf_cta_banner_url }}"
-        {{ is_dialog ? 'data-cf-consult-trigger data-cf-consult-context="cta-banner"' : '' }}
-      >{{ indart_cf_cta_banner_label }}</a>
-    {% endif %}
+    <div class="container-narrow c-final__inner">
+      {% if indart_cf_cta_banner_title %}
+        <h2 class="h-sec h-sec--sentence">{{ indart_cf_cta_banner_title }}</h2>
+      {% endif %}
+      {% if indart_cf_cta_banner_url %}
+        {% set is_dialog = indart_cf_cta_banner_action == 'dialog' %}
+        <a
+          class="btn btn--dark"
+          href="{{ is_dialog ? indart_cf_contact_url|default('/contacte') : indart_cf_cta_banner_url }}"
+          {{ is_dialog ? 'data-cf-consult-trigger data-cf-consult-context="cta-banner"' : '' }}
+        >{{ indart_cf_cta_banner_label }}</a>
+      {% endif %}
+    </div>
   </section>
 
   {% if indart_cf_consult_form is not empty %}

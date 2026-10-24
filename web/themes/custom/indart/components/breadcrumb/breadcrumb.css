@@ -1,0 +1,33 @@
+.breadcrumb{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  font-size:15px;
+  line-height:normal;
+  color:var(--c-text);
+  text-align:left;
+}
+
+.breadcrumb li{
+  display:flex;
+  align-items:center;
+  flex:0 0 auto;
+  width:auto;
+  margin:0;
+  padding:0 10px;
+  list-style:none;
+  white-space:nowrap;
+}
+
+.breadcrumb li:not(:last-child)::after{
+  content:"/";
+  font-size:16px;
+  margin:0 -4px 0 16px;
+}
+
+.breadcrumb a:hover{
+  color:#000;
+}

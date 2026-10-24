@@ -2,25 +2,29 @@
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-intro" data-cf-intro>
     {% if indart_cf_breadcrumb is not empty %}
-      <nav aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
-        <ol class="breadcrumb">
-          {% for crumb in indart_cf_breadcrumb %}
-            <li>
-              {% if crumb.current %}
-                <span aria-current="page">{{ crumb.label }}</span>
-              {% else %}
-                <a href="{{ crumb.url }}">{{ crumb.label }}</a>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ol>
-      </nav>
+      <div class="container-wide c-intro__crumb-wrap">
+        <nav aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
+          <ol class="breadcrumb">
+            {% for crumb in indart_cf_breadcrumb %}
+              <li>
+                {% if crumb.current %}
+                  <span aria-current="page">{{ crumb.label }}</span>
+                {% else %}
+                  <a href="{{ crumb.url }}">{{ crumb.label }}</a>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+        </nav>
+      </div>
     {% endif %}
-    {% if indart_cf_text %}
-      <p class="t-lead">{{ indart_cf_text|striptags }}</p>
-    {% endif %}
-    {% if indart_cf_text_heading %}
-      <h2 class="h-sec">{{ indart_cf_text_heading }}</h2>
-    {% endif %}
+    <div class="container-narrow c-intro__content">
+      {% if indart_cf_text %}
+        <p class="t-lead">{{ indart_cf_text|striptags }}</p>
+      {% endif %}
+      {% if indart_cf_text_heading %}
+        <h2 class="h-sec">{{ indart_cf_text_heading }}</h2>
+      {% endif %}
+    </div>
   </section>
 </div>
