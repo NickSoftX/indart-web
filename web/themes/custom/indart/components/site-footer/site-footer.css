@@ -15,8 +15,6 @@
 .ftr-col ul{margin:0;padding:0;list-style:none}
 .ftr-col li{font-size:18px;line-height:28.8px;color:var(--c-link);min-height:28.8px}
 .ftr-col li a,.ftr-col li span{display:block;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:normal}
-.ftr-col li .ftr-gap-before{display:block;margin-top:28.8px}
-.ftr-col li .ftr-gap-trailing-2{display:block;margin-bottom:57.6px}
 .ftr-col--1{left:32.57vw}.ftr-col--2{left:54.86vw}.ftr-col--3{left:76.875vw}
 .ftr-col{--ftr-col-gap:18px}
 .ftr-col--1{max-width:calc(22.29vw - var(--ftr-col-gap))}
@@ -35,8 +33,6 @@
   .ftr-col{top:38px;--ftr-col-gap:4px}
   .ftr-col h4{font-size:15px;line-height:24px;margin-bottom:17px}
   .ftr-col li{font-size:16px;line-height:25.6px;min-height:25.6px}
-  .ftr-col li .ftr-gap-before{margin-top:25.6px}
-  .ftr-col li .ftr-gap-trailing-2{margin-bottom:51.2px}
   .ftr-col--1{left:32.69vw}.ftr-col--2{left:55.2vw}.ftr-col--3{left:76.34vw}
   .ftr-col--1{max-width:calc(22.51vw - var(--ftr-col-gap))}
   .ftr-col--2{max-width:calc(21.14vw - var(--ftr-col-gap))}

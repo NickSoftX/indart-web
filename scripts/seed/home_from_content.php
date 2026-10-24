@@ -210,10 +210,10 @@ final class IndartHomeFromContentSeeder {
     $menu1 = [
       ['title' => 'Mobilă tapițată', 'ru_title' => $this->resolveCategoryRuLabel('Mobilier tapițat') ?? 'Мягкая мебель', 'uri' => $this->resolveCategoryUriByLabel('mobilier tapițat') ?? 'internal:/catalog/mobilier-tapitat'],
       ['title' => 'Dormitor', 'ru_title' => $this->resolveCategoryRuLabel('Dormitor') ?? 'Спальня', 'uri' => $this->resolveCategoryUriByLabel('dormitor') ?? 'internal:/catalog/dormitor'],
-      ['title' => 'Livingul', 'ru_title' => $this->resolveCategoryRuLabel('Mobilier living') ?? 'Гостиная', 'uri' => $this->resolveCategoryUriByLabel('mobilier living') ?? 'internal:/catalog/mobilier-living', 'classes' => ['ftr-gap-before']],
+      ['title' => 'Livingul', 'ru_title' => $this->resolveCategoryRuLabel('Mobilier living') ?? 'Гостиная', 'uri' => $this->resolveCategoryUriByLabel('mobilier living') ?? 'internal:/catalog/mobilier-living'],
       ['title' => 'Bucataria', 'ru_title' => $this->resolveCategoryRuLabel('Bucătării') ?? 'Кухни', 'uri' => $this->resolveCategoryUriByLabel('bucătării') ?? 'internal:/catalog/bucatarii'],
       ['title' => 'Mobilier comercial', 'ru_title' => $this->resolveCategoryRuLabel('Mobilier comercial') ?? 'Коммерческая мебель', 'uri' => $this->resolveCategoryUriByLabel('mobilier comercial') ?? 'internal:/catalog/mobilier-comercial'],
-      ['title' => 'Dulapuri', 'ru_title' => $this->resolveCategoryRuLabel('Dulapuri') ?? 'Шкафы', 'uri' => $this->resolveCategoryUriByLabel('dulapuri') ?? 'internal:/catalog/dulapuri', 'classes' => ['ftr-gap-before', 'ftr-gap-trailing-2']],
+      ['title' => 'Dulapuri', 'ru_title' => $this->resolveCategoryRuLabel('Dulapuri') ?? 'Шкафы', 'uri' => $this->resolveCategoryUriByLabel('dulapuri') ?? 'internal:/catalog/dulapuri'],
     ];
 
     $menu2 = [

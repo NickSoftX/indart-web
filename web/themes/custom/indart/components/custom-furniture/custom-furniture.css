@@ -225,11 +225,14 @@
 }
 
 .ind-c .breadcrumb li {
+  display: flex;
+  align-items: center;
   flex: 0 0 auto;
   width: auto;
   padding: 0 10px;
   margin: 0;
   list-style: none;
+  white-space: nowrap;
 }
 
 .ind-c .breadcrumb li:not(:last-child)::after {
