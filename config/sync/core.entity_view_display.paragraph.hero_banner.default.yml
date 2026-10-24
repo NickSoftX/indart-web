@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.hero_banner.field_overlay
     - field.field.paragraph.hero_banner.field_items
     - field.field.paragraph.hero_banner.field_media
     - field.field.paragraph.hero_banner.field_subtitle
@@ -14,6 +15,7 @@ bundle: hero_banner
 mode: default
 content: {  }
 hidden:
+  field_overlay: true
   field_items: true
   field_media: true
   field_subtitle: true

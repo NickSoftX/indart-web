@@ -1,0 +1,23 @@
+uuid: 18b3a9c4-783f-4fda-8b3b-c481374e05f4
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_overlay
+    - paragraphs.paragraphs_type.hero_banner
+  module:
+    - options
+id: paragraph.hero_banner.field_overlay
+field_name: field_overlay
+entity_type: paragraph
+bundle: hero_banner
+label: Overlay
+description: 'Întunecă imaginea ca textul alb să fie lizibil.'
+required: true
+translatable: false
+default_value:
+  -
+    value: none
+default_value_callback: ''
+settings: {  }
+field_type: list_string

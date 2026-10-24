@@ -23,14 +23,14 @@ elements: |-
         - in
   category:
     '#type': checkboxes
-    '#title': Категория
-    '#title_display': invisible
+    '#title': 'Что вы хотите заказать?'
+    '#title_display': before
     '#options':
-      bucatarie: КУХНЯ
-      copii: 'МЕБЕЛЬ ДЛЯ ДЕТСКОЙ КОМНАТЫ'
-      birou: 'ОФИСНАЯ МЕБЕЛЬ'
-      hol: ПРИХОЖАЯ
-      dulapuri: 'ШКАФЫ, ХРАНЕНИЕ'
+      bucatarie: Кухня
+      copii: 'Детская комната'
+      birou: 'Офисная мебель'
+      hol: Прихожая
+      dulapuri: 'Шкафы, хранение'
       altceva: Другое
     '#wrapper_attributes':
       class:
@@ -43,6 +43,7 @@ elements: |-
     '#file_extensions': 'jpg jpeg png webp pdf dwg dxf skp doc docx'
     '#max_filesize': '20 MB'
     '#required': false
+    '#upload_button_label': 'Загрузите файл'
     '#wrapper_attributes':
       class:
         - row
@@ -65,6 +66,9 @@ elements: |-
   page_url:
     '#type': hidden
     '#title': URL
+  source:
+    '#type': hidden
+    '#title': Источник
   company_website:
     '#type': textfield
     '#title': Website

@@ -31,21 +31,21 @@ $webform->setElements([
   ],
   'category' => [
     '#type' => 'checkboxes',
-    '#title' => 'Categorie',
-    '#title_display' => 'invisible',
+    '#title' => 'Ce doriți să comandați?',
+    '#title_display' => 'before',
     '#options' => [
-      'bucatarie' => 'BUCĂTĂRIE',
-      'copii' => 'MOBILIER PENTRU CAMERA COPIILOR',
-      'birou' => 'MOBILIER DE BIROU',
-      'hol' => 'HOLUL DE INTRARE',
-      'dulapuri' => 'DULAPURI, DEPOZITARE',
+      'bucatarie' => 'Bucătărie',
+      'copii' => 'Camera copiilor',
+      'birou' => 'Mobilier de birou',
+      'hol' => 'Holul de intrare',
+      'dulapuri' => 'Dulapuri, depozitare',
       'altceva' => 'Altceva',
     ],
     '#wrapper_attributes' => ['class' => ['row']],
   ],
   'attachment' => [
     '#type' => 'managed_file',
-    '#title' => 'schiță sau fotografie',
+    '#title' => 'Schiță sau fotografie',
     '#description' => '',
     '#upload_location' => 'private://calcul-pret',
     '#file_extensions' => 'jpg jpeg png webp pdf dwg dxf skp doc docx',
@@ -69,6 +69,10 @@ $webform->setElements([
   'page_url' => [
     '#type' => 'hidden',
     '#title' => 'URL',
+  ],
+  'source' => [
+    '#type' => 'hidden',
+    '#title' => 'Sursă',
   ],
   'company_website' => [
     '#type' => 'textfield',

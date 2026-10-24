@@ -1,0 +1,36 @@
+uuid: a6cd95f6-5d85-4df0-b4d4-41f8638f31ae
+langcode: ro
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+id: paragraph.field_overlay
+field_name: field_overlay
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: none
+      label: 'Fără overlay'
+    -
+      value: light
+      label: 'Întunecare ușoară'
+    -
+      value: medium
+      label: 'Întunecare medie'
+    -
+      value: strong
+      label: 'Întunecare puternică'
+    -
+      value: gradient
+      label: 'Gradient (jos → sus)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

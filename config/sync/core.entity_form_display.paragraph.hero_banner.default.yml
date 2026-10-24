@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.hero_banner.field_overlay
     - field.field.paragraph.hero_banner.field_items
     - field.field.paragraph.hero_banner.field_media
     - field.field.paragraph.hero_banner.field_subtitle
@@ -12,7 +13,13 @@ id: paragraph.hero_banner.default
 targetEntityType: paragraph
 bundle: hero_banner
 mode: default
-content: {  }
+content:
+  field_overlay:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
 hidden:
   created: true
   field_items: true

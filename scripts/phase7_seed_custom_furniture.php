@@ -110,6 +110,7 @@ final class IndartPhase7CustomFurnitureSeed {
 
         $faqNumber = $weight + 1;
         $node = $this->loadOrCreateFaqNode($category, $faqNumber, $questionRo);
+        $node->setTitle($questionRo);
         $node->set("field_answer", [
           "value" => $answerRo,
           "format" => "basic_html",
@@ -193,6 +194,7 @@ final class IndartPhase7CustomFurnitureSeed {
         "langcode" => "ro",
         "field_title" => trim($this->xpath->query(".//h1[contains(@class,'c-hero__title')]", $hero)?->item(0)?->textContent ?? ""),
         "field_subtitle" => trim($this->xpath->query(".//p[contains(@class,'c-hero__sub')]", $hero)?->item(0)?->textContent ?? ""),
+        "field_overlay" => "medium",
         "field_items" => $statsParagraphs,
       ]);
       if ($heroMedia) {
@@ -202,6 +204,7 @@ final class IndartPhase7CustomFurnitureSeed {
       $heroRu = $heroParagraph->addTranslation("ru", [
         "field_title" => "Мебель на заказ",
         "field_subtitle" => "для вашего дома и бизнеса",
+        "field_overlay" => "medium",
       ]);
       if ($heroMedia) {
         $heroRu->set("field_media", ["target_id" => $heroMedia->id()]);
