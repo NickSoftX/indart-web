@@ -7,6 +7,8 @@ namespace Drupal\Tests\indart_site\Kernel;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\language\Entity\ConfigurableLanguage;
+use Drupal\language\Entity\ContentLanguageSettings;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\paragraphs\Entity\Paragraph;
@@ -24,11 +26,13 @@ final class CustomFurnitureTestPageIsolationTest extends KernelTestBase {
     'entity_reference_revisions',
     'file',
     'field',
+    'language',
     'node',
     'paragraphs',
     'system',
     'text',
     'user',
+    'content_translation',
   ];
 
   /**
@@ -43,7 +47,16 @@ final class CustomFurnitureTestPageIsolationTest extends KernelTestBase {
     $this->installEntitySchema('node');
     $this->installEntitySchema('file');
     $this->installEntitySchema('paragraph');
-    $this->installConfig(['field', 'node']);
+    $this->installEntitySchema('configurable_language');
+    $this->installConfig(['field', 'node', 'language', 'content_translation']);
+
+    foreach (['ro', 'ru'] as $langcode) {
+      if (!ConfigurableLanguage::load($langcode)) {
+        ConfigurableLanguage::createFromLangcode($langcode)->save();
+      }
+    }
+    $this->config('system.site')->set('default_langcode', 'ro')->save();
+    \Drupal::languageManager()->reset();
   }
 
   public function testCloneDeleteTestPageKeepsSourceParagraphTreeIntact(): void {
@@ -51,21 +64,25 @@ final class CustomFurnitureTestPageIsolationTest extends KernelTestBase {
       'type' => 'page',
       'name' => 'Page',
     ])->save();
+    $this->enableTranslation('node', 'page');
 
     ParagraphsType::create([
       'id' => 'cf_parent',
       'label' => 'CF parent',
     ])->save();
+    $this->enableTranslation('paragraph', 'cf_parent');
     ParagraphsType::create([
       'id' => 'cf_child',
       'label' => 'CF child',
     ])->save();
+    $this->enableTranslation('paragraph', 'cf_child');
 
     FieldStorageConfig::create([
       'field_name' => 'field_components',
       'entity_type' => 'node',
       'type' => 'entity_reference_revisions',
       'cardinality' => -1,
+      'translatable' => FALSE,
       'settings' => ['target_type' => 'paragraph'],
     ])->save();
     FieldConfig::create([
@@ -73,6 +90,7 @@ final class CustomFurnitureTestPageIsolationTest extends KernelTestBase {
       'entity_type' => 'node',
       'bundle' => 'page',
       'label' => 'Components',
+      'translatable' => FALSE,
       'settings' => [
         'handler' => 'default:paragraph',
         'handler_settings' => [
@@ -144,6 +162,7 @@ final class CustomFurnitureTestPageIsolationTest extends KernelTestBase {
 
     $sourceNode = Node::create([
       'type' => 'page',
+      'langcode' => 'ro',
       'title' => 'Source page',
       'field_components' => [
         [
@@ -153,6 +172,14 @@ final class CustomFurnitureTestPageIsolationTest extends KernelTestBase {
       ],
     ]);
     $sourceNode->save();
+    $sourceNode->addTranslation('ru', [
+      'title' => 'Source page RU',
+      'status' => 1,
+    ])->save();
+
+    $sourceNodeRu = Node::load((int) $sourceNode->id())?->getTranslation('ru');
+    $this->assertNotNull($sourceNodeRu);
+    $this->assertCount(1, $sourceNodeRu->get('field_components')->referencedEntities());
 
     $sourceParent = Paragraph::load((int) $parent->id());
     $this->assertNotNull($sourceParent);
@@ -162,6 +189,7 @@ final class CustomFurnitureTestPageIsolationTest extends KernelTestBase {
     $clone = $this->cloneParagraphTree($sourceParent);
     $testNode = Node::create([
       'type' => 'page',
+      'langcode' => 'ro',
       'title' => 'Temporary components page',
       'field_components' => [
         [
@@ -171,12 +199,18 @@ final class CustomFurnitureTestPageIsolationTest extends KernelTestBase {
       ],
     ]);
     $testNode->save();
+    $testNode->addTranslation('ru', [
+      'title' => 'Temporary components page RU',
+      'status' => 1,
+    ])->save();
     $testNode->delete();
 
     $sourceNodeReloaded = Node::load((int) $sourceNode->id());
     $this->assertNotNull($sourceNodeReloaded);
     $sourceComponentsAfter = $sourceNodeReloaded->get('field_components')->referencedEntities();
     $this->assertCount(1, $sourceComponentsAfter);
+    $sourceComponentsAfterRu = $sourceNodeReloaded->getTranslation('ru')->get('field_components')->referencedEntities();
+    $this->assertCount(1, $sourceComponentsAfterRu);
 
     $sourceParentAfter = Paragraph::load((int) $sourceParent->id());
     $this->assertNotNull($sourceParentAfter);
@@ -217,6 +251,20 @@ final class CustomFurnitureTestPageIsolationTest extends KernelTestBase {
 
     $clone->save();
     return $clone;
+  }
+
+  private function enableTranslation(string $entityTypeId, string $bundle): void {
+    $settings = ContentLanguageSettings::loadByEntityTypeBundle($entityTypeId, $bundle);
+    if (!$settings) {
+      $settings = ContentLanguageSettings::create([
+        'target_entity_type_id' => $entityTypeId,
+        'target_bundle' => $bundle,
+      ]);
+    }
+    $settings->setDefaultLangcode('site_default');
+    $settings->setLanguageAlterable(TRUE);
+    $settings->setThirdPartySetting('content_translation', 'enabled', TRUE);
+    $settings->save();
   }
 
 }

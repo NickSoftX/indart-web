@@ -653,6 +653,10 @@ function _indart_menu_links(string $menuName, int $depth = 2, bool $includeChild
  *   Link items.
  */
 function _indart_collect_menu_links(array $tree, bool $includeChildren = FALSE): array {
+  $deprecatedFooterClasses = [
+    "ftr-gap-before",
+    "ftr-gap-trailing-2",
+  ];
   $links = [];
   foreach ($tree as $element) {
     if (!isset($element->link) || !method_exists($element->link, "getUrlObject")) {
@@ -664,7 +668,7 @@ function _indart_collect_menu_links(array $tree, bool $includeChildren = FALSE):
     if (!empty($options["attributes"]["class"]) && is_array($options["attributes"]["class"])) {
       foreach ($options["attributes"]["class"] as $class) {
         $value = trim((string) $class);
-        if ($value !== "") {
+        if ($value !== "" && !in_array($value, $deprecatedFooterClasses, TRUE)) {
           $classes[] = $value;
         }
       }

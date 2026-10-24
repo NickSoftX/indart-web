@@ -36,7 +36,7 @@
 .drawer a:focus-visible,.drawer button:focus-visible{outline:2px solid #b0cb1f;outline-offset:2px}
 
 @media (max-width:750px){
-  .drawer{left:0;right:auto;width:90vw;transform:translateX(-100%)}
+  .drawer{left:0;right:auto;width:calc(90 * var(--vw));transform:translateX(-100%)}
   .drawer__close{left:260px;top:25px}
   .drawer__nav{top:33px;width:auto;right:20px}
   .drawer__nav > ul{gap:30px}

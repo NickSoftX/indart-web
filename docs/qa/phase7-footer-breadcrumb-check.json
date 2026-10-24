@@ -1,0 +1,113 @@
+{
+  "baseURL": "https://indart-site.ddev.site",
+  "results": [
+    {
+      "scenario": "cf-ro",
+      "locale": "ro",
+      "page": "/mobila-la-comanda",
+      "width": 1440,
+      "breadcrumbCount": 2,
+      "badWhiteSpace": [],
+      "hasFooterGapClasses": false
+    },
+    {
+      "scenario": "cf-ro",
+      "locale": "ro",
+      "page": "/mobila-la-comanda",
+      "width": 875,
+      "breadcrumbCount": 2,
+      "badWhiteSpace": [],
+      "hasFooterGapClasses": false
+    },
+    {
+      "scenario": "cf-ro",
+      "locale": "ro",
+      "page": "/mobila-la-comanda",
+      "width": 390,
+      "breadcrumbCount": 2,
+      "badWhiteSpace": [],
+      "hasFooterGapClasses": false
+    },
+    {
+      "scenario": "cf-ru",
+      "locale": "ru",
+      "page": "/ru/mebel-na-zakaz",
+      "width": 1440,
+      "breadcrumbCount": 2,
+      "badWhiteSpace": [],
+      "hasFooterGapClasses": false
+    },
+    {
+      "scenario": "cf-ru",
+      "locale": "ru",
+      "page": "/ru/mebel-na-zakaz",
+      "width": 875,
+      "breadcrumbCount": 2,
+      "badWhiteSpace": [],
+      "hasFooterGapClasses": false
+    },
+    {
+      "scenario": "cf-ru",
+      "locale": "ru",
+      "page": "/ru/mebel-na-zakaz",
+      "width": 390,
+      "breadcrumbCount": 2,
+      "badWhiteSpace": [],
+      "hasFooterGapClasses": false
+    },
+    {
+      "scenario": "prod-ro",
+      "locale": "ro",
+      "page": "/catalog/mobilier-tapitat/venezia",
+      "width": 1440,
+      "breadcrumbCount": 4,
+      "badWhiteSpace": [],
+      "hasFooterGapClasses": false
+    },
+    {
+      "scenario": "prod-ro",
+      "locale": "ro",
+      "page": "/catalog/mobilier-tapitat/venezia",
+      "width": 875,
+      "breadcrumbCount": 4,
+      "badWhiteSpace": [],
+      "hasFooterGapClasses": false
+    },
+    {
+      "scenario": "prod-ro",
+      "locale": "ro",
+      "page": "/catalog/mobilier-tapitat/venezia",
+      "width": 390,
+      "breadcrumbCount": 4,
+      "badWhiteSpace": [],
+      "hasFooterGapClasses": false
+    },
+    {
+      "scenario": "prod-ru",
+      "locale": "ru",
+      "page": "/ru/catalog/myagkaya-mebel/venezia",
+      "width": 1440,
+      "breadcrumbCount": 4,
+      "badWhiteSpace": [],
+      "hasFooterGapClasses": false
+    },
+    {
+      "scenario": "prod-ru",
+      "locale": "ru",
+      "page": "/ru/catalog/myagkaya-mebel/venezia",
+      "width": 875,
+      "breadcrumbCount": 4,
+      "badWhiteSpace": [],
+      "hasFooterGapClasses": false
+    },
+    {
+      "scenario": "prod-ru",
+      "locale": "ru",
+      "page": "/ru/catalog/myagkaya-mebel/venezia",
+      "width": 390,
+      "breadcrumbCount": 4,
+      "badWhiteSpace": [],
+      "hasFooterGapClasses": false
+    }
+  ]
+}

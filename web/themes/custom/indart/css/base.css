@@ -8,6 +8,8 @@ img,video,svg{display:block}
 picture.indart-media{display:block;line-height:0}
 picture.indart-media>.indart-media__img{display:block;width:100%;height:auto}
 
+.container{width:100%;max-width:var(--container-max);margin-inline:auto}
+
 /* WCAG touch-target baseline for links/buttons surfaced on category/product pages. */
 .node__links a,
 .indart-fabric-collection__content .field__item > a{
@@ -23,5 +25,21 @@ form#views-exposed-form-projects-block-by-category input#edit-submit-projects{
   min-height:24px;
   padding:4px 8px;
   line-height:1.2;
+}
+
+@media (min-width:1601px){
+  .site-header,
+  .site-footer,
+  .hero,
+  .promo,
+  .catalog-head,
+  .cat-grid,
+  .usp,
+  .why,
+  .node--type-product,
+  .ind-c > section{
+    padding-left:var(--container-offset)!important;
+    padding-right:var(--container-offset)!important;
+  }
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

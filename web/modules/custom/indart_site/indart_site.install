@@ -81,3 +81,84 @@ function indart_site_update_9001(): void {
   $definition = indart_site_schema();
   $schema->createTable('indart_translation_todo', $definition['indart_translation_todo']);
 }
+
+/**
+ * Remove deprecated footer gap classes from footer menu link attributes.
+ */
+function indart_site_update_9002(): string {
+  $deprecatedClasses = ['ftr-gap-before', 'ftr-gap-trailing-2'];
+  $menuNames = ['indart_footer_1', 'indart_footer_2', 'indart_footer_3'];
+  $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+  $ids = \Drupal::entityQuery('menu_link_content')
+    ->condition('menu_name', $menuNames, 'IN')
+    ->accessCheck(FALSE)
+    ->execute();
+  if ($ids === []) {
+    return 'No footer menu links required cleanup.';
+  }
+
+  $updated = 0;
+  $entities = $storage->loadMultiple($ids);
+  foreach ($entities as $entity) {
+    $changed = FALSE;
+    foreach (array_keys($entity->getTranslationLanguages()) as $langcode) {
+      $translation = $entity->hasTranslation($langcode) ? $entity->getTranslation($langcode) : $entity;
+      if ($translation->get('link')->isEmpty()) {
+        continue;
+      }
+
+      $link = $translation->get('link')->first();
+      if (!$link) {
+        continue;
+      }
+      $value = $link->getValue();
+      $options = is_array($value['options'] ?? NULL) ? $value['options'] : [];
+      $attributes = is_array($options['attributes'] ?? NULL) ? $options['attributes'] : [];
+      $classes = [];
+      if (isset($attributes['class'])) {
+        $classes = is_array($attributes['class']) ? $attributes['class'] : [(string) $attributes['class']];
+      }
+
+      $filteredClasses = [];
+      foreach ($classes as $className) {
+        $className = trim((string) $className);
+        if ($className === '' || in_array($className, $deprecatedClasses, TRUE)) {
+          continue;
+        }
+        $filteredClasses[] = $className;
+      }
+      $filteredClasses = array_values(array_unique($filteredClasses));
+      if ($filteredClasses === $classes) {
+        continue;
+      }
+
+      if ($filteredClasses === []) {
+        unset($attributes['class']);
+      }
+      else {
+        $attributes['class'] = $filteredClasses;
+      }
+      if ($attributes === []) {
+        unset($options['attributes']);
+      }
+      else {
+        $options['attributes'] = $attributes;
+      }
+      if ($options === []) {
+        unset($value['options']);
+      }
+      else {
+        $value['options'] = $options;
+      }
+      $translation->set('link', $value);
+      $changed = TRUE;
+    }
+
+    if ($changed) {
+      $entity->save();
+      $updated++;
+    }
+  }
+
+  return sprintf('Cleaned deprecated footer classes on %d menu links.', $updated);
+}

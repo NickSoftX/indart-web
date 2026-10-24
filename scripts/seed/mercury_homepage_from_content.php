@@ -97,6 +97,11 @@ final class IndartMercuryHomepageSeeder {
     $this->ensureFieldStorage("node", "field_needs_translation", "boolean", [], 1, TRUE);
     $this->ensureFieldConfig("node", "page", "field_needs_translation", "Needs translation", [], TRUE);
 
+    $componentsStorage = FieldStorageConfig::loadByName("node", "field_components");
+    if ($componentsStorage) {
+      $componentsStorage->setTranslatable(FALSE)->save();
+    }
+
     $components = FieldConfig::loadByName("node", "page", "field_components");
     if ($components) {
       $settings = $components->getSettings();
@@ -109,7 +114,9 @@ final class IndartMercuryHomepageSeeder {
         "views_block" => "views_block",
       ];
       $settings["handler_settings"]["negate"] = 0;
-      $components->set("settings", $settings)->save();
+      $components->set("settings", $settings);
+      $components->setTranslatable(FALSE);
+      $components->save();
     }
 
     $formDisplay = EntityFormDisplay::load("node.page.default");
@@ -298,6 +305,9 @@ final class IndartMercuryHomepageSeeder {
       "title" => "INDART Home",
       "status" => 1,
     ]);
+    if ($ru->hasField("field_components") && $ru->getFieldDefinition("field_components")->isTranslatable()) {
+      $ru->set("field_components", $components);
+    }
     if ($ru->hasField("field_needs_translation")) {
       $ru->set("field_needs_translation", 1);
     }

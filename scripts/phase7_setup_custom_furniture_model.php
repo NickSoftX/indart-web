@@ -343,7 +343,7 @@ final class IndartPhase7CustomFurnitureModel {
     $handlerSettings = (array) $field->getSetting('handler_settings');
     $handlerSettings['target_bundles'] = $targetBundles;
     $field->setSetting('handler_settings', $handlerSettings);
-    $field->set('translatable', TRUE);
+    $field->set('translatable', FALSE);
     $field->save();
   }
 
