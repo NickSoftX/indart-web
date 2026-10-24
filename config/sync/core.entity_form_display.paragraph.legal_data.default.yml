@@ -1,0 +1,16 @@
+uuid: 852e208e-9c1f-4b8b-a07a-27c1e56de44b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.legal_data.field_title
+    - paragraphs.paragraphs_type.legal_data
+id: paragraph.legal_data.default
+targetEntityType: paragraph
+bundle: legal_data
+mode: default
+content: {  }
+hidden:
+  created: true
+  field_title: true
+  status: true

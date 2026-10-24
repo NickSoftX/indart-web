@@ -1,0 +1,49 @@
+{{ attach_library('indart/contact-page') }}
+{% set modifier = indart_contact_store_modifier ?: 'store--1' %}
+<section class="store {{ modifier }}" data-store-location aria-labelledby="store-{{ indart_contact_store_key|default('entry') }}">
+  <div class="wrap">
+    <div class="store__info">
+      {% if indart_contact_store_title %}
+        <h2 class="store__title" id="store-{{ indart_contact_store_key|default('entry') }}">{{ indart_contact_store_title }}</h2>
+      {% endif %}
+      <div class="store__body">
+        {% if indart_contact_store_address %}
+          <address class="store__addr">{{ indart_contact_store_address }}</address>
+        {% endif %}
+        {% if indart_contact_store_lines %}
+          <ul class="store__lines">
+            {% for line in indart_contact_store_lines %}
+              <li>{{ line|raw }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {% if indart_contact_store_hours_title %}
+          <h3 class="store__hours-title">{{ indart_contact_store_hours_title }}</h3>
+        {% endif %}
+        {% if indart_contact_store_hours %}
+          <ul class="store__hours">
+            {% for row in indart_contact_store_hours %}
+              <li><span>{{ row.day }}</span><span>{{ row.hours }}</span></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if indart_contact_store_map_embed %}
+      <div class="store__map">
+        <iframe
+          class="store__map-frame"
+          src="{{ indart_contact_store_map_embed }}"
+          title="{{ indart_contact_store_map_title }}"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          tabindex="-1"
+        ></iframe>
+        {% if indart_contact_store_map_open %}
+          <a class="store__maplink" href="{{ indart_contact_store_map_open }}" target="_blank" rel="noopener">{{ indart_contact_map_open_label }}</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>

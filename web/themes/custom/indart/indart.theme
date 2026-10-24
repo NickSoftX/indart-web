@@ -31,9 +31,12 @@ function indart_preprocess_page(array &$variables): void {
   $themePath = \Drupal::service("extension.list.theme")->getPath("indart");
   $variables["indart_logo_src"] = base_path() . $themePath . "/images/logo-indart.svg";
   $config = \Drupal::config("indart_site.settings");
+  $contentLangcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  $storeRecords = _indart_store_records($contentLangcode);
 
-  $phones = _indart_string_list($config->get("phones"));
-  $emails = _indart_string_list($config->get("emails"));
+  $phones = _indart_contact_phone_pool($storeRecords, _indart_string_list($config->get("phones")));
+  $emails = _indart_contact_email_pool($storeRecords, _indart_string_list($config->get("emails")));
+  $primaryStore = $storeRecords[0] ?? NULL;
 
   $variables["indart_phones"] = $phones;
   $variables["indart_phone_links"] = _indart_phone_links($phones);
@@ -41,7 +44,6 @@ function indart_preprocess_page(array &$variables): void {
   $variables["indart_main_menu_links"] = _indart_menu_links("main", 3, FALSE);
   $variables["indart_main_menu_tree"] = _indart_menu_tree_links("main", 3);
   $variables["indart_language_switcher_links"] = _indart_language_switcher_links();
-  $contentLangcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   $variables["indart_current_language_code"] = strtoupper($contentLangcode);
   $variables["indart_ui_open_menu_label"] = (string) \Drupal::translation()->translate("Open menu", [], ["context" => "indart"]);
   $variables["indart_ui_close_menu_label"] = (string) \Drupal::translation()->translate("Close menu", [], ["context" => "indart"]);
@@ -71,8 +73,11 @@ function indart_preprocess_page(array &$variables): void {
   $variables["indart_contact_phone_links"] = _indart_phone_links($phones);
   $variables["indart_contact_email"] = $emails[0] ?? "";
   $variables["indart_contact_emails"] = $emails;
-  $variables["indart_contact_address"] = trim((string) ($config->get("main_address") ?? ""));
-  $variables["indart_map_url"] = (string) $config->get("map_url");
+  $variables["indart_contact_address"] = is_array($primaryStore) ? (string) ($primaryStore["address"] ?? "") : trim((string) ($config->get("main_address") ?? ""));
+  $variables["indart_map_url"] = is_array($primaryStore) ? (string) ($primaryStore["map_open"] ?? "") : (string) $config->get("map_url");
+  $variables["indart_store_records"] = $storeRecords;
+  $variables["indart_legal_rows"] = _indart_legal_rows($contentLangcode);
+  $variables["indart_legal_title"] = _indart_legal_title($contentLangcode);
   $variables["indart_legal_data"] = (string) ($config->get("legal_data") ?? "");
   $variables["indart_copyright"] = (string) $config->get("copyright");
   $variables["indart_social_links"] = _indart_social_links($config->get("social") ?? []);
@@ -383,9 +388,85 @@ function indart_preprocess_paragraph(array &$variables): void {
   $parent = method_exists($paragraph, "getParentEntity") ? $paragraph->getParentEntity() : NULL;
   $routeNode = \Drupal::routeMatch()->getParameter("node");
   $contextNode = $parent instanceof NodeInterface ? $parent : ($routeNode instanceof NodeInterface ? $routeNode : NULL);
+  $isContactContext = $contextNode instanceof NodeInterface
+    && $contextNode->bundle() === "page"
+    && _indart_is_contact_page($contextNode);
   $isCustomFurnitureContext = $contextNode instanceof NodeInterface
     && $contextNode->bundle() === "page"
     && _indart_is_custom_furniture_page($contextNode);
+
+  if ($isContactContext) {
+    if ($paragraph->bundle() === "section_heading") {
+      $wrapperClass = trim((string) ($paragraph->hasField("field_section_class") ? $paragraph->get("field_section_class")->value : ""));
+      if (str_starts_with($wrapperClass, "ct-")) {
+        $variables["#attached"]["library"][] = "indart/contact-page";
+        $variables["indart_contact_section_heading"] = [
+          "title" => trim((string) ($paragraph->get("field_section_title")->value ?? "")),
+          "intro" => _indart_entity_text_markup($paragraph, "field_section_intro"),
+          "wrapper_class" => $wrapperClass,
+          "tight" => (bool) ($paragraph->get("field_tight_letter_spacing")->value ?? FALSE),
+        ];
+      }
+    }
+
+    if ($paragraph->bundle() === "page_header") {
+      $variables["#attached"]["library"][] = "indart/contact-page";
+      $variables["indart_contact_header_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
+      $variables["indart_contact_header_lead"] = trim(strip_tags(_indart_entity_text_markup($paragraph, "field_lead")));
+    }
+
+    if ($paragraph->bundle() === "contact_card") {
+      $variables["#attached"]["library"][] = "indart/contact-page";
+      $variables["indart_contact_company_name"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
+      $variables["indart_contact_company_email"] = trim((string) ($paragraph->get("field_email")->value ?? ""));
+      $variables["indart_contact_company_phones"] = [];
+      foreach ($paragraph->get("field_links")->getValue() as $linkItem) {
+        $title = trim((string) ($linkItem["title"] ?? ""));
+        $uri = trim((string) ($linkItem["uri"] ?? ""));
+        if ($title === "" || $uri === "") {
+          continue;
+        }
+        $href = str_starts_with($uri, "tel:") ? substr($uri, 4) : $title;
+        $variables["indart_contact_company_phones"][] = [
+          "label" => $title,
+          "href" => _indart_normalize_phone_href($href),
+        ];
+      }
+    }
+
+    if ($paragraph->bundle() === "store_location") {
+      $variables["#attached"]["library"][] = "indart/contact-page";
+      $storeKey = trim((string) ($paragraph->get("field_store_key")->value ?? ""));
+      $storeData = _indart_store_record_by_key($storeKey, $langcode);
+      $variables["indart_contact_store_key"] = $storeKey;
+      $variables["indart_contact_store_modifier"] = (string) ($storeData["modifier"] ?? "");
+      $variables["indart_contact_store_title"] = (string) ($storeData["title"] ?? "");
+      $variables["indart_contact_store_address"] = (string) ($storeData["address"] ?? "");
+      $variables["indart_contact_store_lines"] = _indart_store_lines_markup($storeData);
+      $variables["indart_contact_store_hours_title"] = $langcode === "ru" ? "Режим работы" : "Program de lucru";
+      $variables["indart_contact_store_hours"] = $storeData["hours"] ?? [];
+      $variables["indart_contact_store_map_embed"] = (string) ($storeData["map_embed"] ?? "");
+      $variables["indart_contact_store_map_open"] = (string) ($storeData["map_open"] ?? "");
+      $variables["indart_contact_store_map_title"] = (string) ($storeData["map_title"] ?? "");
+      $variables["indart_contact_map_open_label"] = $langcode === "ru" ? "Открыть в Google Maps" : "Deschide în Google Maps";
+      $variables["indart_contact_map_load_label"] = $langcode === "ru" ? "Нажмите, чтобы загрузить карту" : "Apasă pentru a încărca harta";
+    }
+
+    if ($paragraph->bundle() === "lead_form") {
+      $variables["#attached"]["library"][] = "indart/contact-page";
+      $variables["#attached"]["library"][] = "indart/lead-form";
+      $variables["indart_contact_form_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
+      $variables["indart_contact_form_lead"] = _indart_entity_text_markup($paragraph, "field_lead");
+      $variables["indart_contact_form"] = _indart_contact_webform_render($paragraph, $langcode, $contextNode instanceof NodeInterface ? $contextNode : NULL);
+    }
+
+    if ($paragraph->bundle() === "legal_data") {
+      $variables["#attached"]["library"][] = "indart/contact-page";
+      $title = trim((string) ($paragraph->get("field_title")->value ?? ""));
+      $variables["indart_contact_legal_title"] = $title !== "" ? $title : _indart_legal_title($langcode);
+      $variables["indart_contact_legal_rows"] = _indart_legal_rows_markup($langcode);
+    }
+  }
 
   if (!$isCustomFurnitureContext) {
     return;
@@ -960,6 +1041,342 @@ function _indart_social_links(array $raw): array {
 }
 
 /**
+ * Build normalized store records from settings config.
+ *
+ * @return array<int, array<string, mixed>>
+ *   Store records.
+ */
+function _indart_store_records(string $langcode): array {
+  $languageManager = \Drupal::languageManager();
+  $language = $languageManager->getLanguage($langcode);
+  if ($language) {
+    $languageManager->setConfigOverrideLanguage($language);
+  }
+  $config = \Drupal::config("indart_site.settings");
+  $stores = $config->get("stores");
+  if ($language) {
+    $languageManager->setConfigOverrideLanguage(NULL);
+  }
+  if (!is_array($stores)) {
+    return [];
+  }
+
+  $records = [];
+  foreach ($stores as $item) {
+    if (!is_array($item)) {
+      continue;
+    }
+    $key = trim((string) ($item["key"] ?? ""));
+    if ($key === "") {
+      continue;
+    }
+    $phones = [];
+    foreach (($item["phones"] ?? []) as $phone) {
+      if (!is_array($phone)) {
+        continue;
+      }
+      $label = trim((string) ($phone["label"] ?? ""));
+      $href = trim((string) ($phone["href"] ?? ""));
+      if ($label === "") {
+        continue;
+      }
+      $phones[] = [
+        "label" => $label,
+        "href" => _indart_normalize_phone_href($href !== "" ? $href : $label),
+      ];
+    }
+
+    $hours = [];
+    foreach (($item["hours"] ?? []) as $row) {
+      if (!is_array($row)) {
+        continue;
+      }
+      $day = trim((string) ($row["day"] ?? ""));
+      $slot = trim((string) ($row["hours"] ?? ""));
+      if ($day === "" && $slot === "") {
+        continue;
+      }
+      $hours[] = [
+        "day" => $day,
+        "hours" => $slot,
+      ];
+    }
+
+    $emails = [];
+    foreach (($item["emails"] ?? []) as $mail) {
+      $value = trim((string) $mail);
+      if ($value !== "") {
+        $emails[] = $value;
+      }
+    }
+
+    $extraLines = [];
+    foreach (($item["extra_lines"] ?? []) as $line) {
+      $value = trim((string) $line);
+      if ($value !== "") {
+        $extraLines[] = $value;
+      }
+    }
+
+    $records[] = [
+      "key" => $key,
+      "modifier" => trim((string) ($item["modifier"] ?? "")),
+      "title" => trim((string) ($item["title"] ?? "")),
+      "address" => trim((string) ($item["address"] ?? "")),
+      "lines" => array_values(array_filter(array_map(
+        static function ($line): array {
+          if (!is_array($line)) {
+            return [];
+          }
+          return [
+            "text" => trim((string) ($line["text"] ?? "")),
+            "uri" => trim((string) ($line["uri"] ?? "")),
+          ];
+        },
+        is_array($item["lines"] ?? NULL) ? $item["lines"] : []
+      ), static fn(array $line): bool => $line["text"] !== "")),
+      "extra_lines" => $extraLines,
+      "phones" => $phones,
+      "emails" => $emails,
+      "hours" => $hours,
+      "map_embed" => trim((string) ($item["map_embed"] ?? "")),
+      "map_open" => trim((string) ($item["map_open"] ?? "")),
+      "map_title" => trim((string) ($item["map_title"] ?? "")),
+    ];
+  }
+
+  return $records;
+}
+
+/**
+ * Resolve one configured store by key.
+ *
+ * @return array<string, mixed>
+ *   Store payload.
+ */
+function _indart_store_record_by_key(string $key, string $langcode): array {
+  foreach (_indart_store_records($langcode) as $store) {
+    if ((string) ($store["key"] ?? "") === $key) {
+      return $store;
+    }
+  }
+  return [];
+}
+
+/**
+ * Build store body lines markup.
+ *
+ * @param array<string, mixed> $store
+ *   Store record.
+ *
+ * @return array<int, string>
+ *   Render-safe lines.
+ */
+function _indart_store_lines_markup(array $store): array {
+  $configuredLines = [];
+  foreach (($store["lines"] ?? []) as $line) {
+    if (!is_array($line)) {
+      continue;
+    }
+    $text = trim((string) ($line["text"] ?? ""));
+    $uri = trim((string) ($line["uri"] ?? ""));
+    if ($text === "") {
+      continue;
+    }
+    if ($uri !== "") {
+      $configuredLines[] = '<a href="' . Html::escape($uri) . '">' . Html::escape($text) . "</a>";
+      continue;
+    }
+    $configuredLines[] = Html::escape($text);
+  }
+  if ($configuredLines !== []) {
+    return $configuredLines;
+  }
+
+  $lines = [];
+  foreach (($store["extra_lines"] ?? []) as $line) {
+    $lines[] = Html::escape((string) $line);
+  }
+  foreach (($store["phones"] ?? []) as $phone) {
+    $label = trim((string) ($phone["label"] ?? ""));
+    $href = trim((string) ($phone["href"] ?? ""));
+    if ($label === "" || $href === "") {
+      continue;
+    }
+    $lines[] = '<a href="tel:' . Html::escape($href) . '">' . Html::escape($label) . "</a>";
+  }
+  foreach (($store["emails"] ?? []) as $mail) {
+    $value = trim((string) $mail);
+    if ($value === "") {
+      continue;
+    }
+    $lines[] = '<a href="mailto:' . Html::escape($value) . '">' . Html::escape($value) . "</a>";
+  }
+  return $lines;
+}
+
+/**
+ * Build merged phone list for shared header/footer rendering.
+ *
+ * @param array<int, array<string, mixed>> $stores
+ *   Store records.
+ * @param array<int, string> $fallback
+ *   Legacy fallback values.
+ *
+ * @return array<int, string>
+ *   Flattened phone labels.
+ */
+function _indart_contact_phone_pool(array $stores, array $fallback): array {
+  $phones = [];
+  foreach ($stores as $store) {
+    foreach (($store["phones"] ?? []) as $phone) {
+      $label = trim((string) ($phone["label"] ?? ""));
+      if ($label !== "") {
+        $phones[] = $label;
+      }
+    }
+  }
+  if ($phones === []) {
+    return $fallback;
+  }
+  return array_values(array_unique($phones));
+}
+
+/**
+ * Build merged email list for shared header/footer rendering.
+ *
+ * @param array<int, array<string, mixed>> $stores
+ *   Store records.
+ * @param array<int, string> $fallback
+ *   Legacy fallback values.
+ *
+ * @return array<int, string>
+ *   Flattened email list.
+ */
+function _indart_contact_email_pool(array $stores, array $fallback): array {
+  $emails = [];
+  foreach ($stores as $store) {
+    foreach (($store["emails"] ?? []) as $email) {
+      $value = trim((string) $email);
+      if ($value !== "") {
+        $emails[] = $value;
+      }
+    }
+  }
+  if ($emails === []) {
+    return $fallback;
+  }
+  return array_values(array_unique($emails));
+}
+
+/**
+ * Resolve localized legal section title.
+ */
+function _indart_legal_title(string $langcode): string {
+  $languageManager = \Drupal::languageManager();
+  $language = $languageManager->getLanguage($langcode);
+  if ($language) {
+    $languageManager->setConfigOverrideLanguage($language);
+  }
+  $title = trim((string) (\Drupal::config("indart_site.settings")->get("legal_title") ?? ""));
+  if ($language) {
+    $languageManager->setConfigOverrideLanguage(NULL);
+  }
+  if ($title !== "") {
+    return $title;
+  }
+  return $langcode === "ru" ? "Юридические данные" : "Date juridice";
+}
+
+/**
+ * Resolve localized legal rows from config.
+ *
+ * @return array<int, array{label: string, value: string, uri: string}>
+ *   Legal rows.
+ */
+function _indart_legal_rows(string $langcode): array {
+  $languageManager = \Drupal::languageManager();
+  $language = $languageManager->getLanguage($langcode);
+  if ($language) {
+    $languageManager->setConfigOverrideLanguage($language);
+  }
+  $rows = \Drupal::config("indart_site.settings")->get("legal_rows");
+  if ($language) {
+    $languageManager->setConfigOverrideLanguage(NULL);
+  }
+  if (!is_array($rows)) {
+    return [];
+  }
+  $out = [];
+  foreach ($rows as $row) {
+    if (!is_array($row)) {
+      continue;
+    }
+    $label = trim((string) ($row["label"] ?? ""));
+    $value = trim((string) ($row["value"] ?? ""));
+    if ($label === "" || $value === "") {
+      continue;
+    }
+    $out[] = [
+      "label" => $label,
+      "value" => $value,
+      "uri" => trim((string) ($row["uri"] ?? "")),
+    ];
+  }
+  return $out;
+}
+
+/**
+ * Build legal rows with optional link markup.
+ *
+ * @return array<int, array{label: string, value: string}>
+ *   Render-ready legal rows.
+ */
+function _indart_legal_rows_markup(string $langcode): array {
+  $rows = [];
+  foreach (_indart_legal_rows($langcode) as $row) {
+    $value = Html::escape($row["value"]);
+    if ($row["uri"] !== "") {
+      $value = '<a href="' . Html::escape($row["uri"]) . '">' . $value . "</a>";
+    }
+    $rows[] = [
+      "label" => $row["label"],
+      "value" => $value,
+    ];
+  }
+  return $rows;
+}
+
+/**
+ * Detect Contact page context by alias/components.
+ */
+function _indart_is_contact_page(NodeInterface $node): bool {
+  if ($node->bundle() !== "page") {
+    return FALSE;
+  }
+  $aliasManager = \Drupal::service("path_alias.manager");
+  $path = "/node/" . $node->id();
+  $aliases = [
+    (string) $aliasManager->getAliasByPath($path, "ro"),
+    (string) $aliasManager->getAliasByPath($path, "ru"),
+  ];
+  foreach ($aliases as $alias) {
+    if (in_array($alias, ["/contacte", "/kontakty", "/ru/kontakty"], TRUE)) {
+      return TRUE;
+    }
+  }
+  if (!$node->hasField("field_components")) {
+    return FALSE;
+  }
+  foreach ($node->get("field_components")->referencedEntities() as $component) {
+    if (in_array($component->bundle(), ["page_header", "contact_card", "store_location", "lead_form", "legal_data"], TRUE)) {
+      return TRUE;
+    }
+  }
+  return FALSE;
+}
+
+/**
  * Load menu label by machine name.
  */
 function _indart_menu_label(string $menuName): string {
@@ -1282,21 +1699,61 @@ function _indart_cf_webform_render(object $paragraph, string $langcode, ?NodeInt
   if (!$webform instanceof Webform) {
     return [];
   }
+  $languageManager = \Drupal::languageManager();
+  $originalOverride = $languageManager->getConfigOverrideLanguage();
+  $language = $languageManager->getLanguage($langcode);
+  if ($language) {
+    $languageManager->setConfigOverrideLanguage($language);
+  }
+  $source = $sourceNode instanceof NodeInterface ? _indart_cf_source_slug($sourceNode) : "";
   $submission = WebformSubmission::create([
     "webform_id" => $webform->id(),
-    "langcode" => $langcode,
   ]);
-  $source = $sourceNode instanceof NodeInterface ? _indart_cf_source_slug($sourceNode) : "";
   $submission->setData([
     "language" => $langcode,
     "page_url" => _indart_cf_current_page_url(),
     "source" => $source,
   ]);
   $form = \Drupal::service("entity.form_builder")->getForm($submission, "add");
+  $languageManager->setConfigOverrideLanguage($originalOverride);
   if (!is_array($form)) {
     return [];
   }
   return _indart_cf_lead_form_prepare($form, "calcul_pret", $langcode, $source);
+}
+
+/**
+ * Render contact webform in Contact page context.
+ */
+function _indart_contact_webform_render(object $paragraph, string $langcode, ?NodeInterface $sourceNode = NULL): array {
+  $webform = $paragraph->hasField("field_webform") ? ($paragraph->get("field_webform")->entity ?? NULL) : NULL;
+  if (!$webform instanceof Webform) {
+    $webform = Webform::load("contact");
+  }
+  if (!$webform instanceof Webform) {
+    return [];
+  }
+  $languageManager = \Drupal::languageManager();
+  $originalOverride = $languageManager->getConfigOverrideLanguage();
+  $language = $languageManager->getLanguage($langcode);
+  if ($language) {
+    $languageManager->setConfigOverrideLanguage($language);
+  }
+  $submission = WebformSubmission::create([
+    "webform_id" => $webform->id(),
+  ]);
+  $source = $sourceNode instanceof NodeInterface ? _indart_cf_source_slug($sourceNode) : "contacte";
+  $submission->setData([
+    "language" => $langcode,
+    "page_url" => _indart_cf_current_page_url(),
+    "source" => $source,
+  ]);
+  $form = \Drupal::service("entity.form_builder")->getForm($submission, "add");
+  $languageManager->setConfigOverrideLanguage($originalOverride);
+  if (!is_array($form)) {
+    return [];
+  }
+  return _indart_cf_lead_form_prepare($form, "contact", $langcode, $source);
 }
 
 /**
@@ -1306,6 +1763,12 @@ function _indart_cf_consult_form(NodeInterface $node, string $langcode): array {
   $webform = Webform::load("comanda");
   if (!$webform) {
     return [];
+  }
+  $languageManager = \Drupal::languageManager();
+  $originalOverride = $languageManager->getConfigOverrideLanguage();
+  $language = $languageManager->getLanguage($langcode);
+  if ($language) {
+    $languageManager->setConfigOverrideLanguage($language);
   }
   $submission = WebformSubmission::create([
     "webform_id" => "comanda",
@@ -1318,6 +1781,7 @@ function _indart_cf_consult_form(NodeInterface $node, string $langcode): array {
     "source" => _indart_cf_source_slug($node),
   ]);
   $form = \Drupal::service("entity.form_builder")->getForm($submission, "add");
+  $languageManager->setConfigOverrideLanguage($originalOverride);
   if (!is_array($form)) {
     return [];
   }
@@ -1344,18 +1808,42 @@ function _indart_cf_lead_form_prepare(array $form, string $webformId, string $la
   if (isset($elements["name"]) && is_array($elements["name"])) {
     $elements["name"]["#wrapper_attributes"]["class"] = array_merge($elements["name"]["#wrapper_attributes"]["class"] ?? [], ["lf__row"]);
     $elements["name"]["#attributes"]["class"] = array_merge($elements["name"]["#attributes"]["class"] ?? [], ["lf__input"]);
+    if ($webformId === "contact" && $langcode === "ru") {
+      $elements["name"]["#title"] = "Имя";
+    }
   }
   if (isset($elements["phone"]) && is_array($elements["phone"])) {
     $elements["phone"]["#wrapper_attributes"]["class"] = array_merge($elements["phone"]["#wrapper_attributes"]["class"] ?? [], ["lf__row"]);
     $elements["phone"]["#attributes"]["class"] = array_merge($elements["phone"]["#attributes"]["class"] ?? [], ["lf__input"]);
+    if ($webformId === "contact") {
+      if ($langcode === "ru") {
+        $elements["phone"]["#title"] = "Телефон";
+      }
+      $elements["phone"]["#attributes"]["placeholder"] = $langcode === "ru" ? "+373 ___ __ ___" : "+373 ___ __ ___";
+    }
+  }
+
+  if ($webformId === "contact" && isset($elements["name"], $elements["phone"]) && is_array($elements["name"]) && is_array($elements["phone"])) {
+    $elements["name"]["#prefix"] = ($elements["name"]["#prefix"] ?? "") . '<div class="lf__grid2">';
+    $elements["phone"]["#suffix"] = ($elements["phone"]["#suffix"] ?? "") . "</div>";
   }
   if (isset($elements["message"]) && is_array($elements["message"])) {
     $elements["message"]["#wrapper_attributes"]["class"] = array_merge($elements["message"]["#wrapper_attributes"]["class"] ?? [], ["lf__row"]);
-    $elements["message"]["#title"] = $langcode === "ru" ? "Краткое описание" : "Scurtă descriere";
+    if (in_array($webformId, ["calcul_pret", "comanda"], TRUE)) {
+      $elements["message"]["#title"] = $langcode === "ru" ? "Краткое описание" : "Scurtă descriere";
+    }
     $elements["message"]["#attributes"]["class"] = array_merge($elements["message"]["#attributes"]["class"] ?? [], ["lf__input"]);
-    $elements["message"]["#attributes"]["placeholder"] = $langcode === "ru"
-      ? "Размеры, материалы, желаемые сроки…"
-      : "Dimensiuni, materiale, termen dorit…";
+    if (in_array($webformId, ["calcul_pret", "comanda"], TRUE)) {
+      $elements["message"]["#attributes"]["placeholder"] = $langcode === "ru"
+        ? "Размеры, материалы, желаемые сроки…"
+        : "Dimensiuni, materiale, termen dorit…";
+    }
+    if ($webformId === "contact") {
+      $elements["message"]["#title"] = $langcode === "ru" ? "Сообщение" : "Mesaj";
+      $elements["message"]["#attributes"]["placeholder"] = $langcode === "ru"
+        ? "Чем можем вам помочь?"
+        : "Cu ce vă putem ajuta?";
+    }
   }
 
   if (isset($elements["category"]) && is_array($elements["category"])) {
@@ -1363,6 +1851,28 @@ function _indart_cf_lead_form_prepare(array $form, string $webformId, string $la
     $elements["category"]["#attributes"]["class"] = array_merge($elements["category"]["#attributes"]["class"] ?? [], ["lf__chips"]);
     $elements["category"]["#title"] = $langcode === "ru" ? "Что вы хотите заказать?" : "Ce doriți să comandați?";
     $elements["category"]["#title_display"] = "before";
+  }
+
+  if (isset($elements["company_website"]) && is_array($elements["company_website"])) {
+    $elements["company_website"]["#title"] = "";
+    $elements["company_website"]["#title_display"] = "invisible";
+    $elements["company_website"]["#wrapper_attributes"] = array_merge(
+      $elements["company_website"]["#wrapper_attributes"] ?? [],
+      [
+        "class" => array_merge($elements["company_website"]["#wrapper_attributes"]["class"] ?? [], ["visually-hidden", "indart-hp"]),
+        "aria-hidden" => "true",
+        "hidden" => "hidden",
+      ]
+    );
+    $elements["company_website"]["#attributes"] = array_merge(
+      $elements["company_website"]["#attributes"] ?? [],
+      [
+        "autocomplete" => "off",
+        "tabindex" => "-1",
+        "aria-hidden" => "true",
+      ]
+    );
+    $elements["company_website"]["#weight"] = 999;
   }
 
   if (isset($elements["attachment"]) && is_array($elements["attachment"])) {
@@ -1389,6 +1899,9 @@ function _indart_cf_lead_form_prepare(array $form, string $webformId, string $la
   }
   if (isset($elements["consent"]) && is_array($elements["consent"])) {
     $elements["consent"]["#wrapper_attributes"]["class"] = array_merge($elements["consent"]["#wrapper_attributes"]["class"] ?? [], ["lf__row", "lf__consent-wrap"]);
+    if ($webformId === "contact" && $langcode === "ru") {
+      $elements["consent"]["#title"] = 'Согласен(на) с обработкой персональных данных согласно <a href="/ru/politika-konfidencialnosti">политике конфиденциальности</a>.';
+    }
   }
 
   if (isset($elements["actions"]["submit"]) && is_array($elements["actions"]["submit"])) {
@@ -1396,6 +1909,21 @@ function _indart_cf_lead_form_prepare(array $form, string $webformId, string $la
   }
   if (isset($form["actions"]["submit"]) && is_array($form["actions"]["submit"])) {
     $form["actions"]["submit"]["#attributes"]["class"] = array_merge($form["actions"]["submit"]["#attributes"]["class"] ?? [], ["lf__submit"]);
+  }
+  if ($webformId === "contact") {
+    $form["#attributes"]["class"] = array_merge($form["#attributes"]["class"] ?? [], ["lf--contact"]);
+    if (isset($elements["actions"]["submit"]) && is_array($elements["actions"]["submit"])) {
+      $elements["actions"]["submit"]["#value"] = $langcode === "ru" ? "Отправить сообщение" : "Trimite mesajul";
+    }
+    if (isset($form["actions"]["submit"]) && is_array($form["actions"]["submit"])) {
+      $form["actions"]["submit"]["#value"] = $langcode === "ru" ? "Отправить сообщение" : "Trimite mesajul";
+    }
+    if (isset($elements["name"]) && is_array($elements["name"])) {
+      $elements["name"]["#wrapper_attributes"]["class"] = array_merge($elements["name"]["#wrapper_attributes"]["class"] ?? [], ["js-form-item-name"]);
+    }
+    if (isset($elements["phone"]) && is_array($elements["phone"])) {
+      $elements["phone"]["#wrapper_attributes"]["class"] = array_merge($elements["phone"]["#wrapper_attributes"]["class"] ?? [], ["js-form-item-phone"]);
+    }
   }
 
   return $form;
@@ -1447,7 +1975,7 @@ function _indart_cf_contact_url(string $langcode): string {
       return $target->toUrl()->toString();
     }
   }
-  return $langcode === "ru" ? "/ru/contacte" : "/contacte";
+  return $langcode === "ru" ? "/ru/kontakty" : "/contacte";
 }
 
 /**
@@ -2262,6 +2790,31 @@ function _indart_product_order_form(NodeInterface $node, string $langcode): arra
   $form = \Drupal::service("entity.form_builder")->getForm($submission, "add");
   if (!is_array($form)) {
     return [];
+  }
+  $elements =& $form;
+  if (isset($form["elements"]) && is_array($form["elements"])) {
+    $elements =& $form["elements"];
+  }
+  if (isset($elements["company_website"]) && is_array($elements["company_website"])) {
+    $elements["company_website"]["#title"] = "";
+    $elements["company_website"]["#title_display"] = "invisible";
+    $elements["company_website"]["#wrapper_attributes"] = array_merge(
+      $elements["company_website"]["#wrapper_attributes"] ?? [],
+      [
+        "class" => array_merge($elements["company_website"]["#wrapper_attributes"]["class"] ?? [], ["visually-hidden", "indart-hp"]),
+        "aria-hidden" => "true",
+        "hidden" => "hidden",
+      ]
+    );
+    $elements["company_website"]["#attributes"] = array_merge(
+      $elements["company_website"]["#attributes"] ?? [],
+      [
+        "autocomplete" => "off",
+        "tabindex" => "-1",
+        "aria-hidden" => "true",
+      ]
+    );
+    $elements["company_website"]["#weight"] = 999;
   }
   $form["#attributes"]["class"] = array_merge($form["#attributes"]["class"] ?? [], ["order__webform"]);
   $form["source"] = [

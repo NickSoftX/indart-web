@@ -1,0 +1,16 @@
+uuid: c48d27d3-1d5c-45a3-9ff1-8162d4016ad9
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.lead_form
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.lead_form
+target_entity_type_id: paragraph
+target_bundle: lead_form
+default_langcode: site_default
+language_alterable: true

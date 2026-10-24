@@ -1,0 +1,20 @@
+uuid: addbc144-d466-4c6a-9d7d-1ffc59a142c1
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.lead_form.field_lead
+    - field.field.paragraph.lead_form.field_title
+    - field.field.paragraph.lead_form.field_webform
+    - paragraphs.paragraphs_type.lead_form
+id: paragraph.lead_form.default
+targetEntityType: paragraph
+bundle: lead_form
+mode: default
+content: {  }
+hidden:
+  created: true
+  field_lead: true
+  field_title: true
+  field_webform: true
+  status: true

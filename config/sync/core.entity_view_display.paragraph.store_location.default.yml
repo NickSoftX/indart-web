@@ -1,0 +1,18 @@
+uuid: d741248e-f2fa-4a15-b10d-801994d000f8
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.store_location.field_address
+    - field.field.paragraph.store_location.field_store_key
+    - field.field.paragraph.store_location.field_title
+    - paragraphs.paragraphs_type.store_location
+id: paragraph.store_location.default
+targetEntityType: paragraph
+bundle: store_location
+mode: default
+content: {  }
+hidden:
+  field_address: true
+  field_store_key: true
+  field_title: true

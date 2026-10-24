@@ -1,0 +1,19 @@
+uuid: e6dd2093-792c-440d-a03b-441e8ee45f51
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.lead_form
+id: paragraph.lead_form.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: lead_form
+label: Title
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,309 @@
+.lf {
+  position: relative;
+  padding: 40px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -32px rgba(19, 19, 19, .28);
+  text-align: left;
+  font-family: "Montserrat", sans-serif;
+}
+
+.lf__title {
+  margin: 0 0 6px;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+  color: #000;
+  text-transform: uppercase;
+}
+
+.lf__intro {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--c-text);
+}
+
+.lf .form-item,
+.lf fieldset {
+  margin: 0;
+}
+
+.lf .lf__row + .lf__row,
+.lf .form-item + .form-item,
+.lf fieldset + .form-item,
+.lf .form-item + fieldset,
+.lf fieldset + fieldset {
+  margin-top: 22px;
+}
+
+.lf label,
+.lf .lf__label,
+.lf .fieldset-legend {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--c-text);
+}
+
+.lf legend {
+  display: block;
+  width: 100%;
+  padding: 0;
+}
+
+.lf .lf__input,
+.lf input[type="text"],
+.lf input[type="tel"],
+.lf input[type="email"],
+.lf textarea {
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid #e1e1e1;
+  border-radius: 10px;
+  background: #fafafa;
+  font: 17px/1.4 "Montserrat", sans-serif;
+  color: #131313;
+  transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+
+.lf textarea {
+  min-height: 104px;
+  height: auto;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.lf--contact textarea.lf__input {
+  min-height: 125px;
+  padding: 14px 16px;
+}
+
+.lf--contact .lf__grid2 + .form-item {
+  margin-top: 22px;
+}
+
+.lf input::placeholder,
+.lf textarea::placeholder {
+  color: #a8a8a8;
+}
+
+.lf .lf__input:hover,
+.lf input[type="text"]:hover,
+.lf input[type="tel"]:hover,
+.lf input[type="email"]:hover,
+.lf textarea:hover {
+  border-color: #c2c2c2;
+}
+
+.lf .lf__input:focus,
+.lf input[type="text"]:focus,
+.lf input[type="tel"]:focus,
+.lf input[type="email"]:focus,
+.lf textarea:focus {
+  outline: 0;
+  border-color: #131313;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(176, 203, 31, .45);
+}
+
+.lf .webform-button--submit,
+.lf .lf__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 54px;
+  margin-top: 26px;
+  border: 0;
+  border-radius: 10px;
+  background: #131313;
+  color: #fff;
+  font: 15px/1 "Montserrat", sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+
+.lf .webform-button--submit:hover,
+.lf .lf__submit:hover {
+  background: #b0cb1f;
+  color: #131313;
+}
+
+.lf .webform-button--submit:focus-visible,
+.lf .lf__submit:focus-visible {
+  outline: 2px solid #b0cb1f;
+  outline-offset: 3px;
+}
+
+.lf .webform-confirmation__message,
+.lf .messages--status {
+  padding: 24px 0 8px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #131313;
+}
+
+.lf .form-item--error-message {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #c0392b;
+}
+
+.lf input[aria-invalid="true"],
+.lf textarea[aria-invalid="true"] {
+  border-color: #c0392b;
+  box-shadow: none;
+}
+
+.lf .form-item-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  text-align: left;
+}
+
+.lf .form-item-consent input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  border: 1px solid #c2c2c2;
+  border-radius: 4px;
+  background: #fff center / 12px no-repeat;
+  cursor: pointer;
+}
+
+.lf .form-item-consent input[type="checkbox"]:checked {
+  background-color: #131313;
+  border-color: #131313;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M6.3 11.8 2.5 8l1.4-1.4 2.4 2.4 5.8-5.8 1.4 1.4z'/%3E%3C/svg%3E");
+}
+
+.lf .form-item-consent label {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--c-text);
+}
+
+.lf .form-item-consent a {
+  color: #131313;
+  text-decoration: underline;
+}
+
+.lf .lf__drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px dashed #c2c2c2;
+  border-radius: 10px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+
+.lf .lf__drop:hover,
+.lf .lf__drop:focus-within {
+  border-color: #131313;
+  background: #fff;
+}
+
+.lf .lf__drop .form-managed-file {
+  position: absolute;
+  inset: 0;
+}
+
+.lf .lf__drop input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lf .form-managed-file .button {
+  display: none !important;
+}
+
+.lf .form-item-attachment .description {
+  display: none;
+}
+
+.lf .lf__file {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 8px 8px 8px 14px;
+  border-radius: 8px;
+  background: #f2f2f2;
+  font-size: 14px;
+  color: #131313;
+}
+
+.lf .lf__file.is-on {
+  display: flex;
+}
+
+.lf .lf__file .lf__file-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #131313;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Contact form specific 2-column layout. */
+@media (min-width: 751px) {
+  .lf--contact .lf__grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
+  }
+
+  .lf--contact .lf__grid2 > .form-item + .form-item {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 750px) {
+  .lf {
+    padding: 28px 20px;
+  }
+
+  .lf--contact .lf__grid2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .lf--contact .lf__grid2 > .form-item + .form-item {
+    margin-top: 22px;
+  }
+}

@@ -8,6 +8,7 @@ dependencies:
     - paragraphs.paragraphs_type.accordion_gallery
     - paragraphs.paragraphs_type.accordion_steps
     - paragraphs.paragraphs_type.brand_list
+    - paragraphs.paragraphs_type.contact_card
     - paragraphs.paragraphs_type.cta_banner
     - paragraphs.paragraphs_type.cta_buttons
     - paragraphs.paragraphs_type.faq_tabs
@@ -17,11 +18,15 @@ dependencies:
     - paragraphs.paragraphs_type.image_card_pair
     - paragraphs.paragraphs_type.image_grid
     - paragraphs.paragraphs_type.image_text
+    - paragraphs.paragraphs_type.lead_form
+    - paragraphs.paragraphs_type.legal_data
     - paragraphs.paragraphs_type.logo_grid
+    - paragraphs.paragraphs_type.page_header
     - paragraphs.paragraphs_type.section_heading
     - paragraphs.paragraphs_type.text_block
     - paragraphs.paragraphs_type.video
     - paragraphs.paragraphs_type.video_grid
+    - paragraphs.paragraphs_type.store_location
     - paragraphs.paragraphs_type.views_block
     - paragraphs.paragraphs_type.webform_block
   module:
@@ -59,5 +64,10 @@ settings:
       webform_block: webform_block
       faq_tabs: faq_tabs
       cta_banner: cta_banner
+      page_header: page_header
+      contact_card: contact_card
+      store_location: store_location
+      lead_form: lead_form
+      legal_data: legal_data
     negate: 0
 field_type: entity_reference_revisions

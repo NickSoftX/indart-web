@@ -1,0 +1,10 @@
+uuid: 3ae4fa71-3071-4a0f-819e-8fd816cfb4f1
+langcode: ro
+status: true
+dependencies: {  }
+id: lead_form
+label: 'Lead form'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

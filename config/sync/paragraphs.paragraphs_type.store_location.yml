@@ -1,0 +1,10 @@
+uuid: 9e26c42d-435e-446f-898d-ab5c5664676a
+langcode: ro
+status: true
+dependencies: {  }
+id: store_location
+label: 'Store location'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

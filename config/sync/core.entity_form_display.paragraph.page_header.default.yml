@@ -1,0 +1,18 @@
+uuid: 6cfd22c1-7365-4be0-80e7-7008558218ec
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.page_header.field_lead
+    - field.field.paragraph.page_header.field_title
+    - paragraphs.paragraphs_type.page_header
+id: paragraph.page_header.default
+targetEntityType: paragraph
+bundle: page_header
+mode: default
+content: {  }
+hidden:
+  created: true
+  field_lead: true
+  field_title: true
+  status: true

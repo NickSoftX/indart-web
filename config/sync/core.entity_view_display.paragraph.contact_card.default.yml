@@ -1,0 +1,18 @@
+uuid: fd8d3a17-5144-4d56-966f-eb433c79bde3
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.contact_card.field_email
+    - field.field.paragraph.contact_card.field_links
+    - field.field.paragraph.contact_card.field_title
+    - paragraphs.paragraphs_type.contact_card
+id: paragraph.contact_card.default
+targetEntityType: paragraph
+bundle: contact_card
+mode: default
+content: {  }
+hidden:
+  field_email: true
+  field_links: true
+  field_title: true

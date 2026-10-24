@@ -1,0 +1,19 @@
+uuid: cb38d26c-590d-4410-808a-ce6bbe85f3f6
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+id: paragraph.field_address
+field_name: field_address
+entity_type: paragraph
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

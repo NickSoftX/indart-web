@@ -15,8 +15,8 @@ bundle: hero_banner
 mode: default
 content: {  }
 hidden:
-  field_overlay: true
   field_items: true
   field_media: true
+  field_overlay: true
   field_subtitle: true
   field_title: true

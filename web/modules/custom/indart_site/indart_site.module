@@ -2,13 +2,15 @@
 
 declare(strict_types=1);
 
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Url;
-use Drupal\Component\Utility\Html;
+use Drupal\file\Entity\File;
 use Drupal\image\Entity\ImageStyle;
+use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\webform\Entity\Webform;
@@ -85,6 +87,21 @@ function indart_site_collect_entity_todos(Connection $database, ContentEntityInt
 }
 
 /**
+ * Implements hook_module_implements_alter().
+ */
+function indart_site_module_implements_alter(array &$implementations, $hook): void {
+  if (!in_array($hook, ['page_attachments_alter', 'html_head_alter'], TRUE)) {
+    return;
+  }
+  if (!isset($implementations['indart_site'])) {
+    return;
+  }
+  $weight = $implementations['indart_site'];
+  unset($implementations['indart_site']);
+  $implementations['indart_site'] = $weight;
+}
+
+/**
  * Implements hook_page_attachments().
  */
 function indart_site_page_attachments(array &$attachments): void {
@@ -94,6 +111,25 @@ function indart_site_page_attachments(array &$attachments): void {
   }
 
   $node = \Drupal::routeMatch()->getParameter('node');
+  $isContactPage = $node instanceof NodeInterface && indart_site_is_contact_page($node);
+  if (!$isContactPage) {
+    $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+    $organizationSchema = indart_site_organization_schema($langcode);
+    if ($organizationSchema !== []) {
+      $schemaJson = json_encode([$organizationSchema], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+      if (is_string($schemaJson)) {
+        $attachments['#attached']['html_head'][] = [
+          [
+            '#tag' => 'script',
+            '#attributes' => ['type' => 'application/ld+json'],
+            '#value' => Markup::create($schemaJson),
+          ],
+          'indart_global_org_schema',
+        ];
+      }
+    }
+  }
+
   if (!$node instanceof NodeInterface) {
     return;
   }
@@ -112,6 +148,41 @@ function indart_site_page_attachments(array &$attachments): void {
     ],
     'indart_xdefault_node_' . (string) $node->id(),
   ];
+
+  foreach (['ro', 'ru'] as $langcode) {
+    if (!$node->hasTranslation($langcode) && $node->language()->getId() !== $langcode) {
+      continue;
+    }
+    $translated = $node->hasTranslation($langcode) ? $node->getTranslation($langcode) : $node;
+    $attachments['#attached']['html_head'][] = [
+      [
+        '#tag' => 'link',
+        '#attributes' => [
+          'rel' => 'alternate',
+          'hreflang' => $langcode,
+          'href' => $translated->toUrl('canonical', ['absolute' => TRUE])->toString(),
+        ],
+      ],
+      'indart_alt_' . $langcode . '_node_' . (string) $node->id(),
+    ];
+  }
+
+  if (indart_site_is_contact_page($node)) {
+    $schema = indart_site_contact_schema($node);
+    if ($schema !== []) {
+      $schemaJson = json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+      if (is_string($schemaJson)) {
+        $attachments['#attached']['html_head'][] = [
+          [
+            '#tag' => 'script',
+            '#attributes' => ['type' => 'application/ld+json'],
+            '#value' => Markup::create($schemaJson),
+          ],
+          'indart_contact_schema_' . (string) $node->id(),
+        ];
+      }
+    }
+  }
 
   if ($node->bundle() !== 'product') {
     return;
@@ -133,6 +204,98 @@ function indart_site_page_attachments(array &$attachments): void {
     ],
     'indart_product_schema_' . (string) $node->id(),
   ];
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ */
+function indart_site_page_attachments_alter(array &$attachments): void {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  $isContactPage = $node instanceof NodeInterface && indart_site_is_contact_page($node);
+
+  $seenHreflang = [];
+  $filteredHead = [];
+  foreach (($attachments['#attached']['html_head'] ?? []) as $entry) {
+    if (!is_array($entry) || !isset($entry[0]) || !is_array($entry[0])) {
+      $filteredHead[] = $entry;
+      continue;
+    }
+    $element = $entry[0];
+    $key = (string) ($entry[1] ?? '');
+    if (($element['#tag'] ?? '') === 'link') {
+      $attributes = $element['#attributes'] ?? [];
+      if (($attributes['rel'] ?? '') === 'alternate' && !empty($attributes['hreflang'])) {
+        $hreflang = mb_strtolower((string) $attributes['hreflang']);
+        if (isset($seenHreflang[$hreflang])) {
+          continue;
+        }
+        $seenHreflang[$hreflang] = TRUE;
+      }
+    }
+    if (
+      $isContactPage
+      && ($element['#tag'] ?? '') === 'script'
+      && (($element['#attributes']['type'] ?? '') === 'application/ld+json')
+      && !str_starts_with($key, 'indart_contact_schema_')
+    ) {
+      continue;
+    }
+    $filteredHead[] = $entry;
+  }
+  $attachments['#attached']['html_head'] = $filteredHead;
+
+  $filteredHeadLinks = [];
+  foreach (($attachments['#attached']['html_head_link'] ?? []) as $entry) {
+    if (!is_array($entry) || !isset($entry[0]) || !is_array($entry[0])) {
+      $filteredHeadLinks[] = $entry;
+      continue;
+    }
+    $attributes = $entry[0];
+    if (($attributes['rel'] ?? '') === 'alternate' && !empty($attributes['hreflang'])) {
+      $hreflang = mb_strtolower((string) $attributes['hreflang']);
+      if (isset($seenHreflang[$hreflang])) {
+        continue;
+      }
+      $seenHreflang[$hreflang] = TRUE;
+    }
+    $filteredHeadLinks[] = $entry;
+  }
+  $attachments['#attached']['html_head_link'] = $filteredHeadLinks;
+}
+
+/**
+ * Implements hook_html_head_alter().
+ */
+function indart_site_html_head_alter(array &$head_elements): void {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  $isContactPage = $node instanceof NodeInterface && indart_site_is_contact_page($node);
+  $seenHreflang = [];
+
+  foreach ($head_elements as $key => $element) {
+    if (!is_array($element)) {
+      continue;
+    }
+    if (($element['#tag'] ?? '') === 'link') {
+      $attributes = $element['#attributes'] ?? [];
+      if (($attributes['rel'] ?? '') === 'alternate' && !empty($attributes['hreflang'])) {
+        $hreflang = mb_strtolower((string) $attributes['hreflang']);
+        if (isset($seenHreflang[$hreflang])) {
+          unset($head_elements[$key]);
+          continue;
+        }
+        $seenHreflang[$hreflang] = TRUE;
+      }
+    }
+
+    if (
+      $isContactPage
+      && ($element['#tag'] ?? '') === 'script'
+      && (($element['#attributes']['type'] ?? '') === 'application/ld+json')
+      && !str_starts_with((string) $key, 'indart_contact_schema_')
+    ) {
+      unset($head_elements[$key]);
+    }
+  }
 }
 
 /**
@@ -159,6 +322,27 @@ function indart_site_metatags_alter(array &$metatags, array $context = []): void
   }
 
   $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof NodeInterface && indart_site_is_contact_page($node)) {
+    $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+    $titles = [
+      'ro' => 'Contacte | INDART',
+      'ru' => 'Контакты | INDART',
+    ];
+    $descriptions = [
+      'ro' => 'Contacte INDART: showroom și sediul central pe str. Miron Costin 7 și showroom în CreatorMOLL, Chișinău. Telefoane, program de lucru, date juridice.',
+      'ru' => 'Контакты INDART: шоурум и центральный офис на ул. Мирон Костин, 7 и шоурум в CreatorMOLL, Кишинёв. Телефоны, график работы и юридические данные.',
+    ];
+    $title = $titles[$langcode] ?? $titles['ro'];
+    $description = $descriptions[$langcode] ?? $descriptions['ro'];
+    $metatags['title'] = $title;
+    $metatags['description'] = $description;
+    $metatags['og_title'] = $title;
+    $metatags['og_description'] = $description;
+    $metatags['twitter_cards_title'] = $title;
+    $metatags['twitter_cards_description'] = $description;
+    return;
+  }
+
   if (!$node instanceof NodeInterface || $node->bundle() !== 'product') {
     return;
   }
@@ -352,18 +536,375 @@ function indart_site_product_schema(NodeInterface $node): array {
 }
 
 /**
+ * Detect Contact page by alias.
+ */
+function indart_site_is_contact_page(NodeInterface $node): bool {
+  if ($node->bundle() !== 'page') {
+    return FALSE;
+  }
+  $aliasManager = \Drupal::service('path_alias.manager');
+  $path = '/node/' . $node->id();
+  $aliases = [
+    (string) $aliasManager->getAliasByPath($path, 'ro'),
+    (string) $aliasManager->getAliasByPath($path, 'ru'),
+  ];
+  foreach ($aliases as $alias) {
+    if (in_array($alias, ['/contacte', '/kontakty', '/ru/kontakty'], TRUE)) {
+      return TRUE;
+    }
+  }
+  return FALSE;
+}
+
+/**
+ * Build contact page JSON-LD payload.
+ *
+ * @return array<int, array<string, mixed>>
+ *   Schema entries.
+ */
+function indart_site_contact_schema(NodeInterface $node): array {
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  $settings = indart_site_contact_settings($langcode);
+  $stores = is_array($settings['stores'] ?? NULL) ? $settings['stores'] : [];
+  $organization = indart_site_organization_schema($langcode);
+  if ($organization === []) {
+    return [];
+  }
+  $orgId = (string) ($organization['@id'] ?? '');
+  $defaultLangcode = \Drupal::languageManager()->getDefaultLanguage()->getId();
+  $roNode = $node->hasTranslation($defaultLangcode) ? $node->getTranslation($defaultLangcode) : $node;
+  $contactUrl = $roNode->toUrl('canonical', ['absolute' => TRUE])->toString();
+
+  $schema = [$organization];
+  foreach ($stores as $store) {
+    if (!is_array($store)) {
+      continue;
+    }
+    $storeName = trim((string) ($store['title'] ?? ''));
+    $storeName = preg_replace('/\s*\R+\s*/u', ' – ', $storeName) ?? $storeName;
+    $phones = indart_site_store_phones_e164($store);
+    $entry = [
+      '@context' => 'https://schema.org',
+      '@type' => ['FurnitureStore', 'LocalBusiness'],
+      'name' => $storeName,
+      'url' => $contactUrl,
+      'hasMap' => trim((string) ($store['map_open'] ?? '')),
+      'address' => [
+        '@type' => 'PostalAddress',
+        'streetAddress' => trim((string) ($store['address'] ?? '')),
+        'addressLocality' => 'Chișinău',
+        'addressCountry' => 'MD',
+      ],
+      'telephone' => $phones,
+      'email' => array_values(array_filter(array_map(static fn($value): string => trim((string) $value), $store['emails'] ?? []))),
+      'openingHoursSpecification' => indart_site_opening_hours_schema($store['hours'] ?? []),
+    ];
+    if ($orgId !== '') {
+      $entry['parentOrganization'] = ['@id' => $orgId];
+    }
+    if ($entry['hasMap'] === '') {
+      unset($entry['hasMap']);
+    }
+    if ($entry['telephone'] === []) {
+      unset($entry['telephone']);
+    }
+    if ($entry['email'] === []) {
+      unset($entry['email']);
+    }
+    if ($entry['openingHoursSpecification'] === []) {
+      unset($entry['openingHoursSpecification']);
+    }
+    if (isset($store['geo']) && is_array($store['geo'])) {
+      $lat = (float) ($store['geo']['lat'] ?? 0);
+      $lng = (float) ($store['geo']['lng'] ?? 0);
+      if ($lat !== 0.0 && $lng !== 0.0) {
+        $entry['geo'] = [
+          '@type' => 'GeoCoordinates',
+          'latitude' => $lat,
+          'longitude' => $lng,
+        ];
+      }
+    }
+    $schema[] = $entry;
+  }
+
+  return $schema;
+}
+
+/**
+ * Build Organization schema from shared contact settings.
+ *
+ * @return array<string, mixed>
+ *   Organization schema object.
+ */
+function indart_site_organization_schema(string $langcode): array {
+  $settings = indart_site_contact_settings($langcode);
+  $stores = is_array($settings['stores'] ?? NULL) ? $settings['stores'] : [];
+  $legalRows = is_array($settings['legal_rows'] ?? NULL) ? $settings['legal_rows'] : [];
+  $defaultLanguage = \Drupal::languageManager()->getDefaultLanguage();
+  $frontUrl = Url::fromRoute('<front>', [], ['absolute' => TRUE, 'language' => $defaultLanguage])->toString();
+  $host = \Drupal::requestStack()->getCurrentRequest()?->getSchemeAndHttpHost() ?? rtrim($frontUrl, '/');
+  $logoUrl = rtrim($host . base_path(), '/') . '/' . ltrim(\Drupal::service('extension.list.theme')->getPath('indart') . '/images/logo-indart.svg', '/');
+  $orgId = rtrim($frontUrl, '/') . '#organization';
+
+  $organization = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Organization',
+    '@id' => $orgId,
+    'name' => 'INDART',
+    'url' => $frontUrl,
+    'logo' => $logoUrl,
+    'legalName' => 'S.C. „INDART” S.R.L.',
+    'taxID' => indart_site_legal_value($legalRows, ['codul fiscal', 'фиск']),
+    'vatID' => indart_site_legal_value($legalRows, ['cod tva', 'код ндс']),
+    'telephone' => '+37367200500',
+    'email' => indart_site_contact_email($stores, $legalRows),
+  ];
+  $sameAs = indart_site_social_same_as((array) ($settings['social'] ?? []));
+  if ($sameAs !== []) {
+    $organization['sameAs'] = $sameAs;
+  }
+
+  return $organization;
+}
+
+/**
+ * Read localized contact settings.
+ *
+ * @return array<string, mixed>
+ *   Normalized config subset.
+ */
+function indart_site_contact_settings(string $langcode): array {
+  $languageManager = \Drupal::languageManager();
+  $language = $languageManager->getLanguage($langcode);
+  if ($language) {
+    $languageManager->setConfigOverrideLanguage($language);
+  }
+  $config = \Drupal::config('indart_site.settings');
+  $settings = [
+    'organization_name' => (string) ($config->get('organization_name') ?? 'INDART SRL'),
+    'stores' => $config->get('stores') ?? [],
+    'legal_rows' => $config->get('legal_rows') ?? [],
+    'social' => $config->get('social') ?? [],
+  ];
+  if ($language) {
+    $languageManager->setConfigOverrideLanguage(NULL);
+  }
+  return $settings;
+}
+
+/**
+ * Extract one legal row value by label fragments.
+ *
+ * @param array<int, mixed> $rows
+ *   Legal rows.
+ * @param array<int, string> $needles
+ *   Label fragments.
+ */
+function indart_site_legal_value(array $rows, array $needles): string {
+  foreach ($rows as $row) {
+    if (!is_array($row)) {
+      continue;
+    }
+    $label = mb_strtolower(trim((string) ($row['label'] ?? '')));
+    foreach ($needles as $needle) {
+      if (str_contains($label, mb_strtolower($needle))) {
+        return trim((string) ($row['value'] ?? ''));
+      }
+    }
+  }
+  return '';
+}
+
+/**
+ * Collect a canonical contact email from stores/legal rows.
+ *
+ * @param array<int, mixed> $stores
+ *   Store rows.
+ * @param array<int, mixed> $legalRows
+ *   Legal rows.
+ */
+function indart_site_contact_email(array $stores, array $legalRows): string {
+  foreach ($stores as $store) {
+    if (!is_array($store)) {
+      continue;
+    }
+    foreach (($store['emails'] ?? []) as $email) {
+      $value = trim((string) $email);
+      if ($value !== '' && str_contains($value, '@')) {
+        return $value;
+      }
+    }
+  }
+  $fallback = indart_site_legal_value($legalRows, ['mail', 'email']);
+  return str_contains($fallback, '@') ? $fallback : '';
+}
+
+/**
+ * Extract store phones in E.164 format.
+ *
+ * @param array<string, mixed> $store
+ *   One store entry.
+ *
+ * @return array<int, string>
+ *   E.164 numbers.
+ */
+function indart_site_store_phones_e164(array $store): array {
+  $out = [];
+  foreach (($store['phones'] ?? []) as $phone) {
+    if (!is_array($phone)) {
+      continue;
+    }
+    $candidate = trim((string) ($phone['href'] ?? ''));
+    if ($candidate === '') {
+      $candidate = trim((string) ($phone['label'] ?? ''));
+    }
+    $normalized = indart_site_phone_to_e164($candidate);
+    if ($normalized !== '') {
+      $out[] = $normalized;
+    }
+  }
+  return array_values(array_unique($out));
+}
+
+/**
+ * Normalize phone string to E.164.
+ */
+function indart_site_phone_to_e164(string $raw): string {
+  $value = trim(str_replace('tel:', '', $raw));
+  $digits = preg_replace('/[^0-9+]/', '', $value) ?? '';
+  if ($digits === '') {
+    return '';
+  }
+  if (str_starts_with($digits, '+')) {
+    return $digits;
+  }
+  if (str_starts_with($digits, '373')) {
+    return '+' . $digits;
+  }
+  if (str_starts_with($digits, '0')) {
+    return '+373' . substr($digits, 1);
+  }
+  return '+' . $digits;
+}
+
+/**
+ * Build sameAs links from settings (real social URLs only).
+ *
+ * @param array<string, mixed> $social
+ *   Social settings map.
+ *
+ * @return array<int, string>
+ *   Valid sameAs list.
+ */
+function indart_site_social_same_as(array $social): array {
+  $sameAs = [];
+  foreach (['facebook', 'instagram', 'youtube', 'tiktok'] as $key) {
+    $url = trim((string) ($social[$key] ?? ''));
+    if ($url === '' || !preg_match('#^https?://#i', $url)) {
+      continue;
+    }
+    $path = trim((string) parse_url($url, PHP_URL_PATH), '/');
+    if ($path === '') {
+      continue;
+    }
+    $sameAs[] = $url;
+  }
+  return array_values(array_unique($sameAs));
+}
+
+/**
+ * Convert opening hours config rows into schema.org format.
+ *
+ * @param array<int, mixed> $rows
+ *   Settings rows.
+ *
+ * @return array<int, array<string, mixed>>
+ *   Schema rows.
+ */
+function indart_site_opening_hours_schema(array $rows): array {
+  $dayMap = [
+    'luni' => ['Monday'],
+    'monday' => ['Monday'],
+    'понедельник' => ['Monday'],
+    'marți' => ['Tuesday'],
+    'marti' => ['Tuesday'],
+    'tuesday' => ['Tuesday'],
+    'вторник' => ['Tuesday'],
+    'miercuri' => ['Wednesday'],
+    'wednesday' => ['Wednesday'],
+    'среда' => ['Wednesday'],
+    'joi' => ['Thursday'],
+    'thursday' => ['Thursday'],
+    'четверг' => ['Thursday'],
+    'vineri' => ['Friday'],
+    'friday' => ['Friday'],
+    'пятница' => ['Friday'],
+    'sâmbătă' => ['Saturday'],
+    'sambata' => ['Saturday'],
+    'saturday' => ['Saturday'],
+    'суббота' => ['Saturday'],
+    'duminică' => ['Sunday'],
+    'duminica' => ['Sunday'],
+    'sunday' => ['Sunday'],
+    'воскресенье' => ['Sunday'],
+    'luni – vineri' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    'понедельник – пятница' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    'пн – пт' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    'пн-пт' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    'сб' => ['Saturday'],
+    'вс' => ['Sunday'],
+  ];
+
+  $result = [];
+  foreach ($rows as $row) {
+    if (!is_array($row)) {
+      continue;
+    }
+    $dayRaw = mb_strtolower(trim((string) ($row['day'] ?? '')));
+    $hoursRaw = trim((string) ($row['hours'] ?? ''));
+    if ($dayRaw === '' || $hoursRaw === '' || in_array(mb_strtolower($hoursRaw), ['închis', 'выходной', 'closed'], TRUE)) {
+      continue;
+    }
+    $parts = preg_split('/\s*[-–]\s*/u', $hoursRaw) ?: [];
+    if (count($parts) !== 2) {
+      continue;
+    }
+    $opens = trim($parts[0]);
+    $closes = trim($parts[1]);
+    $days = $dayMap[$dayRaw] ?? [];
+    if ($days === []) {
+      continue;
+    }
+    $result[] = [
+      '@type' => 'OpeningHoursSpecification',
+      'dayOfWeek' => $days,
+      'opens' => $opens,
+      'closes' => $closes,
+    ];
+  }
+  return $result;
+}
+
+/**
  * Implements hook_webform_submission_insert().
  */
 function indart_site_webform_submission_insert(WebformSubmissionInterface $webform_submission): void {
   $webformId = $webform_submission->getWebform()->id();
-  if (!in_array($webformId, ['comanda', 'calcul_pret'], TRUE)) {
+  if (!in_array($webformId, ['comanda', 'calcul_pret', 'contact'], TRUE)) {
     return;
   }
 
+  $leadType = match ($webformId) {
+    'comanda' => 'order',
+    'calcul_pret' => 'estimate',
+    default => 'contact',
+  };
   $queue = \Drupal::queue('indart_site_softxerp_lead');
   $queue->createItem([
     'sid' => (int) $webform_submission->id(),
     'webform_id' => $webformId,
+    'lead_type' => $leadType,
     'data' => $webform_submission->getData(),
     'created' => \Drupal::time()->getRequestTime(),
   ]);
@@ -374,7 +915,7 @@ function indart_site_webform_submission_insert(WebformSubmissionInterface $webfo
  */
 function indart_site_webform_submission_presave(WebformSubmissionInterface $webform_submission): void {
   $webformId = $webform_submission->getWebform()->id();
-  if (!in_array($webformId, ['comanda', 'calcul_pret'], TRUE)) {
+  if (!in_array($webformId, ['comanda', 'calcul_pret', 'contact'], TRUE)) {
     return;
   }
 
@@ -395,6 +936,9 @@ function indart_site_webform_submission_presave(WebformSubmissionInterface $webf
   }
   elseif ($webformId === 'calcul_pret') {
     $data = indart_site_sanitize_calcul_pret_data($data, $langcode);
+  }
+  elseif ($webformId === 'contact') {
+    $data = indart_site_sanitize_contact_data($data, $langcode);
   }
 
   $webform_submission->setData($data);
@@ -452,7 +996,7 @@ function indart_site_sanitize_calcul_pret_data(array $data, string $langcode): a
     $fileId = (int) $fileField;
   }
 
-  $file = $fileId > 0 ? \Drupal\file\Entity\File::load($fileId) : NULL;
+  $file = $fileId > 0 ? File::load($fileId) : NULL;
   $privateUri = '';
   $securedLink = '';
   if ($file && is_string($file->getFileUri()) && str_starts_with($file->getFileUri(), 'private://')) {
@@ -471,6 +1015,35 @@ function indart_site_sanitize_calcul_pret_data(array $data, string $langcode): a
     'attachment_private_link' => $securedLink,
     'language' => $langcode,
     'page_url' => trim((string) ($data['page_url'] ?? '')),
+  ];
+}
+
+/**
+ * Sanitize contact form submission payload server-side.
+ *
+ * @param array<string, mixed> $data
+ *   Raw submission data.
+ *
+ * @return array<string, mixed>
+ *   Trusted queue payload.
+ */
+function indart_site_sanitize_contact_data(array $data, string $langcode): array {
+  $pageUrl = trim((string) ($data['page_url'] ?? ''));
+  $source = trim((string) ($data['source'] ?? ''));
+  if ($source === '') {
+    $source = indart_site_resolve_lead_source($pageUrl);
+  }
+  if ($source === '') {
+    $source = 'contacte';
+  }
+  return [
+    'name' => trim((string) ($data['name'] ?? '')),
+    'phone' => trim((string) ($data['phone'] ?? '')),
+    'message' => trim((string) ($data['message'] ?? '')),
+    'language' => $langcode,
+    'page_url' => $pageUrl,
+    'source' => $source,
+    'lead_type' => 'contact',
   ];
 }
 
@@ -505,7 +1078,7 @@ function indart_site_resolve_variant_payload(int $variantId, string $langcode): 
     ->condition('field_variants.target_id', $variantId)
     ->range(0, 1)
     ->execute();
-  $product = $ids ? \Drupal\node\Entity\Node::load((int) reset($ids)) : NULL;
+  $product = $ids ? Node::load((int) reset($ids)) : NULL;
   if ($product instanceof NodeInterface && $product->hasTranslation($langcode)) {
     $product = $product->getTranslation($langcode);
   }
@@ -539,6 +1112,16 @@ function indart_site_sync_comanda_email_handler(?array $emails = NULL): void {
  */
 function indart_site_sync_calcul_pret_email_handler(?array $emails = NULL): void {
   indart_site_sync_lead_email_handler('calcul_pret', $emails);
+}
+
+/**
+ * Sync manager email handler for the "contact" webform.
+ *
+ * @param array<int, string>|null $emails
+ *   Optional manager email list. Uses site settings when omitted.
+ */
+function indart_site_sync_contact_email_handler(?array $emails = NULL): void {
+  indart_site_sync_lead_email_handler('contact', $emails);
 }
 
 /**
@@ -601,10 +1184,14 @@ function indart_site_sync_lead_email_handler(string $webformId, ?array $emails =
       'sender_name' => '',
       'subject' => $webformId === 'calcul_pret'
         ? '[INDART] Cerere calcul preț'
-        : '[INDART] Solicitare produs: [webform_submission:values:product]',
+        : ($webformId === 'contact'
+          ? '[INDART] Contact'
+          : '[INDART] Solicitare produs: [webform_submission:values:product]'),
       'body' => $webformId === 'calcul_pret'
         ? "Nume: [webform_submission:values:name]\nTelefon: [webform_submission:values:phone]\nCategorii: [webform_submission:values:category]\nFișier: [webform_submission:values:attachment_filename]\nLink securizat: [webform_submission:values:attachment_private_link]\nURI intern: [webform_submission:values:attachment_private_uri]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]"
-        : "Produs: [webform_submission:values:product]\nVarianta: [webform_submission:values:variant_name]\nSKU: [webform_submission:values:erp_item_code]\nPret: [webform_submission:values:price]\nTelefon: [webform_submission:values:phone]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]",
+        : ($webformId === 'contact'
+          ? "Nume: [webform_submission:values:name]\nTelefon: [webform_submission:values:phone]\nPagina: [webform_submission:values:page_url]\nSursă: [webform_submission:values:source]\nMesaj: [webform_submission:values:message]"
+          : "Produs: [webform_submission:values:product]\nVarianta: [webform_submission:values:variant_name]\nSKU: [webform_submission:values:erp_item_code]\nPret: [webform_submission:values:price]\nTelefon: [webform_submission:values:phone]\nPagina: [webform_submission:values:page_url]\nMesaj: [webform_submission:values:message]"),
       'excluded_elements' => [],
       'ignore_access' => FALSE,
       'exclude_empty' => TRUE,

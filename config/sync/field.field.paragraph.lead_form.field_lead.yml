@@ -1,0 +1,22 @@
+uuid: ec271cea-16aa-4f1b-b877-bf04f998947b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_lead
+    - paragraphs.paragraphs_type.lead_form
+  module:
+    - text
+id: paragraph.lead_form.field_lead
+field_name: field_lead
+entity_type: paragraph
+bundle: lead_form
+label: 'Lead text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

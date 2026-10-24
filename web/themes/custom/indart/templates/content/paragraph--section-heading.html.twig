@@ -1,8 +1,18 @@
-{% if indart_cf_section_heading %}
+{% if indart_contact_section_heading %}
+  {{ attach_library('indart/contact-page') }}
+  <section class="{{ indart_contact_section_heading.wrapper_class }}">
+    <div class="wrap">
+      {% if indart_contact_section_heading.title %}
+        <h2 class="h-sec{{ indart_contact_section_heading.tight ? ' h-sec--wide' : '' }}">{{ indart_contact_section_heading.title }}</h2>
+      {% endif %}
+      {% if indart_contact_section_heading.intro %}
+        <p class="t-lead">{{ indart_contact_section_heading.intro|striptags }}</p>
+      {% endif %}
+    </div>
+  </section>
+{% elseif indart_cf_section_heading %}
   {{ attach_library('indart/custom-furniture') }}
-{% endif %}
-<div{{ attributes.addClass(indart_cf_section_heading ? 'ind-c' : '') }}>
-  {% if indart_cf_section_heading %}
+  <div{{ attributes.addClass('ind-c') }}>
     <section class="{{ indart_cf_section_heading.wrapper_class }}">
       {% if indart_cf_section_heading.title %}
         <h2 class="h-sec{{ indart_cf_section_heading.tight ? ' h-sec--tight' : '' }}">{{ indart_cf_section_heading.title }}</h2>
@@ -12,10 +22,12 @@
         <p{{ intro_has_lead_class ? ' class="t-lead"' : '' }}>{{ indart_cf_section_heading.intro|raw }}</p>
       {% endif %}
     </section>
-  {% else %}
+  </div>
+{% else %}
+  <div{{ attributes }}>
     {{ include('indart:section-heading', {
       title: indart_section_heading_title|default(''),
       intro: indart_section_heading_intro|default('')
     }) }}
-  {% endif %}
-</div>
+  </div>
+{% endif %}
