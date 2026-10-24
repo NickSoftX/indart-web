@@ -1,364 +1,4880 @@
 {
+  "generatedAt": "2026-10-24T10:32:20.896Z",
+  "summary": {
+    "totalRows": 42,
+    "failures": 0,
+    "heightStability": {
+      "cf-ro": {
+        "heights": {
+          "1728": 17834,
+          "1920": 17834,
+          "2560": 17834
+        },
+        "maxDelta": 0,
+        "pass": true
+      },
+      "cf-ru": {
+        "heights": {
+          "1728": 17813,
+          "1920": 17813,
+          "2560": 17813
+        },
+        "maxDelta": 0,
+        "pass": true
+      }
+    }
+  },
+  "errors": [],
   "results": [
     {
-      "width": 1728,
+      "viewport": 390,
       "page": "home-ro",
+      "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "heroSel": "",
-      "heroFont": null,
-      "hsecSel": ".sec-title",
-      "hsecFont": "60.56px",
-      "leadSel": ".sec-intro",
-      "leadWidth": 800,
-      "gridSel": ".cat-grid",
-      "gridOuterWidth": 1728,
-      "gridInnerWidth": 1600,
-      "gridX": 0,
-      "breadcrumbSel": "",
-      "breadcrumbX": null,
-      "componentItems": 6,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 5364,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 20,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "actions": {
+            "x": 264,
+            "y": 14,
+            "w": 111,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 17,
+        "col1X": 16,
+        "col2X": 16,
+        "col3X": 16
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 1728,
+      "viewport": 390,
       "page": "home-ru",
+      "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "heroSel": "",
-      "heroFont": null,
-      "hsecSel": ".sec-title",
-      "hsecFont": "60.56px",
-      "leadSel": ".sec-intro",
-      "leadWidth": 800,
-      "gridSel": ".cat-grid",
-      "gridOuterWidth": 1728,
-      "gridInnerWidth": 1600,
-      "gridX": 0,
-      "breadcrumbSel": "",
-      "breadcrumbX": null,
-      "componentItems": 6,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 5381,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 20,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "actions": {
+            "x": 264,
+            "y": 14,
+            "w": 111,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 17,
+        "col1X": 16,
+        "col2X": 16,
+        "col3X": 16
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 1728,
+      "viewport": 390,
       "page": "cf-ro",
+      "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "heroSel": ".c-hero__title",
-      "heroFont": "100.944px",
-      "hsecSel": ".h-sec",
-      "hsecFont": "60.56px",
-      "leadSel": ".t-lead",
-      "leadWidth": 1200,
-      "gridSel": ".grid3",
-      "gridOuterWidth": 1600,
-      "gridInnerWidth": 1600,
-      "gridX": 64,
-      "breadcrumbSel": ".breadcrumb li:first-child",
-      "breadcrumbX": 74,
-      "componentItems": 21,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 16538,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 20,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "actions": {
+            "x": 264,
+            "y": 14,
+            "w": 111,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 17,
+        "col1X": 16,
+        "col2X": 16,
+        "col3X": 16
+      },
+      "breadcrumbFirstX": 26,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 497,
+          "section.c-intro": 418,
+          "section.c-acc": 409,
+          "section.c-video": 284,
+          "section.c-steps-head": 164,
+          "section.c-steps": 561,
+          "section.c-design-head": 416,
+          "section.c-design": 473,
+          "section.grid42": 2681,
+          "section.c-proj-head": 238,
+          "section.grid12": 3491,
+          "section.c-cta2": 172,
+          "section.c-mat-head": 357,
+          "section.c-logos": 273,
+          "section.c-brands": 461,
+          "section.c-show-head": 399,
+          "section.c-show": 262,
+          "section.c-calc": 1129,
+          "section.c-faq-head": 175,
+          "section.c-faq": 1422,
+          "section.c-final": 602
+        },
+        "heroTitle": {
+          "fontSize": 52,
+          "width": 390,
+          "singleLine": false
+        },
+        "subtitleFont": 28,
+        "statsWidth": 117,
+        "leadWidth": 311,
+        "hSecFont": 41.6,
+        "accordionWidth": 364,
+        "videoSize": {
+          "x": 13,
+          "y": 1410,
+          "w": 364,
+          "h": 213
+        },
+        "stepsWidth": 364,
+        "designMedia": {
+          "x": 13,
+          "y": 2824,
+          "w": 364,
+          "h": 195
+        },
+        "gridWidth": 390,
+        "faqQ": {
+          "x": 16,
+          "y": 13064,
+          "w": 358,
+          "h": 98
+        },
+        "finalTitleWidth": 354,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 1728,
+      "viewport": 390,
       "page": "cf-ru",
+      "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "heroSel": ".c-hero__title",
-      "heroFont": "100.944px",
-      "hsecSel": ".h-sec",
-      "hsecFont": "60.56px",
-      "leadSel": ".t-lead",
-      "leadWidth": 1200,
-      "gridSel": ".grid3",
-      "gridOuterWidth": 1600,
-      "gridInnerWidth": 1600,
-      "gridX": 64,
-      "breadcrumbSel": ".breadcrumb li:first-child",
-      "breadcrumbX": 74,
-      "componentItems": 21,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 16577,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 20,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "actions": {
+            "x": 264,
+            "y": 14,
+            "w": 111,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 17,
+        "col1X": 16,
+        "col2X": 16,
+        "col3X": 16
+      },
+      "breadcrumbFirstX": 26,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 497,
+          "section.c-intro": 499,
+          "section.c-acc": 409,
+          "section.c-video": 284,
+          "section.c-steps-head": 85,
+          "section.c-steps": 536,
+          "section.c-design-head": 416,
+          "section.c-design": 499,
+          "section.grid42": 2681,
+          "section.c-proj-head": 238,
+          "section.grid12": 3491,
+          "section.c-cta2": 172,
+          "section.c-mat-head": 384,
+          "section.c-logos": 273,
+          "section.c-brands": 461,
+          "section.c-show-head": 399,
+          "section.c-show": 262,
+          "section.c-calc": 1119,
+          "section.c-faq-head": 227,
+          "section.c-faq": 1442,
+          "section.c-final": 550
+        },
+        "heroTitle": {
+          "fontSize": 52,
+          "width": 390,
+          "singleLine": false
+        },
+        "subtitleFont": 28,
+        "statsWidth": 112,
+        "leadWidth": 311,
+        "hSecFont": 41.6,
+        "accordionWidth": 364,
+        "videoSize": {
+          "x": 13,
+          "y": 1491,
+          "w": 364,
+          "h": 213
+        },
+        "stepsWidth": 364,
+        "designMedia": {
+          "x": 13,
+          "y": 2800,
+          "w": 364,
+          "h": 195
+        },
+        "gridWidth": 390,
+        "faqQ": {
+          "x": 16,
+          "y": 13135,
+          "w": 358,
+          "h": 98
+        },
+        "finalTitleWidth": 354,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 1728,
+      "viewport": 390,
       "page": "prod-ro",
+      "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "heroSel": ".p-title",
-      "heroFont": "80.704px",
-      "hsecSel": ".p-head h2",
-      "hsecFont": "60.56px",
-      "leadSel": ".p-lead",
-      "leadWidth": 1200,
-      "gridSel": ".p-variants",
-      "gridOuterWidth": 1600,
-      "gridInnerWidth": 1555.52,
-      "gridX": 64,
-      "breadcrumbSel": ".breadcrumb li:first-child",
-      "breadcrumbX": 96,
-      "componentItems": null,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 8037,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 20,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "actions": {
+            "x": 264,
+            "y": 14,
+            "w": 111,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 17,
+        "col1X": 16,
+        "col2X": 16,
+        "col3X": 16
+      },
+      "breadcrumbFirstX": 20,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 1728,
+      "viewport": 390,
       "page": "prod-ru",
+      "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "heroSel": ".p-title",
-      "heroFont": "80.704px",
-      "hsecSel": ".p-head h2",
-      "hsecFont": "60.56px",
-      "leadSel": ".p-lead",
-      "leadWidth": 1200,
-      "gridSel": ".p-variants",
-      "gridOuterWidth": 1600,
-      "gridInnerWidth": 1555.52,
-      "gridX": 64,
-      "breadcrumbSel": ".breadcrumb li:first-child",
-      "breadcrumbX": 96,
-      "componentItems": null,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 7786,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 20,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "actions": {
+            "x": 264,
+            "y": 14,
+            "w": 111,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 17,
+        "col1X": 16,
+        "col2X": 16,
+        "col3X": 16
+      },
+      "breadcrumbFirstX": 20,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 1920,
+      "viewport": 875,
       "page": "home-ro",
+      "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "heroSel": "",
-      "heroFont": null,
-      "hsecSel": ".sec-title",
-      "hsecFont": "60.56px",
-      "leadSel": ".sec-intro",
-      "leadWidth": 800,
-      "gridSel": ".cat-grid",
-      "gridOuterWidth": 1920,
-      "gridInnerWidth": 1600,
-      "gridX": 0,
-      "breadcrumbSel": "",
-      "breadcrumbX": null,
-      "componentItems": 6,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 2644,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 46,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 242,
+            "y": 21,
+            "w": 165,
+            "h": 34
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "actions": {
+            "x": 729,
+            "y": 14,
+            "w": 113,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 38,
+        "col1X": 286,
+        "col2X": 483,
+        "col3X": 668
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 1920,
+      "viewport": 875,
       "page": "home-ru",
+      "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "heroSel": "",
-      "heroFont": null,
-      "hsecSel": ".sec-title",
-      "hsecFont": "60.56px",
-      "leadSel": ".sec-intro",
-      "leadWidth": 800,
-      "gridSel": ".cat-grid",
-      "gridOuterWidth": 1920,
-      "gridInnerWidth": 1600,
-      "gridX": 0,
-      "breadcrumbSel": "",
-      "breadcrumbX": null,
-      "componentItems": 6,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 2623,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 46,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 242,
+            "y": 21,
+            "w": 165,
+            "h": 34
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "actions": {
+            "x": 729,
+            "y": 14,
+            "w": 113,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 38,
+        "col1X": 286,
+        "col2X": 483,
+        "col3X": 668
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 1920,
+      "viewport": 875,
       "page": "cf-ro",
+      "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "heroSel": ".c-hero__title",
-      "heroFont": "100.944px",
-      "hsecSel": ".h-sec",
-      "hsecFont": "60.56px",
-      "leadSel": ".t-lead",
-      "leadWidth": 1200,
-      "gridSel": ".grid3",
-      "gridOuterWidth": 1600,
-      "gridInnerWidth": 1600,
-      "gridX": 160,
-      "breadcrumbSel": ".breadcrumb li:first-child",
-      "breadcrumbX": 170,
-      "componentItems": 21,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 13563,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 46,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 242,
+            "y": 21,
+            "w": 165,
+            "h": 34
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "actions": {
+            "x": 729,
+            "y": 14,
+            "w": 113,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 38,
+        "col1X": 286,
+        "col2X": 483,
+        "col3X": 668
+      },
+      "breadcrumbFirstX": 30,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 374,
+          "section.c-intro": 291,
+          "section.c-acc": 368,
+          "section.c-video": 581,
+          "section.c-steps-head": 95,
+          "section.c-steps": 784,
+          "section.c-design-head": 349,
+          "section.c-design": 697,
+          "section.grid42": 3081,
+          "section.c-proj-head": 349,
+          "section.grid12": 866,
+          "section.c-cta2": 174,
+          "section.c-mat-head": 284,
+          "section.c-logos": 467,
+          "section.c-brands": 655,
+          "section.c-show-head": 256,
+          "section.c-show": 490,
+          "section.c-calc": 1140,
+          "section.c-faq-head": 174,
+          "section.c-faq": 1201,
+          "section.c-final": 271
+        },
+        "heroTitle": {
+          "fontSize": 55.2038,
+          "width": 875,
+          "singleLine": true
+        },
+        "subtitleFont": 28,
+        "statsWidth": 176,
+        "leadWidth": 698,
+        "hSecFont": 46.48,
+        "accordionWidth": 698,
+        "videoSize": {
+          "x": 89,
+          "y": 1207,
+          "w": 698,
+          "h": 383
+        },
+        "stepsWidth": 698,
+        "designMedia": {
+          "x": 88,
+          "y": 2918,
+          "w": 698,
+          "h": 437
+        },
+        "gridWidth": 875,
+        "faqQ": {
+          "x": 32,
+          "y": 11689,
+          "w": 811,
+          "h": 87
+        },
+        "finalTitleWidth": 640,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 1920,
+      "viewport": 875,
       "page": "cf-ru",
+      "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "heroSel": ".c-hero__title",
-      "heroFont": "100.944px",
-      "hsecSel": ".h-sec",
-      "hsecFont": "60.56px",
-      "leadSel": ".t-lead",
-      "leadWidth": 1200,
-      "gridSel": ".grid3",
-      "gridOuterWidth": 1600,
-      "gridInnerWidth": 1600,
-      "gridX": 160,
-      "breadcrumbSel": ".breadcrumb li:first-child",
-      "breadcrumbX": 170,
-      "componentItems": 21,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 13661,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 46,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 242,
+            "y": 21,
+            "w": 165,
+            "h": 34
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "actions": {
+            "x": 729,
+            "y": 14,
+            "w": 113,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 38,
+        "col1X": 286,
+        "col2X": 483,
+        "col3X": 668
+      },
+      "breadcrumbFirstX": 30,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 374,
+          "section.c-intro": 321,
+          "section.c-acc": 368,
+          "section.c-video": 581,
+          "section.c-steps-head": 95,
+          "section.c-steps": 784,
+          "section.c-design-head": 349,
+          "section.c-design": 756,
+          "section.grid42": 3081,
+          "section.c-proj-head": 349,
+          "section.grid12": 866,
+          "section.c-cta2": 174,
+          "section.c-mat-head": 284,
+          "section.c-logos": 467,
+          "section.c-brands": 655,
+          "section.c-show-head": 256,
+          "section.c-show": 490,
+          "section.c-calc": 1122,
+          "section.c-faq-head": 174,
+          "section.c-faq": 1228,
+          "section.c-final": 271
+        },
+        "heroTitle": {
+          "fontSize": 55.2038,
+          "width": 875,
+          "singleLine": true
+        },
+        "subtitleFont": 28,
+        "statsWidth": 176,
+        "leadWidth": 698,
+        "hSecFont": 46.48,
+        "accordionWidth": 698,
+        "videoSize": {
+          "x": 89,
+          "y": 1237,
+          "w": 698,
+          "h": 383
+        },
+        "stepsWidth": 698,
+        "designMedia": {
+          "x": 88,
+          "y": 2947,
+          "w": 698,
+          "h": 437
+        },
+        "gridWidth": 875,
+        "faqQ": {
+          "x": 32,
+          "y": 11760,
+          "w": 811,
+          "h": 87
+        },
+        "finalTitleWidth": 640,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 1920,
+      "viewport": 875,
       "page": "prod-ro",
+      "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "heroSel": ".p-title",
-      "heroFont": "80.704px",
-      "hsecSel": ".p-head h2",
-      "hsecFont": "60.56px",
-      "leadSel": ".p-lead",
-      "leadWidth": 1200,
-      "gridSel": ".p-variants",
-      "gridOuterWidth": 1600,
-      "gridInnerWidth": 1555.52,
-      "gridX": 160,
-      "breadcrumbSel": ".breadcrumb li:first-child",
-      "breadcrumbX": 192,
-      "componentItems": null,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 6776,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 46,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 242,
+            "y": 21,
+            "w": 165,
+            "h": 34
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "actions": {
+            "x": 729,
+            "y": 14,
+            "w": 113,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 38,
+        "col1X": 286,
+        "col2X": 483,
+        "col3X": 668
+      },
+      "breadcrumbFirstX": 21,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 1920,
+      "viewport": 875,
       "page": "prod-ru",
+      "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "heroSel": ".p-title",
-      "heroFont": "80.704px",
-      "hsecSel": ".p-head h2",
-      "hsecFont": "60.56px",
-      "leadSel": ".p-lead",
-      "leadWidth": 1200,
-      "gridSel": ".p-variants",
-      "gridOuterWidth": 1600,
-      "gridInnerWidth": 1555.52,
-      "gridX": 160,
-      "breadcrumbSel": ".breadcrumb li:first-child",
-      "breadcrumbX": 192,
-      "componentItems": null,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 6474,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 46,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 242,
+            "y": 21,
+            "w": 165,
+            "h": 34
+          },
+          "nav": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "actions": {
+            "x": 729,
+            "y": 14,
+            "w": 113,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 38,
+        "col1X": 286,
+        "col2X": 483,
+        "col3X": 668
+      },
+      "breadcrumbFirstX": 21,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 2560,
+      "viewport": 1200,
       "page": "home-ro",
+      "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "heroSel": "",
-      "heroFont": null,
-      "hsecSel": ".sec-title",
-      "hsecFont": "60.56px",
-      "leadSel": ".sec-intro",
-      "leadWidth": 800,
-      "gridSel": ".cat-grid",
-      "gridOuterWidth": 2560,
-      "gridInnerWidth": 1600,
-      "gridX": 0,
-      "breadcrumbSel": "",
-      "breadcrumbX": null,
-      "componentItems": 6,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 2939,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 44,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 266,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 421,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 1042,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 53,
+        "col1X": 391,
+        "col2X": 658,
+        "col3X": 923
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 2560,
+      "viewport": 1200,
       "page": "home-ru",
+      "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "heroSel": "",
-      "heroFont": null,
-      "hsecSel": ".sec-title",
-      "hsecFont": "60.56px",
-      "leadSel": ".sec-intro",
-      "leadWidth": 800,
-      "gridSel": ".cat-grid",
-      "gridOuterWidth": 2560,
-      "gridInnerWidth": 1600,
-      "gridX": 0,
-      "breadcrumbSel": "",
-      "breadcrumbX": null,
-      "componentItems": 6,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 2939,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 44,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 266,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 421,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 1042,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 53,
+        "col1X": 391,
+        "col2X": 658,
+        "col3X": 923
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 2560,
+      "viewport": 1200,
       "page": "cf-ro",
+      "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "heroSel": ".c-hero__title",
-      "heroFont": "100.944px",
-      "hsecSel": ".h-sec",
-      "hsecFont": "60.56px",
-      "leadSel": ".t-lead",
-      "leadWidth": 1200,
-      "gridSel": ".grid3",
-      "gridOuterWidth": 1600,
-      "gridInnerWidth": 1600,
-      "gridX": 480,
-      "breadcrumbSel": ".breadcrumb li:first-child",
-      "breadcrumbX": 490,
-      "componentItems": 21,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 14334,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 44,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 266,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 421,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 1042,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 53,
+        "col1X": 391,
+        "col2X": 658,
+        "col3X": 923
+      },
+      "breadcrumbFirstX": 0,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 472,
+          "section.c-intro": 242,
+          "section.c-acc": 453,
+          "section.c-video": 636,
+          "section.c-steps-head": 134,
+          "section.c-steps": 602,
+          "section.c-design-head": 217,
+          "section.c-design": 606,
+          "section.grid42": 4314,
+          "section.c-proj-head": 227,
+          "section.grid12": 1219,
+          "section.c-cta2": 185,
+          "section.c-mat-head": 201,
+          "section.c-logos": 229,
+          "section.c-brands": 340,
+          "section.c-show-head": 265,
+          "section.c-show": 583,
+          "section.c-calc": 1045,
+          "section.c-faq-head": 151,
+          "section.c-faq": 1200,
+          "section.c-final": 393
+        },
+        "heroTitle": {
+          "fontSize": 75.708,
+          "width": 1200,
+          "singleLine": true
+        },
+        "subtitleFont": 37.5,
+        "statsWidth": 211,
+        "leadWidth": 900,
+        "hSecFont": 45.42,
+        "accordionWidth": 900,
+        "videoSize": {
+          "x": 150,
+          "y": 1307,
+          "w": 900,
+          "h": 507
+        },
+        "stepsWidth": 756,
+        "designMedia": {
+          "x": 266,
+          "y": 2830,
+          "w": 675,
+          "h": 450
+        },
+        "gridWidth": 1200,
+        "faqQ": {
+          "x": 32,
+          "y": 12333,
+          "w": 1136,
+          "h": 87
+        },
+        "finalTitleWidth": 727,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 2560,
+      "viewport": 1200,
       "page": "cf-ru",
+      "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "heroSel": ".c-hero__title",
-      "heroFont": "100.944px",
-      "hsecSel": ".h-sec",
-      "hsecFont": "60.56px",
-      "leadSel": ".t-lead",
-      "leadWidth": 1200,
-      "gridSel": ".grid3",
-      "gridOuterWidth": 1600,
-      "gridInnerWidth": 1600,
-      "gridX": 480,
-      "breadcrumbSel": ".breadcrumb li:first-child",
-      "breadcrumbX": 490,
-      "componentItems": 21,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 14281,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 44,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 266,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 421,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 1042,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 53,
+        "col1X": 391,
+        "col2X": 658,
+        "col3X": 923
+      },
+      "breadcrumbFirstX": 0,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 472,
+          "section.c-intro": 242,
+          "section.c-acc": 453,
+          "section.c-video": 636,
+          "section.c-steps-head": 102,
+          "section.c-steps": 602,
+          "section.c-design-head": 192,
+          "section.c-design": 606,
+          "section.grid42": 4314,
+          "section.c-proj-head": 227,
+          "section.grid12": 1219,
+          "section.c-cta2": 185,
+          "section.c-mat-head": 225,
+          "section.c-logos": 229,
+          "section.c-brands": 340,
+          "section.c-show-head": 265,
+          "section.c-show": 583,
+          "section.c-calc": 997,
+          "section.c-faq-head": 151,
+          "section.c-faq": 1227,
+          "section.c-final": 393
+        },
+        "heroTitle": {
+          "fontSize": 75.708,
+          "width": 1200,
+          "singleLine": true
+        },
+        "subtitleFont": 37.5,
+        "statsWidth": 211,
+        "leadWidth": 900,
+        "hSecFont": 45.42,
+        "accordionWidth": 900,
+        "videoSize": {
+          "x": 150,
+          "y": 1307,
+          "w": 900,
+          "h": 507
+        },
+        "stepsWidth": 756,
+        "designMedia": {
+          "x": 266,
+          "y": 2774,
+          "w": 675,
+          "h": 450
+        },
+        "gridWidth": 1200,
+        "faqQ": {
+          "x": 32,
+          "y": 12253,
+          "w": 1136,
+          "h": 87
+        },
+        "finalTitleWidth": 727,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 2560,
+      "viewport": 1200,
       "page": "prod-ro",
+      "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "heroSel": ".p-title",
-      "heroFont": "80.704px",
-      "hsecSel": ".p-head h2",
-      "hsecFont": "60.56px",
-      "leadSel": ".p-lead",
-      "leadWidth": 1200,
-      "gridSel": ".p-variants",
-      "gridOuterWidth": 1600,
-      "gridInnerWidth": 1555.52,
-      "gridX": 480,
-      "breadcrumbSel": ".breadcrumb li:first-child",
-      "breadcrumbX": 512,
-      "componentItems": null,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 7427,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 44,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 266,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 421,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 1042,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 53,
+        "col1X": 391,
+        "col2X": 658,
+        "col3X": 923
+      },
+      "breadcrumbFirstX": 24,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     },
     {
-      "width": 2560,
+      "viewport": 1200,
       "page": "prod-ru",
+      "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "heroSel": ".p-title",
-      "heroFont": "80.704px",
-      "hsecSel": ".p-head h2",
-      "hsecFont": "60.56px",
-      "leadSel": ".p-lead",
-      "leadWidth": 1200,
-      "gridSel": ".p-variants",
-      "gridOuterWidth": 1600,
-      "gridInnerWidth": 1555.52,
-      "gridX": 480,
-      "breadcrumbSel": ".breadcrumb li:first-child",
-      "breadcrumbX": 512,
-      "componentItems": null,
-      "horizontalOverflow": false,
-      "consoleErrors": []
+      "pageHeight": 7364,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 44,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 266,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 421,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 1042,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 53,
+        "col1X": 391,
+        "col2X": 658,
+        "col3X": 923
+      },
+      "breadcrumbFirstX": 24,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1440,
+      "page": "home-ro",
+      "label": "Home RO",
+      "url": "https://indart-site.ddev.site/",
+      "pageHeight": 3257,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 63,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 285,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 498,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 1274,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 63,
+        "col1X": 469,
+        "col2X": 790,
+        "col3X": 1107
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1440,
+      "page": "home-ru",
+      "label": "Home RU",
+      "url": "https://indart-site.ddev.site/ru",
+      "pageHeight": 3257,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 63,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 285,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 498,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 1274,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 63,
+        "col1X": 469,
+        "col2X": 790,
+        "col3X": 1107
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1440,
+      "page": "cf-ro",
+      "label": "Custom furniture RO",
+      "url": "https://indart-site.ddev.site/mobila-la-comanda",
+      "pageHeight": 16400,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 63,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 285,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 498,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 1274,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 63,
+        "col1X": 469,
+        "col2X": 790,
+        "col3X": 1107
+      },
+      "breadcrumbFirstX": 0,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 545,
+          "section.c-intro": 291,
+          "section.c-acc": 545,
+          "section.c-video": 763,
+          "section.c-steps-head": 154,
+          "section.c-steps": 602,
+          "section.c-design-head": 260,
+          "section.c-design": 727,
+          "section.grid42": 5154,
+          "section.c-proj-head": 273,
+          "section.grid12": 1459,
+          "section.c-cta2": 222,
+          "section.c-mat-head": 241,
+          "section.c-logos": 275,
+          "section.c-brands": 372,
+          "section.c-show-head": 318,
+          "section.c-show": 700,
+          "section.c-calc": 1019,
+          "section.c-faq-head": 181,
+          "section.c-faq": 1200,
+          "section.c-final": 472
+        },
+        "heroTitle": {
+          "fontSize": 90.8496,
+          "width": 1440,
+          "singleLine": true
+        },
+        "subtitleFont": 45,
+        "statsWidth": 253,
+        "leadWidth": 1080,
+        "hSecFont": 54.504,
+        "accordionWidth": 1080,
+        "videoSize": {
+          "x": 180,
+          "y": 1534,
+          "w": 1080,
+          "h": 608
+        },
+        "stepsWidth": 907,
+        "designMedia": {
+          "x": 319,
+          "y": 3235,
+          "w": 810,
+          "h": 540
+        },
+        "gridWidth": 1440,
+        "faqQ": {
+          "x": 152,
+          "y": 14313,
+          "w": 1136,
+          "h": 87
+        },
+        "finalTitleWidth": 872,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true,
+        "baseline1440": {
+          "section.c-hero": {
+            "actual": 545,
+            "expected": 545,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-intro": {
+            "actual": 291,
+            "expected": 291,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-acc": {
+            "actual": 545,
+            "expected": 545,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-video": {
+            "actual": 763,
+            "expected": 763,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-steps-head": {
+            "actual": 154,
+            "expected": 154,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-steps": {
+            "actual": 602,
+            "expected": 602,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-design-head": {
+            "actual": 260,
+            "expected": 260,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-design": {
+            "actual": 727,
+            "expected": 727,
+            "delta": 0,
+            "pass": true
+          },
+          "section.grid42": {
+            "actual": 5154,
+            "expected": 5153,
+            "delta": 1,
+            "pass": true
+          },
+          "section.c-proj-head": {
+            "actual": 273,
+            "expected": 273,
+            "delta": 0,
+            "pass": true
+          },
+          "section.grid12": {
+            "actual": 1459,
+            "expected": 1458,
+            "delta": 1,
+            "pass": true
+          },
+          "section.c-cta2": {
+            "actual": 222,
+            "expected": 222,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-mat-head": {
+            "actual": 241,
+            "expected": 241,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-logos": {
+            "actual": 275,
+            "expected": 275,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-brands": {
+            "actual": 372,
+            "expected": 372,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-show-head": {
+            "actual": 318,
+            "expected": 318,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-show": {
+            "actual": 700,
+            "expected": 700,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-calc": {
+            "actual": 1019,
+            "expected": 1019,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-faq-head": {
+            "actual": 181,
+            "expected": 181,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-faq": {
+            "actual": 1200,
+            "expected": 1200,
+            "delta": 0,
+            "pass": true
+          },
+          "section.c-final": {
+            "actual": 472,
+            "expected": 472,
+            "delta": 0,
+            "pass": true
+          },
+          "pageHeight": {
+            "actual": 16400,
+            "expected": 16400,
+            "delta": 0,
+            "pass": true
+          }
+        }
+      }
+    },
+    {
+      "viewport": 1440,
+      "page": "cf-ru",
+      "label": "Custom furniture RU",
+      "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
+      "pageHeight": 16427,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 63,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 285,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 498,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 1274,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 63,
+        "col1X": 469,
+        "col2X": 790,
+        "col3X": 1107
+      },
+      "breadcrumbFirstX": 0,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 545,
+          "section.c-intro": 291,
+          "section.c-acc": 545,
+          "section.c-video": 763,
+          "section.c-steps-head": 154,
+          "section.c-steps": 602,
+          "section.c-design-head": 231,
+          "section.c-design": 727,
+          "section.grid42": 5154,
+          "section.c-proj-head": 273,
+          "section.grid12": 1459,
+          "section.c-cta2": 222,
+          "section.c-mat-head": 270,
+          "section.c-logos": 275,
+          "section.c-brands": 372,
+          "section.c-show-head": 318,
+          "section.c-show": 700,
+          "section.c-calc": 1019,
+          "section.c-faq-head": 181,
+          "section.c-faq": 1227,
+          "section.c-final": 472
+        },
+        "heroTitle": {
+          "fontSize": 90.8496,
+          "width": 1440,
+          "singleLine": true
+        },
+        "subtitleFont": 45,
+        "statsWidth": 253,
+        "leadWidth": 1080,
+        "hSecFont": 54.504,
+        "accordionWidth": 1080,
+        "videoSize": {
+          "x": 180,
+          "y": 1534,
+          "w": 1080,
+          "h": 608
+        },
+        "stepsWidth": 907,
+        "designMedia": {
+          "x": 319,
+          "y": 3206,
+          "w": 810,
+          "h": 540
+        },
+        "gridWidth": 1440,
+        "faqQ": {
+          "x": 152,
+          "y": 14313,
+          "w": 1136,
+          "h": 87
+        },
+        "finalTitleWidth": 872,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1440,
+      "page": "prod-ro",
+      "label": "Product RO",
+      "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
+      "pageHeight": 8565,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 63,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 285,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 498,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 1274,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 63,
+        "col1X": 469,
+        "col2X": 790,
+        "col3X": 1107
+      },
+      "breadcrumbFirstX": 29,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1440,
+      "page": "prod-ru",
+      "label": "Product RU",
+      "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
+      "pageHeight": 8507,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 63,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 285,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 498,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 1274,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 63,
+        "col1X": 469,
+        "col2X": 790,
+        "col3X": 1107
+      },
+      "breadcrumbFirstX": 29,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1728,
+      "page": "home-ro",
+      "label": "Home RO",
+      "url": "https://indart-site.ddev.site/",
+      "pageHeight": 3469,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 86,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 308,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 590,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 1553,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 76,
+        "col1X": 563,
+        "col2X": 946,
+        "col3X": 1324
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1728,
+      "page": "home-ru",
+      "label": "Home RU",
+      "url": "https://indart-site.ddev.site/ru",
+      "pageHeight": 3469,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 86,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 308,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 590,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 1553,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 76,
+        "col1X": 563,
+        "col2X": 946,
+        "col3X": 1324
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1728,
+      "page": "cf-ro",
+      "label": "Custom furniture RO",
+      "url": "https://indart-site.ddev.site/mobila-la-comanda",
+      "pageHeight": 17834,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 86,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 308,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 590,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 1553,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 76,
+        "col1X": 563,
+        "col2X": 946,
+        "col3X": 1324
+      },
+      "breadcrumbFirstX": 74,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 594,
+          "section.c-intro": 324,
+          "section.c-acc": 606,
+          "section.c-video": 848,
+          "section.c-steps-head": 188,
+          "section.c-steps": 602,
+          "section.c-design-head": 289,
+          "section.c-design": 808,
+          "section.grid42": 5714,
+          "section.c-proj-head": 304,
+          "section.grid12": 1619,
+          "section.c-cta2": 247,
+          "section.c-mat-head": 268,
+          "section.c-logos": 306,
+          "section.c-brands": 397,
+          "section.c-show-head": 353,
+          "section.c-show": 777,
+          "section.c-calc": 1033,
+          "section.c-faq-head": 202,
+          "section.c-faq": 1200,
+          "section.c-final": 524
+        },
+        "heroTitle": {
+          "fontSize": 100.944,
+          "width": 1400,
+          "singleLine": true
+        },
+        "subtitleFont": 50,
+        "statsWidth": 285,
+        "leadWidth": 1200,
+        "hSecFont": 60.56,
+        "accordionWidth": 1200,
+        "videoSize": {
+          "x": 264,
+          "y": 1686,
+          "w": 1200,
+          "h": 676
+        },
+        "stepsWidth": 1210,
+        "designMedia": {
+          "x": 418,
+          "y": 3526,
+          "w": 900,
+          "h": 600
+        },
+        "gridWidth": 1600,
+        "faqQ": {
+          "x": 296,
+          "y": 15690,
+          "w": 1136,
+          "h": 87
+        },
+        "finalTitleWidth": 1200,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true,
+        "wixDesktop": {
+          "heroTitleFont": {
+            "actual": 100.944,
+            "expected": 100.9,
+            "pass": true
+          },
+          "heroTitleSingleLine": true,
+          "subtitleFont": {
+            "actual": 50,
+            "expected": 50,
+            "pass": true
+          },
+          "statsWidth": {
+            "actual": 285,
+            "expected": 285,
+            "pass": true
+          },
+          "leadWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "hSecFont": {
+            "actual": 60.56,
+            "expected": 60.6,
+            "pass": true
+          },
+          "accordionWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "videoWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "videoHeight": {
+            "actual": 676,
+            "expected": 675,
+            "pass": true
+          },
+          "stepsWidth": {
+            "actual": 1210,
+            "expected": 1210,
+            "pass": true
+          },
+          "designWidth": {
+            "actual": 900,
+            "expected": 900,
+            "pass": true
+          },
+          "designHeight": {
+            "actual": 600,
+            "expected": 600,
+            "pass": true
+          },
+          "gridWidth": {
+            "actual": 1600,
+            "expected": 1600,
+            "pass": true
+          },
+          "faqQWidth": {
+            "actual": 1136,
+            "expected": 1136,
+            "pass": true
+          },
+          "finalTitleWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "breadcrumbX": {
+            "actual": 74,
+            "expected": 74,
+            "pass": true
+          },
+          "showTwoCols": true
+        }
+      }
+    },
+    {
+      "viewport": 1728,
+      "page": "cf-ru",
+      "label": "Custom furniture RU",
+      "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
+      "pageHeight": 17813,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 86,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 308,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 590,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 1553,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 76,
+        "col1X": 563,
+        "col2X": 946,
+        "col3X": 1324
+      },
+      "breadcrumbFirstX": 74,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 594,
+          "section.c-intro": 324,
+          "section.c-acc": 606,
+          "section.c-video": 848,
+          "section.c-steps-head": 188,
+          "section.c-steps": 602,
+          "section.c-design-head": 257,
+          "section.c-design": 808,
+          "section.grid42": 5714,
+          "section.c-proj-head": 304,
+          "section.grid12": 1619,
+          "section.c-cta2": 247,
+          "section.c-mat-head": 300,
+          "section.c-logos": 306,
+          "section.c-brands": 397,
+          "section.c-show-head": 353,
+          "section.c-show": 777,
+          "section.c-calc": 985,
+          "section.c-faq-head": 202,
+          "section.c-faq": 1227,
+          "section.c-final": 524
+        },
+        "heroTitle": {
+          "fontSize": 100.944,
+          "width": 1400,
+          "singleLine": true
+        },
+        "subtitleFont": 50,
+        "statsWidth": 285,
+        "leadWidth": 1200,
+        "hSecFont": 60.56,
+        "accordionWidth": 1200,
+        "videoSize": {
+          "x": 264,
+          "y": 1686,
+          "w": 1200,
+          "h": 676
+        },
+        "stepsWidth": 1210,
+        "designMedia": {
+          "x": 418,
+          "y": 3494,
+          "w": 900,
+          "h": 600
+        },
+        "gridWidth": 1600,
+        "faqQ": {
+          "x": 296,
+          "y": 15642,
+          "w": 1136,
+          "h": 87
+        },
+        "finalTitleWidth": 1200,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true,
+        "wixDesktop": {
+          "heroTitleFont": {
+            "actual": 100.944,
+            "expected": 100.9,
+            "pass": true
+          },
+          "heroTitleSingleLine": true,
+          "subtitleFont": {
+            "actual": 50,
+            "expected": 50,
+            "pass": true
+          },
+          "statsWidth": {
+            "actual": 285,
+            "expected": 285,
+            "pass": true
+          },
+          "leadWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "hSecFont": {
+            "actual": 60.56,
+            "expected": 60.6,
+            "pass": true
+          },
+          "accordionWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "videoWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "videoHeight": {
+            "actual": 676,
+            "expected": 675,
+            "pass": true
+          },
+          "stepsWidth": {
+            "actual": 1210,
+            "expected": 1210,
+            "pass": true
+          },
+          "designWidth": {
+            "actual": 900,
+            "expected": 900,
+            "pass": true
+          },
+          "designHeight": {
+            "actual": 600,
+            "expected": 600,
+            "pass": true
+          },
+          "gridWidth": {
+            "actual": 1600,
+            "expected": 1600,
+            "pass": true
+          },
+          "faqQWidth": {
+            "actual": 1136,
+            "expected": 1136,
+            "pass": true
+          },
+          "finalTitleWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "breadcrumbX": {
+            "actual": 74,
+            "expected": 74,
+            "pass": true
+          },
+          "showTwoCols": true
+        }
+      }
+    },
+    {
+      "viewport": 1728,
+      "page": "prod-ro",
+      "label": "Product RO",
+      "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
+      "pageHeight": 9323,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 86,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 308,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 590,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 1553,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 76,
+        "col1X": 563,
+        "col2X": 946,
+        "col3X": 1324
+      },
+      "breadcrumbFirstX": 96,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1728,
+      "page": "prod-ru",
+      "label": "Product RU",
+      "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
+      "pageHeight": 9268,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 86,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 308,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 590,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 1553,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 76,
+        "col1X": 563,
+        "col2X": 946,
+        "col3X": 1324
+      },
+      "breadcrumbFirstX": 96,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1920,
+      "page": "home-ro",
+      "label": "Home RO",
+      "url": "https://indart-site.ddev.site/",
+      "pageHeight": 3469,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 101,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 323,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 652,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 1739,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 84,
+        "col1X": 625,
+        "col2X": 1051,
+        "col3X": 1471
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1920,
+      "page": "home-ru",
+      "label": "Home RU",
+      "url": "https://indart-site.ddev.site/ru",
+      "pageHeight": 3469,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 101,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 323,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 652,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 1739,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 84,
+        "col1X": 625,
+        "col2X": 1051,
+        "col3X": 1471
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1920,
+      "page": "cf-ro",
+      "label": "Custom furniture RO",
+      "url": "https://indart-site.ddev.site/mobila-la-comanda",
+      "pageHeight": 17834,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 101,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 323,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 652,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 1739,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 84,
+        "col1X": 625,
+        "col2X": 1051,
+        "col3X": 1471
+      },
+      "breadcrumbFirstX": 170,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 594,
+          "section.c-intro": 324,
+          "section.c-acc": 606,
+          "section.c-video": 848,
+          "section.c-steps-head": 188,
+          "section.c-steps": 602,
+          "section.c-design-head": 289,
+          "section.c-design": 808,
+          "section.grid42": 5714,
+          "section.c-proj-head": 304,
+          "section.grid12": 1619,
+          "section.c-cta2": 247,
+          "section.c-mat-head": 268,
+          "section.c-logos": 306,
+          "section.c-brands": 397,
+          "section.c-show-head": 353,
+          "section.c-show": 777,
+          "section.c-calc": 1033,
+          "section.c-faq-head": 202,
+          "section.c-faq": 1200,
+          "section.c-final": 524
+        },
+        "heroTitle": {
+          "fontSize": 100.944,
+          "width": 1400,
+          "singleLine": true
+        },
+        "subtitleFont": 50,
+        "statsWidth": 285,
+        "leadWidth": 1200,
+        "hSecFont": 60.56,
+        "accordionWidth": 1200,
+        "videoSize": {
+          "x": 360,
+          "y": 1686,
+          "w": 1200,
+          "h": 676
+        },
+        "stepsWidth": 1210,
+        "designMedia": {
+          "x": 514,
+          "y": 3526,
+          "w": 900,
+          "h": 600
+        },
+        "gridWidth": 1600,
+        "faqQ": {
+          "x": 392,
+          "y": 15690,
+          "w": 1136,
+          "h": 87
+        },
+        "finalTitleWidth": 1200,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true,
+        "wixDesktop": {
+          "heroTitleFont": {
+            "actual": 100.944,
+            "expected": 100.9,
+            "pass": true
+          },
+          "heroTitleSingleLine": true,
+          "subtitleFont": {
+            "actual": 50,
+            "expected": 50,
+            "pass": true
+          },
+          "statsWidth": {
+            "actual": 285,
+            "expected": 285,
+            "pass": true
+          },
+          "leadWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "hSecFont": {
+            "actual": 60.56,
+            "expected": 60.6,
+            "pass": true
+          },
+          "accordionWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "videoWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "videoHeight": {
+            "actual": 676,
+            "expected": 675,
+            "pass": true
+          },
+          "stepsWidth": {
+            "actual": 1210,
+            "expected": 1210,
+            "pass": true
+          },
+          "designWidth": {
+            "actual": 900,
+            "expected": 900,
+            "pass": true
+          },
+          "designHeight": {
+            "actual": 600,
+            "expected": 600,
+            "pass": true
+          },
+          "gridWidth": {
+            "actual": 1600,
+            "expected": 1600,
+            "pass": true
+          },
+          "faqQWidth": {
+            "actual": 1136,
+            "expected": 1136,
+            "pass": true
+          },
+          "finalTitleWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "breadcrumbX": {
+            "actual": 170,
+            "expected": 170,
+            "pass": true
+          },
+          "showTwoCols": true
+        }
+      }
+    },
+    {
+      "viewport": 1920,
+      "page": "cf-ru",
+      "label": "Custom furniture RU",
+      "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
+      "pageHeight": 17813,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 101,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 323,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 652,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 1739,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 84,
+        "col1X": 625,
+        "col2X": 1051,
+        "col3X": 1471
+      },
+      "breadcrumbFirstX": 170,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 594,
+          "section.c-intro": 324,
+          "section.c-acc": 606,
+          "section.c-video": 848,
+          "section.c-steps-head": 188,
+          "section.c-steps": 602,
+          "section.c-design-head": 257,
+          "section.c-design": 808,
+          "section.grid42": 5714,
+          "section.c-proj-head": 304,
+          "section.grid12": 1619,
+          "section.c-cta2": 247,
+          "section.c-mat-head": 300,
+          "section.c-logos": 306,
+          "section.c-brands": 397,
+          "section.c-show-head": 353,
+          "section.c-show": 777,
+          "section.c-calc": 985,
+          "section.c-faq-head": 202,
+          "section.c-faq": 1227,
+          "section.c-final": 524
+        },
+        "heroTitle": {
+          "fontSize": 100.944,
+          "width": 1400,
+          "singleLine": true
+        },
+        "subtitleFont": 50,
+        "statsWidth": 285,
+        "leadWidth": 1200,
+        "hSecFont": 60.56,
+        "accordionWidth": 1200,
+        "videoSize": {
+          "x": 360,
+          "y": 1686,
+          "w": 1200,
+          "h": 676
+        },
+        "stepsWidth": 1210,
+        "designMedia": {
+          "x": 514,
+          "y": 3494,
+          "w": 900,
+          "h": 600
+        },
+        "gridWidth": 1600,
+        "faqQ": {
+          "x": 392,
+          "y": 15642,
+          "w": 1136,
+          "h": 87
+        },
+        "finalTitleWidth": 1200,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true,
+        "wixDesktop": {
+          "heroTitleFont": {
+            "actual": 100.944,
+            "expected": 100.9,
+            "pass": true
+          },
+          "heroTitleSingleLine": true,
+          "subtitleFont": {
+            "actual": 50,
+            "expected": 50,
+            "pass": true
+          },
+          "statsWidth": {
+            "actual": 285,
+            "expected": 285,
+            "pass": true
+          },
+          "leadWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "hSecFont": {
+            "actual": 60.56,
+            "expected": 60.6,
+            "pass": true
+          },
+          "accordionWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "videoWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "videoHeight": {
+            "actual": 676,
+            "expected": 675,
+            "pass": true
+          },
+          "stepsWidth": {
+            "actual": 1210,
+            "expected": 1210,
+            "pass": true
+          },
+          "designWidth": {
+            "actual": 900,
+            "expected": 900,
+            "pass": true
+          },
+          "designHeight": {
+            "actual": 600,
+            "expected": 600,
+            "pass": true
+          },
+          "gridWidth": {
+            "actual": 1600,
+            "expected": 1600,
+            "pass": true
+          },
+          "faqQWidth": {
+            "actual": 1136,
+            "expected": 1136,
+            "pass": true
+          },
+          "finalTitleWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "breadcrumbX": {
+            "actual": 170,
+            "expected": 170,
+            "pass": true
+          },
+          "showTwoCols": true
+        }
+      }
+    },
+    {
+      "viewport": 1920,
+      "page": "prod-ro",
+      "label": "Product RO",
+      "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
+      "pageHeight": 9323,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 101,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 323,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 652,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 1739,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 84,
+        "col1X": 625,
+        "col2X": 1051,
+        "col3X": 1471
+      },
+      "breadcrumbFirstX": 192,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 1920,
+      "page": "prod-ru",
+      "label": "Product RU",
+      "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
+      "pageHeight": 9268,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 101,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 323,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 652,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 1739,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 84,
+        "col1X": 625,
+        "col2X": 1051,
+        "col3X": 1471
+      },
+      "breadcrumbFirstX": 192,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 2560,
+      "page": "home-ro",
+      "label": "Home RO",
+      "url": "https://indart-site.ddev.site/",
+      "pageHeight": 3469,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 152,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 374,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 857,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 2359,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 112,
+        "col1X": 834,
+        "col2X": 1401,
+        "col3X": 1961
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 2560,
+      "page": "home-ru",
+      "label": "Home RU",
+      "url": "https://indart-site.ddev.site/ru",
+      "pageHeight": 3469,
+      "overflowX": 0,
+      "componentsCount": 6,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 152,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 374,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 857,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 2359,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 112,
+        "col1X": 834,
+        "col2X": 1401,
+        "col3X": 1961
+      },
+      "breadcrumbFirstX": null,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 2560,
+      "page": "cf-ro",
+      "label": "Custom furniture RO",
+      "url": "https://indart-site.ddev.site/mobila-la-comanda",
+      "pageHeight": 17834,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 152,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 374,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 857,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 2359,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 112,
+        "col1X": 834,
+        "col2X": 1401,
+        "col3X": 1961
+      },
+      "breadcrumbFirstX": 490,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 594,
+          "section.c-intro": 324,
+          "section.c-acc": 606,
+          "section.c-video": 848,
+          "section.c-steps-head": 188,
+          "section.c-steps": 602,
+          "section.c-design-head": 289,
+          "section.c-design": 808,
+          "section.grid42": 5714,
+          "section.c-proj-head": 304,
+          "section.grid12": 1619,
+          "section.c-cta2": 247,
+          "section.c-mat-head": 268,
+          "section.c-logos": 306,
+          "section.c-brands": 397,
+          "section.c-show-head": 353,
+          "section.c-show": 777,
+          "section.c-calc": 1033,
+          "section.c-faq-head": 202,
+          "section.c-faq": 1200,
+          "section.c-final": 524
+        },
+        "heroTitle": {
+          "fontSize": 100.944,
+          "width": 1400,
+          "singleLine": true
+        },
+        "subtitleFont": 50,
+        "statsWidth": 285,
+        "leadWidth": 1200,
+        "hSecFont": 60.56,
+        "accordionWidth": 1200,
+        "videoSize": {
+          "x": 680,
+          "y": 1686,
+          "w": 1200,
+          "h": 676
+        },
+        "stepsWidth": 1210,
+        "designMedia": {
+          "x": 834,
+          "y": 3526,
+          "w": 900,
+          "h": 600
+        },
+        "gridWidth": 1600,
+        "faqQ": {
+          "x": 712,
+          "y": 15690,
+          "w": 1136,
+          "h": 87
+        },
+        "finalTitleWidth": 1200,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true,
+        "wixDesktop": {
+          "heroTitleFont": {
+            "actual": 100.944,
+            "expected": 100.9,
+            "pass": true
+          },
+          "heroTitleSingleLine": true,
+          "subtitleFont": {
+            "actual": 50,
+            "expected": 50,
+            "pass": true
+          },
+          "statsWidth": {
+            "actual": 285,
+            "expected": 285,
+            "pass": true
+          },
+          "leadWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "hSecFont": {
+            "actual": 60.56,
+            "expected": 60.6,
+            "pass": true
+          },
+          "accordionWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "videoWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "videoHeight": {
+            "actual": 676,
+            "expected": 675,
+            "pass": true
+          },
+          "stepsWidth": {
+            "actual": 1210,
+            "expected": 1210,
+            "pass": true
+          },
+          "designWidth": {
+            "actual": 900,
+            "expected": 900,
+            "pass": true
+          },
+          "designHeight": {
+            "actual": 600,
+            "expected": 600,
+            "pass": true
+          },
+          "gridWidth": {
+            "actual": 1600,
+            "expected": 1600,
+            "pass": true
+          },
+          "faqQWidth": {
+            "actual": 1136,
+            "expected": 1136,
+            "pass": true
+          },
+          "finalTitleWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "breadcrumbX": {
+            "actual": 490,
+            "expected": 490,
+            "pass": true
+          },
+          "showTwoCols": true
+        }
+      }
+    },
+    {
+      "viewport": 2560,
+      "page": "cf-ru",
+      "label": "Custom furniture RU",
+      "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
+      "pageHeight": 17813,
+      "overflowX": 0,
+      "componentsCount": 21,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 152,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 374,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 857,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 2359,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 112,
+        "col1X": 834,
+        "col2X": 1401,
+        "col3X": 1961
+      },
+      "breadcrumbFirstX": 490,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": 594,
+          "section.c-intro": 324,
+          "section.c-acc": 606,
+          "section.c-video": 848,
+          "section.c-steps-head": 188,
+          "section.c-steps": 602,
+          "section.c-design-head": 257,
+          "section.c-design": 808,
+          "section.grid42": 5714,
+          "section.c-proj-head": 304,
+          "section.grid12": 1619,
+          "section.c-cta2": 247,
+          "section.c-mat-head": 300,
+          "section.c-logos": 306,
+          "section.c-brands": 397,
+          "section.c-show-head": 353,
+          "section.c-show": 777,
+          "section.c-calc": 985,
+          "section.c-faq-head": 202,
+          "section.c-faq": 1227,
+          "section.c-final": 524
+        },
+        "heroTitle": {
+          "fontSize": 100.944,
+          "width": 1400,
+          "singleLine": true
+        },
+        "subtitleFont": 50,
+        "statsWidth": 285,
+        "leadWidth": 1200,
+        "hSecFont": 60.56,
+        "accordionWidth": 1200,
+        "videoSize": {
+          "x": 680,
+          "y": 1686,
+          "w": 1200,
+          "h": 676
+        },
+        "stepsWidth": 1210,
+        "designMedia": {
+          "x": 834,
+          "y": 3494,
+          "w": 900,
+          "h": 600
+        },
+        "gridWidth": 1600,
+        "faqQ": {
+          "x": 712,
+          "y": 15642,
+          "w": 1136,
+          "h": 87
+        },
+        "finalTitleWidth": 1200,
+        "showTwoCols": true
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true,
+        "wixDesktop": {
+          "heroTitleFont": {
+            "actual": 100.944,
+            "expected": 100.9,
+            "pass": true
+          },
+          "heroTitleSingleLine": true,
+          "subtitleFont": {
+            "actual": 50,
+            "expected": 50,
+            "pass": true
+          },
+          "statsWidth": {
+            "actual": 285,
+            "expected": 285,
+            "pass": true
+          },
+          "leadWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "hSecFont": {
+            "actual": 60.56,
+            "expected": 60.6,
+            "pass": true
+          },
+          "accordionWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "videoWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "videoHeight": {
+            "actual": 676,
+            "expected": 675,
+            "pass": true
+          },
+          "stepsWidth": {
+            "actual": 1210,
+            "expected": 1210,
+            "pass": true
+          },
+          "designWidth": {
+            "actual": 900,
+            "expected": 900,
+            "pass": true
+          },
+          "designHeight": {
+            "actual": 600,
+            "expected": 600,
+            "pass": true
+          },
+          "gridWidth": {
+            "actual": 1600,
+            "expected": 1600,
+            "pass": true
+          },
+          "faqQWidth": {
+            "actual": 1136,
+            "expected": 1136,
+            "pass": true
+          },
+          "finalTitleWidth": {
+            "actual": 1200,
+            "expected": 1200,
+            "pass": true
+          },
+          "breadcrumbX": {
+            "actual": 490,
+            "expected": 490,
+            "pass": true
+          },
+          "showTwoCols": true
+        }
+      }
+    },
+    {
+      "viewport": 2560,
+      "page": "prod-ro",
+      "label": "Product RO",
+      "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
+      "pageHeight": 9323,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 152,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 374,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 857,
+            "y": 28,
+            "w": 521,
+            "h": 19
+          },
+          "actions": {
+            "x": 2359,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 112,
+        "col1X": 834,
+        "col2X": 1401,
+        "col3X": 1961
+      },
+      "breadcrumbFirstX": 512,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
+    },
+    {
+      "viewport": 2560,
+      "page": "prod-ru",
+      "label": "Product RU",
+      "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
+      "pageHeight": 9268,
+      "overflowX": 0,
+      "componentsCount": 0,
+      "consoleErrors": [],
+      "header": {
+        "height": 75,
+        "inBounds": true,
+        "rects": {
+          "logo": {
+            "x": 152,
+            "y": 21,
+            "w": 150,
+            "h": 33
+          },
+          "phone": {
+            "x": 374,
+            "y": 22,
+            "w": 152,
+            "h": 32
+          },
+          "nav": {
+            "x": 857,
+            "y": 28,
+            "w": 619,
+            "h": 19
+          },
+          "actions": {
+            "x": 2359,
+            "y": 14,
+            "w": 121,
+            "h": 47
+          }
+        },
+        "logoWidth": 150
+      },
+      "footer": {
+        "contactsX": 112,
+        "col1X": 834,
+        "col2X": 1401,
+        "col3X": 1961
+      },
+      "breadcrumbFirstX": 512,
+      "custom": {
+        "sectionHeights": {
+          "section.c-hero": null,
+          "section.c-intro": null,
+          "section.c-acc": null,
+          "section.c-video": null,
+          "section.c-steps-head": null,
+          "section.c-steps": null,
+          "section.c-design-head": null,
+          "section.c-design": null,
+          "section.grid42": null,
+          "section.c-proj-head": null,
+          "section.grid12": null,
+          "section.c-cta2": null,
+          "section.c-mat-head": null,
+          "section.c-logos": null,
+          "section.c-brands": null,
+          "section.c-show-head": null,
+          "section.c-show": null,
+          "section.c-calc": null,
+          "section.c-faq-head": null,
+          "section.c-faq": null,
+          "section.c-final": null
+        },
+        "heroTitle": {
+          "fontSize": null,
+          "width": null,
+          "singleLine": null
+        },
+        "subtitleFont": null,
+        "statsWidth": null,
+        "leadWidth": null,
+        "hSecFont": null,
+        "accordionWidth": null,
+        "videoSize": null,
+        "stepsWidth": null,
+        "designMedia": null,
+        "gridWidth": null,
+        "faqQ": null,
+        "finalTitleWidth": null,
+        "showTwoCols": false
+      },
+      "checks": {
+        "noOverflow": true,
+        "noConsoleErrors": true,
+        "headerInBounds": true,
+        "headerLogoReasonableWidth": true
+      }
     }
   ]
 }

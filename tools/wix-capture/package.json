@@ -18,6 +18,7 @@
     "measure:reference": "npm run build --silent && node dist/measure-reference.js",
     "measure:custom": "npm run build --silent && node dist/measure-custom-furniture.js",
     "measure:ru-structure": "npm run build --silent && node dist/measure-ru-structure.js",
+    "check:widescreen": "npm run build --silent && node dist/check-widescreen.js",
     "geodiff": "npm run build --silent && node dist/geodiff.js",
     "diff:section": "npm run build --silent && node dist/diff-section.js",
     "diff": "npm run build --silent && node dist/diff-phase11.js",

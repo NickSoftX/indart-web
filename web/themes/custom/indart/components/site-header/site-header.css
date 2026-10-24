@@ -35,10 +35,10 @@
 .burger svg{width:20px;height:20px;fill:currentColor}
 .site-header,.hdr-actions,.lang,.burger{overflow:visible}
 .site-header a:focus-visible,.site-header button:focus-visible{outline:2px solid #b0cb1f;outline-offset:2px}
-.hdr-logo{left:calc(calc(7.92 * var(--vw)) - 38px)}
-.hdr-phone{left:calc(141px + calc(7.92 * var(--vw)))}
-.hdr-nav{left:calc(38px + calc(32.08 * var(--vw)))}
-.hdr-actions{right:calc(3.125 * var(--vw))}
+.hdr-logo{left:calc(7.92vw - 51px)}
+.hdr-phone{left:calc(171px + 7.92vw)}
+.hdr-nav{left:calc(36px + 32.08vw)}
+.hdr-actions{right:3.125vw}
 
 @media (min-width:1001px) and (max-width:1199px){
   .site-header{display:flex;align-items:center;padding:0 24px}

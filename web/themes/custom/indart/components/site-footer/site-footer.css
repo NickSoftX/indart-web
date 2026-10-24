@@ -23,6 +23,19 @@
 .ftr-copy{left:calc(4.17 * var(--vw));bottom:calc(calc(2.5 * var(--vw)) + 8px);font-size:12px;line-height:16.8px;color:var(--c-nav);white-space:pre}
 .site-footer a:focus-visible{outline:2px solid #b0cb1f;outline-offset:2px}
 
+@media (min-width:1601px){
+  .ftr-logo{left:4.17vw}
+  .ftr-contacts{left:4.375vw}
+  .ftr-social{left:4.17vw}
+  .ftr-col--1{left:32.57vw}
+  .ftr-col--2{left:54.74vw}
+  .ftr-col--3{left:76.615vw}
+  .ftr-col--1{max-width:calc(22.29vw - var(--ftr-col-gap))}
+  .ftr-col--2{max-width:calc(22.015vw - var(--ftr-col-gap))}
+  .ftr-col--3{max-width:calc(18.955vw - var(--ftr-col-gap))}
+  .ftr-copy{left:4.17vw;bottom:calc(2.5vw + 8px)}
+}
+
 @media (max-width:1000px){
   .site-footer{height:539px}
   .ftr-logo{left:calc(4.23 * var(--vw));top:38px}
