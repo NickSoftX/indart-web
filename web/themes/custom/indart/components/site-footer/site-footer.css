@@ -1,11 +1,11 @@
-.site-footer{position:relative;background:var(--c-footer);height:calc(510px + 2.917vw);color:var(--c-white)}
+.site-footer{position:relative;background:var(--c-footer);height:calc(510px + calc(2.917 * var(--vw)));color:var(--c-white)}
 .site-footer > *{position:absolute}
-.ftr-logo{left:4.17vw;top:44px;width:151px;height:38px}
+.ftr-logo{left:calc(4.17 * var(--vw));top:44px;width:151px;height:38px}
 .ftr-logo svg{width:100%;height:100%}
-.ftr-contacts{left:4.375vw;top:104px;font-size:18px;line-height:36px}
+.ftr-contacts{left:calc(4.375 * var(--vw));top:104px;font-size:18px;line-height:36px}
 .ftr-contacts a,.ftr-contacts .addr{display:block}
 .ftr-contacts .addr{display:block;max-width:210px}
-.ftr-social{left:4.17vw;top:361px;display:flex;gap:17px}
+.ftr-social{left:calc(4.17 * var(--vw));top:361px;display:flex;gap:17px}
 .ftr-social__link{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;line-height:0;transition:opacity 150ms ease}
 .ftr-social__link:hover,.ftr-social__link:focus-visible{opacity:.8}
 .ftr-social__icon{display:block;width:100%;height:100%;line-height:0}
@@ -15,38 +15,38 @@
 .ftr-col ul{margin:0;padding:0;list-style:none}
 .ftr-col li{font-size:18px;line-height:28.8px;color:var(--c-link);min-height:28.8px}
 .ftr-col li a,.ftr-col li span{display:block;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:normal}
-.ftr-col--1{left:32.57vw}.ftr-col--2{left:54.86vw}.ftr-col--3{left:76.875vw}
+.ftr-col--1{left:calc(32.57 * var(--vw))}.ftr-col--2{left:calc(54.86 * var(--vw))}.ftr-col--3{left:calc(76.875 * var(--vw))}
 .ftr-col{--ftr-col-gap:18px}
-.ftr-col--1{max-width:calc(22.29vw - var(--ftr-col-gap))}
-.ftr-col--2{max-width:calc(22.015vw - var(--ftr-col-gap))}
-.ftr-col--3{max-width:calc(18.955vw - var(--ftr-col-gap))}
-.ftr-copy{left:4.17vw;bottom:calc(2.5vw + 8px);font-size:12px;line-height:16.8px;color:var(--c-nav);white-space:pre}
+.ftr-col--1{max-width:calc(calc(22.29 * var(--vw)) - var(--ftr-col-gap))}
+.ftr-col--2{max-width:calc(calc(22.015 * var(--vw)) - var(--ftr-col-gap))}
+.ftr-col--3{max-width:calc(calc(18.955 * var(--vw)) - var(--ftr-col-gap))}
+.ftr-copy{left:calc(4.17 * var(--vw));bottom:calc(calc(2.5 * var(--vw)) + 8px);font-size:12px;line-height:16.8px;color:var(--c-nav);white-space:pre}
 .site-footer a:focus-visible{outline:2px solid #b0cb1f;outline-offset:2px}
 
 @media (max-width:1000px){
   .site-footer{height:539px}
-  .ftr-logo{left:4.23vw;top:38px}
-  .ftr-contacts{left:4.34vw;top:92px;font-size:15px;line-height:30px}
+  .ftr-logo{left:calc(4.23 * var(--vw));top:38px}
+  .ftr-contacts{left:calc(4.34 * var(--vw));top:92px;font-size:15px;line-height:30px}
   .ftr-contacts .addr{max-width:130px}
-  .ftr-social{left:4.23vw;top:342px;gap:9px}
+  .ftr-social{left:calc(4.23 * var(--vw));top:342px;gap:9px}
   .ftr-social__link{width:41px;height:41px}
   .ftr-col{top:38px;--ftr-col-gap:4px}
   .ftr-col h4{font-size:15px;line-height:24px;margin-bottom:17px}
   .ftr-col li{font-size:16px;line-height:25.6px;min-height:25.6px}
-  .ftr-col--1{left:32.69vw}.ftr-col--2{left:55.2vw}.ftr-col--3{left:76.34vw}
-  .ftr-col--1{max-width:calc(22.51vw - var(--ftr-col-gap))}
-  .ftr-col--2{max-width:calc(21.14vw - var(--ftr-col-gap))}
-  .ftr-col--3{max-width:calc(19.43vw - var(--ftr-col-gap))}
-  .ftr-copy{left:4.23vw;bottom:28px}
+  .ftr-col--1{left:calc(32.69 * var(--vw))}.ftr-col--2{left:calc(55.2 * var(--vw))}.ftr-col--3{left:calc(76.34 * var(--vw))}
+  .ftr-col--1{max-width:calc(calc(22.51 * var(--vw)) - var(--ftr-col-gap))}
+  .ftr-col--2{max-width:calc(calc(21.14 * var(--vw)) - var(--ftr-col-gap))}
+  .ftr-col--3{max-width:calc(calc(19.43 * var(--vw)) - var(--ftr-col-gap))}
+  .ftr-copy{left:calc(4.23 * var(--vw));bottom:28px}
 }
 
 @media (max-width:750px){
   .site-footer{height:1578px}
-  .ftr-logo{left:4.1vw;top:40px}
-  .ftr-contacts{left:4.36vw;top:98px;font-size:16px;line-height:32px}
+  .ftr-logo{left:calc(4.1 * var(--vw));top:40px}
+  .ftr-contacts{left:calc(4.36 * var(--vw));top:98px;font-size:16px;line-height:32px}
   .ftr-contacts .addr{max-width:none}
-  .ftr-social{left:4.1vw;top:299px;gap:21px}
-  .ftr-col{left:4.1vw}
+  .ftr-social{left:calc(4.1 * var(--vw));top:299px;gap:21px}
+  .ftr-col{left:calc(4.1 * var(--vw))}
   .ftr-col h4{font-size:16px;line-height:25.6px;margin-bottom:18px}
   .ftr-col--1{top:401px}.ftr-col--2{top:762px}.ftr-col--3{top:1022px}
   .ftr-col{max-width:none}

@@ -25,7 +25,7 @@
 
 .ind-c .h-sec {
   margin: 0 auto;
-  font-size: 3.785vw;
+  font-size: calc(3.785 * var(--vw));
   line-height: 1.3;
   letter-spacing: -.04em;
   color: #000;
@@ -42,9 +42,9 @@
 }
 
 .ind-c .t-lead {
-  width: 75vw;
+  width: calc(75 * var(--vw));
   margin: 0 auto;
-  font-size: 1.262vw;
+  font-size: calc(1.262 * var(--vw));
   line-height: 1.6;
   color: var(--c-text);
   text-align: center;
@@ -55,7 +55,7 @@
   align-items: center;
   justify-content: center;
   font-family: "Montserrat", sans-serif;
-  font-size: 1.1356vw;
+  font-size: calc(1.1356 * var(--vw));
   line-height: 1.6;
   border: 0;
   cursor: pointer;
@@ -110,7 +110,7 @@
 
 .ind-c .c-hero {
   position: relative;
-  height: calc(30.42vw + 107px);
+  height: calc(calc(30.42 * var(--vw)) + 107px);
   overflow: hidden;
   background: #6e6e6e;
   color: #fff;
@@ -158,8 +158,8 @@
 .ind-c .c-hero__title {
   position: relative;
   z-index: 2;
-  padding: 3.33vw 6.25vw 0;
-  font-size: 6.309vw;
+  padding: calc(3.33 * var(--vw)) calc(6.25 * var(--vw)) 0;
+  font-size: calc(6.309 * var(--vw));
   line-height: normal;
   letter-spacing: -.03em;
   text-transform: uppercase;
@@ -168,8 +168,8 @@
 .ind-c .c-hero__sub {
   position: relative;
   z-index: 2;
-  margin-top: .76vw;
-  font-size: 3.125vw;
+  margin-top: calc(.76 * var(--vw));
+  font-size: calc(3.125 * var(--vw));
   line-height: 1.3;
   letter-spacing: -.04em;
 }
@@ -179,19 +179,19 @@
   z-index: 2;
   left: 0;
   right: 0;
-  top: calc(32.08vw - 5px);
+  top: calc(calc(32.08 * var(--vw)) - 5px);
   display: flex;
   justify-content: center;
-  gap: 1.94vw;
+  gap: calc(1.94 * var(--vw));
 }
 
 .ind-c .c-stats li {
-  width: 17.6vw;
+  width: calc(17.6 * var(--vw));
 }
 
 .ind-c .c-stats__num {
   display: block;
-  font-size: calc(.9vw + 25.2px);
+  font-size: calc(calc(.9 * var(--vw)) + 25.2px);
   line-height: .9;
 }
 
@@ -205,13 +205,13 @@
 .ind-c .c-intro {
   position: relative;
   background: var(--c-band-2);
-  padding: calc(3.75vw + 36px) 0 calc(3.33vw - 33px);
+  padding: calc(calc(3.75 * var(--vw)) + 36px) 0 calc(calc(3.33 * var(--vw)) - 33px);
 }
 
 .ind-c .breadcrumb {
   position: absolute;
   left: 0;
-  top: calc(8px + 1.25vw);
+  top: calc(8px + calc(1.25 * var(--vw)));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -246,15 +246,21 @@
 }
 
 .ind-c .breadcrumb [aria-current="page"] {
-  font-size: 1.0095vw;
+  font-size: calc(1.0095 * var(--vw));
+}
+
+@media (min-width: 1601px) {
+  .ind-c .breadcrumb {
+    left: calc(var(--container-offset) + 10px);
+  }
 }
 
 .ind-c .c-intro .h-sec {
-  margin-top: calc(2.5vw - 8px);
+  margin-top: calc(calc(2.5 * var(--vw)) - 8px);
 }
 
 .ind-c .c-acc {
-  padding: 3.68vw 12.5vw calc(20.62vw - 152.5px);
+  padding: calc(3.68 * var(--vw)) calc(12.5 * var(--vw)) calc(calc(20.62 * var(--vw)) - 152.5px);
 }
 
 .ind-c .acc {
@@ -285,7 +291,7 @@
 }
 
 .ind-c .acc__title {
-  font-size: 3.125vw;
+  font-size: calc(3.125 * var(--vw));
   line-height: .9;
   letter-spacing: -.03em;
   text-transform: uppercase;
@@ -307,14 +313,14 @@
 
 .ind-c .acc__text {
   margin-top: 22px;
-  font-size: 1.262vw;
+  font-size: calc(1.262 * var(--vw));
   line-height: 1.6;
   color: var(--c-text);
 }
 
 .ind-c .acc__cta {
-  width: 17.99vw;
-  height: 3.89vw;
+  width: calc(17.99 * var(--vw));
+  height: calc(3.89 * var(--vw));
   margin: 37px 0 5px;
 }
 
@@ -409,13 +415,13 @@
 }
 
 .ind-c .c-video {
-  height: 52.99vw;
-  padding-top: 5.42vw;
+  height: calc(52.99 * var(--vw));
+  padding-top: calc(5.42 * var(--vw));
 }
 
 .ind-c .c-video__frame {
-  width: 75vw;
-  height: 42.22vw;
+  width: calc(75 * var(--vw));
+  height: calc(42.22 * var(--vw));
   margin: 0 auto;
   background: #000;
 }
@@ -428,12 +434,12 @@
 }
 
 .ind-c .c-steps-head {
-  padding: max(0px, calc(7.92vw - 93px)) 0 max(0px, calc(7.92vw - 95px));
+  padding: max(0px, calc(calc(7.92 * var(--vw)) - 93px)) 0 max(0px, calc(calc(7.92 * var(--vw)) - 95px));
 }
 
 .ind-c .c-steps-head p {
-  max-width: 40vw;
-  margin: .76vw auto 0;
+  max-width: calc(40 * var(--vw));
+  margin: calc(.76 * var(--vw)) auto 0;
   font-size: 20px;
   line-height: 32px;
   color: var(--c-text);
@@ -442,11 +448,11 @@
 
 .ind-c .c-steps {
   min-height: 602px;
-  padding-top: 1.6vw;
+  padding-top: calc(1.6 * var(--vw));
 }
 
 .ind-c .c-steps .acc {
-  width: 63vw;
+  width: calc(63 * var(--vw));
   margin: 0 auto;
 }
 
@@ -458,26 +464,26 @@
 .ind-c .c-steps .acc__text {
   margin: 30px 0 0;
   padding-bottom: 48px;
-  font-size: 1.05vw;
+  font-size: calc(1.05 * var(--vw));
 }
 
 .ind-c .c-design-head {
-  padding: 1.04vw 0 3.04vw;
+  padding: calc(1.04 * var(--vw)) 0 calc(3.04 * var(--vw));
 }
 
 .ind-c .c-design-head .t-lead {
-  margin-top: .98vw;
+  margin-top: calc(.98 * var(--vw));
 }
 
 .ind-c .c-design {
-  padding-bottom: 4.58vw;
+  padding-bottom: calc(4.58 * var(--vw));
 }
 
 .ind-c .c-design .indart-media {
   display: block;
-  width: 56.25vw;
-  height: 37.5vw;
-  margin-left: 22.15vw;
+  width: calc(56.25 * var(--vw));
+  height: calc(37.5 * var(--vw));
+  margin-left: calc(22.15 * var(--vw));
 }
 
 .ind-c .c-design .indart-media .indart-media__img {
@@ -487,7 +493,7 @@
 }
 
 .ind-c .c-design .t-lead:first-of-type {
-  margin-top: .35vw;
+  margin-top: calc(.35 * var(--vw));
 }
 
 .ind-c .grid3 {
@@ -538,42 +544,42 @@
 }
 
 .ind-c .c-proj-head {
-  padding: 4.375vw 0 calc(6.87vw - 3px);
+  padding: calc(4.375 * var(--vw)) 0 calc(calc(6.87 * var(--vw)) - 3px);
 }
 
 .ind-c .c-proj-head .t-lead {
-  margin-top: .985vw;
+  margin-top: calc(.985 * var(--vw));
 }
 
 .ind-c .c-cta2 {
   display: flex;
   justify-content: center;
-  gap: 4.72vw;
-  padding: 7.85vw 0 3.61vw;
+  gap: calc(4.72 * var(--vw));
+  padding: calc(7.85 * var(--vw)) 0 calc(3.61 * var(--vw));
 }
 
 .ind-c .c-cta2 .btn {
-  width: 18.96vw;
-  height: 3.96vw;
+  width: calc(18.96 * var(--vw));
+  height: calc(3.96 * var(--vw));
 }
 
 .ind-c .c-mat-head {
-  padding: 4.375vw 0 4.65vw;
+  padding: calc(4.375 * var(--vw)) 0 calc(4.65 * var(--vw));
 }
 
 .ind-c .c-mat-head .t-lead {
-  margin-top: .775vw;
+  margin-top: calc(.775 * var(--vw));
 }
 
 .ind-c .c-logos {
-  padding: 3.125vw 0;
+  padding: calc(3.125 * var(--vw)) 0;
 }
 
 .ind-c .logos {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 75vw;
-  height: 12.85vw;
+  width: calc(75 * var(--vw));
+  height: calc(12.85 * var(--vw));
   margin: 0 auto;
   background: var(--c-band);
 }
@@ -586,8 +592,8 @@
 
 .ind-c .logos .indart-media {
   display: block;
-  width: 10.9vw;
-  max-height: 3.4vw;
+  width: calc(10.9 * var(--vw));
+  max-height: calc(3.4 * var(--vw));
 }
 
 .ind-c .logos .indart-media__img {
@@ -600,22 +606,22 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 10.9vw;
-  height: 3.4vw;
-  font-size: 1.6vw;
+  width: calc(10.9 * var(--vw));
+  height: calc(3.4 * var(--vw));
+  font-size: calc(1.6 * var(--vw));
   letter-spacing: .06em;
   color: #8c8c8c;
   text-transform: uppercase;
 }
 
 .ind-c .c-brands {
-  padding: 3.125vw 0 max(0px, calc(10vw - 94px));
+  padding: calc(3.125 * var(--vw)) 0 max(0px, calc(calc(10 * var(--vw)) - 94px));
 }
 
 .ind-c .brands {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 75vw;
+  width: calc(75 * var(--vw));
   margin: 0 auto;
 }
 
@@ -623,27 +629,27 @@
   overflow-wrap: anywhere;
   display: flex;
   align-items: center;
-  min-height: calc(1.67vw + 67px);
-  padding: 11px calc(1.67vw + 16px);
+  min-height: calc(calc(1.67 * var(--vw)) + 67px);
+  padding: 11px calc(calc(1.67 * var(--vw)) + 16px);
   font-size: 28px;
   line-height: 36.4px;
   color: #000;
 }
 
 .ind-c .c-show-head {
-  padding: 5.2vw 0 calc(22.08vw - 10.97vw - 6.06vw);
+  padding: calc(5.2 * var(--vw)) 0 calc(calc(22.08 * var(--vw)) - calc(10.97 * var(--vw)) - calc(6.06 * var(--vw)));
 }
 
 .ind-c .c-show-head .t-lead {
-  margin-top: .85vw;
+  margin-top: calc(.85 * var(--vw));
 }
 
 .ind-c .c-show {
   display: grid;
-  grid-template-columns: repeat(2, 37.22vw);
-  gap: 1.25vw;
+  grid-template-columns: repeat(2, calc(37.22 * var(--vw)));
+  gap: calc(1.25 * var(--vw));
   justify-content: center;
-  padding: 3.125vw 0 calc(48.6vw - 3.125vw - 42.37vw);
+  padding: calc(3.125 * var(--vw)) 0 calc(calc(48.6 * var(--vw)) - calc(3.125 * var(--vw)) - calc(42.37 * var(--vw)));
 }
 
 .ind-c .c-show video {
@@ -664,12 +670,12 @@
 }
 
 .ind-c .c-calc .t-lead {
-  width: 71.46vw;
+  width: calc(71.46 * var(--vw));
   margin-top: 12px;
 }
 
 .ind-c .c-calc .lf {
-  width: clamp(340px, 40vw, 600px);
+  width: clamp(340px, calc(40 * var(--vw)), 600px);
   margin: 0 auto 0;
 }
 
@@ -1083,7 +1089,7 @@
 }
 
 .ind-c .lf-dlg {
-  width: min(520px, calc(100vw - 32px));
+  width: min(520px, calc(calc(100 * var(--vw)) - 32px));
   max-height: calc(100vh - 32px);
   padding: 0;
   border: 0;
@@ -1148,12 +1154,12 @@
 }
 
 .ind-c .c-faq-head {
-  padding: 2.36vw 0 calc(12.6vw - 8.1vw - 32px);
+  padding: calc(2.36 * var(--vw)) 0 calc(calc(12.6 * var(--vw)) - calc(8.1 * var(--vw)) - 32px);
 }
 
 .ind-c .c-faq-head p {
-  width: 75vw;
-  margin: calc(8.1vw - 2.36vw - 4.92vw) auto 0;
+  width: calc(75 * var(--vw));
+  margin: calc(calc(8.1 * var(--vw)) - calc(2.36 * var(--vw)) - calc(4.92 * var(--vw))) auto 0;
   font-size: 20px;
   line-height: 32px;
   color: var(--c-text);
@@ -1271,18 +1277,18 @@
 }
 
 .ind-c .c-final {
-  padding: 2.64vw 0 8.13vw;
+  padding: calc(2.64 * var(--vw)) 0 calc(8.13 * var(--vw));
   text-align: center;
 }
 
 .ind-c .c-final .h-sec {
-  width: 60.56vw;
+  width: calc(60.56 * var(--vw));
 }
 
 .ind-c .c-final .btn {
-  width: 18.75vw;
-  height: 3.89vw;
-  margin-top: 3.36vw;
+  width: calc(18.75 * var(--vw));
+  height: calc(3.89 * var(--vw));
+  margin-top: calc(3.36 * var(--vw));
 }
 
 .ind-c .lb {
@@ -1306,7 +1312,7 @@
 }
 
 .ind-c .lb img {
-  max-width: 69vw;
+  max-width: calc(69 * var(--vw));
   max-height: 84vh;
   object-fit: contain;
 }
@@ -1386,24 +1392,24 @@
 
 @media (max-width: 1000px) {
   .ind-c .h-sec {
-    font-size: 5.312vw;
+    font-size: calc(5.312 * var(--vw));
   }
 
   .ind-c .t-lead {
-    width: 79.77vw;
-    font-size: 2.125vw;
+    width: calc(79.77 * var(--vw));
+    font-size: calc(2.125 * var(--vw));
   }
 
   .ind-c .btn {
-    font-size: 2.334vw;
+    font-size: calc(2.334 * var(--vw));
   }
 
   .ind-c .c-hero {
-    height: 42.74vw;
+    height: calc(42.74 * var(--vw));
   }
 
   .ind-c .c-hero__title {
-    padding: 2.51vw 4vw 0;
+    padding: calc(2.51 * var(--vw)) calc(4 * var(--vw)) 0;
   }
 
   .ind-c .c-hero__sub {
@@ -1413,12 +1419,12 @@
   }
 
   .ind-c .c-stats {
-    top: 27.89vw;
+    top: calc(27.89 * var(--vw));
     gap: 28px;
   }
 
   .ind-c .c-stats li {
-    width: 20.11vw;
+    width: calc(20.11 * var(--vw));
   }
 
   .ind-c .c-stats__num {
@@ -1435,25 +1441,25 @@
   }
 
   .ind-c .breadcrumb [aria-current="page"] {
-    font-size: 2.125vw;
+    font-size: calc(2.125 * var(--vw));
   }
 
   .ind-c .c-intro .t-lead {
-    width: 79.77vw;
+    width: calc(79.77 * var(--vw));
   }
 
   .ind-c .c-intro .h-sec {
     margin-top: 29px;
-    max-width: 69.7vw;
+    max-width: calc(69.7 * var(--vw));
   }
 
   .ind-c .c-acc {
-    padding: 32px 10.11vw 68px;
+    padding: 32px calc(10.11 * var(--vw)) 68px;
   }
 
   .ind-c .acc__text {
     margin-top: 13px;
-    font-size: 2.125vw;
+    font-size: calc(2.125 * var(--vw));
   }
 
   .ind-c .slider {
@@ -1473,8 +1479,8 @@
   }
 
   .ind-c .c-video__frame {
-    width: 79.77vw;
-    height: 43.77vw;
+    width: calc(79.77 * var(--vw));
+    height: calc(43.77 * var(--vw));
   }
 
   .ind-c .c-steps-head {
@@ -1482,7 +1488,7 @@
   }
 
   .ind-c .c-steps-head p {
-    max-width: 79.77vw;
+    max-width: calc(79.77 * var(--vw));
     margin-top: 7px;
     font-size: 16px;
     line-height: 25.6px;
@@ -1494,11 +1500,11 @@
   }
 
   .ind-c .c-steps .acc {
-    width: 79.77vw;
+    width: calc(79.77 * var(--vw));
   }
 
   .ind-c .c-steps .acc__text {
-    font-size: 2.125vw;
+    font-size: calc(2.125 * var(--vw));
   }
 
   .ind-c .c-design-head {
@@ -1514,9 +1520,9 @@
   }
 
   .ind-c .c-design .indart-media {
-    width: 79.77vw;
-    height: 49.94vw;
-    margin-left: 10.06vw;
+    width: calc(79.77 * var(--vw));
+    height: calc(49.94 * var(--vw));
+    margin-left: calc(10.06 * var(--vw));
   }
 
   .ind-c .c-design .t-lead:first-of-type {
@@ -1524,7 +1530,7 @@
   }
 
   .ind-c .grid3 {
-    padding: 0 1.49vw;
+    padding: 0 calc(1.49 * var(--vw));
     row-gap: 19.75px;
   }
 
@@ -1546,8 +1552,8 @@
   }
 
   .ind-c .c-cta2 .btn {
-    width: 38.63vw;
-    height: 7.31vw;
+    width: calc(38.63 * var(--vw));
+    height: calc(7.31 * var(--vw));
   }
 
   .ind-c .c-mat-head .h-sec,
@@ -1575,7 +1581,7 @@
 
   .ind-c .logos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 79.77vw;
+    width: calc(79.77 * var(--vw));
     height: auto;
     padding: 0;
   }
@@ -1598,14 +1604,14 @@
 
   .ind-c .brands {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 79.77vw;
+    width: calc(79.77 * var(--vw));
     padding: 0;
   }
 
   .ind-c .brands li {
     display: block;
     min-height: 94px;
-    padding: 15px 0 0 calc((39.89vw - 243px) / 2);
+    padding: 15px 0 0 calc((calc(39.89 * var(--vw)) - 243px) / 2);
   }
 
   .ind-c .c-show-head {
@@ -1632,7 +1638,7 @@
   }
 
   .ind-c .c-calc .t-lead {
-    width: 79.77vw;
+    width: calc(79.77 * var(--vw));
     margin-top: 6px;
   }
 
@@ -1646,7 +1652,7 @@
   }
 
   .ind-c .c-faq-head p {
-    width: 79.77vw;
+    width: calc(79.77 * var(--vw));
     margin-top: 7px;
   }
 
@@ -1667,7 +1673,7 @@
   }
 
   .ind-c .c-final .h-sec {
-    width: 73.14vw;
+    width: calc(73.14 * var(--vw));
   }
 
   .ind-c .c-final .btn {
@@ -1695,7 +1701,7 @@
   }
 
   .ind-c .c-hero {
-    height: 127.44vw;
+    height: calc(127.44 * var(--vw));
   }
 
   .ind-c .c-hero__title {
@@ -1709,7 +1715,7 @@
   }
 
   .ind-c .c-stats {
-    top: 108.46vw;
+    top: calc(108.46 * var(--vw));
     left: 7px;
     right: 7px;
     gap: 12px;
@@ -1796,7 +1802,7 @@
 
   .ind-c .c-video__frame {
     width: 100%;
-    height: 54.6vw;
+    height: calc(54.6 * var(--vw));
   }
 
   .ind-c .c-steps-head {
@@ -1840,7 +1846,7 @@
 
   .ind-c .c-design .indart-media {
     width: calc(100% - 26px);
-    height: 50vw;
+    height: calc(50 * var(--vw));
     margin: 0 13px;
   }
 
@@ -2105,7 +2111,7 @@
   }
 
   .ind-c .lb img {
-    max-width: 100vw;
+    max-width: calc(100 * var(--vw));
     max-height: 80vh;
   }
 }

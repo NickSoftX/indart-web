@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "locale": "ro",
+      "width": 1440,
+      "url": "https://indart-site.ddev.site/",
+      "componentItems": 6,
+      "hasRuHeroText": false,
+      "hasRoHeroText": true,
+      "hasHorizontalScroll": false,
+      "consoleErrors": []
+    },
+    {
+      "locale": "ru",
+      "width": 1440,
+      "url": "https://indart-site.ddev.site/ru",
+      "componentItems": 6,
+      "hasRuHeroText": true,
+      "hasRoHeroText": false,
+      "hasHorizontalScroll": false,
+      "consoleErrors": []
+    },
+    {
+      "locale": "ro",
+      "width": 390,
+      "url": "https://indart-site.ddev.site/",
+      "componentItems": 6,
+      "hasRuHeroText": false,
+      "hasRoHeroText": true,
+      "hasHorizontalScroll": false,
+      "consoleErrors": []
+    },
+    {
+      "locale": "ru",
+      "width": 390,
+      "url": "https://indart-site.ddev.site/ru",
+      "componentItems": 6,
+      "hasRuHeroText": true,
+      "hasRoHeroText": false,
+      "hasHorizontalScroll": false,
+      "consoleErrors": []
+    }
+  ]
+}
