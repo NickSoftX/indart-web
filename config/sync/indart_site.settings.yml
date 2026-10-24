@@ -5,6 +5,13 @@ phones:
 emails:
   - info@indart.md
   - director@indart.md
+footer_display:
+  phones:
+    - '(067) 200 500'
+    - '(079) 300 700'
+    - '(0)22 92-19-00'
+  emails:
+    - info@indart.md
 main_address: 'or. Chișinău, str. Miron Costin 7'
 map_url: 'https://www.google.com/maps/place/INDART/@47.050651,28.8619451,747m/data=!3m2!1e3!4b1!4m6!3m5!1s0x40c97cfc60022879:0xa35c206950e7c32e!8m2!3d47.050651!4d28.8619451!16s%2Fg%2F11clwk8dsg?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoASAFQAw%3D%3D'
 copyright: '© 2004–2026  INDART .  ALL RIGHTS RESERVED.'

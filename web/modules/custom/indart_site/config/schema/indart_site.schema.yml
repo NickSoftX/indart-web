@@ -12,6 +12,20 @@ indart_site.settings:
       label: 'Emails'
       sequence:
         type: string
+    footer_display:
+      type: mapping
+      label: 'Footer visibility'
+      mapping:
+        phones:
+          type: sequence
+          label: 'Footer phones'
+          sequence:
+            type: string
+        emails:
+          type: sequence
+          label: 'Footer emails'
+          sequence:
+            type: string
     main_address:
       type: string
       label: 'Main address'
