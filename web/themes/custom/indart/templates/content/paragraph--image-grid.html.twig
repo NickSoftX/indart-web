@@ -1,5 +1,5 @@
 {{ attach_library('indart/custom-furniture') }}
-<div{{ attributes.addClass('indart-cf-page') }}>
+<div{{ attributes.addClass('ind-c') }}>
   <section data-cf-image-grid{% if indart_cf_image_grid_aria %} aria-label="{{ indart_cf_image_grid_aria }}"{% endif %}>
     <div class="grid3{{ indart_cf_image_grid_mobile_limit ? ' grid3--more' : '' }}"{% if indart_cf_image_grid_group %} data-grid="{{ indart_cf_image_grid_group }}"{% endif %}>
       {% for image in indart_cf_image_grid_images|default([]) %}

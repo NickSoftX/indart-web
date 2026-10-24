@@ -100,6 +100,22 @@ final class IndartPhase7CustomFurnitureModel {
       'handler' => 'default:paragraph',
       'handler_settings' => ['target_bundles' => ['stat_item' => 'stat_item']],
     ], 'Stats', -1, FALSE, FALSE);
+    $this->ensureField('paragraph', 'hero_banner', 'field_overlay', 'list_string', [
+      'allowed_values' => [
+        'none' => 'Fără overlay',
+        'light' => 'Întunecare ușoară',
+        'medium' => 'Întunecare medie',
+        'strong' => 'Întunecare puternică',
+        'gradient' => 'Gradient (jos → sus)',
+      ],
+    ], [], 'Overlay', 1, TRUE, FALSE);
+    $overlayField = FieldConfig::loadByName('paragraph', 'hero_banner', 'field_overlay');
+    if ($overlayField) {
+      $overlayField->setDescription('Întunecă imaginea ca textul alb să fie lizibil.');
+      $overlayField->setDefaultValue([['value' => 'none']]);
+      $overlayField->setRequired(TRUE);
+      $overlayField->save();
+    }
 
     $this->ensureField('paragraph', 'stat_item', 'field_number', 'string', [], [], 'Number');
     $this->ensureField('paragraph', 'stat_item', 'field_label', 'string', [], [], 'Label');

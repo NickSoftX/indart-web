@@ -1,6 +1,6 @@
 {{ attach_library('indart/custom-furniture') }}
-<div{{ attributes.addClass('indart-cf-page') }}>
-  <section class="c-hero" data-cf-hero>
+<div{{ attributes.addClass('ind-c') }}>
+  <section class="c-hero c-hero--overlay-{{ indart_cf_hero_overlay|default('none') }}" data-cf-hero>
     {{ indart_cf_hero_image|default('') }}
     {% if indart_cf_hero_title %}
       <h1 class="c-hero__title">{{ indart_cf_hero_title }}</h1>

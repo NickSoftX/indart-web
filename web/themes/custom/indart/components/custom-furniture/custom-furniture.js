@@ -139,12 +139,20 @@
   };
 
   const initUploadClear = (button) => {
-    button.addEventListener("click", () => {
+    const clear = () => {
       const fileBadge = button.closest(".lf__file");
       const row = button.closest(".form-item, .row");
       const input = row ? row.querySelector("input[type='file']") : null;
+      const removeButton = row ? row.querySelector("input[type='submit'][id$='-remove-button']") : null;
+      const fidsInput = row ? row.querySelector("input[name$='[fids]']") : null;
       if (input instanceof HTMLInputElement) {
         input.value = "";
+      }
+      if (fidsInput instanceof HTMLInputElement) {
+        fidsInput.value = "";
+      }
+      if (removeButton instanceof HTMLInputElement) {
+        removeButton.click();
       }
       if (fileBadge instanceof HTMLElement) {
         fileBadge.classList.remove("is-on");
@@ -152,6 +160,13 @@
         if (name) {
           name.textContent = "";
         }
+      }
+    };
+    button.addEventListener("click", clear);
+    button.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        clear();
       }
     });
   };
@@ -301,9 +316,6 @@
       if (dialog.open) {
         dialog.close();
       }
-      if (opener instanceof HTMLElement) {
-        opener.focus();
-      }
     };
 
     const trapFocus = (event) => {
@@ -335,7 +347,7 @@
           event.preventDefault();
           opener = trigger;
           dialog.showModal();
-          const firstInput = dialog.querySelector("input, textarea, button");
+          const firstInput = dialog.querySelector(".lf input:not([type='hidden']), .lf textarea, .lf select, .lf button.webform-button--submit");
           if (firstInput instanceof HTMLElement) {
             firstInput.focus();
           }
@@ -357,6 +369,11 @@
     dialog.addEventListener("cancel", (event) => {
       event.preventDefault();
       close();
+    });
+    dialog.addEventListener("close", () => {
+      if (opener instanceof HTMLElement) {
+        opener.focus();
+      }
     });
     document.addEventListener("keydown", trapFocus);
   };

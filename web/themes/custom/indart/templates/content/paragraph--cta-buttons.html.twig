@@ -1,5 +1,5 @@
 {{ attach_library('indart/custom-furniture') }}
-<div{{ attributes.addClass('indart-cf-page') }}>
+<div{{ attributes.addClass('ind-c') }}>
   <section class="c-cta2" data-cf-cta-buttons>
     {% for button in indart_cf_cta_buttons|default([]) %}
       {% set is_dialog = button.action == 'dialog' %}
