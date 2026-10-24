@@ -1740,10 +1740,10 @@ final class IndartHomeFromContentSeeder {
    */
   private function demoSocialLinks(): array {
     return [
-      'instagram' => 'https://www.instagram.com/',
-      'facebook' => 'https://www.facebook.com/',
-      'youtube' => 'https://www.youtube.com/',
-      'tiktok' => 'https://www.tiktok.com/',
+      'instagram' => '',
+      'facebook' => '',
+      'youtube' => '',
+      'tiktok' => '',
     ];
   }
 

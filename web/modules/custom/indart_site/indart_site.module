@@ -111,6 +111,25 @@ function indart_site_page_attachments(array &$attachments): void {
   }
 
   $node = \Drupal::routeMatch()->getParameter('node');
+  $isContactPage = $node instanceof NodeInterface && indart_site_is_contact_page($node);
+  if (!$isContactPage) {
+    $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+    $organizationSchema = indart_site_organization_schema($langcode);
+    if ($organizationSchema !== []) {
+      $schemaJson = json_encode([$organizationSchema], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+      if (is_string($schemaJson)) {
+        $attachments['#attached']['html_head'][] = [
+          [
+            '#tag' => 'script',
+            '#attributes' => ['type' => 'application/ld+json'],
+            '#value' => Markup::create($schemaJson),
+          ],
+          'indart_global_org_schema',
+        ];
+      }
+    }
+  }
+
   if (!$node instanceof NodeInterface) {
     return;
   }
@@ -547,33 +566,14 @@ function indart_site_contact_schema(NodeInterface $node): array {
   $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   $settings = indart_site_contact_settings($langcode);
   $stores = is_array($settings['stores'] ?? NULL) ? $settings['stores'] : [];
-  $legalRows = is_array($settings['legal_rows'] ?? NULL) ? $settings['legal_rows'] : [];
+  $organization = indart_site_organization_schema($langcode);
+  if ($organization === []) {
+    return [];
+  }
+  $orgId = (string) ($organization['@id'] ?? '');
   $defaultLangcode = \Drupal::languageManager()->getDefaultLanguage()->getId();
-  $defaultLanguage = \Drupal::languageManager()->getDefaultLanguage();
   $roNode = $node->hasTranslation($defaultLangcode) ? $node->getTranslation($defaultLangcode) : $node;
   $contactUrl = $roNode->toUrl('canonical', ['absolute' => TRUE])->toString();
-  $frontUrl = Url::fromRoute('<front>', [], ['absolute' => TRUE, 'language' => $defaultLanguage])->toString();
-  $host = \Drupal::requestStack()->getCurrentRequest()?->getSchemeAndHttpHost() ?? rtrim($frontUrl, '/');
-  $logoUrl = rtrim($host . base_path(), '/') . '/' . ltrim(\Drupal::service('extension.list.theme')->getPath('indart') . '/images/logo-indart.svg', '/');
-  $orgId = rtrim($frontUrl, '/') . '#organization';
-
-  $organization = [
-    '@context' => 'https://schema.org',
-    '@type' => 'Organization',
-    '@id' => $orgId,
-    'name' => 'INDART',
-    'url' => $frontUrl,
-    'logo' => $logoUrl,
-    'legalName' => 'S.C. „INDART” S.R.L.',
-    'taxID' => indart_site_legal_value($legalRows, ['codul fiscal', 'фиск']),
-    'vatID' => indart_site_legal_value($legalRows, ['cod tva', 'код ндс']),
-    'telephone' => '+37367200500',
-    'email' => indart_site_contact_email($stores, $legalRows),
-  ];
-  $sameAs = indart_site_social_same_as((array) ($settings['social'] ?? []));
-  if ($sameAs !== []) {
-    $organization['sameAs'] = $sameAs;
-  }
 
   $schema = [$organization];
   foreach ($stores as $store) {
@@ -598,8 +598,10 @@ function indart_site_contact_schema(NodeInterface $node): array {
       'telephone' => $phones,
       'email' => array_values(array_filter(array_map(static fn($value): string => trim((string) $value), $store['emails'] ?? []))),
       'openingHoursSpecification' => indart_site_opening_hours_schema($store['hours'] ?? []),
-      'parentOrganization' => ['@id' => $orgId],
     ];
+    if ($orgId !== '') {
+      $entry['parentOrganization'] = ['@id' => $orgId];
+    }
     if ($entry['hasMap'] === '') {
       unset($entry['hasMap']);
     }
@@ -627,6 +629,43 @@ function indart_site_contact_schema(NodeInterface $node): array {
   }
 
   return $schema;
+}
+
+/**
+ * Build Organization schema from shared contact settings.
+ *
+ * @return array<string, mixed>
+ *   Organization schema object.
+ */
+function indart_site_organization_schema(string $langcode): array {
+  $settings = indart_site_contact_settings($langcode);
+  $stores = is_array($settings['stores'] ?? NULL) ? $settings['stores'] : [];
+  $legalRows = is_array($settings['legal_rows'] ?? NULL) ? $settings['legal_rows'] : [];
+  $defaultLanguage = \Drupal::languageManager()->getDefaultLanguage();
+  $frontUrl = Url::fromRoute('<front>', [], ['absolute' => TRUE, 'language' => $defaultLanguage])->toString();
+  $host = \Drupal::requestStack()->getCurrentRequest()?->getSchemeAndHttpHost() ?? rtrim($frontUrl, '/');
+  $logoUrl = rtrim($host . base_path(), '/') . '/' . ltrim(\Drupal::service('extension.list.theme')->getPath('indart') . '/images/logo-indart.svg', '/');
+  $orgId = rtrim($frontUrl, '/') . '#organization';
+
+  $organization = [
+    '@context' => 'https://schema.org',
+    '@type' => 'Organization',
+    '@id' => $orgId,
+    'name' => 'INDART',
+    'url' => $frontUrl,
+    'logo' => $logoUrl,
+    'legalName' => 'S.C. „INDART” S.R.L.',
+    'taxID' => indart_site_legal_value($legalRows, ['codul fiscal', 'фиск']),
+    'vatID' => indart_site_legal_value($legalRows, ['cod tva', 'код ндс']),
+    'telephone' => '+37367200500',
+    'email' => indart_site_contact_email($stores, $legalRows),
+  ];
+  $sameAs = indart_site_social_same_as((array) ($settings['social'] ?? []));
+  if ($sameAs !== []) {
+    $organization['sameAs'] = $sameAs;
+  }
+
+  return $organization;
 }
 
 /**

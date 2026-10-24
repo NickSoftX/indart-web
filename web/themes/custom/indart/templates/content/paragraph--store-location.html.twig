@@ -31,11 +31,10 @@
     </div>
 
     {% if indart_contact_store_map_embed %}
-      <div class="store__map" data-store-map>
-        <button class="store__map-facade" type="button" data-map-load>{{ indart_contact_map_load_label }}</button>
+      <div class="store__map">
         <iframe
           class="store__map-frame"
-          data-map-src="{{ indart_contact_store_map_embed }}"
+          src="{{ indart_contact_store_map_embed }}"
           title="{{ indart_contact_store_map_title }}"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
