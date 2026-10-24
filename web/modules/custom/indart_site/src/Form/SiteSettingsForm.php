@@ -33,6 +33,50 @@ final class SiteSettingsForm extends ConfigFormBase {
     $config = $this->config("indart_site.settings");
     $phones = $config->get("phones") ?? [];
     $emails = $config->get("emails") ?? [];
+    $stores = $config->get("stores") ?? [];
+    $footerDisplayPhones = $config->get("footer_display.phones") ?? [];
+    $footerDisplayEmails = $config->get("footer_display.emails") ?? [];
+
+    $phoneOptions = [];
+    foreach ($stores as $store) {
+      if (!is_array($store)) {
+        continue;
+      }
+      foreach (($store["phones"] ?? []) as $phone) {
+        if (!is_array($phone)) {
+          continue;
+        }
+        $label = trim((string) ($phone["label"] ?? ""));
+        if ($label !== "") {
+          $phoneOptions[$label] = $label;
+        }
+      }
+    }
+    foreach ($phones as $phone) {
+      $value = trim((string) $phone);
+      if ($value !== "") {
+        $phoneOptions[$value] = $value;
+      }
+    }
+
+    $emailOptions = [];
+    foreach ($stores as $store) {
+      if (!is_array($store)) {
+        continue;
+      }
+      foreach (($store["emails"] ?? []) as $email) {
+        $value = trim((string) $email);
+        if ($value !== "") {
+          $emailOptions[$value] = $value;
+        }
+      }
+    }
+    foreach ($emails as $email) {
+      $value = trim((string) $email);
+      if ($value !== "") {
+        $emailOptions[$value] = $value;
+      }
+    }
 
     $form["contact"] = [
       "#type" => "details",
@@ -50,6 +94,24 @@ final class SiteSettingsForm extends ConfigFormBase {
       "#title" => $this->t("Emails"),
       "#description" => $this->t("One email per line."),
       "#default_value" => implode("\n", $emails),
+    ];
+    $form["contact"]["footer_display"] = [
+      "#type" => "details",
+      "#title" => $this->t("Footer visibility"),
+      "#open" => TRUE,
+      "#description" => $this->t("Choose which phone numbers and emails are displayed in footer."),
+    ];
+    $form["contact"]["footer_display"]["footer_display_phones"] = [
+      "#type" => "checkboxes",
+      "#title" => $this->t("Footer phones"),
+      "#options" => $phoneOptions,
+      "#default_value" => $footerDisplayPhones,
+    ];
+    $form["contact"]["footer_display"]["footer_display_emails"] = [
+      "#type" => "checkboxes",
+      "#title" => $this->t("Footer emails"),
+      "#options" => $emailOptions,
+      "#default_value" => $footerDisplayEmails,
     ];
     $form["contact"]["main_address"] = [
       "#type" => "textfield",
@@ -178,10 +240,14 @@ final class SiteSettingsForm extends ConfigFormBase {
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $phones = array_values(array_filter(array_map("trim", preg_split("/\\R+/", (string) $form_state->getValue("phones")) ?: [])));
     $emails = array_values(array_filter(array_map("trim", preg_split("/\\R+/", (string) $form_state->getValue("emails")) ?: [])));
+    $footerPhones = array_values(array_filter(array_map("trim", (array) $form_state->getValue("footer_display_phones", []))));
+    $footerEmails = array_values(array_filter(array_map("trim", (array) $form_state->getValue("footer_display_emails", []))));
 
     $this->configFactory()->getEditable("indart_site.settings")
       ->set("phones", $phones)
       ->set("emails", $emails)
+      ->set("footer_display.phones", $footerPhones)
+      ->set("footer_display.emails", $footerEmails)
       ->set("main_address", (string) $form_state->getValue("main_address"))
       ->set("map_url", (string) $form_state->getValue("map_url"))
       ->set("copyright", (string) $form_state->getValue("copyright"))

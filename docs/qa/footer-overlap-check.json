@@ -1,0 +1,275 @@
+{
+  "generatedAt": "2026-10-24T11:41:23.668Z",
+  "results": [
+    {
+      "page": "home-ro",
+      "width": 390,
+      "overlaps": [],
+      "contactsX": 13,
+      "col1X": 13,
+      "col2X": 13,
+      "col3X": 13
+    },
+    {
+      "page": "home-ru",
+      "width": 390,
+      "overlaps": [],
+      "contactsX": 13,
+      "col1X": 13,
+      "col2X": 13,
+      "col3X": 13
+    },
+    {
+      "page": "cf-ro",
+      "width": 390,
+      "overlaps": [],
+      "contactsX": 13,
+      "col1X": 13,
+      "col2X": 13,
+      "col3X": 13
+    },
+    {
+      "page": "cf-ru",
+      "width": 390,
+      "overlaps": [],
+      "contactsX": 13,
+      "col1X": 13,
+      "col2X": 13,
+      "col3X": 13
+    },
+    {
+      "page": "prod-ro",
+      "width": 390,
+      "overlaps": [],
+      "contactsX": 13,
+      "col1X": 13,
+      "col2X": 13,
+      "col3X": 13
+    },
+    {
+      "page": "prod-ru",
+      "width": 390,
+      "overlaps": [],
+      "contactsX": 13,
+      "col1X": 13,
+      "col2X": 13,
+      "col3X": 13
+    },
+    {
+      "page": "home-ro",
+      "width": 875,
+      "overlaps": [],
+      "contactsX": 37,
+      "col1X": 455,
+      "col2X": 37,
+      "col3X": 455
+    },
+    {
+      "page": "home-ru",
+      "width": 875,
+      "overlaps": [],
+      "contactsX": 37,
+      "col1X": 455,
+      "col2X": 37,
+      "col3X": 455
+    },
+    {
+      "page": "cf-ro",
+      "width": 875,
+      "overlaps": [],
+      "contactsX": 37,
+      "col1X": 455,
+      "col2X": 37,
+      "col3X": 455
+    },
+    {
+      "page": "cf-ru",
+      "width": 875,
+      "overlaps": [],
+      "contactsX": 37,
+      "col1X": 455,
+      "col2X": 37,
+      "col3X": 455
+    },
+    {
+      "page": "prod-ro",
+      "width": 875,
+      "overlaps": [],
+      "contactsX": 37,
+      "col1X": 455,
+      "col2X": 37,
+      "col3X": 455
+    },
+    {
+      "page": "prod-ru",
+      "width": 875,
+      "overlaps": [],
+      "contactsX": 37,
+      "col1X": 455,
+      "col2X": 37,
+      "col3X": 455
+    },
+    {
+      "page": "home-ro",
+      "width": 1200,
+      "overlaps": [],
+      "contactsX": 50,
+      "col1X": 391,
+      "col2X": 658,
+      "col3X": 922
+    },
+    {
+      "page": "home-ru",
+      "width": 1200,
+      "overlaps": [],
+      "contactsX": 50,
+      "col1X": 391,
+      "col2X": 658,
+      "col3X": 922
+    },
+    {
+      "page": "cf-ro",
+      "width": 1200,
+      "overlaps": [],
+      "contactsX": 50,
+      "col1X": 391,
+      "col2X": 658,
+      "col3X": 922
+    },
+    {
+      "page": "cf-ru",
+      "width": 1200,
+      "overlaps": [],
+      "contactsX": 50,
+      "col1X": 391,
+      "col2X": 658,
+      "col3X": 922
+    },
+    {
+      "page": "prod-ro",
+      "width": 1200,
+      "overlaps": [],
+      "contactsX": 50,
+      "col1X": 391,
+      "col2X": 658,
+      "col3X": 922
+    },
+    {
+      "page": "prod-ru",
+      "width": 1200,
+      "overlaps": [],
+      "contactsX": 50,
+      "col1X": 391,
+      "col2X": 658,
+      "col3X": 922
+    },
+    {
+      "page": "home-ro",
+      "width": 1440,
+      "overlaps": [],
+      "contactsX": 60,
+      "col1X": 469,
+      "col2X": 790,
+      "col3X": 1107
+    },
+    {
+      "page": "home-ru",
+      "width": 1440,
+      "overlaps": [],
+      "contactsX": 60,
+      "col1X": 469,
+      "col2X": 790,
+      "col3X": 1107
+    },
+    {
+      "page": "cf-ro",
+      "width": 1440,
+      "overlaps": [],
+      "contactsX": 60,
+      "col1X": 469,
+      "col2X": 790,
+      "col3X": 1107
+    },
+    {
+      "page": "cf-ru",
+      "width": 1440,
+      "overlaps": [],
+      "contactsX": 60,
+      "col1X": 469,
+      "col2X": 790,
+      "col3X": 1107
+    },
+    {
+      "page": "prod-ro",
+      "width": 1440,
+      "overlaps": [],
+      "contactsX": 60,
+      "col1X": 469,
+      "col2X": 790,
+      "col3X": 1107
+    },
+    {
+      "page": "prod-ru",
+      "width": 1440,
+      "overlaps": [],
+      "contactsX": 60,
+      "col1X": 469,
+      "col2X": 790,
+      "col3X": 1107
+    },
+    {
+      "page": "home-ro",
+      "width": 1920,
+      "overlaps": [],
+      "contactsX": 80,
+      "col1X": 625,
+      "col2X": 1053,
+      "col3X": 1476
+    },
+    {
+      "page": "home-ru",
+      "width": 1920,
+      "overlaps": [],
+      "contactsX": 80,
+      "col1X": 625,
+      "col2X": 1053,
+      "col3X": 1476
+    },
+    {
+      "page": "cf-ro",
+      "width": 1920,
+      "overlaps": [],
+      "contactsX": 80,
+      "col1X": 625,
+      "col2X": 1053,
+      "col3X": 1476
+    },
+    {
+      "page": "cf-ru",
+      "width": 1920,
+      "overlaps": [],
+      "contactsX": 80,
+      "col1X": 625,
+      "col2X": 1053,
+      "col3X": 1476
+    },
+    {
+      "page": "prod-ro",
+      "width": 1920,
+      "overlaps": [],
+      "contactsX": 80,
+      "col1X": 625,
+      "col2X": 1053,
+      "col3X": 1476
+    },
+    {
+      "page": "prod-ru",
+      "width": 1920,
+      "overlaps": [],
+      "contactsX": 80,
+      "col1X": 625,
+      "col2X": 1053,
+      "col3X": 1476
+    }
+  ]
+}

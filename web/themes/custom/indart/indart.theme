@@ -36,6 +36,9 @@ function indart_preprocess_page(array &$variables): void {
 
   $phones = _indart_contact_phone_pool($storeRecords, _indart_string_list($config->get("phones")));
   $emails = _indart_contact_email_pool($storeRecords, _indart_string_list($config->get("emails")));
+  $footerDisplay = is_array($config->get("footer_display")) ? $config->get("footer_display") : [];
+  $footerPhones = _indart_footer_phone_pool($phones, _indart_string_list($footerDisplay["phones"] ?? []));
+  $footerEmails = _indart_footer_email_pool($emails, _indart_string_list($footerDisplay["emails"] ?? []));
   $primaryStore = $storeRecords[0] ?? NULL;
 
   $variables["indart_phones"] = $phones;
@@ -68,11 +71,11 @@ function indart_preprocess_page(array &$variables): void {
     ],
   ];
 
-  $variables["indart_contact_phone"] = $phones[0] ?? "";
+  $variables["indart_contact_phone"] = $footerPhones[0] ?? "";
   $variables["indart_contact_phones"] = $phones;
-  $variables["indart_contact_phone_links"] = _indart_phone_links($phones);
-  $variables["indart_contact_email"] = $emails[0] ?? "";
-  $variables["indart_contact_emails"] = $emails;
+  $variables["indart_contact_phone_links"] = _indart_phone_links($footerPhones);
+  $variables["indart_contact_email"] = $footerEmails[0] ?? "";
+  $variables["indart_contact_emails"] = $footerEmails;
   $variables["indart_contact_address"] = is_array($primaryStore) ? (string) ($primaryStore["address"] ?? "") : trim((string) ($config->get("main_address") ?? ""));
   $variables["indart_map_url"] = is_array($primaryStore) ? (string) ($primaryStore["map_open"] ?? "") : (string) $config->get("map_url");
   $variables["indart_store_records"] = $storeRecords;
@@ -1228,18 +1231,26 @@ function _indart_store_lines_markup(array $store): array {
  */
 function _indart_contact_phone_pool(array $stores, array $fallback): array {
   $phones = [];
+  $seen = [];
   foreach ($stores as $store) {
     foreach (($store["phones"] ?? []) as $phone) {
       $label = trim((string) ($phone["label"] ?? ""));
-      if ($label !== "") {
+      $normalized = preg_replace('/[^0-9]/', '', $label) ?? '';
+      if ($label !== "" && $normalized !== "" && !isset($seen[$normalized])) {
+        $seen[$normalized] = TRUE;
         $phones[] = $label;
       }
     }
   }
-  if ($phones === []) {
-    return $fallback;
+  foreach ($fallback as $value) {
+    $label = trim((string) $value);
+    $normalized = preg_replace('/[^0-9]/', '', $label) ?? '';
+    if ($label !== "" && $normalized !== "" && !isset($seen[$normalized])) {
+      $seen[$normalized] = TRUE;
+      $phones[] = $label;
+    }
   }
-  return array_values(array_unique($phones));
+  return $phones;
 }
 
 /**
@@ -1263,10 +1274,87 @@ function _indart_contact_email_pool(array $stores, array $fallback): array {
       }
     }
   }
-  if ($emails === []) {
-    return $fallback;
+  foreach ($fallback as $value) {
+    $email = trim((string) $value);
+    if ($email !== "") {
+      $emails[] = $email;
+    }
   }
   return array_values(array_unique($emails));
+}
+
+/**
+ * Filter footer phone list using configured visibility values.
+ *
+ * @param array<int, string> $phones
+ *   Full phone pool.
+ * @param array<int, string> $visibleValues
+ *   Configured visible items.
+ *
+ * @return array<int, string>
+ *   Filtered phones.
+ */
+function _indart_footer_phone_pool(array $phones, array $visibleValues): array {
+  if ($visibleValues === []) {
+    return $phones;
+  }
+  $visibleMap = [];
+  foreach ($visibleValues as $value) {
+    $normalized = preg_replace('/[^0-9]/', '', $value) ?? '';
+    if ($normalized !== '') {
+      $visibleMap[$normalized] = TRUE;
+    }
+  }
+  if ($visibleMap === []) {
+    return $phones;
+  }
+
+  $selected = [];
+  foreach ($phones as $phone) {
+    $normalized = preg_replace('/[^0-9]/', '', $phone) ?? '';
+    if ($normalized !== '' && isset($visibleMap[$normalized])) {
+      $selected[] = $phone;
+    }
+  }
+
+  return $selected !== [] ? $selected : $phones;
+}
+
+/**
+ * Filter footer emails using configured visibility values.
+ *
+ * @param array<int, string> $emails
+ *   Full email pool.
+ * @param array<int, string> $visibleValues
+ *   Configured visible items.
+ *
+ * @return array<int, string>
+ *   Filtered emails.
+ */
+function _indart_footer_email_pool(array $emails, array $visibleValues): array {
+  if ($visibleValues === []) {
+    return $emails;
+  }
+  $visibleMap = [];
+  foreach ($visibleValues as $value) {
+    $normalized = mb_strtolower(trim($value));
+    if ($normalized !== '') {
+      $visibleMap[$normalized] = TRUE;
+    }
+  }
+  if ($visibleMap === []) {
+    return $emails;
+  }
+
+  $selected = [];
+  foreach ($emails as $email) {
+    $normalized = mb_strtolower(trim($email));
+    if ($normalized !== '' && isset($visibleMap[$normalized])) {
+      $selected[] = $email;
+    }
+  }
+
+  return $selected !== [] ? $selected : $emails;
 }
 
 /**
