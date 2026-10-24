@@ -98,6 +98,7 @@ final class IndartPhase7CustomFurnitureSeed {
       if (!$items) {
         continue;
       }
+      $categoryKeepNids = [];
       foreach ($items as $weight => $item) {
         $questionNode = $this->xpath->query(".//button[contains(@class,'faq-q')]/span[1]", $item)?->item(0);
         $answerNode = $this->xpath->query(".//div[contains(@class,'faq-a__body')]", $item)?->item(0);
@@ -107,13 +108,14 @@ final class IndartPhase7CustomFurnitureSeed {
           continue;
         }
 
-        $node = $this->loadOrCreateFaqNode($questionRo);
+        $faqNumber = $weight + 1;
+        $node = $this->loadOrCreateFaqNode($category, $faqNumber, $questionRo);
         $node->set("field_answer", [
           "value" => $answerRo,
           "format" => "basic_html",
         ]);
         if ($node->hasField("field_weight")) {
-          $node->set("field_weight", (int) ($panelIndex * 100 + $weight));
+          $node->set("field_weight", $faqNumber);
         }
         if ($node->hasField("field_faq_category")) {
           $node->set("field_faq_category", ["target_id" => $category->id()]);
@@ -136,7 +138,9 @@ final class IndartPhase7CustomFurnitureSeed {
           $ru->set("field_faq_group", ["target_id" => $group->id()]);
         }
         $ru->save();
+        $categoryKeepNids[] = (int) $node->id();
       }
+      $this->purgeUnexpectedFaqNodes($category, $categoryKeepNids);
     }
   }
 
@@ -144,9 +148,11 @@ final class IndartPhase7CustomFurnitureSeed {
    * @param array<string, array{faq_category: \Drupal\taxonomy\Entity\Term, faq_group: \Drupal\taxonomy\Entity\Term}> $faqTerms
    */
   private function seedCustomFurniturePage(array $faqTerms): void {
-    $node = $this->loadOrCreatePage("Mobila la comanda");
+    $node = $this->loadOrCreatePage("Mobilă la comandă");
     $node->setPublished(TRUE);
+    $node->setTitle("Mobilă la comandă");
     $node->set("field_needs_translation", 0);
+    $this->deleteExistingComponents($node);
 
     $components = [];
 
@@ -427,18 +433,23 @@ final class IndartPhase7CustomFurnitureSeed {
           }
           $labelRo = trim($linkNode->textContent ?? "");
           $style = str_contains((string) $linkNode->getAttribute("class"), "btn--light") ? "light" : "dark";
+          $action = (str_contains($uri, "#consultanta") || str_contains(mb_strtolower($labelRo), "consultan"))
+            ? "dialog"
+            : "link";
           $button = Paragraph::create([
             "type" => "cta_button_item",
             "langcode" => "ro",
             "field_label" => $labelRo,
             "field_link" => ["uri" => $uri, "title" => $labelRo],
             "field_button_style" => $style,
+            "field_action" => $action,
           ]);
           $button->save();
           $buttonRu = $button->addTranslation("ru", [
             "field_label" => $this->toRu($labelRo),
             "field_link" => ["uri" => $uri, "title" => $this->toRu($labelRo)],
             "field_button_style" => $style,
+            "field_action" => $action,
           ]);
           $buttonRu->save();
           $buttonRefs[] = ["target_id" => $button->id(), "target_revision_id" => $button->getRevisionId()];
@@ -603,6 +614,9 @@ final class IndartPhase7CustomFurnitureSeed {
         $uri = $uri[0] === "/" ? "internal:" . $uri : "internal:/" . $uri;
       }
       $labelRo = trim($link?->textContent ?? "Contactați-ne");
+      $action = (str_contains($uri, "#consultanta") || str_contains(mb_strtolower($labelRo), "ofert"))
+        ? "dialog"
+        : "link";
       $cta = Paragraph::create([
         "type" => "cta_banner",
         "langcode" => "ro",
@@ -611,6 +625,7 @@ final class IndartPhase7CustomFurnitureSeed {
           "uri" => $uri,
           "title" => $labelRo,
         ],
+        "field_action" => $action,
       ]);
       $cta->save();
       $ctaRu = $cta->addTranslation("ru", [
@@ -619,6 +634,7 @@ final class IndartPhase7CustomFurnitureSeed {
           "uri" => $uri,
           "title" => $this->toRu($labelRo),
         ],
+        "field_action" => $action,
       ]);
       $ctaRu->save();
       $components[] = ["target_id" => $cta->id(), "target_revision_id" => $cta->getRevisionId()];
@@ -644,7 +660,7 @@ final class IndartPhase7CustomFurnitureSeed {
     $titleNode = $this->xpath->query(".//h2[contains(@class,'h-sec')]", $header)?->item(0);
     $introNode = $this->xpath->query(".//p", $header)?->item(0);
     $titleRo = trim($titleNode?->textContent ?? "");
-    $introRo = trim($introNode?->textContent ?? "");
+    $introRo = $introNode instanceof \DOMNode ? trim($this->innerHtml($introNode)) : "";
     if ($titleRo === "") {
       return;
     }
@@ -680,7 +696,7 @@ final class IndartPhase7CustomFurnitureSeed {
     $ru = $paragraph->addTranslation("ru", [
       "field_section_title" => $this->toRu($titleRo),
       "field_section_intro" => [
-        "value" => $this->toRu($introRo),
+        "value" => $this->toRuHtml($introRo),
         "format" => "basic_html",
       ],
       "field_tight_letter_spacing" => $tight ? 1 : 0,
@@ -734,13 +750,29 @@ final class IndartPhase7CustomFurnitureSeed {
   }
 
   private function loadOrCreatePage(string $title): Node {
+    $aliasPath = (string) \Drupal::service("path_alias.manager")->getPathByAlias("/mobila-la-comanda", "ro");
+    if (preg_match("/^\\/node\\/(\\d+)$/", $aliasPath, $matches)) {
+      $existingByAlias = \Drupal::entityTypeManager()->getStorage("node")->load((int) ($matches[1] ?? 0));
+      if ($existingByAlias instanceof Node && $existingByAlias->bundle() === "page") {
+        return $existingByAlias;
+      }
+    }
+
     $storage = \Drupal::entityTypeManager()->getStorage("node");
-    $nodes = $storage->loadByProperties([
-      "type" => "page",
-      "title" => $title,
-    ]);
-    if ($nodes) {
-      return reset($nodes);
+    $candidates = [
+      "Mobilă la comandă",
+      "Mobila la comanda",
+      "Mobila la comandă",
+      $title,
+    ];
+    foreach (array_unique($candidates) as $candidate) {
+      $nodes = $storage->loadByProperties([
+        "type" => "page",
+        "title" => $candidate,
+      ]);
+      if ($nodes) {
+        return reset($nodes);
+      }
     }
     return Node::create([
       "type" => "page",
@@ -750,14 +782,42 @@ final class IndartPhase7CustomFurnitureSeed {
     ]);
   }
 
-  private function loadOrCreateFaqNode(string $title): Node {
+  private function deleteExistingComponents(Node $node): void {
+    if (!$node->hasField("field_components") || $node->get("field_components")->isEmpty()) {
+      return;
+    }
+    foreach ($node->get("field_components")->referencedEntities() as $paragraph) {
+      if ($paragraph instanceof Paragraph) {
+        $paragraph->delete();
+      }
+    }
+    $node->set("field_components", []);
+    $node->save();
+  }
+
+  private function loadOrCreateFaqNode(Term $category, int $number, string $title): Node {
     $storage = \Drupal::entityTypeManager()->getStorage("node");
-    $nodes = $storage->loadByProperties([
-      "type" => "faq",
-      "title" => $title,
-    ]);
-    if ($nodes) {
-      return reset($nodes);
+    $ids = $storage->getQuery()
+      ->condition("type", "faq")
+      ->condition("field_faq_category.target_id", (int) $category->id())
+      ->condition("field_weight.value", $number)
+      ->sort("nid", "ASC")
+      ->accessCheck(FALSE)
+      ->execute();
+    if ($ids) {
+      $existing = $storage->load((int) reset($ids));
+      $duplicateIds = array_slice(array_map("intval", array_values($ids)), 1);
+      if ($duplicateIds !== []) {
+        $duplicates = $storage->loadMultiple($duplicateIds);
+        foreach ($duplicates as $duplicate) {
+          if ($duplicate instanceof Node) {
+            $duplicate->delete();
+          }
+        }
+      }
+      if ($existing instanceof Node) {
+        return $existing;
+      }
     }
     return Node::create([
       "type" => "faq",
@@ -765,6 +825,26 @@ final class IndartPhase7CustomFurnitureSeed {
       "langcode" => "ro",
       "status" => 1,
     ]);
+  }
+
+  private function purgeUnexpectedFaqNodes(Term $category, array $keepNids): void {
+    $storage = \Drupal::entityTypeManager()->getStorage("node");
+    $ids = $storage->getQuery()
+      ->condition("type", "faq")
+      ->condition("field_faq_category.target_id", (int) $category->id())
+      ->accessCheck(FALSE)
+      ->execute();
+    $keepLookup = array_fill_keys(array_map("intval", $keepNids), TRUE);
+    foreach ($ids as $id) {
+      $nid = (int) $id;
+      if (isset($keepLookup[$nid])) {
+        continue;
+      }
+      $node = $storage->load($nid);
+      if ($node instanceof Node) {
+        $node->delete();
+      }
+    }
   }
 
   private function loadOrCreateTerm(string $vid, string $name): Term {
@@ -793,7 +873,7 @@ final class IndartPhase7CustomFurnitureSeed {
     ]);
     if ($existing) {
       $media = reset($existing);
-      $this->applyMediaImageAlt($media, $alt, $this->toRu($alt));
+      $this->applyMediaImageAlt($media, $alt, $this->toRuAlt($alt));
       return $media;
     }
 
@@ -818,7 +898,7 @@ final class IndartPhase7CustomFurnitureSeed {
       ],
     ]);
     $media->save();
-    $this->applyMediaImageAlt($media, $alt, $this->toRu($alt));
+    $this->applyMediaImageAlt($media, $alt, $this->toRuAlt($alt));
     return $media;
   }
 
@@ -917,12 +997,30 @@ final class IndartPhase7CustomFurnitureSeed {
 
   private function ensureAliases(): void {
     $storage = \Drupal::entityTypeManager()->getStorage("node");
-    $nodes = $storage->loadByProperties(["type" => "page", "title" => "Mobila la comanda"]);
-    if (!$nodes) {
+    $path = (string) \Drupal::service("path_alias.manager")->getPathByAlias("/mobila-la-comanda", "ro");
+    $node = NULL;
+    if (preg_match("/^\\/node\\/(\\d+)$/", $path, $matches)) {
+      $loaded = $storage->load((int) ($matches[1] ?? 0));
+      if ($loaded instanceof Node) {
+        $node = $loaded;
+      }
+    }
+    if (!$node) {
+      $nodes = $storage->loadByProperties(["type" => "page", "title" => "Mobilă la comandă"]);
+      if ($nodes) {
+        $node = reset($nodes);
+      }
+    }
+    if (!$node) {
+      $nodes = $storage->loadByProperties(["type" => "page", "title" => "Mobila la comanda"]);
+      if ($nodes) {
+        $node = reset($nodes);
+      }
+    }
+    if (!$node instanceof Node) {
       return;
     }
-    $node = reset($nodes);
-    if (!$node instanceof Node || !$node->id()) {
+    if (!$node->id()) {
       return;
     }
     $this->upsertAlias("/node/" . $node->id(), "/mobila-la-comanda", "ro");
@@ -955,6 +1053,7 @@ final class IndartPhase7CustomFurnitureSeed {
 
   private function toRu(string $text): string {
     $map = [
+      "Mobilă la comandă" => "Мебель на заказ",
       "Mobila la comandă" => "Мебель на заказ",
       "Mobila la comanda" => "Мебель на заказ",
       "Producem:" => "Производим:",
@@ -962,6 +1061,7 @@ final class IndartPhase7CustomFurnitureSeed {
       "Design & Proiectare" => "Дизайн и проектирование",
       "Proiecte realizate" => "Реализованные проекты",
       "Materiale și accesorii" => "Материалы и фурнитура",
+      "Showroom / producție" => "Шоурум / производство",
       "Showroom și producție" => "Шоурум и производство",
       "Întrebări frecvente" => "Частые вопросы",
       "Calculează prețul" => "Рассчитать стоимость",
@@ -989,6 +1089,33 @@ final class IndartPhase7CustomFurnitureSeed {
     return preg_replace_callback('/>([^<]+)</u', function (array $matches): string {
       return ">" . $this->toRu($matches[1]) . "<";
     }, $html) ?? $html;
+  }
+
+  private function toRuAlt(string $alt): string {
+    $alt = trim($alt);
+    if ($alt === "") {
+      return "";
+    }
+    $patterns = [
+      '/^Bucătărie la comandă, proiect (\d+)$/u' => 'Кухня на заказ, проект $1',
+      '/^Mobilier comercial, proiect (\d+)$/u' => 'Коммерческая мебель, проект $1',
+      '/^Living, zona TV, proiect (\d+)$/u' => 'Гостиная, ТВ-зона, проект $1',
+      '/^Dulapuri, depozitare, proiect (\d+)$/u' => 'Шкафы и хранение, проект $1',
+      '/^Mobilier pentru camera copiilor, proiect (\d+)$/u' => 'Мебель для детской комнаты, проект $1',
+      '/^Proiect de design, randare (\d+)$/u' => 'Дизайн-проект, визуализация $1',
+      '/^Proiect realizat INDART (\d+)$/u' => 'Реализованный проект INDART $1',
+      '/^Proiect de design 3D pentru mobilier la comandă$/u' => '3D-дизайн-проект мебели на заказ',
+    ];
+    foreach ($patterns as $pattern => $replacement) {
+      if (preg_match($pattern, $alt)) {
+        return (string) preg_replace($pattern, $replacement, $alt);
+      }
+    }
+    $translated = $this->toRu($alt);
+    if (!preg_match('/\p{Cyrillic}/u', $translated)) {
+      return "Изображение: " . $translated;
+    }
+    return $translated;
   }
 
 }

@@ -7,6 +7,17 @@
 
 ## Rezumat
 
+- Update 2026-10-24 (regresie post-ștergere pagină de test, remediată):
+  - Cauză confirmată în DB: componentele reutilizate pe pagina de test au fost reparentate pe nodul temporar (`parent_id=85`), apoi nodul a fost șters; pentru acele paragrafe `getParentEntity()` nu mai indica nodul live (`12`), iar payload-urile CF din preprocess nu se mai populau (accordion/design-grid/form/faq goale).
+  - Restaurare: rerulat seed Phase 7 (rebuild complet `field_components` pentru nodul `/mobila-la-comanda`), toate componentele regenerate cu `parent_id=12` pe RO+RU.
+  - Prevenție: test Kernel nou `CustomFurnitureTestPageIsolationTest` validează fluxul clone->create test page->delete test page, fără mutarea/referințierea arborelui sursă.
+
+- Update 2026-10-23 (fixuri post-ngrok + lead-form/dialog):
+  - `npx playwright test -c tools/wix-capture/playwright.config.ts custom-furniture.spec.ts` -> **2 passed**.
+  - `npm run check:images-dpr` -> **pass=true, failures=0**.
+  - `npm run measure:custom` rerulat; secțiunea `c-calc` rămâne intenționat în afara parității stricte din cauza deviației 15 (lead-form redesign) și deplasează segmentele următoare.
+  - Screenshots regenerate: `artifacts/phase7/screenshots/custom-ro-1440.png`, `artifacts/phase7/screenshots/custom-ro-390.png`, `artifacts/phase7/screenshots/custom-ru-1440.png`, `artifacts/phase7/screenshots/custom-ru-390.png`.
+
 - 1440px: RO în toleranță 21/31, overflow RO=0px, RU=0px, RU-vs-RO outliers=15
 - 1200px: RO în toleranță 23/31, overflow RO=0px, RU=0px, RU-vs-RO outliers=24
 - 875px: RO în toleranță 19/31, overflow RO=0px, RU=0px, RU-vs-RO outliers=29
@@ -183,10 +194,11 @@
 ## Artefacte
 
 - Screenshots:
-  - `artifacts/phase7/screenshots/ro-1440.png`
-  - `artifacts/phase7/screenshots/ro-390.png`
-  - `artifacts/phase7/screenshots/ru-1440.png`
-  - `artifacts/phase7/screenshots/ru-390.png`
+  - `artifacts/phase7/screenshots/custom-ro-1440.png`
+  - `artifacts/phase7/screenshots/custom-ro-390.png`
+  - `artifacts/phase7/screenshots/custom-ru-1440.png`
+  - `artifacts/phase7/screenshots/custom-ru-390.png`
+  - Component reuse test page (created in Mercury, captured, then deleted): `artifacts/phase7/component-test/tmp-components-1440.png`, `artifacts/phase7/component-test/tmp-components-390.png`
 - Lighthouse accessibility:
   - `artifacts/phase7/lighthouse-custom-ro.json` (score: 95)
   - `artifacts/phase7/lighthouse-custom-ru.json` (score: 95)

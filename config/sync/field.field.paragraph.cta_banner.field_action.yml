@@ -1,0 +1,21 @@
+uuid: ebe1bc1d-e6c6-4c5e-96fd-bf15e4fb51bf
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_action
+    - paragraphs.paragraphs_type.cta_banner
+  module:
+    - options
+id: paragraph.cta_banner.field_action
+field_name: field_action
+entity_type: paragraph
+bundle: cta_banner
+label: Action
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

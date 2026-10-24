@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.cta_banner.field_action
     - field.field.paragraph.cta_banner.field_link
     - field.field.paragraph.cta_banner.field_title
     - paragraphs.paragraphs_type.cta_banner
@@ -12,5 +13,6 @@ bundle: cta_banner
 mode: default
 content: {  }
 hidden:
+  field_action: true
   field_link: true
   field_title: true

@@ -1,5 +1,6 @@
-<div{{ attributes }}>
-  <section class="c-faq" data-tabs>
+{{ attach_library('indart/custom-furniture') }}
+<div{{ attributes.addClass('indart-cf-page') }}>
+  <section class="c-faq" data-faq-tabs>
     <div class="faq-tabs" role="tablist" aria-label="{{ 'Categorii de întrebări'|t({}, {'context': 'indart'}) }}">
       {% for tab in indart_cf_faq_tabs|default([]) %}
         <button

@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.cta_button_item.field_action
     - field.field.paragraph.cta_button_item.field_button_style
     - field.field.paragraph.cta_button_item.field_label
     - field.field.paragraph.cta_button_item.field_link
@@ -13,6 +14,7 @@ bundle: cta_button_item
 mode: default
 content: {  }
 hidden:
+  field_action: true
   field_button_style: true
   field_label: true
   field_link: true

@@ -202,9 +202,15 @@ final class IndartPhase7TranslateCustomFurnitureRu {
       'HOLUL DE INTRARE' => 'ПРИХОЖАЯ',
       'DULAPURI' => 'ШКАФЫ',
       'DEPOZITARE' => 'ХРАНЕНИЕ',
+      'DULAPURI, DEPOZITARE' => 'ШКАФЫ, ХРАНЕНИЕ',
       'Altceva' => 'Другое',
       'Calculul prețului' => 'Расчет стоимости',
       'Calculul costului' => 'Расчет стоимости',
+      'Showroom / producție' => 'Шоурум / производство',
+      'Realizate proiecte' => 'Реализованные проекты',
+      'Realizate proiecte video' => 'Реализованные проекты (видео)',
+      'Răspunsuri la întrebări frecvente' => 'Ответы на часто задаваемые вопросы',
+      'Solicită o consultație gratuită' => 'Получите бесплатную консультацию',
       '3. Cât durează fabricarea mobilierului?' => '3. Сколько длится изготовление мебели?',
     ];
     if (isset($manual[$normalized])) {

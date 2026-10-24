@@ -1,5 +1,6 @@
-<div{{ attributes }}>
-  <section class="c-intro">
+{{ attach_library('indart/custom-furniture') }}
+<div{{ attributes.addClass('indart-cf-page') }}>
+  <section class="c-intro" data-cf-intro>
     {% if indart_cf_breadcrumb is not empty %}
       <nav aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
         <ol class="breadcrumb">

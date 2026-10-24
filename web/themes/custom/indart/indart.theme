@@ -115,18 +115,11 @@ function indart_preprocess_node(array &$variables): void {
   if ($node->bundle() === "page" && isset($variables["content"]["field_needs_translation"])) {
     unset($variables["content"]["field_needs_translation"]);
   }
-  if ($node->bundle() === "page" && _indart_is_custom_furniture_page($node)) {
-    $variables["#attached"]["library"][] = "indart/custom-furniture-page";
-    $variables["attributes"]["class"][] = "custom-furniture-page";
-    $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
-    $pageNode = $node->hasTranslation($langcode) ? $node->getTranslation($langcode) : $node;
-    $variables["indart_cf_breadcrumb"] = _indart_page_breadcrumb($pageNode, $langcode);
-  }
   if ($node->bundle() !== "product") {
     return;
   }
 
-  $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   if ($node->hasTranslation($langcode)) {
     $node = $node->getTranslation($langcode);
   }
@@ -222,7 +215,7 @@ function indart_preprocess_taxonomy_term(array &$variables): void {
     return;
   }
 
-  $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   if ($term->hasTranslation($langcode)) {
     $term = $term->getTranslation($langcode);
   }
@@ -239,7 +232,7 @@ function indart_preprocess_block_content(array &$variables): void {
     return;
   }
 
-  $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   if ($entity->hasTranslation($langcode)) {
     $entity = $entity->getTranslation($langcode);
   }
@@ -310,7 +303,7 @@ function indart_preprocess_paragraph(array &$variables): void {
     return;
   }
 
-  $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   if ($paragraph->hasTranslation($langcode)) {
     $paragraph = $paragraph->getTranslation($langcode);
   }
@@ -388,12 +381,35 @@ function indart_preprocess_paragraph(array &$variables): void {
   }
 
   $parent = method_exists($paragraph, "getParentEntity") ? $paragraph->getParentEntity() : NULL;
-  $isCustomFurnitureContext = $parent instanceof NodeInterface
-    && $parent->bundle() === "page"
-    && _indart_is_custom_furniture_page($parent);
+  $routeNode = \Drupal::routeMatch()->getParameter("node");
+  $contextNode = $parent instanceof NodeInterface ? $parent : ($routeNode instanceof NodeInterface ? $routeNode : NULL);
+  $isCustomFurnitureContext = $contextNode instanceof NodeInterface
+    && $contextNode->bundle() === "page"
+    && _indart_is_custom_furniture_page($contextNode);
 
   if (!$isCustomFurnitureContext) {
     return;
+  }
+
+  $customFurnitureBundles = [
+    "hero_banner",
+    "text_block",
+    "section_heading",
+    "accordion_gallery",
+    "accordion_steps",
+    "video",
+    "image_text",
+    "image_grid",
+    "cta_buttons",
+    "logo_grid",
+    "brand_list",
+    "video_grid",
+    "webform_block",
+    "faq_tabs",
+    "cta_banner",
+  ];
+  if (in_array($paragraph->bundle(), $customFurnitureBundles, TRUE)) {
+    $variables["#attached"]["library"][] = "indart/custom-furniture";
   }
 
   if ($paragraph->bundle() === "hero_banner") {
@@ -416,13 +432,17 @@ function indart_preprocess_paragraph(array &$variables): void {
     $variables["indart_cf_text_heading"] = $paragraph->hasField("field_title")
       ? trim((string) ($paragraph->get("field_title")->value ?? ""))
       : "";
-    $variables["indart_cf_breadcrumb"] = $parent instanceof NodeInterface ? _indart_page_breadcrumb($parent, $langcode) : [];
+    $variables["indart_cf_breadcrumb"] = $contextNode instanceof NodeInterface ? _indart_page_breadcrumb($contextNode, $langcode) : [];
   }
 
   if ($paragraph->bundle() === "section_heading") {
+    $introMarkup = _indart_entity_text_markup($paragraph, "field_section_intro");
+    if ($introMarkup !== "") {
+      $introMarkup = preg_replace("/^<p>(.*)<\\/p>$/s", "$1", trim($introMarkup)) ?? $introMarkup;
+    }
     $variables["indart_cf_section_heading"] = [
       "title" => trim((string) ($paragraph->get("field_section_title")->value ?? "")),
-      "intro" => _indart_entity_text_markup($paragraph, "field_section_intro"),
+      "intro" => $introMarkup,
       "tight" => (bool) ($paragraph->get("field_tight_letter_spacing")->value ?? FALSE),
       "intro_variant" => (string) ($paragraph->get("field_intro_variant")->value ?? "default"),
       "wrapper_class" => trim((string) ($paragraph->get("field_section_class")->value ?? "c-steps-head")),
@@ -465,6 +485,7 @@ function indart_preprocess_paragraph(array &$variables): void {
 
   if ($paragraph->bundle() === "cta_buttons") {
     $variables["indart_cf_cta_buttons"] = _indart_cf_cta_buttons($paragraph, $langcode);
+    $variables["indart_cf_contact_url"] = _indart_cf_contact_url($langcode);
   }
 
   if ($paragraph->bundle() === "logo_grid") {
@@ -487,7 +508,7 @@ function indart_preprocess_paragraph(array &$variables): void {
   if ($paragraph->bundle() === "webform_block") {
     $variables["indart_cf_webform_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
     $variables["indart_cf_webform_lead"] = _indart_entity_text_markup($paragraph, "field_lead");
-    $variables["indart_cf_webform"] = _indart_cf_webform_render($paragraph, $langcode);
+    $variables["indart_cf_webform"] = _indart_cf_webform_render($paragraph, $langcode, $contextNode instanceof NodeInterface ? $contextNode : NULL);
   }
 
   if ($paragraph->bundle() === "faq_tabs") {
@@ -497,8 +518,11 @@ function indart_preprocess_paragraph(array &$variables): void {
   if ($paragraph->bundle() === "cta_banner") {
     $variables["indart_cf_cta_banner_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
     $link = $paragraph->get("field_link")->first();
-    $variables["indart_cf_cta_banner_url"] = $link ? $link->getUrl()->toString() : "";
+    $variables["indart_cf_cta_banner_url"] = _indart_cf_normalize_anchor_url($link ? $link->getUrl()->toString() : "");
     $variables["indart_cf_cta_banner_label"] = trim((string) ($link?->title ?? "")) ?: (string) t("Contactați-ne", [], ["context" => "indart"]);
+    $variables["indart_cf_cta_banner_action"] = _indart_cf_action_mode($paragraph, $variables["indart_cf_cta_banner_url"]);
+    $variables["indart_cf_contact_url"] = _indart_cf_contact_url($langcode);
+    $variables["indart_cf_consult_form"] = $contextNode instanceof NodeInterface ? _indart_cf_consult_form($contextNode, $langcode) : [];
   }
 }
 
@@ -990,7 +1014,7 @@ function _indart_is_custom_furniture_page(NodeInterface $node): bool {
 function _indart_page_breadcrumb(NodeInterface $node, string $langcode): array {
   return [
     [
-      "label" => $langcode === "ru" ? "Главная" : "Principala",
+      "label" => $langcode === "ru" ? "Главная" : "Principală",
       "url" => Url::fromRoute("<front>")->toString(),
       "current" => FALSE,
     ],
@@ -1164,7 +1188,7 @@ function _indart_cf_image_grid_items(object $paragraph, string $langcode): array
 /**
  * Build CTA buttons payload.
  *
- * @return array<int, array{label: string, url: string, style: string}>
+ * @return array<int, array{label: string, url: string, style: string, action: string}>
  *   CTA links.
  */
 function _indart_cf_cta_buttons(object $paragraph, string $langcode): array {
@@ -1175,10 +1199,12 @@ function _indart_cf_cta_buttons(object $paragraph, string $langcode): array {
     if (!$link) {
       continue;
     }
+    $url = _indart_cf_normalize_anchor_url($link->getUrl()->toString());
     $buttons[] = [
       "label" => trim((string) ($entity->get("field_label")->value ?? "")) ?: trim((string) ($link->title ?? "")),
-      "url" => $link->getUrl()->toString(),
+      "url" => $url,
       "style" => (string) ($entity->get("field_button_style")->value ?? "dark"),
+      "action" => _indart_cf_action_mode($entity, $url),
     ];
   }
   return $buttons;
@@ -1237,7 +1263,7 @@ function _indart_cf_video_grid_items(object $paragraph): array {
 /**
  * Render configured webform in custom furniture context.
  */
-function _indart_cf_webform_render(object $paragraph, string $langcode): array {
+function _indart_cf_webform_render(object $paragraph, string $langcode, ?NodeInterface $sourceNode = NULL): array {
   $webform = $paragraph->get("field_webform")->entity ?? NULL;
   if (!$webform instanceof Webform) {
     return [];
@@ -1246,16 +1272,167 @@ function _indart_cf_webform_render(object $paragraph, string $langcode): array {
     "webform_id" => $webform->id(),
     "langcode" => $langcode,
   ]);
+  $source = $sourceNode instanceof NodeInterface ? _indart_cf_source_slug($sourceNode) : "";
   $submission->setData([
     "language" => $langcode,
     "page_url" => Url::fromRoute("<current>", [], ["absolute" => TRUE])->toString(),
+    "source" => $source,
   ]);
   $form = \Drupal::service("entity.form_builder")->getForm($submission, "add");
   if (!is_array($form)) {
     return [];
   }
-  $form["#attributes"]["class"] = array_merge($form["#attributes"]["class"] ?? [], ["calc-form"]);
+  return _indart_cf_lead_form_prepare($form, "calcul_pret", $langcode, $source);
+}
+
+/**
+ * Build consultation form (webform "comanda") for the custom furniture dialog.
+ */
+function _indart_cf_consult_form(NodeInterface $node, string $langcode): array {
+  $webform = Webform::load("comanda");
+  if (!$webform) {
+    return [];
+  }
+  $submission = WebformSubmission::create([
+    "webform_id" => "comanda",
+    "langcode" => $langcode,
+  ]);
+  $submission->setData([
+    "variant_id" => "",
+    "language" => $langcode,
+    "page_url" => Url::fromRoute("<current>", [], ["absolute" => TRUE])->toString(),
+    "source" => _indart_cf_source_slug($node),
+  ]);
+  $form = \Drupal::service("entity.form_builder")->getForm($submission, "add");
+  if (!is_array($form)) {
+    return [];
+  }
+  return _indart_cf_lead_form_prepare($form, "comanda", $langcode, _indart_cf_source_slug($node));
+}
+
+/**
+ * Normalize lead forms to the shared custom-furniture "lf" component contract.
+ *
+ * @param array<string, mixed> $form
+ *   Render array.
+ *
+ * @return array<string, mixed>
+ *   Updated form.
+ */
+function _indart_cf_lead_form_prepare(array $form, string $webformId, string $langcode, string $source = ""): array {
+  $form["#attributes"]["class"] = array_merge($form["#attributes"]["class"] ?? [], ["lf", "calc-form"]);
+  $form["#attributes"]["data-lead-form"] = $webformId;
+  if ($source !== "") {
+    $form["source"] = [
+      "#type" => "hidden",
+      "#value" => $source,
+    ];
+  }
+
+  if (isset($form["name"]) && is_array($form["name"])) {
+    $form["name"]["#attributes"]["class"] = array_merge($form["name"]["#attributes"]["class"] ?? [], ["lf__input"]);
+  }
+  if (isset($form["phone"]) && is_array($form["phone"])) {
+    $form["phone"]["#attributes"]["class"] = array_merge($form["phone"]["#attributes"]["class"] ?? [], ["lf__input"]);
+  }
+  if (isset($form["message"]) && is_array($form["message"])) {
+    $form["message"]["#title"] = $langcode === "ru" ? "Краткое описание" : "Scurtă descriere";
+    $form["message"]["#attributes"]["class"] = array_merge($form["message"]["#attributes"]["class"] ?? [], ["lf__input"]);
+    $form["message"]["#attributes"]["placeholder"] = $langcode === "ru"
+      ? "Размеры, материалы, желаемые сроки…"
+      : "Dimensiuni, materiale, termen dorit…";
+  }
+
+  if (isset($form["category"]) && is_array($form["category"])) {
+    $form["category"]["#wrapper_attributes"]["class"] = array_merge($form["category"]["#wrapper_attributes"]["class"] ?? [], ["lf__row", "lf__row--chips"]);
+    $form["category"]["#attributes"]["class"] = array_merge($form["category"]["#attributes"]["class"] ?? [], ["lf__chips"]);
+    $form["category"]["#title_display"] = "invisible";
+  }
+
+  if (isset($form["attachment"]) && is_array($form["attachment"])) {
+    $dropLabel = $langcode === "ru" ? "Загрузить файл" : "Încarcă fișierul";
+    $dropHint = $langcode === "ru" ? "JPG, PNG, PDF, DWG · макс. 20 MB" : "JPG, PNG, PDF, DWG · max. 20 MB";
+    $closeLabel = $langcode === "ru" ? "Удалить файл" : "Elimină fișierul";
+    $form["attachment"]["#description"] = "";
+    $form["attachment"]["#prefix"] = '<div class="lf__drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 3v9.59l2.3-2.29 1.4 1.41-4.7 4.7-4.7-4.7 1.4-1.41 2.3 2.29V3h2Zm-9 14h16v4H4v-4Z"/></svg><div><b>' . $dropLabel . '</b><small>' . $dropHint . '</small></div>';
+    $form["attachment"]["#suffix"] = '</div><div class="lf__file"><span class="upload__name"></span><button class="lf__file-clear" type="button" aria-label="' . $closeLabel . '">×</button></div>';
+  }
+
+  if (isset($form["consent"]) && is_array($form["consent"])) {
+    $form["consent"]["#wrapper_attributes"]["class"] = array_merge($form["consent"]["#wrapper_attributes"]["class"] ?? [], ["lf__consent-wrap"]);
+  }
+
+  if (isset($form["actions"]["submit"]) && is_array($form["actions"]["submit"])) {
+    $form["actions"]["submit"]["#attributes"]["class"] = array_merge($form["actions"]["submit"]["#attributes"]["class"] ?? [], ["lf__submit"]);
+  }
+
   return $form;
+}
+
+/**
+ * Resolve CTA action mode (link or consultation dialog).
+ */
+function _indart_cf_action_mode(object $entity, string $url): string {
+  $configured = "";
+  if (method_exists($entity, "hasField") && $entity->hasField("field_action") && !$entity->get("field_action")->isEmpty()) {
+    $configured = trim((string) ($entity->get("field_action")->value ?? ""));
+  }
+  if ($configured !== "") {
+    return $configured;
+  }
+  return in_array($url, ["#consultanta", "#consultation", "internal:#consultanta"], TRUE) ? "dialog" : "link";
+}
+
+/**
+ * Normalize route-generated root fragments to same-page anchors.
+ */
+function _indart_cf_normalize_anchor_url(string $url): string {
+  $url = trim($url);
+  if ($url === "") {
+    return "";
+  }
+  $parts = parse_url($url) ?: [];
+  $fragment = trim((string) ($parts["fragment"] ?? ""));
+  if ($fragment === "calculeaza") {
+    return "#calculeaza";
+  }
+  if (preg_match("/^\\/(#.+)$/", $url, $matches)) {
+    return (string) ($matches[1] ?? $url);
+  }
+  return $url;
+}
+
+/**
+ * Resolve localized contacts URL used as no-JS fallback for dialog CTAs.
+ */
+function _indart_cf_contact_url(string $langcode): string {
+  $aliasManager = \Drupal::service("path_alias.manager");
+  $path = (string) $aliasManager->getPathByAlias("/contacte", "ro");
+  if ($path !== "" && preg_match("/^\\/node\\/(\\d+)$/", $path, $matches)) {
+    $node = \Drupal::entityTypeManager()->getStorage("node")->load((int) ($matches[1] ?? 0));
+    if ($node instanceof NodeInterface) {
+      $target = $node->hasTranslation($langcode) ? $node->getTranslation($langcode) : $node;
+      return $target->toUrl()->toString();
+    }
+  }
+  return $langcode === "ru" ? "/ru/contacte" : "/contacte";
+}
+
+/**
+ * Build stable lead source from node alias (RO slug preferred).
+ */
+function _indart_cf_source_slug(NodeInterface $node): string {
+  $path = "/node/" . $node->id();
+  $aliasManager = \Drupal::service("path_alias.manager");
+  $roAlias = trim((string) $aliasManager->getAliasByPath($path, "ro"), "/");
+  if ($roAlias !== "") {
+    return $roAlias;
+  }
+  $currentAlias = trim((string) $aliasManager->getAliasByPath($path, \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId()), "/");
+  if (str_starts_with($currentAlias, "ru/")) {
+    return substr($currentAlias, 3);
+  }
+  return $currentAlias;
 }
 
 /**
@@ -2030,6 +2207,7 @@ function _indart_product_order_form(NodeInterface $node, string $langcode): arra
     "price" => "",
     "language" => $langcode,
     "page_url" => Url::fromRoute("<current>", [], ["absolute" => TRUE])->toString(),
+    "source" => _indart_cf_source_slug($node),
   ]);
 
   $form = \Drupal::service("entity.form_builder")->getForm($submission, "add");
@@ -2037,6 +2215,10 @@ function _indart_product_order_form(NodeInterface $node, string $langcode): arra
     return [];
   }
   $form["#attributes"]["class"] = array_merge($form["#attributes"]["class"] ?? [], ["order__webform"]);
+  $form["source"] = [
+    "#type" => "hidden",
+    "#value" => _indart_cf_source_slug($node),
+  ];
   $form["actions"]["submit"]["#value"] = (string) t("Trimite");
   return $form;
 }
