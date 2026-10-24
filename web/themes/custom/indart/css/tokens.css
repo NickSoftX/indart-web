@@ -1,8 +1,7 @@
 :root{
   --vw:min(1vw,16px);
-  --container:1600px;
-  --narrow:1200px;
-  --gutter:calc(5.25 * var(--vw));
+  --container-max:1600px;
+  --container-offset:max(0px,calc((100vw - var(--container-max)) / 2));
   --c-page:#f0f0f0;
   --c-surface:#ffffff;
   --c-dark:#131313;
@@ -28,12 +27,6 @@
 @media (max-width:1000px){
   :root{
     --vw:1vw;
-    --gutter:30px;
-  }
-}
-
-@media (max-width:750px){
-  :root{
-    --gutter:13px;
+    --container-offset:0px;
   }
 }

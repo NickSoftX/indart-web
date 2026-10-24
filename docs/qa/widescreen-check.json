@@ -1,3000 +1,364 @@
 {
-  "generatedAt": "2026-10-24T09:53:59.350Z",
-  "baseUrl": "https://indart-site.ddev.site",
-  "widths": [
-    390,
-    875,
-    1440,
-    1728,
-    1920,
-    2560
-  ],
   "results": [
     {
-      "page": "home-ro",
-      "url": "/",
-      "width": 390,
-      "pageHeight": 4948,
-      "overflow": false,
-      "logo": {
-        "x": 13,
-        "y": 0,
-        "w": 364,
-        "h": 33,
-        "r": 377
-      },
-      "menu": {
-        "x": 13,
-        "y": 33,
-        "w": 364,
-        "h": 47,
-        "r": 377
-      },
-      "footer": {
-        "x": 13,
-        "y": 3882,
-        "w": 364,
-        "h": 160,
-        "r": 377
-      },
-      "crumb": null,
-      "gridFirst": {
-        "x": 8,
-        "y": 1274,
-        "w": 374,
-        "h": 207,
-        "r": 382
-      },
-      "gridLast": {
-        "x": 8,
-        "y": 2413,
-        "w": 374,
-        "h": 207,
-        "r": 382
-      },
-      "heroFont": null,
-      "hsecFont": "29.211px",
-      "leadWidth": 363,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "home-ru",
-      "url": "/ru",
-      "width": 390,
-      "pageHeight": 4965,
-      "overflow": false,
-      "logo": {
-        "x": 13,
-        "y": 0,
-        "w": 364,
-        "h": 33,
-        "r": 377
-      },
-      "menu": {
-        "x": 13,
-        "y": 33,
-        "w": 364,
-        "h": 47,
-        "r": 377
-      },
-      "footer": {
-        "x": 13,
-        "y": 3899,
-        "w": 364,
-        "h": 160,
-        "r": 377
-      },
-      "crumb": null,
-      "gridFirst": {
-        "x": 8,
-        "y": 1274,
-        "w": 374,
-        "h": 207,
-        "r": 382
-      },
-      "gridLast": {
-        "x": 8,
-        "y": 2413,
-        "w": 374,
-        "h": 207,
-        "r": 382
-      },
-      "heroFont": null,
-      "hsecFont": "29.211px",
-      "leadWidth": 363,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "cf-ro",
-      "url": "/mobila-la-comanda",
-      "width": 390,
-      "pageHeight": 16081,
-      "overflow": false,
-      "logo": {
-        "x": 13,
-        "y": 0,
-        "w": 364,
-        "h": 33,
-        "r": 377
-      },
-      "menu": {
-        "x": 13,
-        "y": 33,
-        "w": 364,
-        "h": 47,
-        "r": 377
-      },
-      "footer": {
-        "x": 13,
-        "y": 15014,
-        "w": 364,
-        "h": 160,
-        "r": 377
-      },
-      "crumb": {
-        "x": 0,
-        "y": 585,
-        "w": 107,
-        "h": 19,
-        "r": 107
-      },
-      "gridFirst": {
-        "x": 26,
-        "y": 3323,
-        "w": 338,
-        "h": 254,
-        "r": 364
-      },
-      "gridLast": {
-        "x": 0,
-        "y": 0,
-        "w": 0,
-        "h": 0,
-        "r": 0
-      },
-      "heroFont": "52px",
-      "hsecFont": "41.6px",
-      "leadWidth": 311,
-      "narrow": [
-        {
-          "sel": ".c-acc .acc",
-          "rect": {
-            "x": 26,
-            "y": 1004,
-            "w": 338,
-            "h": 295,
-            "r": 364
-          }
-        },
-        {
-          "sel": ".c-steps .acc",
-          "rect": {
-            "x": 26,
-            "y": 1867,
-            "w": 338,
-            "h": 466,
-            "r": 364
-          }
-        },
-        {
-          "sel": ".c-video__frame",
-          "rect": {
-            "x": 26,
-            "y": 1410,
-            "w": 338,
-            "h": 213,
-            "r": 364
-          }
-        },
-        {
-          "sel": ".c-faq .faq-tabs",
-          "rect": {
-            "x": 29,
-            "y": 12843,
-            "w": 332,
-            "h": 57,
-            "r": 361
-          }
-        },
-        {
-          "sel": ".c-calc .h-sec",
-          "rect": {
-            "x": 13,
-            "y": 11366,
-            "w": 364,
-            "h": 104,
-            "r": 377
-          }
-        },
-        {
-          "sel": ".c-final .h-sec",
-          "rect": {
-            "x": 31,
-            "y": 14275,
-            "w": 328,
-            "h": 416,
-            "r": 359
-          }
-        }
-      ],
-      "consoleErrors": []
-    },
-    {
-      "page": "cf-ru",
-      "url": "/ru/mebel-na-zakaz",
-      "width": 390,
-      "pageHeight": 16206,
-      "overflow": false,
-      "logo": {
-        "x": 13,
-        "y": 0,
-        "w": 364,
-        "h": 33,
-        "r": 377
-      },
-      "menu": {
-        "x": 13,
-        "y": 33,
-        "w": 364,
-        "h": 47,
-        "r": 377
-      },
-      "footer": {
-        "x": 13,
-        "y": 15139,
-        "w": 364,
-        "h": 160,
-        "r": 377
-      },
-      "crumb": {
-        "x": 0,
-        "y": 585,
-        "w": 93,
-        "h": 19,
-        "r": 93
-      },
-      "gridFirst": {
-        "x": 26,
-        "y": 3482,
-        "w": 338,
-        "h": 254,
-        "r": 364
-      },
-      "gridLast": {
-        "x": 0,
-        "y": 0,
-        "w": 0,
-        "h": 0,
-        "r": 0
-      },
-      "heroFont": "52px",
-      "hsecFont": "41.6px",
-      "leadWidth": 311,
-      "narrow": [
-        {
-          "sel": ".c-acc .acc",
-          "rect": {
-            "x": 26,
-            "y": 1085,
-            "w": 338,
-            "h": 320,
-            "r": 364
-          }
-        },
-        {
-          "sel": ".c-steps .acc",
-          "rect": {
-            "x": 26,
-            "y": 1947,
-            "w": 338,
-            "h": 491,
-            "r": 364
-          }
-        },
-        {
-          "sel": ".c-video__frame",
-          "rect": {
-            "x": 26,
-            "y": 1516,
-            "w": 338,
-            "h": 213,
-            "r": 364
-          }
-        },
-        {
-          "sel": ".c-faq .faq-tabs",
-          "rect": {
-            "x": 29,
-            "y": 12972,
-            "w": 332,
-            "h": 57,
-            "r": 361
-          }
-        },
-        {
-          "sel": ".c-calc .h-sec",
-          "rect": {
-            "x": 13,
-            "y": 11524,
-            "w": 364,
-            "h": 104,
-            "r": 377
-          }
-        },
-        {
-          "sel": ".c-final .h-sec",
-          "rect": {
-            "x": 31,
-            "y": 14400,
-            "w": 328,
-            "h": 416,
-            "r": 359
-          }
-        }
-      ],
-      "consoleErrors": []
-    },
-    {
-      "page": "prod-ro",
-      "url": "/catalog/mobilier-tapitat/venezia",
-      "width": 390,
-      "pageHeight": 7418,
-      "overflow": true,
-      "logo": {
-        "x": 13,
-        "y": 0,
-        "w": 364,
-        "h": 33,
-        "r": 377
-      },
-      "menu": {
-        "x": 13,
-        "y": 33,
-        "w": 364,
-        "h": 47,
-        "r": 377
-      },
-      "footer": {
-        "x": 13,
-        "y": 6351,
-        "w": 364,
-        "h": 160,
-        "r": 377
-      },
-      "crumb": {
-        "x": 8,
-        "y": 295,
-        "w": 102,
-        "h": 19,
-        "r": 110
-      },
-      "gridFirst": {
-        "x": 21,
-        "y": 3237,
-        "w": 348,
-        "h": 314,
-        "r": 369
-      },
-      "gridLast": {
-        "x": 21,
-        "y": 4178,
-        "w": 348,
-        "h": 314,
-        "r": 369
-      },
-      "heroFont": "41.496px",
-      "hsecFont": "26.988px",
-      "leadWidth": 348,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "prod-ru",
-      "url": "/ru/catalog/myagkaya-mebel/venezia",
-      "width": 390,
-      "pageHeight": 7166,
-      "overflow": true,
-      "logo": {
-        "x": 13,
-        "y": 0,
-        "w": 364,
-        "h": 33,
-        "r": 377
-      },
-      "menu": {
-        "x": 13,
-        "y": 33,
-        "w": 364,
-        "h": 47,
-        "r": 377
-      },
-      "footer": {
-        "x": 13,
-        "y": 6098,
-        "w": 364,
-        "h": 160,
-        "r": 377
-      },
-      "crumb": {
-        "x": 8,
-        "y": 295,
-        "w": 89,
-        "h": 19,
-        "r": 97
-      },
-      "gridFirst": {
-        "x": 21,
-        "y": 3237,
-        "w": 348,
-        "h": 281,
-        "r": 369
-      },
-      "gridLast": {
-        "x": 21,
-        "y": 4080,
-        "w": 348,
-        "h": 281,
-        "r": 369
-      },
-      "heroFont": "41.496px",
-      "hsecFont": "26.988px",
-      "leadWidth": 348,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "home-ro",
-      "url": "/",
-      "width": 875,
-      "pageHeight": 2833,
-      "overflow": false,
-      "logo": {
-        "x": 30,
-        "y": 0,
-        "w": 815,
-        "h": 33,
-        "r": 845
-      },
-      "menu": {
-        "x": 30,
-        "y": 67,
-        "w": 815,
-        "h": 47,
-        "r": 845
-      },
-      "footer": {
-        "x": 30,
-        "y": 2197,
-        "w": 256,
-        "h": 180,
-        "r": 286
-      },
-      "crumb": null,
-      "gridFirst": {
-        "x": 11,
-        "y": 878,
-        "w": 418,
-        "h": 185,
-        "r": 429
-      },
-      "gridLast": {
-        "x": 446,
-        "y": 1284,
-        "w": 418,
-        "h": 185,
-        "r": 864
-      },
-      "heroFont": null,
-      "hsecFont": "46.48px",
-      "leadWidth": 522,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "home-ru",
-      "url": "/ru",
-      "width": 875,
-      "pageHeight": 2894,
-      "overflow": false,
-      "logo": {
-        "x": 30,
-        "y": 0,
-        "w": 815,
-        "h": 33,
-        "r": 845
-      },
-      "menu": {
-        "x": 30,
-        "y": 67,
-        "w": 815,
-        "h": 47,
-        "r": 845
-      },
-      "footer": {
-        "x": 30,
-        "y": 2176,
-        "w": 256,
-        "h": 210,
-        "r": 286
-      },
-      "crumb": null,
-      "gridFirst": {
-        "x": 11,
-        "y": 878,
-        "w": 418,
-        "h": 185,
-        "r": 429
-      },
-      "gridLast": {
-        "x": 446,
-        "y": 1284,
-        "w": 418,
-        "h": 185,
-        "r": 864
-      },
-      "heroFont": null,
-      "hsecFont": "46.48px",
-      "leadWidth": 522,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "cf-ro",
-      "url": "/mobila-la-comanda",
-      "width": 875,
-      "pageHeight": 13857,
-      "overflow": false,
-      "logo": {
-        "x": 30,
-        "y": 0,
-        "w": 815,
-        "h": 33,
-        "r": 845
-      },
-      "menu": {
-        "x": 30,
-        "y": 67,
-        "w": 815,
-        "h": 47,
-        "r": 845
-      },
-      "footer": {
-        "x": 30,
-        "y": 13220,
-        "w": 256,
-        "h": 180,
-        "r": 286
-      },
-      "crumb": {
-        "x": 0,
-        "y": 470,
-        "w": 107,
-        "h": 19,
-        "r": 107
-      },
-      "gridFirst": {
-        "x": 43,
-        "y": 3614,
-        "w": 250,
-        "h": 187,
-        "r": 293
-      },
-      "gridLast": {
-        "x": 582,
-        "y": 6299,
-        "w": 250,
-        "h": 187,
-        "r": 832
-      },
-      "heroFont": "55.2038px",
-      "hsecFont": "46.48px",
-      "leadWidth": 698,
-      "narrow": [
-        {
-          "sel": ".c-acc .acc",
-          "rect": {
-            "x": 118,
-            "y": 772,
-            "w": 638,
-            "h": 268,
-            "r": 757
-          }
-        },
-        {
-          "sel": ".c-steps .acc",
-          "rect": {
-            "x": 89,
-            "y": 1818,
-            "w": 698,
-            "h": 471,
-            "r": 786
-          }
-        },
-        {
-          "sel": ".c-video__frame",
-          "rect": {
-            "x": 89,
-            "y": 1207,
-            "w": 698,
-            "h": 383,
-            "r": 786
-          }
-        },
-        {
-          "sel": ".c-faq .faq-tabs",
-          "rect": {
-            "x": 52,
-            "y": 11686,
-            "w": 761,
-            "h": 58,
-            "r": 813
-          }
-        },
-        {
-          "sel": ".c-calc .h-sec",
-          "rect": {
-            "x": 30,
-            "y": 10329,
-            "w": 815,
-            "h": 52,
-            "r": 845
-          }
-        },
-        {
-          "sel": ".c-final .h-sec",
-          "rect": {
-            "x": 118,
-            "y": 12881,
-            "w": 640,
-            "h": 156,
-            "r": 757
-          }
-        }
-      ],
-      "consoleErrors": []
-    },
-    {
-      "page": "cf-ru",
-      "url": "/ru/mebel-na-zakaz",
-      "width": 875,
-      "pageHeight": 14026,
-      "overflow": false,
-      "logo": {
-        "x": 30,
-        "y": 0,
-        "w": 815,
-        "h": 33,
-        "r": 845
-      },
-      "menu": {
-        "x": 30,
-        "y": 67,
-        "w": 815,
-        "h": 47,
-        "r": 845
-      },
-      "footer": {
-        "x": 30,
-        "y": 13307,
-        "w": 256,
-        "h": 210,
-        "r": 286
-      },
-      "crumb": {
-        "x": 0,
-        "y": 470,
-        "w": 93,
-        "h": 19,
-        "r": 93
-      },
-      "gridFirst": {
-        "x": 43,
-        "y": 3704,
-        "w": 250,
-        "h": 187,
-        "r": 293
-      },
-      "gridLast": {
-        "x": 582,
-        "y": 6388,
-        "w": 250,
-        "h": 187,
-        "r": 832
-      },
-      "heroFont": "55.2038px",
-      "hsecFont": "46.48px",
-      "leadWidth": 698,
-      "narrow": [
-        {
-          "sel": ".c-acc .acc",
-          "rect": {
-            "x": 118,
-            "y": 802,
-            "w": 638,
-            "h": 268,
-            "r": 757
-          }
-        },
-        {
-          "sel": ".c-steps .acc",
-          "rect": {
-            "x": 89,
-            "y": 1848,
-            "w": 698,
-            "h": 471,
-            "r": 786
-          }
-        },
-        {
-          "sel": ".c-video__frame",
-          "rect": {
-            "x": 89,
-            "y": 1237,
-            "w": 698,
-            "h": 383,
-            "r": 786
-          }
-        },
-        {
-          "sel": ".c-faq .faq-tabs",
-          "rect": {
-            "x": 52,
-            "y": 11774,
-            "w": 761,
-            "h": 58,
-            "r": 813
-          }
-        },
-        {
-          "sel": ".c-calc .h-sec",
-          "rect": {
-            "x": 30,
-            "y": 10435,
-            "w": 815,
-            "h": 52,
-            "r": 845
-          }
-        },
-        {
-          "sel": ".c-final .h-sec",
-          "rect": {
-            "x": 118,
-            "y": 12968,
-            "w": 640,
-            "h": 156,
-            "r": 757
-          }
-        }
-      ],
-      "consoleErrors": []
-    },
-    {
-      "page": "prod-ro",
-      "url": "/catalog/mobilier-tapitat/venezia",
-      "width": 875,
-      "pageHeight": 7811,
-      "overflow": true,
-      "logo": {
-        "x": 30,
-        "y": 0,
-        "w": 815,
-        "h": 33,
-        "r": 845
-      },
-      "menu": {
-        "x": 30,
-        "y": 67,
-        "w": 815,
-        "h": 47,
-        "r": 845
-      },
-      "footer": {
-        "x": 30,
-        "y": 7174,
-        "w": 256,
-        "h": 180,
-        "r": 286
-      },
-      "crumb": {
-        "x": 18,
-        "y": 455,
-        "w": 102,
-        "h": 19,
-        "r": 120
-      },
-      "gridFirst": {
-        "x": 58,
-        "y": 4028,
-        "w": 342,
-        "h": 315,
-        "r": 400
-      },
-      "gridLast": {
-        "x": 58,
-        "y": 4972,
-        "w": 342,
-        "h": 315,
-        "r": 400
-      },
-      "heroFont": "44.135px",
-      "hsecFont": "40.565px",
-      "leadWidth": 763,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "prod-ru",
-      "url": "/ru/catalog/myagkaya-mebel/venezia",
-      "width": 875,
-      "pageHeight": 7513,
-      "overflow": true,
-      "logo": {
-        "x": 30,
-        "y": 0,
-        "w": 815,
-        "h": 33,
-        "r": 845
-      },
-      "menu": {
-        "x": 30,
-        "y": 67,
-        "w": 815,
-        "h": 47,
-        "r": 845
-      },
-      "footer": {
-        "x": 30,
-        "y": 6794,
-        "w": 256,
-        "h": 210,
-        "r": 286
-      },
-      "crumb": {
-        "x": 18,
-        "y": 455,
-        "w": 89,
-        "h": 19,
-        "r": 106
-      },
-      "gridFirst": {
-        "x": 58,
-        "y": 3953,
-        "w": 342,
-        "h": 289,
-        "r": 400
-      },
-      "gridLast": {
-        "x": 58,
-        "y": 4819,
-        "w": 342,
-        "h": 289,
-        "r": 400
-      },
-      "heroFont": "44.135px",
-      "hsecFont": "40.565px",
-      "leadWidth": 763,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "home-ro",
-      "url": "/",
-      "width": 1440,
-      "pageHeight": 3257,
-      "overflow": false,
-      "logo": {
-        "x": 76,
-        "y": 0,
-        "w": 1289,
-        "h": 33,
-        "r": 1364
-      },
-      "menu": {
-        "x": 76,
-        "y": 65,
-        "w": 1289,
-        "h": 47,
-        "r": 1364
-      },
-      "footer": {
-        "x": 76,
-        "y": 2818,
-        "w": 301,
-        "h": 231,
-        "r": 376
-      },
-      "crumb": null,
-      "gridFirst": {
-        "x": 76,
-        "y": 1207,
-        "w": 419,
-        "h": 250,
-        "r": 495
-      },
-      "gridLast": {
-        "x": 945,
-        "y": 1472,
-        "w": 419,
-        "h": 250,
-        "r": 1364
-      },
-      "heroFont": null,
-      "hsecFont": "54.504px",
-      "leadWidth": 720,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "home-ru",
-      "url": "/ru",
-      "width": 1440,
-      "pageHeight": 3257,
-      "overflow": false,
-      "logo": {
-        "x": 76,
-        "y": 0,
-        "w": 1289,
-        "h": 33,
-        "r": 1364
-      },
-      "menu": {
-        "x": 76,
-        "y": 65,
-        "w": 1289,
-        "h": 47,
-        "r": 1364
-      },
-      "footer": {
-        "x": 76,
-        "y": 2827,
-        "w": 301,
-        "h": 241,
-        "r": 376
-      },
-      "crumb": null,
-      "gridFirst": {
-        "x": 76,
-        "y": 1207,
-        "w": 419,
-        "h": 250,
-        "r": 495
-      },
-      "gridLast": {
-        "x": 945,
-        "y": 1472,
-        "w": 419,
-        "h": 250,
-        "r": 1364
-      },
-      "heroFont": null,
-      "hsecFont": "54.504px",
-      "leadWidth": 720,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "cf-ro",
-      "url": "/mobila-la-comanda",
-      "width": 1440,
-      "pageHeight": 15933,
-      "overflow": false,
-      "logo": {
-        "x": 76,
-        "y": 0,
-        "w": 1289,
-        "h": 33,
-        "r": 1364
-      },
-      "menu": {
-        "x": 76,
-        "y": 65,
-        "w": 1289,
-        "h": 47,
-        "r": 1364
-      },
-      "footer": {
-        "x": 76,
-        "y": 15493,
-        "w": 301,
-        "h": 231,
-        "r": 376
-      },
-      "crumb": {
-        "x": 76,
-        "y": 710,
-        "w": 107,
-        "h": 19,
-        "r": 183
-      },
-      "gridFirst": {
-        "x": 76,
-        "y": 4007,
-        "w": 416,
-        "h": 312,
-        "r": 492
-      },
-      "gridLast": {
-        "x": 948,
-        "y": 8319,
-        "w": 416,
-        "h": 312,
-        "r": 1364
-      },
-      "heroFont": "90.8496px",
-      "hsecFont": "54.504px",
-      "leadWidth": 1080,
-      "narrow": [
-        {
-          "sel": ".c-acc .acc",
-          "rect": {
-            "x": 120,
-            "y": 1009,
-            "w": 1200,
-            "h": 348,
-            "r": 1320
-          }
-        },
-        {
-          "sel": ".c-steps .acc",
-          "rect": {
-            "x": 120,
-            "y": 2441,
-            "w": 1200,
-            "h": 471,
-            "r": 1320
-          }
-        },
-        {
-          "sel": ".c-video__frame",
-          "rect": {
-            "x": 180,
-            "y": 1579,
-            "w": 1080,
-            "h": 608,
-            "r": 1260
-          }
-        },
-        {
-          "sel": ".c-faq .faq-tabs",
-          "rect": {
-            "x": 120,
-            "y": 13836,
-            "w": 1200,
-            "h": 58,
-            "r": 1320
-          }
-        },
-        {
-          "sel": ".c-calc .h-sec",
-          "rect": {
-            "x": 120,
-            "y": 12584,
-            "w": 1200,
-            "h": 71,
-            "r": 1320
-          }
-        },
-        {
-          "sel": ".c-final .h-sec",
-          "rect": {
-            "x": 120,
-            "y": 15017,
-            "w": 1200,
-            "h": 142,
-            "r": 1320
-          }
-        }
-      ],
-      "consoleErrors": []
-    },
-    {
-      "page": "cf-ru",
-      "url": "/ru/mebel-na-zakaz",
-      "width": 1440,
-      "pageHeight": 16044,
-      "overflow": false,
-      "logo": {
-        "x": 76,
-        "y": 0,
-        "w": 1289,
-        "h": 33,
-        "r": 1364
-      },
-      "menu": {
-        "x": 76,
-        "y": 65,
-        "w": 1289,
-        "h": 47,
-        "r": 1364
-      },
-      "footer": {
-        "x": 76,
-        "y": 15614,
-        "w": 301,
-        "h": 241,
-        "r": 376
-      },
-      "crumb": {
-        "x": 76,
-        "y": 710,
-        "w": 93,
-        "h": 19,
-        "r": 169
-      },
-      "gridFirst": {
-        "x": 76,
-        "y": 3978,
-        "w": 416,
-        "h": 312,
-        "r": 492
-      },
-      "gridLast": {
-        "x": 948,
-        "y": 8290,
-        "w": 416,
-        "h": 312,
-        "r": 1364
-      },
-      "heroFont": "90.8496px",
-      "hsecFont": "54.504px",
-      "leadWidth": 1080,
-      "narrow": [
-        {
-          "sel": ".c-acc .acc",
-          "rect": {
-            "x": 120,
-            "y": 1009,
-            "w": 1200,
-            "h": 348,
-            "r": 1320
-          }
-        },
-        {
-          "sel": ".c-steps .acc",
-          "rect": {
-            "x": 120,
-            "y": 2441,
-            "w": 1200,
-            "h": 471,
-            "r": 1320
-          }
-        },
-        {
-          "sel": ".c-video__frame",
-          "rect": {
-            "x": 180,
-            "y": 1579,
-            "w": 1080,
-            "h": 608,
-            "r": 1260
-          }
-        },
-        {
-          "sel": ".c-faq .faq-tabs",
-          "rect": {
-            "x": 120,
-            "y": 13849,
-            "w": 1200,
-            "h": 58,
-            "r": 1320
-          }
-        },
-        {
-          "sel": ".c-calc .h-sec",
-          "rect": {
-            "x": 120,
-            "y": 12597,
-            "w": 1200,
-            "h": 71,
-            "r": 1320
-          }
-        },
-        {
-          "sel": ".c-final .h-sec",
-          "rect": {
-            "x": 120,
-            "y": 15057,
-            "w": 1200,
-            "h": 213,
-            "r": 1320
-          }
-        }
-      ],
-      "consoleErrors": []
-    },
-    {
-      "page": "prod-ro",
-      "url": "/catalog/mobilier-tapitat/venezia",
-      "width": 1440,
-      "pageHeight": 8473,
-      "overflow": false,
-      "logo": {
-        "x": 76,
-        "y": 0,
-        "w": 1289,
-        "h": 33,
-        "r": 1364
-      },
-      "menu": {
-        "x": 76,
-        "y": 65,
-        "w": 1289,
-        "h": 47,
-        "r": 1364
-      },
-      "footer": {
-        "x": 76,
-        "y": 8033,
-        "w": 301,
-        "h": 231,
-        "r": 376
-      },
-      "crumb": {
-        "x": 76,
-        "y": 720,
-        "w": 102,
-        "h": 19,
-        "r": 178
-      },
-      "gridFirst": {
-        "x": 76,
-        "y": 4770,
-        "w": 634,
-        "h": 515,
-        "r": 710
-      },
-      "gridLast": {
-        "x": 730,
-        "y": 5310,
-        "w": 634,
-        "h": 515,
-        "r": 1364
-      },
-      "heroFont": "72.6336px",
-      "hsecFont": "54.504px",
-      "leadWidth": 1200,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "prod-ru",
-      "url": "/ru/catalog/myagkaya-mebel/venezia",
-      "width": 1440,
-      "pageHeight": 8386,
-      "overflow": false,
-      "logo": {
-        "x": 76,
-        "y": 0,
-        "w": 1289,
-        "h": 33,
-        "r": 1364
-      },
-      "menu": {
-        "x": 76,
-        "y": 65,
-        "w": 1289,
-        "h": 47,
-        "r": 1364
-      },
-      "footer": {
-        "x": 76,
-        "y": 7955,
-        "w": 301,
-        "h": 241,
-        "r": 376
-      },
-      "crumb": {
-        "x": 76,
-        "y": 720,
-        "w": 89,
-        "h": 19,
-        "r": 165
-      },
-      "gridFirst": {
-        "x": 76,
-        "y": 4741,
-        "w": 634,
-        "h": 471,
-        "r": 710
-      },
-      "gridLast": {
-        "x": 730,
-        "y": 5237,
-        "w": 634,
-        "h": 471,
-        "r": 1364
-      },
-      "heroFont": "72.6336px",
-      "hsecFont": "54.504px",
-      "leadWidth": 1200,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "home-ro",
-      "url": "/",
       "width": 1728,
-      "pageHeight": 3469,
-      "overflow": false,
-      "logo": {
-        "x": 148,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1580
-      },
-      "menu": {
-        "x": 148,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1580
-      },
-      "footer": {
-        "x": 148,
-        "y": 3025,
-        "w": 332,
-        "h": 231,
-        "r": 480
-      },
-      "crumb": null,
-      "gridFirst": {
-        "x": 148,
-        "y": 1333,
-        "w": 466,
-        "h": 278,
-        "r": 614
-      },
-      "gridLast": {
-        "x": 1114,
-        "y": 1628,
-        "w": 466,
-        "h": 278,
-        "r": 1580
-      },
-      "heroFont": null,
-      "hsecFont": "60.56px",
-      "leadWidth": 800,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "home-ru",
-      "url": "/ru",
-      "width": 1728,
-      "pageHeight": 3469,
-      "overflow": false,
-      "logo": {
-        "x": 148,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1580
-      },
-      "menu": {
-        "x": 148,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1580
-      },
-      "footer": {
-        "x": 148,
-        "y": 3025,
-        "w": 332,
-        "h": 231,
-        "r": 480
-      },
-      "crumb": null,
-      "gridFirst": {
-        "x": 148,
-        "y": 1333,
-        "w": 466,
-        "h": 278,
-        "r": 614
-      },
-      "gridLast": {
-        "x": 1114,
-        "y": 1628,
-        "w": 466,
-        "h": 278,
-        "r": 1580
-      },
-      "heroFont": null,
-      "hsecFont": "60.56px",
-      "leadWidth": 800,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "cf-ro",
-      "url": "/mobila-la-comanda",
-      "width": 1728,
-      "pageHeight": 17394,
-      "overflow": false,
-      "logo": {
-        "x": 148,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1580
-      },
-      "menu": {
-        "x": 148,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1580
-      },
-      "footer": {
-        "x": 148,
-        "y": 16949,
-        "w": 332,
-        "h": 231,
-        "r": 480
-      },
-      "crumb": {
-        "x": 148,
-        "y": 765,
-        "w": 107,
-        "h": 19,
-        "r": 255
-      },
-      "gridFirst": {
-        "x": 148,
-        "y": 4383,
-        "w": 464,
-        "h": 348,
-        "r": 612
-      },
-      "gridLast": {
-        "x": 1116,
-        "y": 9160,
-        "w": 464,
-        "h": 348,
-        "r": 1580
-      },
-      "heroFont": "100.944px",
-      "hsecFont": "60.56px",
-      "leadWidth": 1200,
-      "narrow": [
-        {
-          "sel": ".c-acc .acc",
-          "rect": {
-            "x": 264,
-            "y": 1100,
-            "w": 1200,
-            "h": 370,
-            "r": 1464
-          }
-        },
-        {
-          "sel": ".c-steps .acc",
-          "rect": {
-            "x": 264,
-            "y": 2709,
-            "w": 1200,
-            "h": 471,
-            "r": 1464
-          }
-        },
-        {
-          "sel": ".c-video__frame",
-          "rect": {
-            "x": 264,
-            "y": 1734,
-            "w": 1200,
-            "h": 676,
-            "r": 1464
-          }
-        },
-        {
-          "sel": ".c-faq .faq-tabs",
-          "rect": {
-            "x": 264,
-            "y": 15168,
-            "w": 1200,
-            "h": 58,
-            "r": 1464
-          }
-        },
-        {
-          "sel": ".c-calc .h-sec",
-          "rect": {
-            "x": 264,
-            "y": 13882,
-            "w": 1200,
-            "h": 79,
-            "r": 1464
-          }
-        },
-        {
-          "sel": ".c-final .h-sec",
-          "rect": {
-            "x": 264,
-            "y": 16354,
-            "w": 1200,
-            "h": 236,
-            "r": 1464
-          }
-        }
-      ],
-      "consoleErrors": []
-    },
-    {
-      "page": "cf-ru",
-      "url": "/ru/mebel-na-zakaz",
-      "width": 1728,
-      "pageHeight": 17387,
-      "overflow": false,
-      "logo": {
-        "x": 148,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1580
-      },
-      "menu": {
-        "x": 148,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1580
-      },
-      "footer": {
-        "x": 148,
-        "y": 16943,
-        "w": 332,
-        "h": 231,
-        "r": 480
-      },
-      "crumb": {
-        "x": 148,
-        "y": 765,
-        "w": 93,
-        "h": 19,
-        "r": 241
-      },
-      "gridFirst": {
-        "x": 148,
-        "y": 4350,
-        "w": 464,
-        "h": 348,
-        "r": 612
-      },
-      "gridLast": {
-        "x": 1116,
-        "y": 9128,
-        "w": 464,
-        "h": 348,
-        "r": 1580
-      },
-      "heroFont": "100.944px",
-      "hsecFont": "60.56px",
-      "leadWidth": 1200,
-      "narrow": [
-        {
-          "sel": ".c-acc .acc",
-          "rect": {
-            "x": 264,
-            "y": 1100,
-            "w": 1200,
-            "h": 370,
-            "r": 1464
-          }
-        },
-        {
-          "sel": ".c-steps .acc",
-          "rect": {
-            "x": 264,
-            "y": 2709,
-            "w": 1200,
-            "h": 471,
-            "r": 1464
-          }
-        },
-        {
-          "sel": ".c-video__frame",
-          "rect": {
-            "x": 264,
-            "y": 1734,
-            "w": 1200,
-            "h": 676,
-            "r": 1464
-          }
-        },
-        {
-          "sel": ".c-faq .faq-tabs",
-          "rect": {
-            "x": 264,
-            "y": 15135,
-            "w": 1200,
-            "h": 58,
-            "r": 1464
-          }
-        },
-        {
-          "sel": ".c-calc .h-sec",
-          "rect": {
-            "x": 264,
-            "y": 13896,
-            "w": 1200,
-            "h": 79,
-            "r": 1464
-          }
-        },
-        {
-          "sel": ".c-final .h-sec",
-          "rect": {
-            "x": 264,
-            "y": 16347,
-            "w": 1200,
-            "h": 236,
-            "r": 1464
-          }
-        }
-      ],
-      "consoleErrors": []
-    },
-    {
-      "page": "prod-ro",
-      "url": "/catalog/mobilier-tapitat/venezia",
-      "width": 1728,
-      "pageHeight": 9219,
-      "overflow": false,
-      "logo": {
-        "x": 148,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1580
-      },
-      "menu": {
-        "x": 148,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1580
-      },
-      "footer": {
-        "x": 148,
-        "y": 8774,
-        "w": 332,
-        "h": 231,
-        "r": 480
-      },
-      "crumb": {
-        "x": 148,
-        "y": 792,
-        "w": 102,
-        "h": 19,
-        "r": 250
-      },
-      "gridFirst": {
-        "x": 148,
-        "y": 5230,
-        "w": 706,
-        "h": 564,
-        "r": 854
-      },
-      "gridLast": {
-        "x": 874,
-        "y": 5819,
-        "w": 706,
-        "h": 564,
-        "r": 1580
-      },
-      "heroFont": "80.704px",
-      "hsecFont": "60.56px",
-      "leadWidth": 1200,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
-      "page": "prod-ru",
-      "url": "/ru/catalog/myagkaya-mebel/venezia",
-      "width": 1728,
-      "pageHeight": 9164,
-      "overflow": false,
-      "logo": {
-        "x": 148,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1580
-      },
-      "menu": {
-        "x": 148,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1580
-      },
-      "footer": {
-        "x": 148,
-        "y": 8719,
-        "w": 332,
-        "h": 231,
-        "r": 480
-      },
-      "crumb": {
-        "x": 148,
-        "y": 792,
-        "w": 89,
-        "h": 19,
-        "r": 237
-      },
-      "gridFirst": {
-        "x": 148,
-        "y": 5197,
-        "w": 706,
-        "h": 520,
-        "r": 854
-      },
-      "gridLast": {
-        "x": 874,
-        "y": 5743,
-        "w": 706,
-        "h": 520,
-        "r": 1580
-      },
-      "heroFont": "80.704px",
-      "hsecFont": "60.56px",
-      "leadWidth": 1200,
-      "narrow": [],
-      "consoleErrors": []
-    },
-    {
       "page": "home-ro",
-      "url": "/",
-      "width": 1920,
-      "pageHeight": 3469,
-      "overflow": false,
-      "logo": {
-        "x": 244,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1676
-      },
-      "menu": {
-        "x": 244,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1676
-      },
-      "footer": {
-        "x": 244,
-        "y": 3025,
-        "w": 329,
-        "h": 231,
-        "r": 573
-      },
-      "crumb": null,
-      "gridFirst": {
-        "x": 244,
-        "y": 1333,
-        "w": 466,
-        "h": 278,
-        "r": 710
-      },
-      "gridLast": {
-        "x": 1210,
-        "y": 1628,
-        "w": 466,
-        "h": 278,
-        "r": 1676
-      },
+      "url": "https://indart-site.ddev.site/",
+      "heroSel": "",
       "heroFont": null,
+      "hsecSel": ".sec-title",
       "hsecFont": "60.56px",
+      "leadSel": ".sec-intro",
       "leadWidth": 800,
-      "narrow": [],
+      "gridSel": ".cat-grid",
+      "gridOuterWidth": 1728,
+      "gridInnerWidth": 1600,
+      "gridX": 0,
+      "breadcrumbSel": "",
+      "breadcrumbX": null,
+      "componentItems": 6,
+      "horizontalOverflow": false,
       "consoleErrors": []
     },
     {
+      "width": 1728,
       "page": "home-ru",
-      "url": "/ru",
-      "width": 1920,
-      "pageHeight": 3469,
-      "overflow": false,
-      "logo": {
-        "x": 244,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1676
-      },
-      "menu": {
-        "x": 244,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1676
-      },
-      "footer": {
-        "x": 244,
-        "y": 3025,
-        "w": 329,
-        "h": 231,
-        "r": 573
-      },
-      "crumb": null,
-      "gridFirst": {
-        "x": 244,
-        "y": 1333,
-        "w": 466,
-        "h": 278,
-        "r": 710
-      },
-      "gridLast": {
-        "x": 1210,
-        "y": 1628,
-        "w": 466,
-        "h": 278,
-        "r": 1676
-      },
+      "url": "https://indart-site.ddev.site/ru",
+      "heroSel": "",
       "heroFont": null,
+      "hsecSel": ".sec-title",
       "hsecFont": "60.56px",
+      "leadSel": ".sec-intro",
       "leadWidth": 800,
-      "narrow": [],
+      "gridSel": ".cat-grid",
+      "gridOuterWidth": 1728,
+      "gridInnerWidth": 1600,
+      "gridX": 0,
+      "breadcrumbSel": "",
+      "breadcrumbX": null,
+      "componentItems": 6,
+      "horizontalOverflow": false,
       "consoleErrors": []
     },
     {
+      "width": 1728,
       "page": "cf-ro",
-      "url": "/mobila-la-comanda",
-      "width": 1920,
-      "pageHeight": 17394,
-      "overflow": false,
-      "logo": {
-        "x": 244,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1676
-      },
-      "menu": {
-        "x": 244,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1676
-      },
-      "footer": {
-        "x": 244,
-        "y": 16949,
-        "w": 329,
-        "h": 231,
-        "r": 573
-      },
-      "crumb": {
-        "x": 244,
-        "y": 765,
-        "w": 107,
-        "h": 19,
-        "r": 351
-      },
-      "gridFirst": {
-        "x": 244,
-        "y": 4383,
-        "w": 464,
-        "h": 348,
-        "r": 708
-      },
-      "gridLast": {
-        "x": 1212,
-        "y": 9160,
-        "w": 464,
-        "h": 348,
-        "r": 1676
-      },
+      "url": "https://indart-site.ddev.site/mobila-la-comanda",
+      "heroSel": ".c-hero__title",
       "heroFont": "100.944px",
+      "hsecSel": ".h-sec",
       "hsecFont": "60.56px",
+      "leadSel": ".t-lead",
       "leadWidth": 1200,
-      "narrow": [
-        {
-          "sel": ".c-acc .acc",
-          "rect": {
-            "x": 360,
-            "y": 1100,
-            "w": 1200,
-            "h": 370,
-            "r": 1560
-          }
-        },
-        {
-          "sel": ".c-steps .acc",
-          "rect": {
-            "x": 360,
-            "y": 2709,
-            "w": 1200,
-            "h": 471,
-            "r": 1560
-          }
-        },
-        {
-          "sel": ".c-video__frame",
-          "rect": {
-            "x": 360,
-            "y": 1734,
-            "w": 1200,
-            "h": 676,
-            "r": 1560
-          }
-        },
-        {
-          "sel": ".c-faq .faq-tabs",
-          "rect": {
-            "x": 360,
-            "y": 15168,
-            "w": 1200,
-            "h": 58,
-            "r": 1560
-          }
-        },
-        {
-          "sel": ".c-calc .h-sec",
-          "rect": {
-            "x": 360,
-            "y": 13882,
-            "w": 1200,
-            "h": 79,
-            "r": 1560
-          }
-        },
-        {
-          "sel": ".c-final .h-sec",
-          "rect": {
-            "x": 360,
-            "y": 16354,
-            "w": 1200,
-            "h": 236,
-            "r": 1560
-          }
-        }
-      ],
+      "gridSel": ".grid3",
+      "gridOuterWidth": 1600,
+      "gridInnerWidth": 1600,
+      "gridX": 64,
+      "breadcrumbSel": ".breadcrumb li:first-child",
+      "breadcrumbX": 74,
+      "componentItems": 21,
+      "horizontalOverflow": false,
       "consoleErrors": []
     },
     {
+      "width": 1728,
       "page": "cf-ru",
-      "url": "/ru/mebel-na-zakaz",
-      "width": 1920,
-      "pageHeight": 17387,
-      "overflow": false,
-      "logo": {
-        "x": 244,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1676
-      },
-      "menu": {
-        "x": 244,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1676
-      },
-      "footer": {
-        "x": 244,
-        "y": 16943,
-        "w": 329,
-        "h": 231,
-        "r": 573
-      },
-      "crumb": {
-        "x": 244,
-        "y": 765,
-        "w": 93,
-        "h": 19,
-        "r": 337
-      },
-      "gridFirst": {
-        "x": 244,
-        "y": 4350,
-        "w": 464,
-        "h": 348,
-        "r": 708
-      },
-      "gridLast": {
-        "x": 1212,
-        "y": 9128,
-        "w": 464,
-        "h": 348,
-        "r": 1676
-      },
+      "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
+      "heroSel": ".c-hero__title",
       "heroFont": "100.944px",
+      "hsecSel": ".h-sec",
       "hsecFont": "60.56px",
+      "leadSel": ".t-lead",
       "leadWidth": 1200,
-      "narrow": [
-        {
-          "sel": ".c-acc .acc",
-          "rect": {
-            "x": 360,
-            "y": 1100,
-            "w": 1200,
-            "h": 370,
-            "r": 1560
-          }
-        },
-        {
-          "sel": ".c-steps .acc",
-          "rect": {
-            "x": 360,
-            "y": 2709,
-            "w": 1200,
-            "h": 471,
-            "r": 1560
-          }
-        },
-        {
-          "sel": ".c-video__frame",
-          "rect": {
-            "x": 360,
-            "y": 1734,
-            "w": 1200,
-            "h": 676,
-            "r": 1560
-          }
-        },
-        {
-          "sel": ".c-faq .faq-tabs",
-          "rect": {
-            "x": 360,
-            "y": 15135,
-            "w": 1200,
-            "h": 58,
-            "r": 1560
-          }
-        },
-        {
-          "sel": ".c-calc .h-sec",
-          "rect": {
-            "x": 360,
-            "y": 13896,
-            "w": 1200,
-            "h": 79,
-            "r": 1560
-          }
-        },
-        {
-          "sel": ".c-final .h-sec",
-          "rect": {
-            "x": 360,
-            "y": 16347,
-            "w": 1200,
-            "h": 236,
-            "r": 1560
-          }
-        }
-      ],
+      "gridSel": ".grid3",
+      "gridOuterWidth": 1600,
+      "gridInnerWidth": 1600,
+      "gridX": 64,
+      "breadcrumbSel": ".breadcrumb li:first-child",
+      "breadcrumbX": 74,
+      "componentItems": 21,
+      "horizontalOverflow": false,
       "consoleErrors": []
     },
     {
+      "width": 1728,
       "page": "prod-ro",
-      "url": "/catalog/mobilier-tapitat/venezia",
-      "width": 1920,
-      "pageHeight": 9219,
-      "overflow": false,
-      "logo": {
-        "x": 244,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1676
-      },
-      "menu": {
-        "x": 244,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1676
-      },
-      "footer": {
-        "x": 244,
-        "y": 8774,
-        "w": 329,
-        "h": 231,
-        "r": 573
-      },
-      "crumb": {
-        "x": 244,
-        "y": 792,
-        "w": 102,
-        "h": 19,
-        "r": 346
-      },
-      "gridFirst": {
-        "x": 244,
-        "y": 5230,
-        "w": 706,
-        "h": 564,
-        "r": 950
-      },
-      "gridLast": {
-        "x": 970,
-        "y": 5819,
-        "w": 706,
-        "h": 564,
-        "r": 1676
-      },
+      "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
+      "heroSel": ".p-title",
       "heroFont": "80.704px",
+      "hsecSel": ".p-head h2",
       "hsecFont": "60.56px",
+      "leadSel": ".p-lead",
       "leadWidth": 1200,
-      "narrow": [],
+      "gridSel": ".p-variants",
+      "gridOuterWidth": 1600,
+      "gridInnerWidth": 1555.52,
+      "gridX": 64,
+      "breadcrumbSel": ".breadcrumb li:first-child",
+      "breadcrumbX": 96,
+      "componentItems": null,
+      "horizontalOverflow": false,
       "consoleErrors": []
     },
     {
+      "width": 1728,
       "page": "prod-ru",
-      "url": "/ru/catalog/myagkaya-mebel/venezia",
-      "width": 1920,
-      "pageHeight": 9164,
-      "overflow": false,
-      "logo": {
-        "x": 244,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1676
-      },
-      "menu": {
-        "x": 244,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1676
-      },
-      "footer": {
-        "x": 244,
-        "y": 8719,
-        "w": 329,
-        "h": 231,
-        "r": 573
-      },
-      "crumb": {
-        "x": 244,
-        "y": 792,
-        "w": 89,
-        "h": 19,
-        "r": 333
-      },
-      "gridFirst": {
-        "x": 244,
-        "y": 5197,
-        "w": 706,
-        "h": 520,
-        "r": 950
-      },
-      "gridLast": {
-        "x": 970,
-        "y": 5743,
-        "w": 706,
-        "h": 520,
-        "r": 1676
-      },
+      "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
+      "heroSel": ".p-title",
       "heroFont": "80.704px",
+      "hsecSel": ".p-head h2",
       "hsecFont": "60.56px",
+      "leadSel": ".p-lead",
       "leadWidth": 1200,
-      "narrow": [],
+      "gridSel": ".p-variants",
+      "gridOuterWidth": 1600,
+      "gridInnerWidth": 1555.52,
+      "gridX": 64,
+      "breadcrumbSel": ".breadcrumb li:first-child",
+      "breadcrumbX": 96,
+      "componentItems": null,
+      "horizontalOverflow": false,
       "consoleErrors": []
     },
     {
+      "width": 1920,
       "page": "home-ro",
-      "url": "/",
-      "width": 2560,
-      "pageHeight": 3469,
-      "overflow": false,
-      "logo": {
-        "x": 564,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1996
-      },
-      "menu": {
-        "x": 564,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1996
-      },
-      "footer": {
-        "x": 564,
-        "y": 3025,
-        "w": 320,
-        "h": 231,
-        "r": 884
-      },
-      "crumb": null,
-      "gridFirst": {
-        "x": 564,
-        "y": 1333,
-        "w": 466,
-        "h": 278,
-        "r": 1030
-      },
-      "gridLast": {
-        "x": 1530,
-        "y": 1628,
-        "w": 466,
-        "h": 278,
-        "r": 1996
-      },
+      "url": "https://indart-site.ddev.site/",
+      "heroSel": "",
       "heroFont": null,
+      "hsecSel": ".sec-title",
       "hsecFont": "60.56px",
+      "leadSel": ".sec-intro",
       "leadWidth": 800,
-      "narrow": [],
+      "gridSel": ".cat-grid",
+      "gridOuterWidth": 1920,
+      "gridInnerWidth": 1600,
+      "gridX": 0,
+      "breadcrumbSel": "",
+      "breadcrumbX": null,
+      "componentItems": 6,
+      "horizontalOverflow": false,
       "consoleErrors": []
     },
     {
+      "width": 1920,
       "page": "home-ru",
-      "url": "/ru",
-      "width": 2560,
-      "pageHeight": 3469,
-      "overflow": false,
-      "logo": {
-        "x": 564,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1996
-      },
-      "menu": {
-        "x": 564,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1996
-      },
-      "footer": {
-        "x": 564,
-        "y": 3025,
-        "w": 320,
-        "h": 231,
-        "r": 884
-      },
-      "crumb": null,
-      "gridFirst": {
-        "x": 564,
-        "y": 1333,
-        "w": 466,
-        "h": 278,
-        "r": 1030
-      },
-      "gridLast": {
-        "x": 1530,
-        "y": 1628,
-        "w": 466,
-        "h": 278,
-        "r": 1996
-      },
+      "url": "https://indart-site.ddev.site/ru",
+      "heroSel": "",
       "heroFont": null,
+      "hsecSel": ".sec-title",
       "hsecFont": "60.56px",
+      "leadSel": ".sec-intro",
       "leadWidth": 800,
-      "narrow": [],
+      "gridSel": ".cat-grid",
+      "gridOuterWidth": 1920,
+      "gridInnerWidth": 1600,
+      "gridX": 0,
+      "breadcrumbSel": "",
+      "breadcrumbX": null,
+      "componentItems": 6,
+      "horizontalOverflow": false,
       "consoleErrors": []
     },
     {
+      "width": 1920,
       "page": "cf-ro",
-      "url": "/mobila-la-comanda",
-      "width": 2560,
-      "pageHeight": 17394,
-      "overflow": false,
-      "logo": {
-        "x": 564,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1996
-      },
-      "menu": {
-        "x": 564,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1996
-      },
-      "footer": {
-        "x": 564,
-        "y": 16949,
-        "w": 320,
-        "h": 231,
-        "r": 884
-      },
-      "crumb": {
-        "x": 564,
-        "y": 765,
-        "w": 107,
-        "h": 19,
-        "r": 671
-      },
-      "gridFirst": {
-        "x": 564,
-        "y": 4383,
-        "w": 464,
-        "h": 348,
-        "r": 1028
-      },
-      "gridLast": {
-        "x": 1532,
-        "y": 9160,
-        "w": 464,
-        "h": 348,
-        "r": 1996
-      },
+      "url": "https://indart-site.ddev.site/mobila-la-comanda",
+      "heroSel": ".c-hero__title",
       "heroFont": "100.944px",
+      "hsecSel": ".h-sec",
       "hsecFont": "60.56px",
+      "leadSel": ".t-lead",
       "leadWidth": 1200,
-      "narrow": [
-        {
-          "sel": ".c-acc .acc",
-          "rect": {
-            "x": 680,
-            "y": 1100,
-            "w": 1200,
-            "h": 370,
-            "r": 1880
-          }
-        },
-        {
-          "sel": ".c-steps .acc",
-          "rect": {
-            "x": 680,
-            "y": 2709,
-            "w": 1200,
-            "h": 471,
-            "r": 1880
-          }
-        },
-        {
-          "sel": ".c-video__frame",
-          "rect": {
-            "x": 680,
-            "y": 1734,
-            "w": 1200,
-            "h": 676,
-            "r": 1880
-          }
-        },
-        {
-          "sel": ".c-faq .faq-tabs",
-          "rect": {
-            "x": 680,
-            "y": 15168,
-            "w": 1200,
-            "h": 58,
-            "r": 1880
-          }
-        },
-        {
-          "sel": ".c-calc .h-sec",
-          "rect": {
-            "x": 680,
-            "y": 13882,
-            "w": 1200,
-            "h": 79,
-            "r": 1880
-          }
-        },
-        {
-          "sel": ".c-final .h-sec",
-          "rect": {
-            "x": 680,
-            "y": 16354,
-            "w": 1200,
-            "h": 236,
-            "r": 1880
-          }
-        }
-      ],
+      "gridSel": ".grid3",
+      "gridOuterWidth": 1600,
+      "gridInnerWidth": 1600,
+      "gridX": 160,
+      "breadcrumbSel": ".breadcrumb li:first-child",
+      "breadcrumbX": 170,
+      "componentItems": 21,
+      "horizontalOverflow": false,
       "consoleErrors": []
     },
     {
+      "width": 1920,
       "page": "cf-ru",
-      "url": "/ru/mebel-na-zakaz",
-      "width": 2560,
-      "pageHeight": 17387,
-      "overflow": false,
-      "logo": {
-        "x": 564,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1996
-      },
-      "menu": {
-        "x": 564,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1996
-      },
-      "footer": {
-        "x": 564,
-        "y": 16943,
-        "w": 320,
-        "h": 231,
-        "r": 884
-      },
-      "crumb": {
-        "x": 564,
-        "y": 765,
-        "w": 93,
-        "h": 19,
-        "r": 657
-      },
-      "gridFirst": {
-        "x": 564,
-        "y": 4350,
-        "w": 464,
-        "h": 348,
-        "r": 1028
-      },
-      "gridLast": {
-        "x": 1532,
-        "y": 9128,
-        "w": 464,
-        "h": 348,
-        "r": 1996
-      },
+      "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
+      "heroSel": ".c-hero__title",
       "heroFont": "100.944px",
+      "hsecSel": ".h-sec",
       "hsecFont": "60.56px",
+      "leadSel": ".t-lead",
       "leadWidth": 1200,
-      "narrow": [
-        {
-          "sel": ".c-acc .acc",
-          "rect": {
-            "x": 680,
-            "y": 1100,
-            "w": 1200,
-            "h": 370,
-            "r": 1880
-          }
-        },
-        {
-          "sel": ".c-steps .acc",
-          "rect": {
-            "x": 680,
-            "y": 2709,
-            "w": 1200,
-            "h": 471,
-            "r": 1880
-          }
-        },
-        {
-          "sel": ".c-video__frame",
-          "rect": {
-            "x": 680,
-            "y": 1734,
-            "w": 1200,
-            "h": 676,
-            "r": 1880
-          }
-        },
-        {
-          "sel": ".c-faq .faq-tabs",
-          "rect": {
-            "x": 680,
-            "y": 15135,
-            "w": 1200,
-            "h": 58,
-            "r": 1880
-          }
-        },
-        {
-          "sel": ".c-calc .h-sec",
-          "rect": {
-            "x": 680,
-            "y": 13896,
-            "w": 1200,
-            "h": 79,
-            "r": 1880
-          }
-        },
-        {
-          "sel": ".c-final .h-sec",
-          "rect": {
-            "x": 680,
-            "y": 16347,
-            "w": 1200,
-            "h": 236,
-            "r": 1880
-          }
-        }
-      ],
+      "gridSel": ".grid3",
+      "gridOuterWidth": 1600,
+      "gridInnerWidth": 1600,
+      "gridX": 160,
+      "breadcrumbSel": ".breadcrumb li:first-child",
+      "breadcrumbX": 170,
+      "componentItems": 21,
+      "horizontalOverflow": false,
       "consoleErrors": []
     },
     {
+      "width": 1920,
       "page": "prod-ro",
-      "url": "/catalog/mobilier-tapitat/venezia",
-      "width": 2560,
-      "pageHeight": 9219,
-      "overflow": false,
-      "logo": {
-        "x": 564,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1996
-      },
-      "menu": {
-        "x": 564,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1996
-      },
-      "footer": {
-        "x": 564,
-        "y": 8774,
-        "w": 320,
-        "h": 231,
-        "r": 884
-      },
-      "crumb": {
-        "x": 564,
-        "y": 792,
-        "w": 102,
-        "h": 19,
-        "r": 666
-      },
-      "gridFirst": {
-        "x": 564,
-        "y": 5230,
-        "w": 706,
-        "h": 564,
-        "r": 1270
-      },
-      "gridLast": {
-        "x": 1290,
-        "y": 5819,
-        "w": 706,
-        "h": 564,
-        "r": 1996
-      },
+      "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
+      "heroSel": ".p-title",
       "heroFont": "80.704px",
+      "hsecSel": ".p-head h2",
       "hsecFont": "60.56px",
+      "leadSel": ".p-lead",
       "leadWidth": 1200,
-      "narrow": [],
+      "gridSel": ".p-variants",
+      "gridOuterWidth": 1600,
+      "gridInnerWidth": 1555.52,
+      "gridX": 160,
+      "breadcrumbSel": ".breadcrumb li:first-child",
+      "breadcrumbX": 192,
+      "componentItems": null,
+      "horizontalOverflow": false,
       "consoleErrors": []
     },
     {
+      "width": 1920,
       "page": "prod-ru",
-      "url": "/ru/catalog/myagkaya-mebel/venezia",
-      "width": 2560,
-      "pageHeight": 9164,
-      "overflow": false,
-      "logo": {
-        "x": 564,
-        "y": 0,
-        "w": 1432,
-        "h": 33,
-        "r": 1996
-      },
-      "menu": {
-        "x": 564,
-        "y": 65,
-        "w": 1432,
-        "h": 47,
-        "r": 1996
-      },
-      "footer": {
-        "x": 564,
-        "y": 8719,
-        "w": 320,
-        "h": 231,
-        "r": 884
-      },
-      "crumb": {
-        "x": 564,
-        "y": 792,
-        "w": 89,
-        "h": 19,
-        "r": 653
-      },
-      "gridFirst": {
-        "x": 564,
-        "y": 5197,
-        "w": 706,
-        "h": 520,
-        "r": 1270
-      },
-      "gridLast": {
-        "x": 1290,
-        "y": 5743,
-        "w": 706,
-        "h": 520,
-        "r": 1996
-      },
+      "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
+      "heroSel": ".p-title",
       "heroFont": "80.704px",
+      "hsecSel": ".p-head h2",
       "hsecFont": "60.56px",
+      "leadSel": ".p-lead",
       "leadWidth": 1200,
-      "narrow": [],
+      "gridSel": ".p-variants",
+      "gridOuterWidth": 1600,
+      "gridInnerWidth": 1555.52,
+      "gridX": 160,
+      "breadcrumbSel": ".breadcrumb li:first-child",
+      "breadcrumbX": 192,
+      "componentItems": null,
+      "horizontalOverflow": false,
+      "consoleErrors": []
+    },
+    {
+      "width": 2560,
+      "page": "home-ro",
+      "url": "https://indart-site.ddev.site/",
+      "heroSel": "",
+      "heroFont": null,
+      "hsecSel": ".sec-title",
+      "hsecFont": "60.56px",
+      "leadSel": ".sec-intro",
+      "leadWidth": 800,
+      "gridSel": ".cat-grid",
+      "gridOuterWidth": 2560,
+      "gridInnerWidth": 1600,
+      "gridX": 0,
+      "breadcrumbSel": "",
+      "breadcrumbX": null,
+      "componentItems": 6,
+      "horizontalOverflow": false,
+      "consoleErrors": []
+    },
+    {
+      "width": 2560,
+      "page": "home-ru",
+      "url": "https://indart-site.ddev.site/ru",
+      "heroSel": "",
+      "heroFont": null,
+      "hsecSel": ".sec-title",
+      "hsecFont": "60.56px",
+      "leadSel": ".sec-intro",
+      "leadWidth": 800,
+      "gridSel": ".cat-grid",
+      "gridOuterWidth": 2560,
+      "gridInnerWidth": 1600,
+      "gridX": 0,
+      "breadcrumbSel": "",
+      "breadcrumbX": null,
+      "componentItems": 6,
+      "horizontalOverflow": false,
+      "consoleErrors": []
+    },
+    {
+      "width": 2560,
+      "page": "cf-ro",
+      "url": "https://indart-site.ddev.site/mobila-la-comanda",
+      "heroSel": ".c-hero__title",
+      "heroFont": "100.944px",
+      "hsecSel": ".h-sec",
+      "hsecFont": "60.56px",
+      "leadSel": ".t-lead",
+      "leadWidth": 1200,
+      "gridSel": ".grid3",
+      "gridOuterWidth": 1600,
+      "gridInnerWidth": 1600,
+      "gridX": 480,
+      "breadcrumbSel": ".breadcrumb li:first-child",
+      "breadcrumbX": 490,
+      "componentItems": 21,
+      "horizontalOverflow": false,
+      "consoleErrors": []
+    },
+    {
+      "width": 2560,
+      "page": "cf-ru",
+      "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
+      "heroSel": ".c-hero__title",
+      "heroFont": "100.944px",
+      "hsecSel": ".h-sec",
+      "hsecFont": "60.56px",
+      "leadSel": ".t-lead",
+      "leadWidth": 1200,
+      "gridSel": ".grid3",
+      "gridOuterWidth": 1600,
+      "gridInnerWidth": 1600,
+      "gridX": 480,
+      "breadcrumbSel": ".breadcrumb li:first-child",
+      "breadcrumbX": 490,
+      "componentItems": 21,
+      "horizontalOverflow": false,
+      "consoleErrors": []
+    },
+    {
+      "width": 2560,
+      "page": "prod-ro",
+      "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
+      "heroSel": ".p-title",
+      "heroFont": "80.704px",
+      "hsecSel": ".p-head h2",
+      "hsecFont": "60.56px",
+      "leadSel": ".p-lead",
+      "leadWidth": 1200,
+      "gridSel": ".p-variants",
+      "gridOuterWidth": 1600,
+      "gridInnerWidth": 1555.52,
+      "gridX": 480,
+      "breadcrumbSel": ".breadcrumb li:first-child",
+      "breadcrumbX": 512,
+      "componentItems": null,
+      "horizontalOverflow": false,
+      "consoleErrors": []
+    },
+    {
+      "width": 2560,
+      "page": "prod-ru",
+      "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
+      "heroSel": ".p-title",
+      "heroFont": "80.704px",
+      "hsecSel": ".p-head h2",
+      "hsecFont": "60.56px",
+      "leadSel": ".p-lead",
+      "leadWidth": 1200,
+      "gridSel": ".p-variants",
+      "gridOuterWidth": 1600,
+      "gridInnerWidth": 1555.52,
+      "gridX": 480,
+      "breadcrumbSel": ".breadcrumb li:first-child",
+      "breadcrumbX": 512,
+      "componentItems": null,
+      "horizontalOverflow": false,
       "consoleErrors": []
     }
-  ],
-  "checks": {
-    "alignmentA": [
-      {
-        "page": "home-ro",
-        "width": 1728,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "home-ru",
-        "width": 1728,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "cf-ro",
-        "width": 1728,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "cf-ru",
-        "width": 1728,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "prod-ro",
-        "width": 1728,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "prod-ru",
-        "width": 1728,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "home-ro",
-        "width": 1920,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "home-ru",
-        "width": 1920,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "cf-ro",
-        "width": 1920,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "cf-ru",
-        "width": 1920,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "prod-ro",
-        "width": 1920,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "prod-ru",
-        "width": 1920,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "home-ro",
-        "width": 2560,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "home-ru",
-        "width": 2560,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "cf-ro",
-        "width": 2560,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "cf-ru",
-        "width": 2560,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "prod-ro",
-        "width": 2560,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      },
-      {
-        "page": "prod-ru",
-        "width": 2560,
-        "leftSpread": 0,
-        "rightSpread": 0,
-        "pass": true
-      }
-    ],
-    "narrowB": [
-      {
-        "page": "cf-ro",
-        "width": 1728,
-        "spread": 0,
-        "widthPass": true,
-        "pass": true
-      },
-      {
-        "page": "cf-ru",
-        "width": 1728,
-        "spread": 0,
-        "widthPass": true,
-        "pass": true
-      },
-      {
-        "page": "cf-ro",
-        "width": 1920,
-        "spread": 0,
-        "widthPass": true,
-        "pass": true
-      },
-      {
-        "page": "cf-ru",
-        "width": 1920,
-        "spread": 0,
-        "widthPass": true,
-        "pass": true
-      },
-      {
-        "page": "cf-ro",
-        "width": 2560,
-        "spread": 0,
-        "widthPass": true,
-        "pass": true
-      },
-      {
-        "page": "cf-ru",
-        "width": 2560,
-        "spread": 0,
-        "widthPass": true,
-        "pass": true
-      }
-    ],
-    "heightStabilityC": [
-      {
-        "page": "home-ro",
-        "heights": [
-          3469,
-          3469,
-          3469
-        ],
-        "spread": 0,
-        "pass": true
-      },
-      {
-        "page": "home-ru",
-        "heights": [
-          3469,
-          3469,
-          3469
-        ],
-        "spread": 0,
-        "pass": true
-      },
-      {
-        "page": "cf-ro",
-        "heights": [
-          17394,
-          17394,
-          17394
-        ],
-        "spread": 0,
-        "pass": true
-      },
-      {
-        "page": "cf-ru",
-        "heights": [
-          17387,
-          17387,
-          17387
-        ],
-        "spread": 0,
-        "pass": true
-      },
-      {
-        "page": "prod-ro",
-        "heights": [
-          9219,
-          9219,
-          9219
-        ],
-        "spread": 0,
-        "pass": true
-      },
-      {
-        "page": "prod-ru",
-        "heights": [
-          9164,
-          9164,
-          9164
-        ],
-        "spread": 0,
-        "pass": true
-      }
-    ],
-    "overflowDesktop": [
-      {
-        "page": "home-ro",
-        "width": 1440,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "home-ru",
-        "width": 1440,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "cf-ro",
-        "width": 1440,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "cf-ru",
-        "width": 1440,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "prod-ro",
-        "width": 1440,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "prod-ru",
-        "width": 1440,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "home-ro",
-        "width": 1728,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "home-ru",
-        "width": 1728,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "cf-ro",
-        "width": 1728,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "cf-ru",
-        "width": 1728,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "prod-ro",
-        "width": 1728,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "prod-ru",
-        "width": 1728,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "home-ro",
-        "width": 1920,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "home-ru",
-        "width": 1920,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "cf-ro",
-        "width": 1920,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "cf-ru",
-        "width": 1920,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "prod-ro",
-        "width": 1920,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "prod-ru",
-        "width": 1920,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "home-ro",
-        "width": 2560,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "home-ru",
-        "width": 2560,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "cf-ro",
-        "width": 2560,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "cf-ru",
-        "width": 2560,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "prod-ro",
-        "width": 2560,
-        "overflow": false,
-        "pass": true
-      },
-      {
-        "page": "prod-ru",
-        "width": 2560,
-        "overflow": false,
-        "pass": true
-      }
-    ]
-  }
+  ]
 }

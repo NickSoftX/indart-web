@@ -1,11 +1,9 @@
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-design" data-cf-image-text>
-    <div class="container-narrow c-design__inner">
-      {{ indart_cf_image_text_image|default('') }}
-      {% for paragraph in indart_cf_image_text_paragraphs|default([]) %}
-        <div class="t-lead">{{ paragraph|raw }}</div>
-      {% endfor %}
-    </div>
+    {{ indart_cf_image_text_image|default('') }}
+    {% for paragraph in indart_cf_image_text_paragraphs|default([]) %}
+      <div class="t-lead">{{ paragraph|raw }}</div>
+    {% endfor %}
   </section>
 </div>

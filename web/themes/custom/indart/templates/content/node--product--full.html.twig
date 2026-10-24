@@ -15,48 +15,41 @@
 
   <section class="p-intro">
     {% if product.breadcrumb is not empty %}
-      <div class="container-wide p-intro__crumb-wrap">
-        <nav aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
-          <ol class="breadcrumb">{%- for crumb in product.breadcrumb -%}<li>{%- if crumb.current -%}<span aria-current="page">{{ crumb.label }}</span>{%- else -%}<a href="{{ crumb.url }}">{{ crumb.label }}</a>{%- endif -%}</li>{%- endfor -%}</ol>
-        </nav>
-      </div>
+      <nav aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
+        <ol class="breadcrumb">{%- for crumb in product.breadcrumb -%}<li>{%- if crumb.current -%}<span aria-current="page">{{ crumb.label }}</span>{%- else -%}<a href="{{ crumb.url }}">{{ crumb.label }}</a>{%- endif -%}</li>{%- endfor -%}</ol>
+      </nav>
     {% endif %}
-    <div class="container-narrow p-intro__content">
-      {% if product.kicker %}
-        <p class="p-kicker">{{ product.kicker }}</p>
-      {% endif %}
-      <h1 class="p-title">{{ intro_title }}</h1>
-      {% if product.lead %}
-        <div class="p-lead">{{ product.lead|raw }}</div>
-      {% endif %}
-    </div>
+    {% if product.kicker %}
+      <p class="p-kicker">{{ product.kicker }}</p>
+    {% endif %}
+    <h1 class="p-title">{{ intro_title }}</h1>
+    {% if product.lead %}
+      <div class="p-lead">{{ product.lead|raw }}</div>
+    {% endif %}
   </section>
 
   {% if product.gallery is not empty %}
     <section class="p-gallery" aria-roledescription="{{ 'carousel'|t({}, {'context': 'indart'}) }}" aria-label="{{ '@title gallery'|t({'@title': intro_title}, {'context': 'indart'}) }}">
-      <div class="container-wide p-gallery__inner">
-        <div class="p-gallery__viewport">
-          <div class="p-gallery__track">
-            {% for slide in product.gallery %}
-              <div class="p-gallery__slide" role="group" aria-roledescription="{{ 'slide'|t({}, {'context': 'indart'}) }}" aria-label="{{ loop.index }} {{ 'of'|t({}, {'context': 'indart'}) }} {{ product.gallery|length }}">
-                {{ slide.markup }}
-              </div>
-            {% endfor %}
-          </div>
+      <div class="p-gallery__viewport">
+        <div class="p-gallery__track">
+          {% for slide in product.gallery %}
+            <div class="p-gallery__slide" role="group" aria-roledescription="{{ 'slide'|t({}, {'context': 'indart'}) }}" aria-label="{{ loop.index }} {{ 'of'|t({}, {'context': 'indart'}) }} {{ product.gallery|length }}">
+              {{ slide.markup }}
+            </div>
+          {% endfor %}
         </div>
-        <button class="p-gallery__btn p-gallery__btn--prev" type="button" aria-label="{{ 'Previous image'|t({}, {'context': 'indart'}) }}">
-          <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
-        </button>
-        <button class="p-gallery__btn p-gallery__btn--next" type="button" aria-label="{{ 'Next image'|t({}, {'context': 'indart'}) }}">
-          <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
-        </button>
       </div>
+      <button class="p-gallery__btn p-gallery__btn--prev" type="button" aria-label="{{ 'Previous image'|t({}, {'context': 'indart'}) }}">
+        <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
+      </button>
+      <button class="p-gallery__btn p-gallery__btn--next" type="button" aria-label="{{ 'Next image'|t({}, {'context': 'indart'}) }}">
+        <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
+      </button>
     </section>
   {% endif %}
 
   <section class="p-specs">
-    <div class="container-narrow">
-      <div class="p-specs__inner" data-tabs>
+    <div class="p-specs__inner" data-tabs>
       <div class="tabs__list" role="tablist" aria-label="{{ 'Product details'|t({}, {'context': 'indart'}) }}">
         <button class="tabs__tab" role="tab" id="t-spec" aria-controls="p-spec" aria-selected="true">{{ 'Caracteristici'|t({}, {'context': 'indart'}) }}</button>
         <button class="tabs__tab" role="tab" id="t-mat" aria-controls="p-mat" aria-selected="false" tabindex="-1">{{ 'Materiale'|t({}, {'context': 'indart'}) }}</button>
@@ -116,7 +109,6 @@
           </div>
         {% endif %}
       </div>
-      </div>
     </div>
   </section>
 
@@ -126,13 +118,11 @@
   </header>
   {% if product.interior is not empty %}
     <section class="p-interior" aria-label="{{ 'Interior photos'|t({}, {'context': 'indart'}) }}">
-      <div class="container-wide p-interior__inner">
-        {% for image in product.interior %}
-          <a href="{{ image.src }}" data-lightbox data-lightbox-group="interior" class="media-zoom media-zoom--interior">
-            {{ image.markup }}
-          </a>
-        {% endfor %}
-      </div>
+      {% for image in product.interior %}
+        <a href="{{ image.src }}" data-lightbox data-lightbox-group="interior" class="media-zoom media-zoom--interior">
+          {{ image.markup }}
+        </a>
+      {% endfor %}
     </section>
   {% endif %}
 
@@ -142,15 +132,13 @@
       <p>{{ 'Prezentare generală a mobilierului într-un interior amenajat'|t({}, {'context': 'indart'}) }}</p>
     </header>
     <section class="p-video" data-video-title="{{ product.video.title|default('Video'|t({}, {'context': 'indart'})) }}">
-      <div class="container-narrow">
-        <div class="p-video__frame" data-yt="{{ product.video.youtube_id }}">
+      <div class="p-video__frame" data-yt="{{ product.video.youtube_id }}">
         {% if product.video.poster_url %}
           <img src="{{ product.video.poster_url }}" alt="" loading="lazy">
         {% endif %}
         <button class="p-video__play" type="button" aria-label="{{ 'Play product video'|t({}, {'context': 'indart'}) }}">
           <svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.2 34 .2 34 .2S12.7.2 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.8 34 47.8 34 47.8s21.3 0 26.6-1.5c2.9-.8 5.1-3.1 5.9-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
         </button>
-        </div>
       </div>
     </section>
   {% endif %}
@@ -161,14 +149,13 @@
   </header>
   {% if variants is not empty %}
     <section class="p-variants" aria-label="{{ 'Product variants'|t({}, {'context': 'indart'}) }}">
-      <div class="container-wide p-variants__inner">
-        {% for variant in variants %}
-          <a
-            class="variant"
-            href="#comanda"
-            data-order="{{ intro_title }}"
-            data-order-variant-id="{{ variant.variant_id|default('') }}"
-          >
+      {% for variant in variants %}
+        <a
+          class="variant"
+          href="#comanda"
+          data-order="{{ intro_title }}"
+          data-order-variant-id="{{ variant.variant_id|default('') }}"
+        >
           <h3 class="variant__name">{{ variant.name }}</h3>
           {% if variant.dimensions %}
             <p class="variant__dims">{{ variant.dimensions }}</p>
@@ -189,9 +176,8 @@
               <s class="variant__old is-empty" aria-hidden="true">—</s>
             {% endif %}
           </span>
-          </a>
-        {% endfor %}
-      </div>
+        </a>
+      {% endfor %}
     </section>
   {% endif %}
 
@@ -206,8 +192,7 @@
   </header>
   {% if info_tabs is not empty %}
     <section class="p-info" data-tabs>
-      <div class="container-narrow">
-        <div class="tabs__list" role="tablist" aria-label="{{ 'Payment, delivery, assembly'|t({}, {'context': 'indart'}) }}">
+      <div class="tabs__list" role="tablist" aria-label="{{ 'Payment, delivery, assembly'|t({}, {'context': 'indart'}) }}">
         {% for tab in info_tabs %}
           <button
             class="tabs__tab"
@@ -220,29 +205,26 @@
             {{ tab.label }}
           </button>
         {% endfor %}
-        </div>
-        {% for tab in info_tabs %}
-          <div class="tabs__panel" role="tabpanel" id="p-{{ tab.id }}" aria-labelledby="t-{{ tab.id }}"{{ not loop.first ? ' hidden' : '' }}>
-            {{ tab.content|raw }}
-          </div>
-        {% endfor %}
       </div>
+      {% for tab in info_tabs %}
+        <div class="tabs__panel" role="tabpanel" id="p-{{ tab.id }}" aria-labelledby="t-{{ tab.id }}"{{ not loop.first ? ' hidden' : '' }}>
+          {{ tab.content|raw }}
+        </div>
+      {% endfor %}
     </section>
   {% endif %}
 
   {% if product.messenger.whatsapp or product.messenger.telegram %}
     <section class="p-msg">
-      <div class="container-narrow">
-        <h2>{{ 'Discută proiectul'|t({}, {'context': 'indart'}) }}</h2>
-        <p>{{ 'Consultanță prin mesagerie'|t({}, {'context': 'indart'}) }}</p>
-        <div class="p-msg__btns">
-          {% if product.messenger.whatsapp %}
-            <a class="msg-btn msg-btn--wa" href="{{ product.messenger.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>
-          {% endif %}
-          {% if product.messenger.telegram %}
-            <a class="msg-btn msg-btn--tg" href="{{ product.messenger.telegram }}" target="_blank" rel="noopener">Telegram</a>
-          {% endif %}
-        </div>
+      <h2>{{ 'Discută proiectul'|t({}, {'context': 'indart'}) }}</h2>
+      <p>{{ 'Consultanță prin mesagerie'|t({}, {'context': 'indart'}) }}</p>
+      <div class="p-msg__btns">
+        {% if product.messenger.whatsapp %}
+          <a class="msg-btn msg-btn--wa" href="{{ product.messenger.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a>
+        {% endif %}
+        {% if product.messenger.telegram %}
+          <a class="msg-btn msg-btn--tg" href="{{ product.messenger.telegram }}" target="_blank" rel="noopener">Telegram</a>
+        {% endif %}
       </div>
     </section>
   {% endif %}
@@ -253,31 +235,29 @@
   </header>
   {% if product.projects is not empty %}
     <section class="p-projects" aria-label="{{ 'Finished projects'|t({}, {'context': 'indart'}) }}">
-      <div class="container-wide p-projects__inner">
-        <div class="p-projects__track">
-          {% for project in product.projects %}
-            <button class="p-projects__item media-zoom media-zoom--project" type="button" data-lightbox-src="{{ project.full }}" data-lightbox-group="projects">
-              {{ project.thumb }}
-              {% if project.title or project.description %}
-                <span class="p-projects__meta">
-                  {% if project.title %}
-                    <span class="p-projects__meta-title">{{ project.title }}</span>
-                  {% endif %}
-                  {% if project.description %}
-                    <span class="p-projects__meta-description">{{ project.description }}</span>
-                  {% endif %}
-                </span>
-              {% endif %}
-            </button>
-          {% endfor %}
-        </div>
-        <button class="p-projects__btn p-projects__btn--prev" type="button" aria-label="{{ 'Previous projects'|t({}, {'context': 'indart'}) }}" hidden>
-          <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
-        </button>
-        <button class="p-projects__btn p-projects__btn--next" type="button" aria-label="{{ 'Next projects'|t({}, {'context': 'indart'}) }}">
-          <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
-        </button>
+      <div class="p-projects__track">
+        {% for project in product.projects %}
+          <button class="p-projects__item media-zoom media-zoom--project" type="button" data-lightbox-src="{{ project.full }}" data-lightbox-group="projects">
+            {{ project.thumb }}
+            {% if project.title or project.description %}
+              <span class="p-projects__meta">
+                {% if project.title %}
+                  <span class="p-projects__meta-title">{{ project.title }}</span>
+                {% endif %}
+                {% if project.description %}
+                  <span class="p-projects__meta-description">{{ project.description }}</span>
+                {% endif %}
+              </span>
+            {% endif %}
+          </button>
+        {% endfor %}
       </div>
+      <button class="p-projects__btn p-projects__btn--prev" type="button" aria-label="{{ 'Previous projects'|t({}, {'context': 'indart'}) }}" hidden>
+        <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
+      </button>
+      <button class="p-projects__btn p-projects__btn--next" type="button" aria-label="{{ 'Next projects'|t({}, {'context': 'indart'}) }}">
+        <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
+      </button>
     </section>
   {% endif %}
 

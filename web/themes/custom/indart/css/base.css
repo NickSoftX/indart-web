@@ -8,21 +8,7 @@ img,video,svg{display:block}
 picture.indart-media{display:block;line-height:0}
 picture.indart-media>.indart-media__img{display:block;width:100%;height:auto}
 
-.container-wide{
-  width:100%;
-  max-width:var(--container);
-  margin-inline:auto;
-  padding-inline:var(--gutter);
-  box-sizing:border-box;
-}
-
-.container-narrow{
-  width:100%;
-  max-width:calc(var(--narrow) + (2 * var(--gutter)));
-  margin-inline:auto;
-  padding-inline:var(--gutter);
-  box-sizing:border-box;
-}
+.container{width:100%;max-width:var(--container-max);margin-inline:auto}
 
 /* WCAG touch-target baseline for links/buttons surfaced on category/product pages. */
 .node__links a,
@@ -41,4 +27,19 @@ form#views-exposed-form-projects-block-by-category input#edit-submit-projects{
   line-height:1.2;
 }
 
+@media (min-width:1601px){
+  .site-header,
+  .site-footer,
+  .hero,
+  .promo,
+  .catalog-head,
+  .cat-grid,
+  .usp,
+  .why,
+  .node--type-product,
+  .ind-c > section{
+    padding-left:var(--container-offset)!important;
+    padding-right:var(--container-offset)!important;
+  }
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

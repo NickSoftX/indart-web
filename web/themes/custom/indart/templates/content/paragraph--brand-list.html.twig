@@ -1,12 +1,10 @@
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-brands" data-cf-brand-list aria-label="{{ 'Furnizori'|t({}, {'context': 'indart'}) }}">
-    <div class="container-narrow">
-      <ul class="brands">
-        {% for item in indart_cf_brands|default([]) %}
-          <li>{{ item }}</li>
-        {% endfor %}
-      </ul>
-    </div>
+    <ul class="brands">
+      {% for item in indart_cf_brands|default([]) %}
+        <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
   </section>
 </div>
