@@ -97,8 +97,8 @@ function indart_preprocess_responsive_image(array &$variables): void {
         $avifSource->setAttribute("srcset", $avifSrcset);
         $avifSource->setAttribute("type", "image/avif");
         $sourceClone->setAttribute("type", "image/webp");
-        $sourcesWithAvif[] = $sourceClone;
         $sourcesWithAvif[] = $avifSource;
+        $sourcesWithAvif[] = $sourceClone;
         continue;
       }
     }

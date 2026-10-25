@@ -173,6 +173,7 @@ final class MediaRenderBuilder {
       if ($avifUrl === "") {
         continue;
       }
+      $avifUrl = $this->normalizeLocalUrl($avifUrl);
       $rebuilt[] = $descriptor !== "" ? "{$avifUrl} {$descriptor}" : $avifUrl;
     }
 
@@ -316,6 +317,26 @@ final class MediaRenderBuilder {
     }
     $realpath = $this->fileSystem->realpath($uri);
     return is_string($realpath) && is_file($realpath);
+  }
+
+  /**
+   * Normalize generated internal URLs to relative paths for CDN/proxy safety.
+   */
+  private function normalizeLocalUrl(string $url): string {
+    $url = trim($url);
+    if ($url === "" || str_starts_with($url, "/")) {
+      return $url;
+    }
+    if (!preg_match('#^https?://#i', $url)) {
+      return $url;
+    }
+
+    try {
+      return $this->fileUrlGenerator->transformRelative($url);
+    }
+    catch (\Throwable) {
+      return $url;
+    }
   }
 
 }
