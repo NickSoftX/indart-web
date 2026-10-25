@@ -220,6 +220,25 @@
 }
 
 @media (min-width: 1601px) {
+  .ind-c > section.c-hero {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .ind-c .c-hero__title,
+  .ind-c .c-hero__sub {
+    width: min(1600px, 100%);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ind-c .c-stats {
+    left: 50%;
+    right: auto;
+    width: min(1600px, 100%);
+    transform: translateX(-50%);
+  }
+
   .ind-c .breadcrumb {
     left: calc(var(--container-offset) + 10px);
   }
@@ -1051,6 +1070,49 @@
   font-size: 16px;
   line-height: 1.6;
   color: #131313;
+}
+
+.ind-c .lf .webform-confirmation__back {
+  display: none !important;
+}
+
+.ind-c .lf .lf__err {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #c0392b;
+}
+
+.ind-c .lf.lf__done {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--lf-submit-height, 320px);
+}
+
+.ind-c .lf.lf__done .webform-confirmation__message,
+.ind-c .lf.lf__done .messages--status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.ind-c .lf.lf__done .webform-confirmation__message::before,
+.ind-c .lf.lf__done .messages--status::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #b0cb1f;
+  color: #131313;
+  font-size: 24px;
+  line-height: 1;
 }
 
 .ind-c .lf .form-item--error-message {

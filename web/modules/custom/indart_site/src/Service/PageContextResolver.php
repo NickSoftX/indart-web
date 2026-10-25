@@ -242,6 +242,25 @@ final class PageContextResolver {
    * Resolve translated front-page title.
    */
   public function frontPageTitle(string $langcode): string {
+    $metatagTitle = "";
+    if (method_exists($this->languageManager, "getLanguageConfigOverride")) {
+      /** @var \Drupal\Core\Language\LanguageManagerInterface $languageManager */
+      $languageManager = $this->languageManager;
+      $metatagTitle = trim((string) $languageManager
+        ->getLanguageConfigOverride($langcode, "metatag.metatag_defaults.front")
+        ->get("tags.title"));
+    }
+    if ($metatagTitle === "") {
+      $metatagTitle = trim((string) ($this->configFactory->get("metatag.metatag_defaults.front")->get("tags.title") ?? ""));
+    }
+    if ($metatagTitle !== "") {
+      $parts = preg_split('/\s*\|\s*/u', $metatagTitle) ?: [];
+      $candidate = trim((string) ($parts[0] ?? $metatagTitle));
+      if ($candidate !== "" && !str_contains($candidate, "[")) {
+        return $candidate;
+      }
+    }
+
     $frontPath = trim((string) $this->configFactory->get("system.site")->get("page.front"));
     if (!preg_match('#^/node/(\\d+)$#', $frontPath, $matches)) {
       return "";

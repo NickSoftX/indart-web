@@ -10,23 +10,32 @@
         {% if indart_store_address %}
           <address class="store__addr">{{ indart_store_address }}</address>
         {% endif %}
+        {% if indart_store_extra_lines|default([]) %}
+          <ul class="store__lines">
+            {% for line in indart_store_extra_lines %}
+              <li>{{ line }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
         {% if indart_store_contact_lines|default([]) %}
           <ul class="store__lines">
             {% for line in indart_store_contact_lines %}
               <li>
-                {% if line.href %}
+                {% if line.parts is defined and line.parts|length %}
+                  {% for part in line.parts %}
+                    {% if part.href %}
+                      <a href="{{ part.href }}">{{ part.text }}</a>
+                    {% else %}
+                      {{ part.text }}
+                    {% endif %}
+                    {% if not loop.last %}; {% endif %}
+                  {% endfor %}
+                {% elseif line.href %}
                   <a href="{{ line.href }}">{{ line.text }}</a>
                 {% else %}
                   {{ line.text }}
                 {% endif %}
               </li>
-            {% endfor %}
-          </ul>
-        {% endif %}
-        {% if indart_store_extra_lines|default([]) %}
-          <ul class="store__lines">
-            {% for line in indart_store_extra_lines %}
-              <li>{{ line }}</li>
             {% endfor %}
           </ul>
         {% endif %}
@@ -46,15 +55,17 @@
     </div>
 
     {% if indart_store_map_embed %}
-      <div class="store__map">
+      <div class="store__map" data-store-map>
         <iframe
           class="store__map-frame"
-          src="{{ indart_store_map_embed }}"
+          data-map-src="{{ indart_store_map_embed }}"
+          src=""
           title="{{ indart_store_map_title }}"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           tabindex="-1"
         ></iframe>
+        <button class="store__map-facade" type="button" data-map-load>{{ 'Încarcă harta'|t({}, {'context': 'indart'}) }}</button>
         {% if indart_store_map_open %}
           <a class="store__maplink" href="{{ indart_store_map_open }}" target="_blank" rel="noopener">{{ indart_store_map_open_label }}</a>
         {% endif %}

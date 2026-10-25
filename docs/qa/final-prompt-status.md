@@ -698,3 +698,58 @@ Branch: `feature/pr-b-webform-images`
   - `check:widescreen`: PASS (`rows=42`, `errors=0`).
   - key pages (`/`, `/mobila-la-comanda`, `/catalog/mobilier-tapitat/venezia`, `/contacte`) render with `0` `static.wixstatic.com` media URLs.
   - `ddev drush cst`: no differences between DB and sync directory.
+
+## Main branch follow-up (latest visual pass)
+
+### Implemented
+- Product video poster fallback to `i.ytimg.com` removed from runtime (`ProductSupportBuilder` now serves local poster only).
+- Product info-tab labels moved to editable/translatable field labels:
+  - RO labels: `Plată / Livrare / Montare`
+  - RU config translation labels: `Оплата / Доставка / Монтаж`
+- Product tabs UX aligned:
+  - fade + `translateY` panel enter animation (`~300ms ease-out`)
+  - respects `prefers-reduced-motion`
+  - keyboard behavior preserved (`ArrowLeft/Right`, `Home/End`)
+- Product mobile info-tab content gutters normalized (`13px` side spacing at `<=750px`).
+- Hero behavior at wide breakpoints:
+  - home hero stays full-bleed (`1920/2560`)
+  - product hero stays full-bleed (`1920/2560`) while content canvas remains centered.
+- Home hidden H1 now resolves from localized front metatag title (not node title `INDART Home`):
+  - RO: `Mobilă la comandă în Chișinău`
+  - RU: `Мебель на заказ в Кишинёве`
+- Contact maps restored to facade click-to-load flow:
+  - iframe `src` deferred until explicit click
+  - keeps visible “open map” link.
+- Footer menu active links forced to no persistent underline (`hover/focus` underline only in footer scope).
+- SEO defaults hardening:
+  - default OG fallback image now resolves from front-page hero media (removed hardcoded media-name lookup).
+  - page-level metatag descriptions persisted for `/mobila-la-comanda`, `/contacte`, `/ru/mebel-na-zakaz`, `/ru/kontakty`.
+
+### Test coverage added/updated
+- `tests/e2e/home-footer.spec.ts`
+  - full-bleed hero assertions at `1920/2560`
+  - home H1 assertion (not `INDART Home`)
+- `tests/e2e/product.spec.ts`
+  - info-tab labels RO/RU assertions
+  - tab animation class assertion
+  - product hero full-bleed assertions at `1920/2560`
+  - no pre-click `i.ytimg.com` resource load assertion
+- `tests/e2e/forms-ajax.spec.ts`
+  - contact map facade click-to-load assertion
+
+### Latest validation (local)
+- `npm run test:home-footer` ✅ (3/3)
+- `npm run test:forms-ajax` ✅ (4/4)
+- `npm run test:product` ✅ (5/5)
+- `npm run test:redirects` ✅ (2/2)
+- `npm run check:images-dpr` ✅ (`samples=189`, `failures=0`, `formatFailures=0`)
+- `ddev drush cex -y` ✅ (clean, no config drift)
+
+### Operational cleanup
+- Removed queued/local test leads (`TEST Claude` / `test vizual – de șters`) from:
+  - `queue` (`indart_site_softxerp_lead`)
+  - `webform_submission` + `webform_submission_data`
+- Cleanup result:
+  - deleted submissions: `18`
+  - deleted queue test items: `18`
+  - verification query returns `0` remaining matching test records.

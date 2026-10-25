@@ -1,5 +1,186 @@
 ((Drupal, once) => {
   const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const localizedRequiredMessage = (lang) => (lang === "ru" ? "Это поле обязательно." : "Acest câmp este obligatoriu.");
+
+  const ensureToastContainer = () => {
+    let container = document.querySelector(".indart-toast-stack");
+    if (container instanceof HTMLElement) {
+      return container;
+    }
+    container = document.createElement("div");
+    container.className = "indart-toast-stack";
+    document.body.appendChild(container);
+    return container;
+  };
+
+  const showToast = (text) => {
+    const message = (text || "").trim();
+    if (message === "") {
+      return;
+    }
+    const stack = ensureToastContainer();
+    const toast = document.createElement("div");
+    toast.className = "indart-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    toast.innerHTML = `
+      <span class="indart-toast__icon" aria-hidden="true">✓</span>
+      <span class="indart-toast__text"></span>
+      <button type="button" class="indart-toast__close" aria-label="Close">×</button>
+    `;
+    const textNode = toast.querySelector(".indart-toast__text");
+    if (textNode) {
+      textNode.textContent = message;
+    }
+    const closeButton = toast.querySelector(".indart-toast__close");
+    const close = () => {
+      toast.classList.remove("is-visible");
+      window.setTimeout(() => toast.remove(), prefersReducedMotion() ? 0 : 180);
+    };
+    if (closeButton instanceof HTMLElement) {
+      closeButton.addEventListener("click", close);
+    }
+    stack.appendChild(toast);
+    window.requestAnimationFrame(() => toast.classList.add("is-visible"));
+    window.setTimeout(close, 5000);
+  };
+
+  const formLanguage = (form) => {
+    const htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
+    if (htmlLang.startsWith("ru")) {
+      return "ru";
+    }
+    const languageInput = form.querySelector("input[name='language']");
+    const value = (languageInput instanceof HTMLInputElement ? languageInput.value : "").toLowerCase();
+    return value.startsWith("ru") ? "ru" : "ro";
+  };
+
+  const clearClientErrors = (form) => {
+    form.querySelectorAll(".lf__err[data-client-error='1']").forEach((node) => node.remove());
+    form.querySelectorAll("[aria-invalid='true'][data-client-invalid='1']").forEach((input) => {
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("data-client-invalid");
+    });
+  };
+
+  const attachInlineError = (input, message) => {
+    const item = input.closest(".form-item, .lf__row, .lf__consent-wrap") || input.parentElement;
+    if (!(item instanceof HTMLElement)) {
+      return;
+    }
+    const id = input.id ? `${input.id}--err` : `lf-err-${Math.random().toString(36).slice(2, 10)}`;
+    let error = item.querySelector(`#${CSS.escape(id)}`);
+    if (!(error instanceof HTMLElement)) {
+      error = document.createElement("div");
+      error.id = id;
+      error.className = "form-item--error-message lf__err";
+      error.setAttribute("data-client-error", "1");
+      item.appendChild(error);
+    }
+    error.textContent = message;
+    input.setAttribute("aria-describedby", id);
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("data-client-invalid", "1");
+  };
+
+  const shouldSkipValidationForSubmitter = (submitter) => {
+    if (submitter instanceof HTMLElement) {
+      const id = submitter.id || "";
+      if (id.endsWith("-upload-button") || id.endsWith("-remove-button")) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  const validateBeforeSubmit = (form, submitter = null) => {
+    if (shouldSkipValidationForSubmitter(submitter)) {
+      return true;
+    }
+
+    clearClientErrors(form);
+    const lang = formLanguage(form);
+    const requiredMessage = localizedRequiredMessage(lang);
+    let firstInvalid = null;
+
+    const requiredFields = Array.from(form.querySelectorAll("input, textarea, select"))
+      .filter((input) => input instanceof HTMLElement)
+      .filter((input) => !input.hasAttribute("disabled"))
+      .filter((input) => (input.getAttribute("type") || "").toLowerCase() !== "hidden")
+      .filter((input) => input.hasAttribute("required"));
+
+    requiredFields.forEach((input) => {
+      let valid = true;
+      const type = (input.getAttribute("type") || "").toLowerCase();
+      if (type === "checkbox") {
+        valid = input.checked;
+      }
+      else if (type === "radio") {
+        const name = input.getAttribute("name") || "";
+        const radioGroup = name ? form.querySelectorAll(`input[type="radio"][name="${CSS.escape(name)}"]`) : [input];
+        valid = Array.from(radioGroup).some((radio) => radio.checked);
+      }
+      else if (input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement || input instanceof HTMLSelectElement) {
+        valid = input.value.trim() !== "";
+      }
+      if (!valid) {
+        attachInlineError(input, requiredMessage);
+        if (!firstInvalid) {
+          firstInvalid = input;
+        }
+      }
+    });
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return false;
+    }
+
+    form.style.setProperty("--lf-submit-height", `${form.offsetHeight}px`);
+    return true;
+  };
+
+  const wireInlineErrors = (form) => {
+    const hasInlineErrors = form.querySelector(".form-item--error-message") !== null;
+    form.querySelectorAll(".messages.messages--error").forEach((message) => {
+      if (!(message instanceof HTMLElement)) {
+        return;
+      }
+      const text = message.textContent || "";
+      if (/There was a problem with your form submission/i.test(text)) {
+        const localized = formLanguage(form) === "ru"
+          ? "Пожалуйста, подождите несколько секунд и повторите отправку."
+          : "Vă rugăm să așteptați câteva secunde și să încercați din nou.";
+        const target = message.querySelector("[role='alert']") || message;
+        target.textContent = localized;
+      }
+      message.hidden = hasInlineErrors;
+    });
+    form.querySelectorAll(".form-item").forEach((item, index) => {
+      const error = item.querySelector(".form-item--error-message");
+      const input = item.querySelector("input, textarea, select");
+      if (!(error instanceof HTMLElement) || !(input instanceof HTMLElement)) {
+        return;
+      }
+      error.classList.add("lf__err");
+      const id = error.id || `lf-err-${index + 1}`;
+      error.id = id;
+      input.setAttribute("aria-describedby", id);
+      if (item.classList.contains("js-form-item--error")) {
+        input.setAttribute("aria-invalid", "true");
+      }
+    });
+    form.querySelectorAll(".webform-confirmation__back").forEach((node) => node.remove());
+  };
+
+  const elementsInContext = (context, selector) => {
+    const scope = context instanceof Element || context instanceof Document ? context : document;
+    const items = Array.from(scope.querySelectorAll(selector));
+    if (scope instanceof Element && scope.matches(selector)) {
+      items.unshift(scope);
+    }
+    return items;
+  };
 
   const initGallery = (root) => {
     const track = root.querySelector(".p-gallery__track");
@@ -113,6 +294,21 @@
     if (tabs.length === 0) {
       return;
     }
+    const reduced = prefersReducedMotion();
+
+    const animatePanelIn = (panel) => {
+      if (!(panel instanceof HTMLElement) || reduced) {
+        return;
+      }
+      panel.classList.remove("tabs__panel--enter");
+      // Force reflow so repeated tab switches replay the keyframe.
+      // eslint-disable-next-line no-unused-expressions
+      panel.offsetWidth;
+      panel.classList.add("tabs__panel--enter");
+      panel.addEventListener("animationend", () => {
+        panel.classList.remove("tabs__panel--enter");
+      }, { once: true });
+    };
 
     const select = (tab, focus = false) => {
       tabs.forEach((item) => {
@@ -122,6 +318,9 @@
         const panel = document.getElementById(item.getAttribute("aria-controls") || "");
         if (panel) {
           panel.hidden = !active;
+          if (active) {
+            animatePanelIn(panel);
+          }
         }
       });
       if (focus) {
@@ -416,6 +615,41 @@
       once("indart-product-video", ".p-video", context).forEach((root) => initLiteVideo(root));
       once("indart-product-dialogs", ".node--type-product", context).forEach((root) => initDialogs(root));
       once("indart-product-projects", ".p-projects", context).forEach((root) => initProjectsSlider(root));
+      once("indart-product-order-form", elementsInContext(context, "#orderDlg form.webform-submission-form")).forEach((form) => {
+        form.addEventListener("submit", (event) => {
+          const submitter = event.submitter instanceof HTMLElement ? event.submitter : null;
+          if (!validateBeforeSubmit(form, submitter)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+        form.querySelectorAll(".webform-button--submit").forEach((button) => {
+          button.addEventListener("click", (event) => {
+            if (!validateBeforeSubmit(form, button)) {
+              event.preventDefault();
+              event.stopPropagation();
+              event.stopImmediatePropagation();
+            }
+          }, true);
+        });
+        wireInlineErrors(form);
+      });
+      once("indart-product-order-success", elementsInContext(context, "#orderDlg .webform-confirmation__message, #orderDlg .messages--status")).forEach((message) => {
+        if (!(message instanceof HTMLElement)) {
+          return;
+        }
+        const dialog = message.closest("#orderDlg");
+        const text = message.textContent || "";
+        message.setAttribute("role", "status");
+        message.setAttribute("tabindex", "-1");
+        message.focus();
+        if (dialog instanceof HTMLDialogElement && dialog.open) {
+          window.setTimeout(() => {
+            dialog.close();
+            showToast(text);
+          }, 30);
+        }
+      });
     },
   };
 })(Drupal, once);

@@ -1093,3 +1093,422 @@ function _indart_site_load_media_video_by_name(string $name, \Drupal\Core\Entity
   }
   return reset($entities) ?: NULL;
 }
+
+/**
+ * Populate Office Hours values on store_location paragraphs (RO/RU).
+ */
+function indart_site_update_9011(): string {
+  $paragraphStorage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $ids = \Drupal::entityQuery('paragraph')
+    ->condition('type', 'store_location')
+    ->accessCheck(FALSE)
+    ->execute();
+
+  if ($ids === []) {
+    return 'No store_location paragraphs found for Office Hours migration.';
+  }
+
+  $updated = 0;
+  foreach ($paragraphStorage->loadMultiple($ids) as $paragraph) {
+    if (!$paragraph->hasField('field_store_key') || !$paragraph->hasField('field_hours')) {
+      continue;
+    }
+    $storeKey = trim((string) ($paragraph->get('field_store_key')->value ?? ''));
+    if ($storeKey === '') {
+      continue;
+    }
+
+    $changed = FALSE;
+    foreach (['ro', 'ru'] as $langcode) {
+      $rows = _indart_site_store_hours_seed_rows($storeKey, $langcode);
+      if ($rows === []) {
+        continue;
+      }
+      $target = $paragraph->hasTranslation($langcode) ? $paragraph->getTranslation($langcode) : $paragraph->addTranslation($langcode);
+      $target->set('field_hours', $rows);
+      $changed = TRUE;
+    }
+
+    if ($changed) {
+      $paragraph->save();
+      $updated++;
+    }
+  }
+
+  return sprintf('Office Hours migrated for %d store_location paragraphs.', $updated);
+}
+
+/**
+ * Build Office Hours field rows for one store key/language.
+ *
+ * @return array<int, array<string, int|null|string>>
+ *   Office Hours field values.
+ */
+function _indart_site_store_hours_seed_rows(string $storeKey, string $langcode): array {
+  $hoursByStore = [
+    'hq' => [
+      0 => NULL,
+      1 => ['09:00', '18:00'],
+      2 => ['09:00', '18:00'],
+      3 => ['09:00', '18:00'],
+      4 => ['09:00', '18:00'],
+      5 => ['09:00', '18:00'],
+      6 => ['09:00', '15:00'],
+    ],
+    'creator' => [
+      0 => ['09:00', '17:00'],
+      1 => ['09:00', '19:00'],
+      2 => ['09:00', '19:00'],
+      3 => ['09:00', '19:00'],
+      4 => ['09:00', '19:00'],
+      5 => ['09:00', '19:00'],
+      6 => ['09:00', '19:00'],
+    ],
+  ];
+
+  if (!isset($hoursByStore[$storeKey])) {
+    return [];
+  }
+
+  $closedComment = $langcode === 'ru' ? 'Выходной' : 'Închis';
+  $rows = [];
+  foreach ($hoursByStore[$storeKey] as $day => $slot) {
+    if ($slot === NULL) {
+      $rows[] = [
+        'day' => (int) $day,
+        'starthours' => NULL,
+        'endhours' => NULL,
+        'comment' => $closedComment,
+      ];
+      continue;
+    }
+    [$start, $end] = $slot;
+    $rows[] = [
+      'day' => (int) $day,
+      'starthours' => _indart_site_office_hours_time_to_int($start),
+      'endhours' => _indart_site_office_hours_time_to_int($end),
+      'comment' => '',
+    ];
+  }
+
+  return $rows;
+}
+
+/**
+ * Convert HH:MM clock string to Office Hours integer storage format.
+ */
+function _indart_site_office_hours_time_to_int(string $value): int {
+  [$hours, $minutes] = array_pad(explode(':', trim($value), 2), 2, '00');
+  return ((int) $hours * 100) + (int) $minutes;
+}
+
+/**
+ * Import legacy URL redirects from versioned CSV into Redirect entities.
+ */
+function indart_site_update_9012(): string {
+  return _indart_site_import_legacy_redirects_from_csv();
+}
+
+/**
+ * Re-sync legacy URL redirects from CSV after mapping changes.
+ */
+function indart_site_update_9013(): string {
+  return _indart_site_import_legacy_redirects_from_csv();
+}
+
+/**
+ * Re-sync legacy URL redirects after destination corrections.
+ */
+function indart_site_update_9014(): string {
+  return _indart_site_import_legacy_redirects_from_csv();
+}
+
+/**
+ * Re-sync legacy URL redirects after RU source normalization fixes.
+ */
+function indart_site_update_9015(): string {
+  return _indart_site_import_legacy_redirects_from_csv();
+}
+
+/**
+ * Re-sync legacy URL redirects after language-source normalization.
+ */
+function indart_site_update_9016(): string {
+  return _indart_site_import_legacy_redirects_from_csv();
+}
+
+/**
+ * Re-sync legacy URL redirects after language scoping for ambiguous paths.
+ */
+function indart_site_update_9017(): string {
+  return _indart_site_import_legacy_redirects_from_csv();
+}
+
+/**
+ * Re-sync redirects and drop stale language-neutral duplicates.
+ */
+function indart_site_update_9018(): string {
+  return _indart_site_import_legacy_redirects_from_csv();
+}
+
+/**
+ * Apply explicit SEO descriptions for key landing/contact pages (RO/RU).
+ */
+function indart_site_update_9019(): string {
+  $pathAliasManager = \Drupal::service('path_alias.manager');
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+
+  $targets = [
+    [
+      'alias' => '/mobila-la-comanda',
+      'langcode' => 'ro',
+      'description' => 'Mobilă la comandă în Chișinău: bucătării, dulapuri și proiecte personalizate realizate de INDART.',
+    ],
+    [
+      'alias' => '/mebel-na-zakaz',
+      'langcode' => 'ru',
+      'description' => 'Мебель на заказ в Кишинёве: кухни, шкафы и индивидуальные проекты от INDART.',
+    ],
+    [
+      'alias' => '/contacte',
+      'langcode' => 'ro',
+      'description' => 'Contacte INDART: showroom-uri, program de lucru, telefoane și consultanță pentru proiectul tău.',
+    ],
+    [
+      'alias' => '/kontakty',
+      'langcode' => 'ru',
+      'description' => 'Контакты INDART: шоурумы, график работы, телефоны и консультация по вашему проекту.',
+    ],
+  ];
+
+  $updated = 0;
+  foreach ($targets as $target) {
+    $alias = (string) $target['alias'];
+    $langcode = (string) $target['langcode'];
+    $description = trim((string) $target['description']);
+    if ($alias === '' || $langcode === '' || $description === '') {
+      continue;
+    }
+
+    $path = (string) $pathAliasManager->getPathByAlias($alias, $langcode);
+    if (!preg_match('#^/node/(\d+)$#', $path, $matches)) {
+      continue;
+    }
+
+    $node = $storage->load((int) ($matches[1] ?? 0));
+    if (!$node || !$node->hasField('field_metatag')) {
+      continue;
+    }
+
+    $translation = $node->hasTranslation($langcode) ? $node->getTranslation($langcode) : $node;
+    $metatag = $translation->get('field_metatag')->value;
+    $metatag = is_array($metatag) ? $metatag : [];
+
+    $changed = FALSE;
+    foreach (['description', 'og_description', 'twitter_cards_description'] as $key) {
+      if (($metatag[$key] ?? '') !== $description) {
+        $metatag[$key] = $description;
+        $changed = TRUE;
+      }
+    }
+
+    if ($changed) {
+      $translation->set('field_metatag', $metatag);
+      $translation->save();
+      $updated++;
+    }
+  }
+
+  return sprintf('Updated explicit metatag descriptions for %d page translations.', $updated);
+}
+
+/**
+ * Persist explicit page metatag descriptions using metatag field JSON storage.
+ */
+function indart_site_update_9020(): string {
+  $pathAliasManager = \Drupal::service('path_alias.manager');
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+
+  $targets = [
+    [
+      'alias' => '/mobila-la-comanda',
+      'langcode' => 'ro',
+      'description' => 'Mobilă la comandă în Chișinău: bucătării, dulapuri și proiecte personalizate realizate de INDART.',
+    ],
+    [
+      'alias' => '/mebel-na-zakaz',
+      'langcode' => 'ru',
+      'description' => 'Мебель на заказ в Кишинёве: кухни, шкафы и индивидуальные проекты от INDART.',
+    ],
+    [
+      'alias' => '/contacte',
+      'langcode' => 'ro',
+      'description' => 'Contacte INDART: showroom-uri, program de lucru, telefoane și consultanță pentru proiectul tău.',
+    ],
+    [
+      'alias' => '/kontakty',
+      'langcode' => 'ru',
+      'description' => 'Контакты INDART: шоурумы, график работы, телефоны и консультация по вашему проекту.',
+    ],
+  ];
+
+  $updated = 0;
+  foreach ($targets as $target) {
+    $alias = (string) $target['alias'];
+    $langcode = (string) $target['langcode'];
+    $description = trim((string) $target['description']);
+    if ($alias === '' || $langcode === '' || $description === '') {
+      continue;
+    }
+
+    $path = (string) $pathAliasManager->getPathByAlias($alias, $langcode);
+    if (!preg_match('#^/node/(\d+)$#', $path, $matches)) {
+      continue;
+    }
+
+    $node = $storage->load((int) ($matches[1] ?? 0));
+    if (!$node || !$node->hasField('field_metatag')) {
+      continue;
+    }
+
+    $translation = $node->hasTranslation($langcode) ? $node->getTranslation($langcode) : $node;
+    $current = [];
+    $rawValue = trim((string) ($translation->get('field_metatag')->value ?? ''));
+    if ($rawValue !== '') {
+      $decoded = json_decode($rawValue, TRUE);
+      if (is_array($decoded)) {
+        $current = $decoded;
+      }
+    }
+
+    $changed = FALSE;
+    foreach (['description', 'og_description', 'twitter_cards_description'] as $key) {
+      if (($current[$key] ?? '') !== $description) {
+        $current[$key] = $description;
+        $changed = TRUE;
+      }
+    }
+
+    if ($changed) {
+      $encoded = json_encode($current, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+      if (!is_string($encoded) || $encoded === '') {
+        continue;
+      }
+      $translation->set('field_metatag', ['value' => $encoded]);
+      $translation->save();
+      $updated++;
+    }
+  }
+
+  return sprintf('Re-saved explicit metatag descriptions for %d page translations.', $updated);
+}
+
+/**
+ * Import legacy URL redirects from versioned CSV into Redirect entities.
+ */
+function _indart_site_import_legacy_redirects_from_csv(): string {
+  $modulePath = \Drupal::service('extension.list.module')->getPath('indart_site');
+  $csvPath = $modulePath . '/data/legacy-redirects.csv';
+  if (!is_file($csvPath)) {
+    return 'Legacy redirect CSV not found; skipped.';
+  }
+
+  $handle = fopen($csvPath, 'rb');
+  if ($handle === FALSE) {
+    return 'Legacy redirect CSV could not be opened; skipped.';
+  }
+
+  $header = fgetcsv($handle);
+  if (!is_array($header)) {
+    fclose($handle);
+    return 'Legacy redirect CSV has no header; skipped.';
+  }
+  $columns = array_map(static fn(string $value): string => trim($value), $header);
+
+  $created = 0;
+  $updated = 0;
+  $importedBySource = [];
+  while (($row = fgetcsv($handle)) !== FALSE) {
+    if (!is_array($row) || $row === []) {
+      continue;
+    }
+    $record = [];
+    foreach ($columns as $index => $column) {
+      $record[$column] = isset($row[$index]) ? trim((string) $row[$index]) : '';
+    }
+    if (($record['source'] ?? '') === '' || ($record['target'] ?? '') === '') {
+      continue;
+    }
+
+    $sourcePath = ltrim((string) $record['source'], '/');
+    $targetPath = trim((string) $record['target']);
+    $language = trim((string) ($record['langcode'] ?? ''));
+    if ($language === '') {
+      $language = \Drupal\Core\Language\LanguageInterface::LANGCODE_NOT_SPECIFIED;
+    }
+    $importedBySource[$sourcePath][$language] = TRUE;
+    $statusCode = (int) ($record['status_code'] ?? 301);
+    if ($statusCode === 0) {
+      $statusCode = 301;
+    }
+
+    $query = [];
+    if (str_contains($sourcePath, '?')) {
+      [$sourcePathOnly, $queryString] = array_pad(explode('?', $sourcePath, 2), 2, '');
+      $sourcePath = $sourcePathOnly;
+      if ($queryString !== '') {
+        parse_str($queryString, $query);
+      }
+    }
+
+    $hash = \Drupal\redirect\Entity\Redirect::generateHash($sourcePath, $query, $language);
+    $ids = \Drupal::entityQuery('redirect')
+      ->condition('hash', $hash)
+      ->accessCheck(FALSE)
+      ->execute();
+
+    $redirect = NULL;
+    if ($ids !== []) {
+      $redirect = \Drupal::entityTypeManager()->getStorage('redirect')->load((int) reset($ids));
+    }
+    if (!$redirect) {
+      $redirect = \Drupal\redirect\Entity\Redirect::create();
+      $redirect->set('language', $language);
+      $created++;
+    }
+    else {
+      $updated++;
+    }
+
+    $redirect->setSource($sourcePath, $query);
+    $redirect->setRedirect($targetPath);
+    $redirect->setStatusCode($statusCode);
+    $redirect->set('enabled', 1);
+    $redirect->save();
+  }
+
+  fclose($handle);
+  $deletedLegacyUnd = 0;
+  $redirectStorage = \Drupal::entityTypeManager()->getStorage('redirect');
+  foreach ($importedBySource as $sourcePath => $languages) {
+    $hasSpecificLanguage = isset($languages['ro']) || isset($languages['ru']);
+    if (!$hasSpecificLanguage) {
+      continue;
+    }
+    $ids = \Drupal::entityQuery('redirect')
+      ->condition('redirect_source.path', $sourcePath)
+      ->condition('language', \Drupal\Core\Language\LanguageInterface::LANGCODE_NOT_SPECIFIED)
+      ->accessCheck(FALSE)
+      ->execute();
+    if ($ids === []) {
+      continue;
+    }
+    $entities = $redirectStorage->loadMultiple($ids);
+    if ($entities !== []) {
+      $redirectStorage->delete($entities);
+      $deletedLegacyUnd += count($entities);
+    }
+  }
+
+  return sprintf('Legacy redirect import complete: created %d, updated %d, removed %d stale und redirects.', $created, $updated, $deletedLegacyUnd);
+}

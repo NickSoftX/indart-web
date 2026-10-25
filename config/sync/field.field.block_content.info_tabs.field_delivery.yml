@@ -11,7 +11,7 @@ id: block_content.info_tabs.field_delivery
 field_name: field_delivery
 entity_type: block_content
 bundle: info_tabs
-label: 'Delivery tab'
+label: Livrare
 description: ''
 required: false
 translatable: true

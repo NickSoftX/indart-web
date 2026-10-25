@@ -27,10 +27,90 @@ form#views-exposed-form-projects-block-by-category input#edit-submit-projects{
   line-height:1.2;
 }
 
+.indart-toast-stack{
+  position:fixed;
+  z-index:1200;
+  right:20px;
+  bottom:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  pointer-events:none;
+}
+
+.indart-toast{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:280px;
+  max-width:min(92vw,420px);
+  padding:12px 14px;
+  border-radius:10px;
+  background:#131313;
+  color:#fff;
+  border-left:4px solid #b0cb1f;
+  box-shadow:0 12px 28px rgba(0,0,0,.26);
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .18s ease,transform .18s ease;
+  pointer-events:auto;
+}
+
+.indart-toast.is-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.indart-toast__icon{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:#b0cb1f;
+  color:#131313;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  line-height:1;
+  flex:0 0 24px;
+}
+
+.indart-toast__text{
+  flex:1 1 auto;
+  font-size:14px;
+  line-height:1.45;
+}
+
+.indart-toast__close{
+  appearance:none;
+  border:0;
+  background:transparent;
+  color:#fff;
+  font-size:20px;
+  line-height:1;
+  width:24px;
+  height:24px;
+  cursor:pointer;
+  padding:0;
+}
+
+@media (max-width:750px){
+  .indart-toast-stack{
+    right:12px;
+    left:12px;
+    bottom:12px;
+  }
+
+  .indart-toast{
+    min-width:0;
+    max-width:none;
+    width:100%;
+  }
+}
+
 @media (min-width:1601px){
   .site-header,
   .site-footer,
-  .hero,
   .promo,
   .catalog-head,
   .cat-grid,

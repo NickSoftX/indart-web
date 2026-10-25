@@ -11,7 +11,7 @@ id: block_content.info_tabs.field_payment
 field_name: field_payment
 entity_type: block_content
 bundle: info_tabs
-label: 'Payment tab'
+label: Plată
 description: ''
 required: false
 translatable: true

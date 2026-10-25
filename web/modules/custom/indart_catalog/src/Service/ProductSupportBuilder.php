@@ -55,10 +55,6 @@ final class ProductSupportBuilder {
         $poster = $this->fileUrlGenerator->generateString($thumbUri);
       }
     }
-    if ($poster === "" && $youtubeId !== "") {
-      $poster = "https://i.ytimg.com/vi/{$youtubeId}/hqdefault.jpg";
-    }
-
     return [
       "youtube_id" => $youtubeId,
       "poster_url" => $poster,
@@ -95,38 +91,13 @@ final class ProductSupportBuilder {
       return [];
     }
 
-    $elements =& $form;
-    if (isset($form["elements"]) && is_array($form["elements"])) {
-      $elements =& $form["elements"];
-    }
-    if (isset($elements["company_website"]) && is_array($elements["company_website"])) {
-      $elements["company_website"]["#title"] = "";
-      $elements["company_website"]["#title_display"] = "invisible";
-      $elements["company_website"]["#wrapper_attributes"] = array_merge(
-        $elements["company_website"]["#wrapper_attributes"] ?? [],
-        [
-          "class" => array_merge($elements["company_website"]["#wrapper_attributes"]["class"] ?? [], ["visually-hidden", "indart-hp"]),
-          "aria-hidden" => "true",
-          "hidden" => "hidden",
-        ]
-      );
-      $elements["company_website"]["#attributes"] = array_merge(
-        $elements["company_website"]["#attributes"] ?? [],
-        [
-          "autocomplete" => "off",
-          "tabindex" => "-1",
-          "aria-hidden" => "true",
-        ]
-      );
-      $elements["company_website"]["#weight"] = 999;
-    }
-
-    $form["#attributes"]["class"] = array_merge($form["#attributes"]["class"] ?? [], ["order__webform"]);
-    $form["source"] = [
-      "#type" => "hidden",
-      "#value" => $source,
-    ];
-    $form["actions"]["submit"]["#value"] = (string) $this->stringTranslation->translate("Trimite");
+    indart_site_normalize_lead_webform_form($form, "comanda", $langcode, $source);
+    $form["#attributes"] = is_array($form["#attributes"] ?? NULL) ? $form["#attributes"] : [];
+    $form["#attributes"]["class"] = array_values(array_unique(array_merge(
+      $form["#attributes"]["class"] ?? [],
+      ["order__webform"]
+    )));
+    indart_site_strip_nameless_hidden_inputs($form);
 
     return $form;
   }

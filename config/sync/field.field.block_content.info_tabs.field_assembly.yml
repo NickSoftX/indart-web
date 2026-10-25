@@ -11,7 +11,7 @@ id: block_content.info_tabs.field_assembly
 field_name: field_assembly
 entity_type: block_content
 bundle: info_tabs
-label: 'Assembly tab'
+label: Montare
 description: ''
 required: false
 translatable: true

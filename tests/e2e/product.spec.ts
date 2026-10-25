@@ -149,6 +149,22 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   await tabs.nth(0).press("ArrowRight");
   await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
 
+  const infoTabs = page.locator(".p-info [role='tab']");
+  const infoTabLabels = (await infoTabs.allTextContents()).map((label) => label.trim()).filter((label) => label !== "");
+  if (path.includes("/ru/")) {
+    expect(infoTabLabels).toEqual(["Оплата", "Доставка", "Монтаж"]);
+  } else {
+    expect(infoTabLabels).toEqual(["Plată", "Livrare", "Montare"]);
+  }
+  await infoTabs.nth(1).click();
+  await expect(infoTabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  const panelAnimationClass = await page.locator("#p-del").evaluate((panel) => panel.classList.contains("tabs__panel--enter"));
+  expect(panelAnimationClass).toBeTruthy();
+  await infoTabs.nth(1).press("ArrowRight");
+  await expect(infoTabs.nth(2)).toHaveAttribute("aria-selected", "true");
+  await infoTabs.nth(2).press("Home");
+  await expect(infoTabs.nth(0)).toHaveAttribute("aria-selected", "true");
+
   const firstVariant = page.locator(".variant").first();
   const variantId = (await firstVariant.getAttribute("data-order-variant-id")) || "";
   await firstVariant.click();
@@ -240,6 +256,10 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   }
 
   const frame = page.locator(".p-video__frame");
+  const preloadedYoutubePoster = await page.evaluate(() =>
+    performance.getEntriesByType("resource").some((entry) => /i\.ytimg\.com/i.test(entry.name))
+  );
+  expect(preloadedYoutubePoster).toBeFalsy();
   await expect(frame.locator("iframe")).toHaveCount(0);
   await page.locator(".p-video__play").click();
   await expect(frame.locator("iframe")).toHaveCount(1);
@@ -356,6 +376,23 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   });
 
   expect(errors, `Console errors on ${path}`).toEqual([]);
+}
+
+async function assertHeroFullBleedOnWideViewports(page: Page, path: string): Promise<void> {
+  for (const viewportWidth of [1920, 2560]) {
+    await page.setViewportSize({ width: viewportWidth, height: 1100 });
+    await page.goto(new URL(path, BASE_URL).toString(), { waitUntil: "domcontentloaded" });
+    await page.waitForLoadState("networkidle");
+    const heroBounds = await page.locator(".p-hero").evaluate((hero) => {
+      const rect = hero.getBoundingClientRect();
+      return {
+        left: Math.round(rect.left),
+        width: Math.round(rect.width),
+      };
+    });
+    expect(Math.abs(heroBounds.left)).toBeLessThanOrEqual(1);
+    expect(Math.abs(heroBounds.width - viewportWidth)).toBeLessThanOrEqual(2);
+  }
 }
 
 async function assertNoHorizontalOverflow(page: Page, path: string): Promise<void> {
@@ -518,5 +555,9 @@ test.describe("Product page interactions", () => {
 
   test("Hero density at mobile DPR2", async ({ browser }) => {
     await assertMobileDpr2HeroDensity(browser, PATHS.ro);
+  });
+
+  test("Product hero stays full-bleed on 1920/2560", async ({ page }) => {
+    await assertHeroFullBleedOnWideViewports(page, PATHS.ro);
   });
 });

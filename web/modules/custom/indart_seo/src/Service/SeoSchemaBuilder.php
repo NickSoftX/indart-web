@@ -205,6 +205,7 @@ final class SeoSchemaBuilder {
         ],
         "telephone" => array_values(array_unique($phones)),
         "email" => array_values(array_unique($emails)),
+        "openingHoursSpecification" => $this->buildOpeningHoursSpecification($paragraph),
       ];
       if ($orgId !== "") {
         $store["parentOrganization"] = ["@id" => $orgId];
@@ -435,24 +436,87 @@ final class SeoSchemaBuilder {
   }
 
   /**
-   * Resolve absolute OG fallback image URL from seeded hero poster.
+   * Build schema.org openingHoursSpecification from Office Hours field values.
+   *
+   * @return array<int, array<string, mixed>>
+   *   Opening hour rows.
+   */
+  private function buildOpeningHoursSpecification(ParagraphInterface $paragraph): array {
+    if (!$paragraph->hasField("field_hours") || $paragraph->get("field_hours")->isEmpty()) {
+      return [];
+    }
+
+    $dayMap = [
+      0 => "Sunday",
+      1 => "Monday",
+      2 => "Tuesday",
+      3 => "Wednesday",
+      4 => "Thursday",
+      5 => "Friday",
+      6 => "Saturday",
+    ];
+
+    $rows = [];
+    foreach ($paragraph->get("field_hours")->getValue() as $item) {
+      if (!is_array($item)) {
+        continue;
+      }
+      $day = isset($item["day"]) ? (int) $item["day"] : -1;
+      if (!isset($dayMap[$day])) {
+        continue;
+      }
+      $start = isset($item["starthours"]) && $item["starthours"] !== "" ? (int) $item["starthours"] : NULL;
+      $end = isset($item["endhours"]) && $item["endhours"] !== "" ? (int) $item["endhours"] : NULL;
+      if ($start === NULL || $end === NULL) {
+        continue;
+      }
+      $rows[] = [
+        "@type" => "OpeningHoursSpecification",
+        "dayOfWeek" => [$dayMap[$day]],
+        "opens" => $this->formatOfficeHoursTime($start),
+        "closes" => $this->formatOfficeHoursTime($end),
+      ];
+    }
+    return $rows;
+  }
+
+  /**
+   * Format Office Hours integer value (`900`) to schema time string (`09:00`).
+   */
+  private function formatOfficeHoursTime(int $value): string {
+    $hours = (int) floor($value / 100);
+    $minutes = $value % 100;
+    return sprintf("%02d:%02d", $hours, $minutes);
+  }
+
+  /**
+   * Resolve absolute OG fallback image URL from front-page hero media.
    */
   private function defaultOgImageUrl(): string {
-    $storage = $this->entityTypeManager->getStorage("media");
-    $mediaItems = $storage->loadByProperties([
-      "bundle" => "image",
-      "name" => "Seed - hero-poster-source.jpg",
-      "status" => 1,
-    ]);
-    if (!$mediaItems) {
+    $frontPath = trim((string) ($this->configFactory->get("system.site")->get("page.front") ?? ""));
+    if (!preg_match('#^/node/(\d+)$#', $frontPath, $matches)) {
+      return "";
+    }
+    $frontNode = $this->entityTypeManager->getStorage("node")->load((int) ($matches[1] ?? 0));
+    if (!$frontNode instanceof NodeInterface || !$frontNode->hasField("field_components")) {
       return "";
     }
 
-    $media = reset($mediaItems);
-    if (!$media || !$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
+    $posterMedia = NULL;
+    foreach ($frontNode->get("field_components")->referencedEntities() as $paragraph) {
+      if (!$paragraph instanceof ParagraphInterface || $paragraph->bundle() !== "hero_video") {
+        continue;
+      }
+      if ($paragraph->hasField("field_hero_image_media") && !$paragraph->get("field_hero_image_media")->isEmpty()) {
+        $posterMedia = $paragraph->get("field_hero_image_media")->entity;
+        break;
+      }
+    }
+    if (!$posterMedia || !$posterMedia->hasField("field_media_image") || $posterMedia->get("field_media_image")->isEmpty()) {
       return "";
     }
-    $file = $media->get("field_media_image")->entity;
+
+    $file = $posterMedia->get("field_media_image")->entity;
     if (!$file || !method_exists($file, "getFileUri")) {
       return "";
     }

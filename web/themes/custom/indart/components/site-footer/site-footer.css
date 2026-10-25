@@ -32,6 +32,7 @@
 .ftr-col .menu li{font-size:18px;line-height:28.8px;color:var(--c-link);min-height:28.8px;margin:0}
 .ftr-col .menu li a,.ftr-col .menu li span{display:block;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:normal}
 .ftr-col .menu li a{display:inline-block;position:relative}
+.ftr-col .menu li a.is-active{text-decoration:none}
 .ftr-col .menu li a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:#b0cb1f;transform:scaleX(0);transform-origin:left;transition:transform .2s ease-out}
 .ftr-col .menu li a:hover::after,.ftr-col .menu li a:focus-visible::after{transform:scaleX(1)}
 .ftr-copy{margin:calc(calc(2.5 * var(--vw)) + 12px) 0 0;padding-inline:calc(4.17 * var(--vw));font-size:12px;line-height:16.8px;color:var(--c-nav);white-space:normal}
@@ -52,7 +53,7 @@
 }
 
 @media (max-width:1000px) and (min-width:751px){
-  .site-footer{padding-top:44px;padding-bottom:calc(calc(2.35 * var(--vw)) + 34px)}
+  .site-footer{padding-top:44px;padding-bottom:calc(calc(2.35 * var(--vw)) + 40px)}
   .ftr-layout{grid-template-columns:calc(28.4 * var(--vw)) calc(22.29 * var(--vw)) calc(22.015 * var(--vw)) calc(18.955 * var(--vw));padding-inline:calc(4.23 * var(--vw))}
   .ftr-contacts{margin-top:18px;font-size:17px;line-height:34px}
   .ftr-contacts .addr{max-width:130px}
