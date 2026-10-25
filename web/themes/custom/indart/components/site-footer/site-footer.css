@@ -33,8 +33,7 @@
 .ftr-col .menu li a,.ftr-col .menu li span{display:block;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:normal}
 .ftr-col .menu li a{display:inline-block;position:relative}
 .ftr-col .menu li a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:#b0cb1f;transform:scaleX(0);transform-origin:left;transition:transform .2s ease-out}
-.ftr-col .menu li a[aria-current="page"]::after{transform:scaleX(1)}
-.ftr-col .menu li a:not([aria-current="page"]):hover::after,.ftr-col .menu li a:not([aria-current="page"]):focus-visible::after{transform:scaleX(1)}
+.ftr-col .menu li a:hover::after,.ftr-col .menu li a:focus-visible::after{transform:scaleX(1)}
 .ftr-copy{margin:calc(calc(2.5 * var(--vw)) + 12px) 0 0;padding-inline:calc(4.17 * var(--vw));font-size:12px;line-height:16.8px;color:var(--c-nav);white-space:normal}
 .ftr-copy .block{margin:0}
 .ftr-copy .block .field--name-body{margin:0}

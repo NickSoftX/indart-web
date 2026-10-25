@@ -64,11 +64,13 @@ final class NavigationViewModelBuilder {
       return [];
     }
 
-    $current = $this->languageManager->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+    $currentLanguage = $this->languageManager->getCurrentLanguage(LanguageInterface::TYPE_CONTENT);
+    $current = $currentLanguage?->getId() ?? $this->languageManager->getDefaultLanguage()->getId();
+
     $routeEntity = $this->currentRouteMatch->getParameter("node");
     $isFrontPage = $this->pathMatcher->isFrontPage();
-    if (!$routeEntity instanceof NodeInterface) {
-      $routeEntity = $routeMatch->getParameter("taxonomy_term");
+    if (!$routeEntity instanceof NodeInterface && !$routeEntity instanceof TermInterface) {
+      $routeEntity = $this->currentRouteMatch->getParameter("taxonomy_term");
     }
     $routeEntityHasCanonicalUrl = ($routeEntity instanceof NodeInterface || $routeEntity instanceof TermInterface)
       && !$routeEntity->isNew()
