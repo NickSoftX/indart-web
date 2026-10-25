@@ -1,0 +1,19 @@
+uuid: 3b4f43f0-64f1-4f9f-ab4c-4bc3a599be84
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_emails
+    - paragraphs.paragraphs_type.store_location
+id: paragraph.store_location.field_emails
+field_name: field_emails
+entity_type: paragraph
+bundle: store_location
+label: Emails
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

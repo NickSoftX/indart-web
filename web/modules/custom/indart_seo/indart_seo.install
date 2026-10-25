@@ -1,0 +1,81 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\Display\EntityFormDisplayInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+
+/**
+ * Attach metatag override field to page/product content types.
+ */
+function indart_seo_update_9001(): string {
+  $messages = [];
+  $createdStorage = FALSE;
+
+  $storage = FieldStorageConfig::loadByName("node", "field_metatag");
+  if (!$storage) {
+    $storage = FieldStorageConfig::create([
+      "field_name" => "field_metatag",
+      "entity_type" => "node",
+      "type" => "metatag",
+      "module" => "metatag",
+      "cardinality" => 1,
+      "translatable" => TRUE,
+      "locked" => FALSE,
+      "persist_with_no_fields" => FALSE,
+      "custom_storage" => FALSE,
+    ]);
+    $storage->save();
+    $createdStorage = TRUE;
+  }
+  $messages[] = $createdStorage ? "Created field storage node.field_metatag." : "Field storage node.field_metatag already exists.";
+
+  $bundles = ["page", "product"];
+  foreach ($bundles as $bundle) {
+    $createdField = FALSE;
+    $field = FieldConfig::loadByName("node", $bundle, "field_metatag");
+    if (!$field) {
+      $field = FieldConfig::create([
+        "field_name" => "field_metatag",
+        "entity_type" => "node",
+        "bundle" => $bundle,
+        "label" => "Metatags",
+        "required" => FALSE,
+        "translatable" => TRUE,
+        "settings" => [],
+      ]);
+      $field->save();
+      $createdField = TRUE;
+    }
+    $messages[] = $createdField ? "Attached field_metatag to node.{$bundle}." : "field_metatag already attached to node.{$bundle}.";
+
+    $formDisplay = \Drupal::entityTypeManager()->getStorage("entity_form_display")->load("node.{$bundle}.default");
+    if ($formDisplay instanceof EntityFormDisplayInterface) {
+      $formDisplay->setComponent("field_metatag", [
+        "type" => "metatag_firehose",
+        "weight" => 95,
+        "region" => "content",
+        "settings" => [],
+        "third_party_settings" => [],
+      ]);
+      $formDisplay->save();
+      $messages[] = "Enabled metatag widget for node.{$bundle}.default form display.";
+    }
+
+    $viewDisplay = \Drupal::entityTypeManager()->getStorage("entity_view_display")->load("node.{$bundle}.default");
+    if ($viewDisplay instanceof EntityViewDisplayInterface) {
+      $hidden = $viewDisplay->get("hidden");
+      if (!is_array($hidden)) {
+        $hidden = [];
+      }
+      $hidden["field_metatag"] = TRUE;
+      $viewDisplay->set("hidden", $hidden);
+      $viewDisplay->save();
+      $messages[] = "Hidden field_metatag on node.{$bundle}.default view display.";
+    }
+  }
+
+  return implode(" ", $messages);
+}

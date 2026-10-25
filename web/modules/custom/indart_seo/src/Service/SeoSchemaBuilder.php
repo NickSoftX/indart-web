@@ -1,0 +1,512 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\indart_seo\Service;
+
+use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\File\FileUrlGeneratorInterface;
+use Drupal\Core\Language\LanguageManagerInterface;
+use Drupal\Core\Url;
+use Drupal\image\Entity\ImageStyle;
+use Drupal\node\NodeInterface;
+use Drupal\paragraphs\ParagraphInterface;
+use Symfony\Component\HttpFoundation\RequestStack;
+
+/**
+ * Builds INDART JSON-LD payloads from editable content/components.
+ */
+final class SeoSchemaBuilder {
+
+  public function __construct(
+    private readonly ConfigFactoryInterface $configFactory,
+    private readonly EntityTypeManagerInterface $entityTypeManager,
+    private readonly LanguageManagerInterface $languageManager,
+    private readonly FileUrlGeneratorInterface $fileUrlGenerator,
+    private readonly RequestStack $requestStack,
+  ) {}
+
+  /**
+   * Check whether a node is the configured contact page.
+   */
+  public function isContactPage(NodeInterface $node): bool {
+    if ($node->bundle() !== "page") {
+      return FALSE;
+    }
+    $configuredNodeId = (int) ($this->configFactory->get("indart_site.settings")->get("contact_page_nid") ?? 0);
+    if ($configuredNodeId <= 0) {
+      return FALSE;
+    }
+    return (int) $node->getUntranslated()->id() === $configuredNodeId;
+  }
+
+  /**
+   * Build contact-page schema graph and cache metadata.
+   *
+   * @return array{graph: array<int, array<string, mixed>>, cache_tags: array<int, string>}
+   *   Graph payload and cache tags.
+   */
+  public function buildContactGraph(NodeInterface $node, string $langcode): array {
+    $contactNode = $node->hasTranslation($langcode) ? $node->getTranslation($langcode) : $node;
+    $organization = $this->buildOrganization($contactNode, $langcode);
+    $graph = $this->buildStores($contactNode, $langcode, (string) ($organization["@id"] ?? ""));
+
+    $cacheTags = $contactNode->getCacheTags();
+    $footerBlock = $this->loadFooterContactsBlock($langcode);
+    if ($footerBlock instanceof EntityInterface) {
+      $cacheTags = array_merge($cacheTags, $footerBlock->getCacheTags());
+    }
+    $cacheTags = array_merge($cacheTags, ["config:system.menu.indart_social", "config:block.block.indart_footer_contacts"]);
+
+    return [
+      "graph" => $graph,
+      "cache_tags" => array_values(array_unique($cacheTags)),
+    ];
+  }
+
+  /**
+   * Build token payload for organization-derived values.
+   *
+   * @return array<string, string>
+   *   Scalar token data.
+   */
+  public function organizationTokenValues(string $langcode): array {
+    $contactNode = $this->loadContactPage($langcode);
+    if (!$contactNode) {
+      return [
+        "organization_name" => "INDART",
+        "organization_legal_name" => "",
+        "organization_tax_id" => "",
+        "organization_vat_id" => "",
+        "organization_address" => "",
+        "organization_telephone" => "",
+        "organization_email" => "",
+        "organization_same_as" => "",
+        "default_og_image" => "",
+      ];
+    }
+
+    $organization = $this->buildOrganization($contactNode, $langcode);
+    $sameAs = isset($organization["sameAs"]) && is_array($organization["sameAs"]) ? $organization["sameAs"] : [];
+    $telephone = isset($organization["telephone"]) && is_array($organization["telephone"])
+      ? (string) reset($organization["telephone"])
+      : (string) ($organization["telephone"] ?? "");
+
+    return [
+      "organization_name" => (string) ($organization["name"] ?? "INDART"),
+      "organization_legal_name" => (string) ($organization["legalName"] ?? ""),
+      "organization_tax_id" => (string) ($organization["taxID"] ?? ""),
+      "organization_vat_id" => (string) ($organization["vatID"] ?? ""),
+      "organization_address" => (string) (($organization["address"]["streetAddress"] ?? "")),
+      "organization_telephone" => $telephone,
+      "organization_email" => (string) ($organization["email"] ?? ""),
+      "organization_same_as" => implode(",", array_map(static fn(string $item): string => trim($item), $sameAs)),
+      "default_og_image" => $this->defaultOgImageUrl(),
+    ];
+  }
+
+  /**
+   * Build organization schema object from contact components/footer/menu.
+   *
+   * @return array<string, mixed>
+   *   Organization schema.
+   */
+  private function buildOrganization(NodeInterface $contactNode, string $langcode): array {
+    $legal = $this->extractLegalData($contactNode, $langcode);
+    $footer = $this->extractFooterContacts($langcode);
+    $sameAs = $this->extractSocialUrls($langcode);
+
+    $defaultLanguage = $this->languageManager->getDefaultLanguage();
+    $contactDefault = $contactNode->hasTranslation($defaultLanguage->getId()) ? $contactNode->getTranslation($defaultLanguage->getId()) : $contactNode;
+    $contactUrl = $contactDefault->toUrl("canonical", ["absolute" => TRUE])->toString();
+    $frontUrl = Url::fromRoute("<front>", [], ["absolute" => TRUE, "language" => $defaultLanguage])->toString();
+    $orgId = rtrim($frontUrl, "/") . "/#organization";
+    $host = \Drupal::requestStack()->getCurrentRequest()?->getSchemeAndHttpHost() ?? rtrim($frontUrl, "/");
+    $logo = rtrim($host . base_path(), "/") . "/" . ltrim(\Drupal::service("extension.list.theme")->getPath("indart") . "/images/logo-indart.svg", "/");
+
+    $organization = [
+      "@context" => "https://schema.org",
+      "@type" => "Organization",
+      "@id" => $orgId,
+      "name" => "INDART",
+      "url" => $frontUrl,
+      "logo" => $logo,
+      "legalName" => $legal["legal_name"],
+      "taxID" => $legal["tax_id"],
+      "vatID" => $legal["vat_id"],
+      "address" => [
+        "@type" => "PostalAddress",
+        "streetAddress" => $legal["address"],
+        "addressLocality" => "Chișinău",
+        "addressCountry" => "MD",
+      ],
+      "telephone" => $footer["telephones"],
+      "email" => $footer["email"],
+    ];
+    if ($sameAs !== []) {
+      $organization["sameAs"] = $sameAs;
+    }
+
+    return $this->removeEmptyValues($organization);
+  }
+
+  /**
+   * Build FurnitureStore entries from store_location paragraphs.
+   *
+   * @return array<int, array<string, mixed>>
+   *   Store schema entries.
+   */
+  private function buildStores(NodeInterface $contactNode, string $langcode, string $orgId): array {
+    $stores = [];
+    $contactUrl = $contactNode->toUrl("canonical", ["absolute" => TRUE])->toString();
+    foreach ($this->paragraphsByBundle($contactNode, "store_location", $langcode) as $paragraph) {
+      $name = trim((string) ($paragraph->get("field_title")->value ?? ""));
+      $address = trim((string) ($paragraph->get("field_address")->value ?? ""));
+      $map = "";
+      if ($paragraph->hasField("field_geo") && !$paragraph->get("field_geo")->isEmpty()) {
+        $map = trim((string) ($paragraph->get("field_geo")->first()?->uri ?? ""));
+      }
+      $phones = [];
+      if ($paragraph->hasField("field_links")) {
+        foreach ($paragraph->get("field_links")->getValue() as $link) {
+          $uri = trim((string) ($link["uri"] ?? ""));
+          if (!str_starts_with($uri, "tel:")) {
+            continue;
+          }
+          $phone = $this->normalizePhoneE164(substr($uri, 4));
+          if ($phone !== "") {
+            $phones[] = $phone;
+          }
+        }
+      }
+      $emails = [];
+      if ($paragraph->hasField("field_emails")) {
+        foreach ($paragraph->get("field_emails")->getValue() as $item) {
+          $value = trim((string) ($item["value"] ?? ""));
+          if ($value !== "") {
+            $emails[] = $value;
+          }
+        }
+      }
+
+      $store = [
+        "@context" => "https://schema.org",
+        "@type" => ["FurnitureStore", "LocalBusiness"],
+        "name" => $name,
+        "url" => $contactUrl,
+        "hasMap" => $map,
+        "address" => [
+          "@type" => "PostalAddress",
+          "streetAddress" => $address,
+          "addressLocality" => "Chișinău",
+          "addressCountry" => "MD",
+        ],
+        "telephone" => array_values(array_unique($phones)),
+        "email" => array_values(array_unique($emails)),
+      ];
+      if ($orgId !== "") {
+        $store["parentOrganization"] = ["@id" => $orgId];
+      }
+      $stores[] = $this->removeEmptyValues($store);
+    }
+
+    return $stores;
+  }
+
+  /**
+   * Load translated contact-page node from site settings.
+   */
+  private function loadContactPage(string $langcode): ?NodeInterface {
+    $contactNodeId = (int) ($this->configFactory->get("indart_site.settings")->get("contact_page_nid") ?? 0);
+    if ($contactNodeId <= 0) {
+      return NULL;
+    }
+
+    $node = $this->entityTypeManager->getStorage("node")->load($contactNodeId);
+    if (!$node instanceof NodeInterface) {
+      return NULL;
+    }
+    if ($node->hasTranslation($langcode)) {
+      $node = $node->getTranslation($langcode);
+    }
+    return $node;
+  }
+
+  /**
+   * Extract legal fields from legal_data paragraph rows.
+   *
+   * @return array{legal_name: string, tax_id: string, vat_id: string, address: string}
+   *   Parsed legal details.
+   */
+  private function extractLegalData(NodeInterface $contactNode, string $langcode): array {
+    $payload = [
+      "legal_name" => "",
+      "tax_id" => "",
+      "vat_id" => "",
+      "address" => "",
+    ];
+
+    $paragraphs = $this->paragraphsByBundle($contactNode, "legal_data", $langcode);
+    $paragraph = $paragraphs !== [] ? $paragraphs[0] : NULL;
+    if (!$paragraph || !$paragraph->hasField("field_items")) {
+      return $payload;
+    }
+
+    foreach ($paragraph->get("field_items")->referencedEntities() as $row) {
+      $row = $row->hasTranslation($langcode) ? $row->getTranslation($langcode) : $row;
+      $label = mb_strtolower(trim((string) ($row->get("field_label")->value ?? "")));
+      $value = trim((string) ($row->get("field_value")->value ?? ""));
+      if ($label === "" || $value === "") {
+        continue;
+      }
+
+      if ($payload["legal_name"] === "" && (str_contains($label, "compania") || str_contains($label, "компан"))) {
+        $payload["legal_name"] = $value;
+      }
+      if ($payload["tax_id"] === "" && (str_contains($label, "fiscal") || str_contains($label, "фиск"))) {
+        $payload["tax_id"] = $value;
+      }
+      if ($payload["vat_id"] === "" && (str_contains($label, "tva") || str_contains($label, "ндс"))) {
+        $payload["vat_id"] = $value;
+      }
+      if ($payload["address"] === "" && (str_contains($label, "adresa") || str_contains($label, "адрес"))) {
+        $payload["address"] = $value;
+      }
+    }
+
+    return $payload;
+  }
+
+  /**
+   * Extract primary contact channels from footer contacts block body.
+   *
+   * @return array{telephones: array<int, string>, email: string}
+   *   Footer-derived contacts.
+   */
+  private function extractFooterContacts(string $langcode): array {
+    $phones = [];
+    $email = "";
+    $block = $this->loadFooterContactsBlock($langcode);
+    if (!$block) {
+      return ["telephones" => [], "email" => ""];
+    }
+
+    $body = trim((string) ($block->get("body")->value ?? ""));
+    if ($body === "") {
+      return ["telephones" => [], "email" => ""];
+    }
+
+    if (preg_match_all('/href="tel:([^"]+)"/i', $body, $matches)) {
+      foreach (($matches[1] ?? []) as $phone) {
+        $normalized = $this->normalizePhoneE164((string) $phone);
+        if ($normalized !== "") {
+          $phones[] = $normalized;
+        }
+      }
+    }
+    if (preg_match('/href="mailto:([^"]+)"/i', $body, $match)) {
+      $email = trim((string) ($match[1] ?? ""));
+    }
+
+    return [
+      "telephones" => array_values(array_unique($phones)),
+      "email" => $email,
+    ];
+  }
+
+  /**
+   * Load the translated footer contacts block content entity.
+   */
+  private function loadFooterContactsBlock(string $langcode): ?EntityInterface {
+    $pluginId = (string) ($this->configFactory->get("block.block.indart_footer_contacts")->get("plugin") ?? "");
+    if (!str_starts_with($pluginId, "block_content:")) {
+      return NULL;
+    }
+    $uuid = substr($pluginId, strlen("block_content:"));
+    if ($uuid === "") {
+      return NULL;
+    }
+
+    $blocks = $this->entityTypeManager->getStorage("block_content")->loadByProperties(["uuid" => $uuid]);
+    if (!$blocks) {
+      return NULL;
+    }
+    $block = reset($blocks);
+    if (!$block) {
+      return NULL;
+    }
+    if ($block->hasTranslation($langcode)) {
+      $block = $block->getTranslation($langcode);
+    }
+    return $block;
+  }
+
+  /**
+   * Extract social URLs from `indart_social` menu links.
+   *
+   * @return array<int, string>
+   *   Social URLs.
+   */
+  private function extractSocialUrls(string $langcode): array {
+    $ids = \Drupal::entityQuery("menu_link_content")
+      ->condition("menu_name", "indart_social")
+      ->condition("enabled", 1)
+      ->accessCheck(FALSE)
+      ->execute();
+    if ($ids === []) {
+      return [];
+    }
+
+    $urls = [];
+    $links = $this->entityTypeManager->getStorage("menu_link_content")->loadMultiple($ids);
+    foreach ($links as $link) {
+      $item = $link->hasTranslation($langcode) ? $link->getTranslation($langcode) : $link;
+      if (!$item->hasField("link") || $item->get("link")->isEmpty()) {
+        continue;
+      }
+      $uri = trim((string) ($item->get("link")->first()?->uri ?? ""));
+      if ($uri === "") {
+        continue;
+      }
+      $url = "";
+      try {
+        $url = Url::fromUri($uri)->toString();
+      }
+      catch (\Throwable) {
+        $url = "";
+      }
+      if (!preg_match('#^https?://#i', $url)) {
+        continue;
+      }
+      if (preg_match('#^https?://(?:www\.)?(instagram|facebook|youtube|tiktok)\.com/?$#i', $url) === 1) {
+        continue;
+      }
+      $urls[] = $url;
+    }
+
+    return array_values(array_unique($urls));
+  }
+
+  /**
+   * Collect translated paragraph entities for one bundle.
+   *
+   * @return array<int, ParagraphInterface>
+   *   Paragraph list.
+   */
+  private function paragraphsByBundle(NodeInterface $node, string $bundle, string $langcode): array {
+    if (!$node->hasField("field_components")) {
+      return [];
+    }
+
+    $items = [];
+    foreach ($node->get("field_components")->referencedEntities() as $paragraph) {
+      if (!$paragraph instanceof ParagraphInterface || $paragraph->bundle() !== $bundle) {
+        continue;
+      }
+      if ($paragraph->hasTranslation($langcode)) {
+        $paragraph = $paragraph->getTranslation($langcode);
+      }
+      $items[] = $paragraph;
+    }
+    return $items;
+  }
+
+  /**
+   * Normalize phone strings to E.164.
+   */
+  private function normalizePhoneE164(string $value): string {
+    $value = trim(str_replace("tel:", "", $value));
+    $digits = preg_replace('/[^0-9+]/', '', $value) ?? '';
+    if ($digits === '') {
+      return '';
+    }
+    if (str_starts_with($digits, '+')) {
+      return $digits;
+    }
+    if (str_starts_with($digits, '373')) {
+      return '+' . $digits;
+    }
+    if (str_starts_with($digits, '0')) {
+      return '+373' . substr($digits, 1);
+    }
+    return '+' . $digits;
+  }
+
+  /**
+   * Resolve absolute OG fallback image URL from seeded hero poster.
+   */
+  private function defaultOgImageUrl(): string {
+    $storage = $this->entityTypeManager->getStorage("media");
+    $mediaItems = $storage->loadByProperties([
+      "bundle" => "image",
+      "name" => "Seed - hero-poster-source.jpg",
+      "status" => 1,
+    ]);
+    if (!$mediaItems) {
+      return "";
+    }
+
+    $media = reset($mediaItems);
+    if (!$media || !$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
+      return "";
+    }
+    $file = $media->get("field_media_image")->entity;
+    if (!$file || !method_exists($file, "getFileUri")) {
+      return "";
+    }
+
+    $uri = (string) $file->getFileUri();
+    if ($uri === "") {
+      return "";
+    }
+    $style = ImageStyle::load("indart_hero_og_1200x630");
+    $url = $style ? (string) $style->buildUrl($uri) : $this->fileUrlGenerator->generateString($uri);
+    return $this->absoluteUrl($url);
+  }
+
+  /**
+   * Normalize possibly-relative URLs to absolute URLs.
+   */
+  private function absoluteUrl(string $url): string {
+    $url = trim($url);
+    if ($url === "") {
+      return "";
+    }
+    if (preg_match('#^https?://#i', $url) === 1) {
+      return $url;
+    }
+    $request = $this->requestStack->getCurrentRequest();
+    if (!$request) {
+      return $url;
+    }
+    return $request->getSchemeAndHttpHost() . $url;
+  }
+
+  /**
+   * Remove empty scalar/list values recursively.
+   *
+   * @param array<string, mixed> $value
+   *   Input payload.
+   *
+   * @return array<string, mixed>
+   *   Clean payload.
+   */
+  private function removeEmptyValues(array $value): array {
+    foreach ($value as $key => $item) {
+      if (is_array($item)) {
+        $value[$key] = $this->removeEmptyValues($item);
+        if ($value[$key] === []) {
+          unset($value[$key]);
+        }
+        continue;
+      }
+      if (is_string($item) && trim($item) === "") {
+        unset($value[$key]);
+      }
+    }
+    return $value;
+  }
+
+}

@@ -1,14 +1,20 @@
 {{ attach_library('indart/contact-page') }}
 <section class="ct-legal" data-legal-data aria-labelledby="ctLegalTitle">
   <div class="wrap">
-    {% if indart_contact_legal_title %}
-      <h2 class="ct-legal__title" id="ctLegalTitle">{{ indart_contact_legal_title }}</h2>
+    {% if indart_legal_title %}
+      <h2 class="ct-legal__title" id="ctLegalTitle">{{ indart_legal_title }}</h2>
     {% endif %}
-    {% if indart_contact_legal_rows %}
+    {% if indart_legal_rows %}
       <dl>
-        {% for row in indart_contact_legal_rows %}
+        {% for row in indart_legal_rows %}
           <dt>{{ row.label }}</dt>
-          <dd>{{ row.value|raw }}</dd>
+          <dd>
+            {% if row.url %}
+              <a href="{{ row.url }}">{{ row.value }}</a>
+            {% else %}
+              {{ row.value }}
+            {% endif %}
+          </dd>
         {% endfor %}
       </dl>
     {% endif %}

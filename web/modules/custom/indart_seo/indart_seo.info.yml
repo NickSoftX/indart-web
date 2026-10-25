@@ -1,0 +1,12 @@
+name: INDART SEO
+type: module
+description: SEO schema and token helpers for INDART.
+package: INDART
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:node
+  - drupal:metatag
+  - drupal:schema_metatag
+  - drupal:schema_organization
+  - drupal:schema_web_page
+  - drupal:schema_web_site

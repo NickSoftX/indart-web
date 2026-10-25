@@ -1,0 +1,25 @@
+uuid: 6f487714-a7ab-4ee3-9700-c48d8abf2bf9
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.indart_social
+  module:
+    - system
+  theme:
+    - indart
+id: indart_footer_social
+theme: indart
+region: footer
+weight: 5
+provider: null
+plugin: 'system_menu_block:indart_social'
+settings:
+  id: 'system_menu_block:indart_social'
+  label: Social
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 1
+  expand_all_items: false
+visibility: {  }

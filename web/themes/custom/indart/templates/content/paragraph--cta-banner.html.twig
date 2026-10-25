@@ -8,7 +8,7 @@
       {% set is_dialog = indart_cf_cta_banner_action == 'dialog' %}
       <a
         class="btn btn--dark"
-        href="{{ is_dialog ? indart_cf_contact_url|default('/contacte') : indart_cf_cta_banner_url }}"
+        href="{{ is_dialog ? indart_cf_contact_url|default(path('<front>')) : indart_cf_cta_banner_url }}"
         {{ is_dialog ? 'data-cf-consult-trigger data-cf-consult-context="cta-banner"' : '' }}
       >{{ indart_cf_cta_banner_label }}</a>
     {% endif %}

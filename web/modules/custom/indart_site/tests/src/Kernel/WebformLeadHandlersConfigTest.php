@@ -87,7 +87,7 @@ final class WebformLeadHandlersConfigTest extends KernelTestBase {
     $webform->save();
 
     $this->config('indart_site.settings')
-      ->set('emails', ['first@example.test', 'second@example.test'])
+      ->set('manager_emails', ['first@example.test', 'second@example.test'])
       ->save();
 
     $storedToMail = \Drupal::config('webform.webform.lead_config_test')->get('handlers.manager_notification.settings.to_mail');
@@ -98,7 +98,7 @@ final class WebformLeadHandlersConfigTest extends KernelTestBase {
     $this->assertSame('first@example.test,second@example.test', $resolved);
 
     $this->config('indart_site.settings')
-      ->set('emails', ['new@example.test'])
+      ->set('manager_emails', ['new@example.test'])
       ->save();
     $resolvedUpdated = $token->replace('[indart:manager_emails]', [], ['clear' => TRUE]);
     $this->assertSame('new@example.test', $resolvedUpdated);

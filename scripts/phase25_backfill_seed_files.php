@@ -1,0 +1,205 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\Core\File\FileSystemInterface;
+use Drupal\file\FileInterface;
+
+final class Phase25BackfillSeedFiles {
+
+  /**
+   * @var array<string, string>
+   */
+  private array $mediaUrlById = [];
+
+  public function run(): void {
+    $this->loadMediaIndex();
+
+    $fileStorage = \Drupal::entityTypeManager()->getStorage('file');
+    $ids = \Drupal::entityQuery('file')
+      ->condition('uri', 'public://seed/%', 'LIKE')
+      ->accessCheck(FALSE)
+      ->execute();
+    if ($ids === []) {
+      print "No seed files found.\n";
+      return;
+    }
+
+    $files = $fileStorage->loadMultiple($ids);
+    $missing = 0;
+    $downloaded = 0;
+    $failed = [];
+    $skipped = [];
+
+    foreach ($files as $file) {
+      if (!$file instanceof FileInterface) {
+        continue;
+      }
+      $uri = (string) $file->getFileUri();
+      $realpath = \Drupal::service('file_system')->realpath($uri);
+      if (is_string($realpath) && is_file($realpath)) {
+        continue;
+      }
+      $missing++;
+
+      $sourceUrl = $this->resolveSourceUrl($uri);
+      if ($sourceUrl === '') {
+        $skipped[] = $uri;
+        continue;
+      }
+
+      if ($this->downloadToUri($sourceUrl, $uri)) {
+        $downloaded++;
+        continue;
+      }
+
+      $failed[] = $uri . ' <- ' . $sourceUrl;
+    }
+
+    print sprintf(
+      "Backfill done: missing=%d, downloaded=%d, failed=%d, unresolved=%d\n",
+      $missing,
+      $downloaded,
+      count($failed),
+      count($skipped)
+    );
+
+    if ($failed !== []) {
+      print "Failed downloads:\n";
+      foreach ($failed as $line) {
+        print " - {$line}\n";
+      }
+    }
+    if ($skipped !== []) {
+      print "Unresolved URIs:\n";
+      foreach ($skipped as $uri) {
+        print " - {$uri}\n";
+      }
+    }
+  }
+
+  private function loadMediaIndex(): void {
+    $path = DRUPAL_ROOT . '/../capture/media.json';
+    if (!is_file($path)) {
+      return;
+    }
+
+    $json = json_decode((string) file_get_contents($path), TRUE);
+    if (!is_array($json)) {
+      return;
+    }
+
+    foreach ($json as $entry) {
+      if (!is_array($entry)) {
+        continue;
+      }
+      $mediaId = trim((string) ($entry['mediaId'] ?? ''));
+      $originalUrl = trim((string) ($entry['originalUrl'] ?? ''));
+      if ($mediaId === '' || $originalUrl === '' || !preg_match('#^https?://#i', $originalUrl)) {
+        continue;
+      }
+      foreach ($this->candidateIds($mediaId) as $candidate) {
+        if (!isset($this->mediaUrlById[$candidate])) {
+          $this->mediaUrlById[$candidate] = $originalUrl;
+        }
+      }
+    }
+  }
+
+  private function resolveSourceUrl(string $seedUri): string {
+    $basename = basename($seedUri);
+
+    $heroVideoMap = [
+      'hero-video-desktop-1920.mp4' => 'https://video.wixstatic.com/video/362318_6a134b820f214fe4a0a5958e3c33bceb/1080p/mp4/file.mp4',
+      'hero-video-desktop-1280.mp4' => 'https://video.wixstatic.com/video/362318_6a134b820f214fe4a0a5958e3c33bceb/720p/mp4/file.mp4',
+      'hero-video-mobile-720.mp4' => 'https://video.wixstatic.com/video/362318_6a134b820f214fe4a0a5958e3c33bceb/480p/mp4/file.mp4',
+    ];
+    if (isset($heroVideoMap[$basename])) {
+      return $heroVideoMap[$basename];
+    }
+
+    foreach ($this->candidateIds($basename) as $candidate) {
+      if (isset($this->mediaUrlById[$candidate])) {
+        return $this->mediaUrlById[$candidate];
+      }
+    }
+
+    foreach ($this->candidateIds($basename) as $candidate) {
+      if (preg_match('/^[a-z0-9_~.-]+\.(jpg|jpeg|png|webp|avif)$/i', $candidate)) {
+        return 'https://static.wixstatic.com/media/' . $candidate;
+      }
+    }
+
+    return '';
+  }
+
+  /**
+   * @return array<int, string>
+   */
+  private function candidateIds(string $value): array {
+    $value = trim(rawurldecode($value));
+    $value = preg_replace('/[?#].*$/', '', $value) ?? $value;
+    $candidates = [$value];
+
+    $trimmedPrefix = preg_replace('/^[a-f0-9]{8,16}-/i', '', $value) ?? $value;
+    $candidates[] = $trimmedPrefix;
+
+    $normalized = $this->normalizeMediaId($value);
+    $candidates[] = $normalized;
+    $candidates[] = $this->normalizeMediaId($trimmedPrefix);
+
+    $out = [];
+    foreach ($candidates as $candidate) {
+      $candidate = trim($candidate);
+      if ($candidate === '') {
+        continue;
+      }
+      $out[] = $candidate;
+    }
+    return array_values(array_unique($out));
+  }
+
+  private function normalizeMediaId(string $value): string {
+    $normalized = trim($value);
+    $normalized = preg_replace('/^[a-f0-9]{8,16}-/i', '', $normalized) ?? $normalized;
+    $normalized = preg_replace('/-mv2(\.(?:jpg|jpeg|png|webp|avif))$/i', '~mv2$1', $normalized) ?? $normalized;
+
+    do {
+      $previous = $normalized;
+      $normalized = preg_replace('/\.(jpg|jpeg|png|webp|avif|mp4|mov)\.\1$/i', '.$1', $normalized) ?? $normalized;
+    } while ($normalized !== $previous);
+    $normalized = preg_replace('/-mv2(\.(?:jpg|jpeg|png|webp|avif))$/i', '~mv2$1', $normalized) ?? $normalized;
+
+    return $normalized;
+  }
+
+  private function downloadToUri(string $url, string $uri): bool {
+    try {
+      $response = \Drupal::httpClient()->request('GET', $url, [
+        'timeout' => 25,
+        'connect_timeout' => 10,
+      ]);
+    }
+    catch (\Throwable) {
+      return FALSE;
+    }
+
+    if ($response->getStatusCode() < 200 || $response->getStatusCode() >= 300) {
+      return FALSE;
+    }
+    $bytes = (string) $response->getBody();
+    if ($bytes === '') {
+      return FALSE;
+    }
+
+    \Drupal::service('file_system')->prepareDirectory(
+      dirname($uri),
+      FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS
+    );
+    $saved = \Drupal::service('file_system')->saveData($bytes, $uri, FileSystemInterface::EXISTS_REPLACE);
+    return is_string($saved) && $saved !== '';
+  }
+
+}
+
+(new Phase25BackfillSeedFiles())->run();

@@ -1,0 +1,26 @@
+uuid: 2cff565e-402d-4166-ae3c-05f4c0918e05
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.legal_data
+    - paragraphs.paragraphs_type.spec_row
+  module:
+    - entity_reference_revisions
+id: paragraph.legal_data.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: legal_data
+label: Rows
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      spec_row: spec_row
+field_type: entity_reference_revisions

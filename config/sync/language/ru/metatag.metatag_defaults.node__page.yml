@@ -1,0 +1,5 @@
+label: 'Содержимое: Page'
+tags:
+  title: '[node:title] | [site:name]'
+  description: '[node:title]'
+  canonical_url: '[node:url]'

@@ -31,133 +31,38 @@ final class SiteSettingsForm extends ConfigFormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $config = $this->config("indart_site.settings");
-    $phones = $config->get("phones") ?? [];
-    $emails = $config->get("emails") ?? [];
-    $stores = $config->get("stores") ?? [];
-    $footerDisplayPhones = $config->get("footer_display.phones") ?? [];
-    $footerDisplayEmails = $config->get("footer_display.emails") ?? [];
+    $managerEmails = is_array($config->get("manager_emails")) ? $config->get("manager_emails") : [];
 
-    $phoneOptions = [];
-    foreach ($stores as $store) {
-      if (!is_array($store)) {
-        continue;
-      }
-      foreach (($store["phones"] ?? []) as $phone) {
-        if (!is_array($phone)) {
-          continue;
-        }
-        $label = trim((string) ($phone["label"] ?? ""));
-        if ($label !== "") {
-          $phoneOptions[$label] = $label;
-        }
-      }
-    }
-    foreach ($phones as $phone) {
-      $value = trim((string) $phone);
-      if ($value !== "") {
-        $phoneOptions[$value] = $value;
-      }
-    }
-
-    $emailOptions = [];
-    foreach ($stores as $store) {
-      if (!is_array($store)) {
-        continue;
-      }
-      foreach (($store["emails"] ?? []) as $email) {
-        $value = trim((string) $email);
-        if ($value !== "") {
-          $emailOptions[$value] = $value;
-        }
-      }
-    }
-    foreach ($emails as $email) {
-      $value = trim((string) $email);
-      if ($value !== "") {
-        $emailOptions[$value] = $value;
-      }
-    }
-
-    $form["contact"] = [
+    $form["site"] = [
       "#type" => "details",
-      "#title" => $this->t("Contact"),
+      "#title" => $this->t("Site behavior"),
       "#open" => TRUE,
     ];
-    $form["contact"]["phones"] = [
-      "#type" => "textarea",
-      "#title" => $this->t("Phones"),
-      "#description" => $this->t("One number per line."),
-      "#default_value" => implode("\n", $phones),
+    $form["site"]["contact_page_nid"] = [
+      "#type" => "number",
+      "#title" => $this->t("Contact page node ID"),
+      "#description" => $this->t("Node ID used for Contact links and contact-page detection."),
+      "#default_value" => (int) ($config->get("contact_page_nid") ?? 0),
+      "#min" => 0,
+      "#step" => 1,
+      "#required" => TRUE,
     ];
-    $form["contact"]["emails"] = [
-      "#type" => "textarea",
-      "#title" => $this->t("Emails"),
-      "#description" => $this->t("One email per line."),
-      "#default_value" => implode("\n", $emails),
-    ];
-    $form["contact"]["footer_display"] = [
-      "#type" => "details",
-      "#title" => $this->t("Footer visibility"),
-      "#open" => TRUE,
-      "#description" => $this->t("Choose which phone numbers and emails are displayed in footer."),
-    ];
-    $form["contact"]["footer_display"]["footer_display_phones"] = [
-      "#type" => "checkboxes",
-      "#title" => $this->t("Footer phones"),
-      "#options" => $phoneOptions,
-      "#default_value" => $footerDisplayPhones,
-    ];
-    $form["contact"]["footer_display"]["footer_display_emails"] = [
-      "#type" => "checkboxes",
-      "#title" => $this->t("Footer emails"),
-      "#options" => $emailOptions,
-      "#default_value" => $footerDisplayEmails,
-    ];
-    $form["contact"]["main_address"] = [
-      "#type" => "textfield",
-      "#title" => $this->t("Address label"),
-      "#default_value" => $config->get("main_address") ?? "",
-    ];
-    $form["contact"]["map_url"] = [
-      "#type" => "url",
-      "#title" => $this->t("Map URL"),
-      "#default_value" => $config->get("map_url") ?? "",
-    ];
-    $form["contact"]["copyright"] = [
-      "#type" => "textfield",
-      "#title" => $this->t("Copyright"),
-      "#default_value" => $config->get("copyright") ?? "",
-    ];
-    $form["contact"]["legal_data"] = [
-      "#type" => "textarea",
-      "#title" => $this->t("Legal data block"),
-      "#default_value" => $config->get("legal_data") ?? "",
+    $form["site"]["show_language_switcher"] = [
+      "#type" => "checkbox",
+      "#title" => $this->t("Show language switcher in header"),
+      "#default_value" => (bool) ($config->get("show_language_switcher") ?? FALSE),
     ];
 
-    $form["social"] = [
+    $form["notifications"] = [
       "#type" => "details",
-      "#title" => $this->t("Social links"),
+      "#title" => $this->t("Lead notifications"),
       "#open" => TRUE,
     ];
-    $form["social"]["social_facebook"] = [
-      "#type" => "url",
-      "#title" => $this->t("Facebook URL"),
-      "#default_value" => $config->get("social.facebook") ?? "",
-    ];
-    $form["social"]["social_instagram"] = [
-      "#type" => "url",
-      "#title" => $this->t("Instagram URL"),
-      "#default_value" => $config->get("social.instagram") ?? "",
-    ];
-    $form["social"]["social_youtube"] = [
-      "#type" => "url",
-      "#title" => $this->t("YouTube URL"),
-      "#default_value" => $config->get("social.youtube") ?? "",
-    ];
-    $form["social"]["social_tiktok"] = [
-      "#type" => "url",
-      "#title" => $this->t("TikTok URL"),
-      "#default_value" => $config->get("social.tiktok") ?? "",
+    $form["notifications"]["manager_emails"] = [
+      "#type" => "textarea",
+      "#title" => $this->t("Manager emails"),
+      "#description" => $this->t("One email per line. Used by [indart:manager_emails] token."),
+      "#default_value" => implode("\n", $managerEmails),
     ];
 
     $form["image_quality"] = [
@@ -238,24 +143,12 @@ final class SiteSettingsForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $phones = array_values(array_filter(array_map("trim", preg_split("/\\R+/", (string) $form_state->getValue("phones")) ?: [])));
-    $emails = array_values(array_filter(array_map("trim", preg_split("/\\R+/", (string) $form_state->getValue("emails")) ?: [])));
-    $footerPhones = array_values(array_filter(array_map("trim", (array) $form_state->getValue("footer_display_phones", []))));
-    $footerEmails = array_values(array_filter(array_map("trim", (array) $form_state->getValue("footer_display_emails", []))));
+    $managerEmails = array_values(array_filter(array_map("trim", preg_split("/\\R+/", (string) $form_state->getValue("manager_emails")) ?: [])));
 
     $this->configFactory()->getEditable("indart_site.settings")
-      ->set("phones", $phones)
-      ->set("emails", $emails)
-      ->set("footer_display.phones", $footerPhones)
-      ->set("footer_display.emails", $footerEmails)
-      ->set("main_address", (string) $form_state->getValue("main_address"))
-      ->set("map_url", (string) $form_state->getValue("map_url"))
-      ->set("copyright", (string) $form_state->getValue("copyright"))
-      ->set("legal_data", (string) $form_state->getValue("legal_data"))
-      ->set("social.facebook", (string) $form_state->getValue("social_facebook"))
-      ->set("social.instagram", (string) $form_state->getValue("social_instagram"))
-      ->set("social.youtube", (string) $form_state->getValue("social_youtube"))
-      ->set("social.tiktok", (string) $form_state->getValue("social_tiktok"))
+      ->set("contact_page_nid", (int) $form_state->getValue("contact_page_nid"))
+      ->set("show_language_switcher", (bool) $form_state->getValue("show_language_switcher"))
+      ->set("manager_emails", $managerEmails)
       ->set("image_quality.webp", (int) $form_state->getValue("image_quality_webp"))
       ->set("image_quality.avif", (int) $form_state->getValue("image_quality_avif"))
       ->set("messenger.viber", (string) $form_state->getValue("messenger_viber"))

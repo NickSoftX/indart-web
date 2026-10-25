@@ -1,47 +1,62 @@
 {{ attach_library('indart/contact-page') }}
-{% set modifier = indart_contact_store_modifier ?: 'store--1' %}
-<section class="store {{ modifier }}" data-store-location aria-labelledby="store-{{ indart_contact_store_key|default('entry') }}">
+{% set modifier = indart_store_modifier|default('') %}
+<section class="store {{ modifier }}" data-store-location aria-labelledby="store-{{ indart_store_id|default('entry') }}">
   <div class="wrap">
     <div class="store__info">
-      {% if indart_contact_store_title %}
-        <h2 class="store__title" id="store-{{ indart_contact_store_key|default('entry') }}">{{ indart_contact_store_title }}</h2>
+      {% if indart_store_title %}
+        <h2 class="store__title" id="store-{{ indart_store_id|default('entry') }}">{{ indart_store_title }}</h2>
       {% endif %}
       <div class="store__body">
-        {% if indart_contact_store_address %}
-          <address class="store__addr">{{ indart_contact_store_address }}</address>
+        {% if indart_store_address %}
+          <address class="store__addr">{{ indart_store_address }}</address>
         {% endif %}
-        {% if indart_contact_store_lines %}
+        {% if indart_store_contact_lines|default([]) %}
           <ul class="store__lines">
-            {% for line in indart_contact_store_lines %}
-              <li>{{ line|raw }}</li>
+            {% for line in indart_store_contact_lines %}
+              <li>
+                {% if line.href %}
+                  <a href="{{ line.href }}">{{ line.text }}</a>
+                {% else %}
+                  {{ line.text }}
+                {% endif %}
+              </li>
             {% endfor %}
           </ul>
         {% endif %}
-        {% if indart_contact_store_hours_title %}
-          <h3 class="store__hours-title">{{ indart_contact_store_hours_title }}</h3>
+        {% if indart_store_extra_lines|default([]) %}
+          <ul class="store__lines">
+            {% for line in indart_store_extra_lines %}
+              <li>{{ line }}</li>
+            {% endfor %}
+          </ul>
         {% endif %}
-        {% if indart_contact_store_hours %}
+        {% if indart_store_hours_title %}
+          <h3 class="store__hours-title">{{ indart_store_hours_title }}</h3>
+        {% endif %}
+        {% if indart_store_hours_rows|default([]) %}
           <ul class="store__hours">
-            {% for row in indart_contact_store_hours %}
+            {% for row in indart_store_hours_rows %}
               <li><span>{{ row.day }}</span><span>{{ row.hours }}</span></li>
             {% endfor %}
           </ul>
+        {% elseif indart_store_hours_render|default([]) %}
+          <div class="store__hours">{{ indart_store_hours_render }}</div>
         {% endif %}
       </div>
     </div>
 
-    {% if indart_contact_store_map_embed %}
+    {% if indart_store_map_embed %}
       <div class="store__map">
         <iframe
           class="store__map-frame"
-          src="{{ indart_contact_store_map_embed }}"
-          title="{{ indart_contact_store_map_title }}"
+          src="{{ indart_store_map_embed }}"
+          title="{{ indart_store_map_title }}"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           tabindex="-1"
         ></iframe>
-        {% if indart_contact_store_map_open %}
-          <a class="store__maplink" href="{{ indart_contact_store_map_open }}" target="_blank" rel="noopener">{{ indart_contact_map_open_label }}</a>
+        {% if indart_store_map_open %}
+          <a class="store__maplink" href="{{ indart_store_map_open }}" target="_blank" rel="noopener">{{ indart_store_map_open_label }}</a>
         {% endif %}
       </div>
     {% endif %}

@@ -1,0 +1,5 @@
+label: 'Таксономия: Category'
+tags:
+  title: '[term:name] | [site:name]'
+  description: '[term:description]'
+  canonical_url: '[term:url]'

@@ -142,6 +142,15 @@ async function run(): Promise<void> {
                 h: Math.round(box.height),
               };
             };
+            const rectAny = (selectors: string[]): Rect | null => {
+              for (const selector of selectors) {
+                const value = rect(selector);
+                if (value) {
+                  return value;
+                }
+              }
+              return null;
+            };
             const fontPx = (selector: string): number | null => {
               const el = pick(selector);
               if (!el) {
@@ -157,6 +166,75 @@ async function run(): Promise<void> {
                 return null;
               }
               return Math.round(el.getBoundingClientRect().height);
+            };
+            const intersect = (a: Rect, b: Rect): boolean => {
+              const overlapX = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+              const overlapY = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+              return overlapX > 1 && overlapY > 1;
+            };
+            const measureFooterLayout = () => {
+              const footer = pick(".site-footer");
+              const layout = pick(".ftr-layout");
+              if (!footer || !layout) {
+                return {
+                  noOverlap: false,
+                  overlaps: [] as string[],
+                  maxVerticalGap: null as number | null,
+                };
+              }
+              const tracked: Array<{ key: string; rect: Rect }> = [];
+              const layoutChildren = Array.from(layout.children) as HTMLElement[];
+              layoutChildren.forEach((child, index) => {
+                const box = child.getBoundingClientRect();
+                tracked.push({
+                  key: `layout-${index}`,
+                  rect: {
+                    x: box.left + window.scrollX,
+                    y: box.top + window.scrollY,
+                    w: box.width,
+                    h: box.height,
+                  },
+                });
+              });
+              const copy = pick(".ftr-copy");
+              if (copy) {
+                const box = copy.getBoundingClientRect();
+                tracked.push({
+                  key: "copy",
+                  rect: {
+                    x: box.left + window.scrollX,
+                    y: box.top + window.scrollY,
+                    w: box.width,
+                    h: box.height,
+                  },
+                });
+              }
+
+              const overlaps: string[] = [];
+              for (let i = 0; i < tracked.length; i += 1) {
+                for (let j = i + 1; j < tracked.length; j += 1) {
+                  if (intersect(tracked[i].rect, tracked[j].rect)) {
+                    overlaps.push(`${tracked[i].key}:${tracked[j].key}`);
+                  }
+                }
+              }
+
+              let maxVerticalGap: number | null = null;
+              if (window.innerWidth <= 750) {
+                const sorted = [...tracked].sort((a, b) => a.rect.y - b.rect.y);
+                maxVerticalGap = 0;
+                for (let i = 1; i < sorted.length; i += 1) {
+                  const prevBottom = sorted[i - 1].rect.y + sorted[i - 1].rect.h;
+                  const gap = Math.max(0, sorted[i].rect.y - prevBottom);
+                  maxVerticalGap = Math.max(maxVerticalGap, gap);
+                }
+              }
+
+              return {
+                noOverlap: overlaps.length === 0,
+                overlaps,
+                maxVerticalGap,
+              };
             };
             const pageRoot = document.scrollingElement || document.documentElement;
             const headerHeight = pick(".site-header")?.getBoundingClientRect().height ?? 0;
@@ -214,6 +292,22 @@ async function run(): Promise<void> {
 
             const componentsCount = document.querySelectorAll("article .field--name-field-components > .field__item").length;
             const overflowX = Math.max(0, Math.round(pageRoot.scrollWidth - pageRoot.clientWidth));
+            const footerLayout = measureFooterLayout();
+            const footerContacts = pick(".ftr-contacts");
+            const footerExtraRows = ["+373 78 000 001", "+373 78 000 002", "+373 78 000 003"];
+            const injectedNodes: HTMLElement[] = [];
+            if (footerContacts) {
+              for (const phone of footerExtraRows) {
+                const link = document.createElement("a");
+                link.href = `tel:${phone.replace(/[^0-9+]/g, "")}`;
+                link.textContent = phone;
+                link.dataset.qaFooterExtra = "true";
+                footerContacts.appendChild(link);
+                injectedNodes.push(link);
+              }
+            }
+            const footerLayoutWithExtraContacts = measureFooterLayout();
+            injectedNodes.forEach((node) => node.remove());
 
             return {
               pageHeight: Math.round(document.documentElement.scrollHeight),
@@ -230,6 +324,12 @@ async function run(): Promise<void> {
                 col1X: rect(".ftr-col--1")?.x ?? null,
                 col2X: rect(".ftr-col--2")?.x ?? null,
                 col3X: rect(".ftr-col--3")?.x ?? null,
+                noOverlap: footerLayout.noOverlap,
+                overlapPairs: footerLayout.overlaps,
+                maxMobileGap: footerLayout.maxVerticalGap,
+                noOverlapWithExtraContacts: footerLayoutWithExtraContacts.noOverlap,
+                overlapPairsWithExtraContacts: footerLayoutWithExtraContacts.overlaps,
+                maxMobileGapWithExtraContacts: footerLayoutWithExtraContacts.maxVerticalGap,
               },
               breadcrumbFirstX: breadcrumbFirst?.x ?? null,
               custom: {
@@ -268,7 +368,7 @@ async function run(): Promise<void> {
                 accordionWidth: rect(".c-acc .acc")?.w ?? null,
                 videoSize: rect(".c-video video"),
                 stepsWidth: rect(".c-steps .acc")?.w ?? null,
-                designMedia: rect(".c-design .indart-media"),
+                designMedia: rectAny([".c-design .indart-media", ".c-design .indart-media__img"]),
                 gridWidth: rect(".grid3")?.w ?? null,
                 faqQ: cfFaqQ,
                 finalTitleWidth: rect(".c-final .h-sec")?.w ?? null,
@@ -298,6 +398,14 @@ async function run(): Promise<void> {
           checks.noConsoleErrors = consoleErrors.length === 0;
           checks.headerInBounds = Boolean((data.header as { inBounds?: boolean })?.inBounds);
           checks.headerLogoReasonableWidth = ((data.header as { logoWidth?: number | null })?.logoWidth ?? 0) <= 160;
+          checks.footerNoOverlap = Boolean((data.footer as { noOverlap?: boolean })?.noOverlap);
+          checks.footerNoOverlapWithExtraContacts = Boolean((data.footer as { noOverlapWithExtraContacts?: boolean })?.noOverlapWithExtraContacts);
+          if ([390, 875, 1440].includes(viewport.width)) {
+            const maxMobileGap = (data.footer as { maxMobileGap?: number | null }).maxMobileGap;
+            const maxMobileGapExtra = (data.footer as { maxMobileGapWithExtraContacts?: number | null }).maxMobileGapWithExtraContacts;
+            checks.footerGapOk = viewport.width > 750
+              || ((maxMobileGap ?? 0) <= 60 && (maxMobileGapExtra ?? 0) <= 60);
+          }
 
           if (pageSpec.id === "cf-ro" && viewport.width === 1440) {
             const sectionHeights = (data.custom as { sectionHeights: Record<string, number | null> }).sectionHeights;

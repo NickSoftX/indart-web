@@ -1,0 +1,21 @@
+uuid: b44a841b-9e6a-44be-b436-c8c807031a3b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_is_primary
+    - paragraphs.paragraphs_type.store_location
+id: paragraph.store_location.field_is_primary
+field_name: field_is_primary
+entity_type: paragraph
+bundle: store_location
+label: Primary
+description: 'Marks the main store location.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Pornit
+  off_label: Oprit
+field_type: boolean

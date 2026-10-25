@@ -1,0 +1,25 @@
+uuid: 13f7f9f2-7d2b-4ff8-8cd9-e96ce5a39bc1
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.indart_footer_2
+  module:
+    - system
+  theme:
+    - indart
+id: indart_footer_services
+theme: indart
+region: footer
+weight: 11
+provider: null
+plugin: 'system_menu_block:indart_footer_2'
+settings:
+  id: 'system_menu_block:indart_footer_2'
+  label: Servicii
+  label_display: visible
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: false
+visibility: {  }

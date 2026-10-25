@@ -1,0 +1,9 @@
+name: INDART Catalog
+type: module
+description: Catalog domain services for INDART product rendering.
+package: INDART
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:block_content
+  - indart_site
+  - drupal:webform

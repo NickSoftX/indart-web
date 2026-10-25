@@ -1,0 +1,35 @@
+{#
+/**
+ * @file
+ * Theme override for responsive image output.
+ *
+ * Available variables:
+ * - sources: Attributes for <source> tags.
+ * - img_element: The fallback <img> element.
+ * - output_image_tag: Whether to output <img> without <picture>.
+ * - picture_attributes: Optional attributes for <picture>.
+ */
+#}
+{% if forced_picture_sources|default(false) and forced_webp_srcset|default('') and forced_avif_srcset|default('') %}
+  <picture{{ picture_attributes|default(create_attribute()) }}>
+    <source type="image/avif" srcset="{{ forced_avif_srcset }}"{% if forced_sizes|default('') %} sizes="{{ forced_sizes }}"{% endif %}/>
+    <source type="image/webp" srcset="{{ forced_webp_srcset }}"{% if forced_sizes|default('') %} sizes="{{ forced_sizes }}"{% endif %}/>
+    {{ img_element }}
+  </picture>
+{% elseif output_image_tag %}
+  {% if has_picture_attributes|default(false) %}
+    <span{{ picture_attributes|default(create_attribute()) }}>{{ img_element }}</span>
+  {% else %}
+    {{ img_element }}
+  {% endif %}
+{% else %}
+  <picture{{ picture_attributes|default(create_attribute()) }}>
+    {% set picture_sources = sources_with_avif|default(sources) %}
+    {% if picture_sources %}
+      {% for source_attributes in picture_sources %}
+        <source{{ source_attributes }}/>
+      {% endfor %}
+    {% endif %}
+    {{ img_element }}
+  </picture>
+{% endif %}

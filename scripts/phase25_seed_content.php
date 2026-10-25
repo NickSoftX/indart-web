@@ -1007,14 +1007,14 @@ final class IndartSeedContent {
     if (!$items) {
       return NULL;
     }
-    return $this->createImageMediaFromLocalPath((string) $items[0]['localPath'], $alt, $altRu);
+    return $this->createImageMediaFromIndexEntry((array) $items[0], $alt, $altRu);
   }
 
   private function createImageMediaListFromSlug(string $slug, int $limit, string $alt, ?string $altRu = NULL): array {
     $items = $this->findMediaBySlug($slug, $limit);
     $list = [];
     foreach ($items as $item) {
-      $media = $this->createImageMediaFromLocalPath((string) ($item['localPath'] ?? ''), $alt, $altRu);
+      $media = $this->createImageMediaFromIndexEntry((array) $item, $alt, $altRu);
       if ($media) {
         $list[] = $media;
       }
@@ -1028,7 +1028,7 @@ final class IndartSeedContent {
     foreach ($items as $index => $item) {
       $resolvedRo = $this->resolveLocalizedAlt($altRo, $index, '');
       $resolvedRu = $this->resolveLocalizedAlt($altRu, $index, $resolvedRo);
-      $media = $this->createImageMediaFromLocalPath((string) ($item['localPath'] ?? ''), $resolvedRo, $resolvedRu);
+      $media = $this->createImageMediaFromIndexEntry((array) $item, $resolvedRo, $resolvedRu);
       if ($media) {
         $list[] = $media;
       }
@@ -1041,11 +1041,28 @@ final class IndartSeedContent {
       if (!is_array($entry) || ($entry['mediaId'] ?? '') !== $mediaId) {
         continue;
       }
-      if (empty($entry['localPath'])) {
-        return NULL;
-      }
-      return $this->createImageMediaFromLocalPath((string) $entry['localPath'], $alt, $altRu);
+      return $this->createImageMediaFromIndexEntry($entry, $alt, $altRu);
     }
+    return NULL;
+  }
+
+  private function createImageMediaFromIndexEntry(array $entry, string $alt, ?string $altRu = NULL): ?Media {
+    $localPath = trim((string) ($entry['localPath'] ?? ''));
+    if ($localPath !== '') {
+      $media = $this->createImageMediaFromLocalPath($localPath, $alt, $altRu);
+      if ($media instanceof Media) {
+        return $media;
+      }
+    }
+
+    $originalUrl = trim((string) ($entry['originalUrl'] ?? ''));
+    if ($originalUrl !== '') {
+      $media = $this->createImageMediaFromRemoteUrl($originalUrl, $alt, $altRu);
+      if ($media instanceof Media) {
+        return $media;
+      }
+    }
+
     return NULL;
   }
 
@@ -1056,11 +1073,11 @@ final class IndartSeedContent {
     }
     $needle = '362318_' . $assetId;
     foreach ($this->mediaIndex as $entry) {
-      if (!is_array($entry) || empty($entry['mediaId']) || empty($entry['localPath'])) {
+      if (!is_array($entry) || empty($entry['mediaId'])) {
         continue;
       }
       if (str_contains((string) $entry['mediaId'], $needle)) {
-        $media = $this->createImageMediaFromLocalPath((string) $entry['localPath'], $alt, $altRu);
+        $media = $this->createImageMediaFromIndexEntry($entry, $alt, $altRu);
         if ($media instanceof Media) {
           return $media;
         }

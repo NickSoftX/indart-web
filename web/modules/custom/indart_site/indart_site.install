@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\Core\Entity\Entity\EntityViewDisplay;
+
 /**
  * Implements hook_schema().
  */
@@ -290,4 +293,803 @@ function indart_site_update_9003(): string {
   }
 
   return 'Migrated lead handlers to config-driven setup for: ' . implode(', ', $updated) . '.';
+}
+
+/**
+ * Seed editable footer block content entities for footer region placement.
+ */
+function indart_site_update_9004(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('block_content');
+  $settings = \Drupal::config('indart_site.settings');
+
+  $contactsUuid = '7612d3f9-74b8-4fbe-9f99-bf0d12bc8921';
+  $copyrightUuid = 'f1a438db-63f6-45f0-a41d-ec5a4f1fdab7';
+
+  $created = [];
+
+  $contacts = $storage->loadByProperties(['uuid' => $contactsUuid]);
+  if (!$contacts) {
+    $body = _indart_site_footer_contacts_body($settings);
+    $contactBlock = $storage->create([
+      'type' => 'basic',
+      'uuid' => $contactsUuid,
+      'info' => 'Footer contacts',
+      'langcode' => 'ro',
+      'reusable' => TRUE,
+      'body' => [
+        'value' => $body,
+        'format' => 'full_html',
+      ],
+    ]);
+    $contactBlock->save();
+    $created[] = 'footer_contacts';
+  }
+
+  $copyright = $storage->loadByProperties(['uuid' => $copyrightUuid]);
+  if (!$copyright) {
+    $copyrightBlock = $storage->create([
+      'type' => 'basic',
+      'uuid' => $copyrightUuid,
+      'info' => 'Footer copyright',
+      'langcode' => 'ro',
+      'reusable' => TRUE,
+      'body' => [
+        'value' => '© [current-date:custom:Y] INDART. ALL RIGHTS RESERVED.',
+        'format' => 'full_html',
+      ],
+    ]);
+    $copyrightBlock->save();
+    $created[] = 'footer_copyright';
+  }
+
+  if ($created === []) {
+    return 'Footer block-content seeds already exist.';
+  }
+
+  return 'Created footer block-content seeds: ' . implode(', ', $created) . '.';
+}
+
+/**
+ * Build initial footer contacts body from current settings.
+ */
+function _indart_site_footer_contacts_body(\Drupal\Core\Config\ImmutableConfig $settings): string {
+  $footerDisplay = $settings->get('footer_display');
+  $visiblePhones = is_array($footerDisplay['phones'] ?? NULL) ? $footerDisplay['phones'] : [];
+  $visibleEmails = is_array($footerDisplay['emails'] ?? NULL) ? $footerDisplay['emails'] : [];
+  $allPhones = is_array($settings->get('phones')) ? $settings->get('phones') : [];
+  $allEmails = is_array($settings->get('emails')) ? $settings->get('emails') : [];
+  $phones = $visiblePhones !== [] ? $visiblePhones : $allPhones;
+  $emails = $visibleEmails !== [] ? $visibleEmails : $allEmails;
+  $address = trim((string) ($settings->get('main_address') ?? ''));
+  $mapUrl = trim((string) ($settings->get('map_url') ?? ''));
+
+  $lines = [];
+  foreach ($phones as $phoneLabel) {
+    $label = trim((string) $phoneLabel);
+    if ($label === '') {
+      continue;
+    }
+    $href = _indart_site_phone_href($label);
+    if ($href === '') {
+      continue;
+    }
+    $lines[] = '<a href="tel:' . $href . '">' . htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>';
+  }
+
+  foreach ($emails as $emailValue) {
+    $email = trim((string) $emailValue);
+    if ($email === '') {
+      continue;
+    }
+    $lines[] = '<a href="mailto:' . htmlspecialchars($email, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">' . htmlspecialchars($email, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>';
+  }
+
+  if ($address !== '' && $mapUrl !== '') {
+    $lines[] = '<a href="' . htmlspecialchars($mapUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '" target="_blank" rel="noopener">' . htmlspecialchars($address, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>';
+  }
+  elseif ($address !== '') {
+    $lines[] = '<span>' . htmlspecialchars($address, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</span>';
+  }
+
+  return implode("\n", $lines);
+}
+
+/**
+ * Normalize phone to E.164-like tel href value.
+ */
+function _indart_site_phone_href(string $phone): string {
+  $normalized = preg_replace('/[^\d+]+/', '', $phone);
+  if (!is_string($normalized)) {
+    return '';
+  }
+  $normalized = trim($normalized);
+  if ($normalized === '') {
+    return '';
+  }
+  if ($normalized[0] === '0') {
+    return '+373' . ltrim($normalized, '0');
+  }
+  if ($normalized[0] !== '+' && str_starts_with($normalized, '373')) {
+    return '+' . $normalized;
+  }
+  if ($normalized[0] !== '+') {
+    return '+' . ltrim($normalized, '0');
+  }
+  return $normalized;
+}
+
+/**
+ * Refresh seeded footer contacts block body after phone normalization fixes.
+ */
+function indart_site_update_9005(): string {
+  $contactsUuid = '7612d3f9-74b8-4fbe-9f99-bf0d12bc8921';
+  $storage = \Drupal::entityTypeManager()->getStorage('block_content');
+  $settings = \Drupal::config('indart_site.settings');
+  $blocks = $storage->loadByProperties(['uuid' => $contactsUuid]);
+  if (!$blocks) {
+    return 'Footer contacts block seed not found.';
+  }
+
+  $block = reset($blocks);
+  if (!$block || !$block->hasField('body')) {
+    return 'Footer contacts block has no editable body field.';
+  }
+
+  $block->set('body', [
+    'value' => _indart_site_footer_contacts_body($settings),
+    'format' => 'full_html',
+  ]);
+  $block->save();
+
+  return 'Refreshed footer contacts block seed body.';
+}
+
+/**
+ * Migrate contact component data from settings to paragraph fields.
+ */
+function indart_site_update_9006(): string {
+  $entityTypeManager = \Drupal::entityTypeManager();
+  $paragraphStorage = $entityTypeManager->getStorage('paragraph');
+  $fieldManager = \Drupal::service('entity_field.manager');
+  $storeFields = $fieldManager->getFieldDefinitions('paragraph', 'store_location');
+  $legalFields = $fieldManager->getFieldDefinitions('paragraph', 'legal_data');
+  $specRowFields = $fieldManager->getFieldDefinitions('paragraph', 'spec_row');
+
+  $requiredStoreFields = [
+    'field_title',
+    'field_address',
+    'field_links',
+    'field_emails',
+    'field_text',
+    'field_geo',
+    'field_map_query',
+    'field_is_primary',
+  ];
+  foreach ($requiredStoreFields as $fieldName) {
+    if (!isset($storeFields[$fieldName])) {
+      return 'Store location fields are not available yet; run config import before this migration.';
+    }
+  }
+  if (!isset($legalFields['field_items']) || !isset($specRowFields['field_link'])) {
+    return 'Legal data fields are not available yet; run config import before this migration.';
+  }
+
+  $storesRo = _indart_site_settings_lang_value('ro', 'stores');
+  $storesRu = _indart_site_settings_lang_value('ru', 'stores');
+  $legalRowsRo = _indart_site_settings_lang_value('ro', 'legal_rows');
+  $legalRowsRu = _indart_site_settings_lang_value('ru', 'legal_rows');
+  $legalTitleRo = (string) (_indart_site_settings_lang_value('ro', 'legal_title') ?? '');
+  $legalTitleRu = (string) (_indart_site_settings_lang_value('ru', 'legal_title') ?? '');
+
+  $storeIds = \Drupal::entityQuery('paragraph')
+    ->condition('type', 'store_location')
+    ->accessCheck(FALSE)
+    ->execute();
+
+  $updatedStores = 0;
+  if ($storeIds !== []) {
+    $storeParagraphs = $paragraphStorage->loadMultiple($storeIds);
+    foreach ($storeParagraphs as $paragraph) {
+      $storeKey = trim((string) ($paragraph->get('field_store_key')->value ?? ''));
+      if ($storeKey === '') {
+        continue;
+      }
+      $changed = FALSE;
+      foreach (['ro', 'ru'] as $langcode) {
+        $storeData = _indart_site_store_by_key($langcode === 'ru' ? $storesRu : $storesRo, $storeKey);
+        if ($storeData === []) {
+          continue;
+        }
+        $target = $paragraph;
+        if ($langcode !== $paragraph->language()->getId()) {
+          $target = $paragraph->hasTranslation($langcode) ? $paragraph->getTranslation($langcode) : $paragraph->addTranslation($langcode);
+        }
+        $target->set('field_title', _indart_site_store_title_to_single_line((string) ($storeData['title'] ?? '')));
+        $target->set('field_address', [
+          'value' => trim((string) ($storeData['address'] ?? '')),
+          'format' => 'basic_html',
+        ]);
+        $target->set('field_links', _indart_site_store_phone_link_items((array) ($storeData['phones'] ?? [])));
+        $target->set('field_emails', _indart_site_store_email_items((array) ($storeData['emails'] ?? [])));
+        $target->set('field_text', _indart_site_store_extra_line_items((array) ($storeData['lines'] ?? [])));
+        $target->set('field_is_primary', $storeKey === 'hq' ? 1 : 0);
+        $target->set('field_geo', _indart_site_store_geo_item($storeData));
+        $target->set('field_map_query', _indart_site_store_map_query($storeData));
+        $changed = TRUE;
+      }
+      if ($changed) {
+        $paragraph->save();
+        $updatedStores++;
+      }
+    }
+  }
+
+  $legalIds = \Drupal::entityQuery('paragraph')
+    ->condition('type', 'legal_data')
+    ->accessCheck(FALSE)
+    ->execute();
+  $updatedLegal = 0;
+  if ($legalIds !== []) {
+    $legalParagraphs = $paragraphStorage->loadMultiple($legalIds);
+    foreach ($legalParagraphs as $paragraph) {
+      if (!$paragraph->get('field_items')->isEmpty()) {
+        continue;
+      }
+
+      $refs = [];
+      $max = max(count($legalRowsRo), count($legalRowsRu));
+      for ($i = 0; $i < $max; $i++) {
+        $rowRo = is_array($legalRowsRo[$i] ?? NULL) ? $legalRowsRo[$i] : [];
+        $rowRu = is_array($legalRowsRu[$i] ?? NULL) ? $legalRowsRu[$i] : [];
+        if ($rowRo === [] && $rowRu === []) {
+          continue;
+        }
+        $labelRo = trim((string) ($rowRo['label'] ?? ''));
+        $valueRo = trim((string) ($rowRo['value'] ?? ''));
+        if ($labelRo === '' && $valueRo === '') {
+          continue;
+        }
+        $rowParagraph = $paragraphStorage->create([
+          'type' => 'spec_row',
+          'langcode' => 'ro',
+          'field_label' => $labelRo,
+          'field_value' => $valueRo,
+          'field_link' => _indart_site_legal_link_item($rowRo),
+        ]);
+
+        $labelRu = trim((string) ($rowRu['label'] ?? ''));
+        $valueRu = trim((string) ($rowRu['value'] ?? ''));
+        if ($labelRu !== '' || $valueRu !== '') {
+          $rowTranslation = $rowParagraph->addTranslation('ru');
+          $rowTranslation->set('field_label', $labelRu);
+          $rowTranslation->set('field_value', $valueRu);
+          $rowTranslation->set('field_link', _indart_site_legal_link_item($rowRu));
+        }
+
+        $rowParagraph->save();
+        $refs[] = [
+          'target_id' => (int) $rowParagraph->id(),
+          'target_revision_id' => (int) $rowParagraph->getRevisionId(),
+        ];
+      }
+
+      if ($refs !== []) {
+        $paragraph->set('field_items', $refs);
+      }
+      if ($legalTitleRo !== '') {
+        $paragraph->set('field_title', $legalTitleRo);
+      }
+      if ($legalTitleRu !== '') {
+        $translation = $paragraph->hasTranslation('ru') ? $paragraph->getTranslation('ru') : $paragraph->addTranslation('ru');
+        $translation->set('field_title', $legalTitleRu);
+      }
+      $paragraph->save();
+      $updatedLegal++;
+    }
+  }
+
+  return sprintf('Migrated %d store_location paragraphs and %d legal_data paragraphs from settings.', $updatedStores, $updatedLegal);
+}
+
+/**
+ * Return language-aware settings value with override fallback.
+ */
+function _indart_site_settings_lang_value(string $langcode, string $key): mixed {
+  $base = \Drupal::config('indart_site.settings')->get($key);
+  if ($langcode === 'ro') {
+    return $base;
+  }
+  $override = \Drupal::languageManager()->getLanguageConfigOverride($langcode, 'indart_site.settings')->get($key);
+  return $override !== NULL ? $override : $base;
+}
+
+/**
+ * Pick one store record by key from settings array.
+ */
+function _indart_site_store_by_key(mixed $stores, string $key): array {
+  if (!is_array($stores)) {
+    return [];
+  }
+  foreach ($stores as $item) {
+    if (!is_array($item)) {
+      continue;
+    }
+    if (trim((string) ($item['key'] ?? '')) === $key) {
+      return $item;
+    }
+  }
+  return [];
+}
+
+/**
+ * Normalize multiline store title to one line with separators.
+ */
+function _indart_site_store_title_to_single_line(string $title): string {
+  $title = str_replace(["\r\n", "\r", "\n"], ' / ', trim($title));
+  return preg_replace('/\s+\/\s+/', ' / ', $title) ?? $title;
+}
+
+/**
+ * Convert store phone rows to link field items.
+ */
+function _indart_site_store_phone_link_items(array $phones): array {
+  $items = [];
+  foreach ($phones as $phone) {
+    if (!is_array($phone)) {
+      continue;
+    }
+    $label = trim((string) ($phone['label'] ?? ''));
+    $href = _indart_site_phone_href(trim((string) ($phone['href'] ?? $label)));
+    if ($label === '' || $href === '') {
+      continue;
+    }
+    $items[] = [
+      'title' => $label,
+      'uri' => 'tel:' . $href,
+      'options' => [],
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Convert store email values to email field items.
+ */
+function _indart_site_store_email_items(array $emails): array {
+  $items = [];
+  foreach ($emails as $email) {
+    $value = trim((string) $email);
+    if ($value === '') {
+      continue;
+    }
+    $items[] = ['value' => $value];
+  }
+  return $items;
+}
+
+/**
+ * Convert extra line values to text field items.
+ */
+function _indart_site_store_extra_line_items(array $lines): array {
+  $items = [];
+  foreach ($lines as $line) {
+    if (!is_array($line)) {
+      continue;
+    }
+    $text = trim((string) ($line['text'] ?? ''));
+    $uri = trim((string) ($line['uri'] ?? ''));
+    if ($text === '' || str_starts_with($uri, 'tel:') || str_starts_with($uri, 'mailto:')) {
+      continue;
+    }
+    $items[] = [
+      'value' => $text,
+      'format' => 'basic_html',
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Convert store map fields to link field item.
+ */
+function _indart_site_store_geo_item(array $storeData): array {
+  $uri = trim((string) ($storeData['map_open'] ?? ''));
+  if ($uri === '') {
+    return [];
+  }
+  return [
+    'uri' => $uri,
+    'title' => trim((string) ($storeData['map_title'] ?? '')),
+    'options' => [],
+  ];
+}
+
+/**
+ * Build map query value from settings store payload.
+ */
+function _indart_site_store_map_query(array $storeData): string {
+  $mapOpen = trim((string) ($storeData['map_open'] ?? ''));
+  if ($mapOpen !== '') {
+    $parts = parse_url($mapOpen);
+    if (is_array($parts)) {
+      $queryString = (string) ($parts['query'] ?? '');
+      if ($queryString !== '') {
+        parse_str($queryString, $params);
+        $query = trim((string) ($params['query'] ?? ''));
+        if ($query !== '') {
+          return $query;
+        }
+      }
+    }
+  }
+  return trim((string) ($storeData['address'] ?? ''));
+}
+
+/**
+ * Build optional legal row link field item.
+ */
+function _indart_site_legal_link_item(array $row): array {
+  $uri = trim((string) ($row['uri'] ?? ''));
+  if ($uri === '') {
+    return [];
+  }
+  $value = trim((string) ($row['value'] ?? ''));
+  return [
+    'uri' => $uri,
+    'title' => $value,
+    'options' => [],
+  ];
+}
+
+/**
+ * Prune legacy site settings after content migration to editable components.
+ */
+function indart_site_update_9007(): string {
+  $editable = \Drupal::configFactory()->getEditable('indart_site.settings');
+
+  $managerEmails = $editable->get('manager_emails');
+  if (!is_array($managerEmails) || $managerEmails === []) {
+    $managerEmails = is_array($editable->get('emails')) ? $editable->get('emails') : [];
+    $managerEmails = array_values(array_filter(array_map(static fn(string $mail): string => trim($mail), $managerEmails)));
+    $editable->set('manager_emails', $managerEmails);
+  }
+
+  $keysToRemove = [
+    'phones',
+    'emails',
+    'footer_display',
+    'main_address',
+    'map_url',
+    'copyright',
+    'social',
+    'organization_name',
+    'legal_title',
+    'legal_rows',
+    'stores',
+    'contact_phone',
+    'contact_email',
+    'contact_address',
+    'home_copy',
+    'product_info_tabs_block_uuid',
+    'legal_data',
+  ];
+  foreach ($keysToRemove as $key) {
+    $editable->clear($key);
+  }
+  if ($editable->get('show_language_switcher') === NULL) {
+    $editable->set('show_language_switcher', FALSE);
+  }
+  $editable->save();
+
+  foreach (['ro', 'ru'] as $langcode) {
+    $override = \Drupal::languageManager()->getLanguageConfigOverride($langcode, 'indart_site.settings');
+    foreach ($keysToRemove as $key) {
+      $override->clear($key);
+    }
+    $override->save();
+  }
+
+  return 'Legacy indart_site.settings keys pruned after component migration.';
+}
+
+/**
+ * Resolve footer copyright token placeholders to concrete year text.
+ */
+function indart_site_update_9008(): string {
+  $copyrightUuid = 'f1a438db-63f6-45f0-a41d-ec5a4f1fdab7';
+  $storage = \Drupal::entityTypeManager()->getStorage('block_content');
+  $blocks = $storage->loadByProperties(['uuid' => $copyrightUuid]);
+  if (!$blocks) {
+    return 'Footer copyright seed block not found.';
+  }
+
+  $block = reset($blocks);
+  if (!$block || !$block->hasField('body') || $block->get('body')->isEmpty()) {
+    return 'Footer copyright block has no body field value.';
+  }
+
+  $bodyItem = $block->get('body')->first();
+  if (!$bodyItem) {
+    return 'Footer copyright block body is empty.';
+  }
+
+  $currentValue = (string) ($bodyItem->value ?? '');
+  $currentYear = date('Y');
+  $expected = '© 2004-' . $currentYear . ' INDART. ALL RIGHTS RESERVED.';
+  $nextValue = str_replace('[current-date:custom:Y]', $currentYear, $currentValue);
+  $nextValue = trim($nextValue);
+
+  if ($nextValue === '' || $nextValue === $currentValue) {
+    if ($nextValue === '' || str_contains($currentValue, '[current-date:custom:Y]')) {
+      $nextValue = $expected;
+    }
+  }
+  if ($nextValue === trim($currentValue)) {
+    return 'Footer copyright block already resolved.';
+  }
+
+  $block->set('body', [
+    'value' => $nextValue,
+    'format' => (string) ($bodyItem->format ?: 'full_html'),
+  ]);
+  $block->save();
+
+  return 'Resolved footer copyright token placeholders in seed block.';
+}
+
+/**
+ * Seed/update social menu links so footer social icons render reliably.
+ */
+function indart_site_update_9009(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+  $definitions = [
+    'instagram' => [
+      'title' => 'Instagram',
+      'uri' => 'https://www.instagram.com/indart.md/',
+      'weight' => 0,
+    ],
+    'facebook' => [
+      'title' => 'Facebook',
+      'uri' => 'https://www.facebook.com/indart.md',
+      'weight' => 1,
+    ],
+    'youtube' => [
+      'title' => 'YouTube',
+      'uri' => 'https://www.youtube.com/@indartmd',
+      'weight' => 2,
+    ],
+    'tiktok' => [
+      'title' => 'TikTok',
+      'uri' => 'https://www.tiktok.com/@indartmd',
+      'weight' => 3,
+    ],
+  ];
+
+  $ids = \Drupal::entityQuery('menu_link_content')
+    ->condition('menu_name', 'indart_social')
+    ->accessCheck(FALSE)
+    ->execute();
+  $existing = $ids ? $storage->loadMultiple($ids) : [];
+
+  $byKey = [];
+  foreach ($existing as $entity) {
+    $uri = '';
+    if (!$entity->get('link')->isEmpty()) {
+      $uri = trim((string) ($entity->get('link')->first()?->uri ?? ''));
+    }
+    $key = _indart_site_social_link_key((string) $entity->label(), $uri);
+    if ($key === '') {
+      continue;
+    }
+    $byKey[$key] = $entity;
+  }
+
+  $created = 0;
+  $updated = 0;
+  foreach ($definitions as $key => $definition) {
+    $title = (string) $definition['title'];
+    $uri = (string) $definition['uri'];
+    $weight = (int) $definition['weight'];
+
+    if (isset($byKey[$key])) {
+      $entity = $byKey[$key];
+      $linkItem = $entity->get('link')->first();
+      $existingUri = trim((string) ($linkItem?->uri ?? ''));
+      $isPlaceholder = _indart_site_social_domain_only($existingUri);
+      if ($existingUri === '' || $isPlaceholder) {
+        $entity->set('link', [
+          'uri' => $uri,
+          'title' => $title,
+          'options' => [],
+        ]);
+        $entity->set('title', $title);
+        $entity->set('weight', $weight);
+        $entity->save();
+        $updated++;
+      }
+      continue;
+    }
+
+    $entity = $storage->create([
+      'title' => $title,
+      'menu_name' => 'indart_social',
+      'langcode' => 'ro',
+      'enabled' => TRUE,
+      'weight' => $weight,
+      'link' => [
+        'uri' => $uri,
+        'title' => $title,
+        'options' => [],
+      ],
+    ]);
+    $entity->save();
+    $created++;
+  }
+
+  return sprintf('Social menu normalized: created %d links, updated %d placeholder links.', $created, $updated);
+}
+
+/**
+ * Detect social platform key by title/URL signal.
+ */
+function _indart_site_social_link_key(string $title, string $uri): string {
+  $signal = mb_strtolower(trim($title . ' ' . $uri));
+  foreach (['instagram', 'facebook', 'youtube', 'tiktok'] as $key) {
+    if (str_contains($signal, $key)) {
+      return $key;
+    }
+  }
+  return '';
+}
+
+/**
+ * Return TRUE when URL is only a platform root domain.
+ */
+function _indart_site_social_domain_only(string $uri): bool {
+  return preg_match('#^https?://(?:www\.)?(instagram|facebook|youtube|tiktok)\.com/?$#i', trim($uri)) === 1;
+}
+
+/**
+ * Add hero video media fields and migrate seeded local hero videos.
+ */
+function indart_site_update_9010(): string {
+  $entityTypeManager = \Drupal::entityTypeManager();
+  $fieldStorageConfig = $entityTypeManager->getStorage('field_storage_config');
+  $fieldConfig = $entityTypeManager->getStorage('field_config');
+
+  $fields = [
+    'field_hero_video_desktop' => 'Hero video desktop (1920)',
+    'field_hero_video_tablet' => 'Hero video tablet (1280)',
+    'field_hero_video_mobile' => 'Hero video mobile (720)',
+  ];
+
+  foreach ($fields as $fieldName => $label) {
+    $storageId = 'paragraph.' . $fieldName;
+    if (!$fieldStorageConfig->load($storageId)) {
+      $storage = $fieldStorageConfig->create([
+        'id' => $storageId,
+        'field_name' => $fieldName,
+        'entity_type' => 'paragraph',
+        'type' => 'entity_reference',
+        'cardinality' => 1,
+        'settings' => [
+          'target_type' => 'media',
+        ],
+      ]);
+      $storage->save();
+    }
+
+    $fieldId = 'paragraph.hero_video.' . $fieldName;
+    if (!$fieldConfig->load($fieldId)) {
+      $config = $fieldConfig->create([
+        'id' => $fieldId,
+        'field_name' => $fieldName,
+        'entity_type' => 'paragraph',
+        'bundle' => 'hero_video',
+        'label' => $label,
+        'required' => FALSE,
+        'translatable' => FALSE,
+        'settings' => [
+          'handler' => 'default:media',
+          'handler_settings' => [
+            'target_bundles' => [
+              'video' => 'video',
+            ],
+            'sort' => [
+              'field' => '_none',
+              'direction' => 'ASC',
+            ],
+            'auto_create' => FALSE,
+            'auto_create_bundle' => '',
+          ],
+        ],
+      ]);
+      $config->save();
+    }
+  }
+
+  $formDisplay = EntityFormDisplay::load('paragraph.hero_video.default');
+  if ($formDisplay) {
+    $formDisplay->setComponent('field_hero_video_desktop', [
+      'type' => 'media_library_widget',
+      'weight' => 2,
+      'settings' => [],
+      'third_party_settings' => [],
+    ]);
+    $formDisplay->setComponent('field_hero_video_tablet', [
+      'type' => 'media_library_widget',
+      'weight' => 3,
+      'settings' => [],
+      'third_party_settings' => [],
+    ]);
+    $formDisplay->setComponent('field_hero_video_mobile', [
+      'type' => 'media_library_widget',
+      'weight' => 4,
+      'settings' => [],
+      'third_party_settings' => [],
+    ]);
+    $formDisplay->save();
+  }
+
+  $viewDisplay = EntityViewDisplay::load('paragraph.hero_video.default');
+  if ($viewDisplay) {
+    foreach (['field_hero_video_desktop', 'field_hero_video_tablet', 'field_hero_video_mobile'] as $delta => $fieldName) {
+      $viewDisplay->setComponent($fieldName, [
+        'type' => 'entity_reference_entity_view',
+        'label' => 'hidden',
+        'settings' => [
+          'view_mode' => 'default',
+          'link' => FALSE,
+        ],
+        'third_party_settings' => [],
+        'weight' => 10 + $delta,
+      ]);
+    }
+    $viewDisplay->save();
+  }
+
+  $mediaStorage = $entityTypeManager->getStorage('media');
+  $desktopMedia = _indart_site_load_media_video_by_name('INDART Hero Video 1920', $mediaStorage);
+  $tabletMedia = _indart_site_load_media_video_by_name('INDART Hero Video 1280', $mediaStorage);
+  $mobileMedia = _indart_site_load_media_video_by_name('INDART Hero Video 720', $mediaStorage);
+
+  if (!$desktopMedia || !$tabletMedia || !$mobileMedia) {
+    return 'Hero video fields created, but one or more seeded hero video media entities are missing.';
+  }
+
+  $paragraphStorage = $entityTypeManager->getStorage('paragraph');
+  $ids = \Drupal::entityQuery('paragraph')
+    ->condition('type', 'hero_video')
+    ->accessCheck(FALSE)
+    ->execute();
+
+  $updated = 0;
+  if ($ids) {
+    foreach ($paragraphStorage->loadMultiple($ids) as $paragraph) {
+      $paragraph->set('field_hero_video_desktop', ['target_id' => (int) $desktopMedia->id()]);
+      $paragraph->set('field_hero_video_tablet', ['target_id' => (int) $tabletMedia->id()]);
+      $paragraph->set('field_hero_video_mobile', ['target_id' => (int) $mobileMedia->id()]);
+      if ($paragraph->hasField('field_hero_video_url')) {
+        $paragraph->set('field_hero_video_url', []);
+      }
+      $paragraph->save();
+      $updated++;
+    }
+  }
+
+  return sprintf('Hero video migration complete: %d hero_video paragraphs populated with desktop/tablet/mobile local media sources.', $updated);
+}
+
+/**
+ * Load one video media entity by translated label.
+ */
+function _indart_site_load_media_video_by_name(string $name, \Drupal\Core\Entity\EntityStorageInterface $mediaStorage): ?object {
+  $entities = $mediaStorage->loadByProperties([
+    'bundle' => 'video',
+    'name' => $name,
+  ]);
+  if (!$entities) {
+    return NULL;
+  }
+  return reset($entities) ?: NULL;
 }

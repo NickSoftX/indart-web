@@ -1864,11 +1864,28 @@ final class IndartHomeFromContentSeeder {
 
   private function createImageMediaFromMediaId(string $mediaId, string $alt): ?Media {
     foreach ($this->mediaIndex as $entry) {
-      if (!is_array($entry) || ($entry['mediaId'] ?? '') !== $mediaId || empty($entry['localPath'])) {
+      if (!is_array($entry) || ($entry['mediaId'] ?? '') !== $mediaId) {
         continue;
       }
-      return $this->createImageMediaFromLocalPath((string) $entry['localPath'], $alt);
+      return $this->createImageMediaFromIndexEntry($entry, $alt);
     }
+    return NULL;
+  }
+
+  private function createImageMediaFromIndexEntry(array $entry, string $alt): ?Media {
+    $localPath = trim((string) ($entry['localPath'] ?? ''));
+    if ($localPath !== '') {
+      $media = $this->createImageMediaFromLocalPath($localPath, $alt);
+      if ($media instanceof Media) {
+        return $media;
+      }
+    }
+
+    $originalUrl = trim((string) ($entry['originalUrl'] ?? ''));
+    if ($originalUrl !== '') {
+      return $this->createImageMediaFromRemoteUrl($originalUrl, $alt);
+    }
+
     return NULL;
   }
 

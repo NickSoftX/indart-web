@@ -5,7 +5,7 @@
       {% set is_dialog = button.action == 'dialog' %}
       <a
         class="btn {{ button.style == 'light' ? 'btn--light' : 'btn--dark' }}"
-        href="{{ is_dialog ? indart_cf_contact_url|default('/contacte') : button.url }}"
+        href="{{ is_dialog ? indart_cf_contact_url|default(path('<front>')) : button.url }}"
         {{ is_dialog ? 'data-cf-consult-trigger data-cf-consult-context="cta-buttons"' : '' }}
       >{{ button.label }}</a>
     {% endfor %}

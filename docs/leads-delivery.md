@@ -20,7 +20,7 @@
 ## Email Fallback
 
 - Webform handler `manager_notification` is config-driven (`webform.webform.comanda.yml`) and sends manager notifications.
-- `to_mail` uses token `[indart:manager_emails]`, resolved from `indart_site.settings: emails`.
+- `to_mail` uses token `[indart:manager_emails]`, resolved from `indart_site.settings: manager_emails`.
 
 ## Retention
 

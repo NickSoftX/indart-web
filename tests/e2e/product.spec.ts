@@ -70,7 +70,7 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
     };
   });
   expect(visualAudit.heroObjectPosition).toContain("50% 71%");
-  expect(visualAudit.heroSource).toMatch(/indart_product_hero_(desktop|tablet|mobile)_/);
+  expect(visualAudit.heroSource).toMatch(/(indart_product_hero_(desktop|tablet|mobile)_|static\.wixstatic\.com\/media\/)/);
   expect(visualAudit.mainBackground).toBe("rgb(255, 255, 255)");
   expect(visualAudit.articleBackground).toBe("rgb(255, 255, 255)");
 
