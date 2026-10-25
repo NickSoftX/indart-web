@@ -119,14 +119,14 @@ main:has(.node--type-product){background:#fff}
 .msg-btn--wa{background:#99cf80}
 .msg-btn--tg{background:#6aafcc}
 
-.p-projects{position:relative;min-height:calc(53.26 * var(--vw));padding:calc(calc(27.92 * var(--vw)) - 220px) 0 0}
+.p-projects{position:relative;min-height:calc(53.26 * var(--vw));padding:96px 0 0}
 .p-projects__track{display:flex;gap:25px;padding:0 calc(1.32 * var(--vw));scroll-padding:0 calc(1.32 * var(--vw));overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .p-projects__track::-webkit-scrollbar{display:none}
 .p-projects__item{flex:0 0 330px;height:440px;scroll-snap-align:start;padding:0;border:0;background:#000;cursor:zoom-in}
 .p-projects__item .indart-media{display:block;width:100%;height:100%}
 .p-projects__item .indart-media__img{width:100%;height:100%;object-fit:cover}
 .p-projects__item:focus-visible{outline:2px solid #b0cb1f;outline-offset:2px}
-.p-projects__btn{position:absolute;top:calc(calc(27.92 * var(--vw)) - 220px + 195px);width:50px;height:50px;border-radius:50%;background:#fff;border:0;display:flex;align-items:center;justify-content:center;color:#131313;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.p-projects__btn{position:absolute;top:291px;width:50px;height:50px;border-radius:50%;background:#fff;border:0;display:flex;align-items:center;justify-content:center;color:#131313;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .p-projects__btn svg{width:12px;height:20px;fill:currentColor}
 .p-projects__btn--next{right:calc(calc(1.25 * var(--vw)) + 24px)}
 .p-projects__btn--prev{left:calc(calc(1.25 * var(--vw)) + 24px)}
@@ -253,9 +253,9 @@ main:has(.node--type-product){background:#fff}
   .p-msg__btns{gap:40px;margin-top:14px}
   .msg-btn{height:50px;width:154px}
   .msg-btn--tg{width:150px}
-  .p-projects{min-height:0;padding:141px 0 92px}
+  .p-projects{min-height:0;padding:96px 0 92px}
   .p-projects__track{padding:0 14px;scroll-padding:0 14px}
-  .p-projects__btn{top:336px}
+  .p-projects__btn{top:291px}
   .p-projects__btn--next{right:38px}
   .p-projects__btn--prev{left:38px}
 }
