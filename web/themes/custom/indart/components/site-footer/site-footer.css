@@ -1,4 +1,4 @@
-.site-footer{position:relative;background:var(--c-footer);color:var(--c-white);padding:44px 0 calc(calc(2.5 * var(--vw)) + 8px)}
+.site-footer{position:relative;background:var(--c-footer);color:var(--c-white);padding:44px 0 calc(calc(2.5 * var(--vw)) + 42px)}
 .ftr-layout{display:grid;grid-template-columns:calc(28.4 * var(--vw)) calc(22.29 * var(--vw)) calc(22.015 * var(--vw)) calc(18.955 * var(--vw));align-items:start;padding-inline:calc(4.17 * var(--vw))}
 .ftr-main{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .ftr-logo{display:block;width:151px;height:38px}
@@ -6,16 +6,40 @@
 .ftr-contacts{margin-top:22px;font-size:18px;line-height:36px}
 .ftr-contacts a,.ftr-contacts .addr{display:block}
 .ftr-contacts .addr{max-width:210px}
+.ftr-contacts .block{margin:0}
+.ftr-contacts .block .field--name-body{margin:0}
+.ftr-contacts .block .field--name-body > *:first-child{margin-top:0}
+.ftr-contacts .block .field--name-body > *:last-child{margin-bottom:0}
+.ftr-contacts .block p{margin:0}
 .ftr-social{margin-top:25px;display:flex;flex-wrap:wrap;gap:17px}
-.ftr-social__link{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;line-height:0;transition:opacity 150ms ease}
-.ftr-social__link:hover,.ftr-social__link:focus-visible{opacity:.8}
+.ftr-social__link{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;line-height:0;transition:opacity 150ms ease,transform 150ms ease}
+.ftr-social__link:hover,.ftr-social__link:focus-visible{opacity:.9;transform:translateY(-1px) scale(1.04)}
 .ftr-social__icon{display:block;width:100%;height:100%;line-height:0}
 .ftr-social__icon svg{display:block;width:100%;height:100%}
+.ftr-social .block{margin:0}
+.ftr-social .menu{display:flex;flex-wrap:wrap;gap:17px;margin:0;padding:0;list-style:none}
+.ftr-social .menu li{margin:0;line-height:0}
+.ftr-social .menu a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;font-size:12px;line-height:1;text-transform:uppercase;transition:opacity 150ms ease}
+.ftr-social .menu a:hover,.ftr-social .menu a:focus-visible{opacity:.8}
+.ftr-social .menu a svg{display:block;width:100%;height:100%}
 .ftr-col h4{font-size:18px;line-height:28.8px;color:var(--c-white);margin-bottom:20px}
 .ftr-col ul{margin:0;padding:0;list-style:none}
 .ftr-col li{font-size:18px;line-height:28.8px;color:var(--c-link);min-height:28.8px}
 .ftr-col li a,.ftr-col li span{display:block;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:normal}
-.ftr-copy{margin:calc(calc(2.5 * var(--vw)) + 12px) 0 0;padding-inline:calc(4.17 * var(--vw));font-size:12px;line-height:16.8px;color:var(--c-nav);white-space:pre}
+.ftr-col .block{margin:0}
+.ftr-col .block h2{font-size:18px;line-height:28.8px;color:var(--c-white);margin:0 0 20px}
+.ftr-col .menu{margin:0;padding:0;list-style:none}
+.ftr-col .menu li{font-size:18px;line-height:28.8px;color:var(--c-link);min-height:28.8px;margin:0}
+.ftr-col .menu li a,.ftr-col .menu li span{display:block;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:normal}
+.ftr-col .menu li a{display:inline-block;position:relative}
+.ftr-col .menu li a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:#b0cb1f;transform:scaleX(0);transform-origin:left;transition:transform .2s ease-out}
+.ftr-col .menu li a[aria-current="page"]::after{transform:scaleX(1)}
+.ftr-col .menu li a:not([aria-current="page"]):hover::after,.ftr-col .menu li a:not([aria-current="page"]):focus-visible::after{transform:scaleX(1)}
+.ftr-copy{margin:calc(calc(2.5 * var(--vw)) + 12px) 0 0;padding-inline:calc(4.17 * var(--vw));font-size:12px;line-height:16.8px;color:var(--c-nav);white-space:normal}
+.ftr-copy .block{margin:0}
+.ftr-copy .block .field--name-body{margin:0}
+.ftr-copy .block .field--name-body > *:first-child{margin-top:0}
+.ftr-copy .block .field--name-body > *:last-child{margin-bottom:0}
 .site-footer a:focus-visible{outline:2px solid #b0cb1f;outline-offset:2px}
 
 @media (min-width:1601px){
@@ -24,20 +48,24 @@
   .ftr-copy{margin-top:calc(2.5vw + 12px);padding-inline:4.17vw}
 }
 
-@media (max-width:1000px){
-  .site-footer{padding:38px 0 28px}
-  .ftr-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:34px;row-gap:36px;padding-inline:calc(4.23 * var(--vw))}
-  .ftr-main{grid-column:1}
-  .ftr-col--1{grid-column:2}
-  .ftr-col--2{grid-column:1}
-  .ftr-col--3{grid-column:2}
-  .ftr-contacts{margin-top:17px;font-size:15px;line-height:30px}
+@media (max-width:1300px) and (min-width:1001px){
+  .site-footer{padding-bottom:calc(calc(2.5 * var(--vw)) + 47px)}
+}
+
+@media (max-width:1000px) and (min-width:751px){
+  .site-footer{padding-top:44px;padding-bottom:calc(calc(2.35 * var(--vw)) + 34px)}
+  .ftr-layout{grid-template-columns:calc(28.4 * var(--vw)) calc(22.29 * var(--vw)) calc(22.015 * var(--vw)) calc(18.955 * var(--vw));padding-inline:calc(4.23 * var(--vw))}
+  .ftr-contacts{margin-top:18px;font-size:17px;line-height:34px}
   .ftr-contacts .addr{max-width:130px}
-  .ftr-social{margin-top:18px;gap:9px}
-  .ftr-social__link{width:41px;height:41px}
-  .ftr-col h4{font-size:15px;line-height:24px;margin-bottom:17px}
-  .ftr-col li{font-size:16px;line-height:25.6px;min-height:25.6px}
-  .ftr-copy{margin-top:28px;padding-inline:calc(4.23 * var(--vw))}
+  .ftr-social{margin-top:20px;gap:10px}
+  .ftr-social__link{width:43px;height:43px}
+  .ftr-social .menu{gap:10px}
+  .ftr-social .menu a{min-width:43px;height:43px}
+  .ftr-col h4{font-size:17px;line-height:26px;margin-bottom:18px}
+  .ftr-col li{font-size:17px;line-height:29px;min-height:29px}
+  .ftr-col .block h2{font-size:17px;line-height:26px;margin-bottom:18px}
+  .ftr-col .menu li{font-size:17px;line-height:29px;min-height:29px}
+  .ftr-copy{margin-top:26px;padding-inline:calc(4.23 * var(--vw))}
 }
 
 @media (max-width:750px){
@@ -47,6 +75,8 @@
   .ftr-contacts{margin-top:20px;font-size:16px;line-height:32px}
   .ftr-contacts .addr{max-width:none}
   .ftr-social{margin-top:24px;gap:21px}
+  .ftr-social .menu{gap:21px}
   .ftr-col h4{font-size:16px;line-height:25.6px;margin-bottom:18px}
+  .ftr-col .block h2{font-size:16px;line-height:25.6px;margin-bottom:18px}
   .ftr-copy{margin-top:36px;padding-inline:13px;text-align:center;white-space:normal}
 }

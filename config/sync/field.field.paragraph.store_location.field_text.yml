@@ -1,0 +1,22 @@
+uuid: 7542d8c9-2ba9-4ce4-95d3-9344be91de00
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_text
+    - paragraphs.paragraphs_type.store_location
+  module:
+    - text
+id: paragraph.store_location.field_text
+field_name: field_text
+entity_type: paragraph
+bundle: store_location
+label: 'Extra lines'
+description: 'Additional text lines displayed in store details.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

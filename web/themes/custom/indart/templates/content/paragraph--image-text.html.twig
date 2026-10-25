@@ -3,7 +3,7 @@
   <section class="c-design" data-cf-image-text>
     {{ indart_cf_image_text_image|default('') }}
     {% for paragraph in indart_cf_image_text_paragraphs|default([]) %}
-      <div class="t-lead">{{ paragraph|raw }}</div>
+      <div class="t-lead">{{ paragraph }}</div>
     {% endfor %}
   </section>
 </div>

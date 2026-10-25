@@ -1,0 +1,23 @@
+uuid: 2f5b6187-56fb-4bcd-920c-9cd0f83d2f6e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - image.style.indart_cf_grid_1400_webp
+    - image.style.indart_cf_grid_960_webp
+    - image.style.indart_cf_grid_480_webp
+id: indart_cf_grid
+label: 'Custom furniture grid image'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(max-width:750px) 100vw, (max-width:1000px) 32vw, 33vw'
+      sizes_image_styles:
+        - indart_cf_grid_1400_webp
+        - indart_cf_grid_960_webp
+        - indart_cf_grid_480_webp
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: indart_cf_grid_960_webp

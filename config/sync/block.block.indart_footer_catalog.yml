@@ -1,0 +1,25 @@
+uuid: 0f5f8f5b-2d56-4c0f-9f57-5a98d4bfb6d1
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.indart_footer_1
+  module:
+    - system
+  theme:
+    - indart
+id: indart_footer_catalog
+theme: indart
+region: footer
+weight: 10
+provider: null
+plugin: 'system_menu_block:indart_footer_1'
+settings:
+  id: 'system_menu_block:indart_footer_1'
+  label: Catalog
+  label_display: visible
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: false
+visibility: {  }

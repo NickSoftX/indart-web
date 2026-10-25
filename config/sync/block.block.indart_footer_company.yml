@@ -1,0 +1,25 @@
+uuid: 3a008762-0d5f-4258-ae82-15a54c0e2d9c
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.indart_footer_3
+  module:
+    - system
+  theme:
+    - indart
+id: indart_footer_company
+theme: indart
+region: footer
+weight: 12
+provider: null
+plugin: 'system_menu_block:indart_footer_3'
+settings:
+  id: 'system_menu_block:indart_footer_3'
+  label: Compania
+  label_display: visible
+  provider: system
+  level: 1
+  depth: 2
+  expand_all_items: false
+visibility: {  }

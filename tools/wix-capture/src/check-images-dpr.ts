@@ -9,6 +9,7 @@ type Sample = {
   displayedWidth: number;
   naturalWidth: number;
   currentSrc: string;
+  sourceSrcsets: string[];
   originalUrl: string | null;
 };
 
@@ -22,6 +23,13 @@ const VIEWPORTS = [390, 875, 1440];
 const DPR = 2;
 const MIN_FACTOR = 1.8;
 const MIN_COMPONENT_WIDTH = 80;
+const REQUIRED_DUAL_FORMAT_STYLES = [
+  "indart_cf_",
+  "indart_product_hero_",
+  "indart_hero_poster_",
+  "indart_project_portrait_",
+  "indart_variant_card_",
+];
 
 const TOOL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECT_ROOT = path.resolve(TOOL_ROOT, "..", "..");
@@ -51,6 +59,24 @@ function deriveStyledWidth(styledUrl: string): number | null {
   }
   const width = Number.parseInt(styleMatch[1], 10);
   return Number.isFinite(width) && width > 0 ? width : null;
+}
+
+function deriveStyleId(styledUrl: string): string | null {
+  const match = styledUrl.match(/\/styles\/([^/]+)\//i);
+  return match?.[1] ?? null;
+}
+
+function extractFormatsFromSrcsets(urls: string[]): Set<string> {
+  const formats = new Set<string>();
+  const formatPattern = /\.(avif|webp)(?:[?\s,]|$)/gi;
+  for (const entry of urls) {
+    for (const match of entry.matchAll(formatPattern)) {
+      if (match[1]) {
+        formats.add(match[1].toLowerCase());
+      }
+    }
+  }
+  return formats;
 }
 
 async function fetchOriginalMeta(page: Page, url: string): Promise<OriginalMeta> {
@@ -128,6 +154,9 @@ async function run(): Promise<void> {
                   displayedWidth: Math.round(rect.width * 100) / 100,
                   naturalWidth: img.naturalWidth || 0,
                   currentSrc: currentSrc ? new URL(currentSrc, document.baseURI).toString() : "",
+                  sourceSrcsets: Array.from(img.closest("picture")?.querySelectorAll("source") ?? [])
+                    .map((source) => source.getAttribute("srcset") || "")
+                    .filter((value) => value !== ""),
                 };
               })
               .filter((item) => item.currentSrc !== "" && item.naturalWidth > 0);
@@ -189,6 +218,25 @@ async function run(): Promise<void> {
     }];
   });
 
+  const formatFailures = allSamples.flatMap((sample) => {
+    const styleId = deriveStyleId(sample.currentSrc);
+    if (!styleId || !REQUIRED_DUAL_FORMAT_STYLES.some((prefix) => styleId.startsWith(prefix))) {
+      return [];
+    }
+    const formats = extractFormatsFromSrcsets([sample.currentSrc, ...sample.sourceSrcsets]);
+    const missingFormats = ["avif", "webp"].filter((format) => !formats.has(format));
+    if (missingFormats.length === 0) {
+      return [];
+    }
+    return [{
+      page: sample.page,
+      viewport: sample.viewport,
+      styleId,
+      currentSrc: sample.currentSrc,
+      missingFormats,
+    }];
+  });
+
   const report = {
     generatedAt: new Date().toISOString(),
     baseUrl,
@@ -197,7 +245,8 @@ async function run(): Promise<void> {
     pages,
     samples: allSamples.length,
     failures,
-    pass: failures.length === 0,
+    formatFailures,
+    pass: failures.length === 0 && formatFailures.length === 0,
   };
 
   await ensureDir(path.dirname(OUT_FILE));
@@ -206,6 +255,7 @@ async function run(): Promise<void> {
     pass: report.pass,
     samples: report.samples,
     failures: report.failures.length,
+    formatFailures: report.formatFailures.length,
     output: OUT_FILE,
   }, null, 2));
 

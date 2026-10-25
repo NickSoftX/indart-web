@@ -1,0 +1,19 @@
+uuid: 374ddda2-0488-4fcc-acf1-44dc6a8da709
+langcode: ro
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+id: paragraph.field_geo
+field_name: field_geo
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

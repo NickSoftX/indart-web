@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.node.card
     - field.field.node.page.field_components
+    - field.field.node.page.field_metatag
     - field.field.node.page.field_needs_translation
     - node.type.page
   module:
@@ -21,5 +22,6 @@ content:
     region: content
 hidden:
   field_components: true
+  field_metatag: true
   field_needs_translation: true
   langcode: true

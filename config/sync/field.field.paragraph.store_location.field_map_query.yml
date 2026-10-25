@@ -1,0 +1,19 @@
+uuid: c670f084-1707-4dd0-a95f-62e509ff9eb5
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_map_query
+    - paragraphs.paragraphs_type.store_location
+id: paragraph.store_location.field_map_query
+field_name: field_map_query
+entity_type: paragraph
+bundle: store_location
+label: 'Map query'
+description: 'Query used to build embedded map URL.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

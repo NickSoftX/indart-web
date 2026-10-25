@@ -5,14 +5,46 @@ dependencies:
   config:
     - field.field.paragraph.spec_row.field_default_option_index
     - field.field.paragraph.spec_row.field_label
+    - field.field.paragraph.spec_row.field_link
     - field.field.paragraph.spec_row.field_value
     - paragraphs.paragraphs_type.spec_row
+  module:
+    - link
 id: paragraph.spec_row.default
 targetEntityType: paragraph
 bundle: spec_row
 mode: default
-content: {  }
+content:
+  field_label:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_value:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
 hidden:
   field_default_option_index: true
-  field_label: true
-  field_value: true
+  langcode: true

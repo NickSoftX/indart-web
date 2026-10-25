@@ -1,0 +1,47 @@
+uuid: 42a8fd61-cbae-47f2-9c6f-22fcf563a6af
+langcode: ro
+status: true
+dependencies:
+  config:
+    - image.style.indart_product_hero_desktop_1440_webp
+    - image.style.indart_product_hero_desktop_2000_webp
+    - image.style.indart_product_hero_desktop_2880_webp
+    - image.style.indart_product_hero_mobile_1170_webp
+    - image.style.indart_product_hero_mobile_390_webp
+    - image.style.indart_product_hero_mobile_780_webp
+    - image.style.indart_product_hero_tablet_1750_webp
+    - image.style.indart_product_hero_tablet_875_webp
+id: indart_product_hero
+label: 'Product hero image'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: 100vw
+      sizes_image_styles:
+        - indart_product_hero_desktop_2880_webp
+        - indart_product_hero_desktop_2000_webp
+        - indart_product_hero_desktop_1440_webp
+    breakpoint_id: indart.desktop
+    multiplier: 1x
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: 100vw
+      sizes_image_styles:
+        - indart_product_hero_tablet_1750_webp
+        - indart_product_hero_tablet_875_webp
+    breakpoint_id: indart.tablet
+    multiplier: 1x
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: 100vw
+      sizes_image_styles:
+        - indart_product_hero_mobile_1170_webp
+        - indart_product_hero_mobile_780_webp
+        - indart_product_hero_mobile_390_webp
+    breakpoint_id: indart.mobile
+    multiplier: 1x
+breakpoint_group: indart
+fallback_image_style: indart_product_hero_desktop_2000_webp

@@ -1,0 +1,54 @@
+uuid: 5810dc29-ba06-4a9e-a973-ea1e3d06be45
+langcode: ro
+status: true
+dependencies:
+  config:
+    - image.style.indart_hero_poster_desktop_1280_webp
+    - image.style.indart_hero_poster_desktop_1600_webp
+    - image.style.indart_hero_poster_desktop_1920_webp
+    - image.style.indart_hero_poster_desktop_2000_webp
+    - image.style.indart_hero_poster_mobile_1200_webp
+    - image.style.indart_hero_poster_mobile_1600_webp
+    - image.style.indart_hero_poster_mobile_1920_webp
+    - image.style.indart_hero_poster_mobile_720_webp
+    - image.style.indart_hero_poster_mobile_900_webp
+id: indart_hero_poster
+label: 'Hero poster image'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: 100vw
+      sizes_image_styles:
+        - indart_hero_poster_desktop_2000_webp
+        - indart_hero_poster_desktop_1920_webp
+        - indart_hero_poster_desktop_1600_webp
+        - indart_hero_poster_desktop_1280_webp
+    breakpoint_id: indart.desktop
+    multiplier: 1x
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: 100vw
+      sizes_image_styles:
+        - indart_hero_poster_mobile_1920_webp
+        - indart_hero_poster_mobile_1600_webp
+        - indart_hero_poster_mobile_1200_webp
+        - indart_hero_poster_mobile_900_webp
+        - indart_hero_poster_mobile_720_webp
+    breakpoint_id: indart.tablet
+    multiplier: 1x
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: 100vw
+      sizes_image_styles:
+        - indart_hero_poster_mobile_1920_webp
+        - indart_hero_poster_mobile_1600_webp
+        - indart_hero_poster_mobile_1200_webp
+        - indart_hero_poster_mobile_900_webp
+        - indart_hero_poster_mobile_720_webp
+    breakpoint_id: indart.mobile
+    multiplier: 1x
+breakpoint_group: indart
+fallback_image_style: indart_hero_poster_desktop_1920_webp

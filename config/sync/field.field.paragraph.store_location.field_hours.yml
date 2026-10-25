@@ -1,0 +1,21 @@
+uuid: ccf35369-c79e-486f-9c3d-4532d70be2f8
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hours
+    - paragraphs.paragraphs_type.store_location
+  module:
+    - office_hours
+id: paragraph.store_location.field_hours
+field_name: field_hours
+entity_type: paragraph
+bundle: store_location
+label: 'Opening hours'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: office_hours

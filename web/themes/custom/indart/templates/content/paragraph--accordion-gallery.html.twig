@@ -15,7 +15,7 @@
           <div class="acc__panel" id="acc-{{ item.id }}" role="region" aria-labelledby="acc-{{ item.id }}-btn">
             <div>
               {% if item.text %}
-                <div class="acc__text">{{ item.text|raw }}</div>
+                <div class="acc__text">{{ item.text }}</div>
               {% endif %}
               {% if item.images is not empty %}
                 <div class="slider" data-slider="{{ item.group }}">

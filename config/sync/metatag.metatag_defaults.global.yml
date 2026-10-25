@@ -9,9 +9,19 @@ label: Global
 tags:
   canonical_url: '[current-page:url]'
   title: '[current-page:title] | [site:name]'
+  description: '[current-page:title]'
   schema_web_site_type: WebSite
   schema_web_site_name: '[site:name]'
   schema_web_site_url: '[site:url]'
+  schema_organization_type: Organization
+  schema_organization_id: '[site:url]#organization'
+  schema_organization_name: '[indart_seo:organization_name]'
+  schema_organization_legal_name: '[indart_seo:organization_legal_name]'
+  schema_organization_address: '[indart_seo:organization_address]'
+  schema_organization_url: '[site:url]'
+  schema_organization_logo: '[site:url]themes/custom/indart/images/logo-indart.svg'
+  schema_organization_telephone: '[indart_seo:organization_telephone]'
+  schema_organization_same_as: '[indart_seo:organization_same_as]'
   og_type: website
   og_site_name: '[site:name]'
   og_title: '[current-page:title]'
@@ -23,4 +33,3 @@ tags:
   schema_web_page_type: WebPage
   schema_web_page_breadcrumb: 'No'
   schema_web_page_description: '[current-page:title]'
-  description: '[current-page:title]'

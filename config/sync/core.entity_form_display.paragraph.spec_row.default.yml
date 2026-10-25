@@ -5,8 +5,11 @@ dependencies:
   config:
     - field.field.paragraph.spec_row.field_default_option_index
     - field.field.paragraph.spec_row.field_label
+    - field.field.paragraph.spec_row.field_link
     - field.field.paragraph.spec_row.field_value
     - paragraphs.paragraphs_type.spec_row
+  module:
+    - link
 id: paragraph.spec_row.default
 targetEntityType: paragraph
 bundle: spec_row
@@ -14,7 +17,7 @@ mode: default
 content:
   field_default_option_index:
     type: number
-    weight: 2
+    weight: 3
     region: content
     settings:
       placeholder: '0'
@@ -26,6 +29,14 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_link:
+    type: link_default
+    weight: 2
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
     third_party_settings: {  }
   field_value:
     type: string_textfield

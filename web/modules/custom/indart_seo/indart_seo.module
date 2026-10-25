@@ -1,0 +1,145 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\Component\Serialization\Json;
+use Drupal\Core\Language\LanguageInterface;
+use Drupal\Core\Render\BubbleableMetadata;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_page_attachments().
+ */
+function indart_seo_page_attachments(array &$attachments): void {
+  $node = \Drupal::routeMatch()->getParameter("node");
+  if (!$node instanceof NodeInterface) {
+    return;
+  }
+
+  $defaultLangcode = \Drupal::languageManager()->getDefaultLanguage()->getId();
+  $defaultNode = $node->hasTranslation($defaultLangcode) ? $node->getTranslation($defaultLangcode) : $node;
+  $attachments["#attached"]["html_head"][] = [
+    [
+      "#tag" => "link",
+      "#attributes" => [
+        "rel" => "alternate",
+        "hreflang" => "x-default",
+        "href" => $defaultNode->toUrl("canonical", ["absolute" => TRUE])->toString(),
+      ],
+      "#cache" => [
+        "tags" => $defaultNode->getCacheTags(),
+        "contexts" => ["url.path"],
+      ],
+    ],
+    "indart_seo_xdefault_node_" . (string) $defaultNode->id(),
+  ];
+
+  $builder = \Drupal::service("indart_seo.schema_builder");
+  if (!$builder->isContactPage($node)) {
+    return;
+  }
+
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  $payload = $builder->buildContactGraph($node, $langcode);
+  $graph = $payload["graph"] ?? [];
+  if (!is_array($graph) || $graph === []) {
+    return;
+  }
+
+  $json = Json::encode($graph);
+  $attachments["#attached"]["html_head"][] = [
+    [
+      "#tag" => "script",
+      "#attributes" => ["type" => "application/ld+json"],
+      "#value" => $json,
+      "#cache" => [
+        "tags" => is_array($payload["cache_tags"] ?? NULL) ? $payload["cache_tags"] : [],
+        "contexts" => ["languages:language_content", "url.path"],
+      ],
+    ],
+    "indart_seo_contact_schema_" . (string) $node->id(),
+  ];
+}
+
+/**
+ * Implements hook_token_info().
+ */
+function indart_seo_token_info(): array {
+  return [
+    "types" => [
+      "indart_seo" => [
+        "name" => t("INDART SEO"),
+        "description" => t("SEO tokens resolved from editable contact/footer components."),
+      ],
+    ],
+    "tokens" => [
+      "indart_seo" => [
+        "organization_name" => [
+          "name" => t("Organization name"),
+          "description" => t("Schema Organization name."),
+        ],
+        "organization_legal_name" => [
+          "name" => t("Organization legal name"),
+          "description" => t("Schema Organization legalName."),
+        ],
+        "organization_tax_id" => [
+          "name" => t("Organization tax ID"),
+          "description" => t("Schema Organization taxID."),
+        ],
+        "organization_vat_id" => [
+          "name" => t("Organization VAT ID"),
+          "description" => t("Schema Organization vatID."),
+        ],
+        "organization_address" => [
+          "name" => t("Organization address"),
+          "description" => t("Schema Organization streetAddress."),
+        ],
+        "organization_telephone" => [
+          "name" => t("Organization telephone"),
+          "description" => t("Primary organization telephone in E.164."),
+        ],
+        "organization_email" => [
+          "name" => t("Organization email"),
+          "description" => t("Primary organization email."),
+        ],
+        "organization_same_as" => [
+          "name" => t("Organization sameAs"),
+          "description" => t("Comma-separated social profile URLs."),
+        ],
+        "default_og_image" => [
+          "name" => t("Default OG image"),
+          "description" => t("Absolute fallback OG image URL (1200x630 style)."),
+        ],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_tokens().
+ *
+ * @param array<string, mixed> $data
+ *   Unused token data.
+ * @param array<string, array<int, string>>|null $options
+ *   Token options.
+ */
+function indart_seo_tokens(string $type, array $tokens, array $data, array $options = [], ?BubbleableMetadata $bubbleable_metadata = NULL): array {
+  if ($type !== "indart_seo") {
+    return [];
+  }
+
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  $values = \Drupal::service("indart_seo.schema_builder")->organizationTokenValues($langcode);
+  if ($bubbleable_metadata) {
+    $bubbleable_metadata->addCacheContexts(["languages:language_content"]);
+    $bubbleable_metadata->addCacheTags(["config:indart_site.settings", "config:block.block.indart_footer_contacts", "config:system.menu.indart_social"]);
+  }
+
+  $replacements = [];
+  foreach ($tokens as $name => $original) {
+    if (isset($values[$name])) {
+      $replacements[$original] = (string) $values[$name];
+    }
+  }
+  return $replacements;
+}

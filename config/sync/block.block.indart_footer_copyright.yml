@@ -1,0 +1,23 @@
+uuid: 829cbab8-a32f-4b28-a6ad-79d2b8be4c44
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:f1a438db-63f6-45f0-a41d-ec5a4f1fdab7'
+  module:
+    - block_content
+  theme:
+    - indart
+id: indart_footer_copyright
+theme: indart
+region: footer
+weight: 50
+provider: null
+plugin: 'block_content:f1a438db-63f6-45f0-a41d-ec5a4f1fdab7'
+settings:
+  id: 'block_content:f1a438db-63f6-45f0-a41d-ec5a4f1fdab7'
+  label: 'Footer copyright'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

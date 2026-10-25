@@ -1,0 +1,23 @@
+uuid: 2e50703b-dbb6-430b-8a77-f0898c6197dd
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'block_content:basic:7612d3f9-74b8-4fbe-9f99-bf0d12bc8921'
+  module:
+    - block_content
+  theme:
+    - indart
+id: indart_footer_contacts
+theme: indart
+region: footer
+weight: 0
+provider: null
+plugin: 'block_content:7612d3f9-74b8-4fbe-9f99-bf0d12bc8921'
+settings:
+  id: 'block_content:7612d3f9-74b8-4fbe-9f99-bf0d12bc8921'
+  label: 'Footer contacts'
+  label_display: '0'
+  provider: block_content
+  view_mode: full
+visibility: {  }

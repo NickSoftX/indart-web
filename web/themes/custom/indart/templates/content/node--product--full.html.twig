@@ -24,7 +24,7 @@
     {% endif %}
     <h1 class="p-title">{{ intro_title }}</h1>
     {% if product.lead %}
-      <div class="p-lead">{{ product.lead|raw }}</div>
+      <div class="p-lead">{{ product.lead }}</div>
     {% endif %}
   </section>
 
@@ -182,7 +182,7 @@
   {% endif %}
 
   {% if product.price_note %}
-    <div class="p-note">{{ product.price_note|raw }}</div>
+    <div class="p-note">{{ product.price_note }}</div>
   {% endif %}
   <button class="p-cta" type="button" data-order="{{ intro_title }}" data-order-variant-id="">{{ 'Solicită o ofertă'|t({}, {'context': 'indart'}) }}</button>
 
@@ -208,7 +208,7 @@
       </div>
       {% for tab in info_tabs %}
         <div class="tabs__panel" role="tabpanel" id="p-{{ tab.id }}" aria-labelledby="t-{{ tab.id }}"{{ not loop.first ? ' hidden' : '' }}>
-          {{ tab.content|raw }}
+          {{ tab.content }}
         </div>
       {% endfor %}
     </section>

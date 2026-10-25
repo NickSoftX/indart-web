@@ -1,23 +1,5 @@
-phones:
-  - '+373 67 200 500'
-  - '+373 79 300 700'
-emails:
-  - 'office@indart.md'
-footer_display:
-  phones:
-    - '+373 67 200 500'
-    - '+373 79 300 700'
-  emails:
-    - 'office@indart.md'
-main_address: 'Chișinău, Republica Moldova'
-map_url: 'https://maps.google.com'
-legal_data: ''
-copyright: '© 2004–2026 INDART. ALL RIGHTS RESERVED.'
-social:
-  facebook: ''
-  instagram: ''
-  youtube: ''
-  tiktok: ''
+contact_page_nid: 0
+manager_emails: []
 image_quality:
   webp: 85
   avif: 88
@@ -28,3 +10,4 @@ messenger:
 erp:
   endpoint_url: ''
   timeout: 10
+show_language_switcher: false

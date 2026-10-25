@@ -454,6 +454,7 @@
   width: calc(56.25 * var(--vw));
   height: calc(37.5 * var(--vw));
   margin-left: calc(22.15 * var(--vw));
+  margin-bottom: 5px;
 }
 
 .ind-c .c-design .indart-media .indart-media__img {
@@ -729,11 +730,17 @@
   transition: border-color .2s, background-color .2s, box-shadow .2s;
 }
 
-.ind-c .lf textarea {
+.ind-c .lf textarea,
+.ind-c .lf textarea.lf__input {
   min-height: 104px;
   height: auto;
   padding: 14px 16px;
   resize: vertical;
+}
+
+.ind-c .lf textarea.in.lf__input {
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
 }
 
 .ind-c .lf input::placeholder,
@@ -1493,6 +1500,7 @@
     width: calc(79.77 * var(--vw));
     height: calc(49.94 * var(--vw));
     margin-left: calc(10.06 * var(--vw));
+    margin-bottom: 0;
   }
 
   .ind-c .c-design .t-lead:first-of-type {

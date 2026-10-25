@@ -6,7 +6,7 @@
         <h2 class="h-sec{{ indart_contact_section_heading.tight ? ' h-sec--wide' : '' }}">{{ indart_contact_section_heading.title }}</h2>
       {% endif %}
       {% if indart_contact_section_heading.intro %}
-        <p class="t-lead">{{ indart_contact_section_heading.intro|striptags }}</p>
+        <p class="t-lead">{{ indart_contact_section_heading.intro }}</p>
       {% endif %}
     </div>
   </section>
@@ -19,7 +19,7 @@
       {% endif %}
       {% if indart_cf_section_heading.intro %}
         {% set intro_has_lead_class = indart_cf_section_heading.intro_variant != 'lead_20' %}
-        <p{{ intro_has_lead_class ? ' class="t-lead"' : '' }}>{{ indart_cf_section_heading.intro|raw }}</p>
+        <p{{ intro_has_lead_class ? ' class="t-lead"' : '' }}>{{ indart_cf_section_heading.intro }}</p>
       {% endif %}
     </section>
   </div>

@@ -1,0 +1,23 @@
+uuid: c89e3368-8b0f-4de4-98f6-93681928f7d4
+langcode: ro
+status: true
+dependencies:
+  config:
+    - image.style.indart_variant_card_1380_webp
+    - image.style.indart_variant_card_750_webp
+    - image.style.indart_variant_card_375_webp
+id: indart_variant_card
+label: 'Product variant card'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(max-width:750px) 100vw, (max-width:1000px) 50vw, 46vw'
+      sizes_image_styles:
+        - indart_variant_card_1380_webp
+        - indart_variant_card_750_webp
+        - indart_variant_card_375_webp
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: indart_variant_card_750_webp

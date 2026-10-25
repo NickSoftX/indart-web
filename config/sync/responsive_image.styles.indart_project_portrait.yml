@@ -1,0 +1,25 @@
+uuid: 67dc4861-267f-41dc-bbdd-af988e7ba458
+langcode: ro
+status: true
+dependencies:
+  config:
+    - image.style.indart_project_portrait_330_webp
+    - image.style.indart_project_portrait_623_webp
+    - image.style.indart_project_portrait_660_webp
+    - image.style.indart_project_portrait_990_webp
+id: indart_project_portrait
+label: 'Project portrait image'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: 330px
+      sizes_image_styles:
+        - indart_project_portrait_990_webp
+        - indart_project_portrait_660_webp
+        - indart_project_portrait_623_webp
+        - indart_project_portrait_330_webp
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: indart_project_portrait_330_webp

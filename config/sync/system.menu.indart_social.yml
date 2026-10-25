@@ -1,0 +1,8 @@
+uuid: 79fd13fe-ec03-45ea-a58f-0f4ca62e8d72
+langcode: en
+status: true
+dependencies: {  }
+id: indart_social
+label: Social
+description: 'Footer social links'
+locked: false

@@ -71,13 +71,17 @@ elements: |-
     '#title': Источник
   company_website:
     '#type': textfield
-    '#title': Website
+    '#title': ''
     '#title_display': invisible
     '#wrapper_attributes':
       class:
         - visually-hidden
+      aria-hidden: 'true'
+      hidden: hidden
     '#attributes':
       autocomplete: 'off'
+      tabindex: '-1'
+      aria-hidden: 'true'
   consent:
     '#type': checkbox
     '#title': 'Я согласен(на) на обработку персональных данных согласно <a href="/ru/politika-konfidentsialnosti">политике конфиденциальности</a>'

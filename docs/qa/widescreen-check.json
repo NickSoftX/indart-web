@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-10-24T10:32:20.896Z",
+  "generatedAt": "2026-10-25T09:14:25.216Z",
   "summary": {
     "totalRows": 42,
     "failures": 0,
     "heightStability": {
       "cf-ro": {
         "heights": {
-          "1728": 17834,
-          "1920": 17834,
-          "2560": 17834
+          "1728": 17859,
+          "1920": 17862,
+          "2560": 17871
         },
-        "maxDelta": 0,
-        "pass": true
+        "maxDelta": 12,
+        "pass": false
       },
       "cf-ru": {
         "heights": {
-          "1728": 17813,
-          "1920": 17813,
-          "2560": 17813
+          "1728": 17838,
+          "1920": 17841,
+          "2560": 17850
         },
-        "maxDelta": 0,
-        "pass": true
+        "maxDelta": 12,
+        "pass": false
       }
     }
   },
@@ -31,7 +31,7 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 5364,
+      "pageHeight": 5233,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -67,10 +67,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 17,
-        "col1X": 16,
-        "col2X": 16,
-        "col3X": 16
+        "contactsX": 13,
+        "col1X": 13,
+        "col2X": 13,
+        "col3X": 13,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": 36,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": 36
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -119,7 +125,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -127,7 +136,7 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 5381,
+      "pageHeight": 5250,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -163,10 +172,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 17,
-        "col1X": 16,
-        "col2X": 16,
-        "col3X": 16
+        "contactsX": 13,
+        "col1X": 13,
+        "col2X": 13,
+        "col3X": 13,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": 36,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": 36
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -215,7 +230,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -223,7 +241,7 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 16538,
+      "pageHeight": 16342,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -259,10 +277,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 17,
-        "col1X": 16,
-        "col2X": 16,
-        "col3X": 16
+        "contactsX": 13,
+        "col1X": 13,
+        "col2X": 13,
+        "col3X": 13,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": 36,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": 36
       },
       "breadcrumbFirstX": 26,
       "custom": {
@@ -274,7 +298,7 @@
           "section.c-steps-head": 164,
           "section.c-steps": 561,
           "section.c-design-head": 416,
-          "section.c-design": 473,
+          "section.c-design": 435,
           "section.grid42": 2681,
           "section.c-proj-head": 238,
           "section.grid12": 3491,
@@ -282,7 +306,7 @@
           "section.c-mat-head": 357,
           "section.c-logos": 273,
           "section.c-brands": 461,
-          "section.c-show-head": 399,
+          "section.c-show-head": 372,
           "section.c-show": 262,
           "section.c-calc": 1129,
           "section.c-faq-head": 175,
@@ -315,7 +339,7 @@
         "gridWidth": 390,
         "faqQ": {
           "x": 16,
-          "y": 13064,
+          "y": 12999,
           "w": 358,
           "h": 98
         },
@@ -326,7 +350,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -334,7 +361,7 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 16577,
+      "pageHeight": 16408,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -370,10 +397,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 17,
-        "col1X": 16,
-        "col2X": 16,
-        "col3X": 16
+        "contactsX": 13,
+        "col1X": 13,
+        "col2X": 13,
+        "col3X": 13,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": 36,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": 36
       },
       "breadcrumbFirstX": 26,
       "custom": {
@@ -385,7 +418,7 @@
           "section.c-steps-head": 85,
           "section.c-steps": 536,
           "section.c-design-head": 416,
-          "section.c-design": 499,
+          "section.c-design": 461,
           "section.grid42": 2681,
           "section.c-proj-head": 238,
           "section.grid12": 3491,
@@ -426,7 +459,7 @@
         "gridWidth": 390,
         "faqQ": {
           "x": 16,
-          "y": 13135,
+          "y": 13097,
           "w": 358,
           "h": 98
         },
@@ -437,7 +470,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -445,7 +481,7 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 8037,
+      "pageHeight": 8784,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -481,10 +517,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 17,
-        "col1X": 16,
-        "col2X": 16,
-        "col3X": 16
+        "contactsX": 13,
+        "col1X": 13,
+        "col2X": 13,
+        "col3X": 13,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": 36,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": 36
       },
       "breadcrumbFirstX": 20,
       "custom": {
@@ -533,7 +575,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -541,7 +586,7 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 7786,
+      "pageHeight": 8533,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -577,10 +622,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 17,
-        "col1X": 16,
-        "col2X": 16,
-        "col3X": 16
+        "contactsX": 13,
+        "col1X": 13,
+        "col2X": 13,
+        "col3X": 13,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": 36,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": 36
       },
       "breadcrumbFirstX": 20,
       "custom": {
@@ -629,7 +680,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -637,7 +691,7 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 2644,
+      "pageHeight": 2889,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -654,7 +708,7 @@
           "phone": {
             "x": 242,
             "y": 21,
-            "w": 165,
+            "w": 179,
             "h": 34
           },
           "nav": {
@@ -673,10 +727,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 38,
-        "col1X": 286,
-        "col2X": 483,
-        "col3X": 668
+        "contactsX": 37,
+        "col1X": 455,
+        "col2X": 37,
+        "col3X": 455,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -725,7 +785,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -733,7 +796,7 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 2623,
+      "pageHeight": 2869,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -750,7 +813,7 @@
           "phone": {
             "x": 242,
             "y": 21,
-            "w": 165,
+            "w": 179,
             "h": 34
           },
           "nav": {
@@ -769,10 +832,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 38,
-        "col1X": 286,
-        "col2X": 483,
-        "col3X": 668
+        "contactsX": 37,
+        "col1X": 455,
+        "col2X": 37,
+        "col3X": 455,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -821,7 +890,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -829,7 +901,7 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 13563,
+      "pageHeight": 13774,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -846,7 +918,7 @@
           "phone": {
             "x": 242,
             "y": 21,
-            "w": 165,
+            "w": 179,
             "h": 34
           },
           "nav": {
@@ -865,10 +937,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 38,
-        "col1X": 286,
-        "col2X": 483,
-        "col3X": 668
+        "contactsX": 37,
+        "col1X": 455,
+        "col2X": 37,
+        "col3X": 455,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 30,
       "custom": {
@@ -880,7 +958,7 @@
           "section.c-steps-head": 95,
           "section.c-steps": 784,
           "section.c-design-head": 349,
-          "section.c-design": 697,
+          "section.c-design": 693,
           "section.grid42": 3081,
           "section.c-proj-head": 349,
           "section.grid12": 866,
@@ -888,7 +966,7 @@
           "section.c-mat-head": 284,
           "section.c-logos": 467,
           "section.c-brands": 655,
-          "section.c-show-head": 256,
+          "section.c-show-head": 226,
           "section.c-show": 490,
           "section.c-calc": 1140,
           "section.c-faq-head": 174,
@@ -921,7 +999,7 @@
         "gridWidth": 875,
         "faqQ": {
           "x": 32,
-          "y": 11689,
+          "y": 11655,
           "w": 811,
           "h": 87
         },
@@ -932,7 +1010,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -940,7 +1021,7 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 13661,
+      "pageHeight": 13902,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -957,7 +1038,7 @@
           "phone": {
             "x": 242,
             "y": 21,
-            "w": 165,
+            "w": 179,
             "h": 34
           },
           "nav": {
@@ -976,10 +1057,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 38,
-        "col1X": 286,
-        "col2X": 483,
-        "col3X": 668
+        "contactsX": 37,
+        "col1X": 455,
+        "col2X": 37,
+        "col3X": 455,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 30,
       "custom": {
@@ -991,7 +1078,7 @@
           "section.c-steps-head": 95,
           "section.c-steps": 784,
           "section.c-design-head": 349,
-          "section.c-design": 756,
+          "section.c-design": 752,
           "section.grid42": 3081,
           "section.c-proj-head": 349,
           "section.grid12": 866,
@@ -1032,7 +1119,7 @@
         "gridWidth": 875,
         "faqQ": {
           "x": 32,
-          "y": 11760,
+          "y": 11756,
           "w": 811,
           "h": 87
         },
@@ -1043,7 +1130,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -1051,7 +1141,7 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 6776,
+      "pageHeight": 7427,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -1068,7 +1158,7 @@
           "phone": {
             "x": 242,
             "y": 21,
-            "w": 165,
+            "w": 179,
             "h": 34
           },
           "nav": {
@@ -1087,10 +1177,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 38,
-        "col1X": 286,
-        "col2X": 483,
-        "col3X": 668
+        "contactsX": 37,
+        "col1X": 455,
+        "col2X": 37,
+        "col3X": 455,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 21,
       "custom": {
@@ -1139,7 +1235,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -1147,7 +1246,7 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 6474,
+      "pageHeight": 7125,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -1164,7 +1263,7 @@
           "phone": {
             "x": 242,
             "y": 21,
-            "w": 165,
+            "w": 179,
             "h": 34
           },
           "nav": {
@@ -1183,10 +1282,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 38,
-        "col1X": 286,
-        "col2X": 483,
-        "col3X": 668
+        "contactsX": 37,
+        "col1X": 455,
+        "col2X": 37,
+        "col3X": 455,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 21,
       "custom": {
@@ -1235,7 +1340,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -1243,7 +1351,7 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 2939,
+      "pageHeight": 2959,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -1260,7 +1368,7 @@
           "phone": {
             "x": 266,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1279,10 +1387,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 53,
+        "contactsX": 50,
         "col1X": 391,
         "col2X": 658,
-        "col3X": 923
+        "col3X": 922,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -1331,7 +1445,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -1339,7 +1455,7 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 2939,
+      "pageHeight": 3016,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -1356,7 +1472,7 @@
           "phone": {
             "x": 266,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1375,10 +1491,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 53,
+        "contactsX": 50,
         "col1X": 391,
         "col2X": 658,
-        "col3X": 923
+        "col3X": 922,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -1427,7 +1549,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -1435,7 +1559,7 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 14334,
+      "pageHeight": 14355,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -1452,7 +1576,7 @@
           "phone": {
             "x": 266,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1471,10 +1595,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 53,
+        "contactsX": 50,
         "col1X": 391,
         "col2X": 658,
-        "col3X": 923
+        "col3X": 922,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 0,
       "custom": {
@@ -1486,7 +1616,7 @@
           "section.c-steps-head": 134,
           "section.c-steps": 602,
           "section.c-design-head": 217,
-          "section.c-design": 606,
+          "section.c-design": 607,
           "section.grid42": 4314,
           "section.c-proj-head": 227,
           "section.grid12": 1219,
@@ -1527,7 +1657,7 @@
         "gridWidth": 1200,
         "faqQ": {
           "x": 32,
-          "y": 12333,
+          "y": 12334,
           "w": 1136,
           "h": 87
         },
@@ -1538,7 +1668,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -1546,7 +1678,7 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 14281,
+      "pageHeight": 14359,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -1563,7 +1695,7 @@
           "phone": {
             "x": 266,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1582,10 +1714,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 53,
+        "contactsX": 50,
         "col1X": 391,
         "col2X": 658,
-        "col3X": 923
+        "col3X": 922,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 0,
       "custom": {
@@ -1597,7 +1735,7 @@
           "section.c-steps-head": 102,
           "section.c-steps": 602,
           "section.c-design-head": 192,
-          "section.c-design": 606,
+          "section.c-design": 607,
           "section.grid42": 4314,
           "section.c-proj-head": 227,
           "section.grid12": 1219,
@@ -1638,7 +1776,7 @@
         "gridWidth": 1200,
         "faqQ": {
           "x": 32,
-          "y": 12253,
+          "y": 12254,
           "w": 1136,
           "h": 87
         },
@@ -1649,7 +1787,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -1657,7 +1797,7 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 7427,
+      "pageHeight": 7652,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -1674,7 +1814,7 @@
           "phone": {
             "x": 266,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1693,10 +1833,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 53,
+        "contactsX": 50,
         "col1X": 391,
         "col2X": 658,
-        "col3X": 923
+        "col3X": 922,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 24,
       "custom": {
@@ -1745,7 +1891,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -1753,7 +1901,7 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 7364,
+      "pageHeight": 7647,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -1770,7 +1918,7 @@
           "phone": {
             "x": 266,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1789,10 +1937,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 53,
+        "contactsX": 50,
         "col1X": 391,
         "col2X": 658,
-        "col3X": 923
+        "col3X": 922,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 24,
       "custom": {
@@ -1841,7 +1995,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -1849,7 +2005,7 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 3257,
+      "pageHeight": 3279,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -1866,7 +2022,7 @@
           "phone": {
             "x": 285,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1885,10 +2041,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 63,
+        "contactsX": 60,
         "col1X": 469,
         "col2X": 790,
-        "col3X": 1107
+        "col3X": 1107,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -1937,7 +2099,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -1945,7 +2110,7 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 3257,
+      "pageHeight": 3279,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -1962,7 +2127,7 @@
           "phone": {
             "x": 285,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -1981,10 +2146,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 63,
+        "contactsX": 60,
         "col1X": 469,
         "col2X": 790,
-        "col3X": 1107
+        "col3X": 1107,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -2033,7 +2204,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -2041,7 +2215,7 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 16400,
+      "pageHeight": 16422,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -2058,7 +2232,7 @@
           "phone": {
             "x": 285,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2077,10 +2251,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 63,
+        "contactsX": 60,
         "col1X": 469,
         "col2X": 790,
-        "col3X": 1107
+        "col3X": 1107,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 0,
       "custom": {
@@ -2145,6 +2325,9 @@
         "noConsoleErrors": true,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true,
         "baseline1440": {
           "section.c-hero": {
             "actual": 545,
@@ -2273,10 +2456,10 @@
             "pass": true
           },
           "pageHeight": {
-            "actual": 16400,
+            "actual": 16422,
             "expected": 16400,
-            "delta": 0,
-            "pass": true
+            "delta": 22,
+            "pass": false
           }
         }
       }
@@ -2286,7 +2469,7 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 16427,
+      "pageHeight": 16449,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -2303,7 +2486,7 @@
           "phone": {
             "x": 285,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2322,10 +2505,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 63,
+        "contactsX": 60,
         "col1X": 469,
         "col2X": 790,
-        "col3X": 1107
+        "col3X": 1107,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 0,
       "custom": {
@@ -2389,7 +2578,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -2397,7 +2589,7 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 8565,
+      "pageHeight": 8657,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -2414,7 +2606,7 @@
           "phone": {
             "x": 285,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2433,10 +2625,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 63,
+        "contactsX": 60,
         "col1X": 469,
         "col2X": 790,
-        "col3X": 1107
+        "col3X": 1107,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 29,
       "custom": {
@@ -2485,7 +2683,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -2493,7 +2694,7 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 8507,
+      "pageHeight": 8599,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -2510,7 +2711,7 @@
           "phone": {
             "x": 285,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2529,10 +2730,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 63,
+        "contactsX": 60,
         "col1X": 469,
         "col2X": 790,
-        "col3X": 1107
+        "col3X": 1107,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 29,
       "custom": {
@@ -2581,7 +2788,10 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
+        "footerGapOk": true
       }
     },
     {
@@ -2589,7 +2799,7 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 3469,
+      "pageHeight": 3494,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -2606,7 +2816,7 @@
           "phone": {
             "x": 308,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2625,10 +2835,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 76,
+        "contactsX": 72,
         "col1X": 563,
-        "col2X": 946,
-        "col3X": 1324
+        "col2X": 948,
+        "col3X": 1328,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -2677,7 +2893,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -2685,7 +2903,7 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 3469,
+      "pageHeight": 3494,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -2702,7 +2920,7 @@
           "phone": {
             "x": 308,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2721,10 +2939,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 76,
+        "contactsX": 72,
         "col1X": 563,
-        "col2X": 946,
-        "col3X": 1324
+        "col2X": 948,
+        "col3X": 1328,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -2773,7 +2997,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -2781,7 +3007,7 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 17834,
+      "pageHeight": 17859,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -2798,7 +3024,7 @@
           "phone": {
             "x": 308,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -2817,10 +3043,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 76,
+        "contactsX": 72,
         "col1X": 563,
-        "col2X": 946,
-        "col3X": 1324
+        "col2X": 948,
+        "col3X": 1328,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 74,
       "custom": {
@@ -2832,7 +3064,7 @@
           "section.c-steps-head": 188,
           "section.c-steps": 602,
           "section.c-design-head": 289,
-          "section.c-design": 808,
+          "section.c-design": 807,
           "section.grid42": 5714,
           "section.c-proj-head": 304,
           "section.grid12": 1619,
@@ -2873,7 +3105,7 @@
         "gridWidth": 1600,
         "faqQ": {
           "x": 296,
-          "y": 15690,
+          "y": 15689,
           "w": 1136,
           "h": 87
         },
@@ -2885,6 +3117,8 @@
         "noConsoleErrors": true,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
         "wixDesktop": {
           "heroTitleFont": {
             "actual": 100.944,
@@ -2971,7 +3205,7 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 17813,
+      "pageHeight": 17838,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -2988,7 +3222,7 @@
           "phone": {
             "x": 308,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3007,10 +3241,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 76,
+        "contactsX": 72,
         "col1X": 563,
-        "col2X": 946,
-        "col3X": 1324
+        "col2X": 948,
+        "col3X": 1328,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 74,
       "custom": {
@@ -3022,7 +3262,7 @@
           "section.c-steps-head": 188,
           "section.c-steps": 602,
           "section.c-design-head": 257,
-          "section.c-design": 808,
+          "section.c-design": 807,
           "section.grid42": 5714,
           "section.c-proj-head": 304,
           "section.grid12": 1619,
@@ -3063,7 +3303,7 @@
         "gridWidth": 1600,
         "faqQ": {
           "x": 296,
-          "y": 15642,
+          "y": 15641,
           "w": 1136,
           "h": 87
         },
@@ -3075,6 +3315,8 @@
         "noConsoleErrors": true,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
         "wixDesktop": {
           "heroTitleFont": {
             "actual": 100.944,
@@ -3161,7 +3403,7 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 9323,
+      "pageHeight": 9328,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -3178,7 +3420,7 @@
           "phone": {
             "x": 308,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3197,10 +3439,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 76,
+        "contactsX": 72,
         "col1X": 563,
-        "col2X": 946,
-        "col3X": 1324
+        "col2X": 948,
+        "col3X": 1328,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 96,
       "custom": {
@@ -3249,7 +3497,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -3257,7 +3507,7 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 9268,
+      "pageHeight": 9273,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -3274,7 +3524,7 @@
           "phone": {
             "x": 308,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3293,10 +3543,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 76,
+        "contactsX": 72,
         "col1X": 563,
-        "col2X": 946,
-        "col3X": 1324
+        "col2X": 948,
+        "col3X": 1328,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 96,
       "custom": {
@@ -3345,7 +3601,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -3353,7 +3611,7 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 3469,
+      "pageHeight": 3497,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -3370,7 +3628,7 @@
           "phone": {
             "x": 323,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3389,10 +3647,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 84,
+        "contactsX": 80,
         "col1X": 625,
-        "col2X": 1051,
-        "col3X": 1471
+        "col2X": 1053,
+        "col3X": 1476,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -3441,7 +3705,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -3449,7 +3715,7 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 3469,
+      "pageHeight": 3497,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -3466,7 +3732,7 @@
           "phone": {
             "x": 323,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3485,10 +3751,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 84,
+        "contactsX": 80,
         "col1X": 625,
-        "col2X": 1051,
-        "col3X": 1471
+        "col2X": 1053,
+        "col3X": 1476,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -3537,7 +3809,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -3545,7 +3819,7 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 17834,
+      "pageHeight": 17862,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -3562,7 +3836,7 @@
           "phone": {
             "x": 323,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3581,10 +3855,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 84,
+        "contactsX": 80,
         "col1X": 625,
-        "col2X": 1051,
-        "col3X": 1471
+        "col2X": 1053,
+        "col3X": 1476,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 170,
       "custom": {
@@ -3596,7 +3876,7 @@
           "section.c-steps-head": 188,
           "section.c-steps": 602,
           "section.c-design-head": 289,
-          "section.c-design": 808,
+          "section.c-design": 807,
           "section.grid42": 5714,
           "section.c-proj-head": 304,
           "section.grid12": 1619,
@@ -3637,7 +3917,7 @@
         "gridWidth": 1600,
         "faqQ": {
           "x": 392,
-          "y": 15690,
+          "y": 15689,
           "w": 1136,
           "h": 87
         },
@@ -3649,6 +3929,8 @@
         "noConsoleErrors": true,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
         "wixDesktop": {
           "heroTitleFont": {
             "actual": 100.944,
@@ -3735,7 +4017,7 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 17813,
+      "pageHeight": 17841,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -3752,7 +4034,7 @@
           "phone": {
             "x": 323,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3771,10 +4053,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 84,
+        "contactsX": 80,
         "col1X": 625,
-        "col2X": 1051,
-        "col3X": 1471
+        "col2X": 1053,
+        "col3X": 1476,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 170,
       "custom": {
@@ -3786,7 +4074,7 @@
           "section.c-steps-head": 188,
           "section.c-steps": 602,
           "section.c-design-head": 257,
-          "section.c-design": 808,
+          "section.c-design": 807,
           "section.grid42": 5714,
           "section.c-proj-head": 304,
           "section.grid12": 1619,
@@ -3827,7 +4115,7 @@
         "gridWidth": 1600,
         "faqQ": {
           "x": 392,
-          "y": 15642,
+          "y": 15641,
           "w": 1136,
           "h": 87
         },
@@ -3839,6 +4127,8 @@
         "noConsoleErrors": true,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
         "wixDesktop": {
           "heroTitleFont": {
             "actual": 100.944,
@@ -3925,7 +4215,7 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 9323,
+      "pageHeight": 9330,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -3942,7 +4232,7 @@
           "phone": {
             "x": 323,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -3961,10 +4251,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 84,
+        "contactsX": 80,
         "col1X": 625,
-        "col2X": 1051,
-        "col3X": 1471
+        "col2X": 1053,
+        "col3X": 1476,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 192,
       "custom": {
@@ -4013,7 +4309,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -4021,7 +4319,7 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 9268,
+      "pageHeight": 9276,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -4038,7 +4336,7 @@
           "phone": {
             "x": 323,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4057,10 +4355,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 84,
+        "contactsX": 80,
         "col1X": 625,
-        "col2X": 1051,
-        "col3X": 1471
+        "col2X": 1053,
+        "col3X": 1476,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 192,
       "custom": {
@@ -4109,7 +4413,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -4117,7 +4423,7 @@
       "page": "home-ro",
       "label": "Home RO",
       "url": "https://indart-site.ddev.site/",
-      "pageHeight": 3469,
+      "pageHeight": 3506,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -4134,7 +4440,7 @@
           "phone": {
             "x": 374,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4153,10 +4459,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 112,
+        "contactsX": 107,
         "col1X": 834,
-        "col2X": 1401,
-        "col3X": 1961
+        "col2X": 1404,
+        "col3X": 1968,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -4205,7 +4517,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -4213,7 +4527,7 @@
       "page": "home-ru",
       "label": "Home RU",
       "url": "https://indart-site.ddev.site/ru",
-      "pageHeight": 3469,
+      "pageHeight": 3506,
       "overflowX": 0,
       "componentsCount": 6,
       "consoleErrors": [],
@@ -4230,7 +4544,7 @@
           "phone": {
             "x": 374,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4249,10 +4563,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 112,
+        "contactsX": 107,
         "col1X": 834,
-        "col2X": 1401,
-        "col3X": 1961
+        "col2X": 1404,
+        "col3X": 1968,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": null,
       "custom": {
@@ -4301,7 +4621,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -4309,7 +4631,7 @@
       "page": "cf-ro",
       "label": "Custom furniture RO",
       "url": "https://indart-site.ddev.site/mobila-la-comanda",
-      "pageHeight": 17834,
+      "pageHeight": 17871,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -4326,7 +4648,7 @@
           "phone": {
             "x": 374,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4345,10 +4667,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 112,
+        "contactsX": 107,
         "col1X": 834,
-        "col2X": 1401,
-        "col3X": 1961
+        "col2X": 1404,
+        "col3X": 1968,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 490,
       "custom": {
@@ -4360,7 +4688,7 @@
           "section.c-steps-head": 188,
           "section.c-steps": 602,
           "section.c-design-head": 289,
-          "section.c-design": 808,
+          "section.c-design": 807,
           "section.grid42": 5714,
           "section.c-proj-head": 304,
           "section.grid12": 1619,
@@ -4401,7 +4729,7 @@
         "gridWidth": 1600,
         "faqQ": {
           "x": 712,
-          "y": 15690,
+          "y": 15689,
           "w": 1136,
           "h": 87
         },
@@ -4413,6 +4741,8 @@
         "noConsoleErrors": true,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
         "wixDesktop": {
           "heroTitleFont": {
             "actual": 100.944,
@@ -4499,7 +4829,7 @@
       "page": "cf-ru",
       "label": "Custom furniture RU",
       "url": "https://indart-site.ddev.site/ru/mebel-na-zakaz",
-      "pageHeight": 17813,
+      "pageHeight": 17850,
       "overflowX": 0,
       "componentsCount": 21,
       "consoleErrors": [],
@@ -4516,7 +4846,7 @@
           "phone": {
             "x": 374,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4535,10 +4865,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 112,
+        "contactsX": 107,
         "col1X": 834,
-        "col2X": 1401,
-        "col3X": 1961
+        "col2X": 1404,
+        "col3X": 1968,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 490,
       "custom": {
@@ -4550,7 +4886,7 @@
           "section.c-steps-head": 188,
           "section.c-steps": 602,
           "section.c-design-head": 257,
-          "section.c-design": 808,
+          "section.c-design": 807,
           "section.grid42": 5714,
           "section.c-proj-head": 304,
           "section.grid12": 1619,
@@ -4591,7 +4927,7 @@
         "gridWidth": 1600,
         "faqQ": {
           "x": 712,
-          "y": 15642,
+          "y": 15641,
           "w": 1136,
           "h": 87
         },
@@ -4603,6 +4939,8 @@
         "noConsoleErrors": true,
         "headerInBounds": true,
         "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true,
         "wixDesktop": {
           "heroTitleFont": {
             "actual": 100.944,
@@ -4689,7 +5027,7 @@
       "page": "prod-ro",
       "label": "Product RO",
       "url": "https://indart-site.ddev.site/catalog/mobilier-tapitat/venezia",
-      "pageHeight": 9323,
+      "pageHeight": 9339,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -4706,7 +5044,7 @@
           "phone": {
             "x": 374,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4725,10 +5063,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 112,
+        "contactsX": 107,
         "col1X": 834,
-        "col2X": 1401,
-        "col3X": 1961
+        "col2X": 1404,
+        "col3X": 1968,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 512,
       "custom": {
@@ -4777,7 +5121,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     },
     {
@@ -4785,7 +5131,7 @@
       "page": "prod-ru",
       "label": "Product RU",
       "url": "https://indart-site.ddev.site/ru/catalog/myagkaya-mebel/venezia",
-      "pageHeight": 9268,
+      "pageHeight": 9284,
       "overflowX": 0,
       "componentsCount": 0,
       "consoleErrors": [],
@@ -4802,7 +5148,7 @@
           "phone": {
             "x": 374,
             "y": 22,
-            "w": 152,
+            "w": 165,
             "h": 32
           },
           "nav": {
@@ -4821,10 +5167,16 @@
         "logoWidth": 150
       },
       "footer": {
-        "contactsX": 112,
+        "contactsX": 107,
         "col1X": 834,
-        "col2X": 1401,
-        "col3X": 1961
+        "col2X": 1404,
+        "col3X": 1968,
+        "noOverlap": true,
+        "overlapPairs": [],
+        "maxMobileGap": null,
+        "noOverlapWithExtraContacts": true,
+        "overlapPairsWithExtraContacts": [],
+        "maxMobileGapWithExtraContacts": null
       },
       "breadcrumbFirstX": 512,
       "custom": {
@@ -4873,7 +5225,9 @@
         "noOverflow": true,
         "noConsoleErrors": true,
         "headerInBounds": true,
-        "headerLogoReasonableWidth": true
+        "headerLogoReasonableWidth": true,
+        "footerNoOverlap": true,
+        "footerNoOverlapWithExtraContacts": true
       }
     }
   ]

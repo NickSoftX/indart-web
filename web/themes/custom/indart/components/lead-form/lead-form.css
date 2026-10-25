@@ -73,11 +73,17 @@
   transition: border-color .2s, background-color .2s, box-shadow .2s;
 }
 
-.lf textarea {
+.lf textarea,
+.lf textarea.lf__input {
   min-height: 104px;
   height: auto;
   padding: 14px 16px;
   resize: vertical;
+}
+
+.lf textarea.in.lf__input {
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
 }
 
 .lf--contact textarea.lf__input {

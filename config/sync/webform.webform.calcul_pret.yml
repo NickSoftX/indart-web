@@ -84,13 +84,17 @@ elements: |-
     '#title': Sursă
   company_website:
     '#type': textfield
-    '#title': Website
+    '#title': ''
     '#title_display': invisible
     '#wrapper_attributes':
       class:
         - visually-hidden
+      aria-hidden: 'true'
+      hidden: hidden
     '#attributes':
       autocomplete: 'off'
+      tabindex: '-1'
+      aria-hidden: 'true'
   consent:
     '#type': checkbox
     '#title': 'Sunt de acord cu prelucrarea datelor personale conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>'
@@ -297,7 +301,7 @@ handlers:
     settings:
       states:
         - completed
-      to_mail: info@indart.md
+      to_mail: '[indart:manager_emails]'
       to_options: {  }
       bcc_mail: ''
       bcc_options: {  }
@@ -332,4 +336,26 @@ handlers:
       langcode: ''
       parameters: {  }
       debug: false
+  softxerp_lead_queue:
+    id: indart_softxerp_lead
+    handler_id: softxerp_lead_queue
+    label: 'INDART softxERP lead queue'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 20
+    settings:
+      lead_type: estimate
+      states:
+        - completed
+      field_map:
+        name: name
+        phone: phone
+        message: message
+        language: language
+        page_url: page_url
+        source: source
+        variant_id: variant_id
+        category: category
+        attachment: attachment
 variants: {  }

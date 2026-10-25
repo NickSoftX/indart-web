@@ -65,17 +65,12 @@
 
   {% if not indart_hide_shell_footer %}
     {{ include('indart:site-footer', {
-      footer_columns: indart_footer_columns,
-      contact_phones: indart_contact_phones,
-      contact_phone_links: indart_contact_phone_links,
-      contact_phone: indart_contact_phone,
-      contact_emails: indart_contact_emails,
-      contact_email: indart_contact_email,
-      contact_address: indart_contact_address,
-      legal_data: indart_legal_data,
-      map_url: indart_map_url,
-      social_links: indart_social_links,
-      copyright: indart_copyright
+      footer_contacts_block: page.footer.indart_footer_contacts|default([]),
+      footer_catalog_block: page.footer.indart_footer_catalog|default([]),
+      footer_services_block: page.footer.indart_footer_services|default([]),
+      footer_company_block: page.footer.indart_footer_company|default([]),
+      footer_social_block: page.footer.indart_footer_social|default([]),
+      footer_copyright_block: page.footer.indart_footer_copyright|default([])
     }) }}
   {% endif %}
 

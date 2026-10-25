@@ -1,0 +1,30 @@
+services:
+  indart_catalog.product_info_tabs_builder:
+    class: Drupal\indart_catalog\Service\ProductInfoTabsBuilder
+    arguments:
+      - '@entity_type.manager'
+  indart_catalog.product_content_builder:
+    class: Drupal\indart_catalog\Service\ProductContentBuilder
+    arguments:
+      - '@entity.repository'
+      - '@file_url_generator'
+      - '@file_system'
+      - '@string_translation'
+  indart_catalog.product_support_builder:
+    class: Drupal\indart_catalog\Service\ProductSupportBuilder
+    arguments:
+      - '@entity.form_builder'
+      - '@file_url_generator'
+      - '@file_system'
+      - '@string_translation'
+  indart_catalog.product_page_view_model_builder:
+    class: Drupal\indart_catalog\Service\ProductPageViewModelBuilder
+    arguments:
+      - '@indart_catalog.product_content_builder'
+      - '@indart_catalog.product_support_builder'
+      - '@indart_catalog.product_info_tabs_builder'
+      - '@indart_site.media_render_builder'
+      - '@indart_site.theme_content_builder'
+      - '@indart_site.page_context_resolver'
+      - '@config.factory'
+      - '@string_translation'
