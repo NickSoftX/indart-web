@@ -753,3 +753,33 @@ Branch: `feature/pr-b-webform-images`
   - deleted submissions: `18`
   - deleted queue test items: `18`
   - verification query returns `0` remaining matching test records.
+
+## Live ngrok follow-up - visible-first pass
+
+### What was fixed now
+- Home promo/category cards now render as `<picture>` with dual sources (`AVIF + WebP`) instead of WebP-only `<img srcset>`.
+  - Verified live: home now exposes AVIF for promo/category styles (not hero-only).
+- Venezia variants hardened for overflow:
+  - added explicit `max-width: 100%; height: auto` on variant images;
+  - automated overflow check now runs after full image decode at `390 / 875 / 1440`.
+- Product schema completed in runtime JSON-LD:
+  - `Product.image` absolute URL (hero-derived),
+  - `offers` as `AggregateOffer` with MDL currency and variant offer rows,
+  - `brand` as `{ "@type": "Brand", "name": "INDART" }`.
+- Organization `sameAs` removed from schema output until channels are explicitly confirmed.
+
+### Automated coverage added
+- `home-footer.spec.ts`
+  - asserts promo/category cards each contain both `image/avif` and `image/webp` sources.
+- `product.spec.ts`
+  - asserts no horizontal overflow at `390/875/1440` after image load,
+  - asserts variant image max-width contract,
+  - asserts Product JSON-LD (`image`, `offers`, `priceCurrency`, `brand`) and no Organization `sameAs`.
+- `check-images-dpr.ts`
+  - dual-format guard extended to `indart_promo_card_*`, `indart_category_card_*`, `indart_gallery_*`, `indart_product_gallery_*`, `indart_thumbnail_*`.
+
+### Validation (latest run)
+- `npm run test:home-footer` ✅ (4/4)
+- `npm run test:forms-ajax` ✅ (4/4)
+- `npm run test:product` ✅ (5/5)
+- `npm run check:images-dpr` ✅ (`samples=189`, `failures=0`, `formatFailures=0`)

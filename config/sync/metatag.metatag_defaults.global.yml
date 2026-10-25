@@ -21,7 +21,6 @@ tags:
   schema_organization_url: '[site:url]'
   schema_organization_logo: '[site:url]themes/custom/indart/images/logo-indart.svg'
   schema_organization_telephone: '[indart_seo:organization_telephone]'
-  schema_organization_same_as: '[indart_seo:organization_same_as]'
   og_type: website
   og_site_name: '[site:name]'
   og_title: '[current-page:title]'

@@ -64,6 +64,32 @@ test.describe("Home hero and footer regressions", () => {
     }
   });
 
+  test("Home promo/category cards expose AVIF and WebP sources", async ({ page }) => {
+    await openPage(page, "/", 1440);
+    const formatAudit = await page.evaluate(() => {
+      const pictureFormats = (picture: Element) =>
+        Array.from(picture.querySelectorAll("source"))
+          .map((source) => (source.getAttribute("type") || "").trim().toLowerCase())
+          .filter((type) => type !== "");
+
+      const promoPictures = Array.from(document.querySelectorAll(".promo picture"));
+      const categoryPictures = Array.from(document.querySelectorAll(".cat-grid picture"));
+      const hasBoth = (formats: string[]) => formats.includes("image/avif") && formats.includes("image/webp");
+
+      return {
+        promoCount: promoPictures.length,
+        categoryCount: categoryPictures.length,
+        promoAllDual: promoPictures.every((picture) => hasBoth(pictureFormats(picture))),
+        categoryAllDual: categoryPictures.every((picture) => hasBoth(pictureFormats(picture))),
+      };
+    });
+
+    expect(formatAudit.promoCount).toBeGreaterThanOrEqual(2);
+    expect(formatAudit.categoryCount).toBeGreaterThanOrEqual(6);
+    expect(formatAudit.promoAllDual).toBeTruthy();
+    expect(formatAudit.categoryAllDual).toBeTruthy();
+  });
+
   test("Footer height, link counts, and unresolved token checks", async ({ page }) => {
     const expectedHeights: Record<number, number> = {
       1440: 552,

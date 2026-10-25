@@ -17,9 +17,3 @@ tags:
   twitter_cards_title: '[node:title]'
   twitter_cards_description: '[node:field_intro:value]'
   twitter_cards_image: '[node:field_hero_image:entity:field_media_image]'
-  schema_product_type: Product
-  schema_product_name: '[node:title]'
-  schema_product_description: '[node:field_intro:value]'
-  schema_product_image: '[node:field_hero_image:entity:field_media_image]'
-  schema_product_url: '[node:url]'
-  schema_product_brand: INDART

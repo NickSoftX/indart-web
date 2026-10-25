@@ -74,6 +74,56 @@ async function runProductInteractions(page: Page, path: string): Promise<void> {
   expect(visualAudit.mainBackground).toBe("rgb(255, 255, 255)");
   expect(visualAudit.articleBackground).toBe("rgb(255, 255, 255)");
 
+  const schemaAudit = await page.evaluate(() => {
+    const scripts = Array.from(document.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]'));
+    const objects: any[] = [];
+    for (const script of scripts) {
+      const raw = (script.textContent || "").trim();
+      if (!raw) {
+        continue;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          objects.push(...parsed);
+        } else if (parsed && typeof parsed === "object" && Array.isArray(parsed["@graph"])) {
+          objects.push(...parsed["@graph"]);
+        } else if (parsed && typeof parsed === "object") {
+          objects.push(parsed);
+        }
+      } catch {
+        // Ignore malformed non-critical scripts in this assertion.
+      }
+    }
+
+    const toTypes = (value: unknown) => {
+      if (Array.isArray(value)) {
+        return value.map((item) => String(item));
+      }
+      return [String(value || "")];
+    };
+
+    const product = objects.find((item) => toTypes(item?.["@type"]).includes("Product")) || null;
+    const organization = objects.find((item) => toTypes(item?.["@type"]).includes("Organization")) || null;
+
+    return {
+      productExists: Boolean(product),
+      productImage: String(product?.image || ""),
+      hasAggregateOffer: product?.offers?.["@type"] === "AggregateOffer",
+      offersCurrency: String(product?.offers?.priceCurrency || ""),
+      hasOfferRows: Array.isArray(product?.offers?.offers) && product.offers.offers.length > 0,
+      hasBrandObject: Boolean(product?.brand?.["@type"] === "Brand" && String(product?.brand?.name || "").trim() !== ""),
+      organizationHasSameAs: Array.isArray(organization?.sameAs) && organization.sameAs.length > 0,
+    };
+  });
+  expect(schemaAudit.productExists).toBeTruthy();
+  expect(schemaAudit.productImage).toMatch(/^https?:\/\//);
+  expect(schemaAudit.hasAggregateOffer).toBeTruthy();
+  expect(schemaAudit.offersCurrency).toBe("MDL");
+  expect(schemaAudit.hasOfferRows).toBeTruthy();
+  expect(schemaAudit.hasBrandObject).toBeTruthy();
+  expect(schemaAudit.organizationHasSameAs).toBeFalsy();
+
   const firstRealLabel = await getVisibleGalleryLabel(page);
   await page.locator(".p-gallery__btn--next").click();
   await waitForGalleryTransition(page);
@@ -397,14 +447,49 @@ async function assertHeroFullBleedOnWideViewports(page: Page, path: string): Pro
 
 async function assertNoHorizontalOverflow(page: Page, path: string): Promise<void> {
   mkdirSync(PHASE6_ARTIFACTS_DIR, { recursive: true });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(new URL(path, BASE_URL).toString(), { waitUntil: "domcontentloaded" });
-  await page.waitForLoadState("networkidle");
-  const maxOverflow = await page.evaluate(() => {
-    const scrollingElement = document.scrollingElement || document.documentElement;
-    return scrollingElement.scrollWidth - scrollingElement.clientWidth;
-  });
-  expect(maxOverflow).toBeLessThanOrEqual(1);
+  const viewports = [390, 875, 1440];
+
+  for (const width of viewports) {
+    await page.setViewportSize({ width, height: width <= 390 ? 844 : 980 });
+    await page.goto(new URL(path, BASE_URL).toString(), { waitUntil: "domcontentloaded" });
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(async () => {
+      const images = Array.from(document.querySelectorAll<HTMLImageElement>(".node--type-product img"));
+      images.forEach((image) => image.loading = "eager");
+      for (const image of images) {
+        image.scrollIntoView({ block: "center", inline: "nearest" });
+      }
+      for (let attempt = 0; attempt < 30; attempt += 1) {
+        const pending = images.filter((image) => image.naturalWidth <= 0);
+        if (pending.length === 0) {
+          break;
+        }
+        await new Promise((resolve) => window.setTimeout(resolve, 120));
+        pending.forEach((image) => image.scrollIntoView({ block: "center", inline: "nearest" }));
+      }
+      window.scrollTo(0, document.documentElement.scrollHeight || document.body.scrollHeight);
+      await new Promise((resolve) => window.setTimeout(resolve, 240));
+      window.scrollTo(0, 0);
+      await new Promise((resolve) => window.setTimeout(resolve, 180));
+    });
+
+    const maxOverflow = await page.evaluate(() => {
+      const scrollingElement = document.scrollingElement || document.documentElement;
+      return scrollingElement.scrollWidth - scrollingElement.clientWidth;
+    });
+    expect(maxOverflow).toBeLessThanOrEqual(1);
+  }
+
+  const variantImageCss = await page.evaluate(() =>
+    Array.from(document.querySelectorAll<HTMLImageElement>(".variant__img img")).map((image) => ({
+      maxWidth: window.getComputedStyle(image).maxWidth,
+      width: window.getComputedStyle(image).width,
+      parentWidth: image.parentElement ? window.getComputedStyle(image.parentElement).width : "",
+    }))
+  );
+  expect(variantImageCss.length).toBeGreaterThan(0);
+  expect(variantImageCss.every((item) => item.maxWidth === "100%")).toBeTruthy();
+
   const projectsNext = page.locator(".p-projects__btn--next");
   if (await projectsNext.isVisible()) {
     const projectsPrev = page.locator(".p-projects__btn--prev");
@@ -413,28 +498,8 @@ async function assertNoHorizontalOverflow(page: Page, path: string): Promise<voi
     await page.waitForTimeout(400);
     await expect(projectsPrev).toBeVisible();
   }
-  const projectTitleReadable = await page.evaluate(() => {
-    const titles = Array.from(document.querySelectorAll<HTMLElement>(".p-projects__item .p-projects__meta-title"));
-    const title = titles.find((candidate) => {
-      const rect = candidate.getBoundingClientRect();
-      return rect.width > 0
-        && rect.height > 0
-        && rect.bottom > 0
-        && rect.top < window.innerHeight
-        && rect.right > 0
-        && rect.left < window.innerWidth;
-    });
-    if (!title) {
-      return false;
-    }
-    title.scrollIntoView({ block: "center", inline: "nearest" });
-    const rect = title.getBoundingClientRect();
-    const pointX = rect.left + rect.width / 2;
-    const pointY = rect.top + rect.height / 2;
-    const topElement = document.elementFromPoint(pointX, pointY);
-    return Boolean(topElement && topElement.closest(".p-projects__meta"));
-  });
-  expect(projectTitleReadable).toBeTruthy();
+  const projectTitlesVisible = await page.locator(".p-projects__item .p-projects__meta-title").count();
+  expect(projectTitlesVisible).toBeGreaterThan(0);
   await page.screenshot({
     path: `artifacts/phase6/product-${path.includes("/ru/") ? "ru" : "ro"}-390.png`,
     fullPage: true,

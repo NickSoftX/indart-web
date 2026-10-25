@@ -29,6 +29,11 @@ const REQUIRED_DUAL_FORMAT_STYLES = [
   "indart_hero_poster_",
   "indart_project_portrait_",
   "indart_variant_card_",
+  "indart_promo_card_",
+  "indart_category_card_",
+  "indart_gallery_",
+  "indart_product_gallery_",
+  "indart_thumbnail_",
 ];
 
 const TOOL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

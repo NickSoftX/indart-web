@@ -67,6 +67,63 @@ final class SeoSchemaBuilder {
   }
 
   /**
+   * Build Product JSON-LD graph for product detail pages.
+   *
+   * @return array{graph: array<int, array<string, mixed>>, cache_tags: array<int, string>}
+   *   Product graph payload and cache metadata.
+   */
+  public function buildProductGraph(NodeInterface $node, string $langcode): array {
+    $productNode = $node->hasTranslation($langcode) ? $node->getTranslation($langcode) : $node;
+    $url = $productNode->toUrl("canonical", ["absolute" => TRUE])->toString();
+    $description = "";
+    if ($productNode->hasField("field_lead") && !$productNode->get("field_lead")->isEmpty()) {
+      $description = trim(strip_tags((string) ($productNode->get("field_lead")->value ?? "")));
+    }
+    if ($description === "" && $productNode->hasField("field_intro") && !$productNode->get("field_intro")->isEmpty()) {
+      $description = trim(strip_tags((string) ($productNode->get("field_intro")->value ?? "")));
+    }
+
+    $graph = [[
+      "@context" => "https://schema.org",
+      "@type" => "Product",
+      "name" => $productNode->label(),
+      "description" => $description,
+      "url" => $url,
+      "brand" => [
+        "@type" => "Brand",
+        "name" => "INDART",
+      ],
+    ]];
+
+    $imageUrl = $this->productImageUrl($productNode);
+    if ($imageUrl !== "") {
+      $graph[0]["image"] = $imageUrl;
+    }
+
+    $offers = $this->buildProductOffers($productNode, $url, $langcode);
+    if ($offers !== []) {
+      $prices = array_values(array_filter(array_map(static function (array $offer): float {
+        return isset($offer["price"]) ? (float) $offer["price"] : 0.0;
+      }, $offers), static fn(float $price): bool => $price > 0));
+      if ($prices !== []) {
+        $graph[0]["offers"] = [
+          "@type" => "AggregateOffer",
+          "priceCurrency" => "MDL",
+          "offerCount" => count($offers),
+          "lowPrice" => number_format(min($prices), 2, ".", ""),
+          "highPrice" => number_format(max($prices), 2, ".", ""),
+          "offers" => $offers,
+        ];
+      }
+    }
+
+    return [
+      "graph" => $this->removeEmptyGraphItems($graph),
+      "cache_tags" => $productNode->getCacheTags(),
+    ];
+  }
+
+  /**
    * Build token payload for organization-derived values.
    *
    * @return array<string, string>
@@ -116,7 +173,6 @@ final class SeoSchemaBuilder {
   private function buildOrganization(NodeInterface $contactNode, string $langcode): array {
     $legal = $this->extractLegalData($contactNode, $langcode);
     $footer = $this->extractFooterContacts($langcode);
-    $sameAs = $this->extractSocialUrls($langcode);
 
     $defaultLanguage = $this->languageManager->getDefaultLanguage();
     $contactDefault = $contactNode->hasTranslation($defaultLanguage->getId()) ? $contactNode->getTranslation($defaultLanguage->getId()) : $contactNode;
@@ -145,10 +201,6 @@ final class SeoSchemaBuilder {
       "telephone" => $footer["telephones"],
       "email" => $footer["email"],
     ];
-    if ($sameAs !== []) {
-      $organization["sameAs"] = $sameAs;
-    }
-
     return $this->removeEmptyValues($organization);
   }
 
@@ -531,6 +583,96 @@ final class SeoSchemaBuilder {
   }
 
   /**
+   * Build absolute product hero image URL from product hero media field.
+   */
+  private function productImageUrl(NodeInterface $node): string {
+    $heroMedia = NULL;
+    if ($node->hasField("field_hero_image") && !$node->get("field_hero_image")->isEmpty()) {
+      $heroMedia = $node->get("field_hero_image")->entity;
+    }
+    if (!$heroMedia && $node->hasField("field_gallery") && !$node->get("field_gallery")->isEmpty()) {
+      $heroMedia = $node->get("field_gallery")->entity;
+    }
+    if (!$heroMedia || !$heroMedia->hasField("field_media_image") || $heroMedia->get("field_media_image")->isEmpty()) {
+      return "";
+    }
+    $file = $heroMedia->get("field_media_image")->entity;
+    if (!$file || !method_exists($file, "getFileUri")) {
+      return "";
+    }
+    $uri = (string) $file->getFileUri();
+    if ($uri === "") {
+      return "";
+    }
+    $style = ImageStyle::load("indart_hero_og_1200x630");
+    $url = $style ? (string) $style->buildUrl($uri) : $this->fileUrlGenerator->generateString($uri);
+    return $this->absoluteUrl($url);
+  }
+
+  /**
+   * Build individual Offer entries from product variants.
+   *
+   * @return array<int, array<string, mixed>>
+   *   Offer rows.
+   */
+  private function buildProductOffers(NodeInterface $node, string $url, string $langcode): array {
+    if (!$node->hasField("field_variants") || $node->get("field_variants")->isEmpty()) {
+      return [];
+    }
+
+    $offers = [];
+    foreach ($node->get("field_variants")->referencedEntities() as $paragraph) {
+      if (!$paragraph instanceof ParagraphInterface) {
+        continue;
+      }
+      $sourceVariant = $paragraph->getUntranslated();
+      $variant = $paragraph->hasTranslation($langcode) ? $paragraph->getTranslation($langcode) : $paragraph;
+      $priceRaw = trim((string) ($variant->get("field_price")->value ?? ""));
+      if ($priceRaw === "") {
+        $priceRaw = trim((string) ($sourceVariant->get("field_price")->value ?? ""));
+      }
+      $price = $this->parsePrice($priceRaw);
+      if ($price <= 0) {
+        continue;
+      }
+
+      $name = trim((string) ($variant->get("field_name")->value ?? ""));
+      if ($name === "") {
+        $name = trim((string) ($sourceVariant->get("field_name")->value ?? ""));
+      }
+      $sku = trim((string) ($variant->get("field_erp_item_code")->value ?? ""));
+      if ($sku === "") {
+        $sku = trim((string) ($sourceVariant->get("field_erp_item_code")->value ?? ""));
+      }
+
+      $offer = [
+        "@type" => "Offer",
+        "price" => number_format($price, 2, ".", ""),
+        "priceCurrency" => "MDL",
+        "availability" => "https://schema.org/InStock",
+        "url" => $url,
+        "name" => $name,
+      ];
+      if ($sku !== "") {
+        $offer["sku"] = $sku;
+      }
+      $offers[] = $this->removeEmptyValues($offer);
+    }
+
+    return $offers;
+  }
+
+  /**
+   * Parse localized numeric values to float.
+   */
+  private function parsePrice(string $raw): float {
+    $normalized = str_replace(["\xc2\xa0", " "], "", $raw);
+    $normalized = str_replace(",", ".", $normalized);
+    $normalized = preg_replace("/[^0-9.\\-]/", "", $normalized) ?: "";
+    return $normalized === "" ? 0.0 : (float) $normalized;
+  }
+
+  /**
    * Normalize possibly-relative URLs to absolute URLs.
    */
   private function absoluteUrl(string $url): string {
@@ -571,6 +713,26 @@ final class SeoSchemaBuilder {
       }
     }
     return $value;
+  }
+
+  /**
+   * Remove graph objects that became empty after sanitation.
+   *
+   * @param array<int, array<string, mixed>> $graph
+   *   Candidate graph objects.
+   *
+   * @return array<int, array<string, mixed>>
+   *   Non-empty graph objects.
+   */
+  private function removeEmptyGraphItems(array $graph): array {
+    $clean = [];
+    foreach ($graph as $item) {
+      $item = $this->removeEmptyValues($item);
+      if ($item !== []) {
+        $clean[] = $item;
+      }
+    }
+    return $clean;
   }
 
 }

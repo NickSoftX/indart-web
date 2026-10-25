@@ -35,11 +35,31 @@ function indart_seo_page_attachments(array &$attachments): void {
   ];
 
   $builder = \Drupal::service("indart_seo.schema_builder");
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  if ($node->bundle() === "product") {
+    $payload = $builder->buildProductGraph($node, $langcode);
+    $graph = is_array($payload["graph"] ?? NULL) ? $payload["graph"] : [];
+    if ($graph !== []) {
+      $attachments["#attached"]["html_head"][] = [
+        [
+          "#tag" => "script",
+          "#attributes" => ["type" => "application/ld+json"],
+          "#value" => Json::encode($graph),
+          "#cache" => [
+            "tags" => is_array($payload["cache_tags"] ?? NULL) ? $payload["cache_tags"] : [],
+            "contexts" => ["languages:language_content", "url.path"],
+          ],
+        ],
+        "indart_seo_product_schema_" . (string) $node->id(),
+      ];
+    }
+    return;
+  }
+
   if (!$builder->isContactPage($node)) {
     return;
   }
 
-  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   $payload = $builder->buildContactGraph($node, $langcode);
   $graph = $payload["graph"] ?? [];
   if (!is_array($graph) || $graph === []) {

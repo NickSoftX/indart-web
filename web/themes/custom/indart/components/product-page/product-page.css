@@ -95,6 +95,7 @@ main:has(.node--type-product){background:#fff}
 .variant__dims{margin-top:4px;font-size:calc(1.261 * var(--vw));line-height:normal;color:#464646;text-transform:uppercase}
 .variant__img{position:relative;display:block;margin-top:calc(calc(.42 * var(--vw)) - 4px);overflow:hidden;background:#000}
 .variant__img .indart-media{display:block;width:100%}
+.variant__img img{max-width:100%;height:auto}
 .variant__img .indart-media__img{width:100%;aspect-ratio:690/402;object-fit:cover;transition:opacity .1s linear}
 .variant:focus-visible{outline:2px solid #b0cb1f;outline-offset:4px}
 .variant__price{display:flex;flex-direction:column;align-items:center;padding-top:calc(calc(.42 * var(--vw)) - 2px)}

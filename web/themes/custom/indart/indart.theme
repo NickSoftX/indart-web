@@ -87,7 +87,7 @@ function indart_preprocess_responsive_image(array &$variables): void {
       $styleId = (string) ($matches[1] ?? "");
     }
     $isConvertibleStyle = str_contains($styleId, "_webp")
-      && preg_match('/^indart_(cf_|product_hero_|hero_poster_|project_portrait_|variant_card_)/', $styleId) === 1;
+      && preg_match('/^indart_(cf_|product_hero_|hero_poster_|project_portrait_|variant_card_|promo_card_|category_card_|gallery_|product_gallery_|thumbnail_)/', $styleId) === 1;
     if ($isConvertibleStyle) {
       $avifSrcset = \Drupal::hasService("indart_site.media_render_builder")
         ? \Drupal::service("indart_site.media_render_builder")->buildAvifSrcsetFromWebp($srcset, $sourceUri)
@@ -161,7 +161,7 @@ function indart_preprocess_responsive_image(array &$variables): void {
     $styleId = (string) ($styleMatch[1] ?? "");
   }
   $isConvertibleStyle = str_contains($styleId, "_webp")
-    && preg_match('/^indart_(cf_|product_hero_|hero_poster_|project_portrait_|variant_card_)/', $styleId) === 1;
+    && preg_match('/^indart_(cf_|product_hero_|hero_poster_|project_portrait_|variant_card_|promo_card_|category_card_|gallery_|product_gallery_|thumbnail_)/', $styleId) === 1;
   if (!$isConvertibleStyle) {
     return;
   }
