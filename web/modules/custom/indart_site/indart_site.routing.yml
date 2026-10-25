@@ -30,46 +30,6 @@ indart_site.catalog:
   requirements:
     _permission: 'access content'
 
-indart_site.catalog_upholstered:
-  path: '/catalog/mobilier-tapițat'
-  defaults:
-    _controller: '\Drupal\indart_site\Controller\ShellController::shell'
-    _title: 'Mobilier tapițat'
-  requirements:
-    _permission: 'access content'
-
-indart_site.catalog_bedroom:
-  path: '/catalog/mobilă-pentru-dormitor'
-  defaults:
-    _controller: '\Drupal\indart_site\Controller\ShellController::shell'
-    _title: 'Mobilă pentru dormitor'
-  requirements:
-    _permission: 'access content'
-
-indart_site.product_venezia:
-  path: '/catalog/mobilier-tapițat/pat-veneția'
-  defaults:
-    _controller: '\Drupal\indart_site\Controller\ShellController::shell'
-    _title: 'Venezia'
-  requirements:
-    _permission: 'access content'
-
-indart_site.product_basic:
-  path: '/catalog/mobilier-tapițat/pat-veneția-1'
-  defaults:
-    _controller: '\Drupal\indart_site\Controller\ShellController::shell'
-    _title: 'Basic'
-  requirements:
-    _permission: 'access content'
-
-indart_site.product_patz:
-  path: '/catalog/mobilă-pentru-dormitor/pat-z'
-  defaults:
-    _controller: '\Drupal\indart_site\Controller\ShellController::shell'
-    _title: 'Pat Z'
-  requirements:
-    _permission: 'access content'
-
 indart_site.about:
   path: '/blank-16'
   defaults:

@@ -15,6 +15,23 @@ use Symfony\Component\HttpKernel\KernelEvents;
 final class LegacyPathRedirectSubscriber implements EventSubscriberInterface {
 
   /**
+   * Exact legacy paths that must resolve to canonical aliases.
+   *
+   * @var array<string, string>
+   */
+  private const EXACT_LEGACY_REDIRECTS = [
+    "/catalog/mobilier-tapițat" => "/catalog/mobilier-tapitat",
+    "/catalog/mobilă-pentru-dormitor" => "/catalog/dormitor",
+    "/catalog/mobilier-tapițat/pat-veneția" => "/catalog/mobilier-tapitat/venezia",
+    "/catalog/mobilier-tapitat/pat-veneția" => "/catalog/mobilier-tapitat/venezia",
+    "/catalog/mobilier-tapițat/pat-venetia" => "/catalog/mobilier-tapitat/venezia",
+    "/catalog/mobilier-tapitat/pat-venetia" => "/catalog/mobilier-tapitat/venezia",
+    "/catalog/mobilier-tapițat/pat-veneția-1" => "/catalog/mobilier-tapitat/basic",
+    "/catalog/mobilă-pentru-dormitor/pat-z" => "/catalog/dormitor",
+    "/ru/catalog/myagkaya-mebel/krovat-veneciya" => "/ru/catalog/myagkaya-mebel/venezia",
+  ];
+
+  /**
    * Category slug mapping from old site paths to new aliases.
    *
    * @var array<string, array{ro: string, ru: string}>
@@ -126,6 +143,10 @@ final class LegacyPathRedirectSubscriber implements EventSubscriberInterface {
    * Resolves legacy routes to target paths.
    */
   private function resolveTargetPath(string $path): ?string {
+    if (isset(self::EXACT_LEGACY_REDIRECTS[$path])) {
+      return self::EXACT_LEGACY_REDIRECTS[$path];
+    }
+
     $legacyPageTarget = $this->resolveLegacyPagePath($path);
     if ($legacyPageTarget !== NULL) {
       return $legacyPageTarget;
@@ -185,6 +206,7 @@ final class LegacyPathRedirectSubscriber implements EventSubscriberInterface {
    */
   private function normalizePath(string $path): string {
     $path = trim($path);
+    $path = rawurldecode($path);
     if ($path === "" || $path === "/") {
       return "/";
     }
