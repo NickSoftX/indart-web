@@ -1,6 +1,6 @@
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>
-  <section class="c-video" data-cf-video aria-label="{{ indart_cf_video_aria|default('Video prezentare') }}">
+  <section class="c-video" data-cf-video aria-label="{{ 'Video prezentare'|t({}, {'context': 'indart'}) }}">
     <div class="c-video__frame">
       {% if indart_cf_video_url %}
         <video src="{{ indart_cf_video_url }}" {% if indart_cf_video_poster %}poster="{{ indart_cf_video_poster }}"{% endif %} autoplay muted loop playsinline controls preload="none"></video>

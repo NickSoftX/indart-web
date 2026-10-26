@@ -107,8 +107,6 @@ final class ParagraphViewModelBuilder {
       }
       $variables["indart_cf_hero_image"] = $heroMedia ? $this->mediaRenderBuilder->renderProductHeroMarkup($heroMedia, $langcode) : [];
       $variables["indart_cf_hero_overlay"] = $overlay;
-      $variables["indart_cf_hero_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
-      $variables["indart_cf_hero_subtitle"] = trim((string) ($paragraph->get("field_subtitle")->value ?? ""));
       $variables["indart_cf_hero_stats"] = [];
       foreach ($paragraph->get("field_items")->referencedEntities() as $item) {
         $entity = $this->themeContentBuilder->translateEntity($item, $langcode);
@@ -144,10 +142,6 @@ final class ParagraphViewModelBuilder {
       $videoPayload = $this->customFurnitureViewModelBuilder->buildVideoPayload($paragraph);
       $variables["indart_cf_video_url"] = (string) ($videoPayload["url"] ?? "");
       $variables["indart_cf_video_poster"] = (string) ($videoPayload["poster"] ?? "");
-      $variables["indart_cf_video_aria"] = (string) $this->stringTranslation->translate("Video prezentare", [], [
-        "context" => "indart",
-        "langcode" => $langcode,
-      ]);
     }
 
     if ($bundle === "image_text") {
