@@ -1,9 +1,11 @@
 <div{{ attributes }}>
+  {% set card_link_item = paragraph.field_card_link.first %}
+  {% set card_url = card_link_item and card_link_item.url ? card_link_item.url.toString() : '' %}
   {{ include('indart:image-card', {
-    image: indart_image_card_image|default(''),
-    title: indart_image_card_title|default(''),
-    subtitle: indart_image_card_subtitle|default(''),
-    cta_label: indart_image_card_label|default(''),
-    cta_url: indart_image_card_url|default('')
+    image: content.field_card_image_media|default(''),
+    title: paragraph.field_card_title.value|default(''),
+    subtitle: paragraph.field_card_subtitle.value|default(''),
+    cta_label: card_link_item and card_link_item.title ? card_link_item.title : '',
+    cta_url: card_url
   }) }}
 </div>

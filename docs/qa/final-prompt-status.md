@@ -923,3 +923,16 @@ Branch: `feature/pr-b-webform-images`
 ### Implemented
 - `paragraph--brand-list.html.twig` now maps data directly from paragraph fields (`field_brand_names` / fallback `field_items`) and no longer depends on preprocess payload variables.
 - Removed `brand_list` payload assembly branch from `ParagraphViewModelBuilder` (`indart_cf_brands` no longer injected by service for this bundle).
+
+## F cleanup increment - direct field mapping for image-card + heading default (2026-10-26)
+
+### Implemented
+- `paragraph--image-card.html.twig` now reads `field_card_*` values and link target directly from the paragraph entity/rendered field (`content.field_card_image_media`), removing dependency on `indart_image_card_*` preprocess variables.
+- `paragraph--section-heading.html.twig` default branch now maps `title/intro` directly from paragraph fields (`field_section_title`, `field_section_intro`) instead of service-injected scalar payload.
+- Removed corresponding branches from `ParagraphViewModelBuilder`:
+  - `image_card` payload map (`indart_image_card_*`)
+  - default `section_heading` scalar payload (`indart_section_heading_*`)
+
+### Validation
+- `npm run test:home-footer` ✅ (5/5)
+- `npm run test:product` ✅ (5/5)

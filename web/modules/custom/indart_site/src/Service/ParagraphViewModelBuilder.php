@@ -36,20 +36,6 @@ final class ParagraphViewModelBuilder {
 
     $bundle = method_exists($paragraph, "bundle") ? (string) $paragraph->bundle() : "";
 
-    if ($bundle === "section_heading") {
-      $variables["indart_section_heading_title"] = (string) ($paragraph->get("field_section_title")->value ?? "");
-      $variables["indart_section_heading_intro"] = (string) ($paragraph->get("field_section_intro")->value ?? "");
-    }
-
-    if ($bundle === "image_card") {
-      $mapped = $this->themeContentBuilder->mapImageCardParagraph($paragraph, $langcode);
-      $variables["indart_image_card_title"] = $mapped["title"] ?? "";
-      $variables["indart_image_card_subtitle"] = $mapped["subtitle"] ?? "";
-      $variables["indart_image_card_url"] = $mapped["cta_url"] ?? "";
-      $variables["indart_image_card_label"] = $mapped["cta_label"] ?? "";
-      $variables["indart_image_card_image"] = $mapped["image"] ?? [];
-    }
-
     if ($bundle === "hero_video") {
       $posterMedia = $paragraph->get("field_hero_image_media")->entity ?? NULL;
       $variables["indart_hero_video_poster"] = $posterMedia ? $this->mediaRenderBuilder->renderHeroPosterMarkup($posterMedia, $langcode) : [];

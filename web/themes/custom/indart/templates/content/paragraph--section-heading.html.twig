@@ -26,8 +26,8 @@
 {% else %}
   <div{{ attributes }}>
     {{ include('indart:section-heading', {
-      title: indart_section_heading_title|default(''),
-      intro: indart_section_heading_intro|default('')
+      title: paragraph.field_section_title.value|default(''),
+      intro: paragraph.field_section_intro.value|default('')
     }) }}
   </div>
 {% endif %}
