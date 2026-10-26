@@ -1,4 +1,6 @@
 {{ attach_library('indart/custom-furniture') }}
+{% set intro_text = paragraph.field_lead.value|default('')|striptags|trim %}
+{% set intro_heading = paragraph.field_title.value|default('')|trim %}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-intro" data-cf-intro>
     {% if indart_cf_breadcrumb is not empty %}
@@ -16,11 +18,11 @@
         </ol>
       </nav>
     {% endif %}
-    {% if indart_cf_text %}
-      <p class="t-lead">{{ indart_cf_text|striptags }}</p>
+    {% if intro_text %}
+      <p class="t-lead">{{ intro_text }}</p>
     {% endif %}
-    {% if indart_cf_text_heading %}
-      <h2 class="h-sec">{{ indart_cf_text_heading }}</h2>
+    {% if intro_heading %}
+      <h2 class="h-sec">{{ intro_heading }}</h2>
     {% endif %}
   </section>
 </div>

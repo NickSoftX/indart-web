@@ -1,11 +1,13 @@
 {{ attach_library('indart/custom-furniture') }}
+{% set webform_title = paragraph.field_title.value|default('')|trim %}
+{% set webform_lead = paragraph.field_lead.processed|default('') %}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-calc" id="calculeaza" data-cf-lead-form>
-    {% if indart_cf_webform_title %}
-      <h2 class="h-sec">{{ indart_cf_webform_title }}</h2>
+    {% if webform_title %}
+      <h2 class="h-sec">{{ webform_title }}</h2>
     {% endif %}
-    {% if indart_cf_webform_lead %}
-      <div class="t-lead">{{ indart_cf_webform_lead }}</div>
+    {% if webform_lead %}
+      <div class="t-lead">{{ webform_lead|raw }}</div>
     {% endif %}
     {{ indart_cf_webform|default('') }}
   </section>

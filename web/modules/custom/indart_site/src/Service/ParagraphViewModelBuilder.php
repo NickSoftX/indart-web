@@ -96,8 +96,6 @@ final class ParagraphViewModelBuilder {
     }
 
     if ($bundle === "lead_form") {
-      $variables["indart_contact_form_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
-      $variables["indart_contact_form_lead"] = $this->themeContentBuilder->entityTextMarkup($paragraph, "field_lead");
       $variables["indart_contact_form"] = $this->leadWebformViewBuilder->buildContactWebform($paragraph, $langcode, $contextNode);
     }
 
@@ -122,10 +120,6 @@ final class ParagraphViewModelBuilder {
     }
 
     if ($bundle === "text_block") {
-      $variables["indart_cf_text"] = $this->themeContentBuilder->entityTextPlain($paragraph, "field_lead");
-      $variables["indart_cf_text_heading"] = $paragraph->hasField("field_title")
-        ? trim((string) ($paragraph->get("field_title")->value ?? ""))
-        : "";
       $variables["indart_cf_breadcrumb"] = $this->pageContextResolver->buildCustomFurnitureBreadcrumb($contextNode, $langcode);
     }
 
@@ -201,8 +195,6 @@ final class ParagraphViewModelBuilder {
     }
 
     if ($bundle === "webform_block") {
-      $variables["indart_cf_webform_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
-      $variables["indart_cf_webform_lead"] = $this->themeContentBuilder->entityTextMarkup($paragraph, "field_lead");
       $variables["indart_cf_webform"] = $this->leadWebformViewBuilder->buildCustomFurnitureWebform($paragraph, $langcode, $contextNode);
     }
 
@@ -215,7 +207,6 @@ final class ParagraphViewModelBuilder {
     }
 
     if ($bundle === "cta_banner") {
-      $variables["indart_cf_cta_banner_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
       $link = $paragraph->get("field_link")->first();
       $rawCtaBannerUrl = $link ? $link->getUrl()->toString() : "";
       $normalizedUrl = $this->pageContextResolver->normalizeAnchorUrl($rawCtaBannerUrl);

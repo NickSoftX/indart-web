@@ -1,12 +1,14 @@
 {{ attach_library('indart/contact-page') }}
 {{ attach_library('indart/lead-form') }}
+{% set form_title = paragraph.field_title.value|default('')|trim %}
+{% set form_lead = paragraph.field_lead.processed|default('') %}
 <section class="ct-form" id="mesaj" data-contact-lead-form aria-labelledby="ctFormTitle">
   <div class="wrap">
-    {% if indart_contact_form_title %}
-      <h2 class="h-sec" id="ctFormTitle">{{ indart_contact_form_title }}</h2>
+    {% if form_title %}
+      <h2 class="h-sec" id="ctFormTitle">{{ form_title }}</h2>
     {% endif %}
-    {% if indart_contact_form_lead %}
-      <div class="t-lead">{{ indart_contact_form_lead }}</div>
+    {% if form_lead %}
+      <div class="t-lead">{{ form_lead|raw }}</div>
     {% endif %}
     {{ indart_contact_form|default('') }}
   </div>

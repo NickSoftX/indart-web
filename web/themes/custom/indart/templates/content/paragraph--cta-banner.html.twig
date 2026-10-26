@@ -1,8 +1,9 @@
 {{ attach_library('indart/custom-furniture') }}
+{% set banner_title = paragraph.field_title.value|default('')|trim %}
 <div{{ attributes.addClass('ind-c') }} data-cf-lightbox-scope>
   <section class="c-final" data-cf-cta-banner>
-    {% if indart_cf_cta_banner_title %}
-      <h2 class="h-sec h-sec--sentence">{{ indart_cf_cta_banner_title }}</h2>
+    {% if banner_title %}
+      <h2 class="h-sec h-sec--sentence">{{ banner_title }}</h2>
     {% endif %}
     {% if indart_cf_cta_banner_url %}
       {% set is_dialog = indart_cf_cta_banner_action == 'dialog' %}
