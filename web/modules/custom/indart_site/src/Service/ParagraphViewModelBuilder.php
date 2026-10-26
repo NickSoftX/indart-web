@@ -220,15 +220,6 @@ final class ParagraphViewModelBuilder {
       );
     }
 
-    if ($bundle === "brand_list") {
-      $fieldName = $paragraph->hasField("field_brand_names") ? "field_brand_names" : "field_items";
-      $variables["indart_cf_brands"] = array_map(
-        static fn(array $item): string => trim((string) ($item["value"] ?? "")),
-        $paragraph->get($fieldName)->getValue()
-      );
-      $variables["indart_cf_brands"] = array_values(array_filter($variables["indart_cf_brands"], static fn(string $value): bool => $value !== ""));
-    }
-
     if ($bundle === "video_grid") {
       $variables["indart_cf_video_grid"] = $this->customFurnitureViewModelBuilder->buildVideoGridItems($paragraph);
     }

@@ -896,3 +896,30 @@ Branch: `feature/pr-b-webform-images`
 - `npm run test:home-footer` ✅ (5/5)
 - `npm run test:forms-ajax` ✅ (5/5)
 - `npm run test:product` ✅ (5/5)
+
+## D1 regression fix - native style pipeline (2026-10-26, latest)
+
+### Implemented
+- Removed srcset fallback filtering/original injection from theme/media preprocess path; responsive output now stays style-native.
+- Added custom image effect `indart_focal_point_crop` in `indart_site` to clamp crop dimensions to source bounds (no upscale) and keep `transformDimensions()` aligned with generated files.
+- Migrated `indart_*` responsive image styles to `image_scale(upscale:false)` + `indart_focal_point_crop` + format conversion (`webp`/`avif`).
+- Extended `check:images-dpr` assertions:
+  - all `<source>` types are `image/avif` or `image/webp`;
+  - no srcset URL outside `/styles/`;
+  - hero LCP candidate on `/mobila-la-comanda` stays `<= 300 KB`;
+  - descriptor and upscale checks remain strict.
+
+### Validation
+- `npm run check:images-dpr` now reports:
+  - `descriptorFailures=0`
+  - `upscaledFailures=0`
+  - `sourceTypeFailures=0`
+  - `srcsetStyleFailures=0`
+  - `heroLcpFailures=0`
+- Remaining `failures` are low-resolution source constraints and are listed in `docs/qa/low-res-sources.md`.
+
+## F cleanup increment - paragraph mapping reduction (2026-10-26, latest)
+
+### Implemented
+- `paragraph--brand-list.html.twig` now maps data directly from paragraph fields (`field_brand_names` / fallback `field_items`) and no longer depends on preprocess payload variables.
+- Removed `brand_list` payload assembly branch from `ParagraphViewModelBuilder` (`indart_cf_brands` no longer injected by service for this bundle).

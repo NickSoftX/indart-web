@@ -1,8 +1,22 @@
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>
+  {% set brand_items = [] %}
+  {% if paragraph.field_brand_names is defined %}
+    {% for row in paragraph.field_brand_names %}
+      {% if row.value is not empty %}
+        {% set brand_items = brand_items|merge([row.value|trim]) %}
+      {% endif %}
+    {% endfor %}
+  {% elseif paragraph.field_items is defined %}
+    {% for row in paragraph.field_items %}
+      {% if row.value is not empty %}
+        {% set brand_items = brand_items|merge([row.value|trim]) %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
   <section class="c-brands" data-cf-brand-list aria-label="{{ 'Furnizori'|t({}, {'context': 'indart'}) }}">
     <ul class="brands">
-      {% for item in indart_cf_brands|default([]) %}
+      {% for item in brand_items %}
         <li>{{ item }}</li>
       {% endfor %}
     </ul>
