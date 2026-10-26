@@ -1,24 +1,29 @@
 {% set wrapper_class = paragraph.field_section_class.value|default('')|trim %}
 {% set heading_title = paragraph.field_section_title.value|default('')|trim %}
 {% set heading_intro = paragraph.field_section_intro.value|default('')|striptags|trim %}
+{% set heading_intro_processed = paragraph.field_section_intro.processed|default('')|trim %}
 {% set heading_tight = paragraph.field_tight_letter_spacing.value|default(false) %}
 {% set heading_intro_variant = paragraph.field_intro_variant.value|default('default')|trim %}
+{% set root_classes = [] %}
+{% if wrapper_class and not (wrapper_class starts with 'ct-') %}
+  {% set root_classes = ['ind-c'] %}
+{% endif %}
 
-{% if wrapper_class starts with 'ct-' %}
-  {{ attach_library('indart/contact-page') }}
-  <section class="{{ wrapper_class }}">
-    <div class="wrap">
-      {% if heading_title %}
-        <h2 class="h-sec{{ heading_tight ? ' h-sec--wide' : '' }}">{{ heading_title }}</h2>
-      {% endif %}
-      {% if heading_intro %}
-        <p class="t-lead">{{ heading_intro }}</p>
-      {% endif %}
-    </div>
-  </section>
-{% elseif wrapper_class %}
-  {{ attach_library('indart/custom-furniture') }}
-  <div{{ attributes.addClass('ind-c') }}>
+<div{{ root_classes ? attributes.addClass(root_classes) : attributes }}>
+  {% if wrapper_class starts with 'ct-' %}
+    {{ attach_library('indart/contact-page') }}
+    <section class="{{ wrapper_class }}">
+      <div class="wrap">
+        {% if heading_title %}
+          <h2 class="h-sec{{ heading_tight ? ' h-sec--wide' : '' }}">{{ heading_title }}</h2>
+        {% endif %}
+        {% if heading_intro %}
+          <p class="t-lead">{{ heading_intro }}</p>
+        {% endif %}
+      </div>
+    </section>
+  {% elseif wrapper_class %}
+    {{ attach_library('indart/custom-furniture') }}
     <section class="{{ wrapper_class }}">
       {% if heading_title %}
         <h2 class="h-sec{{ heading_tight ? ' h-sec--tight' : '' }}">{{ heading_title }}</h2>
@@ -28,12 +33,12 @@
         <p{{ intro_has_lead_class ? ' class="t-lead"' : '' }}>{{ heading_intro }}</p>
       {% endif %}
     </section>
-  </div>
-{% else %}
-  <div{{ attributes }}>
+  {% else %}
     {{ include('indart:section-heading', {
       title: paragraph.field_section_title.value|default(''),
-      intro: paragraph.field_section_intro.value|default('')
+      intro: heading_intro_processed,
+      tight: heading_tight ? true : false,
+      intro_variant: heading_intro_variant ?: 'default'
     }) }}
-  </div>
-{% endif %}
+  {% endif %}
+</div>

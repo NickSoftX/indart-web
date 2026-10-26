@@ -43,6 +43,37 @@
     notice.textContent = getNoticeText();
   }
 
+  function enableOutlineToggleClose() {
+    const toggle = document.querySelector("#me-component-outline");
+    if (!(toggle instanceof HTMLElement)) {
+      return;
+    }
+
+    toggle.addEventListener(
+      "click",
+      (event) => {
+        const dialog = document.querySelector("#mercury-editor-component-outline");
+        if (!(dialog instanceof HTMLElement)) {
+          return;
+        }
+        if (!dialog.hasAttribute("open")) {
+          return;
+        }
+        if (!dialog.querySelector("nav.me-component-outline")) {
+          return;
+        }
+
+        const close = dialog.close;
+        if (typeof close === "function") {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          close.call(dialog);
+        }
+      },
+      true
+    );
+  }
+
   Drupal.behaviors.indartMercuryAdminUi = {
     attach(context) {
       once("indart-mercury-admin-ui", "body.me-edit-screen", context).forEach(() => {
@@ -54,6 +85,7 @@
         const syncWarning = () => hidePreviewWarning(frame);
         frame.addEventListener("load", syncWarning, { passive: true });
         window.setTimeout(syncWarning, 300);
+        enableOutlineToggleClose();
       });
     },
   };

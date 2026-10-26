@@ -7,14 +7,39 @@ dependencies:
     - field.field.paragraph.lead_form.field_title
     - field.field.paragraph.lead_form.field_webform
     - paragraphs.paragraphs_type.lead_form
+  module:
+    - text
 id: paragraph.lead_form.default
 targetEntityType: paragraph
 bundle: lead_form
 mode: default
-content: {  }
+content:
+  field_lead:
+    type: text_textarea
+    weight: 0
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_webform:
+    type: entity_reference_autocomplete
+    weight: 10
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
 hidden:
   created: true
-  field_lead: true
-  field_title: true
-  field_webform: true
   status: true

@@ -10,9 +10,24 @@ id: paragraph.faq_tabs.default
 targetEntityType: paragraph
 bundle: faq_tabs
 mode: default
-content: {  }
+content:
+  field_categories:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_limit:
+    type: number
+    weight: 5
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
 hidden:
   created: true
-  field_categories: true
-  field_limit: true
   status: true

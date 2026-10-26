@@ -8,14 +8,30 @@
     {% endif %}
     <div class="why__grid">
       {% for item in items %}
-        <p class="why__item">{% if item.text %}{{ item.title }}<br>{{ item.text }}{% else %}{{ item.title }}{% endif %}</p>
+        <div class="why__item">
+          {% if item.icon %}
+            <span class="why__item-icon">{{ item.icon }}</span>
+          {% endif %}
+          <span class="why__item-title">{{ item.title }}</span>
+          {% if item.text %}
+            <div class="why__item-text">{{ item.text|raw }}</div>
+          {% endif %}
+        </div>
       {% endfor %}
     </div>
   </section>
 {% else %}
   <section class="usp" data-component="icon-grid">
     {% for item in items %}
-      <p class="usp__item">{{ item.title }}</p>
+      <div class="usp__item">
+        {% if item.icon %}
+          <span class="usp__item-icon">{{ item.icon }}</span>
+        {% endif %}
+        <span class="usp__item-title">{{ item.title }}</span>
+        {% if item.text %}
+          <div class="usp__item-text">{{ item.text|raw }}</div>
+        {% endif %}
+      </div>
     {% endfor %}
   </section>
 {% endif %}

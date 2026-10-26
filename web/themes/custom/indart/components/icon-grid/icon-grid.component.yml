@@ -6,9 +6,21 @@ props:
   properties:
     variant:
       type: string
+      enum:
+        - usp_row
+        - why_us_grid
     heading:
       type: string
     intro:
       type: string
     items:
       type: array
+      items:
+        type: object
+        properties:
+          icon:
+            description: Rendered icon media payload (render array/markup).
+          title:
+            type: string
+          text:
+            type: string

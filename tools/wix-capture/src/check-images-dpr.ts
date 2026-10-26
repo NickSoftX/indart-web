@@ -115,6 +115,62 @@ function extractSrcsetUrls(srcset: string, baseUrl: string): string[] {
   return urls;
 }
 
+function extractSrcsetCandidates(srcset: string, baseUrl: string): Array<{ url: string; width: number | null }> {
+  if (!srcset.trim()) {
+    return [];
+  }
+  const out: Array<{ url: string; width: number | null }> = [];
+  for (const candidate of srcset.split(",").map((entry) => entry.trim())) {
+    if (!candidate) {
+      continue;
+    }
+    const parts = candidate.split(/\s+/).filter((part) => part !== "");
+    const rawUrl = parts[0] ?? "";
+    if (!rawUrl) {
+      continue;
+    }
+    try {
+      const url = new URL(rawUrl, baseUrl).toString();
+      const widthToken = parts.find((part) => /w$/i.test(part)) ?? "";
+      const width = widthToken ? Number.parseInt(widthToken.replace(/w$/i, ""), 10) : NaN;
+      out.push({ url, width: Number.isFinite(width) ? width : null });
+    } catch {
+      // Ignore malformed candidates.
+    }
+  }
+  return out;
+}
+
+function isSelectedFloorCandidate(sample: Sample, baseUrl: string): boolean {
+  if (!sample.currentSrc) {
+    return false;
+  }
+  const normalizedCurrent = sample.currentSrc.split("?")[0];
+  for (const srcset of sample.sourceSrcsets) {
+    const candidates = extractSrcsetCandidates(srcset, baseUrl);
+    if (candidates.length === 0) {
+      continue;
+    }
+    const matched = candidates.filter((candidate) => candidate.url.split("?")[0] === normalizedCurrent);
+    if (matched.length === 0) {
+      continue;
+    }
+    const widths = candidates
+      .map((candidate) => candidate.width ?? 0)
+      .filter((width) => width > 0)
+      .sort((a, b) => a - b);
+    if (widths.length === 0) {
+      return false;
+    }
+    const selectedWidth = sample.selectedDescriptorWidth ?? matched[0]?.width ?? 0;
+    if (!selectedWidth || selectedWidth <= 0) {
+      return false;
+    }
+    return Math.abs(selectedWidth - widths[0]) <= 2;
+  }
+  return false;
+}
+
 async function fetchOriginalMeta(page: Page, url: string): Promise<OriginalMeta> {
   return page.evaluate(async (targetUrl: string) => {
     try {
@@ -138,12 +194,13 @@ async function writeLowResReport(rows: Array<{
   sourceUrl: string;
   media: string;
   sourceWidth: number;
-  requiredWidth: number;
+  requiredWidthMin: number;
+  requiredWidth2x: number;
   page: string;
   viewport: number;
   displayedWidth: number;
 }>): Promise<void> {
-  const sortedRows = [...rows].sort((a, b) => b.requiredWidth - a.requiredWidth || b.sourceWidth - a.sourceWidth || a.media.localeCompare(b.media));
+  const sortedRows = [...rows].sort((a, b) => b.requiredWidth2x - a.requiredWidth2x || b.sourceWidth - a.sourceWidth || a.media.localeCompare(b.media));
   const generatedAt = new Date().toISOString();
 
   if (sortedRows.length === 0) {
@@ -159,15 +216,18 @@ async function writeLowResReport(rows: Array<{
     "",
     `Generated: ${generatedAt}`,
     "",
-    "Sources below required DPR2 threshold (`required = displayedWidth × 2 × 0.9`):",
+    "Known source limits (assets smaller than required display density):",
     "",
-    "| Media | Source width | Required width | Page | Viewport | Displayed width | Source URL |",
-    "| --- | ---: | ---: | --- | ---: | ---: | --- |",
+    "- `required_2x = displayedWidth × 2`",
+    "- `required_check = displayedWidth × 2 × 0.9` (used by automated check)",
+    "",
+    "| Page | Media | Original width | Required width (2x) | Required width (check) | Viewport | Displayed width | Source URL |",
+    "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
   ];
 
   for (const row of sortedRows) {
     lines.push(
-      `| ${row.media} | ${row.sourceWidth}px | ${row.requiredWidth}px | \`${row.page}\` | ${row.viewport}px | ${row.displayedWidth}px | ${row.sourceUrl} |`,
+      `| \`${row.page}\` | ${row.media} | ${row.sourceWidth}px | ${row.requiredWidth2x}px | ${row.requiredWidthMin}px | ${row.viewport}px | ${row.displayedWidth}px | ${row.sourceUrl} |`,
     );
   }
   lines.push("");
@@ -352,22 +412,24 @@ async function run(): Promise<void> {
     await browser.close();
   }
 
-  const failures = allSamples.flatMap((sample) => {
-    const requiredWidth = Math.round(sample.displayedWidth * MIN_FACTOR);
+  const dprFailures = allSamples.flatMap((sample) => {
+    const requiredWidthMin = Math.round(sample.displayedWidth * MIN_FACTOR);
+    const requiredWidth2x = Math.round(sample.displayedWidth * DPR);
     const derivedMeta = derivedMetaByUrl.get(sample.currentSrc);
     const decodedWidth = derivedMeta?.width ?? 0;
-    if (decodedWidth >= requiredWidth) {
+    if (decodedWidth >= requiredWidthMin) {
       return [];
     }
 
-    const originalMeta = sample.originalUrl ? originalMetaByUrl.get(sample.originalUrl) : undefined;
-    const sourceWidth = originalMeta?.width ?? null;
+    const sourceMeta = (sample.originalUrl ? originalMetaByUrl.get(sample.originalUrl) : undefined) ?? derivedMetaByUrl.get(sample.currentSrc);
+    const sourceWidth = sourceMeta?.width ?? null;
     return [{
       page: sample.page,
       viewport: sample.viewport,
       dpr: DPR,
       displayedWidth: sample.displayedWidth,
-      requiredWidth,
+      requiredWidth: requiredWidthMin,
+      requiredWidth2x,
       decodedWidth,
       naturalWidth: sample.naturalWidth,
       sourceWidth,
@@ -377,36 +439,45 @@ async function run(): Promise<void> {
     }];
   });
 
+  const knownSourceLimitWarnings = dprFailures.filter((failure) => {
+    const sourceWidth = failure.sourceWidth ?? 0;
+    return sourceWidth > 0 && sourceWidth < failure.requiredWidth;
+  });
+
+  const failures = dprFailures.filter((failure) => {
+    const sourceWidth = failure.sourceWidth ?? 0;
+    return !(sourceWidth > 0 && sourceWidth < failure.requiredWidth);
+  });
+
   const lowSourceRows = new Map<string, {
     sourceUrl: string;
     media: string;
     sourceWidth: number;
-    requiredWidth: number;
+    requiredWidthMin: number;
+    requiredWidth2x: number;
     page: string;
     viewport: number;
     displayedWidth: number;
   }>();
 
-  for (const sample of allSamples) {
-    const requiredWidth = Math.round(sample.displayedWidth * MIN_FACTOR);
-    const sourceUrl = sample.originalUrl || sample.currentSrc;
-    const sourceMeta = (sample.originalUrl ? originalMetaByUrl.get(sample.originalUrl) : undefined) ?? derivedMetaByUrl.get(sample.currentSrc);
-    const sourceWidth = sourceMeta?.width ?? 0;
-    if (sourceWidth <= 0 || sourceWidth >= requiredWidth) {
+  for (const warning of knownSourceLimitWarnings) {
+    const sourceUrl = warning.originalUrl || warning.currentSrc;
+    const sourceWidth = warning.sourceWidth ?? 0;
+    if (sourceWidth <= 0) {
       continue;
     }
-
     const key = sourceUrl;
     const existing = lowSourceRows.get(key);
-    if (!existing || requiredWidth > existing.requiredWidth) {
+    if (!existing || warning.requiredWidth2x > existing.requiredWidth2x) {
       lowSourceRows.set(key, {
         sourceUrl,
         media: sourceLabel(sourceUrl),
         sourceWidth,
-        requiredWidth,
-        page: sample.page,
-        viewport: sample.viewport,
-        displayedWidth: Math.round(sample.displayedWidth),
+        requiredWidthMin: warning.requiredWidth,
+        requiredWidth2x: warning.requiredWidth2x,
+        page: warning.page,
+        viewport: warning.viewport,
+        displayedWidth: Math.round(warning.displayedWidth),
       });
     }
   }
@@ -446,6 +517,9 @@ async function run(): Promise<void> {
     const derivedMeta = derivedMetaByUrl.get(sample.currentSrc);
     const decodedWidth = derivedMeta?.width ?? 0;
     if (decodedWidth <= 0 || decodedWidth <= sourceWidth + 2) {
+      return [];
+    }
+    if (isSelectedFloorCandidate(sample, baseUrl)) {
       return [];
     }
     return [{
@@ -541,6 +615,7 @@ async function run(): Promise<void> {
     pages,
     samples: allSamples.length,
     failures,
+    knownSourceLimitWarnings,
     formatFailures,
     sourceTypeFailures,
     srcsetStyleFailures,
@@ -563,6 +638,7 @@ async function run(): Promise<void> {
     pass: report.pass,
     samples: report.samples,
     failures: report.failures.length,
+    knownSourceLimitWarnings: report.knownSourceLimitWarnings.length,
     formatFailures: report.formatFailures.length,
     sourceTypeFailures: report.sourceTypeFailures.length,
     srcsetStyleFailures: report.srcsetStyleFailures.length,

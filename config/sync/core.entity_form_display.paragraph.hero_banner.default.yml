@@ -3,27 +3,63 @@ langcode: ro
 status: true
 dependencies:
   config:
-    - field.field.paragraph.hero_banner.field_overlay
     - field.field.paragraph.hero_banner.field_items
     - field.field.paragraph.hero_banner.field_media
+    - field.field.paragraph.hero_banner.field_overlay
     - field.field.paragraph.hero_banner.field_subtitle
     - field.field.paragraph.hero_banner.field_title
     - paragraphs.paragraphs_type.hero_banner
+  module:
+    - paragraphs
 id: paragraph.hero_banner.default
 targetEntityType: paragraph
 bundle: hero_banner
 mode: default
 content:
+  field_items:
+    type: entity_reference_paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: Stats
+      title_plural: Stats
+      edit_mode: open
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: stat_item
+    third_party_settings: {  }
+  field_media:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_overlay:
     type: options_select
     weight: 0
     region: content
     settings: {  }
     third_party_settings: {  }
+  field_subtitle:
+    type: string_textfield
+    weight: 15
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
 hidden:
   created: true
-  field_items: true
-  field_media: true
-  field_subtitle: true
-  field_title: true
   status: true

@@ -56,10 +56,14 @@ final class ParagraphViewModelBuilder {
         if ($media && $showIcon) {
           $iconRender = $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode);
         }
+        $textMarkup = '';
+        if ($entity->hasField("field_icon_text") && !$entity->get("field_icon_text")->isEmpty()) {
+          $textMarkup = (string) ($entity->get("field_icon_text")->processed ?? "");
+        }
         $variables["indart_icon_grid_items"][] = [
           "icon" => $iconRender,
           "title" => (string) ($entity->get("field_icon_title")->value ?? ""),
-          "text" => (string) ($entity->get("field_icon_text")->value ?? ""),
+          "text" => $textMarkup,
         ];
       }
     }

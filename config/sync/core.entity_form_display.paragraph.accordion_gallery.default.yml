@@ -5,12 +5,25 @@ dependencies:
   config:
     - field.field.paragraph.accordion_gallery.field_items
     - paragraphs.paragraphs_type.accordion_gallery
+  module:
+    - paragraphs
 id: paragraph.accordion_gallery.default
 targetEntityType: paragraph
 bundle: accordion_gallery
 mode: default
-content: {  }
+content:
+  field_items:
+    type: entity_reference_paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: Items
+      title_plural: Items
+      edit_mode: open
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: accordion_gallery_item
+    third_party_settings: {  }
 hidden:
   created: true
-  field_items: true
   status: true

@@ -6,13 +6,29 @@ dependencies:
     - field.field.paragraph.page_header.field_lead
     - field.field.paragraph.page_header.field_title
     - paragraphs.paragraphs_type.page_header
+  module:
+    - text
 id: paragraph.page_header.default
 targetEntityType: paragraph
 bundle: page_header
 mode: default
-content: {  }
+content:
+  field_lead:
+    type: text_textarea
+    weight: 5
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
 hidden:
   created: true
-  field_lead: true
-  field_title: true
   status: true

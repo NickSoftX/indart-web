@@ -9,7 +9,7 @@ dependencies:
     - field.field.node.page.field_needs_translation
     - node.type.page
   module:
-    - entity_reference_revisions
+    - layout_paragraphs
     - user
 id: node.page.full
 targetEntityType: node
@@ -17,7 +17,7 @@ bundle: page
 mode: full
 content:
   field_components:
-    type: entity_reference_revisions_entity_view
+    type: layout_paragraphs
     label: hidden
     settings:
       view_mode: default

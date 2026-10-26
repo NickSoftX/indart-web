@@ -7,14 +7,37 @@ dependencies:
     - field.field.paragraph.contact_card.field_links
     - field.field.paragraph.contact_card.field_title
     - paragraphs.paragraphs_type.contact_card
+  module:
+    - link
 id: paragraph.contact_card.default
 targetEntityType: paragraph
 bundle: contact_card
 mode: default
-content: {  }
+content:
+  field_email:
+    type: email_default
+    weight: 0
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
+    third_party_settings: {  }
+  field_links:
+    type: link_default
+    weight: 5
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
 hidden:
   created: true
-  field_email: true
-  field_links: true
-  field_title: true
   status: true

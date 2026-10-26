@@ -1,8 +1,17 @@
-<section class="catalog-head" data-component="section-heading">
+{% set intro_variant = intro_variant|default('default') %}
+{% set root_classes = ['catalog-head'] %}
+{% if tight %}
+  {% set root_classes = root_classes|merge(['catalog-head--tight']) %}
+{% endif %}
+{% if intro_variant == 'lead_20' %}
+  {% set root_classes = root_classes|merge(['catalog-head--intro-lead-20']) %}
+{% endif %}
+
+<section class="{{ root_classes|join(' ') }}" data-component="section-heading">
   {% if title %}
     <h2 class="sec-title">{{ title }}</h2>
   {% endif %}
   {% if intro %}
-    <p class="sec-intro">{{ intro }}</p>
+    <div class="sec-intro">{{ intro|raw }}</div>
   {% endif %}
 </section>

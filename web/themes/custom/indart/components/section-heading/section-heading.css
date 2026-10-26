@@ -4,12 +4,16 @@
 .catalog-head{background:var(--c-surface);padding-top:calc(calc(3.333 * var(--vw)) - 2px)}
 .catalog-head .sec-title{max-width:calc(50 * var(--vw));letter-spacing:-.03em}
 .catalog-head .sec-intro{max-width:calc(50 * var(--vw));margin-top:calc(.9 * var(--vw))}
+.catalog-head .sec-intro p{margin:0}
+.catalog-head--tight .sec-title{letter-spacing:-.04em}
+.catalog-head--intro-lead-20 .sec-intro{font-size:20px;line-height:1.3}
 
 @media (max-width:1000px){
   .sec-title{font-size:calc(5.312 * var(--vw))}
   .catalog-head{padding-top:calc(3.09 * var(--vw))}
   .catalog-head .sec-title{max-width:calc(59.66 * var(--vw))}
   .catalog-head .sec-intro{max-width:calc(59.66 * var(--vw));margin-top:calc(1.03 * var(--vw));font-size:16px;line-height:20.8px}
+  .catalog-head--intro-lead-20 .sec-intro{font-size:20px;line-height:1.3}
 }
 
 @media (max-width:750px){

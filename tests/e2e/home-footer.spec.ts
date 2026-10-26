@@ -9,6 +9,51 @@ async function openPage(page: Page, path: string, width: number): Promise<void> 
 }
 
 test.describe("Home hero and footer regressions", () => {
+  test("Hero source uses breakpoint-specific styles on home/custom/product pages", async ({ page }) => {
+    const cases: Array<{
+      path: string;
+      width: number;
+      expectedStylePattern: RegExp;
+    }> = [
+      { path: "/", width: 390, expectedStylePattern: /indart_hero_poster_mobile_/i },
+      { path: "/", width: 875, expectedStylePattern: /indart_hero_poster_(mobile_|tablet_)/i },
+      { path: "/", width: 1440, expectedStylePattern: /indart_hero_poster_desktop_/i },
+      { path: "/mobila-la-comanda", width: 390, expectedStylePattern: /indart_product_hero_mobile_/i },
+      { path: "/mobila-la-comanda", width: 875, expectedStylePattern: /indart_product_hero_tablet_/i },
+      { path: "/mobila-la-comanda", width: 1440, expectedStylePattern: /indart_product_hero_desktop_/i },
+      { path: "/catalog/mobilier-tapitat/venezia", width: 390, expectedStylePattern: /indart_product_hero_mobile_/i },
+      { path: "/catalog/mobilier-tapitat/venezia", width: 875, expectedStylePattern: /indart_product_hero_tablet_/i },
+      { path: "/catalog/mobilier-tapitat/venezia", width: 1440, expectedStylePattern: /indart_product_hero_desktop_/i },
+    ];
+
+    for (const testCase of cases) {
+      await openPage(page, testCase.path, testCase.width);
+      const styleId = await page.evaluate(() => {
+        const selectors = [
+          ".p-hero .indart-media__img",
+          ".c-hero .indart-media__img",
+          ".hero .indart-media__img",
+          ".hero picture img",
+          ".hero img",
+        ];
+        let image: HTMLImageElement | null = null;
+        for (const selector of selectors) {
+          const found = document.querySelector<HTMLImageElement>(selector);
+          if (found) {
+            image = found;
+            break;
+          }
+        }
+        const src = image ? (image.currentSrc || image.getAttribute("src") || "") : "";
+        const match = src.match(/\/styles\/([^/]+)\//i);
+        return match?.[1] || "";
+      });
+
+      expect(styleId, `Missing style id for ${testCase.path} @${testCase.width}`).not.toBe("");
+      expect(styleId, `Unexpected hero style for ${testCase.path} @${testCase.width}: ${styleId}`).toMatch(testCase.expectedStylePattern);
+    }
+  });
+
   test("Hero video is local and decodes at desktop + mobile", async ({ page }) => {
     for (const width of [1440, 390]) {
       await openPage(page, "/", width);

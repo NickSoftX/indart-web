@@ -10,9 +10,23 @@ id: paragraph.stat_item.default
 targetEntityType: paragraph
 bundle: stat_item
 mode: default
-content: {  }
+content:
+  field_label:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_number:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
 hidden:
   created: true
-  field_label: true
-  field_number: true
   status: true

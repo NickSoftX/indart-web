@@ -1,3 +1,40 @@
+# Ghid editor Mercury (RO)
+
+## 1) Cum editezi o componenta
+- Deschide pagina in Mercury si intra in `Component Outline`.
+- Selecteaza componenta dorita, apoi `...` -> `Edit`.
+- Modifica textul/imaginea/campurile in panoul din dreapta.
+- Apasa `Salvare modificari` in bara de sus.
+- Verifica pagina publica dupa salvare.
+
+## 2) Cum adaugi o componenta
+- In `Component Outline`, foloseste butonul `+` intre componente sau la finalul listei.
+- Alege tipul de componenta (paragraf) din lista.
+- Completeaza campurile obligatorii.
+- Salveaza din bara de sus.
+
+## 3) Cum muti o componenta
+- In `Component Outline`, foloseste `...` pe componenta -> `Move` (sus/jos).
+- Reordoneaza pana obtii structura dorita.
+- Salveaza din bara de sus.
+
+## 4) Cum duplici / stergi o componenta
+- Duplicare: `...` -> `Duplicate`.
+- Stergere: `...` -> `Delete`.
+- Dupa orice operatie, salveaza din bara de sus.
+
+## 5) Cum lucrezi pe limbi (RO/RU)
+- Editeaza RO pe ruta RO (`/`, `/mobila-la-comanda`, `/contacte` etc.).
+- Editeaza RU pe ruta RU (`/ru`, `/ru/mebel-na-zakaz`, `/ru/kontakty` etc.).
+- Dupa salvare, verifica public in limba curenta.
+
+## 6) Style options (cand sunt active pe toate componentele)
+- Pentru fiecare sectiune vei putea seta:
+  - `Background`: white / light / dark
+  - `Width`: narrow / wide / full
+  - `Spacing top/bottom`: 0 / s / m / l
+  - `Anchor id`
+- Dupa schimbare, verifica preview-ul live si salveaza.
 # Ghid editor Mercury (RO/RU)
 
 Acest ghid descrie fluxul standard pentru pagini `page` in Mercury Editor pe INDART.

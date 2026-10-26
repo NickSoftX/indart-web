@@ -5,12 +5,25 @@ dependencies:
   config:
     - field.field.paragraph.cta_buttons.field_items
     - paragraphs.paragraphs_type.cta_buttons
+  module:
+    - paragraphs
 id: paragraph.cta_buttons.default
 targetEntityType: paragraph
 bundle: cta_buttons
 mode: default
-content: {  }
+content:
+  field_items:
+    type: entity_reference_paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: Buttons
+      title_plural: Buttons
+      edit_mode: open
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: cta_button_item
+    third_party_settings: {  }
 hidden:
   created: true
-  field_items: true
   status: true

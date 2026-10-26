@@ -1,33 +1,35 @@
 {{ attach_library('indart/contact-page') }}
 {% set legal_title = paragraph.field_title.value|default('')|trim %}
 {% set legal_rows = paragraph.field_items|default([]) %}
-<section class="ct-legal" data-legal-data aria-labelledby="ctLegalTitle">
-  <div class="wrap">
-    {% if legal_title %}
-      <h2 class="ct-legal__title" id="ctLegalTitle">{{ legal_title }}</h2>
-    {% endif %}
-    {% if legal_rows %}
-      <dl>
-        {% for row_item in legal_rows %}
-          {% set row_entity = row_item.entity %}
-          {% if row_entity %}
-            {% set row_label = row_entity.field_label.value|default('')|trim %}
-            {% set row_value = row_entity.field_value.value|default('')|trim %}
-            {% set row_link_item = row_entity.field_link.0|default(null) %}
-            {% set row_url = row_link_item and row_link_item.url ? row_link_item.url.toString() : '' %}
-            {% if row_label and row_value %}
-          <dt>{{ row_label }}</dt>
-          <dd>
-            {% if row_url %}
-              <a href="{{ row_url }}">{{ row_value }}</a>
-            {% else %}
-              {{ row_value }}
+<div{{ attributes }}>
+  <section class="ct-legal" data-legal-data aria-labelledby="ctLegalTitle">
+    <div class="wrap">
+      {% if legal_title %}
+        <h2 class="ct-legal__title" id="ctLegalTitle">{{ legal_title }}</h2>
+      {% endif %}
+      {% if legal_rows %}
+        <dl>
+          {% for row_item in legal_rows %}
+            {% set row_entity = row_item.entity %}
+            {% if row_entity %}
+              {% set row_label = row_entity.field_label.value|default('')|trim %}
+              {% set row_value = row_entity.field_value.value|default('')|trim %}
+              {% set row_link_item = row_entity.field_link.0|default(null) %}
+              {% set row_url = row_link_item and row_link_item.url ? row_link_item.url.toString() : '' %}
+              {% if row_label and row_value %}
+            <dt>{{ row_label }}</dt>
+            <dd>
+              {% if row_url %}
+                <a href="{{ row_url }}">{{ row_value }}</a>
+              {% else %}
+                {{ row_value }}
+              {% endif %}
+            </dd>
+              {% endif %}
             {% endif %}
-          </dd>
-            {% endif %}
-          {% endif %}
-        {% endfor %}
-      </dl>
-    {% endif %}
-  </div>
-</section>
+          {% endfor %}
+        </dl>
+      {% endif %}
+    </div>
+  </section>
+</div>

@@ -5,12 +5,25 @@ dependencies:
   config:
     - field.field.paragraph.accordion_steps.field_items
     - paragraphs.paragraphs_type.accordion_steps
+  module:
+    - paragraphs
 id: paragraph.accordion_steps.default
 targetEntityType: paragraph
 bundle: accordion_steps
 mode: default
-content: {  }
+content:
+  field_items:
+    type: entity_reference_paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: Items
+      title_plural: Items
+      edit_mode: open
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: accordion_step_item
+    third_party_settings: {  }
 hidden:
   created: true
-  field_items: true
   status: true

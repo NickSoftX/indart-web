@@ -17,6 +17,7 @@
     "require": {
         "composer/installers": "^2.3",
         "cweagans/composer-patches": "^2.0",
+        "drupal/admin_toolbar": "^3.5",
         "drupal/canvas": "^1.12",
         "drupal/core-composer-scaffold": "^11.4",
         "drupal/core-project-message": "^11.4",

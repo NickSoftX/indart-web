@@ -8,3 +8,10 @@ props:
       type: string
     intro:
       type: string
+    tight:
+      type: boolean
+    intro_variant:
+      type: string
+      enum:
+        - default
+        - lead_20

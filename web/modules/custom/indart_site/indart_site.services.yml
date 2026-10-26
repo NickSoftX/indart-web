@@ -1,4 +1,8 @@
 services:
+  indart_site.mercury_route_subscriber:
+    class: Drupal\indart_site\Routing\MercuryRouteSubscriber
+    tags:
+      - { name: event_subscriber }
   indart_site.image_derivative_quality_subscriber:
     class: Drupal\indart_site\EventSubscriber\ImageDerivativeQualitySubscriber
     arguments: ['@config.factory']

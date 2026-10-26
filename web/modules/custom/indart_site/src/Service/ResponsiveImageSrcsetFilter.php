@@ -51,6 +51,7 @@ final class ResponsiveImageSrcsetFilter {
 
     $kept = [];
     $seenWidths = [];
+    $smallestCandidate = NULL;
     foreach ($candidates as $candidate) {
       $url = (string) ($candidate["url"] ?? "");
       $styleId = $this->styleIdFromUrl($url);
@@ -69,6 +70,12 @@ final class ResponsiveImageSrcsetFilter {
         $constraints = $this->cropConstraints($styleId);
         $candidateWidth = (int) (($constraints["width"] ?? 0));
       }
+      if ($candidateWidth > 0 && ($smallestCandidate === NULL || $candidateWidth < (int) ($smallestCandidate["width"] ?? 0))) {
+        $smallestCandidate = [
+          "raw" => (string) $candidate["raw"],
+          "width" => $candidateWidth,
+        ];
+      }
       if ($candidateWidth <= 0 || $candidateWidth > $deliverableWidth + 2) {
         continue;
       }
@@ -77,6 +84,12 @@ final class ResponsiveImageSrcsetFilter {
       }
       $seenWidths[$candidateWidth] = TRUE;
       $kept[] = (string) $candidate["raw"];
+    }
+
+    // Keep the smallest style candidate so each <source> remains usable at its
+    // breakpoint, even when original assets are slightly narrower than target.
+    if ($kept === [] && is_array($smallestCandidate)) {
+      $kept[] = (string) ($smallestCandidate["raw"] ?? "");
     }
 
     return implode(", ", $kept);

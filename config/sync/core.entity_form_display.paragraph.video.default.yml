@@ -9,8 +9,17 @@ id: paragraph.video.default
 targetEntityType: paragraph
 bundle: video
 mode: default
-content: {  }
+content:
+  field_video_media:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
 hidden:
   created: true
-  field_video_media: true
   status: true

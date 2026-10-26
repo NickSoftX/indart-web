@@ -16,6 +16,20 @@ targetEntityType: paragraph
 bundle: section_heading
 mode: default
 content:
+  field_intro_variant:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_section_class:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_section_intro:
     type: text_textarea
     weight: 1
@@ -41,6 +55,4 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
-  field_intro_variant: true
-  field_section_class: true
   status: true

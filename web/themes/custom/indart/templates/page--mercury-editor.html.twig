@@ -1,0 +1,61 @@
+{#
+/**
+ * @file
+ * Theme override for Mercury Editor page shell.
+ *
+ * Renders Drupal's page_top/page_bottom so admin toolbar remains available
+ * inside Mercury editor routes.
+ */
+#}
+{{ attach_library('mercury_editor/edit_screen') }}
+{{ page_top }}
+
+<div id="me-toolbar" class="me-toolbar">
+  <div class="me-toolbar__branding">
+    <a href="https://drupal.org/project/mercury_editor" target="_blank" class="me-toolbar__logo">{{ 'Mercury Editor'|t }}</a>
+  </div>
+  <div class="screen-actions me-toolbar__group">
+    <a href="{{ base_path }}mercury-editor/{{ uuid }}/component-outline" class="use-ajax me-button--icon me-button--component-outline" id="me-component-outline">
+      <span>{{ 'Component Outline'|t }}</span>
+    </a>
+  </div>
+  <div class="me-toolbar__screen-controls screen-actions me-toolbar__group">
+    <a href="#" id="me-desktop-toggle-btn" class="me-button--icon active me-button--desktop">
+      <span>{{ 'Desktop'|t }}</span>
+    </a>
+    <a href="#" id="me-mobile-toggle-btn" class="me-button--icon me-button--mobile">
+      <span>{{ 'Mobile'|t }}</span>
+    </a>
+    {{ mobile_presets }}
+  </div>
+  <div class="me-toolbar__edit-controls main-actions me-toolbar__group">
+    <div class="me-ajax-indicator" aria-hidden="true">
+      <svg class="me-ajax-indicator__spinner" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle class="me-spinner__track" cx="12" cy="12" r="9" />
+        <circle class="me-spinner__indicator" cx="12" cy="12" r="9" />
+      </svg>
+      <span class="me-ajax-indicator__label">{{ 'Updating…'|t }}</span>
+    </div>
+    <div class="visually-hidden" id="me-ajax-status" role="status" aria-live="polite" aria-atomic="true"></div>
+    <button class="me-button--icon me-button--undo me-button--simple disabled" id="me-undo"><span>{{ 'Undo'|t }}</span></button>
+    <button class="me-button--icon me-button--redo me-button--simple disabled" id="me-redo"><span>{{ 'Redo'|t }}</span></button>
+    <button id="me-save-btn" class="me-button--primary" title="{{ 'Save and continue editing.'|t }}">{{ 'Save Changes'|t }}</button>
+    <a id="me-done-btn" class="me-button--secondary" href="{{ exit_url }}" title="{{ 'Exit without saving.'|t }}">{{ 'Exit'|t }}</a>
+    <a id="me-sidebar-toggle-btn" class="me-button--icon me-button--simple me-button--sidebar-collapse" href="#toggle-sidebar" role="button" title="{{ 'Hide sidebar'|t }}">
+      <span>{{ 'Hide Sidebar'|t }}</span>
+    </a>
+  </div>
+</div>
+
+<div id="me-iframe-wrapper">
+  <div id="me-iframe-canvas">
+    <iframe id="me-preview" width="100%" height="100%" style="border:none;" data-src="{{ preview_url }}">
+    </iframe>
+  </div>
+</div>
+
+<mercury-dialog id="me-edit-screen" hide-close-button title="{{ dialog_title }}" resizable dock="right">
+  {{ page.content|without(local_actions_block) }}
+</mercury-dialog>
+
+{{ page_bottom }}

@@ -10,6 +10,7 @@ dependencies:
     - paragraphs.paragraphs_type.icon_item
   module:
     - media_library
+    - text
 id: paragraph.icon_item.default
 targetEntityType: paragraph
 bundle: icon_item
@@ -23,7 +24,7 @@ content:
       media_types: {  }
     third_party_settings: {  }
   field_icon_text:
-    type: string_textarea
+    type: text_textarea
     weight: 3
     region: content
     settings:

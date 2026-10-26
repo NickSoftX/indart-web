@@ -1,13 +1,15 @@
 {{ attach_library('indart/contact-page') }}
 {% set heading_title = paragraph.field_title.value|default('')|trim %}
 {% set heading_lead = paragraph.field_lead.value|default('')|striptags|trim %}
-<section class="ct-head" data-contact-page-header>
-  <div class="wrap">
-    {% if heading_title %}
-      <h1 class="h-sec">{{ heading_title }}</h1>
-    {% endif %}
-    {% if heading_lead %}
-      <p class="t-lead">{{ heading_lead }}</p>
-    {% endif %}
-  </div>
-</section>
+<div{{ attributes }}>
+  <section class="ct-head" data-contact-page-header>
+    <div class="wrap">
+      {% if heading_title %}
+        <h1 class="h-sec">{{ heading_title }}</h1>
+      {% endif %}
+      {% if heading_lead %}
+        <p class="t-lead">{{ heading_lead }}</p>
+      {% endif %}
+    </div>
+  </section>
+</div>

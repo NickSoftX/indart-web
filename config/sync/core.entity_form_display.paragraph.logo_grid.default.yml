@@ -5,12 +5,25 @@ dependencies:
   config:
     - field.field.paragraph.logo_grid.field_items
     - paragraphs.paragraphs_type.logo_grid
+  module:
+    - paragraphs
 id: paragraph.logo_grid.default
 targetEntityType: paragraph
 bundle: logo_grid
 mode: default
-content: {  }
+content:
+  field_items:
+    type: entity_reference_paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: 'Logo items'
+      title_plural: 'Logo items'
+      edit_mode: open
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: logo_item
+    third_party_settings: {  }
 hidden:
   created: true
-  field_items: true
   status: true

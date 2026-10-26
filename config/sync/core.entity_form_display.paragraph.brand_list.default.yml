@@ -6,13 +6,33 @@ dependencies:
     - field.field.paragraph.brand_list.field_brand_names
     - field.field.paragraph.brand_list.field_items
     - paragraphs.paragraphs_type.brand_list
+  module:
+    - paragraphs
 id: paragraph.brand_list.default
 targetEntityType: paragraph
 bundle: brand_list
 mode: default
-content: {  }
+content:
+  field_brand_names:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_items:
+    type: entity_reference_paragraphs
+    weight: 5
+    region: content
+    settings:
+      title: 'Brand names'
+      title_plural: 'Brand names'
+      edit_mode: open
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: ''
+    third_party_settings: {  }
 hidden:
   created: true
-  field_brand_names: true
-  field_items: true
   status: true
