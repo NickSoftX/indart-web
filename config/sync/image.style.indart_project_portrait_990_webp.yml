@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_project_portrait_990_webp
 label: 'Project portrait 990w webp'
 effects:
-  b2b725fa-911d-4eb1-b5d0-c84ba3d64cdf:
-    uuid: b2b725fa-911d-4eb1-b5d0-c84ba3d64cdf
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 990
-      height: 1320
-      crop_type: focal_point
   9b2d8994-ed44-4ebe-8974-a6446e781eca:
     uuid: 9b2d8994-ed44-4ebe-8974-a6446e781eca
     id: image_convert
     weight: 10
     data:
       extension: webp
+  43937bc3-b331-4b5b-b6a8-13778d855189:
+    uuid: 43937bc3-b331-4b5b-b6a8-13778d855189
+    id: image_scale
+    weight: 0
+    data:
+      width: 990
+      height: null
+      upscale: false
+  699abea0-ad0b-4285-9614-33ac79d728d3:
+    uuid: 699abea0-ad0b-4285-9614-33ac79d728d3
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 990
+      height: 1320
+      crop_type: focal_point

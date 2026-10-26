@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_gallery_600_webp
 label: 'Gallery image 600w webp'
 effects:
-  82ae6ac2-a61e-423b-a320-d98c69552331:
-    uuid: 82ae6ac2-a61e-423b-a320-d98c69552331
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 600
-      height: 400
-      crop_type: focal_point
   9261329e-7746-46d7-a3f0-c5683c48e949:
     uuid: 9261329e-7746-46d7-a3f0-c5683c48e949
     id: image_convert
     weight: 10
     data:
       extension: webp
+  ac2b0528-6aa9-4870-8ccb-beaee14bd807:
+    uuid: ac2b0528-6aa9-4870-8ccb-beaee14bd807
+    id: image_scale
+    weight: 0
+    data:
+      width: 600
+      height: null
+      upscale: false
+  db8b60a7-66aa-48be-9754-bf86ce70b32e:
+    uuid: db8b60a7-66aa-48be-9754-bf86ce70b32e
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 600
+      height: 400
+      crop_type: focal_point

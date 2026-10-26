@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_cf_grid_480_avif
 label: 'CF GRID 480w avif'
 effects:
-  5fc28cad-53b7-42b5-9f18-8554186cc712:
-    uuid: 5fc28cad-53b7-42b5-9f18-8554186cc712
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 480
-      height: 360
-      crop_type: focal_point
   b3251c8a-21dc-4218-9cec-79cfc4dc527c:
     uuid: b3251c8a-21dc-4218-9cec-79cfc4dc527c
     id: image_convert
     weight: 10
     data:
       extension: avif
+  d7834908-956d-4176-a24a-096672853901:
+    uuid: d7834908-956d-4176-a24a-096672853901
+    id: image_scale
+    weight: 0
+    data:
+      width: 480
+      height: null
+      upscale: false
+  85594397-1913-4368-b494-c457b1066688:
+    uuid: 85594397-1913-4368-b494-c457b1066688
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 480
+      height: 360
+      crop_type: focal_point

@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_product_hero_tablet_1750_webp
 label: 'Product hero tablet 1750w webp'
 effects:
-  36799411-456a-4d14-950a-c4fedd04a026:
-    uuid: 36799411-456a-4d14-950a-c4fedd04a026
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 1750
-      height: 718
-      crop_type: focal_point
   122a747f-acd8-461e-bfd5-2ecef5ca5875:
     uuid: 122a747f-acd8-461e-bfd5-2ecef5ca5875
     id: image_convert
     weight: 10
     data:
       extension: webp
+  93778b33-9d4f-4051-a9d0-5cd1914ea03e:
+    uuid: 93778b33-9d4f-4051-a9d0-5cd1914ea03e
+    id: image_scale
+    weight: 0
+    data:
+      width: 1750
+      height: null
+      upscale: false
+  0527ebb8-6c4b-46ca-a4b1-be704695a6e8:
+    uuid: 0527ebb8-6c4b-46ca-a4b1-be704695a6e8
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 1750
+      height: 718
+      crop_type: focal_point

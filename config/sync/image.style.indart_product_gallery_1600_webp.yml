@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_product_gallery_1600_webp
 label: 'Product gallery image 1600w webp'
 effects:
-  4d3ad9d1-7e8c-4f4e-a25c-c1b737a1d767:
-    uuid: 4d3ad9d1-7e8c-4f4e-a25c-c1b737a1d767
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 1600
-      height: 1067
-      crop_type: focal_point
   c9b19ced-4757-46a1-9c1a-9379bd0eb5b3:
     uuid: c9b19ced-4757-46a1-9c1a-9379bd0eb5b3
     id: image_convert
     weight: 10
     data:
       extension: webp
+  18639108-5c9f-4b1b-a865-b74268bc09d7:
+    uuid: 18639108-5c9f-4b1b-a865-b74268bc09d7
+    id: image_scale
+    weight: 0
+    data:
+      width: 1600
+      height: null
+      upscale: false
+  b4ffe4d7-6bd5-480b-83d2-c6b22ac10437:
+    uuid: b4ffe4d7-6bd5-480b-83d2-c6b22ac10437
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 1600
+      height: 1067
+      crop_type: focal_point

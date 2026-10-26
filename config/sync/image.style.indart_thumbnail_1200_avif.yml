@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_thumbnail_1200_avif
 label: 'Product thumbnail image 1200w avif'
 effects:
-  2afe2508-31e1-456c-a5f6-7c6bc5cb5a91:
-    uuid: 2afe2508-31e1-456c-a5f6-7c6bc5cb5a91
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 1200
-      height: 1200
-      crop_type: focal_point
   6e08b110-845d-4570-a10f-698dc821196e:
     uuid: 6e08b110-845d-4570-a10f-698dc821196e
     id: image_convert_avif
     weight: 10
     data:
       extension: null
+  aedd65c3-2097-44c4-9ec1-a942a40c3c07:
+    uuid: aedd65c3-2097-44c4-9ec1-a942a40c3c07
+    id: image_scale
+    weight: 0
+    data:
+      width: 1200
+      height: null
+      upscale: false
+  b334b255-6d29-4d78-8518-840fc97b6120:
+    uuid: b334b255-6d29-4d78-8518-840fc97b6120
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 1200
+      height: 1200
+      crop_type: focal_point

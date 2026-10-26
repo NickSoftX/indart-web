@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_category_card_1024_webp
 label: 'Category card image 1024w webp'
 effects:
-  054d2687-b8a8-419f-ae76-9363edafe91a:
-    uuid: 054d2687-b8a8-419f-ae76-9363edafe91a
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 1024
-      height: 436
-      crop_type: focal_point
   43f969f5-31c0-4357-9833-a3785f8b2d86:
     uuid: 43f969f5-31c0-4357-9833-a3785f8b2d86
     id: image_convert
     weight: 10
     data:
       extension: webp
+  a2fb3ec2-9244-46b8-bec7-e2b7802ce7b1:
+    uuid: a2fb3ec2-9244-46b8-bec7-e2b7802ce7b1
+    id: image_scale
+    weight: 0
+    data:
+      width: 1024
+      height: null
+      upscale: false
+  efb9c632-b555-4ecf-80ed-51e5674316bc:
+    uuid: efb9c632-b555-4ecf-80ed-51e5674316bc
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 1024
+      height: 436
+      crop_type: focal_point

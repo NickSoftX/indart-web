@@ -5,6 +5,7 @@ package: INDART
 core_version_requirement: ^11
 dependencies:
   - drupal:block_content
+  - drupal:focal_point
   - drupal:node
   - drupal:paragraphs
   - drupal:views

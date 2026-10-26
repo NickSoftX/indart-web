@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_product_hero_mobile_390_avif
 label: 'Product hero mobile 390w avif'
 effects:
-  0b750181-9867-4406-beff-216628aae66f:
-    uuid: 0b750181-9867-4406-beff-216628aae66f
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 390
-      height: 207
-      crop_type: focal_point
   f33998ff-d8b6-417f-9cf3-5eed8c968c5e:
     uuid: f33998ff-d8b6-417f-9cf3-5eed8c968c5e
     id: image_convert_avif
     weight: 10
     data:
       extension: null
+  4a3385a3-9629-4d66-a229-44de1b01f092:
+    uuid: 4a3385a3-9629-4d66-a229-44de1b01f092
+    id: image_scale
+    weight: 0
+    data:
+      width: 390
+      height: null
+      upscale: false
+  84c01d9f-ba2a-4f05-9de9-38a06a29464d:
+    uuid: 84c01d9f-ba2a-4f05-9de9-38a06a29464d
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 390
+      height: 207
+      crop_type: focal_point

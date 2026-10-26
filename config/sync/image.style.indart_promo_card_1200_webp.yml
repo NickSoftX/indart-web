@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_promo_card_1200_webp
 label: 'Promo card image 1200w webp'
 effects:
-  3ee9536a-ce1a-42a8-8eb5-f0698cd6599a:
-    uuid: 3ee9536a-ce1a-42a8-8eb5-f0698cd6599a
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 1200
-      height: 522
-      crop_type: focal_point
   4d68311a-fe66-4219-99c2-315155cfdeb1:
     uuid: 4d68311a-fe66-4219-99c2-315155cfdeb1
     id: image_convert
     weight: 10
     data:
       extension: webp
+  b27f4550-cf79-4f7c-87d3-e2614348d35b:
+    uuid: b27f4550-cf79-4f7c-87d3-e2614348d35b
+    id: image_scale
+    weight: 0
+    data:
+      width: 1200
+      height: null
+      upscale: false
+  78cb66a9-448b-4053-a070-6538a2d4544a:
+    uuid: 78cb66a9-448b-4053-a070-6538a2d4544a
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 1200
+      height: 522
+      crop_type: focal_point

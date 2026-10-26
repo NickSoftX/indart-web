@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_logo_160_webp
 label: 'Logo image 160w webp'
 effects:
-  2dad1ab7-d012-4da5-b0a0-e217e878c317:
-    uuid: 2dad1ab7-d012-4da5-b0a0-e217e878c317
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 160
-      height: 80
-      crop_type: focal_point
   d8c1298f-ee65-47b5-8331-94bf620ec024:
     uuid: d8c1298f-ee65-47b5-8331-94bf620ec024
     id: image_convert
     weight: 10
     data:
       extension: webp
+  8f290375-bad7-423b-bcef-411e2037fbc3:
+    uuid: 8f290375-bad7-423b-bcef-411e2037fbc3
+    id: image_scale
+    weight: 0
+    data:
+      width: 160
+      height: null
+      upscale: false
+  15ec2a76-7744-4252-984e-76fb46599c4c:
+    uuid: 15ec2a76-7744-4252-984e-76fb46599c4c
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 160
+      height: 80
+      crop_type: focal_point

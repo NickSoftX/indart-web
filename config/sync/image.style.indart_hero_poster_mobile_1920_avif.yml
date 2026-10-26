@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_hero_poster_mobile_1920_avif
 label: 'Hero poster mobile 1920w avif'
 effects:
-  be3a0d76-58b9-4b01-906d-3c7930a75159:
-    uuid: be3a0d76-58b9-4b01-906d-3c7930a75159
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 1920
-      height: 2286
-      crop_type: focal_point
   623b397e-4794-4da8-a291-75517b2cbac7:
     uuid: 623b397e-4794-4da8-a291-75517b2cbac7
     id: image_convert_avif
     weight: 10
     data:
       extension: null
+  470ae9f5-93fa-4f6f-8d17-14c14dcfc589:
+    uuid: 470ae9f5-93fa-4f6f-8d17-14c14dcfc589
+    id: image_scale
+    weight: 0
+    data:
+      width: 1920
+      height: null
+      upscale: false
+  0ec7e413-507e-4495-9e72-a2b53edd0563:
+    uuid: 0ec7e413-507e-4495-9e72-a2b53edd0563
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 1920
+      height: 2286
+      crop_type: focal_point

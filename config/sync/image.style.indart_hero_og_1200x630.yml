@@ -3,14 +3,22 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_hero_og_1200x630
 label: 'Hero OG image 1200x630'
 effects:
-  66db6e53-a4cb-44d3-86d7-4f2f07ec4af0:
-    uuid: 66db6e53-a4cb-44d3-86d7-4f2f07ec4af0
-    id: focal_point_scale_and_crop
+  39ccf625-6504-4402-b3e5-b509a01ee048:
+    uuid: 39ccf625-6504-4402-b3e5-b509a01ee048
+    id: image_scale
     weight: 0
+    data:
+      width: 1200
+      height: null
+      upscale: false
+  8564e8ba-91d4-46f6-86a8-884034f1a0b1:
+    uuid: 8564e8ba-91d4-46f6-86a8-884034f1a0b1
+    id: indart_focal_point_crop
+    weight: 1
     data:
       width: 1200
       height: 630

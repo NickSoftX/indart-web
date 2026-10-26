@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_variant_card_750_avif
 label: 'Variant card 750w avif'
 effects:
-  f15a15ff-00aa-45c1-8273-32c5156404fc:
-    uuid: f15a15ff-00aa-45c1-8273-32c5156404fc
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 750
-      height: 437
-      crop_type: focal_point
   79743062-c639-4e77-b886-ffeccf306446:
     uuid: 79743062-c639-4e77-b886-ffeccf306446
     id: image_convert_avif
     weight: 10
     data:
       extension: null
+  ce80b3ab-40ba-4a97-bd42-b2801bce51da:
+    uuid: ce80b3ab-40ba-4a97-bd42-b2801bce51da
+    id: image_scale
+    weight: 0
+    data:
+      width: 750
+      height: null
+      upscale: false
+  4591e0f3-19fe-4118-8886-0c621465d344:
+    uuid: 4591e0f3-19fe-4118-8886-0c621465d344
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 750
+      height: 437
+      crop_type: focal_point

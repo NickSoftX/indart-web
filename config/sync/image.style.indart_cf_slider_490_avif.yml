@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_cf_slider_490_avif
 label: 'CF SLIDER 490w avif'
 effects:
-  c5a67735-832a-4a61-8193-d4b16043464c:
-    uuid: c5a67735-832a-4a61-8193-d4b16043464c
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 490
-      height: 490
-      crop_type: focal_point
   bb8300ff-9c59-4656-8a22-805c219b9a5d:
     uuid: bb8300ff-9c59-4656-8a22-805c219b9a5d
     id: image_convert
     weight: 10
     data:
       extension: avif
+  b01ac22a-09bc-4763-842b-5298f8dc6831:
+    uuid: b01ac22a-09bc-4763-842b-5298f8dc6831
+    id: image_scale
+    weight: 0
+    data:
+      width: 490
+      height: null
+      upscale: false
+  305b180f-0516-4fbe-817d-1d753a03b1dc:
+    uuid: 305b180f-0516-4fbe-817d-1d753a03b1dc
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 490
+      height: 490
+      crop_type: focal_point

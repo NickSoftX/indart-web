@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_hero_poster_desktop_2000_webp
 label: 'Hero poster desktop 2000w webp'
 effects:
-  a376b57c-434f-43f2-8449-5ccdc636f37f:
-    uuid: a376b57c-434f-43f2-8449-5ccdc636f37f
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 2000
-      height: 629
-      crop_type: focal_point
   55f01919-a197-4ade-ae0d-632da361d5d4:
     uuid: 55f01919-a197-4ade-ae0d-632da361d5d4
     id: image_convert
     weight: 10
     data:
       extension: webp
+  e39b32b2-cf6c-41cf-a511-b53f6fcd7ece:
+    uuid: e39b32b2-cf6c-41cf-a511-b53f6fcd7ece
+    id: image_scale
+    weight: 0
+    data:
+      width: 2000
+      height: null
+      upscale: false
+  5f6b950a-01d3-4ee9-954f-b417a0eae509:
+    uuid: 5f6b950a-01d3-4ee9-954f-b417a0eae509
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 2000
+      height: 629
+      crop_type: focal_point

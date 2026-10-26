@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_cf_grid_960_webp
 label: 'CF GRID 960w webp'
 effects:
-  e9a82d9e-7261-44d1-92a8-795b118c6eda:
-    uuid: e9a82d9e-7261-44d1-92a8-795b118c6eda
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 960
-      height: 720
-      crop_type: focal_point
   d8adf94b-d191-4997-99ba-4490559310ec:
     uuid: d8adf94b-d191-4997-99ba-4490559310ec
     id: image_convert
     weight: 10
     data:
       extension: webp
+  cbdadf7f-0a45-4548-b2a5-e662f422eaeb:
+    uuid: cbdadf7f-0a45-4548-b2a5-e662f422eaeb
+    id: image_scale
+    weight: 0
+    data:
+      width: 960
+      height: null
+      upscale: false
+  bdeed37d-8006-41a1-bdf5-b1778ed50458:
+    uuid: bdeed37d-8006-41a1-bdf5-b1778ed50458
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 960
+      height: 720
+      crop_type: focal_point

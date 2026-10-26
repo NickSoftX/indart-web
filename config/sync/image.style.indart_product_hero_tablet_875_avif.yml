@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_product_hero_tablet_875_avif
 label: 'Product hero tablet 875w avif'
 effects:
-  db9e7723-5c08-4f1f-9f3f-6215a34ba52b:
-    uuid: db9e7723-5c08-4f1f-9f3f-6215a34ba52b
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 875
-      height: 359
-      crop_type: focal_point
   d33b31f3-59e2-46b5-9fe8-ff35a2ec3b61:
     uuid: d33b31f3-59e2-46b5-9fe8-ff35a2ec3b61
     id: image_convert_avif
     weight: 10
     data:
       extension: null
+  cd576830-c0e3-40e3-9bde-e77073302d9e:
+    uuid: cd576830-c0e3-40e3-9bde-e77073302d9e
+    id: image_scale
+    weight: 0
+    data:
+      width: 875
+      height: null
+      upscale: false
+  3eedb383-9009-475f-ad9c-830cc47209e5:
+    uuid: 3eedb383-9009-475f-ad9c-830cc47209e5
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 875
+      height: 359
+      crop_type: focal_point

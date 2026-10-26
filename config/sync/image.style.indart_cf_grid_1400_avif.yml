@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_cf_grid_1400_avif
 label: 'CF GRID 1400w avif'
 effects:
-  6438f06e-3bec-41bf-ba58-482601d25a04:
-    uuid: 6438f06e-3bec-41bf-ba58-482601d25a04
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 1400
-      height: 1050
-      crop_type: focal_point
   655360e7-b90d-47d8-a839-974c412dd93a:
     uuid: 655360e7-b90d-47d8-a839-974c412dd93a
     id: image_convert
     weight: 10
     data:
       extension: avif
+  08b533fd-dfc4-4b84-8a36-2923a976e872:
+    uuid: 08b533fd-dfc4-4b84-8a36-2923a976e872
+    id: image_scale
+    weight: 0
+    data:
+      width: 1400
+      height: null
+      upscale: false
+  639e7b90-46ae-4cab-86f7-f34986c8ddd7:
+    uuid: 639e7b90-46ae-4cab-86f7-f34986c8ddd7
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 1400
+      height: 1050
+      crop_type: focal_point

@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_product_hero_mobile_780_webp
 label: 'Product hero mobile 780w webp'
 effects:
-  70aecb07-94c4-421a-9e77-af676418e7e2:
-    uuid: 70aecb07-94c4-421a-9e77-af676418e7e2
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 780
-      height: 414
-      crop_type: focal_point
   ecec4a17-1ef7-4404-9682-24a2fb242fa0:
     uuid: ecec4a17-1ef7-4404-9682-24a2fb242fa0
     id: image_convert
     weight: 10
     data:
       extension: webp
+  bbef3865-cfbf-4a3d-a58d-4c85124ebebc:
+    uuid: bbef3865-cfbf-4a3d-a58d-4c85124ebebc
+    id: image_scale
+    weight: 0
+    data:
+      width: 780
+      height: null
+      upscale: false
+  1a3aecda-a95e-411e-b235-e4985159635a:
+    uuid: 1a3aecda-a95e-411e-b235-e4985159635a
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 780
+      height: 414
+      crop_type: focal_point

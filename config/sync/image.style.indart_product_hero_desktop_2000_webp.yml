@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_product_hero_desktop_2000_webp
 label: 'Product hero desktop 2000w webp'
 effects:
-  28f94a0d-7834-4c2b-a61c-15db5b2e7494:
-    uuid: 28f94a0d-7834-4c2b-a61c-15db5b2e7494
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 2000
-      height: 821
-      crop_type: focal_point
   5dcc6469-e3af-42bc-b897-1d9dbf8d50d6:
     uuid: 5dcc6469-e3af-42bc-b897-1d9dbf8d50d6
     id: image_convert
     weight: 10
     data:
       extension: webp
+  e0ca50b4-640a-43df-999d-16fc3326a755:
+    uuid: e0ca50b4-640a-43df-999d-16fc3326a755
+    id: image_scale
+    weight: 0
+    data:
+      width: 2000
+      height: null
+      upscale: false
+  cfff6f5c-c1e8-404e-a82d-b065112f3e86:
+    uuid: cfff6f5c-c1e8-404e-a82d-b065112f3e86
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 2000
+      height: 821
+      crop_type: focal_point

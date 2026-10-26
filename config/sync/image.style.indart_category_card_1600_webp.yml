@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_category_card_1600_webp
 label: 'Category card image 1600w webp'
 effects:
-  ef620a01-2f0b-465a-8cd6-9deb5c61ef76:
-    uuid: ef620a01-2f0b-465a-8cd6-9deb5c61ef76
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 1600
-      height: 681
-      crop_type: focal_point
   6055e344-d0f3-4b3e-9e58-6a5a312af730:
     uuid: 6055e344-d0f3-4b3e-9e58-6a5a312af730
     id: image_convert
     weight: 10
     data:
       extension: webp
+  cc7d3295-ef97-4e35-93b8-66df89f0e6bd:
+    uuid: cc7d3295-ef97-4e35-93b8-66df89f0e6bd
+    id: image_scale
+    weight: 0
+    data:
+      width: 1600
+      height: null
+      upscale: false
+  4413ebed-a2b7-4369-b1a2-2f61b6d8d4c8:
+    uuid: 4413ebed-a2b7-4369-b1a2-2f61b6d8d4c8
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 1600
+      height: 681
+      crop_type: focal_point

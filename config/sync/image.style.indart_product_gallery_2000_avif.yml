@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_product_gallery_2000_avif
 label: 'Product gallery image 2000w avif'
 effects:
-  5f56a7d7-541d-452d-b612-1d0f238b47ec:
-    uuid: 5f56a7d7-541d-452d-b612-1d0f238b47ec
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 2000
-      height: 1333
-      crop_type: focal_point
   14a3dbbc-7a79-4f04-8fba-696dee798668:
     uuid: 14a3dbbc-7a79-4f04-8fba-696dee798668
     id: image_convert_avif
     weight: 10
     data:
       extension: null
+  8ef9de87-fdff-4442-a5e6-e2007aeba3a7:
+    uuid: 8ef9de87-fdff-4442-a5e6-e2007aeba3a7
+    id: image_scale
+    weight: 0
+    data:
+      width: 2000
+      height: null
+      upscale: false
+  e2e89bc4-781e-4684-aacf-368a5c413201:
+    uuid: e2e89bc4-781e-4684-aacf-368a5c413201
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 2000
+      height: 1333
+      crop_type: focal_point

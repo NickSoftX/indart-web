@@ -10,7 +10,9 @@ type Sample = {
   displayedWidth: number;
   naturalWidth: number;
   currentSrc: string;
+  imgSrcset: string;
   sourceSrcsets: string[];
+  sourceEntries: Array<{ type: string; srcset: string }>;
   selectedDescriptorWidth: number | null;
   originalUrl: string | null;
 };
@@ -90,6 +92,29 @@ function extractFormatsFromSrcsets(urls: string[]): Set<string> {
   return formats;
 }
 
+function extractSrcsetUrls(srcset: string, baseUrl: string): string[] {
+  if (!srcset.trim()) {
+    return [];
+  }
+  const urls: string[] = [];
+  for (const candidate of srcset.split(",").map((entry) => entry.trim())) {
+    if (!candidate) {
+      continue;
+    }
+    const parts = candidate.split(/\s+/).filter((part) => part !== "");
+    const rawUrl = parts[0] ?? "";
+    if (!rawUrl) {
+      continue;
+    }
+    try {
+      urls.push(new URL(rawUrl, baseUrl).toString());
+    } catch {
+      // Ignore malformed candidates.
+    }
+  }
+  return urls;
+}
+
 async function fetchOriginalMeta(page: Page, url: string): Promise<OriginalMeta> {
   return page.evaluate(async (targetUrl: string) => {
     try {
@@ -166,6 +191,7 @@ async function run(): Promise<void> {
   const allSamples: Sample[] = [];
   const originalMetaByUrl = new Map<string, OriginalMeta>();
   const derivedMetaByUrl = new Map<string, OriginalMeta>();
+  let heroLcpProbe: { found: boolean; url: string; bytes: number; status: number } | null = null;
 
   try {
     for (const pagePath of pages) {
@@ -176,7 +202,7 @@ async function run(): Promise<void> {
           ignoreHTTPSErrors: true,
         });
         const page = await context.newPage();
-        await page.goto(new URL(pagePath, baseUrl).toString(), { waitUntil: "networkidle", timeout: 120000 });
+        await page.goto(new URL(pagePath, baseUrl).toString(), { waitUntil: "domcontentloaded", timeout: 120000 });
         await page.evaluate(async () => {
           window.scrollTo(0, document.documentElement.scrollHeight || document.body.scrollHeight);
           await new Promise((resolve) => window.setTimeout(resolve, 500));
@@ -202,15 +228,22 @@ async function run(): Promise<void> {
               .map((img) => {
                 const rect = img.getBoundingClientRect();
                 const currentSrc = img.currentSrc || img.getAttribute("src") || "";
+                const sourceEntries = Array.from(img.closest("picture")?.querySelectorAll("source") ?? [])
+                  .map((source) => ({
+                    type: (source.getAttribute("type") || "").trim().toLowerCase(),
+                    srcset: source.getAttribute("srcset") || "",
+                  }))
+                  .filter((entry) => entry.srcset !== "");
+
                 return {
                   page: pagePath,
                   viewport: viewportWidth,
                   displayedWidth: Math.round(rect.width * 100) / 100,
                   naturalWidth: img.naturalWidth || 0,
                   currentSrc: currentSrc ? new URL(currentSrc, document.baseURI).toString() : "",
-                  sourceSrcsets: Array.from(img.closest("picture")?.querySelectorAll("source") ?? [])
-                    .map((source) => source.getAttribute("srcset") || "")
-                    .filter((value) => value !== ""),
+                  imgSrcset: img.getAttribute("srcset") || "",
+                  sourceEntries,
+                  sourceSrcsets: sourceEntries.map((entry) => entry.srcset),
                   selectedDescriptorWidth: (() => {
                     const current = currentSrc ? new URL(currentSrc, document.baseURI).toString() : "";
                     if (!current) {
@@ -218,8 +251,7 @@ async function run(): Promise<void> {
                     }
                     const candidates = [
                       img.getAttribute("srcset") || "",
-                      ...Array.from(img.closest("picture")?.querySelectorAll("source") ?? [])
-                        .map((source) => source.getAttribute("srcset") || ""),
+                      ...sourceEntries.map((entry) => entry.srcset),
                     ];
                     const normalizedCurrent = current.split("?")[0];
                     for (const candidateSrcset of candidates) {
@@ -278,6 +310,44 @@ async function run(): Promise<void> {
       originalMetaByUrl.set(sample.originalUrl, await fetchOriginalMeta(page, sample.originalUrl));
     }
     await context.close();
+
+    const heroContext = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      deviceScaleFactor: DPR,
+      ignoreHTTPSErrors: true,
+    });
+    const heroPage = await heroContext.newPage();
+    await heroPage.goto(new URL("/mobila-la-comanda", baseUrl).toString(), { waitUntil: "domcontentloaded", timeout: 120000 });
+    await heroPage.evaluate(async () => {
+      await new Promise((resolve) => window.setTimeout(resolve, 300));
+      if (document.fonts?.ready) {
+        await document.fonts.ready;
+      }
+    });
+    heroLcpProbe = await heroPage.evaluate(async () => {
+      const candidates = Array.from(document.querySelectorAll<HTMLImageElement>("main img"));
+      const hero = candidates.find((img) => {
+        const rect = img.getBoundingClientRect();
+        return rect.top < window.innerHeight && rect.width >= 1000 && rect.height >= 250;
+      }) || null;
+      if (!hero) {
+        return { found: false, url: "", bytes: 0, status: 0 };
+      }
+      const src = hero.currentSrc || hero.getAttribute("src") || "";
+      if (!src) {
+        return { found: false, url: "", bytes: 0, status: 0 };
+      }
+      const absolute = new URL(src, document.baseURI).toString();
+      try {
+        const response = await fetch(absolute, { credentials: "omit" });
+        const status = response.status;
+        const bytes = status >= 200 && status < 300 ? (await response.arrayBuffer()).byteLength : 0;
+        return { found: true, url: absolute, bytes, status };
+      } catch {
+        return { found: true, url: absolute, bytes: 0, status: 0 };
+      }
+    });
+    await heroContext.close();
   } finally {
     await browser.close();
   }
@@ -410,6 +480,59 @@ async function run(): Promise<void> {
     }];
   });
 
+  const sourceTypeFailures = allSamples.flatMap((sample) => sample.sourceEntries
+    .filter((entry) => entry.type !== "image/avif" && entry.type !== "image/webp")
+    .map((entry) => ({
+      page: sample.page,
+      viewport: sample.viewport,
+      currentSrc: sample.currentSrc,
+      sourceType: entry.type,
+      srcset: entry.srcset,
+    })));
+
+  const srcsetStyleFailures = allSamples.flatMap((sample) => {
+    const srcsets = [sample.imgSrcset, ...sample.sourceSrcsets].filter((value) => value.trim() !== "");
+    const urls = Array.from(new Set(srcsets.flatMap((srcset) => extractSrcsetUrls(srcset, baseUrl))));
+    return urls
+      .filter((url) => !url.includes("/styles/"))
+      .map((url) => ({
+        page: sample.page,
+        viewport: sample.viewport,
+        currentSrc: sample.currentSrc,
+        srcsetUrl: url,
+      }));
+  });
+
+  const heroLcpFailures = (() => {
+    if (!heroLcpProbe || !heroLcpProbe.found) {
+      return [{
+        page: "/mobila-la-comanda",
+        viewport: 1440,
+        reason: "hero-image-not-found",
+      }];
+    }
+    if (heroLcpProbe.status < 200 || heroLcpProbe.status >= 300) {
+      return [{
+        page: "/mobila-la-comanda",
+        viewport: 1440,
+        reason: "hero-image-fetch-failed",
+        status: heroLcpProbe.status,
+        currentSrc: heroLcpProbe.url,
+      }];
+    }
+    if (heroLcpProbe.bytes > 300 * 1024) {
+      return [{
+        page: "/mobila-la-comanda",
+        viewport: 1440,
+        reason: "hero-image-too-large",
+        currentSrc: heroLcpProbe.url,
+        bytes: heroLcpProbe.bytes,
+        limitBytes: 300 * 1024,
+      }];
+    }
+    return [];
+  })();
+
   const report = {
     generatedAt: new Date().toISOString(),
     baseUrl,
@@ -419,11 +542,17 @@ async function run(): Promise<void> {
     samples: allSamples.length,
     failures,
     formatFailures,
+    sourceTypeFailures,
+    srcsetStyleFailures,
+    heroLcpFailures,
     descriptorFailures,
     upscaledFailures,
     pass: allSamples.length > 0
       && failures.length === 0
       && formatFailures.length === 0
+      && sourceTypeFailures.length === 0
+      && srcsetStyleFailures.length === 0
+      && heroLcpFailures.length === 0
       && descriptorFailures.length === 0
       && upscaledFailures.length === 0,
   };
@@ -435,6 +564,9 @@ async function run(): Promise<void> {
     samples: report.samples,
     failures: report.failures.length,
     formatFailures: report.formatFailures.length,
+    sourceTypeFailures: report.sourceTypeFailures.length,
+    srcsetStyleFailures: report.srcsetStyleFailures.length,
+    heroLcpFailures: report.heroLcpFailures.length,
     descriptorFailures: report.descriptorFailures.length,
     upscaledFailures: report.upscaledFailures.length,
     output: OUT_FILE,

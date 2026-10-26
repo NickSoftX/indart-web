@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_category_card_800_avif
 label: 'Category card image 800w avif'
 effects:
-  7279e7e0-b09a-406e-b8d6-0b90a1cc4ac4:
-    uuid: 7279e7e0-b09a-406e-b8d6-0b90a1cc4ac4
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 800
-      height: 340
-      crop_type: focal_point
   74905572-50a2-4ad4-9b40-58d623737abe:
     uuid: 74905572-50a2-4ad4-9b40-58d623737abe
     id: image_convert_avif
     weight: 10
     data:
       extension: null
+  0da63f35-af33-49f9-a91e-0cbb84077f68:
+    uuid: 0da63f35-af33-49f9-a91e-0cbb84077f68
+    id: image_scale
+    weight: 0
+    data:
+      width: 800
+      height: null
+      upscale: false
+  d86fbd64-34dc-4aeb-9eaf-c586f13c64ed:
+    uuid: d86fbd64-34dc-4aeb-9eaf-c586f13c64ed
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 800
+      height: 340
+      crop_type: focal_point

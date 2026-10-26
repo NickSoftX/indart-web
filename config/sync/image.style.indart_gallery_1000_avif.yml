@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_gallery_1000_avif
 label: 'Gallery image 1000w avif'
 effects:
-  526267e7-110a-4538-8802-4a42a6cecf2a:
-    uuid: 526267e7-110a-4538-8802-4a42a6cecf2a
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 1000
-      height: 667
-      crop_type: focal_point
   7ba9efc7-43e3-4cad-9a1e-73bd843cbada:
     uuid: 7ba9efc7-43e3-4cad-9a1e-73bd843cbada
     id: image_convert_avif
     weight: 10
     data:
       extension: null
+  888d4930-7202-4521-8aba-a324e941a2bc:
+    uuid: 888d4930-7202-4521-8aba-a324e941a2bc
+    id: image_scale
+    weight: 0
+    data:
+      width: 1000
+      height: null
+      upscale: false
+  d9f5ad31-5111-450c-a420-640b1e281d18:
+    uuid: d9f5ad31-5111-450c-a420-640b1e281d18
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 1000
+      height: 667
+      crop_type: focal_point

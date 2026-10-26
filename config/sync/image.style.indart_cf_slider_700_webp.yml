@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_cf_slider_700_webp
 label: 'CF SLIDER 700w webp'
 effects:
-  a7cd9670-be94-4c86-b4f3-d194b60630be:
-    uuid: a7cd9670-be94-4c86-b4f3-d194b60630be
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 700
-      height: 700
-      crop_type: focal_point
   68eff09b-2c4d-412d-9811-f886034ee5ff:
     uuid: 68eff09b-2c4d-412d-9811-f886034ee5ff
     id: image_convert
     weight: 10
     data:
       extension: webp
+  ed6fa1ab-faa2-4b5e-91ce-c0bc9777561f:
+    uuid: ed6fa1ab-faa2-4b5e-91ce-c0bc9777561f
+    id: image_scale
+    weight: 0
+    data:
+      width: 700
+      height: null
+      upscale: false
+  5cc10345-fe34-4323-a8a0-14e31d138f62:
+    uuid: 5cc10345-fe34-4323-a8a0-14e31d138f62
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 700
+      height: 700
+      crop_type: focal_point

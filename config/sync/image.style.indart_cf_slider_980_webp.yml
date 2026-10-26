@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_cf_slider_980_webp
 label: 'CF SLIDER 980w webp'
 effects:
-  a5f74ffd-7ab6-4ffc-8747-f99ee5ac296c:
-    uuid: a5f74ffd-7ab6-4ffc-8747-f99ee5ac296c
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 980
-      height: 980
-      crop_type: focal_point
   9dc63e50-24ae-4952-a51a-09e3596824dc:
     uuid: 9dc63e50-24ae-4952-a51a-09e3596824dc
     id: image_convert
     weight: 10
     data:
       extension: webp
+  9dda4d2b-ea73-4d96-8dc6-227c30ace1e8:
+    uuid: 9dda4d2b-ea73-4d96-8dc6-227c30ace1e8
+    id: image_scale
+    weight: 0
+    data:
+      width: 980
+      height: null
+      upscale: false
+  fe37737b-2ba9-4191-805d-408b08084a00:
+    uuid: fe37737b-2ba9-4191-805d-408b08084a00
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 980
+      height: 980
+      crop_type: focal_point

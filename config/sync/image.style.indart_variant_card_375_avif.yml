@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_variant_card_375_avif
 label: 'Variant card 375w avif'
 effects:
-  ff0c9445-b712-4219-b7b9-b7a090f8d484:
-    uuid: ff0c9445-b712-4219-b7b9-b7a090f8d484
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 375
-      height: 218
-      crop_type: focal_point
   e35b5447-7028-4b93-b3ea-e78ee09b3e8b:
     uuid: e35b5447-7028-4b93-b3ea-e78ee09b3e8b
     id: image_convert_avif
     weight: 10
     data:
       extension: null
+  c8090f9d-0cae-4544-887b-83caad8018d3:
+    uuid: c8090f9d-0cae-4544-887b-83caad8018d3
+    id: image_scale
+    weight: 0
+    data:
+      width: 375
+      height: null
+      upscale: false
+  7a548ffb-0678-48df-b861-58b2d5396407:
+    uuid: 7a548ffb-0678-48df-b861-58b2d5396407
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 375
+      height: 218
+      crop_type: focal_point

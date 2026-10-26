@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_project_portrait_623_avif
 label: 'Project portrait 623w avif'
 effects:
-  d4705eef-6b22-4ccb-a30b-b2d995b3456d:
-    uuid: d4705eef-6b22-4ccb-a30b-b2d995b3456d
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 623
-      height: 831
-      crop_type: focal_point
   5ba4d0c4-c1e1-4571-ac65-76ac2654471f:
     uuid: 5ba4d0c4-c1e1-4571-ac65-76ac2654471f
     id: image_convert_avif
     weight: 10
     data:
       extension: null
+  5298f200-7317-48d5-b5d6-f7bf078ced6e:
+    uuid: 5298f200-7317-48d5-b5d6-f7bf078ced6e
+    id: image_scale
+    weight: 0
+    data:
+      width: 623
+      height: null
+      upscale: false
+  f15cb620-0d24-4a83-8fc0-41a377098f98:
+    uuid: f15cb620-0d24-4a83-8fc0-41a377098f98
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 623
+      height: 831
+      crop_type: focal_point

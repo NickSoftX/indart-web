@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_hero_poster_mobile_1200_webp
 label: 'Hero poster mobile 1200w webp'
 effects:
-  bba00e7f-45f4-4b1a-9a14-d5b18e1f3a50:
-    uuid: bba00e7f-45f4-4b1a-9a14-d5b18e1f3a50
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 1200
-      height: 1429
-      crop_type: focal_point
   82c4b161-f3ab-4344-8e9b-816ec69ce7ee:
     uuid: 82c4b161-f3ab-4344-8e9b-816ec69ce7ee
     id: image_convert
     weight: 10
     data:
       extension: webp
+  4266929e-a801-424a-b7a7-d30742fb360b:
+    uuid: 4266929e-a801-424a-b7a7-d30742fb360b
+    id: image_scale
+    weight: 0
+    data:
+      width: 1200
+      height: null
+      upscale: false
+  010a5a54-cf8f-4d18-b5e3-bb5efebd6497:
+    uuid: 010a5a54-cf8f-4d18-b5e3-bb5efebd6497
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 1200
+      height: 1429
+      crop_type: focal_point

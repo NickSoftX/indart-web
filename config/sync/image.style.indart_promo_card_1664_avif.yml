@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_promo_card_1664_avif
 label: 'Promo card image 1664w avif'
 effects:
-  0294b674-0f04-43da-ae1a-e0a9fb9c3c9d:
-    uuid: 0294b674-0f04-43da-ae1a-e0a9fb9c3c9d
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 1664
-      height: 723
-      crop_type: focal_point
   a7b7b16d-2168-4f02-bc65-385f9c2376ff:
     uuid: a7b7b16d-2168-4f02-bc65-385f9c2376ff
     id: image_convert_avif
     weight: 10
     data:
       extension: null
+  2bf1b990-20c4-437c-9d89-0dc26d13cf83:
+    uuid: 2bf1b990-20c4-437c-9d89-0dc26d13cf83
+    id: image_scale
+    weight: 0
+    data:
+      width: 1664
+      height: null
+      upscale: false
+  2554b947-d79f-44cd-bb11-85515b473b0e:
+    uuid: 2554b947-d79f-44cd-bb11-85515b473b0e
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 1664
+      height: 723
+      crop_type: focal_point

@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_variant_card_750_webp
 label: 'Variant card 750w webp'
 effects:
-  3b1dd1bf-8b40-4996-8400-c9af55070595:
-    uuid: 3b1dd1bf-8b40-4996-8400-c9af55070595
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 750
-      height: 437
-      crop_type: focal_point
   145e2b84-c352-48e2-95f1-99d225d4ad1b:
     uuid: 145e2b84-c352-48e2-95f1-99d225d4ad1b
     id: image_convert
     weight: 10
     data:
       extension: webp
+  63975a91-103a-45af-b752-968cd2b02104:
+    uuid: 63975a91-103a-45af-b752-968cd2b02104
+    id: image_scale
+    weight: 0
+    data:
+      width: 750
+      height: null
+      upscale: false
+  10f1d296-661c-4e95-baf5-d8f940adb9c7:
+    uuid: 10f1d296-661c-4e95-baf5-d8f940adb9c7
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 750
+      height: 437
+      crop_type: focal_point

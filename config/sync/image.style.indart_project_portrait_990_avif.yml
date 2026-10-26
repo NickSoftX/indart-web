@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_project_portrait_990_avif
 label: 'Project portrait 990w avif'
 effects:
-  69280178-9730-44a7-ab71-568d52b65eb1:
-    uuid: 69280178-9730-44a7-ab71-568d52b65eb1
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 990
-      height: 1320
-      crop_type: focal_point
   5d107289-e508-4707-bb53-f2761bb9bf72:
     uuid: 5d107289-e508-4707-bb53-f2761bb9bf72
     id: image_convert_avif
     weight: 10
     data:
       extension: null
+  d8712d37-77ac-450c-8738-ea1af6f8bad3:
+    uuid: d8712d37-77ac-450c-8738-ea1af6f8bad3
+    id: image_scale
+    weight: 0
+    data:
+      width: 990
+      height: null
+      upscale: false
+  26697412-9677-45bc-838a-168cfc386cc8:
+    uuid: 26697412-9677-45bc-838a-168cfc386cc8
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 990
+      height: 1320
+      crop_type: focal_point

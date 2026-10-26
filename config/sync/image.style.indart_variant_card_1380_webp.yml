@@ -3,21 +3,29 @@ langcode: ro
 status: true
 dependencies:
   module:
-    - focal_point
+    - indart_site
 name: indart_variant_card_1380_webp
 label: 'Variant card 1380w webp'
 effects:
-  57ab76ae-8a6d-4b50-9efd-38d1d72d265b:
-    uuid: 57ab76ae-8a6d-4b50-9efd-38d1d72d265b
-    id: focal_point_scale_and_crop
-    weight: 0
-    data:
-      width: 1380
-      height: 804
-      crop_type: focal_point
   ad289b74-d1e9-433d-8322-5d5b04be84b7:
     uuid: ad289b74-d1e9-433d-8322-5d5b04be84b7
     id: image_convert
     weight: 10
     data:
       extension: webp
+  7e270915-a2bb-4bdc-ab68-4fe13e79dd2b:
+    uuid: 7e270915-a2bb-4bdc-ab68-4fe13e79dd2b
+    id: image_scale
+    weight: 0
+    data:
+      width: 1380
+      height: null
+      upscale: false
+  12579ede-e46a-46f9-a4c3-b04527b5f129:
+    uuid: 12579ede-e46a-46f9-a4c3-b04527b5f129
+    id: indart_focal_point_crop
+    weight: 1
+    data:
+      width: 1380
+      height: 804
+      crop_type: focal_point
