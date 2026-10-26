@@ -129,16 +129,6 @@ final class ParagraphViewModelBuilder {
       $variables["indart_cf_breadcrumb"] = $this->pageContextResolver->buildCustomFurnitureBreadcrumb($contextNode, $langcode);
     }
 
-    if ($bundle === "section_heading") {
-      $variables["indart_cf_section_heading"] = [
-        "title" => trim((string) ($paragraph->get("field_section_title")->value ?? "")),
-        "intro" => $this->themeContentBuilder->entityTextPlain($paragraph, "field_section_intro"),
-        "tight" => (bool) ($paragraph->get("field_tight_letter_spacing")->value ?? FALSE),
-        "intro_variant" => (string) ($paragraph->get("field_intro_variant")->value ?? "default"),
-        "wrapper_class" => trim((string) ($paragraph->get("field_section_class")->value ?? "c-steps-head")),
-      ];
-    }
-
     if ($bundle === "accordion_gallery") {
       $variables["indart_cf_accordion_gallery_items"] = $this->customFurnitureViewModelBuilder->buildAccordionGalleryItems(
         $paragraph,

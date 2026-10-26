@@ -36,54 +36,11 @@ final class ContactParagraphViewModelBuilder {
     }
 
     return match ((string) $paragraph->bundle()) {
-      "section_heading" => $this->buildSectionHeadingPayload($paragraph),
-      "page_header" => $this->buildPageHeaderPayload($paragraph),
       "contact_card" => $this->buildContactCardPayload($paragraph),
       "store_location" => $this->buildStoreLocationPayload($paragraph, $langcode),
       "legal_data" => $this->buildLegalDataPayload($paragraph, $langcode),
       default => [],
     };
-  }
-
-  /**
-   * Build section heading payload for contact page.
-   *
-   * @param object $paragraph
-   *   Paragraph entity.
-   *
-   * @return array<string, mixed>
-   *   Contact heading variables.
-   */
-  private function buildSectionHeadingPayload(object $paragraph): array {
-    $wrapperClass = trim((string) ($this->fieldValue($paragraph, "field_section_class") ?? ""));
-    if (!str_starts_with($wrapperClass, "ct-")) {
-      return [];
-    }
-
-    return [
-      "indart_contact_section_heading" => [
-        "title" => trim((string) ($this->fieldValue($paragraph, "field_section_title") ?? "")),
-        "intro" => $this->fieldPlainText($paragraph, "field_section_intro"),
-        "wrapper_class" => $wrapperClass,
-        "tight" => (bool) ($this->fieldValue($paragraph, "field_tight_letter_spacing") ?? FALSE),
-      ],
-    ];
-  }
-
-  /**
-   * Build page header payload.
-   *
-   * @param object $paragraph
-   *   Paragraph entity.
-   *
-   * @return array<string, mixed>
-   *   Header variables.
-   */
-  private function buildPageHeaderPayload(object $paragraph): array {
-    return [
-      "indart_contact_header_title" => trim((string) ($this->fieldValue($paragraph, "field_title") ?? "")),
-      "indart_contact_header_lead" => $this->fieldPlainText($paragraph, "field_lead"),
-    ];
   }
 
   /**

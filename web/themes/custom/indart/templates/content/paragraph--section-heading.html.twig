@@ -1,25 +1,31 @@
-{% if indart_contact_section_heading %}
+{% set wrapper_class = paragraph.field_section_class.value|default('')|trim %}
+{% set heading_title = paragraph.field_section_title.value|default('')|trim %}
+{% set heading_intro = paragraph.field_section_intro.value|default('')|striptags|trim %}
+{% set heading_tight = paragraph.field_tight_letter_spacing.value|default(false) %}
+{% set heading_intro_variant = paragraph.field_intro_variant.value|default('default')|trim %}
+
+{% if wrapper_class starts with 'ct-' %}
   {{ attach_library('indart/contact-page') }}
-  <section class="{{ indart_contact_section_heading.wrapper_class }}">
+  <section class="{{ wrapper_class }}">
     <div class="wrap">
-      {% if indart_contact_section_heading.title %}
-        <h2 class="h-sec{{ indart_contact_section_heading.tight ? ' h-sec--wide' : '' }}">{{ indart_contact_section_heading.title }}</h2>
+      {% if heading_title %}
+        <h2 class="h-sec{{ heading_tight ? ' h-sec--wide' : '' }}">{{ heading_title }}</h2>
       {% endif %}
-      {% if indart_contact_section_heading.intro %}
-        <p class="t-lead">{{ indart_contact_section_heading.intro }}</p>
+      {% if heading_intro %}
+        <p class="t-lead">{{ heading_intro }}</p>
       {% endif %}
     </div>
   </section>
-{% elseif indart_cf_section_heading %}
+{% elseif wrapper_class %}
   {{ attach_library('indart/custom-furniture') }}
   <div{{ attributes.addClass('ind-c') }}>
-    <section class="{{ indart_cf_section_heading.wrapper_class }}">
-      {% if indart_cf_section_heading.title %}
-        <h2 class="h-sec{{ indart_cf_section_heading.tight ? ' h-sec--tight' : '' }}">{{ indart_cf_section_heading.title }}</h2>
+    <section class="{{ wrapper_class }}">
+      {% if heading_title %}
+        <h2 class="h-sec{{ heading_tight ? ' h-sec--tight' : '' }}">{{ heading_title }}</h2>
       {% endif %}
-      {% if indart_cf_section_heading.intro %}
-        {% set intro_has_lead_class = indart_cf_section_heading.intro_variant != 'lead_20' %}
-        <p{{ intro_has_lead_class ? ' class="t-lead"' : '' }}>{{ indart_cf_section_heading.intro }}</p>
+      {% if heading_intro %}
+        {% set intro_has_lead_class = heading_intro_variant != 'lead_20' %}
+        <p{{ intro_has_lead_class ? ' class="t-lead"' : '' }}>{{ heading_intro }}</p>
       {% endif %}
     </section>
   </div>
