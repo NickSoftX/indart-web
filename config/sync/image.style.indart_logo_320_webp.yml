@@ -1,9 +1,7 @@
 uuid: 819a53af-6f1a-45d5-ac2b-6f210d6c337f
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_logo_320_webp
 label: 'Logo image 320w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  4911f5e9-db11-4174-9cf9-f66c6dc23ba4:
-    uuid: 4911f5e9-db11-4174-9cf9-f66c6dc23ba4
-    id: image_scale
-    weight: 0
-    data:
-      width: 320
-      height: null
-      upscale: false
   02d79cee-f9d5-4c01-9619-3bf81a0e1520:
     uuid: 02d79cee-f9d5-4c01-9619-3bf81a0e1520
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 320
       height: 160
-      crop_type: focal_point
+      anchor: center-center

@@ -53,6 +53,17 @@ services:
       - '@entity_type.manager'
       - '@file_url_generator'
       - '@file_system'
+  indart_site.responsive_image_srcset_filter:
+    class: Drupal\indart_site\Service\ResponsiveImageSrcsetFilter
+    arguments:
+      - '@entity_type.manager'
+      - '@image.factory'
+      - '@file_system'
+  indart_site.responsive_image_preprocess_builder:
+    class: Drupal\indart_site\Service\ResponsiveImagePreprocessBuilder
+    arguments:
+      - '@indart_site.media_render_builder'
+      - '@indart_site.responsive_image_srcset_filter'
   indart_site.theme_content_builder:
     class: Drupal\indart_site\Service\ThemeContentBuilder
     arguments:

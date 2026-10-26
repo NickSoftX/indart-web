@@ -1,9 +1,7 @@
 uuid: 19838f27-c0b0-44de-9742-7148180bb9db
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_product_hero_desktop_2880_webp
 label: 'Product hero desktop 2880w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  7ecd2447-aaff-476a-a015-b53ec610b8aa:
-    uuid: 7ecd2447-aaff-476a-a015-b53ec610b8aa
-    id: image_scale
-    weight: 0
-    data:
-      width: 2880
-      height: null
-      upscale: false
   766032e4-2f43-49b7-b2c8-c991edd53925:
     uuid: 766032e4-2f43-49b7-b2c8-c991edd53925
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 2880
       height: 1182
-      crop_type: focal_point
+      anchor: center-center

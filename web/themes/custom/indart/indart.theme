@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use Drupal\Core\Url;
 use Drupal\Core\Language\LanguageInterface;
-use Drupal\Core\Template\Attribute;
 use Drupal\node\NodeInterface;
 use Drupal\taxonomy\TermInterface;
 
@@ -66,120 +65,10 @@ function indart_preprocess_html(array &$variables): void {
  * Implements hook_preprocess_responsive_image().
  */
 function indart_preprocess_responsive_image(array &$variables): void {
-  $elements = $variables["elements"] ?? [];
-  $sourceUri = is_string($elements["#uri"] ?? NULL) ? (string) $elements["#uri"] : "";
-  $mediaRenderBuilder = \Drupal::hasService("indart_site.media_render_builder")
-    ? \Drupal::service("indart_site.media_render_builder")
-    : NULL;
-  $pictureAttributes = is_array($elements["#picture_attributes"] ?? NULL) ? $elements["#picture_attributes"] : [];
-  $variables["picture_attributes"] = new Attribute($pictureAttributes);
-  $variables["has_picture_attributes"] = $pictureAttributes !== [];
-
-  $sources = is_array($variables["sources"] ?? NULL) ? $variables["sources"] : [];
-  $sourcesWithAvif = [];
-  foreach ($sources as $sourceAttributes) {
-    if (!$sourceAttributes instanceof Attribute) {
-      $sourcesWithAvif[] = $sourceAttributes;
-      continue;
-    }
-
-    $sourceClone = clone $sourceAttributes;
-    $srcset = (string) ($sourceClone["srcset"] ?? "");
-    $styleId = "";
-    if ($srcset !== "" && preg_match('#/styles/([^/]+)/#', $srcset, $matches)) {
-      $styleId = (string) ($matches[1] ?? "");
-    }
-    $isConvertibleStyle = str_contains($styleId, "_webp")
-      && preg_match('/^indart_(cf_|product_hero_|hero_poster_|project_portrait_|variant_card_|promo_card_|category_card_|gallery_|product_gallery_|thumbnail_)/', $styleId) === 1;
-    if ($isConvertibleStyle) {
-      $avifSrcset = $mediaRenderBuilder
-        ? $mediaRenderBuilder->buildAvifSrcsetFromWebp($srcset, $sourceUri)
-        : "";
-      if ($avifSrcset !== "") {
-        $avifSource = clone $sourceClone;
-        $avifSource->setAttribute("srcset", $avifSrcset);
-        $avifSource->setAttribute("type", "image/avif");
-        $sourceClone->setAttribute("type", "image/webp");
-        $sourcesWithAvif[] = $avifSource;
-        $sourcesWithAvif[] = $sourceClone;
-        continue;
-      }
-    }
-
-    $sourcesWithAvif[] = $sourceClone;
-  }
-  $variables["sources_with_avif"] = $sourcesWithAvif;
-
-  $variables["forced_picture_sources"] = FALSE;
-  $variables["forced_webp_srcset"] = "";
-  $variables["forced_avif_srcset"] = "";
-  $variables["forced_sizes"] = "";
-
-  if (empty($variables["output_image_tag"])) {
+  if (!\Drupal::hasService("indart_site.responsive_image_preprocess_builder")) {
     return;
   }
-
-  $webpSrcset = "";
-  $sizes = "";
-
-  if (is_array($elements)) {
-    $attr = is_array($elements["#attributes"] ?? NULL) ? $elements["#attributes"] : [];
-    if (isset($attr["srcset"])) {
-      $webpSrcset = html_entity_decode((string) $attr["srcset"], ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
-    }
-    if (isset($attr["sizes"])) {
-      $sizes = html_entity_decode((string) $attr["sizes"], ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
-    }
-  }
-
-  if ($webpSrcset === "") {
-    $imgElement = $variables["img_element"] ?? NULL;
-    if (is_array($imgElement)) {
-      $imgAttributes = is_array($imgElement["#attributes"] ?? NULL) ? $imgElement["#attributes"] : [];
-      if (isset($imgAttributes["srcset"])) {
-        $webpSrcset = html_entity_decode((string) $imgAttributes["srcset"], ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
-      }
-      if ($sizes === "" && isset($imgAttributes["sizes"])) {
-        $sizes = html_entity_decode((string) $imgAttributes["sizes"], ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
-      }
-    }
-  }
-
-  if ($webpSrcset === "") {
-    $imgMarkup = trim((string) ($variables["img_element"] ?? ""));
-    if (preg_match('/\ssrcset="([^"]+)"/', $imgMarkup, $srcsetMatch)) {
-      $webpSrcset = html_entity_decode((string) ($srcsetMatch[1] ?? ""), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
-    }
-    if ($sizes === "" && preg_match('/\ssizes="([^"]+)"/', $imgMarkup, $sizesMatch)) {
-      $sizes = html_entity_decode((string) ($sizesMatch[1] ?? ""), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
-    }
-  }
-
-  if ($webpSrcset === "") {
-    return;
-  }
-
-  $styleId = "";
-  if (preg_match('#/styles/([^/]+)/#', $webpSrcset, $styleMatch)) {
-    $styleId = (string) ($styleMatch[1] ?? "");
-  }
-  $isConvertibleStyle = str_contains($styleId, "_webp")
-    && preg_match('/^indart_(cf_|product_hero_|hero_poster_|project_portrait_|variant_card_|promo_card_|category_card_|gallery_|product_gallery_|thumbnail_)/', $styleId) === 1;
-  if (!$isConvertibleStyle) {
-    return;
-  }
-
-  $avifSrcset = $mediaRenderBuilder
-    ? $mediaRenderBuilder->buildAvifSrcsetFromWebp($webpSrcset, $sourceUri)
-    : "";
-  if ($avifSrcset === "") {
-    return;
-  }
-
-  $variables["forced_picture_sources"] = TRUE;
-  $variables["forced_webp_srcset"] = $webpSrcset;
-  $variables["forced_avif_srcset"] = $avifSrcset;
-  $variables["forced_sizes"] = $sizes;
+  \Drupal::service("indart_site.responsive_image_preprocess_builder")->preprocess($variables);
 }
 
 /**

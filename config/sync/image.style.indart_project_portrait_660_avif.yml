@@ -1,9 +1,7 @@
 uuid: 1133be35-9857-4082-96f7-86e2dc2620ee
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_project_portrait_660_avif
 label: 'Project portrait 660w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: null
-  8c568ed4-c84b-40d2-91fd-4e684a26492c:
-    uuid: 8c568ed4-c84b-40d2-91fd-4e684a26492c
-    id: image_scale
-    weight: 0
-    data:
-      width: 660
-      height: null
-      upscale: false
   2440e460-58ff-4595-84c8-25bfbfd10f9e:
     uuid: 2440e460-58ff-4595-84c8-25bfbfd10f9e
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 660
       height: 880
-      crop_type: focal_point
+      anchor: center-center

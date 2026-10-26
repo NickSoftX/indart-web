@@ -1,9 +1,7 @@
 uuid: 3a46a282-698c-4610-a8c5-77319db377be
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_cf_slider_490_avif
 label: 'CF SLIDER 490w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: avif
-  b01ac22a-09bc-4763-842b-5298f8dc6831:
-    uuid: b01ac22a-09bc-4763-842b-5298f8dc6831
-    id: image_scale
-    weight: 0
-    data:
-      width: 490
-      height: null
-      upscale: false
   305b180f-0516-4fbe-817d-1d753a03b1dc:
     uuid: 305b180f-0516-4fbe-817d-1d753a03b1dc
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 490
       height: 490
-      crop_type: focal_point
+      anchor: center-center

@@ -1,9 +1,7 @@
 uuid: 11c1f965-48c3-4efd-9d47-a9bba6cfdba6
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_thumbnail_480_avif
 label: 'Product thumbnail image 480w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: null
-  74eb5c07-332f-4255-ada9-43d1e8bfae6b:
-    uuid: 74eb5c07-332f-4255-ada9-43d1e8bfae6b
-    id: image_scale
-    weight: 0
-    data:
-      width: 480
-      height: null
-      upscale: false
   07eed636-7e69-4b19-8471-74b624fbac31:
     uuid: 07eed636-7e69-4b19-8471-74b624fbac31
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 480
       height: 480
-      crop_type: focal_point
+      anchor: center-center

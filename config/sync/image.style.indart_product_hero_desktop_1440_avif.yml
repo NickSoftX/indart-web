@@ -1,9 +1,7 @@
 uuid: 45b6afd0-18c0-40ae-8eb2-489624bf9ee9
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_product_hero_desktop_1440_avif
 label: 'Product hero desktop 1440w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: null
-  68cac2fc-c334-4b5b-bc1b-26b4de4dd6f5:
-    uuid: 68cac2fc-c334-4b5b-bc1b-26b4de4dd6f5
-    id: image_scale
-    weight: 0
-    data:
-      width: 1440
-      height: null
-      upscale: false
   5bc28023-6a51-410a-84d8-a8b158b1b894:
     uuid: 5bc28023-6a51-410a-84d8-a8b158b1b894
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1440
       height: 591
-      crop_type: focal_point
+      anchor: center-center

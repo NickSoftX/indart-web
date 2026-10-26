@@ -1,9 +1,7 @@
 uuid: 5cb7c37f-348b-461c-aab6-71ea655501b2
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_category_card_1000_webp
 label: 'Category card image 1000w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  069f405e-f026-45e7-bbbd-194d9f3215e1:
-    uuid: 069f405e-f026-45e7-bbbd-194d9f3215e1
-    id: image_scale
-    weight: 0
-    data:
-      width: 1000
-      height: null
-      upscale: false
   a04618f6-2fb3-47c1-8120-b17e852f705d:
     uuid: a04618f6-2fb3-47c1-8120-b17e852f705d
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1000
       height: 426
-      crop_type: focal_point
+      anchor: center-center

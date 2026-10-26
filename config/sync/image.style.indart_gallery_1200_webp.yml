@@ -1,9 +1,7 @@
 uuid: cd0abb42-4bc8-4f8c-864d-b78917882792
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_gallery_1200_webp
 label: 'Gallery image 1200w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  854114ac-8e7b-4b4c-8de5-b3549d8bd4e2:
-    uuid: 854114ac-8e7b-4b4c-8de5-b3549d8bd4e2
-    id: image_scale
-    weight: 0
-    data:
-      width: 1200
-      height: null
-      upscale: false
   cfbcba24-6952-481b-8e6a-11612b8c9b19:
     uuid: cfbcba24-6952-481b-8e6a-11612b8c9b19
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1200
       height: 800
-      crop_type: focal_point
+      anchor: center-center

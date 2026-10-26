@@ -1,9 +1,7 @@
 uuid: 34e4f5d6-4773-4b6b-bafa-5a9bde817965
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_cf_grid_480_webp
 label: 'CF GRID 480w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  67519737-9db4-4a8e-8873-18abfe56a8de:
-    uuid: 67519737-9db4-4a8e-8873-18abfe56a8de
-    id: image_scale
-    weight: 0
-    data:
-      width: 480
-      height: null
-      upscale: false
   ab4285a2-df33-454c-a211-647a8c753090:
     uuid: ab4285a2-df33-454c-a211-647a8c753090
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 480
       height: 360
-      crop_type: focal_point
+      anchor: center-center

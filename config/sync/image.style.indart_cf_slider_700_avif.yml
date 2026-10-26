@@ -1,9 +1,7 @@
 uuid: 39167107-9ec1-447e-9047-f5d5b989c580
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_cf_slider_700_avif
 label: 'CF SLIDER 700w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: avif
-  5b1c428e-0f91-4575-9e8d-8d9446ac7036:
-    uuid: 5b1c428e-0f91-4575-9e8d-8d9446ac7036
-    id: image_scale
-    weight: 0
-    data:
-      width: 700
-      height: null
-      upscale: false
   d99e06b4-8e16-4622-abfb-cecb585a10f5:
     uuid: d99e06b4-8e16-4622-abfb-cecb585a10f5
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 700
       height: 700
-      crop_type: focal_point
+      anchor: center-center

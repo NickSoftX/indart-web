@@ -1,25 +1,15 @@
 uuid: e7950ba0-c7df-4df8-958f-e0df5035f7a4
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_hero_og_1200x630
 label: 'Hero OG image 1200x630'
 effects:
-  39ccf625-6504-4402-b3e5-b509a01ee048:
-    uuid: 39ccf625-6504-4402-b3e5-b509a01ee048
-    id: image_scale
-    weight: 0
-    data:
-      width: 1200
-      height: null
-      upscale: false
   8564e8ba-91d4-46f6-86a8-884034f1a0b1:
     uuid: 8564e8ba-91d4-46f6-86a8-884034f1a0b1
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1200
       height: 630
-      crop_type: focal_point
+      anchor: center-center

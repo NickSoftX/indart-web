@@ -1,9 +1,7 @@
 uuid: fd0d0895-6f76-4060-a661-631db656cd05
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_cf_slider_490_webp
 label: 'CF SLIDER 490w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  42583f10-72dc-47cd-bb00-9f2ae89558ed:
-    uuid: 42583f10-72dc-47cd-bb00-9f2ae89558ed
-    id: image_scale
-    weight: 0
-    data:
-      width: 490
-      height: null
-      upscale: false
   0841582c-8351-42b6-814d-9defade68d48:
     uuid: 0841582c-8351-42b6-814d-9defade68d48
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 490
       height: 490
-      crop_type: focal_point
+      anchor: center-center

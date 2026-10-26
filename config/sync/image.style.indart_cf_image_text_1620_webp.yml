@@ -1,9 +1,7 @@
 uuid: a67c1b32-0e53-4da3-b7e7-7d7acca57243
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_cf_image_text_1620_webp
 label: 'CF IMAGE TEXT 1620w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  eb08d2bf-0ee6-4f20-acee-4fb543fac8b8:
-    uuid: eb08d2bf-0ee6-4f20-acee-4fb543fac8b8
-    id: image_scale
-    weight: 0
-    data:
-      width: 1620
-      height: null
-      upscale: false
   c5c3a380-def4-49f9-92bd-6f822b211ff0:
     uuid: c5c3a380-def4-49f9-92bd-6f822b211ff0
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1620
       height: 1080
-      crop_type: focal_point
+      anchor: center-center

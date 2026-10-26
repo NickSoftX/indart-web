@@ -1,9 +1,7 @@
 uuid: 843cd5fe-b175-4a5a-a737-a5e0265d5d04
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_product_hero_tablet_875_webp
 label: 'Product hero tablet 875w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  88f043e8-bf78-4463-9844-86cd24f6d687:
-    uuid: 88f043e8-bf78-4463-9844-86cd24f6d687
-    id: image_scale
-    weight: 0
-    data:
-      width: 875
-      height: null
-      upscale: false
   24cdc5cb-965b-49f7-999f-f360622b2b19:
     uuid: 24cdc5cb-965b-49f7-999f-f360622b2b19
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 875
       height: 359
-      crop_type: focal_point
+      anchor: center-center

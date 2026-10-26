@@ -1,9 +1,7 @@
 uuid: f6afddb4-051b-40fb-a87c-618222cd8101
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_product_hero_desktop_1440_webp
 label: 'Product hero desktop 1440w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  cad85dd6-5d8a-402a-8647-68cecccbe67e:
-    uuid: cad85dd6-5d8a-402a-8647-68cecccbe67e
-    id: image_scale
-    weight: 0
-    data:
-      width: 1440
-      height: null
-      upscale: false
   5db24354-5181-4249-9946-ebd915bb2298:
     uuid: 5db24354-5181-4249-9946-ebd915bb2298
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1440
       height: 591
-      crop_type: focal_point
+      anchor: center-center

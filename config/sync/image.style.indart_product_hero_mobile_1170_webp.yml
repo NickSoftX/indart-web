@@ -1,9 +1,7 @@
 uuid: 47519fdf-9bbd-4185-a4d8-b2db74c48cb5
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_product_hero_mobile_1170_webp
 label: 'Product hero mobile 1170w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  209912b7-6ce3-435c-b859-2e55b6573664:
-    uuid: 209912b7-6ce3-435c-b859-2e55b6573664
-    id: image_scale
-    weight: 0
-    data:
-      width: 1170
-      height: null
-      upscale: false
   b68b8f24-ead6-4352-af63-087a85778efd:
     uuid: b68b8f24-ead6-4352-af63-087a85778efd
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1170
       height: 621
-      crop_type: focal_point
+      anchor: center-center

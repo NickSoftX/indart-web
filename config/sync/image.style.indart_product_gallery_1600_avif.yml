@@ -1,9 +1,7 @@
 uuid: 0b42c57c-4048-4d58-8fab-42f711b09ee7
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_product_gallery_1600_avif
 label: 'Product gallery image 1600w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: null
-  46bf29c9-7354-43ba-aadc-983c6a99f6d1:
-    uuid: 46bf29c9-7354-43ba-aadc-983c6a99f6d1
-    id: image_scale
-    weight: 0
-    data:
-      width: 1600
-      height: null
-      upscale: false
   d5e25806-e5e0-42a6-ab8b-b78601c31a28:
     uuid: d5e25806-e5e0-42a6-ab8b-b78601c31a28
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1600
       height: 1067
-      crop_type: focal_point
+      anchor: center-center

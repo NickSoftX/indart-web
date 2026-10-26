@@ -1,9 +1,7 @@
 uuid: c8c62be3-8f64-4e28-832f-e828086d5184
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_promo_card_400_webp
 label: 'Promo card image 400w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  0c844e50-82f6-4e5d-ad46-dfadbca8164d:
-    uuid: 0c844e50-82f6-4e5d-ad46-dfadbca8164d
-    id: image_scale
-    weight: 0
-    data:
-      width: 400
-      height: null
-      upscale: false
   5b47566e-ad7e-4e9a-a3fc-3a70c96ee286:
     uuid: 5b47566e-ad7e-4e9a-a3fc-3a70c96ee286
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 400
       height: 174
-      crop_type: focal_point
+      anchor: center-center

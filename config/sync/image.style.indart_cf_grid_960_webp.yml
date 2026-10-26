@@ -1,9 +1,7 @@
 uuid: 9d80d604-6e61-4f79-9f9a-7f82b453c905
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_cf_grid_960_webp
 label: 'CF GRID 960w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  cbdadf7f-0a45-4548-b2a5-e662f422eaeb:
-    uuid: cbdadf7f-0a45-4548-b2a5-e662f422eaeb
-    id: image_scale
-    weight: 0
-    data:
-      width: 960
-      height: null
-      upscale: false
   bdeed37d-8006-41a1-bdf5-b1778ed50458:
     uuid: bdeed37d-8006-41a1-bdf5-b1778ed50458
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 960
       height: 720
-      crop_type: focal_point
+      anchor: center-center

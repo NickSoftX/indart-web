@@ -1,9 +1,7 @@
 uuid: 2ada154b-553e-4457-b5b0-8c1085314b8c
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_cf_slider_980_avif
 label: 'CF SLIDER 980w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: avif
-  c388713e-9939-4ba9-98e2-2ffc991dbba3:
-    uuid: c388713e-9939-4ba9-98e2-2ffc991dbba3
-    id: image_scale
-    weight: 0
-    data:
-      width: 980
-      height: null
-      upscale: false
   e4a34d4a-29ec-402f-85d0-dc7a17ec76cc:
     uuid: e4a34d4a-29ec-402f-85d0-dc7a17ec76cc
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 980
       height: 980
-      crop_type: focal_point
+      anchor: center-center

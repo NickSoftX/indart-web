@@ -1,9 +1,7 @@
 uuid: 45f1d4f7-affd-406b-a9dd-9d8435121974
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_promo_card_1664_avif
 label: 'Promo card image 1664w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: null
-  2bf1b990-20c4-437c-9d89-0dc26d13cf83:
-    uuid: 2bf1b990-20c4-437c-9d89-0dc26d13cf83
-    id: image_scale
-    weight: 0
-    data:
-      width: 1664
-      height: null
-      upscale: false
   2554b947-d79f-44cd-bb11-85515b473b0e:
     uuid: 2554b947-d79f-44cd-bb11-85515b473b0e
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1664
       height: 723
-      crop_type: focal_point
+      anchor: center-center

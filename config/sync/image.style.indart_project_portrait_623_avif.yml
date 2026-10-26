@@ -1,9 +1,7 @@
 uuid: 6a09b7a3-15d1-45fb-b4f6-e15bb7353f4c
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_project_portrait_623_avif
 label: 'Project portrait 623w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: null
-  5298f200-7317-48d5-b5d6-f7bf078ced6e:
-    uuid: 5298f200-7317-48d5-b5d6-f7bf078ced6e
-    id: image_scale
-    weight: 0
-    data:
-      width: 623
-      height: null
-      upscale: false
   f15cb620-0d24-4a83-8fc0-41a377098f98:
     uuid: f15cb620-0d24-4a83-8fc0-41a377098f98
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 623
       height: 831
-      crop_type: focal_point
+      anchor: center-center

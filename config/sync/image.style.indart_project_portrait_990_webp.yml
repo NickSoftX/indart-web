@@ -1,9 +1,7 @@
 uuid: e3b2ba70-edf6-4b4b-b2ee-03dd37cf7ee6
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_project_portrait_990_webp
 label: 'Project portrait 990w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  43937bc3-b331-4b5b-b6a8-13778d855189:
-    uuid: 43937bc3-b331-4b5b-b6a8-13778d855189
-    id: image_scale
-    weight: 0
-    data:
-      width: 990
-      height: null
-      upscale: false
   699abea0-ad0b-4285-9614-33ac79d728d3:
     uuid: 699abea0-ad0b-4285-9614-33ac79d728d3
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 990
       height: 1320
-      crop_type: focal_point
+      anchor: center-center

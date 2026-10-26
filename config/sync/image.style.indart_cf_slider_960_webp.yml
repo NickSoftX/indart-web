@@ -1,9 +1,7 @@
 uuid: 1f304fa3-6f34-4579-80a9-938f39a35d28
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_cf_slider_960_webp
 label: 'CF SLIDER 960w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  2554a2a3-7ed2-4242-af1a-c8f11a5365f5:
-    uuid: 2554a2a3-7ed2-4242-af1a-c8f11a5365f5
-    id: image_scale
-    weight: 0
-    data:
-      width: 960
-      height: null
-      upscale: false
   e74ae107-23fa-4897-b4d0-da2b237300f0:
     uuid: e74ae107-23fa-4897-b4d0-da2b237300f0
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 960
       height: 960
-      crop_type: focal_point
+      anchor: center-center

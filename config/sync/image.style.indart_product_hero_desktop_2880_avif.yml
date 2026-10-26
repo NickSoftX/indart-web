@@ -1,9 +1,7 @@
 uuid: ce4362cb-fc0e-4da3-b63d-5da6ff280ea8
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_product_hero_desktop_2880_avif
 label: 'Product hero desktop 2880w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: null
-  0033930c-1dd3-40e3-bfee-01f869baa323:
-    uuid: 0033930c-1dd3-40e3-bfee-01f869baa323
-    id: image_scale
-    weight: 0
-    data:
-      width: 2880
-      height: null
-      upscale: false
   995d12bd-a285-4f3b-a01e-5050a9da3248:
     uuid: 995d12bd-a285-4f3b-a01e-5050a9da3248
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 2880
       height: 1182
-      crop_type: focal_point
+      anchor: center-center

@@ -1,9 +1,7 @@
 uuid: 14f53ec2-2d3b-4c1b-90e1-40a778d9dae4
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_hero_poster_mobile_1920_avif
 label: 'Hero poster mobile 1920w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: null
-  470ae9f5-93fa-4f6f-8d17-14c14dcfc589:
-    uuid: 470ae9f5-93fa-4f6f-8d17-14c14dcfc589
-    id: image_scale
-    weight: 0
-    data:
-      width: 1920
-      height: null
-      upscale: false
   0ec7e413-507e-4495-9e72-a2b53edd0563:
     uuid: 0ec7e413-507e-4495-9e72-a2b53edd0563
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1920
       height: 2286
-      crop_type: focal_point
+      anchor: center-center

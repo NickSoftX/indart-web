@@ -1,9 +1,7 @@
 uuid: 437fb48a-db2d-453c-b38d-e4438b9af8c1
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_project_portrait_623_webp
 label: 'Project portrait 623w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  f360113c-c1a5-418e-90ad-dd10147392b6:
-    uuid: f360113c-c1a5-418e-90ad-dd10147392b6
-    id: image_scale
-    weight: 0
-    data:
-      width: 623
-      height: null
-      upscale: false
   f2b105c5-f7ac-4e53-91e3-1f31670dc379:
     uuid: f2b105c5-f7ac-4e53-91e3-1f31670dc379
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 623
       height: 831
-      crop_type: focal_point
+      anchor: center-center

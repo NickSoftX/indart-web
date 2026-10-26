@@ -28,7 +28,7 @@ function parseRedirectCsv(): RedirectRow[] {
       target: target.trim(),
       langcode: langcode.trim(),
     };
-  });
+  }).filter((row) => row.source !== "" && row.target !== "");
 }
 
 function sourceRequestPath(row: RedirectRow): string {

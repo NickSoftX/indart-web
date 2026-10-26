@@ -1,9 +1,7 @@
 uuid: dc306565-9dc6-4aab-88da-8325b9dd81d5
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_variant_card_375_webp
 label: 'Variant card 375w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  626cb94a-0449-4787-bafd-a6bbe777c3f2:
-    uuid: 626cb94a-0449-4787-bafd-a6bbe777c3f2
-    id: image_scale
-    weight: 0
-    data:
-      width: 375
-      height: null
-      upscale: false
   6f3c68b8-b769-4ee2-8b0f-30348740c6e7:
     uuid: 6f3c68b8-b769-4ee2-8b0f-30348740c6e7
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 375
       height: 218
-      crop_type: focal_point
+      anchor: center-center

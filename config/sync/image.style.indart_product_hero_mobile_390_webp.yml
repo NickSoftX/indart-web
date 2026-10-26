@@ -1,9 +1,7 @@
 uuid: 3b12e09f-2089-40da-8994-e05296b191d1
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_product_hero_mobile_390_webp
 label: 'Product hero mobile 390w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  9b3a7c6d-6887-4b33-9619-6db185d7a51e:
-    uuid: 9b3a7c6d-6887-4b33-9619-6db185d7a51e
-    id: image_scale
-    weight: 0
-    data:
-      width: 390
-      height: null
-      upscale: false
   dc649130-db2b-4fc9-8952-18b2ac3f0092:
     uuid: dc649130-db2b-4fc9-8952-18b2ac3f0092
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 390
       height: 207
-      crop_type: focal_point
+      anchor: center-center

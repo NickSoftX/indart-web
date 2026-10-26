@@ -1,9 +1,7 @@
 uuid: 4628963e-c095-4019-b003-e3bba2c4ba55
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_cf_slider_700_webp
 label: 'CF SLIDER 700w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  ed6fa1ab-faa2-4b5e-91ce-c0bc9777561f:
-    uuid: ed6fa1ab-faa2-4b5e-91ce-c0bc9777561f
-    id: image_scale
-    weight: 0
-    data:
-      width: 700
-      height: null
-      upscale: false
   5cc10345-fe34-4323-a8a0-14e31d138f62:
     uuid: 5cc10345-fe34-4323-a8a0-14e31d138f62
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 700
       height: 700
-      crop_type: focal_point
+      anchor: center-center

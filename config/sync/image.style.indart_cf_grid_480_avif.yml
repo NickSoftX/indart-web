@@ -1,9 +1,7 @@
 uuid: c309ad96-e953-42d0-ab97-0e5c518a8935
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_cf_grid_480_avif
 label: 'CF GRID 480w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: avif
-  d7834908-956d-4176-a24a-096672853901:
-    uuid: d7834908-956d-4176-a24a-096672853901
-    id: image_scale
-    weight: 0
-    data:
-      width: 480
-      height: null
-      upscale: false
   85594397-1913-4368-b494-c457b1066688:
     uuid: 85594397-1913-4368-b494-c457b1066688
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 480
       height: 360
-      crop_type: focal_point
+      anchor: center-center

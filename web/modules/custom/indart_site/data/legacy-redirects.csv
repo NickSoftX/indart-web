@@ -55,3 +55,8 @@ source,target,langcode,status_code
 /blank-19-1,/ru/dostavka,ru,301
 /blank-19-1-2,/ru/garantiya,ru,301
 /blank-21,/ru/usloviya-ispolzovaniya,ru,301
+/blank-9,/mobila-la-comanda,ro,301
+/blank-9,/ru/mebel-na-zakaz,ru,301
+# TODO: wix legacy routes without target pages yet; keep 404 until pages are built.
+/blank-23,,ro,301
+/blank-23,,ru,301

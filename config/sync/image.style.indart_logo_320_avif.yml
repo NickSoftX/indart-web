@@ -1,9 +1,7 @@
 uuid: 1f0f6bfe-d9cf-448b-9a37-4f58fe1f77f1
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_logo_320_avif
 label: 'Logo image 320w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: null
-  159b1668-2576-4a75-a32b-ede25e790955:
-    uuid: 159b1668-2576-4a75-a32b-ede25e790955
-    id: image_scale
-    weight: 0
-    data:
-      width: 320
-      height: null
-      upscale: false
   86146788-e5be-4e49-8f09-cc20f3a8631d:
     uuid: 86146788-e5be-4e49-8f09-cc20f3a8631d
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 320
       height: 160
-      crop_type: focal_point
+      anchor: center-center

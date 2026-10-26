@@ -1,9 +1,7 @@
 uuid: 5900e47d-2174-469f-8c97-0ede3d1e5bf4
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_gallery_2000_avif
 label: 'Gallery image 2000w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: null
-  08f28eb1-610e-4f01-add1-fbd14eabef3f:
-    uuid: 08f28eb1-610e-4f01-add1-fbd14eabef3f
-    id: image_scale
-    weight: 0
-    data:
-      width: 2000
-      height: null
-      upscale: false
   e14f7490-d556-4ac0-94b5-c5d97bef06b7:
     uuid: e14f7490-d556-4ac0-94b5-c5d97bef06b7
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 2000
       height: 1333
-      crop_type: focal_point
+      anchor: center-center

@@ -1,9 +1,7 @@
 uuid: c587a244-2aff-4dcf-81da-653e4baf401e
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_thumbnail_900_webp
 label: 'Product thumbnail image 900w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  d1014189-aa6a-49ce-85e1-bb25afee8ee0:
-    uuid: d1014189-aa6a-49ce-85e1-bb25afee8ee0
-    id: image_scale
-    weight: 0
-    data:
-      width: 900
-      height: null
-      upscale: false
   e34c9a6a-1fb4-4f23-9081-953b843c0eb8:
     uuid: e34c9a6a-1fb4-4f23-9081-953b843c0eb8
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 900
       height: 900
-      crop_type: focal_point
+      anchor: center-center

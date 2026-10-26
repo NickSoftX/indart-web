@@ -1,9 +1,7 @@
 uuid: 5c07de54-c838-4d31-8736-14b30ff25d8f
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_product_hero_tablet_1750_avif
 label: 'Product hero tablet 1750w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: null
-  f8a513f6-563d-4a14-b9a3-d14f7ee22e77:
-    uuid: f8a513f6-563d-4a14-b9a3-d14f7ee22e77
-    id: image_scale
-    weight: 0
-    data:
-      width: 1750
-      height: null
-      upscale: false
   8d4e6d7a-55c7-4bc1-b06e-3789befc0ec9:
     uuid: 8d4e6d7a-55c7-4bc1-b06e-3789befc0ec9
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1750
       height: 718
-      crop_type: focal_point
+      anchor: center-center

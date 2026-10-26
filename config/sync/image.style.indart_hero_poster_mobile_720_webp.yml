@@ -1,9 +1,7 @@
 uuid: 1c10fc1e-07ed-433c-9412-88953f3cbd1b
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_hero_poster_mobile_720_webp
 label: 'Hero poster mobile 720w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  44144501-71b7-46ce-a2d4-d486da1563ac:
-    uuid: 44144501-71b7-46ce-a2d4-d486da1563ac
-    id: image_scale
-    weight: 0
-    data:
-      width: 720
-      height: null
-      upscale: false
   36e531d0-dc63-4b0d-9093-23cb6ece6b86:
     uuid: 36e531d0-dc63-4b0d-9093-23cb6ece6b86
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 720
       height: 857
-      crop_type: focal_point
+      anchor: center-center

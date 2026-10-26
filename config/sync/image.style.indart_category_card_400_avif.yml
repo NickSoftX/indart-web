@@ -1,9 +1,7 @@
 uuid: 641ee47b-7696-46cd-a122-1b52e75fec78
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_category_card_400_avif
 label: 'Category card image 400w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: null
-  2eb80833-24f7-4acd-a1f0-1cc279f019be:
-    uuid: 2eb80833-24f7-4acd-a1f0-1cc279f019be
-    id: image_scale
-    weight: 0
-    data:
-      width: 400
-      height: null
-      upscale: false
   452813db-ff14-48d9-8559-8258a94e350a:
     uuid: 452813db-ff14-48d9-8559-8258a94e350a
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 400
       height: 170
-      crop_type: focal_point
+      anchor: center-center

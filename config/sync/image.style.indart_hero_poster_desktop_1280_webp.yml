@@ -1,9 +1,7 @@
 uuid: 9ac522d6-1215-4dbf-a082-f24c493b18d4
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_hero_poster_desktop_1280_webp
 label: 'Hero poster desktop 1280w webp'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: webp
-  d79bc91e-2096-476f-bd39-73a04602d0a9:
-    uuid: d79bc91e-2096-476f-bd39-73a04602d0a9
-    id: image_scale
-    weight: 0
-    data:
-      width: 1280
-      height: null
-      upscale: false
   a1c08fe4-5821-4a98-bb96-c48602329bbb:
     uuid: a1c08fe4-5821-4a98-bb96-c48602329bbb
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1280
       height: 403
-      crop_type: focal_point
+      anchor: center-center

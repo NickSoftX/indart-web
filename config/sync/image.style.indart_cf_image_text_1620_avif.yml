@@ -1,9 +1,7 @@
 uuid: 05f9d4b3-1901-464e-8d15-e7361d71d129
 langcode: ro
 status: true
-dependencies:
-  module:
-    - indart_site
+dependencies: {  }
 name: indart_cf_image_text_1620_avif
 label: 'CF IMAGE TEXT 1620w avif'
 effects:
@@ -13,19 +11,11 @@ effects:
     weight: 10
     data:
       extension: avif
-  fb4b4450-97ca-4141-8675-5e5415768e46:
-    uuid: fb4b4450-97ca-4141-8675-5e5415768e46
-    id: image_scale
-    weight: 0
-    data:
-      width: 1620
-      height: null
-      upscale: false
   991b5a04-aa7a-48a1-b56a-b12931659bca:
     uuid: 991b5a04-aa7a-48a1-b56a-b12931659bca
-    id: indart_focal_point_crop
+    id: image_scale_and_crop
     weight: 1
     data:
       width: 1620
       height: 1080
-      crop_type: focal_point
+      anchor: center-center
