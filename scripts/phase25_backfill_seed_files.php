@@ -20,7 +20,7 @@ final class Phase25BackfillSeedFiles {
   public function run(): void {
     $this->forceRefresh = in_array('--force', $_SERVER['argv'] ?? [], TRUE);
     $this->loadMediaIndex();
-    $this->loadCustomFurnitureHashIndex();
+    $this->loadReferenceHashIndex();
 
     $fileStorage = \Drupal::entityTypeManager()->getStorage('file');
     $ids = \Drupal::entityQuery('file')
@@ -109,7 +109,7 @@ final class Phase25BackfillSeedFiles {
         continue;
       }
       $mediaId = trim((string) ($entry['mediaId'] ?? ''));
-      $originalUrl = trim((string) ($entry['originalUrl'] ?? ''));
+      $originalUrl = $this->normalizeWixOriginalUrl((string) ($entry['originalUrl'] ?? ''));
       if ($mediaId === '' || $originalUrl === '' || !preg_match('#^https?://#i', $originalUrl)) {
         continue;
       }
@@ -117,6 +117,10 @@ final class Phase25BackfillSeedFiles {
         if (!isset($this->mediaUrlById[$candidate])) {
           $this->mediaUrlById[$candidate] = $originalUrl;
         }
+      }
+      $hash = sha1($originalUrl);
+      if (!isset($this->hashUrlBySha1[$hash])) {
+        $this->hashUrlBySha1[$hash] = $originalUrl;
       }
     }
   }
@@ -135,6 +139,7 @@ final class Phase25BackfillSeedFiles {
       'hero-video-desktop-1920.mp4' => 'https://video.wixstatic.com/video/362318_6a134b820f214fe4a0a5958e3c33bceb/1080p/mp4/file.mp4',
       'hero-video-desktop-1280.mp4' => 'https://video.wixstatic.com/video/362318_6a134b820f214fe4a0a5958e3c33bceb/720p/mp4/file.mp4',
       'hero-video-mobile-720.mp4' => 'https://video.wixstatic.com/video/362318_6a134b820f214fe4a0a5958e3c33bceb/480p/mp4/file.mp4',
+      'hero-poster-source.jpg' => 'https://static.wixstatic.com/media/362318_6a134b820f214fe4a0a5958e3c33bcebf000.jpg',
     ];
     if (isset($heroVideoMap[$basename])) {
       return $heroVideoMap[$basename];
@@ -155,31 +160,41 @@ final class Phase25BackfillSeedFiles {
     return '';
   }
 
-  private function loadCustomFurnitureHashIndex(): void {
-    $path = DRUPAL_ROOT . '/../docs/reference/indart-custom-furniture-reference.html';
-    if (!is_file($path)) {
-      return;
-    }
-
-    $contents = (string) file_get_contents($path);
-    if ($contents === '') {
-      return;
-    }
-
-    if (preg_match_all('#https://static\.wixstatic\.com/media/[^"\'\s<>()]+#i', $contents, $matches) < 1) {
-      return;
-    }
-
-    foreach (($matches[0] ?? []) as $url) {
-      $url = trim((string) $url);
-      if ($url === '') {
+  private function loadReferenceHashIndex(): void {
+    $referenceFiles = glob(DRUPAL_ROOT . '/../docs/reference/*.html') ?: [];
+    foreach ($referenceFiles as $path) {
+      $contents = (string) file_get_contents($path);
+      if ($contents === '') {
         continue;
       }
-      $hash = sha1($url);
-      if (!isset($this->hashUrlBySha1[$hash])) {
-        $this->hashUrlBySha1[$hash] = $url;
+      if (preg_match_all('#https://(?:static|video)\.wixstatic\.com/(?:media|video)/[^"\'\s<>()]+#i', $contents, $matches) < 1) {
+        continue;
+      }
+      foreach (($matches[0] ?? []) as $url) {
+        $normalized = $this->normalizeWixOriginalUrl((string) $url);
+        if ($normalized === '') {
+          continue;
+        }
+        $hash = sha1($normalized);
+        if (!isset($this->hashUrlBySha1[$hash])) {
+          $this->hashUrlBySha1[$hash] = $normalized;
+        }
       }
     }
+  }
+
+  private function normalizeWixOriginalUrl(string $url): string {
+    $url = trim($url);
+    if ($url === '' || preg_match('#^https?://#i', $url) !== 1) {
+      return $url;
+    }
+    if (preg_match('#^https://video\.wixstatic\.com/video/([^/?\#]+/.+)$#i', $url, $videoMatch) === 1) {
+      return 'https://video.wixstatic.com/video/' . trim((string) ($videoMatch[1] ?? ''));
+    }
+    if (preg_match('#^https://static\.wixstatic\.com/media/([^/?\#]+)#i', $url, $mediaMatch) === 1) {
+      return 'https://static.wixstatic.com/media/' . trim((string) ($mediaMatch[1] ?? ''));
+    }
+    return $url;
   }
 
   /**

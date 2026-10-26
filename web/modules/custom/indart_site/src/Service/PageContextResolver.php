@@ -28,58 +28,6 @@ final class PageContextResolver {
   ) {}
 
   /**
-   * Detect Contact page context via configured node or component signature.
-   */
-  public function isContactPage(NodeInterface $node): bool {
-    if ($node->bundle() !== "page") {
-      return FALSE;
-    }
-
-    $configuredNodeId = (int) ($this->configFactory->get("indart_site.settings")->get("contact_page_nid") ?? 0);
-    if ($configuredNodeId > 0) {
-      $baseNode = $node->getUntranslated();
-      if ((int) $baseNode->id() === $configuredNodeId) {
-        return TRUE;
-      }
-    }
-
-    if (!$node->hasField("field_components")) {
-      return FALSE;
-    }
-    foreach ($node->get("field_components")->referencedEntities() as $component) {
-      if (in_array($component->bundle(), ["page_header", "contact_card", "store_location", "lead_form", "legal_data"], TRUE)) {
-        return TRUE;
-      }
-    }
-
-    return FALSE;
-  }
-
-  /**
-   * Detect custom-furniture landing context by component bundles.
-   */
-  public function isCustomFurniturePage(NodeInterface $node): bool {
-    if (!$node->hasField("field_components")) {
-      return FALSE;
-    }
-
-    $bundles = [
-      "hero_banner",
-      "accordion_gallery",
-      "accordion_steps",
-      "video_grid",
-      "faq_tabs",
-    ];
-    foreach ($node->get("field_components")->referencedEntities() as $component) {
-      if (in_array($component->bundle(), $bundles, TRUE)) {
-        return TRUE;
-      }
-    }
-
-    return FALSE;
-  }
-
-  /**
    * Resolve localized contact page URL from configured node.
    */
   public function contactUrl(string $langcode): string {

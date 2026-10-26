@@ -1,4 +1,5 @@
 import path from "node:path";
+import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { chromium, type Page } from "playwright";
 import { ensureDir, parseArgs, writeJson } from "./utils.js";
@@ -39,6 +40,7 @@ const REQUIRED_DUAL_FORMAT_STYLES = [
 const TOOL_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROJECT_ROOT = path.resolve(TOOL_ROOT, "..", "..");
 const OUT_FILE = path.join(PROJECT_ROOT, "artifacts", "phase6", "images-dpr-check.json");
+const LOW_RES_REPORT_FILE = path.join(PROJECT_ROOT, "docs", "qa", "low-res-sources.md");
 
 function deriveOriginalUrl(styledUrl: string): string | null {
   const marker = "/sites/default/files/styles/";
@@ -57,18 +59,21 @@ function deriveOriginalUrl(styledUrl: string): string | null {
   return `${styledUrl.slice(0, markerIndex)}/sites/default/files/${suffix}`;
 }
 
-function deriveStyledWidth(styledUrl: string): number | null {
-  const styleMatch = styledUrl.match(/\/styles\/[^/]*?_(\d+)_(?:webp|avif)\//i);
-  if (!styleMatch) {
-    return null;
-  }
-  const width = Number.parseInt(styleMatch[1], 10);
-  return Number.isFinite(width) && width > 0 ? width : null;
-}
-
 function deriveStyleId(styledUrl: string): string | null {
   const match = styledUrl.match(/\/styles\/([^/]+)\//i);
   return match?.[1] ?? null;
+}
+
+function sourceLabel(url: string): string {
+  const staticMatch = url.match(/\/media\/([^/?#]+)/i);
+  if (staticMatch?.[1]) {
+    return staticMatch[1];
+  }
+  const localSeedMatch = url.match(/\/seed\/([^?#]+)/i);
+  if (localSeedMatch?.[1]) {
+    return localSeedMatch[1];
+  }
+  return url;
 }
 
 function extractFormatsFromSrcsets(urls: string[]): Set<string> {
@@ -101,6 +106,49 @@ async function fetchOriginalMeta(page: Page, url: string): Promise<OriginalMeta>
       return { width: 0, height: 0, status: 0 };
     }
   }, url);
+}
+
+async function writeLowResReport(rows: Array<{
+  sourceUrl: string;
+  media: string;
+  sourceWidth: number;
+  requiredWidth: number;
+  page: string;
+  viewport: number;
+  displayedWidth: number;
+}>): Promise<void> {
+  const sortedRows = [...rows].sort((a, b) => b.requiredWidth - a.requiredWidth || b.sourceWidth - a.sourceWidth || a.media.localeCompare(b.media));
+  const generatedAt = new Date().toISOString();
+
+  if (sortedRows.length === 0) {
+    const emptyReport = `# Low Resolution Source Report\n\nGenerated: ${generatedAt}\n\nNo low-resolution source assets were detected under the current DPR2 threshold.\n`;
+    await ensureDir(path.dirname(LOW_RES_REPORT_FILE));
+    await writeJson(path.join(PROJECT_ROOT, "artifacts", "phase6", "low-res-sources.json"), []);
+    await writeFile(LOW_RES_REPORT_FILE, emptyReport, "utf-8");
+    return;
+  }
+
+  const lines: string[] = [
+    "# Low Resolution Source Report",
+    "",
+    `Generated: ${generatedAt}`,
+    "",
+    "Sources below required DPR2 threshold (`required = displayedWidth × 2 × 0.9`):",
+    "",
+    "| Media | Source width | Required width | Page | Viewport | Displayed width | Source URL |",
+    "| --- | ---: | ---: | --- | ---: | ---: | --- |",
+  ];
+
+  for (const row of sortedRows) {
+    lines.push(
+      `| ${row.media} | ${row.sourceWidth}px | ${row.requiredWidth}px | \`${row.page}\` | ${row.viewport}px | ${row.displayedWidth}px | ${row.sourceUrl} |`,
+    );
+  }
+  lines.push("");
+
+  await ensureDir(path.dirname(LOW_RES_REPORT_FILE));
+  await writeFile(LOW_RES_REPORT_FILE, `${lines.join("\n")}\n`, "utf-8");
+  await writeJson(path.join(PROJECT_ROOT, "artifacts", "phase6", "low-res-sources.json"), sortedRows);
 }
 
 async function run(): Promise<void> {
@@ -201,27 +249,60 @@ async function run(): Promise<void> {
 
   const failures = allSamples.flatMap((sample) => {
     const requiredWidth = Math.round(sample.displayedWidth * MIN_FACTOR);
-    const derivedMeta = derivedMetaByUrl.get(sample.currentSrc);
-    const decodedWidth = derivedMeta?.width ?? deriveStyledWidth(sample.currentSrc) ?? Math.round(sample.naturalWidth * DPR);
-    const originalMeta = sample.originalUrl ? originalMetaByUrl.get(sample.originalUrl) : undefined;
-    const originalWidth = originalMeta?.width ?? (!sample.originalUrl ? decodedWidth : null);
-    const allowedByOriginalLimit = originalWidth !== null && originalWidth < requiredWidth;
-    if (decodedWidth >= requiredWidth || allowedByOriginalLimit) {
+    if (sample.naturalWidth >= requiredWidth) {
       return [];
     }
+
+    const originalMeta = sample.originalUrl ? originalMetaByUrl.get(sample.originalUrl) : undefined;
+    const sourceWidth = originalMeta?.width ?? null;
     return [{
       page: sample.page,
       viewport: sample.viewport,
       dpr: DPR,
       displayedWidth: sample.displayedWidth,
       requiredWidth,
-      decodedWidth,
       naturalWidth: sample.naturalWidth,
-      originalWidth,
+      sourceWidth,
       currentSrc: sample.currentSrc,
       originalUrl: sample.originalUrl,
     }];
   });
+
+  const lowSourceRows = new Map<string, {
+    sourceUrl: string;
+    media: string;
+    sourceWidth: number;
+    requiredWidth: number;
+    page: string;
+    viewport: number;
+    displayedWidth: number;
+  }>();
+
+  for (const sample of allSamples) {
+    const requiredWidth = Math.round(sample.displayedWidth * MIN_FACTOR);
+    const sourceUrl = sample.originalUrl || sample.currentSrc;
+    const sourceMeta = (sample.originalUrl ? originalMetaByUrl.get(sample.originalUrl) : undefined) ?? derivedMetaByUrl.get(sample.currentSrc);
+    const sourceWidth = sourceMeta?.width ?? 0;
+    if (sourceWidth <= 0 || sourceWidth >= requiredWidth) {
+      continue;
+    }
+
+    const key = sourceUrl;
+    const existing = lowSourceRows.get(key);
+    if (!existing || requiredWidth > existing.requiredWidth) {
+      lowSourceRows.set(key, {
+        sourceUrl,
+        media: sourceLabel(sourceUrl),
+        sourceWidth,
+        requiredWidth,
+        page: sample.page,
+        viewport: sample.viewport,
+        displayedWidth: Math.round(sample.displayedWidth),
+      });
+    }
+  }
+
+  await writeLowResReport(Array.from(lowSourceRows.values()));
 
   const formatFailures = allSamples.flatMap((sample) => {
     const styleId = deriveStyleId(sample.currentSrc);

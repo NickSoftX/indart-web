@@ -126,33 +126,17 @@ final class ParagraphViewModelBuilder {
       }
     }
 
-    $isContactContext = $contextNode instanceof NodeInterface
-      && $contextNode->bundle() === "page"
-      && $this->pageContextResolver->isContactPage($contextNode);
-    $isCustomFurnitureContext = $contextNode instanceof NodeInterface
-      && $contextNode->bundle() === "page"
-      && $this->pageContextResolver->isCustomFurniturePage($contextNode);
-
-    if ($isContactContext) {
-      $contactViewModel = $this->contactParagraphViewModelBuilder->build($paragraph, $langcode);
-      if (is_array($contactViewModel) && $contactViewModel !== []) {
-        foreach ($contactViewModel as $key => $value) {
-          $variables[$key] = $value;
-        }
-      }
-
-      if ($bundle === "lead_form") {
-        $variables["indart_contact_form_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
-        $variables["indart_contact_form_lead"] = $this->themeContentBuilder->entityTextMarkup($paragraph, "field_lead");
-        $variables["indart_contact_form"] = $this->leadWebformViewBuilder->buildContactWebform($paragraph, $langcode, $contextNode);
+    $contactViewModel = $this->contactParagraphViewModelBuilder->build($paragraph, $langcode);
+    if (is_array($contactViewModel) && $contactViewModel !== []) {
+      foreach ($contactViewModel as $key => $value) {
+        $variables[$key] = $value;
       }
     }
 
-    if (!$isCustomFurnitureContext) {
-      return [
-        "variables" => $variables,
-        "libraries" => $libraries,
-      ];
+    if ($bundle === "lead_form") {
+      $variables["indart_contact_form_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
+      $variables["indart_contact_form_lead"] = $this->themeContentBuilder->entityTextMarkup($paragraph, "field_lead");
+      $variables["indart_contact_form"] = $this->leadWebformViewBuilder->buildContactWebform($paragraph, $langcode, $contextNode);
     }
 
     if (in_array($bundle, self::CUSTOM_FURNITURE_BUNDLES, TRUE)) {
