@@ -220,21 +220,21 @@ final class ParagraphViewModelBuilder {
       $rawCtaBannerUrl = $link ? $link->getUrl()->toString() : "";
       $normalizedUrl = $this->pageContextResolver->normalizeAnchorUrl($rawCtaBannerUrl);
       $variables["indart_cf_cta_banner_url"] = $normalizedUrl;
-      $variables["indart_cf_cta_banner_label"] = trim((string) ($link?->title ?? "")) ?: (string) $this->stringTranslation->translate("Contactați-ne", [], [
+      $variables["indart_cf_cta_banner_label"] = trim((string) ($link?->title ?? "")) ?: (string) $this->stringTranslation->translate($langcode === "ru" ? "Свяжитесь с нами" : "Contactați-ne", [], [
         "context" => "indart",
         "langcode" => $langcode,
       ]);
       $variables["indart_cf_cta_banner_action"] = $this->pageContextResolver->actionMode($paragraph, $normalizedUrl);
       $variables["indart_cf_contact_url"] = $this->pageContextResolver->contactUrl($langcode);
-      $variables["indart_cf_consult_dialog_title"] = (string) $this->stringTranslation->translate("Solicită o consultanță", [], [
+      $variables["indart_cf_consult_dialog_title"] = (string) $this->stringTranslation->translate($langcode === "ru" ? "Запросить консультацию" : "Solicită o consultanță", [], [
         "context" => "indart",
         "langcode" => $langcode,
       ]);
-      $variables["indart_cf_consult_dialog_intro"] = (string) $this->stringTranslation->translate("Lăsați datele și un manager INDART vă sună pentru a discuta proiectul.", [], [
+      $variables["indart_cf_consult_dialog_intro"] = (string) $this->stringTranslation->translate($langcode === "ru" ? "Оставьте контактные данные, и менеджер INDART свяжется с вами для обсуждения проекта." : "Lăsați datele și un manager INDART vă sună pentru a discuta proiectul.", [], [
         "context" => "indart",
         "langcode" => $langcode,
       ]);
-      $variables["indart_cf_close_label"] = (string) $this->stringTranslation->translate("Închide", [], [
+      $variables["indart_cf_close_label"] = (string) $this->stringTranslation->translate($langcode === "ru" ? "Закрыть" : "Închide", [], [
         "context" => "indart",
         "langcode" => $langcode,
       ]);

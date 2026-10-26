@@ -20,7 +20,6 @@ services:
   indart_site.contact_paragraph_view_model_builder:
     class: Drupal\indart_site\Service\ContactParagraphViewModelBuilder
     arguments:
-      - '@entity.repository'
       - '@string_translation'
   indart_site.page_context_resolver:
     class: Drupal\indart_site\Service\PageContextResolver

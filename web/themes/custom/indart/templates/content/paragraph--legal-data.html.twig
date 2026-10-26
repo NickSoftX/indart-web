@@ -1,20 +1,31 @@
 {{ attach_library('indart/contact-page') }}
+{% set legal_title = paragraph.field_title.value|default('')|trim %}
+{% set legal_rows = paragraph.field_items|default([]) %}
 <section class="ct-legal" data-legal-data aria-labelledby="ctLegalTitle">
   <div class="wrap">
-    {% if indart_legal_title %}
-      <h2 class="ct-legal__title" id="ctLegalTitle">{{ indart_legal_title }}</h2>
+    {% if legal_title %}
+      <h2 class="ct-legal__title" id="ctLegalTitle">{{ legal_title }}</h2>
     {% endif %}
-    {% if indart_legal_rows %}
+    {% if legal_rows %}
       <dl>
-        {% for row in indart_legal_rows %}
-          <dt>{{ row.label }}</dt>
+        {% for row_item in legal_rows %}
+          {% set row_entity = row_item.entity %}
+          {% if row_entity %}
+            {% set row_label = row_entity.field_label.value|default('')|trim %}
+            {% set row_value = row_entity.field_value.value|default('')|trim %}
+            {% set row_link_item = row_entity.field_link.0|default(null) %}
+            {% set row_url = row_link_item and row_link_item.url ? row_link_item.url.toString() : '' %}
+            {% if row_label and row_value %}
+          <dt>{{ row_label }}</dt>
           <dd>
-            {% if row.url %}
-              <a href="{{ row.url }}">{{ row.value }}</a>
+            {% if row_url %}
+              <a href="{{ row_url }}">{{ row_value }}</a>
             {% else %}
-              {{ row.value }}
+              {{ row_value }}
             {% endif %}
           </dd>
+            {% endif %}
+          {% endif %}
         {% endfor %}
       </dl>
     {% endif %}

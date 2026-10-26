@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Drupal\indart_site\Service;
 
-use Drupal\Core\Entity\ContentEntityInterface;
-use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\Core\Url;
 
@@ -15,7 +13,6 @@ use Drupal\Core\Url;
 final class ContactParagraphViewModelBuilder {
 
   public function __construct(
-    private readonly EntityRepositoryInterface $entityRepository,
     private readonly TranslationInterface $stringTranslation,
   ) {}
 
@@ -37,7 +34,6 @@ final class ContactParagraphViewModelBuilder {
 
     return match ((string) $paragraph->bundle()) {
       "store_location" => $this->buildStoreLocationPayload($paragraph, $langcode),
-      "legal_data" => $this->buildLegalDataPayload($paragraph, $langcode),
       default => [],
     };
   }
@@ -261,48 +257,6 @@ final class ContactParagraphViewModelBuilder {
   }
 
   /**
-   * Build legal-data payload from nested rows.
-   *
-   * @param object $paragraph
-   *   Paragraph entity.
-   * @param string $langcode
-   *   Active language code.
-   *
-   * @return array<string, mixed>
-   *   Legal variables.
-   */
-  private function buildLegalDataPayload(object $paragraph, string $langcode): array {
-    $rows = [];
-    if (method_exists($paragraph, "hasField") && $paragraph->hasField("field_items") && !$paragraph->get("field_items")->isEmpty()) {
-      foreach ($paragraph->get("field_items")->referencedEntities() as $row) {
-        $translatedRow = $this->translateEntity($row, $langcode);
-        $label = trim((string) ($this->fieldValue($translatedRow, "field_label") ?? ""));
-        $value = trim((string) ($this->fieldValue($translatedRow, "field_value") ?? ""));
-        if ($label === "" || $value === "") {
-          continue;
-        }
-
-        $url = "";
-        if (method_exists($translatedRow, "hasField") && $translatedRow->hasField("field_link") && !$translatedRow->get("field_link")->isEmpty()) {
-          $linkItem = $translatedRow->get("field_link")->first();
-          $url = $this->linkUriToUrl((string) ($linkItem?->uri ?? ""));
-        }
-
-        $rows[] = [
-          "label" => $label,
-          "value" => $value,
-          "url" => $url,
-        ];
-      }
-    }
-
-    return [
-      "indart_legal_title" => trim((string) ($this->fieldValue($paragraph, "field_title") ?? "")),
-      "indart_legal_rows" => $rows,
-    ];
-  }
-
-  /**
    * Resolve a field scalar value from first item.
    *
    * @param object $entity
@@ -322,40 +276,6 @@ final class ContactParagraphViewModelBuilder {
       return NULL;
     }
     return $item->value ?? NULL;
-  }
-
-  /**
-   * Build plain text value from a rich-text field.
-   *
-   * @param object $entity
-   *   Entity object.
-   * @param string $fieldName
-   *   Field machine name.
-   *
-   * @return string
-   *   Text stripped from HTML tags.
-   */
-  private function fieldPlainText(object $entity, string $fieldName): string {
-    $value = $this->fieldValue($entity, $fieldName);
-    return trim(strip_tags((string) ($value ?? "")));
-  }
-
-  /**
-   * Resolve entity translation using Drupal translation context.
-   *
-   * @param object $entity
-   *   Source entity object.
-   * @param string $langcode
-   *   Content language code.
-   *
-   * @return object
-   *   Translated entity where possible.
-   */
-  private function translateEntity(object $entity, string $langcode): object {
-    if (!$entity instanceof ContentEntityInterface) {
-      return $entity;
-    }
-    return $this->entityRepository->getTranslationFromContext($entity, $langcode);
   }
 
   /**
