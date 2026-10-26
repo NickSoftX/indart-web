@@ -305,15 +305,11 @@ function indart_preprocess_paragraph(array &$variables): void {
     $langcode,
     $contextNode instanceof NodeInterface ? $contextNode : NULL
   );
-  if (is_array($payload["variables"] ?? NULL)) {
-    foreach ($payload["variables"] as $key => $value) {
-      $variables[$key] = $value;
-    }
+  if (!is_array($payload)) {
+    return;
   }
-  if (is_array($payload["libraries"] ?? NULL)) {
-    foreach ($payload["libraries"] as $library) {
-      $variables["#attached"]["library"][] = $library;
-    }
+  foreach ($payload as $key => $value) {
+    $variables[$key] = $value;
   }
 }
 

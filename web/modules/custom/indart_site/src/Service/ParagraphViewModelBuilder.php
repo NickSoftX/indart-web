@@ -28,8 +28,8 @@ final class ParagraphViewModelBuilder {
   /**
    * Build all paragraph variables/libraries for a rendered paragraph entity.
    *
-   * @return array{variables: array<string, mixed>, libraries: array<int, string>}
-   *   Structured preprocess payload.
+   * @return array<string, mixed>
+   *   Structured preprocess variables payload.
    */
   public function build(object $paragraph, string $langcode, ?NodeInterface $contextNode): array {
     $variables = [];
@@ -267,10 +267,7 @@ final class ParagraphViewModelBuilder {
       $variables["indart_cf_consult_form"] = $this->leadWebformViewBuilder->buildConsultationWebform($contextNode, $langcode);
     }
 
-    return [
-      "variables" => $variables,
-      "libraries" => [],
-    ];
+    return $variables;
   }
 
 }

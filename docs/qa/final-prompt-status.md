@@ -851,6 +851,9 @@ Branch: `feature/pr-b-webform-images`
 ### Implemented
 - Removed custom-furniture library attach orchestration from `ParagraphViewModelBuilder` (theme templates already attach `indart/custom-furniture` explicitly per bundle).
 - `PageContextResolver` breadcrumb labels no longer hardcode RO/RU strings; labels now go through translation service with `context: indart` (`Home`, `Catalog`).
+- Simplified paragraph preprocess contract:
+  - `ParagraphViewModelBuilder::build()` now returns variables only (no side-channel library payload).
+  - `indart_preprocess_paragraph()` now merges only the returned variables map.
 
 ### Validation
 - `ddev drush cr` ✅
