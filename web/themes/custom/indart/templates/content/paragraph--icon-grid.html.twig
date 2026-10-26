@@ -1,8 +1,11 @@
+{% set grid_variant = paragraph.field_grid_variant.value|default('usp_row')|trim %}
+{% set grid_heading = paragraph.field_grid_heading.value|default('')|trim %}
+{% set grid_intro = paragraph.field_grid_intro.processed|default('') %}
 <div{{ attributes }}>
   {{ include('indart:icon-grid', {
-    variant: indart_icon_grid_variant|default('usp_row'),
-    heading: indart_icon_grid_heading|default(''),
-    intro: indart_icon_grid_intro|default(''),
+    variant: grid_variant ?: 'usp_row',
+    heading: grid_heading,
+    intro: grid_intro,
     items: indart_icon_grid_items|default([])
   }) }}
 </div>

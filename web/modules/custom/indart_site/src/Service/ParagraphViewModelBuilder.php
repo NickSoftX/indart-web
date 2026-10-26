@@ -46,10 +46,6 @@ final class ParagraphViewModelBuilder {
     }
 
     if ($bundle === "icon_grid") {
-      $variables["indart_icon_grid_variant"] = (string) ($paragraph->get("field_grid_variant")->value ?: "usp_row");
-      $variables["indart_icon_grid_heading"] = (string) ($paragraph->get("field_grid_heading")->value ?? "");
-      $intro = $paragraph->get("field_grid_intro")->first();
-      $variables["indart_icon_grid_intro"] = $intro ? (string) $intro->processed : "";
       $variables["indart_icon_grid_items"] = [];
 
       foreach ($paragraph->get("field_grid_items")->referencedEntities() as $item) {
