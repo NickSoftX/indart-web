@@ -36,48 +36,10 @@ final class ContactParagraphViewModelBuilder {
     }
 
     return match ((string) $paragraph->bundle()) {
-      "contact_card" => $this->buildContactCardPayload($paragraph),
       "store_location" => $this->buildStoreLocationPayload($paragraph, $langcode),
       "legal_data" => $this->buildLegalDataPayload($paragraph, $langcode),
       default => [],
     };
-  }
-
-  /**
-   * Build contact card payload.
-   *
-   * @param object $paragraph
-   *   Paragraph entity.
-   *
-   * @return array<string, mixed>
-   *   Contact card variables.
-   */
-  private function buildContactCardPayload(object $paragraph): array {
-    $phones = [];
-    if (method_exists($paragraph, "hasField") && $paragraph->hasField("field_links")) {
-      foreach ($paragraph->get("field_links")->getValue() as $linkItem) {
-        $title = trim((string) ($linkItem["title"] ?? ""));
-        $uri = trim((string) ($linkItem["uri"] ?? ""));
-        if ($title === "" || $uri === "") {
-          continue;
-        }
-        $raw = str_starts_with($uri, "tel:") ? substr($uri, 4) : $title;
-        $href = $this->normalizePhoneHref($raw);
-        if ($href === "") {
-          continue;
-        }
-        $phones[] = [
-          "label" => $title,
-          "href" => $href,
-        ];
-      }
-    }
-
-    return [
-      "indart_contact_company_name" => trim((string) ($this->fieldValue($paragraph, "field_title") ?? "")),
-      "indart_contact_company_email" => trim((string) ($this->fieldValue($paragraph, "field_email") ?? "")),
-      "indart_contact_company_phones" => $phones,
-    ];
   }
 
   /**
@@ -435,29 +397,6 @@ final class ContactParagraphViewModelBuilder {
       return "store--2";
     }
     return "";
-  }
-
-  /**
-   * Normalize phone values to E.164 style with plus prefix.
-   */
-  private function normalizePhoneHref(string $rawPhone): string {
-    $cleaned = preg_replace("/[^0-9+]/", "", $rawPhone) ?? "";
-    if ($cleaned === "") {
-      return "";
-    }
-    if (str_starts_with($cleaned, "+")) {
-      return "+" . preg_replace("/[^0-9]/", "", substr($cleaned, 1));
-    }
-    if (str_starts_with($cleaned, "00")) {
-      return "+" . substr($cleaned, 2);
-    }
-    if (str_starts_with($cleaned, "373")) {
-      return "+" . $cleaned;
-    }
-    if (str_starts_with($cleaned, "0")) {
-      return "+373" . ltrim($cleaned, "0");
-    }
-    return "+" . $cleaned;
   }
 
 }

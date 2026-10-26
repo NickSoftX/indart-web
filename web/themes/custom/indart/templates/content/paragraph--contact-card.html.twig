@@ -1,18 +1,32 @@
 {{ attach_library('indart/contact-page') }}
+{% set company_name = paragraph.field_title.value|default('')|trim %}
+{% set company_email = paragraph.field_email.value|default('')|trim %}
+{% set company_links = paragraph.field_links|default([]) %}
 <section class="ct-company" data-contact-card aria-labelledby="ctCompanyName">
   <div class="wrap">
-    {% if indart_contact_company_name %}
-      <h2 class="ct-company__name" id="ctCompanyName">{{ indart_contact_company_name }}</h2>
+    {% if company_name %}
+      <h2 class="ct-company__name" id="ctCompanyName">{{ company_name }}</h2>
     {% endif %}
-    {% if indart_contact_company_phones %}
+    {% set phone_links = [] %}
+    {% for item in company_links %}
+      {% set item_url = item.url is not empty ? item.url.toString() : '' %}
+      {% set item_label = item.title|default('')|trim %}
+      {% if item_url starts with 'tel:' %}
+        {% set phone_links = phone_links|merge([{
+          href: item_url,
+          label: item_label ?: item_url|replace({'tel:': ''})
+        }]) %}
+      {% endif %}
+    {% endfor %}
+    {% if phone_links %}
       <ul class="ct-company__phones">
-        {% for phone in indart_contact_company_phones %}
-          <li><a href="tel:{{ phone.href }}">{{ phone.label }}</a></li>
+        {% for phone in phone_links %}
+          <li><a href="{{ phone.href }}">{{ phone.label }}</a></li>
         {% endfor %}
       </ul>
     {% endif %}
-    {% if indart_contact_company_email %}
-      <a class="ct-company__mail" href="mailto:{{ indart_contact_company_email }}">{{ indart_contact_company_email }}</a>
+    {% if company_email %}
+      <a class="ct-company__mail" href="mailto:{{ company_email }}">{{ company_email }}</a>
     {% endif %}
   </div>
 </section>
