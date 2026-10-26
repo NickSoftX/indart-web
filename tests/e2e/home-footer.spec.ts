@@ -123,4 +123,27 @@ test.describe("Home hero and footer regressions", () => {
       expect(footer.hasTokenLeak).toBeFalsy();
     }
   });
+
+  test("Header phone links are sourced from footer contacts block", async ({ page }) => {
+    for (const path of ["/", "/ru"]) {
+      await openPage(page, path, 1440);
+      const links = await page.evaluate(() => {
+        const headerHrefs = Array.from(document.querySelectorAll(".site-header a[href^='tel:']"))
+          .map((link) => (link.getAttribute("href") || "").trim())
+          .filter((href) => href !== "");
+        const footerHrefs = Array.from(document.querySelectorAll(".ftr-contacts a[href^='tel:']"))
+          .map((link) => (link.getAttribute("href") || "").trim())
+          .filter((href) => href !== "");
+
+        return {
+          headerHrefs: Array.from(new Set(headerHrefs)),
+          footerHrefs: Array.from(new Set(footerHrefs)),
+        };
+      });
+
+      expect(links.headerHrefs.length).toBeGreaterThan(0);
+      expect(links.footerHrefs.length).toBeGreaterThan(0);
+      expect(links.headerHrefs.every((href) => links.footerHrefs.includes(href))).toBeTruthy();
+    }
+  });
 });

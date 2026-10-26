@@ -148,56 +148,66 @@ final class NavigationViewModelBuilder {
   }
 
   /**
-   * Build deduplicated contact phone links from store components.
+   * Build deduplicated contact phone links from footer contacts block content.
    *
    * @return array<int, array{label: string, href: string}>
    *   Phone links in deterministic order.
    */
   public function buildContactPhoneLinks(string $langcode): array {
-    $contactNodeId = (int) ($this->configFactory->get("indart_site.settings")->get("contact_page_nid") ?? 0);
-    if ($contactNodeId <= 0) {
-      return [];
-    }
-
-    $node = $this->entityTypeManager->getStorage("node")->load($contactNodeId);
-    if (!$node instanceof NodeInterface) {
-      return [];
-    }
-    if ($node->hasTranslation($langcode)) {
-      $node = $node->getTranslation($langcode);
-    }
-    if (!$node->hasField("field_components")) {
-      return [];
-    }
-
     $links = [];
     $seen = [];
-    foreach ($node->get("field_components")->referencedEntities() as $paragraph) {
-      if ($paragraph->bundle() !== "store_location" || !$paragraph->hasField("field_links")) {
+    $body = $this->footerContactsBody($langcode);
+    if ($body === "") {
+      return [];
+    }
+
+    preg_match_all('/<a[^>]+href="tel:([^"]+)"[^>]*>(.*?)<\/a>/i', $body, $matches, PREG_SET_ORDER);
+    if ($matches === []) {
+      return [];
+    }
+
+    foreach ($matches as $match) {
+      $href = $this->normalizePhoneHref((string) ($match[1] ?? ""));
+      if ($href === "" || isset($seen[$href])) {
         continue;
       }
-      if ($paragraph->hasTranslation($langcode)) {
-        $paragraph = $paragraph->getTranslation($langcode);
-      }
-      foreach ($paragraph->get("field_links")->getValue() as $item) {
-        $title = trim((string) ($item["title"] ?? ""));
-        $uri = trim((string) ($item["uri"] ?? ""));
-        if (!str_starts_with($uri, "tel:")) {
-          continue;
-        }
-        $href = $this->normalizePhoneHref(substr($uri, 4));
-        if ($href === "" || isset($seen[$href])) {
-          continue;
-        }
-        $seen[$href] = TRUE;
-        $links[] = [
-          "label" => $title !== "" ? $title : $href,
-          "href" => $href,
-        ];
-      }
+      $label = trim(strip_tags(html_entity_decode((string) ($match[2] ?? ""), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8")));
+      $seen[$href] = TRUE;
+      $links[] = [
+        "label" => $label !== "" ? $label : $href,
+        "href" => $href,
+      ];
     }
 
     return $links;
+  }
+
+  /**
+   * Load translated footer contacts block body.
+   */
+  private function footerContactsBody(string $langcode): string {
+    $pluginId = (string) ($this->configFactory->get("block.block.indart_footer_contacts")->get("plugin") ?? "");
+    if (!str_starts_with($pluginId, "block_content:")) {
+      return "";
+    }
+    $uuid = substr($pluginId, strlen("block_content:"));
+    if ($uuid === "") {
+      return "";
+    }
+
+    $blocks = $this->entityTypeManager->getStorage("block_content")->loadByProperties(["uuid" => $uuid]);
+    if ($blocks === []) {
+      return "";
+    }
+    $block = reset($blocks);
+    if (!$block) {
+      return "";
+    }
+    if ($block->hasTranslation($langcode)) {
+      $block = $block->getTranslation($langcode);
+    }
+
+    return trim((string) ($block->get("body")->value ?? ""));
   }
 
   /**

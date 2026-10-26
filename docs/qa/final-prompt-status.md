@@ -854,8 +854,14 @@ Branch: `feature/pr-b-webform-images`
 - Simplified paragraph preprocess contract:
   - `ParagraphViewModelBuilder::build()` now returns variables only (no side-channel library payload).
   - `indart_preprocess_paragraph()` now merges only the returned variables map.
+- Header contact phones now use the same source as footer:
+  - `NavigationViewModelBuilder::buildContactPhoneLinks()` reads `footer_contacts` block content (`block.block.indart_footer_contacts`) and extracts `tel:` links directly from translated block body.
+  - contact-page paragraph fallback path was removed from header phone sourcing.
+- Added explicit regression coverage in `tests/e2e/home-footer.spec.ts`:
+  - verifies all header `tel:` links are present in footer contacts for both RO and RU routes.
 
 ### Validation
 - `ddev drush cr` ✅
 - `npm run test:forms-ajax` ✅ (5/5)
 - `npm run test:product` ✅ (5/5)
+- `npm run test:home-footer` ✅ (5/5)
