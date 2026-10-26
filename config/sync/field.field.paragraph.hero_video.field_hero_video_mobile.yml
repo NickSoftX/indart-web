@@ -1,0 +1,29 @@
+uuid: f2be674c-bdc4-44b2-9c3d-30cf1c8558b6
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hero_video_mobile
+    - media.type.video
+    - paragraphs.paragraphs_type.hero_video
+id: paragraph.hero_video.field_hero_video_mobile
+field_name: field_hero_video_mobile
+entity_type: paragraph
+bundle: hero_video
+label: 'Hero video mobile (720)'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      video: video
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

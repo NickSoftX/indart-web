@@ -1,0 +1,29 @@
+uuid: c82e43b0-5900-4c93-804d-dcf24a47b638
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_hero_video_tablet
+    - media.type.video
+    - paragraphs.paragraphs_type.hero_video
+id: paragraph.hero_video.field_hero_video_tablet
+field_name: field_hero_video_tablet
+entity_type: paragraph
+bundle: hero_video
+label: 'Hero video tablet (1280)'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      video: video
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

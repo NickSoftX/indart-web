@@ -6,8 +6,8 @@ name: INDART
 mail: admin@example.com
 slogan: ''
 page:
-  403: ''
-  404: ''
+  403: /node/88
+  404: /node/87
   front: /node/24
 admin_compact_mode: false
 weight_select_max: 100

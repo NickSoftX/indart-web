@@ -1,3 +1,75 @@
 title: Контакт
+elements: |-
+  name:
+    '#type': textfield
+    '#title': Имя
+    '#required': true
+    '#title_display': before
+    '#wrapper_attributes':
+      class:
+        - lf__row
+    '#attributes':
+      class:
+        - lf__input
+  phone:
+    '#type': tel
+    '#title': Телефон
+    '#required': true
+    '#title_display': before
+    '#wrapper_attributes':
+      class:
+        - lf__row
+    '#attributes':
+      class:
+        - lf__input
+      inputmode: tel
+      autocomplete: tel
+      placeholder: '+373 ___ __ ___'
+  message:
+    '#type': textarea
+    '#title': Сообщение
+    '#required': true
+    '#rows': 4
+    '#title_display': before
+    '#wrapper_attributes':
+      class:
+        - lf__row
+    '#attributes':
+      class:
+        - lf__input
+      placeholder: 'Чем можем вам помочь?'
+  language:
+    '#type': hidden
+    '#title': Язык
+  page_url:
+    '#type': hidden
+    '#title': URL
+  source:
+    '#type': hidden
+    '#title': Источник
+    '#default_value': contacte
+  company_website:
+    '#type': textfield
+    '#title': ''
+    '#title_display': invisible
+    '#wrapper_attributes':
+      class:
+        - visually-hidden
+      aria-hidden: 'true'
+      hidden: hidden
+    '#attributes':
+      autocomplete: 'off'
+      tabindex: '-1'
+      aria-hidden: 'true'
+  consent:
+    '#type': checkbox
+    '#title': 'Согласен(на) с обработкой персональных данных согласно <a href="/ru/politika-konfidencialnosti">политике конфиденциальности</a>.'
+    '#required': true
+    '#wrapper_attributes':
+      class:
+        - lf__row
+  actions:
+    '#type': webform_actions
+    '#submit__label': 'Trimite mesajul'
 settings:
-  confirmation_message: 'Ваше сообщение отправлено.'
+  confirmation_message: '<p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>'

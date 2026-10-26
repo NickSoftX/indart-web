@@ -4,6 +4,9 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.hero_video.field_hero_image_media
+    - field.field.paragraph.hero_video.field_hero_video_desktop
+    - field.field.paragraph.hero_video.field_hero_video_mobile
+    - field.field.paragraph.hero_video.field_hero_video_tablet
     - field.field.paragraph.hero_video.field_hero_video_url
     - paragraphs.paragraphs_type.hero_video
   module:
@@ -17,6 +20,27 @@ content:
   field_hero_image_media:
     type: media_library_widget
     weight: 0
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_hero_video_desktop:
+    type: media_library_widget
+    weight: 2
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_hero_video_mobile:
+    type: media_library_widget
+    weight: 4
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_hero_video_tablet:
+    type: media_library_widget
+    weight: 3
     region: content
     settings:
       media_types: {  }

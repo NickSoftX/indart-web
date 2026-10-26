@@ -93,4 +93,4 @@ elements: |-
     '#type': webform_actions
     '#submit__label': Отправить
 settings:
-  confirmation_message: '<p>Спасибо! Мы вернемся с расчетом в ближайшее время.</p>'
+  confirmation_message: '<p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>'
