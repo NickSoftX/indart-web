@@ -11,6 +11,7 @@ type Sample = {
   naturalWidth: number;
   currentSrc: string;
   sourceSrcsets: string[];
+  selectedDescriptorWidth: number | null;
   originalUrl: string | null;
 };
 
@@ -210,6 +211,40 @@ async function run(): Promise<void> {
                   sourceSrcsets: Array.from(img.closest("picture")?.querySelectorAll("source") ?? [])
                     .map((source) => source.getAttribute("srcset") || "")
                     .filter((value) => value !== ""),
+                  selectedDescriptorWidth: (() => {
+                    const current = currentSrc ? new URL(currentSrc, document.baseURI).toString() : "";
+                    if (!current) {
+                      return null;
+                    }
+                    const candidates = [
+                      img.getAttribute("srcset") || "",
+                      ...Array.from(img.closest("picture")?.querySelectorAll("source") ?? [])
+                        .map((source) => source.getAttribute("srcset") || ""),
+                    ];
+                    const normalizedCurrent = current.split("?")[0];
+                    for (const candidateSrcset of candidates) {
+                      if (!candidateSrcset) {
+                        continue;
+                      }
+                      for (const candidate of candidateSrcset.split(",").map((item) => item.trim())) {
+                        if (!candidate) {
+                          continue;
+                        }
+                        const parts = candidate.split(/\s+/).filter((part) => part !== "");
+                        const candidateUrl = parts[0] ? new URL(parts[0], document.baseURI).toString().split("?")[0] : "";
+                        if (candidateUrl !== normalizedCurrent) {
+                          continue;
+                        }
+                        const widthDescriptor = parts.find((part) => /w$/i.test(part));
+                        if (!widthDescriptor) {
+                          return null;
+                        }
+                        const parsed = Number.parseInt(widthDescriptor.replace(/w$/i, ""), 10);
+                        return Number.isFinite(parsed) ? parsed : null;
+                      }
+                    }
+                    return null;
+                  })(),
                 };
               })
               .filter((item) => item.currentSrc !== "" && item.naturalWidth > 0);
@@ -249,7 +284,9 @@ async function run(): Promise<void> {
 
   const failures = allSamples.flatMap((sample) => {
     const requiredWidth = Math.round(sample.displayedWidth * MIN_FACTOR);
-    if (sample.naturalWidth >= requiredWidth) {
+    const derivedMeta = derivedMetaByUrl.get(sample.currentSrc);
+    const decodedWidth = derivedMeta?.width ?? 0;
+    if (decodedWidth >= requiredWidth) {
       return [];
     }
 
@@ -261,9 +298,11 @@ async function run(): Promise<void> {
       dpr: DPR,
       displayedWidth: sample.displayedWidth,
       requiredWidth,
+      decodedWidth,
       naturalWidth: sample.naturalWidth,
       sourceWidth,
       currentSrc: sample.currentSrc,
+      selectedDescriptorWidth: sample.selectedDescriptorWidth,
       originalUrl: sample.originalUrl,
     }];
   });
@@ -302,6 +341,29 @@ async function run(): Promise<void> {
     }
   }
 
+  const descriptorFailures = allSamples.flatMap((sample) => {
+    if (sample.selectedDescriptorWidth === null) {
+      return [];
+    }
+    const derivedMeta = derivedMetaByUrl.get(sample.currentSrc);
+    const decodedWidth = derivedMeta?.width ?? 0;
+    if (decodedWidth <= 0) {
+      return [];
+    }
+    const delta = Math.abs(decodedWidth - sample.selectedDescriptorWidth);
+    if (delta <= 2) {
+      return [];
+    }
+    return [{
+      page: sample.page,
+      viewport: sample.viewport,
+      currentSrc: sample.currentSrc,
+      descriptorWidth: sample.selectedDescriptorWidth,
+      decodedWidth,
+      delta,
+    }];
+  });
+
   await writeLowResReport(Array.from(lowSourceRows.values()));
 
   const formatFailures = allSamples.flatMap((sample) => {
@@ -332,7 +394,8 @@ async function run(): Promise<void> {
     samples: allSamples.length,
     failures,
     formatFailures,
-    pass: failures.length === 0 && formatFailures.length === 0,
+    descriptorFailures,
+    pass: failures.length === 0 && formatFailures.length === 0 && descriptorFailures.length === 0,
   };
 
   await ensureDir(path.dirname(OUT_FILE));
@@ -342,6 +405,7 @@ async function run(): Promise<void> {
     samples: report.samples,
     failures: report.failures.length,
     formatFailures: report.formatFailures.length,
+    descriptorFailures: report.descriptorFailures.length,
     output: OUT_FILE,
   }, null, 2));
 

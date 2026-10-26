@@ -8,6 +8,7 @@ use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
+use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\Core\Url;
 use Drupal\node\NodeInterface;
 use Drupal\path_alias\AliasManagerInterface;
@@ -23,6 +24,7 @@ final class PageContextResolver {
     private readonly ConfigFactoryInterface $configFactory,
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly LanguageManagerInterface $languageManager,
+    private readonly TranslationInterface $stringTranslation,
     private readonly AliasManagerInterface $aliasManager,
     private readonly RequestStack $requestStack,
   ) {}
@@ -128,7 +130,7 @@ final class PageContextResolver {
   public function buildCustomFurnitureBreadcrumb(NodeInterface $node, string $langcode): array {
     return [
       [
-        "label" => $langcode === "ru" ? "Главная" : "Principală",
+        "label" => (string) $this->stringTranslation->translate("Home", [], ["langcode" => $langcode, "context" => "indart"]),
         "url" => Url::fromRoute("<front>")->toString(),
         "current" => FALSE,
       ],
@@ -152,12 +154,12 @@ final class PageContextResolver {
     $catalogUrl = ($prefix !== "" ? "/" . $prefix : "") . "/catalog";
     $items = [
       [
-        "label" => $langcode === "ru" ? "Главная" : "Principala",
+        "label" => (string) $this->stringTranslation->translate("Home", [], ["langcode" => $langcode, "context" => "indart"]),
         "url" => $frontUrl,
         "current" => FALSE,
       ],
       [
-        "label" => $langcode === "ru" ? "Каталог" : "Catalog",
+        "label" => (string) $this->stringTranslation->translate("Catalog", [], ["langcode" => $langcode, "context" => "indart"]),
         "url" => $catalogUrl,
         "current" => FALSE,
       ],

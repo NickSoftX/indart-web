@@ -1,8 +1,4 @@
 services:
-  indart_site.legacy_path_redirect_subscriber:
-    class: Drupal\indart_site\EventSubscriber\LegacyPathRedirectSubscriber
-    tags:
-      - { name: event_subscriber }
   indart_site.image_derivative_quality_subscriber:
     class: Drupal\indart_site\EventSubscriber\ImageDerivativeQualitySubscriber
     arguments: ['@config.factory']
@@ -32,6 +28,7 @@ services:
       - '@config.factory'
       - '@entity_type.manager'
       - '@language_manager'
+      - '@string_translation'
       - '@path_alias.manager'
       - '@request_stack'
   indart_site.lead_webform_view_builder:

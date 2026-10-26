@@ -68,6 +68,9 @@ function indart_preprocess_html(array &$variables): void {
 function indart_preprocess_responsive_image(array &$variables): void {
   $elements = $variables["elements"] ?? [];
   $sourceUri = is_string($elements["#uri"] ?? NULL) ? (string) $elements["#uri"] : "";
+  $mediaRenderBuilder = \Drupal::hasService("indart_site.media_render_builder")
+    ? \Drupal::service("indart_site.media_render_builder")
+    : NULL;
   $pictureAttributes = is_array($elements["#picture_attributes"] ?? NULL) ? $elements["#picture_attributes"] : [];
   $variables["picture_attributes"] = new Attribute($pictureAttributes);
   $variables["has_picture_attributes"] = $pictureAttributes !== [];
@@ -82,6 +85,13 @@ function indart_preprocess_responsive_image(array &$variables): void {
 
     $sourceClone = clone $sourceAttributes;
     $srcset = (string) ($sourceClone["srcset"] ?? "");
+    if ($srcset !== "" && $mediaRenderBuilder) {
+      $filteredSrcset = $mediaRenderBuilder->filterSrcsetBySourceWidth($srcset, $sourceUri);
+      if ($filteredSrcset !== "") {
+        $srcset = $filteredSrcset;
+        $sourceClone->setAttribute("srcset", $srcset);
+      }
+    }
     $styleId = "";
     if ($srcset !== "" && preg_match('#/styles/([^/]+)/#', $srcset, $matches)) {
       $styleId = (string) ($matches[1] ?? "");
@@ -89,8 +99,8 @@ function indart_preprocess_responsive_image(array &$variables): void {
     $isConvertibleStyle = str_contains($styleId, "_webp")
       && preg_match('/^indart_(cf_|product_hero_|hero_poster_|project_portrait_|variant_card_|promo_card_|category_card_|gallery_|product_gallery_|thumbnail_)/', $styleId) === 1;
     if ($isConvertibleStyle) {
-      $avifSrcset = \Drupal::hasService("indart_site.media_render_builder")
-        ? \Drupal::service("indart_site.media_render_builder")->buildAvifSrcsetFromWebp($srcset, $sourceUri)
+      $avifSrcset = $mediaRenderBuilder
+        ? $mediaRenderBuilder->buildAvifSrcsetFromWebp($srcset, $sourceUri)
         : "";
       if ($avifSrcset !== "") {
         $avifSource = clone $sourceClone;
@@ -155,6 +165,27 @@ function indart_preprocess_responsive_image(array &$variables): void {
   if ($webpSrcset === "") {
     return;
   }
+  if ($mediaRenderBuilder) {
+    $filteredWebpSrcset = $mediaRenderBuilder->filterSrcsetBySourceWidth($webpSrcset, $sourceUri);
+    if ($filteredWebpSrcset !== "") {
+      $webpSrcset = $filteredWebpSrcset;
+    }
+  }
+  if (is_array($elements["#attributes"] ?? NULL)) {
+    $elements["#attributes"]["srcset"] = $webpSrcset;
+    $variables["elements"] = $elements;
+  }
+  if (isset($variables["img_element"])) {
+    if (is_array($variables["img_element"])) {
+      $imgAttributes = is_array($variables["img_element"]["#attributes"] ?? NULL) ? $variables["img_element"]["#attributes"] : [];
+      $imgAttributes["srcset"] = $webpSrcset;
+      $variables["img_element"]["#attributes"] = $imgAttributes;
+    }
+    elseif (is_string($variables["img_element"]) && str_contains($variables["img_element"], ' srcset="')) {
+      $escapedSrcset = htmlspecialchars($webpSrcset, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
+      $variables["img_element"] = preg_replace('/\ssrcset="[^"]*"/', ' srcset="' . $escapedSrcset . '"', $variables["img_element"], 1) ?? $variables["img_element"];
+    }
+  }
 
   $styleId = "";
   if (preg_match('#/styles/([^/]+)/#', $webpSrcset, $styleMatch)) {
@@ -166,8 +197,8 @@ function indart_preprocess_responsive_image(array &$variables): void {
     return;
   }
 
-  $avifSrcset = \Drupal::hasService("indart_site.media_render_builder")
-    ? \Drupal::service("indart_site.media_render_builder")->buildAvifSrcsetFromWebp($webpSrcset, $sourceUri)
+  $avifSrcset = $mediaRenderBuilder
+    ? $mediaRenderBuilder->buildAvifSrcsetFromWebp($webpSrcset, $sourceUri)
     : "";
   if ($avifSrcset === "") {
     return;

@@ -821,3 +821,38 @@ Branch: `feature/pr-b-webform-images`
 ### Live tunnel
 - ngrok tunnel refreshed to current DDEV web port.
 - Active public URL: `https://coastland-kitty-reuse.ngrok-free.dev`
+
+## D1 follow-up - image-style integrity (2026-10-26)
+
+### Implemented
+- Added no-upscale srcset filtering in `indart_site.media_render_builder`:
+  - new `filterSrcsetBySourceWidth()` removes `w` candidates above intrinsic source width;
+  - source URI is auto-recovered from first styled candidate when preprocess does not provide `#uri`.
+- Applied filtering in `indart_preprocess_responsive_image()` for both:
+  - `<source srcset>` candidates (AVIF/WebP);
+  - fallback `<img srcset>` candidates.
+- Strengthened `check-images-dpr` with descriptor integrity guard:
+  - verifies decoded file width equals selected `w` descriptor (`±2px`);
+  - report now includes `descriptorFailures`.
+- Regenerated low-resolution report for client handoff:
+  - `docs/qa/low-res-sources.md`
+  - `artifacts/phase6/low-res-sources.json`
+
+### Validation
+- `ddev drush image:flush --all` + `ddev drush cr` completed.
+- `npm run check:images-dpr` now reports:
+  - `samples=189`
+  - `descriptorFailures=0` (no lying `srcset` descriptors)
+  - `formatFailures=0`
+  - remaining `failures=16` are true low-resolution source constraints (listed in `docs/qa/low-res-sources.md`, including product/home hero, several CF slider assets, one CF design image, and oEmbed thumbnail).
+
+## F cleanup increment - 2026-10-26
+
+### Implemented
+- Removed custom-furniture library attach orchestration from `ParagraphViewModelBuilder` (theme templates already attach `indart/custom-furniture` explicitly per bundle).
+- `PageContextResolver` breadcrumb labels no longer hardcode RO/RU strings; labels now go through translation service with `context: indart` (`Home`, `Catalog`).
+
+### Validation
+- `ddev drush cr` ✅
+- `npm run test:forms-ajax` ✅ (5/5)
+- `npm run test:product` ✅ (5/5)

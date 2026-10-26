@@ -181,6 +181,57 @@ final class MediaRenderBuilder {
   }
 
   /**
+   * Remove srcset candidates that would require upscaling beyond source width.
+   */
+  public function filterSrcsetBySourceWidth(string $srcset, string $sourceUri): string {
+    $srcset = trim($srcset);
+    if ($srcset === "") {
+      return "";
+    }
+
+    if (trim($sourceUri) === "") {
+      $firstCandidate = trim((string) explode(",", $srcset)[0]);
+      if ($firstCandidate !== "" && preg_match('/^(\S+)/', $firstCandidate, $match)) {
+        $derivedSourceUri = $this->sourceUriFromStyledUrl(html_entity_decode((string) ($match[1] ?? ""), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8"));
+        if ($derivedSourceUri !== "") {
+          $sourceUri = $derivedSourceUri;
+        }
+      }
+    }
+
+    $sourceWidth = $this->imageWidthFromUri($sourceUri);
+    if ($sourceWidth <= 0) {
+      return $srcset;
+    }
+
+    $candidates = array_filter(array_map("trim", explode(",", $srcset)));
+    $filtered = [];
+    foreach ($candidates as $candidate) {
+      if (!preg_match('/^(\S+)(?:\s+(.+))?$/', $candidate, $match)) {
+        continue;
+      }
+      $url = html_entity_decode((string) ($match[1] ?? ""), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
+      $descriptor = trim((string) ($match[2] ?? ""));
+      $descriptorWidth = 0;
+      if ($descriptor !== "" && preg_match('/^(\d+)w$/i', $descriptor, $descriptorMatch)) {
+        $descriptorWidth = (int) ($descriptorMatch[1] ?? 0);
+      }
+
+      if ($descriptorWidth > 0 && $descriptorWidth > $sourceWidth) {
+        continue;
+      }
+
+      $filtered[] = $descriptor !== "" ? "{$url} {$descriptor}" : $url;
+    }
+
+    if ($filtered === []) {
+      return "";
+    }
+
+    return implode(", ", array_values(array_unique($filtered)));
+  }
+
+  /**
    * Resolve responsive image style id by logical preset.
    */
   private function responsiveStyleForPreset(string $preset): ?string {
@@ -317,6 +368,26 @@ final class MediaRenderBuilder {
     }
     $realpath = $this->fileSystem->realpath($uri);
     return is_string($realpath) && is_file($realpath);
+  }
+
+  /**
+   * Resolve intrinsic image width from local URI.
+   */
+  private function imageWidthFromUri(string $uri): int {
+    $uri = trim($uri);
+    if ($uri === "") {
+      return 0;
+    }
+    $realpath = $this->fileSystem->realpath($uri);
+    if (!is_string($realpath) || !is_file($realpath)) {
+      return 0;
+    }
+    $info = @getimagesize($realpath);
+    if (!is_array($info)) {
+      return 0;
+    }
+    $width = isset($info[0]) ? (int) $info[0] : 0;
+    return $width > 0 ? $width : 0;
   }
 
   /**

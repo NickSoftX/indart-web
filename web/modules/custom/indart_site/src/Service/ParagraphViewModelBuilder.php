@@ -14,29 +14,6 @@ use Drupal\node\NodeInterface;
  */
 final class ParagraphViewModelBuilder {
 
-  /**
-   * Bundles that require the custom-furniture library in CF context.
-   *
-   * @var array<int, string>
-   */
-  private const CUSTOM_FURNITURE_BUNDLES = [
-    "hero_banner",
-    "text_block",
-    "section_heading",
-    "accordion_gallery",
-    "accordion_steps",
-    "video",
-    "image_text",
-    "image_grid",
-    "cta_buttons",
-    "logo_grid",
-    "brand_list",
-    "video_grid",
-    "webform_block",
-    "faq_tabs",
-    "cta_banner",
-  ];
-
   public function __construct(
     private readonly PageContextResolver $pageContextResolver,
     private readonly ContactParagraphViewModelBuilder $contactParagraphViewModelBuilder,
@@ -56,7 +33,6 @@ final class ParagraphViewModelBuilder {
    */
   public function build(object $paragraph, string $langcode, ?NodeInterface $contextNode): array {
     $variables = [];
-    $libraries = [];
 
     $bundle = method_exists($paragraph, "bundle") ? (string) $paragraph->bundle() : "";
 
@@ -137,10 +113,6 @@ final class ParagraphViewModelBuilder {
       $variables["indart_contact_form_title"] = trim((string) ($paragraph->get("field_title")->value ?? ""));
       $variables["indart_contact_form_lead"] = $this->themeContentBuilder->entityTextMarkup($paragraph, "field_lead");
       $variables["indart_contact_form"] = $this->leadWebformViewBuilder->buildContactWebform($paragraph, $langcode, $contextNode);
-    }
-
-    if (in_array($bundle, self::CUSTOM_FURNITURE_BUNDLES, TRUE)) {
-      $libraries[] = "indart/custom-furniture";
     }
 
     if ($bundle === "hero_banner") {
@@ -297,7 +269,7 @@ final class ParagraphViewModelBuilder {
 
     return [
       "variables" => $variables,
-      "libraries" => $libraries,
+      "libraries" => [],
     ];
   }
 
