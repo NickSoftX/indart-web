@@ -16,6 +16,19 @@ ddev exec ./vendor/bin/drush config:status
 
 Expected result: no config differences.
 
+## Image style cache invalidation
+
+When an image style definition changes in production (crop dimensions, focal-point effect options, or `upscale` policy), existing derivative URLs can keep the same path and token (`itok`), so browsers/CDN may continue serving stale derivatives.
+
+Required rollout steps after image style changes:
+
+```bash
+ddev drush image:flush --all
+ddev drush cr
+```
+
+For production behind CDN/proxy, run a cache purge/invalidation for image derivative paths (or version/rename styles) immediately after flush.
+
 ## Layout Paragraphs translation patch
 
 - `drupal/layout_paragraphs` is pinned to `3.0.1`.

@@ -76,6 +76,27 @@ function indart_preprocess_responsive_image(array &$variables): void {
   $variables["has_picture_attributes"] = $pictureAttributes !== [];
 
   $sources = is_array($variables["sources"] ?? NULL) ? $variables["sources"] : [];
+  $effectiveSourceUri = $sourceUri;
+  if ($effectiveSourceUri === "" && $mediaRenderBuilder) {
+    foreach ($sources as $sourceAttributes) {
+      if (!$sourceAttributes instanceof Attribute) {
+        continue;
+      }
+      $candidateSrcset = (string) ($sourceAttributes["srcset"] ?? "");
+      if ($candidateSrcset === "") {
+        continue;
+      }
+      $firstCandidate = trim((string) explode(",", $candidateSrcset)[0]);
+      if ($firstCandidate === "" || !preg_match('/^(\S+)/', $firstCandidate, $match)) {
+        continue;
+      }
+      $derivedSourceUri = $mediaRenderBuilder->sourceUriFromStyledCandidate(html_entity_decode((string) ($match[1] ?? ""), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8"));
+      if ($derivedSourceUri !== "") {
+        $effectiveSourceUri = $derivedSourceUri;
+        break;
+      }
+    }
+  }
   $sourcesWithAvif = [];
   foreach ($sources as $sourceAttributes) {
     if (!$sourceAttributes instanceof Attribute) {
@@ -86,9 +107,20 @@ function indart_preprocess_responsive_image(array &$variables): void {
     $sourceClone = clone $sourceAttributes;
     $srcset = (string) ($sourceClone["srcset"] ?? "");
     if ($srcset !== "" && $mediaRenderBuilder) {
-      $filteredSrcset = $mediaRenderBuilder->filterSrcsetBySourceWidth($srcset, $sourceUri);
-      if ($filteredSrcset !== "") {
+      $filteredSrcset = $mediaRenderBuilder->filterSrcsetBySourceWidth($srcset, $effectiveSourceUri);
+      if ($filteredSrcset !== $srcset) {
         $srcset = $filteredSrcset;
+        if ($srcset === "") {
+          $sourceWidth = $mediaRenderBuilder->sourceWidthFromUri($effectiveSourceUri);
+          $sourceUrl = $mediaRenderBuilder->sourceUrlFromUri($effectiveSourceUri);
+          if ($sourceWidth <= 0 || $sourceUrl === "") {
+            continue;
+          }
+          $srcset = $sourceUrl . " " . $sourceWidth . "w";
+          if (method_exists($sourceClone, "removeAttribute")) {
+            $sourceClone->removeAttribute("type");
+          }
+        }
         $sourceClone->setAttribute("srcset", $srcset);
       }
     }
@@ -100,7 +132,7 @@ function indart_preprocess_responsive_image(array &$variables): void {
       && preg_match('/^indart_(cf_|product_hero_|hero_poster_|project_portrait_|variant_card_|promo_card_|category_card_|gallery_|product_gallery_|thumbnail_)/', $styleId) === 1;
     if ($isConvertibleStyle) {
       $avifSrcset = $mediaRenderBuilder
-        ? $mediaRenderBuilder->buildAvifSrcsetFromWebp($srcset, $sourceUri)
+        ? $mediaRenderBuilder->buildAvifSrcsetFromWebp($srcset, $effectiveSourceUri)
         : "";
       if ($avifSrcset !== "") {
         $avifSource = clone $sourceClone;
@@ -121,10 +153,6 @@ function indart_preprocess_responsive_image(array &$variables): void {
   $variables["forced_webp_srcset"] = "";
   $variables["forced_avif_srcset"] = "";
   $variables["forced_sizes"] = "";
-
-  if (empty($variables["output_image_tag"])) {
-    return;
-  }
 
   $webpSrcset = "";
   $sizes = "";
@@ -163,28 +191,108 @@ function indart_preprocess_responsive_image(array &$variables): void {
   }
 
   if ($webpSrcset === "") {
+    if ($mediaRenderBuilder && $effectiveSourceUri !== "") {
+      $sourceFallback = $mediaRenderBuilder->sourceUrlFromUri($effectiveSourceUri);
+      if ($sourceFallback !== "") {
+        if (is_array($elements["#attributes"] ?? NULL)) {
+          $elements["#attributes"]["src"] = $sourceFallback;
+          unset($elements["#attributes"]["srcset"]);
+          $variables["elements"] = $elements;
+        }
+        if (isset($variables["img_element"])) {
+          if (is_array($variables["img_element"])) {
+            $imgAttributes = is_array($variables["img_element"]["#attributes"] ?? NULL) ? $variables["img_element"]["#attributes"] : [];
+            $imgAttributes["src"] = $sourceFallback;
+            unset($imgAttributes["srcset"]);
+            $variables["img_element"]["#attributes"] = $imgAttributes;
+          }
+          else {
+            $imgMarkup = (string) $variables["img_element"];
+            if ($imgMarkup !== "") {
+              $escapedSrc = htmlspecialchars($sourceFallback, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
+              if (str_contains($imgMarkup, ' src="')) {
+                $imgMarkup = preg_replace('/\ssrc="[^"]*"/', ' src="' . $escapedSrc . '"', $imgMarkup, 1) ?? $imgMarkup;
+              }
+              if (str_contains($imgMarkup, ' srcset="')) {
+                $imgMarkup = preg_replace('/\ssrcset="[^"]*"/', "", $imgMarkup, 1) ?? $imgMarkup;
+              }
+              $variables["img_element"] = $imgMarkup;
+            }
+          }
+        }
+      }
+    }
     return;
   }
+  $fallbackSrc = "";
   if ($mediaRenderBuilder) {
-    $filteredWebpSrcset = $mediaRenderBuilder->filterSrcsetBySourceWidth($webpSrcset, $sourceUri);
-    if ($filteredWebpSrcset !== "") {
+    $filteredWebpSrcset = $mediaRenderBuilder->filterSrcsetBySourceWidth($webpSrcset, $effectiveSourceUri);
+    if ($filteredWebpSrcset !== $webpSrcset) {
       $webpSrcset = $filteredWebpSrcset;
+    }
+    if ($webpSrcset === "") {
+      $sourceWidth = $mediaRenderBuilder->sourceWidthFromUri($effectiveSourceUri);
+      $sourceUrl = $mediaRenderBuilder->sourceUrlFromUri($effectiveSourceUri);
+      if ($sourceWidth > 0 && $sourceUrl !== "") {
+        $webpSrcset = $sourceUrl . " " . $sourceWidth . "w";
+      }
+    }
+    if ($webpSrcset !== "") {
+      $fallbackSrc = $mediaRenderBuilder->maxCandidateUrlFromSrcset($webpSrcset);
+    }
+    elseif ($effectiveSourceUri !== "") {
+      $fallbackSrc = $mediaRenderBuilder->sourceUrlFromUri($effectiveSourceUri);
     }
   }
   if (is_array($elements["#attributes"] ?? NULL)) {
-    $elements["#attributes"]["srcset"] = $webpSrcset;
+    if ($webpSrcset === "") {
+      unset($elements["#attributes"]["srcset"]);
+    }
+    else {
+      $elements["#attributes"]["srcset"] = $webpSrcset;
+    }
+    if ($fallbackSrc !== "") {
+      $elements["#attributes"]["src"] = $fallbackSrc;
+    }
     $variables["elements"] = $elements;
   }
   if (isset($variables["img_element"])) {
     if (is_array($variables["img_element"])) {
       $imgAttributes = is_array($variables["img_element"]["#attributes"] ?? NULL) ? $variables["img_element"]["#attributes"] : [];
-      $imgAttributes["srcset"] = $webpSrcset;
+      if ($webpSrcset === "") {
+        unset($imgAttributes["srcset"]);
+      }
+      else {
+        $imgAttributes["srcset"] = $webpSrcset;
+      }
+      if ($fallbackSrc !== "") {
+        $imgAttributes["src"] = $fallbackSrc;
+      }
       $variables["img_element"]["#attributes"] = $imgAttributes;
     }
-    elseif (is_string($variables["img_element"]) && str_contains($variables["img_element"], ' srcset="')) {
-      $escapedSrcset = htmlspecialchars($webpSrcset, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
-      $variables["img_element"] = preg_replace('/\ssrcset="[^"]*"/', ' srcset="' . $escapedSrcset . '"', $variables["img_element"], 1) ?? $variables["img_element"];
+    else {
+      $imgMarkup = (string) $variables["img_element"];
+      if (str_contains($imgMarkup, ' srcset="')) {
+        if ($webpSrcset === "") {
+          $imgMarkup = preg_replace('/\ssrcset="[^"]*"/', "", $imgMarkup, 1) ?? $imgMarkup;
+        }
+        else {
+          $escapedSrcset = htmlspecialchars($webpSrcset, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
+          $imgMarkup = preg_replace('/\ssrcset="[^"]*"/', ' srcset="' . $escapedSrcset . '"', $imgMarkup, 1) ?? $imgMarkup;
+        }
+      }
+      if ($fallbackSrc !== "" && str_contains($imgMarkup, ' src="')) {
+        $escapedSrc = htmlspecialchars($fallbackSrc, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
+        $imgMarkup = preg_replace('/\ssrc="[^"]*"/', ' src="' . $escapedSrc . '"', $imgMarkup, 1) ?? $imgMarkup;
+      }
+      $variables["img_element"] = $imgMarkup;
     }
+  }
+  if ($webpSrcset === "") {
+    return;
+  }
+  if (empty($variables["output_image_tag"])) {
+    return;
   }
 
   $styleId = "";
@@ -198,7 +306,7 @@ function indart_preprocess_responsive_image(array &$variables): void {
   }
 
   $avifSrcset = $mediaRenderBuilder
-    ? $mediaRenderBuilder->buildAvifSrcsetFromWebp($webpSrcset, $sourceUri)
+    ? $mediaRenderBuilder->buildAvifSrcsetFromWebp($webpSrcset, $effectiveSourceUri)
     : "";
   if ($avifSrcset === "") {
     return;

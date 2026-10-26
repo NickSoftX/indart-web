@@ -865,3 +865,34 @@ Branch: `feature/pr-b-webform-images`
 - `npm run test:forms-ajax` ✅ (5/5)
 - `npm run test:product` ✅ (5/5)
 - `npm run test:home-footer` ✅ (5/5)
+
+## D1 follow-up - no-upscale guardrail + cache note (2026-10-26)
+
+### Implemented
+- Strengthened responsive-image no-upscale behavior at render time for all `srcset` flows:
+  - global `srcset` filtering stays applied for every responsive source candidate;
+  - when a style candidate list fully exceeds original width, a source-level fallback candidate is emitted from original local file URL with real `w` descriptor (`sourceWidthw`) instead of keeping oversized style candidates.
+- Extended media render service helpers:
+  - `filterSrcsetBySourceWidth()`
+  - `maxCandidateUrlFromSrcset()`
+  - `sourceUrlFromUri()`
+  - `sourceUriFromStyledCandidate()`
+  - `sourceWidthFromUri()`
+- DPR audit now enforces an explicit no-upscale assertion:
+  - `upscaledFailures` added to report (`decoded derived width > original source width + 2px`).
+- Added operational cache note to `README.md`:
+  - image style updates require `image:flush` + cache rebuild;
+  - production rollout requires CDN/proxy purge (or style versioning) because derivative URL/token reuse can keep stale cached binaries.
+- F continuation increment:
+  - removed hardcoded RU/RO consultation modal strings from `ParagraphViewModelBuilder`, replaced with translatable strings via `string_translation` (`context: indart`).
+
+### Validation
+- `ddev drush image:flush --all` + `ddev drush cr` ✅
+- `npm run check:images-dpr`:
+  - `samples=188`
+  - `descriptorFailures=0`
+  - `upscaledFailures=0`
+  - remaining failures are low-res source limitations already tracked in `docs/qa/low-res-sources.md`
+- `npm run test:home-footer` ✅ (5/5)
+- `npm run test:forms-ajax` ✅ (5/5)
+- `npm run test:product` ✅ (5/5)

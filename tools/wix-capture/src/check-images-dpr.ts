@@ -364,6 +364,31 @@ async function run(): Promise<void> {
     }];
   });
 
+  const upscaledFailures = allSamples.flatMap((sample) => {
+    if (!sample.originalUrl) {
+      return [];
+    }
+    const sourceMeta = originalMetaByUrl.get(sample.originalUrl);
+    const sourceWidth = sourceMeta?.width ?? 0;
+    if (sourceWidth <= 0) {
+      return [];
+    }
+    const derivedMeta = derivedMetaByUrl.get(sample.currentSrc);
+    const decodedWidth = derivedMeta?.width ?? 0;
+    if (decodedWidth <= 0 || decodedWidth <= sourceWidth + 2) {
+      return [];
+    }
+    return [{
+      page: sample.page,
+      viewport: sample.viewport,
+      currentSrc: sample.currentSrc,
+      originalUrl: sample.originalUrl,
+      sourceWidth,
+      decodedWidth,
+      delta: decodedWidth - sourceWidth,
+    }];
+  });
+
   await writeLowResReport(Array.from(lowSourceRows.values()));
 
   const formatFailures = allSamples.flatMap((sample) => {
@@ -395,7 +420,12 @@ async function run(): Promise<void> {
     failures,
     formatFailures,
     descriptorFailures,
-    pass: failures.length === 0 && formatFailures.length === 0 && descriptorFailures.length === 0,
+    upscaledFailures,
+    pass: allSamples.length > 0
+      && failures.length === 0
+      && formatFailures.length === 0
+      && descriptorFailures.length === 0
+      && upscaledFailures.length === 0,
   };
 
   await ensureDir(path.dirname(OUT_FILE));
@@ -406,6 +436,7 @@ async function run(): Promise<void> {
     failures: report.failures.length,
     formatFailures: report.formatFailures.length,
     descriptorFailures: report.descriptorFailures.length,
+    upscaledFailures: report.upscaledFailures.length,
     output: OUT_FILE,
   }, null, 2));
 

@@ -259,11 +259,18 @@ final class ParagraphViewModelBuilder {
       ]);
       $variables["indart_cf_cta_banner_action"] = $this->pageContextResolver->actionMode($paragraph, $normalizedUrl);
       $variables["indart_cf_contact_url"] = $this->pageContextResolver->contactUrl($langcode);
-      $variables["indart_cf_consult_dialog_title"] = $langcode === "ru" ? "Заказать консультацию" : "Solicită o consultanță";
-      $variables["indart_cf_consult_dialog_intro"] = $langcode === "ru"
-        ? "Оставьте контакты, и менеджер INDART свяжется с вами, чтобы обсудить проект."
-        : "Lăsați datele și un manager INDART vă sună pentru a discuta proiectul.";
-      $variables["indart_cf_close_label"] = $langcode === "ru" ? "Закрыть" : "Închide";
+      $variables["indart_cf_consult_dialog_title"] = (string) $this->stringTranslation->translate("Solicită o consultanță", [], [
+        "context" => "indart",
+        "langcode" => $langcode,
+      ]);
+      $variables["indart_cf_consult_dialog_intro"] = (string) $this->stringTranslation->translate("Lăsați datele și un manager INDART vă sună pentru a discuta proiectul.", [], [
+        "context" => "indart",
+        "langcode" => $langcode,
+      ]);
+      $variables["indart_cf_close_label"] = (string) $this->stringTranslation->translate("Închide", [], [
+        "context" => "indart",
+        "langcode" => $langcode,
+      ]);
       $variables["indart_cf_consult_form"] = $this->leadWebformViewBuilder->buildConsultationWebform($contextNode, $langcode);
     }
 

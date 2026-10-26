@@ -232,6 +232,73 @@ final class MediaRenderBuilder {
   }
 
   /**
+   * Resolve the largest-width candidate URL from a srcset string.
+   */
+  public function maxCandidateUrlFromSrcset(string $srcset): string {
+    $srcset = trim($srcset);
+    if ($srcset === "") {
+      return "";
+    }
+
+    $selectedUrl = "";
+    $selectedWidth = 0;
+    foreach (array_filter(array_map("trim", explode(",", $srcset))) as $candidate) {
+      if (!preg_match('/^(\S+)(?:\s+(.+))?$/', $candidate, $match)) {
+        continue;
+      }
+      $url = html_entity_decode((string) ($match[1] ?? ""), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8");
+      if ($url === "") {
+        continue;
+      }
+      $descriptor = trim((string) ($match[2] ?? ""));
+      $width = 0;
+      if ($descriptor !== "" && preg_match('/^(\d+)w$/i', $descriptor, $descriptorMatch)) {
+        $width = (int) ($descriptorMatch[1] ?? 0);
+      }
+      if ($width >= $selectedWidth) {
+        $selectedWidth = $width;
+        $selectedUrl = $url;
+      }
+      elseif ($selectedUrl === "") {
+        $selectedUrl = $url;
+      }
+    }
+
+    return $selectedUrl;
+  }
+
+  /**
+   * Build a normalized relative URL from a local stream-wrapper URI.
+   */
+  public function sourceUrlFromUri(string $uri): string {
+    $uri = trim($uri);
+    if ($uri === "") {
+      return "";
+    }
+    try {
+      $url = $this->fileUrlGenerator->generateString($uri);
+    }
+    catch (\Throwable) {
+      return "";
+    }
+    return $this->normalizeLocalUrl($url);
+  }
+
+  /**
+   * Expose styled-URL to source URI derivation for preprocess consumers.
+   */
+  public function sourceUriFromStyledCandidate(string $styledUrl): string {
+    return $this->sourceUriFromStyledUrl($styledUrl);
+  }
+
+  /**
+   * Resolve intrinsic width for a local source URI.
+   */
+  public function sourceWidthFromUri(string $uri): int {
+    return $this->imageWidthFromUri($uri);
+  }
+
+  /**
    * Resolve responsive image style id by logical preset.
    */
   private function responsiveStyleForPreset(string $preset): ?string {
