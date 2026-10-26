@@ -51,7 +51,11 @@ final class SeoSchemaBuilder {
   public function buildContactGraph(NodeInterface $node, string $langcode): array {
     $contactNode = $node->hasTranslation($langcode) ? $node->getTranslation($langcode) : $node;
     $organization = $this->buildOrganization($contactNode, $langcode);
-    $graph = $this->buildStores($contactNode, $langcode, (string) ($organization["@id"] ?? ""));
+    $graph = [];
+    if ($organization !== []) {
+      $graph[] = $organization;
+    }
+    $graph = array_merge($graph, $this->buildStores($contactNode, $langcode, (string) ($organization["@id"] ?? "")));
 
     $cacheTags = $contactNode->getCacheTags();
     $footerBlock = $this->loadFooterContactsBlock($langcode);

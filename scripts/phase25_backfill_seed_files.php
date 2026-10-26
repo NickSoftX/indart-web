@@ -11,9 +11,16 @@ final class Phase25BackfillSeedFiles {
    * @var array<string, string>
    */
   private array $mediaUrlById = [];
+  /**
+   * @var array<string, string>
+   */
+  private array $hashUrlBySha1 = [];
+  private bool $forceRefresh = FALSE;
 
   public function run(): void {
+    $this->forceRefresh = in_array('--force', $_SERVER['argv'] ?? [], TRUE);
     $this->loadMediaIndex();
+    $this->loadCustomFurnitureHashIndex();
 
     $fileStorage = \Drupal::entityTypeManager()->getStorage('file');
     $ids = \Drupal::entityQuery('file')
@@ -27,6 +34,7 @@ final class Phase25BackfillSeedFiles {
 
     $files = $fileStorage->loadMultiple($ids);
     $missing = 0;
+    $refreshed = 0;
     $downloaded = 0;
     $failed = [];
     $skipped = [];
@@ -37,10 +45,16 @@ final class Phase25BackfillSeedFiles {
       }
       $uri = (string) $file->getFileUri();
       $realpath = \Drupal::service('file_system')->realpath($uri);
-      if (is_string($realpath) && is_file($realpath)) {
+      $exists = is_string($realpath) && is_file($realpath);
+      if ($exists && !$this->forceRefresh) {
         continue;
       }
-      $missing++;
+      if ($exists) {
+        $refreshed++;
+      }
+      else {
+        $missing++;
+      }
 
       $sourceUrl = $this->resolveSourceUrl($uri);
       if ($sourceUrl === '') {
@@ -57,8 +71,9 @@ final class Phase25BackfillSeedFiles {
     }
 
     print sprintf(
-      "Backfill done: missing=%d, downloaded=%d, failed=%d, unresolved=%d\n",
+      "Backfill done: missing=%d, refreshed=%d, downloaded=%d, failed=%d, unresolved=%d\n",
       $missing,
+      $refreshed,
       $downloaded,
       count($failed),
       count($skipped)
@@ -109,6 +124,13 @@ final class Phase25BackfillSeedFiles {
   private function resolveSourceUrl(string $seedUri): string {
     $basename = basename($seedUri);
 
+    if (preg_match('/^([a-f0-9]{40})\.(jpg|jpeg|png|webp|avif)$/i', $basename, $hashMatch) === 1) {
+      $hash = strtolower((string) ($hashMatch[1] ?? ""));
+      if ($hash !== "" && isset($this->hashUrlBySha1[$hash])) {
+        return $this->hashUrlBySha1[$hash];
+      }
+    }
+
     $heroVideoMap = [
       'hero-video-desktop-1920.mp4' => 'https://video.wixstatic.com/video/362318_6a134b820f214fe4a0a5958e3c33bceb/1080p/mp4/file.mp4',
       'hero-video-desktop-1280.mp4' => 'https://video.wixstatic.com/video/362318_6a134b820f214fe4a0a5958e3c33bceb/720p/mp4/file.mp4',
@@ -131,6 +153,33 @@ final class Phase25BackfillSeedFiles {
     }
 
     return '';
+  }
+
+  private function loadCustomFurnitureHashIndex(): void {
+    $path = DRUPAL_ROOT . '/../docs/reference/indart-custom-furniture-reference.html';
+    if (!is_file($path)) {
+      return;
+    }
+
+    $contents = (string) file_get_contents($path);
+    if ($contents === '') {
+      return;
+    }
+
+    if (preg_match_all('#https://static\.wixstatic\.com/media/[^"\'\s<>()]+#i', $contents, $matches) < 1) {
+      return;
+    }
+
+    foreach (($matches[0] ?? []) as $url) {
+      $url = trim((string) $url);
+      if ($url === '') {
+        continue;
+      }
+      $hash = sha1($url);
+      if (!isset($this->hashUrlBySha1[$hash])) {
+        $this->hashUrlBySha1[$hash] = $url;
+      }
+    }
   }
 
   /**

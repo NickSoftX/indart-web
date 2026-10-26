@@ -159,6 +159,50 @@
   color: #131313;
 }
 
+.lf .webform-confirmation__back {
+  display: none !important;
+}
+
+.lf .lf__err {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #c0392b;
+}
+
+.lf.lf__done {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--lf-submit-height, 320px);
+}
+
+.lf.lf__done .webform-confirmation__message,
+.lf.lf__done .messages--status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.lf.lf__done .webform-confirmation__message::before,
+.lf.lf__done .messages--status::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #b0cb1f;
+  color: #131313;
+  font-size: 24px;
+  line-height: 1;
+}
+
 .lf .form-item--error-message {
   margin-top: 6px;
   font-size: 13px;
@@ -172,9 +216,10 @@
 }
 
 .lf .form-item-consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 10px;
   margin-top: 22px;
   text-align: left;
 }
@@ -190,6 +235,12 @@
   border-radius: 4px;
   background: #fff center / 12px no-repeat;
   cursor: pointer;
+}
+
+.lf .form-item-consent .form-item--error-message,
+.lf .form-item-consent .lf__err {
+  grid-column: 1 / -1;
+  padding-left: 28px;
 }
 
 .lf .form-item-consent input[type="checkbox"]:checked {

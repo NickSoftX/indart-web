@@ -117,7 +117,7 @@
 
 .store--2 .wrap {
   padding-top: calc(3.13 * var(--vw));
-  padding-bottom: calc(3.2 * var(--vw));
+  padding-bottom: calc(4.8 * var(--vw));
 }
 
 .store__title {

@@ -42,11 +42,24 @@ test.describe("Webform AJAX UX regressions", () => {
     await expect(form).toHaveClass(/lf/);
     await expect(form.locator(".lf__err")).toHaveCount(4);
     await expect(form.locator(".messages--error:visible")).toHaveCount(0);
+    const consentRow = form.locator(".form-item-consent").first();
+    const consentError = consentRow.locator(".lf__err, .form-item--error-message").first();
+    await expect(consentError).toBeVisible();
+    const consentErrorPosition = await consentRow.evaluate((row) => {
+      const checkbox = row.querySelector<HTMLInputElement>('input[type="checkbox"]');
+      const error = row.querySelector<HTMLElement>(".lf__err, .form-item--error-message");
+      if (!checkbox || !error) {
+        return Number.NEGATIVE_INFINITY;
+      }
+      return error.getBoundingClientRect().top - checkbox.getBoundingClientRect().bottom;
+    });
+    expect(consentErrorPosition).toBeGreaterThanOrEqual(-1);
   });
 
   test("Calculator form success uses styled confirmation and no English strings", async ({ page }) => {
     await openPage(page, "/mobila-la-comanda");
     const form = page.locator("form.webform-submission-calcul-pret-form");
+    const widthBeforeSubmit = await form.evaluate((node) => Math.round(node.getBoundingClientRect().width));
 
     await fillLeadForm(form);
     await form.locator(".webform-button--submit").click();
@@ -55,6 +68,9 @@ test.describe("Webform AJAX UX regressions", () => {
     await expect(form.locator(".webform-confirmation__message, .messages--status")).toContainText(SUCCESS_RO);
     await expect(form.locator(".webform-confirmation__back")).toHaveCount(0);
     await expect(form).not.toContainText(/There was a problem|Back to form/i);
+    await expect(form.locator(".webform-confirmation__message, .messages--status").first()).toBeFocused();
+    const widthAfterSubmit = await form.evaluate((node) => Math.round(node.getBoundingClientRect().width));
+    expect(Math.abs(widthBeforeSubmit - widthAfterSubmit)).toBeLessThanOrEqual(2);
   });
 
   test("Dialog forms close on success and show toast", async ({ page }) => {
@@ -79,5 +95,29 @@ test.describe("Webform AJAX UX regressions", () => {
     await expect(orderDialog).not.toBeVisible();
     await expect(page.locator(".indart-toast")).toContainText(SUCCESS_RO);
     await expect(page.locator("body")).not.toContainText(/There was a problem|Back to form/i);
+  });
+
+  test("RU mobile dialog keeps consent inline error under checkbox", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openPage(page, "/ru/mebel-na-zakaz");
+    await page.locator("[data-cf-consult-trigger]").first().click();
+
+    const consultDialog = page.locator("#cfConsultDialog");
+    await expect(consultDialog).toBeVisible();
+    const consultForm = consultDialog.locator("form.webform-submission-comanda-form");
+    await consultForm.locator(".webform-button--submit").click();
+    await expect(consultForm.locator(".lf__err")).toHaveCount(3);
+    const consentRow = consultForm.locator(".form-item-consent").first();
+    const consentError = consentRow.locator(".lf__err, .form-item--error-message").first();
+    await expect(consentError).toBeVisible();
+    const consentErrorPosition = await consentRow.evaluate((row) => {
+      const checkbox = row.querySelector<HTMLInputElement>('input[type="checkbox"]');
+      const error = row.querySelector<HTMLElement>(".lf__err, .form-item--error-message");
+      if (!checkbox || !error) {
+        return Number.NEGATIVE_INFINITY;
+      }
+      return error.getBoundingClientRect().top - checkbox.getBoundingClientRect().bottom;
+    });
+    expect(consentErrorPosition).toBeGreaterThanOrEqual(-1);
   });
 });

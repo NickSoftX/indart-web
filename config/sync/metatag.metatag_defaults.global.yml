@@ -17,7 +17,6 @@ tags:
   schema_organization_id: '[site:url]#organization'
   schema_organization_name: '[indart_seo:organization_name]'
   schema_organization_legal_name: '[indart_seo:organization_legal_name]'
-  schema_organization_address: '[indart_seo:organization_address]'
   schema_organization_url: '[site:url]'
   schema_organization_logo: '[site:url]themes/custom/indart/images/logo-indart.svg'
   schema_organization_telephone: '[indart_seo:organization_telephone]'

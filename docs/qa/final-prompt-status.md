@@ -783,3 +783,41 @@ Branch: `feature/pr-b-webform-images`
 - `npm run test:forms-ajax` ✅ (4/4)
 - `npm run test:product` ✅ (5/5)
 - `npm run check:images-dpr` ✅ (`samples=189`, `failures=0`, `formatFailures=0`)
+
+## Live follow-up - 2026-10-26 (visible blockers + hygiene)
+
+### Implemented
+- Seed backfill pipeline hardened (`scripts/phase25_backfill_seed_files.php`):
+  - added SHA1->Wix URL map from `docs/reference/indart-custom-furniture-reference.html` for hashed `public://seed/custom-furniture/images/*` assets;
+  - force refresh now restores canonical Wix source files (no `/v1/fill/`), with deterministic recovery for the CF hash naming pattern.
+- Contact stores parity:
+  - Office Hours now grouped by day ranges in view-model output (`Luni – Vineri / Sâmbătă / Duminică`, RU equivalent);
+  - store section heights restored at 1440 (`602px / 618px`);
+  - phone separators normalized to `(...); (...)` (no space before `;`).
+- Form UX polish:
+  - consent checkbox error placement forced under checkbox in both page forms and dialogs;
+  - success state focus handling hardened (`.lf__done` status focus retries);
+  - calculator success layout regression covered by width-stability assertion in tests.
+- SEO corrections:
+  - front-page meta descriptions (RO+RU, plus OG/Twitter descriptions) updated to real descriptions and imported to active config;
+  - contact JSON-LD now includes `Organization` object in graph;
+  - `Organization.address` emitted as `PostalAddress`, with `sameAs` omitted until confirmed.
+- Cleanup requested in queue/submissions:
+  - removed marked test leads (`TEST Claude`, `test vizual – de șters`) from `webform_submission*` and ERP queue payloads.
+- Theme/module cleanup increment:
+  - removed no-op hooks from `indart_site.module`:
+    - `indart_site_page_attachments_alter()`
+    - `indart_site_html_head_alter()`
+    - `indart_site_metatags_alter()`
+  - removed now-unused `indart_site_module_implements_alter()` shim.
+
+### Validation (latest reruns)
+- `npm run test:forms-ajax` ✅ (5/5)
+- `npm run test:home-footer` ✅ (4/4)
+- `npm run test:product` ✅ (5/5)
+- `npm run check:images-dpr` ✅ (`samples=189`, `failures=0`, `formatFailures=0`)
+- `ddev drush cex -y` ✅ (clean sync: active config identical to `config/sync`)
+
+### Live tunnel
+- ngrok tunnel refreshed to current DDEV web port.
+- Active public URL: `https://coastland-kitty-reuse.ngrok-free.dev`

@@ -45,6 +45,13 @@
     window.setTimeout(close, 5000);
   };
 
+  const focusStatusMessage = (message) => {
+    const runFocus = () => message.focus({ preventScroll: true });
+    runFocus();
+    window.requestAnimationFrame(runFocus);
+    window.setTimeout(runFocus, 60);
+  };
+
   const formLanguage = (form) => {
     const htmlLang = (document.documentElement.getAttribute("lang") || "").toLowerCase();
     if (htmlLang.startsWith("ru")) {
@@ -140,6 +147,8 @@
     return true;
   };
 
+  const resolveErrorInput = (item) => item.querySelector("input:not([type='hidden']):not([disabled]), textarea:not([disabled]), select:not([disabled])");
+
   const wireInlineErrors = (form) => {
     const hasInlineErrors = form.querySelector(".form-item--error-message") !== null;
     form.querySelectorAll(".messages.messages--error").forEach((message) => {
@@ -158,7 +167,7 @@
     });
     form.querySelectorAll(".form-item").forEach((item, index) => {
       const error = item.querySelector(".form-item--error-message");
-      const input = item.querySelector("input, textarea, select");
+      const input = resolveErrorInput(item);
       if (!(error instanceof HTMLElement) || !(input instanceof HTMLElement)) {
         return;
       }
@@ -642,7 +651,7 @@
         const text = message.textContent || "";
         message.setAttribute("role", "status");
         message.setAttribute("tabindex", "-1");
-        message.focus();
+        focusStatusMessage(message);
         if (dialog instanceof HTMLDialogElement && dialog.open) {
           window.setTimeout(() => {
             dialog.close();

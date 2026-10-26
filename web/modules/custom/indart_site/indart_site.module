@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\ContentEntityInterface;
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Url;
 use Drupal\image\Entity\ImageStyle;
@@ -84,21 +85,6 @@ function indart_site_collect_entity_todos(Connection $database, ContentEntityInt
 }
 
 /**
- * Implements hook_module_implements_alter().
- */
-function indart_site_module_implements_alter(array &$implementations, $hook): void {
-  if (!in_array($hook, ['page_attachments_alter', 'html_head_alter'], TRUE)) {
-    return;
-  }
-  if (!isset($implementations['indart_site'])) {
-    return;
-  }
-  $weight = $implementations['indart_site'];
-  unset($implementations['indart_site']);
-  $implementations['indart_site'] = $weight;
-}
-
-/**
  * Implements hook_page_attachments().
  */
 function indart_site_page_attachments(array &$attachments): void {
@@ -109,24 +95,254 @@ function indart_site_page_attachments(array &$attachments): void {
 }
 
 /**
- * Implements hook_page_attachments_alter().
+ * Implements hook_form_alter().
  */
-function indart_site_page_attachments_alter(array &$attachments): void {
-  // No-op: hreflang/JSON-LD is managed via Metatag + schema config.
+function indart_site_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  indart_site_apply_lead_form_normalization($form, $form_state, $form_id);
 }
 
 /**
- * Implements hook_html_head_alter().
+ * Implements hook_form_FORM_ID_alter() for Webform submission forms.
  */
-function indart_site_html_head_alter(array &$head_elements): void {
-  // No-op: hreflang/JSON-LD is managed via Metatag + schema config.
+function indart_site_form_webform_submission_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  indart_site_apply_lead_form_normalization($form, $form_state, $form_id);
 }
 
 /**
- * Implements hook_metatags_alter().
+ * Apply shared form normalization to lead webforms (initial + AJAX rebuilds).
  */
-function indart_site_metatags_alter(array &$metatags, array $context = []): void {
-  // No-op: overrides are config-driven via Metatag defaults.
+function indart_site_apply_lead_form_normalization(array &$form, FormStateInterface $form_state, string $form_id): void {
+  $webformId = indart_site_resolve_webform_id($form, $form_state, $form_id);
+  if (!in_array($webformId, ["contact", "calcul_pret", "comanda"], TRUE)) {
+    return;
+  }
+
+  $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+  $source = "";
+  if (isset($form["elements"]["source"]["#value"])) {
+    $source = (string) $form["elements"]["source"]["#value"];
+  }
+  elseif (isset($form["elements"]["source"]["#default_value"])) {
+    $source = (string) $form["elements"]["source"]["#default_value"];
+  }
+
+  indart_site_normalize_lead_webform_form($form, $webformId, $langcode, $source);
+  indart_site_strip_nameless_hidden_inputs($form);
+}
+
+/**
+ * Resolve current Webform ID in initial build and AJAX rebuild flows.
+ */
+function indart_site_resolve_webform_id(array $form, FormStateInterface $form_state, string $form_id): string {
+  $webformId = trim((string) ($form["#webform_id"] ?? ""));
+  if ($webformId !== "") {
+    return $webformId;
+  }
+
+  $formObject = $form_state->getFormObject();
+  if ($formObject && method_exists($formObject, "getEntity")) {
+    $entity = $formObject->getEntity();
+    if ($entity && method_exists($entity, "getWebform")) {
+      $webform = $entity->getWebform();
+      if ($webform && method_exists($webform, "id")) {
+        $webformId = trim((string) $webform->id());
+      }
+    }
+  }
+
+  if ($webformId === "" && str_starts_with($form_id, "webform_submission_")) {
+    $normalizedFormId = preg_replace('/--[A-Za-z0-9_-]+$/', '', $form_id) ?? $form_id;
+    if (preg_match('/^webform_submission_([a-z0-9_]+)_(?:node|add|edit)/i', $normalizedFormId, $matches)) {
+      $webformId = strtolower(trim((string) ($matches[1] ?? "")));
+    }
+  }
+
+  return $webformId;
+}
+
+/**
+ * Normalize lead webforms to the shared LF component contract.
+ */
+function indart_site_normalize_lead_webform_form(array &$form, string $webformId, string $langcode, string $source = ""): void {
+  $form["#attributes"] = is_array($form["#attributes"] ?? NULL) ? $form["#attributes"] : [];
+  indart_site_append_classes($form["#attributes"], ["lf", "calc-form"]);
+  $form["#attributes"]["data-lead-form"] = $webformId;
+  $form["#attributes"]["novalidate"] = "novalidate";
+
+  $elements =& $form;
+  if (isset($form["elements"]) && is_array($form["elements"])) {
+    $elements =& $form["elements"];
+  }
+
+  if (isset($elements["name"]) && is_array($elements["name"])) {
+    $elements["name"]["#wrapper_attributes"] = is_array($elements["name"]["#wrapper_attributes"] ?? NULL) ? $elements["name"]["#wrapper_attributes"] : [];
+    $elements["name"]["#attributes"] = is_array($elements["name"]["#attributes"] ?? NULL) ? $elements["name"]["#attributes"] : [];
+    indart_site_append_classes($elements["name"]["#wrapper_attributes"], ["lf__row"]);
+    indart_site_append_classes($elements["name"]["#attributes"], ["lf__input"]);
+  }
+  if (isset($elements["phone"]) && is_array($elements["phone"])) {
+    $elements["phone"]["#wrapper_attributes"] = is_array($elements["phone"]["#wrapper_attributes"] ?? NULL) ? $elements["phone"]["#wrapper_attributes"] : [];
+    $elements["phone"]["#attributes"] = is_array($elements["phone"]["#attributes"] ?? NULL) ? $elements["phone"]["#attributes"] : [];
+    indart_site_append_classes($elements["phone"]["#wrapper_attributes"], ["lf__row"]);
+    indart_site_append_classes($elements["phone"]["#attributes"], ["lf__input"]);
+    if ($webformId === "contact" && empty($elements["phone"]["#attributes"]["placeholder"])) {
+      $elements["phone"]["#attributes"]["placeholder"] = "+373 ___ __ ___";
+    }
+  }
+
+  if ($webformId === "contact" && isset($elements["name"], $elements["phone"]) && is_array($elements["name"]) && is_array($elements["phone"])) {
+    $namePrefix = (string) ($elements["name"]["#prefix"] ?? "");
+    if (!str_contains($namePrefix, "lf__grid2")) {
+      $elements["name"]["#prefix"] = $namePrefix . '<div class="lf__grid2">';
+    }
+    $phoneSuffix = (string) ($elements["phone"]["#suffix"] ?? "");
+    if (!str_contains($phoneSuffix, "</div>")) {
+      $elements["phone"]["#suffix"] = $phoneSuffix . "</div>";
+    }
+  }
+
+  if (isset($elements["message"]) && is_array($elements["message"])) {
+    $elements["message"]["#wrapper_attributes"] = is_array($elements["message"]["#wrapper_attributes"] ?? NULL) ? $elements["message"]["#wrapper_attributes"] : [];
+    $elements["message"]["#attributes"] = is_array($elements["message"]["#attributes"] ?? NULL) ? $elements["message"]["#attributes"] : [];
+    indart_site_append_classes($elements["message"]["#wrapper_attributes"], ["lf__row"]);
+    indart_site_append_classes($elements["message"]["#attributes"], ["lf__input"]);
+  }
+
+  if (isset($elements["category"]) && is_array($elements["category"])) {
+    $elements["category"]["#wrapper_attributes"] = is_array($elements["category"]["#wrapper_attributes"] ?? NULL) ? $elements["category"]["#wrapper_attributes"] : [];
+    $elements["category"]["#attributes"] = is_array($elements["category"]["#attributes"] ?? NULL) ? $elements["category"]["#attributes"] : [];
+    indart_site_append_classes($elements["category"]["#wrapper_attributes"], ["lf__row", "lf__row--chips"]);
+    indart_site_append_classes($elements["category"]["#attributes"], ["lf__chips"]);
+    $elements["category"]["#title_display"] = "before";
+  }
+
+  if (isset($elements["company_website"]) && is_array($elements["company_website"])) {
+    $elements["company_website"]["#title"] = "";
+    $elements["company_website"]["#title_display"] = "invisible";
+    $elements["company_website"]["#wrapper_attributes"] = is_array($elements["company_website"]["#wrapper_attributes"] ?? NULL) ? $elements["company_website"]["#wrapper_attributes"] : [];
+    indart_site_append_classes($elements["company_website"]["#wrapper_attributes"], ["visually-hidden", "indart-hp"]);
+    $elements["company_website"]["#wrapper_attributes"]["aria-hidden"] = "true";
+    $elements["company_website"]["#wrapper_attributes"]["hidden"] = "hidden";
+    $elements["company_website"]["#attributes"] = is_array($elements["company_website"]["#attributes"] ?? NULL) ? $elements["company_website"]["#attributes"] : [];
+    $elements["company_website"]["#attributes"]["autocomplete"] = "off";
+    $elements["company_website"]["#attributes"]["tabindex"] = "-1";
+    $elements["company_website"]["#attributes"]["aria-hidden"] = "true";
+    $elements["company_website"]["#weight"] = 999;
+  }
+
+  if (isset($elements["attachment"]) && is_array($elements["attachment"])) {
+    $attachmentPrefix = (string) ($elements["attachment"]["#prefix"] ?? "");
+    if (!str_contains($attachmentPrefix, "lf__row--upload")) {
+      $dropLabel = trim((string) ($elements["attachment"]["#upload_button_label"] ?? ($langcode === "ru" ? "Загрузите файл" : "Încarcă fișierul")));
+      $fieldLabel = trim((string) ($elements["attachment"]["#title"] ?? ($langcode === "ru" ? "эскиз или фото" : "Schiță sau fotografie")));
+      $dropHint = $langcode === "ru" ? "JPG, PNG, PDF, DWG · макс. 20 MB" : "JPG, PNG, PDF, DWG · max. 20 MB";
+      $closeLabel = $langcode === "ru" ? "Удалить файл" : "Elimină fișierul";
+      $elements["attachment"]["#title_display"] = "invisible";
+      $elements["attachment"]["#description"] = "";
+      $elements["attachment"]["#prefix"] = '<div class="lf__row lf__row--upload"><span class="lf__label lf__label--upload">' . Html::escape($fieldLabel) . '</span><div class="lf__drop"><span><b>' . Html::escape($dropLabel) . '</b><small>' . Html::escape($dropHint) . '</small></span>';
+      $elements["attachment"]["#suffix"] = '</div><div class="lf__file" aria-live="polite"><span class="upload__name"></span><span class="lf__file-clear" role="button" tabindex="0" aria-label="' . Html::escape($closeLabel) . '">×</span></div></div>';
+    }
+  }
+
+  if ($source !== "" && isset($elements["source"]) && is_array($elements["source"])) {
+    $elements["source"]["#default_value"] = $source;
+    $elements["source"]["#value"] = $source;
+  }
+  if (isset($elements["page_url"]) && is_array($elements["page_url"])) {
+    $pageUrl = \Drupal::requestStack()->getCurrentRequest()?->getUri() ?? "";
+    if ($pageUrl !== "") {
+      $elements["page_url"]["#default_value"] = $pageUrl;
+      $elements["page_url"]["#value"] = $pageUrl;
+    }
+  }
+
+  if (isset($elements["consent"]) && is_array($elements["consent"])) {
+    $elements["consent"]["#wrapper_attributes"] = is_array($elements["consent"]["#wrapper_attributes"] ?? NULL) ? $elements["consent"]["#wrapper_attributes"] : [];
+    indart_site_append_classes($elements["consent"]["#wrapper_attributes"], ["lf__row", "lf__consent-wrap"]);
+  }
+
+  if (isset($elements["actions"]["submit"]) && is_array($elements["actions"]["submit"])) {
+    $elements["actions"]["submit"]["#attributes"] = is_array($elements["actions"]["submit"]["#attributes"] ?? NULL) ? $elements["actions"]["submit"]["#attributes"] : [];
+    indart_site_append_classes($elements["actions"]["submit"]["#attributes"], ["lf__submit"]);
+  }
+  if (isset($form["actions"]["submit"]) && is_array($form["actions"]["submit"])) {
+    $form["actions"]["submit"]["#attributes"] = is_array($form["actions"]["submit"]["#attributes"] ?? NULL) ? $form["actions"]["submit"]["#attributes"] : [];
+    indart_site_append_classes($form["actions"]["submit"]["#attributes"], ["lf__submit"]);
+  }
+
+  if ($webformId === "contact") {
+    indart_site_append_classes($form["#attributes"], ["lf--contact"]);
+    if (isset($elements["name"]) && is_array($elements["name"])) {
+      $elements["name"]["#wrapper_attributes"] = is_array($elements["name"]["#wrapper_attributes"] ?? NULL) ? $elements["name"]["#wrapper_attributes"] : [];
+      indart_site_append_classes($elements["name"]["#wrapper_attributes"], ["js-form-item-name"]);
+    }
+    if (isset($elements["phone"]) && is_array($elements["phone"])) {
+      $elements["phone"]["#wrapper_attributes"] = is_array($elements["phone"]["#wrapper_attributes"] ?? NULL) ? $elements["phone"]["#wrapper_attributes"] : [];
+      indart_site_append_classes($elements["phone"]["#wrapper_attributes"], ["js-form-item-phone"]);
+    }
+  }
+}
+
+/**
+ * Append CSS classes to an attributes array without duplicating values.
+ */
+function indart_site_append_classes(array &$attributes, array $classes): void {
+  $attributes["class"] = is_array($attributes["class"] ?? NULL) ? $attributes["class"] : [];
+  foreach ($classes as $class) {
+    $class = trim((string) $class);
+    if ($class !== "" && !in_array($class, $attributes["class"], TRUE)) {
+      $attributes["class"][] = $class;
+    }
+  }
+}
+
+/**
+ * Remove hidden render elements that do not carry a name/parents payload.
+ */
+function indart_site_strip_nameless_hidden_inputs(array &$element, string $elementKey = ''): void {
+  if (($element["#type"] ?? NULL) === "hidden") {
+    $name = trim((string) ($element["#name"] ?? ""));
+    $parents = $element["#parents"] ?? [];
+    $allowedUnnamedKeys = [
+      "variant_id",
+      "variant_name",
+      "erp_item_code",
+      "price",
+      "product",
+      "language",
+      "page_url",
+      "source",
+    ];
+    if ($name === "" && empty($parents)) {
+      if (in_array($elementKey, $allowedUnnamedKeys, TRUE)) {
+        return;
+      }
+      $element["#access"] = FALSE;
+      return;
+    }
+  }
+
+  foreach ($element as $key => &$child) {
+    if (str_starts_with((string) $key, "#") || !is_array($child)) {
+      continue;
+    }
+    indart_site_strip_nameless_hidden_inputs($child, (string) $key);
+  }
+  unset($child);
+}
+
+/**
+ * Implements hook_honeypot_form_protections_alter().
+ */
+function indart_site_honeypot_form_protections_alter(array &$options, array $form): void {
+  $formId = trim((string) ($form['#form_id'] ?? ''));
+  if ($formId === '') {
+    return;
+  }
+
+  if (str_starts_with($formId, 'webform_submission_')) {
+    $options = array_values(array_filter($options, static fn(string $option): bool => $option !== 'time_restriction'));
+  }
 }
 
 /**

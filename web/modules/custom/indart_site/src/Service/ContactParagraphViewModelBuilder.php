@@ -141,6 +141,7 @@ final class ContactParagraphViewModelBuilder {
     $title = preg_replace('/\s+\/\s+/', ' / ', trim($title)) ?? trim($title);
 
     $contactLines = [];
+    $phoneLinks = [];
     if (method_exists($paragraph, "hasField") && $paragraph->hasField("field_links")) {
       foreach ($paragraph->get("field_links")->getValue() as $linkItem) {
         $label = trim((string) ($linkItem["title"] ?? ""));
@@ -149,13 +150,27 @@ final class ContactParagraphViewModelBuilder {
           continue;
         }
         $url = $this->linkUriToUrl($uri);
-        $text = $label !== "" ? $label : $url;
+        $text = trim($label !== "" ? $label : $url);
         if ($text === "") {
+          continue;
+        }
+        if (str_starts_with($uri, "tel:")) {
+          $phoneLinks[] = [
+            "text" => $text,
+            "href" => $url,
+          ];
           continue;
         }
         $contactLines[] = [
           "text" => $text,
           "href" => $url,
+        ];
+      }
+    }
+    if ($phoneLinks !== []) {
+      for ($index = 0; $index < count($phoneLinks); $index += 2) {
+        $contactLines[] = [
+          "parts" => array_slice($phoneLinks, $index, 2),
         ];
       }
     }
@@ -197,6 +212,7 @@ final class ContactParagraphViewModelBuilder {
     $isPrimary = (bool) ($this->fieldValue($paragraph, "field_is_primary") ?? FALSE);
     $paragraphId = method_exists($paragraph, "id") ? (string) $paragraph->id() : "entry";
     $mapQuery = trim((string) ($this->fieldValue($paragraph, "field_map_query") ?? ""));
+    $hoursRows = $this->buildOfficeHoursRows($paragraph, $langcode);
 
     return [
       "indart_store_id" => $storeKey !== "" ? $storeKey : ("store-" . $paragraphId),
@@ -207,12 +223,122 @@ final class ContactParagraphViewModelBuilder {
       "indart_store_extra_lines" => $extraLines,
       "indart_store_hours_title" => (string) $this->stringTranslation->translate("Program de lucru", [], ["langcode" => $langcode]),
       "indart_store_hours_render" => (method_exists($paragraph, "hasField") && $paragraph->hasField("field_hours")) ? $paragraph->get("field_hours")->view(["label" => "hidden"]) : [],
-      "indart_store_hours_rows" => [],
+      "indart_store_hours_rows" => $hoursRows,
       "indart_store_map_embed" => $mapQuery !== "" ? $this->googleMapEmbedUrl($mapQuery) : "",
       "indart_store_map_open" => $mapOpen,
       "indart_store_map_title" => $mapTitle,
       "indart_store_map_open_label" => (string) $this->stringTranslation->translate("Deschide in Google Maps", [], ["langcode" => $langcode]),
     ];
+  }
+
+  /**
+   * Build display rows for Office Hours field values.
+   *
+   * @return array<int, array{day: string, hours: string}>
+   *   Normalized rows in Monday -> Sunday order.
+   */
+  private function buildOfficeHoursRows(object $paragraph, string $langcode): array {
+    if (!method_exists($paragraph, "hasField") || !$paragraph->hasField("field_hours") || $paragraph->get("field_hours")->isEmpty()) {
+      return [];
+    }
+
+    $values = $paragraph->get("field_hours")->getValue();
+    if (!is_array($values) || $values === []) {
+      return [];
+    }
+
+    $dayLabels = $langcode === "ru"
+      ? [0 => "Воскресенье", 1 => "Понедельник", 2 => "Вторник", 3 => "Среда", 4 => "Четверг", 5 => "Пятница", 6 => "Суббота"]
+      : [0 => "Duminică", 1 => "Luni", 2 => "Marți", 3 => "Miercuri", 4 => "Joi", 5 => "Vineri", 6 => "Sâmbătă"];
+    $closedLabel = $langcode === "ru" ? "Выходной" : "Închis";
+    $slotsByDay = array_fill(0, 7, []);
+    $hasValues = FALSE;
+
+    foreach ($values as $item) {
+      if (!is_array($item)) {
+        continue;
+      }
+      $day = isset($item["day"]) ? (int) $item["day"] : -1;
+      if ($day < 0 || $day > 6) {
+        continue;
+      }
+      $hasValues = TRUE;
+      $start = isset($item["starthours"]) && $item["starthours"] !== "" ? (int) $item["starthours"] : NULL;
+      $end = isset($item["endhours"]) && $item["endhours"] !== "" ? (int) $item["endhours"] : NULL;
+      if ($start === NULL || $end === NULL) {
+        continue;
+      }
+      $slotsByDay[$day][] = $this->formatOfficeHoursTime($start) . "–" . $this->formatOfficeHoursTime($end);
+    }
+
+    if (!$hasValues) {
+      return [];
+    }
+
+    $dailyRows = [];
+    foreach ([1, 2, 3, 4, 5, 6, 0] as $day) {
+      $dailyRows[] = [
+        "day_index" => $day,
+        "day" => $dayLabels[$day],
+        "hours" => $slotsByDay[$day] !== [] ? implode(", ", $slotsByDay[$day]) : $closedLabel,
+      ];
+    }
+
+    return $this->groupOfficeHoursRows($dailyRows);
+  }
+
+  /**
+   * Convert Office Hours integer storage value to HH:MM.
+   */
+  private function formatOfficeHoursTime(int $value): string {
+    $hours = (int) floor($value / 100);
+    $minutes = $value % 100;
+    return sprintf("%02d:%02d", $hours, $minutes);
+  }
+
+  /**
+   * Group consecutive days with the same hours into one display row.
+   *
+   * @param array<int, array{day_index:int, day:string, hours:string}> $rows
+   *   Day-by-day rows in display order.
+   *
+   * @return array<int, array{day:string, hours:string}>
+   *   Grouped day rows.
+   */
+  private function groupOfficeHoursRows(array $rows): array {
+    if ($rows === []) {
+      return [];
+    }
+
+    $grouped = [];
+    $groupStart = $rows[0];
+    $groupEnd = $rows[0];
+    $groupHours = $rows[0]["hours"];
+
+    for ($index = 1; $index < count($rows); $index++) {
+      $current = $rows[$index];
+      $isConsecutive = $current["day_index"] === (($groupEnd["day_index"] + 1) % 7);
+      $isWeekdayMerge = $groupEnd["day_index"] >= 1 && $groupEnd["day_index"] <= 5 && $current["day_index"] >= 1 && $current["day_index"] <= 5;
+      if ($isConsecutive && $isWeekdayMerge && $current["hours"] === $groupHours) {
+        $groupEnd = $current;
+        continue;
+      }
+
+      $grouped[] = [
+        "day" => $groupStart["day"] === $groupEnd["day"] ? $groupStart["day"] : ($groupStart["day"] . " – " . $groupEnd["day"]),
+        "hours" => $groupHours,
+      ];
+      $groupStart = $current;
+      $groupEnd = $current;
+      $groupHours = $current["hours"];
+    }
+
+    $grouped[] = [
+      "day" => $groupStart["day"] === $groupEnd["day"] ? $groupStart["day"] : ($groupStart["day"] . " – " . $groupEnd["day"]),
+      "hours" => $groupHours,
+    ];
+
+    return $grouped;
   }
 
   /**

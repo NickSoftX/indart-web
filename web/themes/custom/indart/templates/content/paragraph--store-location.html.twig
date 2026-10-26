@@ -22,14 +22,14 @@
             {% for line in indart_store_contact_lines %}
               <li>
                 {% if line.parts is defined and line.parts|length %}
-                  {% for part in line.parts %}
-                    {% if part.href %}
+                  {%- for part in line.parts -%}
+                    {%- if part.href -%}
                       <a href="{{ part.href }}">{{ part.text }}</a>
-                    {% else %}
-                      {{ part.text }}
-                    {% endif %}
-                    {% if not loop.last %}; {% endif %}
-                  {% endfor %}
+                    {%- else -%}
+                      {{- part.text -}}
+                    {%- endif -%}
+                    {%- if not loop.last -%}; {% endif -%}
+                  {%- endfor -%}
                 {% elseif line.href %}
                   <a href="{{ line.href }}">{{ line.text }}</a>
                 {% else %}
