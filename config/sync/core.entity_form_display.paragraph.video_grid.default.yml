@@ -5,20 +5,19 @@ dependencies:
   config:
     - field.field.paragraph.video_grid.field_videos
     - paragraphs.paragraphs_type.video_grid
+  module:
+    - media_library
 id: paragraph.video_grid.default
 targetEntityType: paragraph
 bundle: video_grid
 mode: default
 content:
   field_videos:
-    type: entity_reference_autocomplete
+    type: media_library_widget
     weight: 0
     region: content
     settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
+      media_types: {  }
     third_party_settings: {  }
 hidden:
   created: true

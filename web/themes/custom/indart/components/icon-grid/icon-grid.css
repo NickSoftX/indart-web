@@ -3,9 +3,9 @@
 .usp__item-title,.usp__item-text{display:block}
 .usp__item-text{text-transform:none}
 .usp__item-text p{margin:0}
-.usp__item-icon{display:block;line-height:0}
-.usp__item-icon .indart-media{display:block}
-.usp__item-icon img,.usp__item-icon .indart-media__img{width:30px;height:30px;object-fit:contain}
+.usp__item-icon{display:flex;align-items:center;justify-content:center;width:30px;height:30px;overflow:hidden;line-height:0}
+.usp__item-icon img,.usp__item-icon .indart-icon{display:block;max-width:30px;max-height:30px;width:auto;height:auto;object-fit:contain}
+.usp:has(.usp__item--icon){height:auto;min-height:calc(6.32 * var(--vw));padding:12px 0}
 .usp__item:first-child{transform:translateX(calc(1.11 * var(--vw)))}
 
 .why{background:var(--c-surface);padding-top:calc(54px + calc(6.25 * var(--vw)));padding-bottom:calc(calc(8.333 * var(--vw)) - 30px)}
@@ -17,9 +17,8 @@
 .why__item-title,.why__item-text{display:block}
 .why__item-text{text-transform:none}
 .why__item-text p{margin:0}
-.why__item-icon{display:block;line-height:0}
-.why__item-icon .indart-media{display:block}
-.why__item-icon img,.why__item-icon .indart-media__img{width:34px;height:34px;object-fit:contain}
+.why__item-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;overflow:hidden;line-height:0}
+.why__item-icon img,.why__item-icon .indart-icon{display:block;max-width:34px;max-height:34px;width:auto;height:auto;object-fit:contain}
 
 @media (min-width:1001px) and (max-width:1040px){
   .usp{height:calc(7.2 * var(--vw))}

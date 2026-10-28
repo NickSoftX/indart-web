@@ -23,14 +23,11 @@
 {% else %}
   <section class="usp" data-component="icon-grid">
     {% for item in items %}
-      <div class="usp__item">
+      <div class="usp__item{{ item.icon ? ' usp__item--icon' : '' }}">
         {% if item.icon %}
           <span class="usp__item-icon">{{ item.icon }}</span>
         {% endif %}
         <span class="usp__item-title">{{ item.title }}</span>
-        {% if item.text %}
-          <div class="usp__item-text">{{ item.text|raw }}</div>
-        {% endif %}
       </div>
     {% endfor %}
   </section>

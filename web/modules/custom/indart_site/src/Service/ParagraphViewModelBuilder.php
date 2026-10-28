@@ -50,11 +50,11 @@ final class ParagraphViewModelBuilder {
 
       foreach ($paragraph->get("field_grid_items")->referencedEntities() as $item) {
         $entity = $this->themeContentBuilder->translateEntity($item, $langcode);
-        $showIcon = !$entity->hasField("field_show_icon") || (bool) $entity->get("field_show_icon")->value;
+        $showIcon = $entity->hasField("field_show_icon") && (bool) $entity->get("field_show_icon")->value;
         $iconRender = [];
         $media = $entity->get("field_icon_media")->entity ?? NULL;
         if ($media && $showIcon) {
-          $iconRender = $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode);
+          $iconRender = $this->mediaRenderBuilder->renderIconMarkup($media, $langcode);
         }
         $textMarkup = '';
         if ($entity->hasField("field_icon_text") && !$entity->get("field_icon_text")->isEmpty()) {

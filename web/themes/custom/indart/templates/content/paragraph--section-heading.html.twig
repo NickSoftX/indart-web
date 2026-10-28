@@ -1,7 +1,6 @@
 {% set wrapper_class = paragraph.field_section_class.value|default('')|trim %}
 {% set heading_title = paragraph.field_section_title.value|default('')|trim %}
-{% set heading_intro = paragraph.field_section_intro.value|default('')|striptags|trim %}
-{% set heading_intro_processed = paragraph.field_section_intro.processed|default('')|trim %}
+{% set heading_intro = paragraph.field_section_intro.processed|default('')|trim %}
 {% set heading_tight = paragraph.field_tight_letter_spacing.value|default(false) %}
 {% set heading_intro_variant = paragraph.field_intro_variant.value|default('default')|trim %}
 {% set root_classes = [] %}
@@ -15,10 +14,10 @@
     <section class="{{ wrapper_class }}">
       <div class="wrap">
         {% if heading_title %}
-          <h2 class="h-sec{{ heading_tight ? ' h-sec--wide' : '' }}">{{ heading_title }}</h2>
+          <h2 class="h-sec{{ heading_tight ? ' h-sec--tight' : '' }}">{{ heading_title }}</h2>
         {% endif %}
         {% if heading_intro %}
-          <p class="t-lead">{{ heading_intro }}</p>
+          <div class="t-lead{{ heading_intro_variant == 'lead_20' ? ' t-lead--20' : '' }}">{{ heading_intro|raw }}</div>
         {% endif %}
       </div>
     </section>
@@ -29,14 +28,13 @@
         <h2 class="h-sec{{ heading_tight ? ' h-sec--tight' : '' }}">{{ heading_title }}</h2>
       {% endif %}
       {% if heading_intro %}
-        {% set intro_has_lead_class = heading_intro_variant != 'lead_20' %}
-        <p{{ intro_has_lead_class ? ' class="t-lead"' : '' }}>{{ heading_intro }}</p>
+        <div class="{{ heading_intro_variant == 'lead_20' ? 't-lead t-lead--20' : 't-lead' }}">{{ heading_intro|raw }}</div>
       {% endif %}
     </section>
   {% else %}
     {{ include('indart:section-heading', {
-      title: paragraph.field_section_title.value|default(''),
-      intro: heading_intro_processed,
+      title: heading_title,
+      intro: heading_intro,
       tight: heading_tight ? true : false,
       intro_variant: heading_intro_variant ?: 'default'
     }) }}

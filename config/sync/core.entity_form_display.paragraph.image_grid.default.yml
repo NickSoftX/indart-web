@@ -8,20 +8,19 @@ dependencies:
     - field.field.paragraph.image_grid.field_mobile_limit
     - field.field.paragraph.image_grid.field_title
     - paragraphs.paragraphs_type.image_grid
+  module:
+    - media_library
 id: paragraph.image_grid.default
 targetEntityType: paragraph
 bundle: image_grid
 mode: default
 content:
   field_images:
-    type: entity_reference_autocomplete
+    type: media_library_widget
     weight: 0
     region: content
     settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
+      media_types: {  }
     third_party_settings: {  }
   field_lightbox_group:
     type: string_textfield

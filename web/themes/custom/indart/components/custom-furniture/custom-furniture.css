@@ -50,6 +50,15 @@
   text-align: center;
 }
 
+.ind-c .t-lead p {
+  margin: 0;
+}
+
+.ind-c .t-lead--20 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
 .ind-c .btn {
   display: inline-flex;
   align-items: center;

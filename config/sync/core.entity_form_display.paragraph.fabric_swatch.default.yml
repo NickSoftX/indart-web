@@ -6,24 +6,23 @@ dependencies:
     - field.field.paragraph.fabric_swatch.field_media
     - field.field.paragraph.fabric_swatch.field_name
     - paragraphs.paragraphs_type.fabric_swatch
+  module:
+    - media_library
 id: paragraph.fabric_swatch.default
 targetEntityType: paragraph
 bundle: fabric_swatch
 mode: default
 content:
   field_media:
-    type: entity_reference_autocomplete
-    weight: 0
+    type: media_library_widget
+    weight: 1
     region: content
     settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
+      media_types: {  }
     third_party_settings: {  }
   field_name:
     type: string_textfield
-    weight: 1
+    weight: 0
     region: content
     settings:
       size: 60

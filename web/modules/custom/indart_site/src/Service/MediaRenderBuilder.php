@@ -84,6 +84,45 @@ final class MediaRenderBuilder {
   }
 
   /**
+   * Render a compact icon image from media, without responsive-image wrappers.
+   *
+   * @return array<string, mixed>
+   *   Render array for a small inline img, or empty array.
+   */
+  public function renderIconMarkup(object $media, string $langcode): array {
+    $media = $this->entityRepository->getTranslationFromContext($media, $langcode);
+    if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
+      return [];
+    }
+    $item = $media->get("field_media_image")->first();
+    $file = $item?->entity;
+    if (!$file || !method_exists($file, "getFileUri")) {
+      return [];
+    }
+    $uri = (string) $file->getFileUri();
+    if ($uri === "") {
+      return [];
+    }
+
+    $alt = trim((string) ($item->alt ?? ""));
+    if ($alt === "") {
+      $alt = trim((string) $media->label());
+    }
+
+    return [
+      "#type" => "html_tag",
+      "#tag" => "img",
+      "#attributes" => [
+        "src" => $this->fileUrlGenerator->generateString($uri),
+        "alt" => $alt,
+        "class" => ["indart-icon"],
+        "loading" => "lazy",
+        "decoding" => "async",
+      ],
+    ];
+  }
+
+  /**
    * Render hero poster art-direction image.
    */
   public function renderHeroPosterMarkup(object $media, string $langcode): mixed {

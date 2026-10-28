@@ -7,12 +7,40 @@ dependencies:
     - field.field.paragraph.cta_banner.field_link
     - field.field.paragraph.cta_banner.field_title
     - paragraphs.paragraphs_type.cta_banner
+  module:
+    - link
+    - options
 id: paragraph.cta_banner.default
 targetEntityType: paragraph
 bundle: cta_banner
 mode: default
-content: {  }
-hidden:
-  field_action: true
-  field_link: true
-  field_title: true
+content:
+  field_action:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_link:
+    type: link
+    label: above
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_title:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

@@ -319,16 +319,24 @@ final class CustomFurnitureViewModelBuilder {
       $categories = $this->entityTypeManager->getStorage("taxonomy_term")->loadMultiple($ids);
     }
 
+    $limit = 0;
+    if (method_exists($paragraph, "hasField") && $paragraph->hasField("field_limit") && !$paragraph->get("field_limit")->isEmpty()) {
+      $limit = max(0, (int) $paragraph->get("field_limit")->value);
+    }
+
     foreach ($categories as $index => $term) {
       $category = $this->entityRepository->getTranslationFromContext($term, $langcode);
-      $ids = $this->entityTypeManager->getStorage("node")->getQuery()
+      $query = $this->entityTypeManager->getStorage("node")->getQuery()
         ->condition("type", "faq")
         ->condition("status", 1)
         ->condition("field_faq_category.target_id", (int) $term->id())
         ->sort("field_weight.value", "ASC")
         ->sort("nid", "ASC")
-        ->accessCheck(TRUE)
-        ->execute();
+        ->accessCheck(TRUE);
+      if ($limit > 0) {
+        $query->range(0, $limit);
+      }
+      $ids = $query->execute();
       $items = [];
       foreach ($this->entityTypeManager->getStorage("node")->loadMultiple($ids) as $node) {
         $entity = $this->entityRepository->getTranslationFromContext($node, $langcode);

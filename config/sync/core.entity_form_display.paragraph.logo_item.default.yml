@@ -6,20 +6,19 @@ dependencies:
     - field.field.paragraph.logo_item.field_media
     - field.field.paragraph.logo_item.field_name
     - paragraphs.paragraphs_type.logo_item
+  module:
+    - media_library
 id: paragraph.logo_item.default
 targetEntityType: paragraph
 bundle: logo_item
 mode: default
 content:
   field_media:
-    type: entity_reference_autocomplete
+    type: media_library_widget
     weight: 0
     region: content
     settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
+      media_types: {  }
     third_party_settings: {  }
   field_name:
     type: string_textfield
