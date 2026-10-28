@@ -2,7 +2,7 @@
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-acc" data-cf-accordion>
     <div class="acc" data-acc>
-      {% for item in indart_cf_accordion_gallery_items|default([]) %}
+      {% for item in indart_accordion_gallery(paragraph) %}
         <div class="acc__item">
           <h3>
             <button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-{{ item.id }}" id="acc-{{ item.id }}-btn">

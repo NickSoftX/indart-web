@@ -1,8 +1,9 @@
 {{ attach_library('indart/custom-furniture') }}
+{% set faq_tabs = indart_faq_tabs(paragraph) %}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-faq" data-faq-tabs>
     <div class="faq-tabs" role="tablist" aria-label="{{ 'Categorii de întrebări'|t({}, {'context': 'indart'}) }}">
-      {% for tab in indart_cf_faq_tabs|default([]) %}
+      {% for tab in faq_tabs %}
         <button
           class="faq-tab"
           role="tab"
@@ -14,7 +15,7 @@
       {% endfor %}
     </div>
 
-    {% for tab in indart_cf_faq_tabs|default([]) %}
+    {% for tab in faq_tabs %}
       <div class="faq-panel" role="tabpanel" id="fp-{{ tab.id }}" aria-labelledby="ft-{{ tab.id }}"{{ not loop.first ? ' hidden' : '' }}>
         {% for item in tab.items %}
           <div class="faq-item{{ loop.first ? ' is-open' : '' }}">

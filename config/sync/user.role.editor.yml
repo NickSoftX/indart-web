@@ -53,6 +53,7 @@ permissions:
   - 'edit any product content'
   - 'edit any project content'
   - 'edit any showroom content'
+  - 'edit behavior plugin settings'
   - 'revert faq revisions'
   - 'revert page revisions'
   - 'revert product revisions'

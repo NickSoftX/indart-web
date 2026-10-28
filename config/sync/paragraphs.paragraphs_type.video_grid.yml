@@ -1,10 +1,14 @@
 uuid: 9962ba5b-9480-4d72-b8e5-861ef938876a
 langcode: ro
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - style_options
 id: video_grid
 label: 'Video grid'
 icon_uuid: null
 icon_default: null
 description: null
-behavior_plugins: {  }
+behavior_plugins:
+  style_options:
+    enabled: true

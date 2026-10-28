@@ -1,12 +1,13 @@
 {{ attach_library('indart/custom-furniture') }}
 {% set intro_text = paragraph.field_lead.processed|default('') %}
 {% set intro_heading = paragraph.field_title.value|default('')|trim %}
+{% set breadcrumb = indart_cf_breadcrumb(paragraph) %}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-intro" data-cf-intro>
-    {% if indart_cf_breadcrumb is not empty %}
+    {% if breadcrumb is not empty %}
       <nav aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
         <ol class="breadcrumb">
-          {% for crumb in indart_cf_breadcrumb %}
+          {% for crumb in breadcrumb %}
             <li>
               {% if crumb.current %}
                 <span aria-current="page">{{ crumb.label }}</span>

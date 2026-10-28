@@ -1,11 +1,24 @@
 {% set grid_variant = paragraph.field_grid_variant.value|default('usp_row')|trim %}
 {% set grid_heading = paragraph.field_grid_heading.value|default('')|trim %}
 {% set grid_intro = paragraph.field_grid_intro.processed|default('') %}
+{% set items = [] %}
+{% for item in paragraph.field_grid_items %}
+  {% set entity = item.entity %}
+  {% if entity %}
+    {% set show_icon = entity.field_show_icon.value %}
+    {% set icon_media = entity.field_icon_media.entity %}
+    {% set items = items|merge([{
+      icon: show_icon and icon_media ? indart_icon(icon_media) : {},
+      title: entity.field_icon_title.value|default(''),
+      text: entity.field_icon_text.processed|default('')
+    }]) %}
+  {% endif %}
+{% endfor %}
 <div{{ attributes }}>
   {{ include('indart:icon-grid', {
     variant: grid_variant ?: 'usp_row',
     heading: grid_heading,
     intro: grid_intro,
-    items: indart_icon_grid_items|default([])
+    items: items
   }) }}
 </div>

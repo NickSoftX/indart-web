@@ -145,32 +145,13 @@ function indart_preprocess_block_content(array &$variables): void {
  */
 function indart_preprocess_paragraph(array &$variables): void {
   $paragraph = $variables["paragraph"] ?? NULL;
-  if (!$paragraph) {
+  if (!$paragraph || !method_exists($paragraph, "hasTranslation")) {
     return;
   }
 
   $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   if ($paragraph->hasTranslation($langcode)) {
-    $paragraph = $paragraph->getTranslation($langcode);
-  }
-
-  $parent = method_exists($paragraph, "getParentEntity") ? $paragraph->getParentEntity() : NULL;
-  $routeNode = \Drupal::routeMatch()->getParameter("node");
-  $contextNode = $parent instanceof NodeInterface ? $parent : ($routeNode instanceof NodeInterface ? $routeNode : NULL);
-  if (!\Drupal::hasService("indart_site.paragraph_view_model_builder")) {
-    return;
-  }
-
-  $payload = \Drupal::service("indart_site.paragraph_view_model_builder")->build(
-    $paragraph,
-    $langcode,
-    $contextNode instanceof NodeInterface ? $contextNode : NULL
-  );
-  if (!is_array($payload)) {
-    return;
-  }
-  foreach ($payload as $key => $value) {
-    $variables[$key] = $value;
+    $variables["paragraph"] = $paragraph->getTranslation($langcode);
   }
 }
 

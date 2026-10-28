@@ -9,6 +9,6 @@
     {% if webform_lead %}
       <div class="t-lead">{{ webform_lead|raw }}</div>
     {% endif %}
-    {{ indart_cf_webform|default('') }}
+    {{ indart_cf_webform(paragraph) }}
   </section>
 </div>

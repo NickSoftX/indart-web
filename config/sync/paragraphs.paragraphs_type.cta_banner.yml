@@ -1,10 +1,14 @@
 uuid: c23eec21-d94a-4513-a842-8333697a3fc7
 langcode: ro
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - style_options
 id: cta_banner
 label: 'CTA banner'
 icon_uuid: null
 icon_default: null
 description: null
-behavior_plugins: {  }
+behavior_plugins:
+  style_options:
+    enabled: true

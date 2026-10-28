@@ -1,29 +1,30 @@
 {{ attach_library('indart/custom-furniture') }}
 {% set banner_title = paragraph.field_title.value|default('')|trim %}
+{% set cta = indart_cta_banner(paragraph) %}
 <div{{ attributes.addClass('ind-c') }} data-cf-lightbox-scope>
   <section class="c-final" data-cf-cta-banner>
     {% if banner_title %}
       <h2 class="h-sec h-sec--sentence">{{ banner_title }}</h2>
     {% endif %}
-    {% if indart_cf_cta_banner_url %}
-      {% set is_dialog = indart_cf_cta_banner_action == 'dialog' %}
+    {% if cta.url %}
+      {% set is_dialog = cta.action == 'dialog' %}
       <a
         class="btn btn--dark"
-        href="{{ is_dialog ? indart_cf_contact_url|default(path('<front>')) : indart_cf_cta_banner_url }}"
+        href="{{ is_dialog ? cta.contact_url|default(path('<front>')) : cta.url }}"
         {{ is_dialog ? 'data-cf-consult-trigger data-cf-consult-context="cta-banner"' : '' }}
-      >{{ indart_cf_cta_banner_label }}</a>
+      >{{ cta.label }}</a>
     {% endif %}
   </section>
 
-  {% if indart_cf_consult_form is not empty %}
+  {% if cta.form is not empty %}
     <dialog class="lf-dlg" id="cfConsultDialog" aria-labelledby="cfConsultDialogTitle">
       <div class="lf-wrap">
-        <button class="lf__close" type="button" data-cf-consult-close aria-label="{{ indart_cf_close_label|default('Închide') }}">
+        <button class="lf__close" type="button" data-cf-consult-close aria-label="{{ cta.close_label|default('Închide') }}">
           <svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
         </button>
-        <h2 class="lf__title" id="cfConsultDialogTitle">{{ indart_cf_consult_dialog_title|default('Solicită o consultanță') }}</h2>
-        <p class="lf__intro">{{ indart_cf_consult_dialog_intro|default('Lăsați datele și un manager INDART vă sună pentru a discuta proiectul.') }}</p>
-        {{ indart_cf_consult_form }}
+        <h2 class="lf__title" id="cfConsultDialogTitle">{{ cta.dialog_title|default('Solicită o consultanță') }}</h2>
+        <p class="lf__intro">{{ cta.dialog_intro|default('Lăsați datele și un manager INDART vă sună pentru a discuta proiectul.') }}</p>
+        {{ cta.form }}
       </div>
     </dialog>
   {% endif %}
@@ -36,7 +37,7 @@
     <button class="lb__btn lb__next" type="button" aria-label="{{ 'Next image'|t({}, {'context': 'indart'}) }}">
       <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
     </button>
-    <button class="lb__close" type="button" aria-label="{{ indart_cf_close_label|default('Închide') }}">
+    <button class="lb__close" type="button" aria-label="{{ cta.close_label|default('Închide') }}">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
     </button>
     <p id="cfLightboxCounter" class="visually-hidden" aria-live="polite"></p>

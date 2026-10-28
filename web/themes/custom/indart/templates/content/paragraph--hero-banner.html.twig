@@ -1,22 +1,29 @@
 {{ attach_library('indart/custom-furniture') }}
 {% set hero_title = paragraph.field_title.value|default('')|trim %}
 {% set hero_subtitle = paragraph.field_subtitle.value|default('')|trim %}
+{% set overlay = paragraph.field_overlay.value|default('none')|trim %}
+{% if overlay not in ['none', 'light', 'medium', 'strong', 'gradient'] %}
+  {% set overlay = 'none' %}
+{% endif %}
 <div{{ attributes.addClass('ind-c') }}>
-  <section class="c-hero c-hero--overlay-{{ indart_cf_hero_overlay|default('none') }}" data-cf-hero>
-    {{ indart_cf_hero_image|default('') }}
+  <section class="c-hero c-hero--overlay-{{ overlay }}" data-cf-hero>
+    {{ paragraph.field_media.entity ? indart_product_hero(paragraph.field_media.entity) : '' }}
     {% if hero_title %}
       <h1 class="c-hero__title">{{ hero_title }}</h1>
     {% endif %}
     {% if hero_subtitle %}
       <p class="c-hero__sub">{{ hero_subtitle }}</p>
     {% endif %}
-    {% if indart_cf_hero_stats is not empty %}
+    {% if paragraph.field_items is not empty %}
       <ul class="c-stats">
-        {% for stat in indart_cf_hero_stats %}
-          <li>
-            <span class="c-stats__num">{{ stat.number }}</span>
-            <span class="c-stats__label">{{ stat.label }}</span>
-          </li>
+        {% for item in paragraph.field_items %}
+          {% set stat = item.entity %}
+          {% if stat %}
+            <li>
+              <span class="c-stats__num">{{ stat.field_number.value|default('')|trim }}</span>
+              <span class="c-stats__label">{{ stat.field_label.value|default('')|trim }}</span>
+            </li>
+          {% endif %}
         {% endfor %}
       </ul>
     {% endif %}

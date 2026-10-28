@@ -1,11 +1,12 @@
 {{ attach_library('indart/custom-furniture') }}
+{% set contact_url = indart_contact_url() %}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-cta2" data-cf-cta-buttons>
-    {% for button in indart_cf_cta_buttons|default([]) %}
+    {% for button in indart_cta_buttons(paragraph) %}
       {% set is_dialog = button.action == 'dialog' %}
       <a
         class="btn {{ button.style == 'light' ? 'btn--light' : 'btn--dark' }}"
-        href="{{ is_dialog ? indart_cf_contact_url|default(path('<front>')) : button.url }}"
+        href="{{ is_dialog ? contact_url|default(path('<front>')) : button.url }}"
         {{ is_dialog ? 'data-cf-consult-trigger data-cf-consult-context="cta-buttons"' : '' }}
       >{{ button.label }}</a>
     {% endfor %}

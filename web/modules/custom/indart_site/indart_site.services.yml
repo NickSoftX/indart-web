@@ -74,17 +74,21 @@ services:
       - '@entity_type.manager'
       - '@file_url_generator'
       - '@indart_site.media_render_builder'
-  indart_site.paragraph_view_model_builder:
-    class: Drupal\indart_site\Service\ParagraphViewModelBuilder
+  indart_site.twig_extension:
+    class: Drupal\indart_site\Twig\IndartTwigExtension
     arguments:
-      - '@indart_site.page_context_resolver'
-      - '@indart_site.contact_paragraph_view_model_builder'
-      - '@indart_site.lead_webform_view_builder'
-      - '@indart_site.custom_furniture_view_model_builder'
-      - '@indart_site.theme_content_builder'
-      - '@indart_site.media_render_builder'
+      - '@language_manager'
       - '@path.matcher'
+      - '@current_route_match'
       - '@string_translation'
+      - '@indart_site.media_render_builder'
+      - '@indart_site.theme_content_builder'
+      - '@indart_site.page_context_resolver'
+      - '@indart_site.custom_furniture_view_model_builder'
+      - '@indart_site.lead_webform_view_builder'
+      - '@indart_site.contact_paragraph_view_model_builder'
+    tags:
+      - { name: twig.extension }
   indart_site.block_content_view_model_builder:
     class: Drupal\indart_site\Service\BlockContentViewModelBuilder
     arguments:

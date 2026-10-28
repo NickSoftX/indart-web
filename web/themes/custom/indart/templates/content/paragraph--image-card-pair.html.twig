@@ -1,5 +1,11 @@
+{% set cards = [] %}
+{% for card in paragraph.field_pair_cards %}
+  {% if card.entity %}
+    {% set cards = cards|merge([indart_image_card(card.entity)]) %}
+  {% endif %}
+{% endfor %}
 <div{{ attributes }}>
   {{ include('indart:image-card-pair', {
-    cards: indart_image_card_pair_cards|default([])
+    cards: cards
   }) }}
 </div>

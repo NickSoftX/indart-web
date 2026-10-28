@@ -1,7 +1,7 @@
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-show" data-cf-video-grid aria-label="{{ 'Showroom și producție'|t({}, {'context': 'indart'}) }}">
-    {% for video in indart_cf_video_grid|default([]) %}
+    {% for video in indart_video_grid(paragraph) %}
       <video src="{{ video.url }}" {% if video.poster %}poster="{{ video.poster }}"{% endif %} autoplay muted loop playsinline controls preload="none"></video>
     {% endfor %}
   </section>

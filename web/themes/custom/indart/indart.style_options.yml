@@ -1,0 +1,81 @@
+options:
+  background:
+    plugin: css_class
+    label: Background
+    options:
+      -
+        label: Default
+      -
+        label: White
+        class: so-bg--white
+      -
+        label: Light
+        class: so-bg--light
+      -
+        label: Dark
+        class: so-bg--dark
+  width:
+    plugin: css_class
+    label: Width
+    options:
+      -
+        label: Default
+      -
+        label: Narrow
+        class: so-w--narrow
+      -
+        label: Wide
+        class: so-w--wide
+      -
+        label: Full
+        class: so-w--full
+  spacing_top:
+    plugin: css_class
+    label: 'Spacing top'
+    options:
+      -
+        label: Default
+      -
+        label: '0'
+        class: so-st--0
+      -
+        label: S
+        class: so-st--s
+      -
+        label: M
+        class: so-st--m
+      -
+        label: L
+        class: so-st--l
+  spacing_bottom:
+    plugin: css_class
+    label: 'Spacing bottom'
+    options:
+      -
+        label: Default
+      -
+        label: '0'
+        class: so-sb--0
+      -
+        label: S
+        class: so-sb--s
+      -
+        label: M
+        class: so-sb--m
+      -
+        label: L
+        class: so-sb--l
+  anchor:
+    plugin: html_id
+    label: 'Anchor id'
+    description: 'Optional HTML id for in-page links (letters, numbers, dash).'
+
+contexts:
+  paragraphs:
+    _defaults:
+      options:
+        background: true
+        width: true
+        spacing_top: true
+        spacing_bottom: true
+        anchor: true

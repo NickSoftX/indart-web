@@ -7,6 +7,9 @@ unprotected_forms:
   - search_block_form
   - views_exposed_form
   - honeypot_settings_form
+  - layout_paragraphs_component_form
+  - layout_paragraphs_insert_component_form
+  - mercury_editor_entity_form
 log: false
 element_name: url
 time_limit: 3

@@ -1,9 +1,11 @@
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-design" data-cf-image-text>
-    {{ indart_cf_image_text_image|default('') }}
-    {% for paragraph in indart_cf_image_text_paragraphs|default([]) %}
-      <div class="t-lead">{{ paragraph }}</div>
+    {{ paragraph.field_image.entity ? indart_media(paragraph.field_image.entity, 'cf_image_text', {sizes: '(max-width:750px) 100vw, 56.25vw', loading: 'lazy'}) : '' }}
+    {% for item in paragraph.field_text %}
+      {% if item.processed %}
+        <div class="t-lead">{{ item.processed|raw }}</div>
+      {% endif %}
     {% endfor %}
   </section>
 </div>

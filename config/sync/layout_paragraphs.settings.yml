@@ -3,7 +3,7 @@ _core:
 show_paragraph_labels: 0
 show_layout_labels: 0
 show_layout_plugin_labels: 1
-paragraph_behaviors_label: Behaviors
+paragraph_behaviors_label: 'Opțiuni de stil'
 paragraph_behaviors_position: -99
 empty_message: 'No components to add.'
 button_labels:

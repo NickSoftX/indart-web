@@ -2,7 +2,7 @@
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-logos" data-cf-logo-grid aria-label="{{ 'Parteneri'|t({}, {'context': 'indart'}) }}">
     <ul class="logos">
-      {% for item in indart_cf_logo_items|default([]) %}
+      {% for item in indart_logo_items(paragraph) %}
         <li>
           {% if item.logo %}
             {{ item.logo }}

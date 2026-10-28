@@ -91,3 +91,7 @@ webform.handler.indart_softxerp_lead:
         attachment:
           type: string
           label: Attachment
+
+field.widget.settings.indart_section_class_select:
+  type: mapping
+  label: 'Section layout select settings'

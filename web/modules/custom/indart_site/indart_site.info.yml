@@ -10,4 +10,5 @@ dependencies:
   - drupal:paragraphs
   - drupal:views
   - drupal:webform
+  - style_options:style_options
   - imagemagick:imagemagick

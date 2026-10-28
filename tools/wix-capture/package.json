@@ -28,6 +28,7 @@
     "test:forms-ajax": "playwright test -c playwright.config.ts forms-ajax.spec.ts",
     "test:redirects": "playwright test -c playwright.config.ts redirects.spec.ts",
     "test:translation-mercury": "playwright test -c playwright.config.ts translation-mercury.spec.ts",
+    "test:mercury-editor": "playwright test -c playwright.config.ts mercury-editor.spec.ts",
     "test:translation-mercury:3x": "for i in 1 2 3; do echo \"\\n--- translation-mercury run $i/3 ---\"; npm run test:translation-mercury || exit 1; done",
     "test:translation-mercury:ci": "xvfb-run -a npm run test:translation-mercury:3x"
   },

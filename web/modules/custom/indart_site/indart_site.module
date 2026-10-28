@@ -99,6 +99,35 @@ function indart_site_page_attachments(array &$attachments): void {
  */
 function indart_site_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
   indart_site_apply_lead_form_normalization($form, $form_state, $form_id);
+  indart_site_normalize_style_option_selects($form);
+}
+
+/**
+ * Keep style option pickers optional so Default/empty does not fail validation.
+ */
+function indart_site_normalize_style_option_selects(array &$elements): void {
+  static $optionIds = [
+    'background' => TRUE,
+    'width' => TRUE,
+    'spacing_top' => TRUE,
+    'spacing_bottom' => TRUE,
+  ];
+
+  foreach ($elements as $key => &$element) {
+    if (!is_array($element) || str_starts_with((string) $key, '#')) {
+      continue;
+    }
+    if (isset($optionIds[$key]) && ($element['#type'] ?? '') === 'select') {
+      $element['#required'] = FALSE;
+      $element['#empty_option'] = t('Default');
+      $element['#empty_value'] = '';
+      if (!array_key_exists('#default_value', $element) || $element['#default_value'] === NULL) {
+        $element['#default_value'] = '';
+      }
+      continue;
+    }
+    indart_site_normalize_style_option_selects($element);
+  }
 }
 
 /**
@@ -342,6 +371,14 @@ function indart_site_honeypot_form_protections_alter(array &$options, array $for
 
   if (str_starts_with($formId, 'webform_submission_')) {
     $options = array_values(array_filter($options, static fn(string $option): bool => $option !== 'time_restriction'));
+  }
+
+  $classes = $form['#attributes']['class'] ?? [];
+  $isMercuryComponentForm = str_starts_with($formId, 'layout_paragraphs')
+    || str_starts_with($formId, 'mercury_editor')
+    || in_array('layout-paragraphs-component-form', (array) $classes, TRUE);
+  if ($isMercuryComponentForm) {
+    $options = [];
   }
 }
 

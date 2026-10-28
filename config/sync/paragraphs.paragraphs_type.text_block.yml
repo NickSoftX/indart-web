@@ -1,10 +1,14 @@
 uuid: 1e7ab0e8-ed1c-45b8-89c6-86515ba9fe0d
 langcode: ro
 status: true
-dependencies: {  }
+dependencies:
+  module:
+    - style_options
 id: text_block
 label: 'Text block'
 icon_uuid: null
 icon_default: null
 description: null
-behavior_plugins: {  }
+behavior_plugins:
+  style_options:
+    enabled: true

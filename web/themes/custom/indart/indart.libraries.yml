@@ -4,6 +4,7 @@ global:
     theme:
       css/fonts.css: {}
       css/tokens.css: {}
+      css/style-options.css: {}
       css/base.css: {}
       components/hero-slider/hero-slider.css: {}
       components/hero-intro/hero-intro.css: {}

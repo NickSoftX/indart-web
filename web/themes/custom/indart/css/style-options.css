@@ -1,0 +1,72 @@
+:root {
+  --so-space-s: calc(1.8 * var(--vw));
+  --so-space-m: calc(4.2 * var(--vw));
+  --so-space-l: calc(8.4 * var(--vw));
+}
+
+.so-bg--white {
+  background: var(--c-surface);
+}
+
+.so-bg--light {
+  background: #f2f2f2;
+}
+
+.so-bg--dark {
+  background: var(--c-dark);
+  color: var(--c-white);
+}
+
+.so-bg--dark .h-sec,
+.so-bg--dark .sec-title,
+.so-bg--dark .t-lead,
+.so-bg--dark .sec-intro {
+  color: inherit;
+}
+
+.so-w--narrow {
+  max-width: calc(50 * var(--vw));
+  margin-inline: auto;
+}
+
+.so-w--wide {
+  max-width: calc(75 * var(--vw));
+  margin-inline: auto;
+}
+
+.so-w--full {
+  width: 100%;
+  max-width: none;
+}
+
+.so-st--0 {
+  padding-top: 0;
+}
+
+.so-st--s {
+  padding-top: var(--so-space-s);
+}
+
+.so-st--m {
+  padding-top: var(--so-space-m);
+}
+
+.so-st--l {
+  padding-top: var(--so-space-l);
+}
+
+.so-sb--0 {
+  padding-bottom: 0;
+}
+
+.so-sb--s {
+  padding-bottom: var(--so-space-s);
+}
+
+.so-sb--m {
+  padding-bottom: var(--so-space-m);
+}
+
+.so-sb--l {
+  padding-bottom: var(--so-space-l);
+}
