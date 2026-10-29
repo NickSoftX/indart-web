@@ -26,5 +26,3 @@ $settings['file_private_path'] = '/var/www/indart-web/private';
 $settings['config_sync_directory'] = '/var/www/indart-web/config/sync';
 
 $config['system.logging']['error_level'] = 'hide';
-$config['system.performance']['css']['preprocess'] = TRUE;
-$config['system.performance']['js']['preprocess'] = TRUE;
