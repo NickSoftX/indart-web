@@ -1202,6 +1202,23 @@
 
 .ind-c .lf-wrap {
   position: relative;
+  padding: 40px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -32px rgba(19, 19, 19, .28);
+}
+
+.ind-c .lf-dlg .lf__title {
+  padding-right: 48px;
+}
+
+.ind-c .lf-dlg .lf {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .ind-c .lf__close {
@@ -2107,6 +2124,14 @@
 
   .ind-c .lf {
     padding: 20px 16px;
+  }
+
+  .ind-c .lf-wrap {
+    padding: 20px 16px;
+  }
+
+  .ind-c .lf-dlg .lf {
+    padding: 0;
   }
 
   .ind-c .lf .lf__row + .lf__row {
