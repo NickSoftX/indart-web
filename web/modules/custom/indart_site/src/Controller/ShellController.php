@@ -224,10 +224,30 @@ final class ShellController extends ControllerBase {
           'title' => (string) ($link?->title ?? ''),
           'subtitle' => $subtitle,
           'cta_label' => $cta,
-          'cta_url' => $link ? $link->getUrl()->toString() : '',
+          'cta_url' => $this->linkUrl($link),
         ],
       ],
     ];
+  }
+
+  /**
+   * Link URL, or empty when the field is blank / front.
+   */
+  private function linkUrl(?object $link): string {
+    if (!$link) {
+      return '';
+    }
+    $uri = trim((string) ($link->uri ?? ''));
+    if ($uri === '' || $uri === 'internal:/' || $uri === 'internal:' || $uri === 'route:<front>') {
+      return '';
+    }
+    try {
+      $url = trim((string) $link->getUrl()->toString());
+    }
+    catch (\Throwable) {
+      return '';
+    }
+    return in_array($url, ['', '/', '/ru', '/ru/'], TRUE) ? '' : $url;
   }
 
   /**
@@ -391,7 +411,7 @@ final class ShellController extends ControllerBase {
         'text' => (string) $item->get('field_slide_text')->value,
         'theme' => (string) ($item->get('field_slide_theme')->value ?: 'dark'),
         'link' => [
-          'url' => $link ? $link->getUrl()->toString() : '',
+          'url' => $this->linkUrl($link),
           'label' => $link ? (string) ($link->title ?? '') : '',
         ],
       ];

@@ -17,6 +17,7 @@ final class BlockContentViewModelBuilder {
     private readonly EntityRepositoryInterface $entityRepository,
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly MediaRenderBuilder $mediaRenderBuilder,
+    private readonly PageContextResolver $pageContextResolver,
   ) {}
 
   /**
@@ -55,12 +56,8 @@ final class BlockContentViewModelBuilder {
         }
 
         $link = $item->get("field_slide_link")->first();
-        $url = "";
-        $label = "";
-        if ($link) {
-          $url = $link->getUrl()->toString();
-          $label = (string) ($link->title ?? "");
-        }
+        $url = $this->pageContextResolver->linkItemUrl($link);
+        $label = $link ? (string) ($link->title ?? "") : "";
 
         $variables["indart_slides"][] = [
           "title" => (string) ($item->get("field_slide_title")->value ?? ""),

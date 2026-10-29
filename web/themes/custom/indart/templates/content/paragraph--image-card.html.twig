@@ -1,6 +1,10 @@
 <div{{ attributes }}>
   {% set card_link_item = paragraph.field_card_link.first %}
-  {% set card_url = card_link_item and card_link_item.url ? card_link_item.url.toString() : '' %}
+  {% set card_uri = card_link_item.uri|default('') %}
+  {% set card_url = card_link_item and card_uri and card_uri not in ['internal:/', 'internal:', 'route:<front>'] and card_link_item.url ? card_link_item.url.toString() : '' %}
+  {% if card_url in ['/', '/ru', '/ru/'] %}
+    {% set card_url = '' %}
+  {% endif %}
   {{ include('indart:image-card', {
     image: content.field_card_image_media|default(''),
     title: paragraph.field_card_title.value|default(''),

@@ -20,6 +20,7 @@ final class ThemeContentBuilder {
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly FileUrlGeneratorInterface $fileUrlGenerator,
     private readonly MediaRenderBuilder $mediaRenderBuilder,
+    private readonly PageContextResolver $pageContextResolver,
   ) {}
 
   /**
@@ -130,12 +131,8 @@ final class ThemeContentBuilder {
     $paragraph = $this->translateEntity($paragraph, $langcode);
 
     $link = $paragraph->get("field_card_link")->first();
-    $url = "";
-    $label = "";
-    if ($link) {
-      $url = $link->getUrl()->toString();
-      $label = (string) ($link->title ?? "");
-    }
+    $url = $this->pageContextResolver->linkItemUrl($link);
+    $label = $link ? (string) ($link->title ?? "") : "";
 
     $imageMarkup = [];
     $media = $paragraph->get("field_card_image_media")->entity ?? NULL;

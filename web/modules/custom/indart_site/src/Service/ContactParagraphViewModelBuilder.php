@@ -283,15 +283,16 @@ final class ContactParagraphViewModelBuilder {
    */
   private function linkUriToUrl(string $uri): string {
     $uri = trim($uri);
-    if ($uri === "") {
+    if ($uri === "" || $uri === "internal:/" || $uri === "internal:" || $uri === "route:<front>") {
       return "";
     }
     try {
-      return Url::fromUri($uri)->toString();
+      $url = trim(Url::fromUri($uri)->toString());
     }
     catch (\Throwable) {
       return "";
     }
+    return in_array($url, ["", "/", "/ru", "/ru/"], TRUE) ? "" : $url;
   }
 
   /**

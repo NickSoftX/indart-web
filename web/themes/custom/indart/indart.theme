@@ -48,7 +48,8 @@ function indart_preprocess_page(array &$variables): void {
  */
 function indart_preprocess_html(array &$variables): void {
   $themePath = \Drupal::service("extension.list.theme")->getPath("indart");
-  $href = base_path() . $themePath . "/fonts/montserrat/montserrat-400-latin-latinext-cyrillic.woff2";
+  $themeHref = base_path() . $themePath;
+  $href = $themeHref . "/fonts/montserrat/montserrat-400-latin-latinext-cyrillic.woff2";
   $variables["#attached"]["html_head_link"][] = [
     [
       "rel" => "preload",
@@ -58,6 +59,30 @@ function indart_preprocess_html(array &$variables): void {
       "crossorigin" => "anonymous",
     ],
     "indart_font_preload_400",
+  ];
+  $variables["#attached"]["html_head_link"][] = [
+    [
+      "rel" => "icon",
+      "href" => $themeHref . "/images/favicon.svg",
+      "type" => "image/svg+xml",
+    ],
+    "indart_favicon_svg",
+  ];
+  $variables["#attached"]["html_head_link"][] = [
+    [
+      "rel" => "icon",
+      "href" => $themeHref . "/favicon.ico",
+      "sizes" => "32x32",
+    ],
+    "indart_favicon_ico",
+  ];
+  $variables["#attached"]["html_head_link"][] = [
+    [
+      "rel" => "apple-touch-icon",
+      "href" => $themeHref . "/images/apple-touch-icon.png",
+      "sizes" => "180x180",
+    ],
+    "indart_apple_touch_icon",
   ];
 }
 

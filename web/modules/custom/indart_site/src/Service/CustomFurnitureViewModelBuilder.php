@@ -46,13 +46,16 @@ final class CustomFurnitureViewModelBuilder {
         continue;
       }
 
-      $rawUrl = $link->getUrl()->toString();
-      $url = $this->pageContextResolver->normalizeAnchorUrl($rawUrl);
+      $url = $this->pageContextResolver->linkItemUrl($link);
+      $action = $this->pageContextResolver->actionMode($entity, $url);
+      if ($url === "" && $action !== "dialog") {
+        continue;
+      }
       $buttons[] = [
         "label" => trim((string) ($entity->get("field_label")->value ?? "")) ?: trim((string) ($link->title ?? "")),
         "url" => $url,
         "style" => (string) ($entity->get("field_button_style")->value ?? "dark"),
-        "action" => $this->pageContextResolver->actionMode($entity, $url),
+        "action" => $action,
       ];
     }
 
@@ -187,7 +190,7 @@ final class CustomFurnitureViewModelBuilder {
         "title" => $title,
         "text" => $renderText($entity, "field_text"),
         "images" => $images,
-        "link_url" => $link ? $link->getUrl()->toString() : "",
+        "link_url" => $this->pageContextResolver->linkItemUrl($link),
         "link_label" => trim((string) ($link?->title ?? "")) ?: (string) $this->stringTranslation->translate("Vezi toate proiectele", [], ["context" => "indart"]),
         "group" => $group,
       ];

@@ -469,6 +469,7 @@ final class IndartHomeFromContentSeeder {
       'kicker' => $promoKicker,
       'subtitle' => $texts[2] ?? '',
       'image' => $images[0] ?? NULL,
+      'uri' => $this->promoCardUri((string) ($texts[0] ?? '')),
     ];
     $rightSubtitle = $texts[4] ?? ($texts[5] ?? '');
     $right = [
@@ -476,6 +477,7 @@ final class IndartHomeFromContentSeeder {
       'kicker' => $promoKicker,
       'subtitle' => $rightSubtitle,
       'image' => $images[1] ?? NULL,
+      'uri' => $this->promoCardUri((string) ($texts[3] ?? '')),
     ];
 
     $this->upsertCtaBannerBlock('Homepage promo left', $left);
@@ -502,8 +504,12 @@ final class IndartHomeFromContentSeeder {
     $kicker = trim((string) ($data['kicker'] ?? ''));
     $subtitle = trim((string) ($data['subtitle'] ?? ''));
     $cta = trim((string) ($data['cta'] ?? ''));
+    $uri = trim((string) ($data['uri'] ?? ''));
+    if ($uri === '' || $uri === 'internal:/') {
+      $uri = $this->promoCardUri($title) ?: 'internal:/';
+    }
     $linkValue = [
-      'uri' => 'internal:/',
+      'uri' => $uri,
       'title' => $title,
     ];
     $textValue = $subtitle;
@@ -1579,6 +1585,21 @@ final class IndartHomeFromContentSeeder {
     }
     if ($term->hasTranslation('ru')) {
       return $term->getTranslation('ru')->label();
+    }
+    return NULL;
+  }
+
+  private function promoCardUri(string $title): ?string {
+    $normalized = mb_strtolower(trim($title));
+    if ($normalized === '') {
+      return NULL;
+    }
+    if (in_array($normalized, ['mobilier personalizat', 'мебель на заказ', 'мебель под заказ', 'индивидуальная мебель', 'mobilier la comandă', 'mobilă la comandă'], TRUE)) {
+      return $this->resolveNodeUriByAlias('/mobila-la-comanda');
+    }
+    if (in_array($normalized, ['mobilier tapițat', 'мобильная мебель', 'мягкая мебель', 'mobilă tapițată'], TRUE)) {
+      return $this->resolveCategoryUriByLabel('mobilier tapițat')
+        ?? $this->resolveCategoryUriByLabel('мягкая мебель');
     }
     return NULL;
   }

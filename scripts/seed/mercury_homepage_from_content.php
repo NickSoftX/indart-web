@@ -457,7 +457,7 @@ final class IndartMercuryHomepageSeeder {
       "field_card_title" => (string) ($link?->title ?? ""),
       "field_card_subtitle" => $subtitle,
       "field_card_link" => [
-        "uri" => $link?->uri ?? "internal:/",
+        "uri" => $this->promoCardUri((string) ($link?->title ?? ""), (string) ($link?->uri ?? "")),
         "title" => $cta,
       ],
     ]);
@@ -474,7 +474,7 @@ final class IndartMercuryHomepageSeeder {
       "field_card_title" => (string) ($ruLink?->title ?? (string) ($link?->title ?? "")),
       "field_card_subtitle" => $ruLines[0] ?? $subtitle,
       "field_card_link" => [
-        "uri" => $ruLink?->uri ?? ($link?->uri ?? "internal:/"),
+        "uri" => $this->promoCardUri((string) ($ruLink?->title ?? ($link?->title ?? "")), (string) ($ruLink?->uri ?? ($link?->uri ?? ""))),
         "title" => $ruLines[1] ?? $cta,
       ],
     ]);
@@ -724,6 +724,51 @@ final class IndartMercuryHomepageSeeder {
     $settings->setLanguageAlterable(TRUE);
     $settings->setThirdPartySetting("content_translation", "enabled", TRUE);
     $settings->save();
+  }
+
+  private function promoCardUri(string $title, string $fallback = ""): string {
+    $normalized = mb_strtolower(trim($title));
+    if (in_array($normalized, ["mobilier personalizat", "мебель на заказ", "мебель под заказ", "индивидуальная мебель", "mobilier la comandă", "mobilă la comandă"], TRUE)) {
+      $uri = $this->resolveNodeUriByAlias("/mobila-la-comanda");
+      if ($uri) {
+        return $uri;
+      }
+    }
+    if (in_array($normalized, ["mobilier tapițat", "мягкая мебель", "мобильная мебель", "mobilă tapițată"], TRUE)) {
+      $uri = $this->resolveTermUriByName("Mobilier tapițat");
+      if ($uri) {
+        return $uri;
+      }
+    }
+    $fallback = trim($fallback);
+    if ($fallback !== "" && $fallback !== "internal:/" && $fallback !== "route:<front>") {
+      return $fallback;
+    }
+    return "internal:/";
+  }
+
+  private function resolveNodeUriByAlias(string $alias): ?string {
+    $path = (string) \Drupal::service("path_alias.manager")->getPathByAlias($alias, "ro");
+    if (preg_match('#^/node/(\d+)$#', $path, $matches)) {
+      return "entity:node/" . (int) $matches[1];
+    }
+    return NULL;
+  }
+
+  private function resolveTermUriByName(string $name): ?string {
+    $termPath = (string) \Drupal::service("path_alias.manager")->getPathByAlias("/catalog/mobilier-tapitat", "ro");
+    if (preg_match('#^/taxonomy/term/(\d+)$#', $termPath, $matches)) {
+      return "entity:taxonomy_term/" . (int) $matches[1];
+    }
+    $storage = \Drupal::entityTypeManager()->getStorage("taxonomy_term");
+    $ids = $storage->getQuery()
+      ->condition("vid", "category")
+      ->condition("name", $name)
+      ->accessCheck(FALSE)
+      ->range(0, 1)
+      ->execute();
+    $id = (int) reset($ids);
+    return $id > 0 ? "entity:taxonomy_term/" . $id : NULL;
   }
 
 }

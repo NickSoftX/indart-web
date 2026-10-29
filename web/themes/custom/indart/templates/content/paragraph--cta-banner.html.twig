@@ -6,11 +6,11 @@
     {% if banner_title %}
       <h2 class="h-sec h-sec--sentence">{{ banner_title }}</h2>
     {% endif %}
-    {% if cta.url %}
-      {% set is_dialog = cta.action == 'dialog' %}
+    {% set is_dialog = cta.action == 'dialog' %}
+    {% if is_dialog or cta.url %}
       <a
         class="btn btn--dark"
-        href="{{ is_dialog ? cta.contact_url|default(path('<front>')) : cta.url }}"
+        href="{{ is_dialog ? cta.contact_url|default('#') : cta.url }}"
         {{ is_dialog ? 'data-cf-consult-trigger data-cf-consult-context="cta-banner"' : '' }}
       >{{ cta.label }}</a>
     {% endif %}

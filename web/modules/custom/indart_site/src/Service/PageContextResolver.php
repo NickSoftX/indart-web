@@ -115,6 +115,32 @@ final class PageContextResolver {
   }
 
   /**
+   * URL from a link field item, or empty when the URI is missing/front.
+   *
+   * Drupal stores a title-only link as internal:/ which resolves to the
+   * front page. Promo cards and similar CTAs must not inherit that fallback.
+   */
+  public function linkItemUrl(?object $link): string {
+    if (!$link) {
+      return "";
+    }
+    $uri = trim((string) ($link->uri ?? ""));
+    if ($uri === "" || $uri === "internal:/" || $uri === "internal:" || $uri === "route:<front>") {
+      return "";
+    }
+    try {
+      $url = trim((string) $link->getUrl()->toString());
+    }
+    catch (\Throwable) {
+      return "";
+    }
+    if ($url === "" || $url === "/" || $url === "/ru" || $url === "/ru/") {
+      return "";
+    }
+    return $this->normalizeAnchorUrl($url);
+  }
+
+  /**
    * Resolve CTA action mode from field config and fallback heuristics.
    */
   public function actionMode(object $entity, string $url): string {

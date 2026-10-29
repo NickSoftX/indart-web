@@ -440,8 +440,7 @@ final class IndartTwigExtension extends AbstractExtension {
       return $empty;
     }
     $link = $paragraph->get('field_link')->first();
-    $rawUrl = $link ? $link->getUrl()->toString() : '';
-    $normalizedUrl = $this->pageContextResolver->normalizeAnchorUrl($rawUrl);
+    $normalizedUrl = $this->pageContextResolver->linkItemUrl($link);
     $node = $this->contextNode($paragraph);
     return [
       'url' => $normalizedUrl,

@@ -5,11 +5,19 @@
     <p class="indart-hero-intro__subtitle">{{ subtitle }}</p>
   {% endif %}
   <div class="indart-hero-intro__actions">
-    {% if cta_primary_label and cta_primary_url %}
-      <a class="indart-hero-intro__btn indart-hero-intro__btn--primary" href="{{ cta_primary_url }}">{{ cta_primary_label }}</a>
+    {% set primary_href = cta_primary_url|default('')|trim %}
+    {% if primary_href in ['/', '/ru', '/ru/'] %}
+      {% set primary_href = '' %}
     {% endif %}
-    {% if cta_secondary_label and cta_secondary_url %}
-      <a class="indart-hero-intro__btn indart-hero-intro__btn--secondary" href="{{ cta_secondary_url }}">{{ cta_secondary_label }}</a>
+    {% set secondary_href = cta_secondary_url|default('')|trim %}
+    {% if secondary_href in ['/', '/ru', '/ru/'] %}
+      {% set secondary_href = '' %}
+    {% endif %}
+    {% if cta_primary_label and primary_href %}
+      <a class="indart-hero-intro__btn indart-hero-intro__btn--primary" href="{{ primary_href }}">{{ cta_primary_label }}</a>
+    {% endif %}
+    {% if cta_secondary_label and secondary_href %}
+      <a class="indart-hero-intro__btn indart-hero-intro__btn--secondary" href="{{ secondary_href }}">{{ cta_secondary_label }}</a>
     {% endif %}
   </div>
   {% if labels %}

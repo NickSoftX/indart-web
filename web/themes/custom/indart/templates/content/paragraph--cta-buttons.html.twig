@@ -4,11 +4,13 @@
   <section class="c-cta2" data-cf-cta-buttons>
     {% for button in indart_cta_buttons(paragraph) %}
       {% set is_dialog = button.action == 'dialog' %}
+      {% if is_dialog or button.url %}
       <a
         class="btn {{ button.style == 'light' ? 'btn--light' : 'btn--dark' }}"
-        href="{{ is_dialog ? contact_url|default(path('<front>')) : button.url }}"
+        href="{{ is_dialog ? contact_url|default('#') : button.url }}"
         {{ is_dialog ? 'data-cf-consult-trigger data-cf-consult-context="cta-buttons"' : '' }}
       >{{ button.label }}</a>
+      {% endif %}
     {% endfor %}
   </section>
 </div>

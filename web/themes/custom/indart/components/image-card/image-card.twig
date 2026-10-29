@@ -1,5 +1,9 @@
-{% if cta_url %}
-  <a class="card" href="{{ cta_url }}" data-component="image-card">
+{% set card_href = cta_url|default('')|trim %}
+{% if card_href in ['/', '/ru', '/ru/'] %}
+  {% set card_href = '' %}
+{% endif %}
+{% if card_href %}
+  <a class="card" href="{{ card_href }}" data-component="image-card">
 {% else %}
   <div class="card" data-component="image-card">
 {% endif %}
@@ -8,7 +12,7 @@
   {% endif %}
   <div class="card__text">
     {% if title %}
-      <h5 class="card__title">{{ title }}</h5>
+      <h3 class="card__title">{{ title }}</h3>
     {% endif %}
     {% if subtitle %}
       <p class="card__kicker">{{ subtitle }}</p>
@@ -17,7 +21,7 @@
       <p class="card__sub">{{ cta_label }}</p>
     {% endif %}
   </div>
-{% if cta_url %}
+{% if card_href %}
   </a>
 {% else %}
   </div>
