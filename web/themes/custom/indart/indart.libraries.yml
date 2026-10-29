@@ -1,5 +1,5 @@
 global:
-  version: VERSION
+  version: 1.0.1
   css:
     theme:
       css/fonts.css: {}

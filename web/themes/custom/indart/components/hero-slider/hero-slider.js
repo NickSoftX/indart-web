@@ -21,15 +21,44 @@
     return mobile || tablet || desktop;
   }
 
+  function armAutoplay(video) {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.volume = 0;
+    video.autoplay = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("autoplay", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+  }
+
+  function tryPlay(video) {
+    const run = () => {
+      if (!video.paused) {
+        return;
+      }
+      video.play().catch(() => {});
+    };
+    run();
+    video.addEventListener("loadeddata", run, { once: true });
+    video.addEventListener("canplay", run, { once: true });
+  }
+
   function applyVideoSource(video) {
     const selected = pickSource(video);
-    if (!selected || video.dataset.activeSrc === selected) {
+    if (!selected) {
       return;
     }
-    video.pause();
-    video.src = selected;
-    video.dataset.activeSrc = selected;
-    video.load();
+    armAutoplay(video);
+    if (video.dataset.activeSrc !== selected) {
+      video.pause();
+      video.src = selected;
+      video.dataset.activeSrc = selected;
+      video.load();
+    }
+    tryPlay(video);
   }
 
   function attachViewportPause(root, video) {
@@ -67,6 +96,12 @@
     const refreshSource = () => applyVideoSource(video);
     refreshSource();
     attachViewportPause(root, video);
+    document.addEventListener("touchstart", refreshSource, { passive: true, once: true });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        tryPlay(video);
+      }
+    });
 
     let resizeToken = 0;
     window.addEventListener("resize", () => {

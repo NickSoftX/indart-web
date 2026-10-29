@@ -8,7 +8,9 @@
       muted
       loop
       playsinline
-      preload="metadata"
+      webkit-playsinline
+      preload="auto"
+      disablepictureinpicture
       data-src-desktop="{{ video_sources.desktop|default('') }}"
       data-src-tablet="{{ video_sources.tablet|default('') }}"
       data-src-mobile="{{ video_sources.mobile|default('') }}"
