@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * Install and update hooks for INDART Catalog.
+ */
+
+use Drupal\paragraphs\ParagraphInterface;
+use Drupal\taxonomy\TermInterface;
+
+/**
+ * Dedupe fabric swatches by media; drop filename-like shade names.
+ */
+function indart_catalog_update_10001(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage("taxonomy_term");
+  $ids = $storage->getQuery()
+    ->condition("vid", "fabric_collection")
+    ->accessCheck(FALSE)
+    ->execute();
+  if ($ids === []) {
+    return "No fabric collections.";
+  }
+
+  $removed = 0;
+  $cleared = 0;
+  foreach ($storage->loadMultiple($ids) as $term) {
+    if (!$term instanceof TermInterface || !$term->hasField("field_swatches")) {
+      continue;
+    }
+    $seenMedia = [];
+    $keep = [];
+    $orphans = [];
+    $dirty = FALSE;
+    foreach ($term->get("field_swatches")->referencedEntities() as $swatch) {
+      if (!$swatch instanceof ParagraphInterface) {
+        continue;
+      }
+      $mediaId = 0;
+      if ($swatch->hasField("field_media") && !$swatch->get("field_media")->isEmpty()) {
+        $mediaId = (int) $swatch->get("field_media")->target_id;
+      }
+      if ($mediaId > 0 && isset($seenMedia[$mediaId])) {
+        $dirty = TRUE;
+        $removed++;
+        $orphans[] = $swatch;
+        continue;
+      }
+      if ($mediaId > 0) {
+        $seenMedia[$mediaId] = TRUE;
+      }
+      if ($swatch->hasField("field_name")) {
+        $nameDirty = FALSE;
+        foreach ($swatch->getTranslationLanguages() as $language) {
+          $translation = $swatch->getTranslation($language->getId());
+          $name = trim((string) ($translation->get("field_name")->value ?? ""));
+          if ($name !== "" && preg_match('/(\.webp|362318_|shade)/i', $name)) {
+            $translation->set("field_name", "");
+            $cleared++;
+            $nameDirty = TRUE;
+          }
+        }
+        if ($nameDirty) {
+          $swatch->save();
+          $dirty = TRUE;
+        }
+      }
+      $keep[] = [
+        "target_id" => $swatch->id(),
+        "target_revision_id" => $swatch->getRevisionId(),
+      ];
+    }
+    if ($dirty) {
+      $term->set("field_swatches", $keep);
+      $term->save();
+    }
+    foreach ($orphans as $orphan) {
+      $orphan->delete();
+    }
+  }
+
+  return "Removed {$removed} duplicate swatches; cleared {$cleared} filename-like names.";
+}

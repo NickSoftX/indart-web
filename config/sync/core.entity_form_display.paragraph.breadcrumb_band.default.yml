@@ -1,0 +1,14 @@
+uuid: 509aa994-a4d6-43c5-a6bf-83fbe07f6a3c
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.breadcrumb_band
+id: paragraph.breadcrumb_band.default
+targetEntityType: paragraph
+bundle: breadcrumb_band
+mode: default
+content: {  }
+hidden:
+  created: true
+  status: true

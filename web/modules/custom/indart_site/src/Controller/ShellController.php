@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace Drupal\indart_site\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\Render\RendererInterface;
+use Drupal\node\NodeInterface;
+use Drupal\path_alias\AliasManagerInterface;
+use Drupal\views\Views;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -13,13 +17,23 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 final class ShellController extends ControllerBase {
 
+  /**
+   * Constructs a ShellController object.
+   */
   public function __construct(
     private readonly RendererInterface $renderer,
+    private readonly AliasManagerInterface $aliasManager,
+    private readonly FileUrlGeneratorInterface $fileUrlGenerator,
   ) {}
 
-  public static function create(ContainerInterface $container): self {
-    return new self(
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container): static {
+    return new static(
       $container->get('renderer'),
+      $container->get('path_alias.manager'),
+      $container->get('file_url_generator'),
     );
   }
 
@@ -57,18 +71,42 @@ final class ShellController extends ControllerBase {
   }
 
   /**
-   * Build catalog page from the category cards View.
+   * Build catalog page from the Mercury page node, with View fallback.
    */
   public function catalog(): array {
-    if (function_exists("views_embed_view")) {
-      $build = views_embed_view("category_cards", "block_catalog");
-      if (is_array($build)) {
+    $langcode = $this->languageManager()->getCurrentLanguage()->getId();
+    $internal = $this->aliasManager->getPathByAlias('/catalog', $langcode);
+    if (preg_match('#^/node/(\d+)$#', (string) $internal, $matches)) {
+      $node = $this->entityTypeManager()->getStorage('node')->load((int) $matches[1]);
+      if ($node instanceof NodeInterface && $node->access('view') && $node->isPublished()) {
+        if ($node->hasTranslation($langcode)) {
+          $node = $node->getTranslation($langcode);
+        }
+        return $this->entityTypeManager()->getViewBuilder('node')->view($node);
+      }
+    }
+
+    $view = Views::getView('category_cards');
+    if ($view && $view->access('block_catalog')) {
+      $build = $view->buildRenderable('block_catalog');
+      if (is_array($build) && $build !== []) {
         return $build;
       }
     }
     return $this->shell();
   }
 
+  /**
+   * Render a published block_content by bundle and admin info label.
+   *
+   * @param string $bundle
+   *   Block content type.
+   * @param string $info
+   *   Block info label.
+   *
+   * @return array
+   *   Render array.
+   */
   private function renderBlockContentByInfo(string $bundle, string $info): array {
     $storage = $this->entityTypeManager()->getStorage('block_content');
     $blocks = $storage->loadByProperties([
@@ -121,6 +159,12 @@ final class ShellController extends ControllerBase {
     return $this->entityTypeManager()->getViewBuilder('block_content')->view($block, 'full');
   }
 
+  /**
+   * Homepage promo pair.
+   *
+   * @return array
+   *   Render array.
+   */
   private function renderPromoCards(): array {
     return [
       '#type' => 'container',
@@ -130,6 +174,15 @@ final class ShellController extends ControllerBase {
     ];
   }
 
+  /**
+   * One promo image-card from a cta_banner block.
+   *
+   * @param string $info
+   *   Block info label.
+   *
+   * @return array
+   *   Render array.
+   */
   private function renderPromoCardFromBlock(string $info): array {
     $block = $this->loadBlockByInfo('cta_banner', $info);
     if (!$block) {
@@ -177,6 +230,15 @@ final class ShellController extends ControllerBase {
     ];
   }
 
+  /**
+   * Section heading from a cta_banner block.
+   *
+   * @param string $info
+   *   Block info label.
+   *
+   * @return array
+   *   Render array.
+   */
   private function renderSectionHeadingBlock(string $info): array {
     $block = $this->loadBlockByInfo('cta_banner', $info);
     if (!$block) {
@@ -201,6 +263,17 @@ final class ShellController extends ControllerBase {
     ];
   }
 
+  /**
+   * Load the first published block_content matching bundle and info.
+   *
+   * @param string $bundle
+   *   Block content type.
+   * @param string $info
+   *   Block info label.
+   *
+   * @return object|null
+   *   Block entity, or NULL.
+   */
   private function loadBlockByInfo(string $bundle, string $info): ?object {
     $storage = $this->entityTypeManager()->getStorage('block_content');
     $blocks = $storage->loadByProperties([
@@ -215,6 +288,15 @@ final class ShellController extends ControllerBase {
     return $block ?: NULL;
   }
 
+  /**
+   * Split formatted HTML/plain text into trimmed lines.
+   *
+   * @param string $value
+   *   Raw field value.
+   *
+   * @return array
+   *   Non-empty lines.
+   */
   private function splitFormattedTextLines(string $value): array {
     if ($value === '') {
       return [];
@@ -228,6 +310,12 @@ final class ShellController extends ControllerBase {
     ), static fn(string $line): bool => $line !== ''));
   }
 
+  /**
+   * Homepage category-card grid from taxonomy.
+   *
+   * @return array
+   *   Render array.
+   */
   private function renderHomeCategoryCards(): array {
     $langcode = $this->languageManager()->getCurrentLanguage()->getId();
     $query = $this->entityTypeManager()->getStorage('taxonomy_term')->getQuery()
@@ -275,7 +363,17 @@ final class ShellController extends ControllerBase {
     return $cards;
   }
 
-
+  /**
+   * Map hero slider slides from a block.
+   *
+   * @param object $block
+   *   Hero slider block.
+   * @param string $langcode
+   *   Language code.
+   *
+   * @return array
+   *   Slide payloads.
+   */
   private function mapSliderSlides(object $block, string $langcode): array {
     $slides = [];
     foreach ($block->get('field_slides')->referencedEntities() as $paragraph) {
@@ -301,6 +399,17 @@ final class ShellController extends ControllerBase {
     return $slides;
   }
 
+  /**
+   * Map icon-grid items from a block.
+   *
+   * @param object $block
+   *   Icon-grid block.
+   * @param string $langcode
+   *   Language code.
+   *
+   * @return array
+   *   Icon item payloads.
+   */
   private function mapIconItems(object $block, string $langcode): array {
     $items = [];
     foreach ($block->get('field_icon_items')->referencedEntities() as $paragraph) {
@@ -320,6 +429,17 @@ final class ShellController extends ControllerBase {
     return $items;
   }
 
+  /**
+   * Render a simple img tag from a media image.
+   *
+   * @param object|null $media
+   *   Media entity.
+   * @param string $loading
+   *   Loading attribute.
+   *
+   * @return string
+   *   HTML, or empty string.
+   */
   private function renderMediaImage(?object $media, string $loading = 'lazy'): string {
     if (!$media || !method_exists($media, 'hasField') || !$media->hasField('field_media_image') || $media->get('field_media_image')->isEmpty()) {
       return '';
@@ -331,7 +451,7 @@ final class ShellController extends ControllerBase {
       return '';
     }
 
-    $src = \Drupal::service('file_url_generator')->generateString((string) $file->getFileUri());
+    $src = $this->fileUrlGenerator->generateString((string) $file->getFileUri());
     $safeSrc = htmlspecialchars($src, ENT_QUOTES, 'UTF-8');
     $safeAlt = htmlspecialchars((string) ($imageItem?->alt ?? ''), ENT_QUOTES, 'UTF-8');
     $safeLoading = htmlspecialchars($loading, ENT_QUOTES, 'UTF-8');

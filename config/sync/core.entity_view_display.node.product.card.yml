@@ -19,6 +19,9 @@ dependencies:
     - field.field.node.product.field_specs
     - field.field.node.product.field_variants
     - field.field.node.product.field_video
+    - field.field.node.product.field_demo_key
+    - field.field.node.product.field_is_demo
+    - field.field.node.product.field_weight
     - node.type.product
   module:
     - text
@@ -28,7 +31,7 @@ targetEntityType: node
 bundle: product
 mode: card
 content:
-  field_gallery:
+  field_hero_image:
     type: entity_reference_entity_view
     label: hidden
     settings:
@@ -37,34 +40,16 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
-  field_intro:
-    type: text_summary_or_trimmed
-    label: hidden
-    settings:
-      trim_length: 140
-    third_party_settings: {  }
-    weight: 2
-    region: content
-  field_kicker:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
-      link_rel: canonical
-    third_party_settings: {  }
-    weight: 1
-    region: content
-  links:
-    settings: {  }
-    third_party_settings: {  }
-    weight: 100
-    region: content
 hidden:
   field_category: true
   field_components: true
+  field_demo_key: true
   field_fabric_collections: true
-  field_hero_image: true
+  field_gallery: true
   field_interior_gallery: true
+  field_intro: true
+  field_is_demo: true
+  field_kicker: true
   field_lead: true
   field_metatag: true
   field_price_note: true
@@ -72,4 +57,6 @@ hidden:
   field_specs: true
   field_variants: true
   field_video: true
+  field_weight: true
   langcode: true
+  links: true

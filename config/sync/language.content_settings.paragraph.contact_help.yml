@@ -1,0 +1,16 @@
+uuid: c4275a97-0ce5-4e01-a848-cf9ed7707ee0
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.contact_help
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.contact_help
+target_entity_type_id: paragraph
+target_bundle: contact_help
+default_langcode: site_default
+language_alterable: true

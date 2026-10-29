@@ -19,6 +19,9 @@ dependencies:
     - field.field.node.product.field_specs
     - field.field.node.product.field_variants
     - field.field.node.product.field_video
+    - field.field.node.product.field_demo_key
+    - field.field.node.product.field_is_demo
+    - field.field.node.product.field_weight
     - node.type.product
   module:
     - user
@@ -26,20 +29,17 @@ id: node.product.teaser
 targetEntityType: node
 bundle: product
 mode: teaser
-content:
-  links:
-    settings: {  }
-    third_party_settings: {  }
-    weight: 100
-    region: content
+content: {  }
 hidden:
   field_category: true
   field_components: true
+  field_demo_key: true
   field_fabric_collections: true
   field_gallery: true
   field_hero_image: true
   field_interior_gallery: true
   field_intro: true
+  field_is_demo: true
   field_kicker: true
   field_lead: true
   field_metatag: true
@@ -48,4 +48,6 @@ hidden:
   field_specs: true
   field_variants: true
   field_video: true
+  field_weight: true
   langcode: true
+  links: true

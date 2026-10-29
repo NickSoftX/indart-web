@@ -1,0 +1,26 @@
+uuid: 34275669-1695-4dcf-95d7-e1373770f46c
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.accordion_step_item
+    - paragraphs.paragraphs_type.faq_accordion
+  module:
+    - entity_reference_revisions
+id: paragraph.faq_accordion.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: faq_accordion
+label: Items
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      accordion_step_item: accordion_step_item
+field_type: entity_reference_revisions

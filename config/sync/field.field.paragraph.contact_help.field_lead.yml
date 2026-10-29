@@ -1,0 +1,24 @@
+uuid: 00ff86bb-5134-4ecf-ac4d-9bcf3bfac998
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_lead
+    - filter.format.basic_html
+    - paragraphs.paragraphs_type.contact_help
+  module:
+    - text
+id: paragraph.contact_help.field_lead
+field_name: field_lead
+entity_type: paragraph
+bundle: contact_help
+label: Text
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text_long

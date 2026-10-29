@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.fabric_swatch.field_code
     - field.field.paragraph.fabric_swatch.field_media
     - field.field.paragraph.fabric_swatch.field_name
     - paragraphs.paragraphs_type.fabric_swatch
@@ -25,8 +26,8 @@ content:
     label: hidden
     settings:
       link_to_entity: false
-      link_rel: canonical
     third_party_settings: {  }
     weight: 1
     region: content
-hidden: {  }
+hidden:
+  field_code: true

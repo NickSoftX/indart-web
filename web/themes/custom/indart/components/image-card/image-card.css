@@ -13,6 +13,19 @@
   .card__text{opacity:0;transition:none}
   .card:hover img,.card:focus-visible img{opacity:.5}
   .card:hover .card__text,.card:focus-visible .card__text{opacity:1}
+
+  .cat-grid .card img,
+  .cat-grid .card .indart-media__img{
+    transition:transform .35s ease;
+  }
+  .cat-grid .card__text{opacity:1}
+  .cat-grid .card:hover img,
+  .cat-grid .card:focus-visible img,
+  .cat-grid .card:hover .indart-media__img,
+  .cat-grid .card:focus-visible .indart-media__img{
+    opacity:1;
+    transform:scale(1.06);
+  }
 }
 
 .promo{background:var(--c-surface);padding:calc(calc(3.333 * var(--vw)) - 29px) calc(1.25 * var(--vw));display:grid;grid-template-columns:1fr 1fr;column-gap:calc(1.04 * var(--vw))}

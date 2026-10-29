@@ -1,0 +1,71 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * Catalog domain preprocess hooks.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\paragraphs\ParagraphInterface;
+use Drupal\taxonomy\TermInterface;
+use Drupal\views\Plugin\views\query\QueryPluginBase;
+use Drupal\views\ViewExecutable;
+
+/**
+ * Implements hook_views_query_alter().
+ *
+ * Category term pages render products from the term template (card tiles).
+ * The core taxonomy_term View would otherwise list the same nodes again
+ * in the default/teaser view mode.
+ */
+function indart_catalog_views_query_alter(ViewExecutable $view, QueryPluginBase $query): void {
+  if ($view->id() !== "taxonomy_term" || !method_exists($query, "addWhereExpression")) {
+    return;
+  }
+  $tid = $view->args[0] ?? NULL;
+  if (!is_numeric($tid)) {
+    return;
+  }
+  $term = \Drupal::entityTypeManager()->getStorage("taxonomy_term")->load((int) $tid);
+  if ($term instanceof TermInterface && $term->bundle() === "category") {
+    $query->addWhereExpression(0, "1 = 0");
+  }
+}
+
+/**
+ * Implements hook_preprocess_paragraph().
+ */
+function indart_catalog_preprocess_paragraph(array &$variables): void {
+  $paragraph = $variables["paragraph"] ?? NULL;
+  if (!$paragraph instanceof ParagraphInterface || $paragraph->bundle() !== "fabric_collection_list") {
+    return;
+  }
+  if (!\Drupal::hasService("indart_catalog.fabric_collection_list_builder")) {
+    return;
+  }
+  $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
+  $variables["fabric_collections"] = \Drupal::service("indart_catalog.fabric_collection_list_builder")->build($langcode, $paragraph);
+}
+
+/**
+ * Implements hook_field_widget_single_element_string_textfield_form_alter().
+ *
+ * Empty shade names stay empty on the front; admin sees a visible placeholder.
+ */
+function indart_catalog_field_widget_single_element_string_textfield_form_alter(array &$element, FormStateInterface $form_state, array $context): void {
+  $items = $context["items"] ?? NULL;
+  if (!$items || !method_exists($items, "getFieldDefinition")) {
+    return;
+  }
+  $definition = $items->getFieldDefinition();
+  if ($definition->getTargetBundle() !== "fabric_swatch" || $definition->getName() !== "field_name") {
+    return;
+  }
+  $value = trim((string) ($element["value"]["#default_value"] ?? ""));
+  $element["value"]["#placeholder"] = (string) t("nume lipsă", [], ["context" => "indart"]);
+  if ($value === "") {
+    $element["#suffix"] = '<p class="form-item__description">' . t("Numele nuanței lipsește. Cere-l de la client — nu inventa.", [], ["context" => "indart"]) . "</p>";
+  }
+}

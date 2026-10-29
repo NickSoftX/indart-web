@@ -1,0 +1,16 @@
+uuid: 0f00425a-9af4-47ad-8849-086831454dcf
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.faq_accordion.field_items
+    - field.field.paragraph.faq_accordion.field_title
+    - paragraphs.paragraphs_type.faq_accordion
+id: paragraph.faq_accordion.default
+targetEntityType: paragraph
+bundle: faq_accordion
+mode: default
+content: {  }
+hidden:
+  field_items: true
+  field_title: true

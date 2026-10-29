@@ -10,6 +10,7 @@ dependencies:
     - field.field.taxonomy_term.fabric_collection.field_swatches
     - taxonomy.vocabulary.fabric_collection
   module:
+    - paragraphs
     - path
     - text
 id: taxonomy_term.fabric_collection.default
@@ -19,15 +20,55 @@ mode: default
 content:
   description:
     type: text_textfield
-    weight: 0
+    weight: 5
     region: content
     settings:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_colors_count:
+    type: number
+    weight: 2
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_fabric_type:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_martindale:
+    type: number
+    weight: 0
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_properties:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_swatches:
+    type: entity_reference_paragraphs
+    weight: 4
+    region: content
+    settings:
+      title: Mostră
+      title_plural: Mostre
+      edit_mode: closed
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: fabric_swatch
+    third_party_settings: {  }
   langcode:
     type: language_select
-    weight: 2
+    weight: 6
     region: content
     settings:
       include_locked: true
@@ -58,9 +99,4 @@ content:
     settings:
       display_label: true
     third_party_settings: {  }
-hidden:
-  field_colors_count: true
-  field_fabric_type: true
-  field_martindale: true
-  field_properties: true
-  field_swatches: true
+hidden: {  }

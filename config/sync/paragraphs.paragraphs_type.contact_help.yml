@@ -1,0 +1,14 @@
+uuid: 036cc34b-fb07-473f-be50-4710a2b5915a
+langcode: ro
+status: true
+dependencies:
+  module:
+    - style_options
+id: contact_help
+label: 'Contact help'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  style_options:
+    enabled: true

@@ -4,6 +4,7 @@ description: INDART site settings and utility routes for theme-driven header/foo
 package: INDART
 core_version_requirement: ^11
 dependencies:
+  - drupal:filter
   - drupal:block_content
   - drupal:focal_point
   - drupal:node

@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.media.image.field_media_image
+    - field.field.media.image.field_media_subject
     - field.field.media.image.field_proj_caption_desc
     - field.field.media.image.field_proj_caption_title
     - image.style.large
@@ -30,6 +31,7 @@ content:
     region: content
 hidden:
   created: true
+  field_media_subject: true
   field_proj_caption_desc: true
   field_proj_caption_title: true
   langcode: true

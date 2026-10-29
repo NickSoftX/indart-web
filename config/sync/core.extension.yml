@@ -33,6 +33,7 @@ module:
   image: 0
   imagemagick: 0
   indart_catalog: 0
+  indart_demo: 0
   indart_seo: 0
   indart_site: 0
   language: 0

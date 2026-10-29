@@ -49,6 +49,14 @@ final class PageContextResolver {
   }
 
   /**
+   * Node from the current request, if the route loaded one.
+   */
+  public function requestNode(): ?NodeInterface {
+    $node = $this->requestStack->getCurrentRequest()?->attributes->get("node");
+    return $node instanceof NodeInterface ? $node : NULL;
+  }
+
+  /**
    * Resolve a stable lead source slug from RO alias first.
    */
   public function sourceSlug(NodeInterface $node): string {
@@ -130,7 +138,10 @@ final class PageContextResolver {
   public function buildCustomFurnitureBreadcrumb(NodeInterface $node, string $langcode): array {
     return [
       [
-        "label" => (string) $this->stringTranslation->translate("Home", [], ["langcode" => $langcode, "context" => "indart"]),
+        "label" => (string) $this->stringTranslation->translate("Home", [], [
+          "langcode" => $langcode,
+          "context" => "indart",
+        ]),
         "url" => Url::fromRoute("<front>")->toString(),
         "current" => FALSE,
       ],
@@ -143,48 +154,82 @@ final class PageContextResolver {
   }
 
   /**
+   * Principală / Catalog crumbs shared by category and product pages.
+   *
+   * @return array<int, array{label: string, url: string, current: bool}>
+   *   Home and catalog items.
+   */
+  public function homeCatalogCrumbs(string $langcode): array {
+    $frontUrl = Url::fromRoute("<front>")->toString();
+    $prefix = trim($frontUrl, "/");
+    $catalogUrl = ($prefix !== "" ? "/" . $prefix : "") . "/catalog";
+    return [
+      [
+        "label" => (string) $this->stringTranslation->translate($langcode === "ru" ? "Главная" : "Principală", [], [
+          "context" => "indart",
+          "langcode" => $langcode,
+        ]),
+        "url" => $frontUrl,
+        "current" => FALSE,
+      ],
+      [
+        "label" => (string) $this->stringTranslation->translate($langcode === "ru" ? "Каталог" : "Catalog", [], [
+          "context" => "indart",
+          "langcode" => $langcode,
+        ]),
+        "url" => $catalogUrl,
+        "current" => FALSE,
+      ],
+    ];
+  }
+
+  /**
+   * Ancestor crumbs for a category term (root first), including the term.
+   *
+   * @return array<int, array{label: string, url: string, current: bool}>
+   *   Term hierarchy items.
+   */
+  public function termHierarchyCrumbs(TermInterface $term, string $langcode, bool $termIsCurrent): array {
+    $storage = $this->entityTypeManager->getStorage("taxonomy_term");
+    $chain = array_reverse($storage->loadAllParents((int) $term->id()));
+    $items = [];
+    $lastId = (int) $term->id();
+    foreach ($chain as $ancestor) {
+      if (!$ancestor instanceof TermInterface) {
+        continue;
+      }
+      if ($ancestor->hasTranslation($langcode)) {
+        $ancestor = $ancestor->getTranslation($langcode);
+      }
+      $isCurrent = $termIsCurrent && (int) $ancestor->id() === $lastId;
+      $items[] = [
+        "label" => (string) $ancestor->label(),
+        "url" => $isCurrent ? "" : $ancestor->toUrl()->toString(),
+        "current" => $isCurrent,
+      ];
+    }
+    return $items;
+  }
+
+  /**
    * Build product breadcrumb links.
    *
    * @return array<int, array{label: string, url: string, current: bool}>
    *   Breadcrumb payload.
    */
   public function buildProductBreadcrumb(NodeInterface $node, string $langcode): array {
-    $frontUrl = Url::fromRoute("<front>")->toString();
-    $prefix = trim($frontUrl, "/");
-    $catalogUrl = ($prefix !== "" ? "/" . $prefix : "") . "/catalog";
-    $items = [
-      [
-        "label" => (string) $this->stringTranslation->translate("Home", [], ["langcode" => $langcode, "context" => "indart"]),
-        "url" => $frontUrl,
-        "current" => FALSE,
-      ],
-      [
-        "label" => (string) $this->stringTranslation->translate("Catalog", [], ["langcode" => $langcode, "context" => "indart"]),
-        "url" => $catalogUrl,
-        "current" => FALSE,
-      ],
-    ];
-
+    $items = $this->homeCatalogCrumbs($langcode);
     if ($node->hasField("field_category") && !$node->get("field_category")->isEmpty()) {
       $term = $node->get("field_category")->entity;
       if ($term instanceof TermInterface) {
-        if ($term->hasTranslation($langcode)) {
-          $term = $term->getTranslation($langcode);
-        }
-        $items[] = [
-          "label" => $term->label(),
-          "url" => $term->toUrl()->toString(),
-          "current" => FALSE,
-        ];
+        $items = array_merge($items, $this->termHierarchyCrumbs($term, $langcode, FALSE));
       }
     }
-
     $items[] = [
       "label" => $node->label(),
       "url" => "",
       "current" => TRUE,
     ];
-
     return $items;
   }
 

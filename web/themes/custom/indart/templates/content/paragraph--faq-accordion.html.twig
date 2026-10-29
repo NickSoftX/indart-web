@@ -1,0 +1,26 @@
+{{ attach_library('indart/custom-furniture') }}
+{{ attach_library('indart/info-page') }}
+{% set heading = paragraph.field_title.value|default('')|trim %}
+{% set items = indart_faq_accordion(paragraph) %}
+<div{{ attributes.addClass('ind-c') }}>
+  <section class="faq-acc" data-cf-accordion{% if heading %} aria-labelledby="faq-acc-{{ paragraph.id() }}"{% endif %}>
+    <div class="wrap">
+      {% if heading %}
+        <h2 id="faq-acc-{{ paragraph.id() }}">{{ heading }}</h2>
+      {% endif %}
+      {% for item in items %}
+        <div class="faq-item{{ loop.first ? ' is-open' : '' }}">
+          <h3>
+            <button class="faq-q" type="button" aria-expanded="{{ loop.first ? 'true' : 'false' }}" aria-controls="faq-a-{{ item.id }}" id="faq-q-{{ item.id }}">
+              <span>{{ item.title }}</span>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 16 11"><path d="M8 10.5.3 2.8 1.7 1.4 8 7.7l6.3-6.3 1.4 1.4z"/></svg></span>
+            </button>
+          </h3>
+          <div class="faq-a" id="faq-a-{{ item.id }}" role="region" aria-labelledby="faq-q-{{ item.id }}">
+            <div><div class="faq-a__body">{{ item.text }}</div></div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>

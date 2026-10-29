@@ -1,0 +1,16 @@
+uuid: 074a0fd4-a883-4fed-9fa3-22d68e1efac4
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.fabric_swatch
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.fabric_swatch
+target_entity_type_id: paragraph
+target_bundle: fabric_swatch
+default_langcode: site_default
+language_alterable: true

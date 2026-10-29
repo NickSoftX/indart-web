@@ -9,7 +9,7 @@ dependencies:
 id: indart_product
 label: 'Product aliases'
 type: 'canonical_entities:node'
-pattern: '/catalog/[node:field_category:entity:name]/[node:title]'
+pattern: '/[node:field_category:entity:url:path]/[node:title]'
 selection_criteria:
   c4c258b8-8e03-44c1-aa0a-98719a6101ee:
     id: 'entity_bundle:node'

@@ -1,0 +1,19 @@
+uuid: d1a6f5e4-718c-4d9a-af10-4e5d6f708192
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_demo_key
+    - node.type.product
+id: node.product.field_demo_key
+field_name: field_demo_key
+entity_type: node
+bundle: product
+label: 'Demo key'
+description: 'Idempotency key from indart_demo YAML. Do not edit.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

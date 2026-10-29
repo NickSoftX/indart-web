@@ -518,40 +518,23 @@ function indart_site_product_schema(NodeInterface $node): array {
     ];
   }
 
-  $breadcrumbs = [
-    [
-      '@type' => 'ListItem',
-      'position' => 1,
-      'name' => $langcode === 'ru' ? 'Главная' : 'Principala',
-      'item' => Url::fromRoute('<front>', [], ['absolute' => TRUE])->toString(),
-    ],
-    [
-      '@type' => 'ListItem',
-      'position' => 2,
-      'name' => $langcode === 'ru' ? 'Каталог' : 'Catalog',
-      'item' => Url::fromUri('internal:/catalog', ['absolute' => TRUE])->toString(),
-    ],
-  ];
-  if ($node->hasField('field_category') && !$node->get('field_category')->isEmpty()) {
-    $term = $node->get('field_category')->entity;
-    if ($term && $term instanceof ContentEntityInterface) {
-      if ($term->hasTranslation($langcode)) {
-        $term = $term->getTranslation($langcode);
-      }
-      $breadcrumbs[] = [
-        '@type' => 'ListItem',
-        'position' => 3,
-        'name' => $term->label(),
-        'item' => $term->toUrl('canonical', ['absolute' => TRUE])->toString(),
-      ];
+  $breadcrumbs = [];
+  $crumbs = \Drupal::service('indart_site.page_context_resolver')->buildProductBreadcrumb($node, $langcode);
+  foreach ($crumbs as $index => $crumb) {
+    $itemUrl = trim((string) ($crumb['url'] ?? ''));
+    if ($itemUrl === '') {
+      $itemUrl = $url;
     }
+    elseif (!preg_match('#^https?://#i', $itemUrl)) {
+      $itemUrl = Url::fromUri('internal:' . $itemUrl, ['absolute' => TRUE])->toString();
+    }
+    $breadcrumbs[] = [
+      '@type' => 'ListItem',
+      'position' => $index + 1,
+      'name' => (string) ($crumb['label'] ?? ''),
+      'item' => $itemUrl,
+    ];
   }
-  $breadcrumbs[] = [
-    '@type' => 'ListItem',
-    'position' => count($breadcrumbs) + 1,
-    'name' => $node->label(),
-    'item' => $url,
-  ];
 
   return [
     $product,

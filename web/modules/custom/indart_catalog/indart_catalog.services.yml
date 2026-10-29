@@ -17,6 +17,22 @@ services:
       - '@file_url_generator'
       - '@file_system'
       - '@string_translation'
+  indart_catalog.fabric_collection_list_builder:
+    class: Drupal\indart_catalog\Service\FabricCollectionListBuilder
+    arguments:
+      - '@entity_type.manager'
+      - '@indart_catalog.product_content_builder'
+      - '@indart_site.media_render_builder'
+      - '@string_translation'
+  indart_catalog.category_term_view_model_builder:
+    class: Drupal\indart_catalog\Service\CategoryTermViewModelBuilder
+    arguments:
+      - '@entity_type.manager'
+      - '@entity.repository'
+      - '@indart_site.media_render_builder'
+      - '@indart_catalog.product_content_builder'
+      - '@string_translation'
+      - '@indart_site.page_context_resolver'
   indart_catalog.product_page_view_model_builder:
     class: Drupal\indart_catalog\Service\ProductPageViewModelBuilder
     arguments:
@@ -28,3 +44,4 @@ services:
       - '@indart_site.page_context_resolver'
       - '@config.factory'
       - '@string_translation'
+      - '@path_alias.manager'

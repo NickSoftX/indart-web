@@ -224,51 +224,6 @@
     });
   };
 
-  const initTabs = (box) => {
-    const tabs = Array.from(box.querySelectorAll("[role='tab']"));
-    if (tabs.length === 0) {
-      return;
-    }
-
-    const select = (tab, focus = false) => {
-      tabs.forEach((item) => {
-        const active = item === tab;
-        item.setAttribute("aria-selected", active ? "true" : "false");
-        item.tabIndex = active ? 0 : -1;
-        const panelId = item.getAttribute("aria-controls") || "";
-        const panel = panelId ? box.querySelector(`#${CSS.escape(panelId)}`) : null;
-        if (panel) {
-          panel.hidden = !active;
-        }
-      });
-      if (focus) {
-        tab.focus();
-      }
-      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
-    };
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => select(tab));
-      tab.addEventListener("keydown", (event) => {
-        const key = event.key;
-        const targetIndex = key === "ArrowRight"
-          ? (index + 1) % tabs.length
-          : key === "ArrowLeft"
-            ? (index - 1 + tabs.length) % tabs.length
-            : key === "Home"
-              ? 0
-              : key === "End"
-                ? tabs.length - 1
-                : -1;
-        if (targetIndex === -1) {
-          return;
-        }
-        event.preventDefault();
-        select(tabs[targetIndex], true);
-      });
-    });
-  };
-
   const initUploadInput = (input) => {
     input.addEventListener("change", () => {
       const row = input.closest(".form-item, .row");
@@ -591,14 +546,6 @@
     attach(context) {
       once("indart-cf-showmore", "[data-more]", context).forEach((button) => {
         initShowMoreButton(button);
-      });
-    },
-  };
-
-  Drupal.behaviors.indartCfTabs = {
-    attach(context) {
-      once("indart-faq-tabs", "[data-faq-tabs]", context).forEach((box) => {
-        initTabs(box);
       });
     },
   };

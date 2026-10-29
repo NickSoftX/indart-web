@@ -1,0 +1,16 @@
+uuid: dcde68b0-6211-47d9-8958-8d3d67332b11
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.faq_accordion
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.faq_accordion
+target_entity_type_id: paragraph
+target_bundle: faq_accordion
+default_langcode: site_default
+language_alterable: true

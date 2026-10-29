@@ -11,7 +11,7 @@ id: taxonomy_term.fabric_collection.field_fabric_type
 field_name: field_fabric_type
 entity_type: taxonomy_term
 bundle: fabric_collection
-label: 'Fabric type'
+label: Tip
 description: ''
 required: false
 translatable: true

@@ -1,0 +1,28 @@
+uuid: 07e09736-d51f-4654-8370-482b3351109b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_fabric_collections
+    - paragraphs.paragraphs_type.fabric_collection_list
+    - taxonomy.vocabulary.fabric_collection
+id: paragraph.fabric_collection_list.field_fabric_collections
+field_name: field_fabric_collections
+entity_type: paragraph
+bundle: fabric_collection_list
+label: 'Colecții țesături'
+description: 'Lasă nebifate pentru toate colecțiile publicate. Mostrele (nuanțe, poze, cod) se editează la Structură → Taxonomie → Colecții țesături.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      fabric_collection: fabric_collection
+    sort:
+      field: weight
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

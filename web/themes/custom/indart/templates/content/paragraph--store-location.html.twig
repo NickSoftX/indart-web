@@ -57,17 +57,15 @@
       </div>
 
       {% if store.indart_store_map_embed %}
-        <div class="store__map" data-store-map>
+        <div class="store__map">
           <iframe
             class="store__map-frame"
-            data-map-src="{{ store.indart_store_map_embed }}"
-            src=""
+            src="{{ store.indart_store_map_embed }}"
             title="{{ store.indart_store_map_title }}"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
-            tabindex="-1"
+            allowfullscreen
           ></iframe>
-          <button class="store__map-facade" type="button" data-map-load>{{ 'Încarcă harta'|t({}, {'context': 'indart'}) }}</button>
           {% if store.indart_store_map_open %}
             <a class="store__maplink" href="{{ store.indart_store_map_open }}" target="_blank" rel="noopener">{{ store.indart_store_map_open_label }}</a>
           {% endif %}

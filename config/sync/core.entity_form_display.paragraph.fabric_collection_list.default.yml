@@ -1,0 +1,21 @@
+uuid: 4fafe9c8-8009-4256-8305-dbec9e0822f4
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.fabric_collection_list.field_fabric_collections
+    - paragraphs.paragraphs_type.fabric_collection_list
+id: paragraph.fabric_collection_list.default
+targetEntityType: paragraph
+bundle: fabric_collection_list
+mode: default
+content:
+  field_fabric_collections:
+    type: options_buttons
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -161,6 +161,8 @@ final class MediaRenderBuilder {
       }
       $fullUrl = $this->fileUrlGenerator->generateString($file->getFileUri());
       $items[] = [
+        "media_id" => (int) $entity->id(),
+        "fid" => (int) $file->id(),
         "markup" => $this->renderMediaMarkup($entity, $langcode, $preset, [
           "sizes" => $sizes,
           "loading" => $delta === 0 ? "eager" : "lazy",

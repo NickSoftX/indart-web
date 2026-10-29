@@ -9,7 +9,7 @@ id: taxonomy_term.fabric_collection.field_properties
 field_name: field_properties
 entity_type: taxonomy_term
 bundle: fabric_collection
-label: Properties
+label: Proprietăți
 description: ''
 required: false
 translatable: true

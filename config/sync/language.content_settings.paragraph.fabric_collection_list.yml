@@ -1,0 +1,16 @@
+uuid: e2b61f33-d328-4498-be38-d5cd6dd0600d
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.fabric_collection_list
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.fabric_collection_list
+target_entity_type_id: paragraph
+target_bundle: fabric_collection_list
+default_langcode: site_default
+language_alterable: true

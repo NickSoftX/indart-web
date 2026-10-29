@@ -1,0 +1,14 @@
+uuid: 139e9f63-1fb6-4ae2-8a3d-0353bbcecfb9
+langcode: ro
+status: true
+dependencies:
+  module:
+    - style_options
+id: faq_accordion
+label: 'FAQ accordion'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  style_options:
+    enabled: true

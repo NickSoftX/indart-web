@@ -10,7 +10,7 @@ id: paragraph.fabric_swatch.field_media
 field_name: field_media
 entity_type: paragraph
 bundle: fabric_swatch
-label: 'Swatch image'
+label: Imagine
 description: ''
 required: true
 translatable: false

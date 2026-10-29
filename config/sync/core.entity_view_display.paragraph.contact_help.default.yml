@@ -1,0 +1,16 @@
+uuid: dc0d25cd-3fbf-48f1-be7f-345d53d18bc3
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.contact_help.field_lead
+    - field.field.paragraph.contact_help.field_title
+    - paragraphs.paragraphs_type.contact_help
+id: paragraph.contact_help.default
+targetEntityType: paragraph
+bundle: contact_help
+mode: default
+content: {  }
+hidden:
+  field_lead: true
+  field_title: true

@@ -9,9 +9,9 @@ id: paragraph.fabric_swatch.field_name
 field_name: field_name
 entity_type: paragraph
 bundle: fabric_swatch
-label: Name
-description: ''
-required: false
+label: 'Nume nuanță'
+description: 'Obligatoriu. Dacă lipsește, cere numele de la client — nu inventa.'
+required: true
 translatable: true
 default_value: {  }
 default_value_callback: ''

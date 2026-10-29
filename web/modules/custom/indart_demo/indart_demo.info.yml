@@ -1,0 +1,14 @@
+name: INDART Demo
+type: module
+description: 'Generates and removes disposable demo catalog products from YAML data.'
+package: INDART
+core_version_requirement: ^10 || ^11
+dependencies:
+  - drupal:node
+  - drupal:media
+  - drupal:path
+  - drupal:path_alias
+  - pathauto:pathauto
+  - paragraphs:paragraphs
+  - redirect:redirect
+  - indart_catalog

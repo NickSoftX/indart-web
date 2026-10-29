@@ -298,67 +298,6 @@
     start();
   };
 
-  const initTabs = (root) => {
-    const tabs = Array.from(root.querySelectorAll("[role='tab']"));
-    if (tabs.length === 0) {
-      return;
-    }
-    const reduced = prefersReducedMotion();
-
-    const animatePanelIn = (panel) => {
-      if (!(panel instanceof HTMLElement) || reduced) {
-        return;
-      }
-      panel.classList.remove("tabs__panel--enter");
-      // Force reflow so repeated tab switches replay the keyframe.
-      // eslint-disable-next-line no-unused-expressions
-      panel.offsetWidth;
-      panel.classList.add("tabs__panel--enter");
-      panel.addEventListener("animationend", () => {
-        panel.classList.remove("tabs__panel--enter");
-      }, { once: true });
-    };
-
-    const select = (tab, focus = false) => {
-      tabs.forEach((item) => {
-        const active = item === tab;
-        item.setAttribute("aria-selected", active ? "true" : "false");
-        item.tabIndex = active ? 0 : -1;
-        const panel = document.getElementById(item.getAttribute("aria-controls") || "");
-        if (panel) {
-          panel.hidden = !active;
-          if (active) {
-            animatePanelIn(panel);
-          }
-        }
-      });
-      if (focus) {
-        tab.focus();
-      }
-    };
-
-    tabs.forEach((tab, index) => {
-      tab.addEventListener("click", () => select(tab));
-      tab.addEventListener("keydown", (event) => {
-        let target = null;
-        if (event.key === "ArrowRight") {
-          target = tabs[(index + 1) % tabs.length];
-        } else if (event.key === "ArrowLeft") {
-          target = tabs[(index - 1 + tabs.length) % tabs.length];
-        } else if (event.key === "Home") {
-          target = tabs[0];
-        } else if (event.key === "End") {
-          target = tabs[tabs.length - 1];
-        }
-        if (!target) {
-          return;
-        }
-        event.preventDefault();
-        select(target, true);
-      });
-    });
-  };
-
   const initLiteVideo = (root) => {
     const frame = root.querySelector(".p-video__frame[data-yt]");
     const playButton = root.querySelector(".p-video__play");
@@ -385,6 +324,7 @@
     const lightboxDialog = contextRoot.querySelector("#lightbox");
     const lightboxImage = contextRoot.querySelector("#lightboxImg");
     const lightboxFrame = lightboxDialog ? lightboxDialog.querySelector(".lightbox") : null;
+    const lightboxCaption = lightboxDialog ? lightboxDialog.querySelector("#lightboxCaption") : null;
     const lightboxCounter = contextRoot.querySelector("#lightboxCounter");
     const lightboxPrevButton = contextRoot.querySelector("[data-lightbox-prev]");
     const lightboxNextButton = contextRoot.querySelector("[data-lightbox-next]");
@@ -448,9 +388,14 @@
       }
       const trigger = lightboxItems[lightboxIndex];
       const imageSource = trigger.getAttribute("data-lightbox-src") || trigger.getAttribute("href") || "";
+      const caption = trigger.getAttribute("data-lightbox-caption") || "";
       const imageInTrigger = trigger.querySelector("img");
       lightboxImage.setAttribute("src", imageSource);
-      lightboxImage.setAttribute("alt", imageInTrigger ? imageInTrigger.getAttribute("alt") || "" : "");
+      lightboxImage.setAttribute("alt", imageInTrigger ? imageInTrigger.getAttribute("alt") || caption : caption);
+      if (lightboxCaption) {
+        lightboxCaption.textContent = caption;
+        lightboxCaption.hidden = caption === "";
+      }
       if (lightboxCounter) {
         lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
       }
@@ -482,6 +427,10 @@
           }
           lightboxImage.removeAttribute("src");
           lightboxImage.setAttribute("alt", "");
+          if (lightboxCaption) {
+            lightboxCaption.textContent = "";
+            lightboxCaption.hidden = true;
+          }
           if (lightboxCounter) {
             lightboxCounter.textContent = "";
           }
@@ -620,7 +569,6 @@
   Drupal.behaviors.indartProductPage = {
     attach(context) {
       once("indart-product-gallery", ".p-gallery", context).forEach((root) => initGallery(root));
-      once("indart-product-tabs", "[data-tabs]", context).forEach((root) => initTabs(root));
       once("indart-product-video", ".p-video", context).forEach((root) => initLiteVideo(root));
       once("indart-product-dialogs", ".node--type-product", context).forEach((root) => initDialogs(root));
       once("indart-product-projects", ".p-projects", context).forEach((root) => initProjectsSlider(root));

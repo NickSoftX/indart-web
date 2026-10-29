@@ -19,6 +19,9 @@ dependencies:
     - field.field.node.product.field_specs
     - field.field.node.product.field_variants
     - field.field.node.product.field_video
+    - field.field.node.product.field_demo_key
+    - field.field.node.product.field_is_demo
+    - field.field.node.product.field_weight
     - node.type.product
   module:
     - entity_reference_revisions
@@ -106,9 +109,12 @@ content:
 hidden:
   field_category: true
   field_components: true
+  field_demo_key: true
   field_hero_image: true
+  field_is_demo: true
   field_kicker: true
   field_lead: true
   field_metatag: true
   field_price_note: true
+  field_weight: true
   langcode: true

@@ -28,6 +28,8 @@ settings:
       - code
       - '|'
       - sourceEditing
+      - insertTable
+      - style
   plugins:
     ckeditor5_heading:
       enabled_headings:
@@ -57,6 +59,24 @@ settings:
         - '<h4 id>'
         - '<h5 id>'
         - '<h6 id>'
+        - '<table>'
+        - '<caption>'
+        - '<tbody>'
+        - '<thead>'
+        - '<tfoot>'
+        - '<tr>'
+        - '<td colspan rowspan data-label>'
+        - '<th colspan rowspan scope>'
+        - '<p class="note">'
+    ckeditor5_style:
+      styles:
+        -
+          label: Note
+          element: '<p class="note">'
+    ckeditor5_table:
+      properties:
+        table: true
+        cell: true
 image_upload:
   status: true
   scheme: public

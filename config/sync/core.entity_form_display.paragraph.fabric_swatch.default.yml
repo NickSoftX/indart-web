@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.fabric_swatch.field_code
     - field.field.paragraph.fabric_swatch.field_media
     - field.field.paragraph.fabric_swatch.field_name
     - paragraphs.paragraphs_type.fabric_swatch
@@ -13,9 +14,17 @@ targetEntityType: paragraph
 bundle: fabric_swatch
 mode: default
 content:
+  field_code:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 32
+      placeholder: ''
+    third_party_settings: {  }
   field_media:
     type: media_library_widget
-    weight: 1
+    weight: 2
     region: content
     settings:
       media_types: {  }
@@ -26,7 +35,7 @@ content:
     region: content
     settings:
       size: 60
-      placeholder: ''
+      placeholder: 'nume lipsă'
     third_party_settings: {  }
 hidden:
   created: true

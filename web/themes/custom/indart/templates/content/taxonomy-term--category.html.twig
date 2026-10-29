@@ -1,0 +1,57 @@
+{{ attach_library('indart/category-term') }}
+{% set cat = category|default({}) %}
+<div{{ attributes.addClass('cat-term') }}>
+  {% if cat.breadcrumb %}
+    <nav class="bc-band" aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
+      <div class="wrap">
+        <ol class="breadcrumb">
+          {% for crumb in cat.breadcrumb %}
+            <li>
+              {% if crumb.current %}
+                <span aria-current="page">{{ crumb.label }}</span>
+              {% else %}
+                <a href="{{ crumb.url }}">{{ crumb.label }}</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </nav>
+  {% endif %}
+
+  <header class="cat-term__head">
+    <h1 class="h-sec">{{ cat.title|default(name) }}</h1>
+  </header>
+
+  {% if cat.tabs %}
+    <nav class="cat-term__tabs" aria-label="{{ 'Subcategorii'|t({}, {'context': 'indart'}) }}">
+      <ul>
+        {% for tab in cat.tabs %}
+          <li>
+            <a href="{{ tab.url }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+
+  {% if cat.description %}
+    <div class="cat-term__desc">{{ cat.description|raw }}</div>
+  {% endif %}
+
+  {% if cat.products %}
+    <div class="cat-term__grid">
+      {% for product in cat.products %}
+        <a class="cat-tile" href="{{ product.url }}">
+          <span class="cat-tile__media">{{ product.image }}</span>
+          <span class="cat-tile__name">{{ product.title }}</span>
+          {% if product.price %}
+            <span class="cat-tile__price">{{ product.price }}</span>
+          {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="cat-term__empty">{{ cat.empty_label|default('În curând…'|t({}, {'context': 'indart'})) }}</p>
+  {% endif %}
+</div>

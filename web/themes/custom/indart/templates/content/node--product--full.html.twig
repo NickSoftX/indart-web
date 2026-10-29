@@ -61,14 +61,14 @@
               <div class="spec__row">
                 <dt>{{ row.label }}:</dt>
                 <dd>
-                  {% for value in row.values %}
-                    {% if not loop.first %}, {% endif %}
-                    {% if value.is_default %}
+                  {%- for value in row.values -%}
+                    {%- if not loop.first %} / {% endif -%}
+                    {%- if value.is_default -%}
                       {{ value.text }}
-                    {% else %}
+                    {%- else -%}
                       <span class="opt">{{ value.text }}</span>
-                    {% endif %}
-                  {% endfor %}
+                    {%- endif -%}
+                  {%- endfor -%}
                 </dd>
               </div>
             {% endfor %}
@@ -92,12 +92,12 @@
                 {% if fabric.swatches is not empty %}
                   <div class="fabric__swatches">
                     {% for swatch in fabric.swatches %}
-                      <figure class="media-zoom media-zoom--swatch">
+                      <button type="button" class="media-zoom media-zoom--swatch"{% if swatch.full %} data-lightbox-src="{{ swatch.full }}" data-lightbox-group="swatches-{{ fabric.id|default('product') }}"{% if swatch.caption %} data-lightbox-caption="{{ swatch.caption }}"{% endif %}{% endif %} aria-label="{{ swatch.caption|default(swatch.alt) }}">
                         {{ swatch.markup }}
                         {% if swatch.caption %}
-                          <figcaption class="swatch__caption">{{ swatch.caption }}</figcaption>
+                          <span class="swatch__caption">{{ swatch.caption }}</span>
                         {% endif %}
-                      </figure>
+                      </button>
                     {% endfor %}
                   </div>
                 {% endif %}
@@ -137,7 +137,9 @@
           <img src="{{ product.video.poster_url }}" alt="" loading="lazy">
         {% endif %}
         <button class="p-video__play" type="button" aria-label="{{ 'Play product video'|t({}, {'context': 'indart'}) }}">
-          <svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.2 34 .2 34 .2S12.7.2 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C0 13 0 24 0 24s0 11 1.5 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.8 34 47.8 34 47.8s21.3 0 26.6-1.5c2.9-.8 5.1-3.1 5.9-6C68 35 68 24 68 24s0-11-1.5-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+          <span class="p-video__play-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          </span>
         </button>
       </div>
     </section>
@@ -284,6 +286,7 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
       </button>
       <img id="lightboxImg" alt="">
+      <p id="lightboxCaption" class="lightbox__caption" hidden></p>
       <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="{{ 'Next image'|t({}, {'context': 'indart'}) }}">
         <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
       </button>

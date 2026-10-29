@@ -1,0 +1,14 @@
+uuid: 321e3f5a-ad7a-49e0-be1f-f90ee294ea57
+langcode: ro
+status: true
+dependencies:
+  module:
+    - style_options
+id: breadcrumb_band
+label: 'Breadcrumb band'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  style_options:
+    enabled: true

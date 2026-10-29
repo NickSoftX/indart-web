@@ -1,0 +1,37 @@
+{{ attach_library('indart/info-page') }}
+{% set help = indart_contact_help(paragraph) %}
+<div{{ attributes }}>
+  <section class="help" aria-labelledby="help-{{ paragraph.id() }}">
+    <div class="wrap">
+      {% if help.title %}
+        <h2 id="help-{{ paragraph.id() }}">{{ help.title }}</h2>
+      {% endif %}
+      {% if help.text %}
+        {{ help.text|raw }}
+      {% endif %}
+      {% if help.phones %}
+        <p class="help__phones">{{ help.call_label }}
+          {% for phone in help.phones %}
+            <a href="tel:{{ phone.href }}">{{ phone.label }}</a>{% if not loop.last %}; {% endif %}
+          {% endfor %}
+        </p>
+      {% endif %}
+      {% if help.messengers %}
+        <p>{{ help.write_label }}</p>
+        <div class="help__btns">
+          {% for button in help.messengers %}
+            <a class="msg-btn msg-btn--{{ button.key }}" href="{{ button.url }}" target="_blank" rel="noopener">{{ button.label }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if help.shops %}
+        <p>{{ help.visit_label }}</p>
+        <ul class="help__shops">
+          {% for shop in help.shops %}
+            <li><a href="{{ shop.url }}">{{ shop.label }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </section>
+</div>

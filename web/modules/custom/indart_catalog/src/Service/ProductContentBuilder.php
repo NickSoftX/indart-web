@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\indart_catalog\Service;
 
+use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
@@ -18,7 +19,7 @@ use Drupal\views\Views;
 final class ProductContentBuilder {
 
   /**
-   *
+   * Constructs a ProductContentBuilder object.
    */
   public function __construct(
     private readonly EntityRepositoryInterface $entityRepository,
@@ -218,9 +219,10 @@ final class ProductContentBuilder {
    * Build fabric groups payload from referenced fabric collections.
    *
    * @return array<int, array{
+   *   id: string,
    *   name: string,
    *   props: array<int, string>,
-   *   swatches: array<int, array{media: object, caption: string, alt: string}>
+   *   swatches: array<int, array{media: object, caption: string, alt: string, full: string}>
    *   }>
    *   Fabric group payload.
    */
@@ -231,67 +233,126 @@ final class ProductContentBuilder {
 
     $items = [];
     foreach ($node->get("field_fabric_collections")->referencedEntities() as $term) {
-      $sourceTerm = $term->getUntranslated();
-      $entity = $this->translate($term, $langcode);
-      $collectionName = trim((string) $entity->label());
-      if ($collectionName === "") {
-        continue;
+      $mapped = $this->mapFabricCollection($term, $langcode);
+      if ($mapped !== []) {
+        $items[] = $mapped;
       }
-
-      $swatches = [];
-      $swatchSource = $entity;
-      if ((!$swatchSource->hasField("field_swatches") || $swatchSource->get("field_swatches")->isEmpty())
-        && $sourceTerm->hasField("field_swatches") && !$sourceTerm->get("field_swatches")->isEmpty()) {
-        $swatchSource = $sourceTerm;
-      }
-      if ($swatchSource->hasField("field_swatches") && !$swatchSource->get("field_swatches")->isEmpty()) {
-        $swatchIndex = 1;
-        foreach ($swatchSource->get("field_swatches")->referencedEntities() as $swatch) {
-          $swatchMedia = NULL;
-          $swatchCaption = "";
-          if ($swatch instanceof ParagraphInterface) {
-            $sourceSwatch = $swatch->getUntranslated();
-            $swatchEntity = $this->translate($swatch, $langcode);
-            $mediaSource = $swatchEntity;
-            if ((!$mediaSource->hasField("field_media") || $mediaSource->get("field_media")->isEmpty())
-              && $sourceSwatch->hasField("field_media") && !$sourceSwatch->get("field_media")->isEmpty()) {
-              $mediaSource = $sourceSwatch;
-            }
-            $swatchMedia = $mediaSource->hasField("field_media") ? $mediaSource->get("field_media")->entity : NULL;
-            $swatchCaption = trim((string) ($swatchEntity->get("field_name")->value ?? ""));
-          }
-          else {
-            $swatchMedia = $swatch;
-          }
-          if (!$swatchMedia) {
-            $swatchIndex++;
-            continue;
-          }
-
-          if ($swatchCaption !== "" && preg_match('/(\.webp|362318_|shade)/i', $swatchCaption)) {
-            $swatchCaption = "";
-          }
-          $swatchAlt = $langcode === "ru"
-            ? sprintf("%s, оттенок %d", $collectionName, $swatchIndex)
-            : sprintf("%s, nuanța %d", $collectionName, $swatchIndex);
-
-          $swatches[] = [
-            "media" => $swatchMedia,
-            "caption" => $swatchCaption,
-            "alt" => $swatchAlt,
-          ];
-          $swatchIndex++;
-        }
-      }
-
-      $items[] = [
-        "name" => $collectionName,
-        "props" => $this->buildFabricProperties($entity, $langcode),
-        "swatches" => $swatches,
-      ];
     }
 
     return $items;
+  }
+
+  /**
+   * Map one fabric_collection term into the product/materials payload.
+   *
+   * @param object $term
+   *   The fabric_collection taxonomy term.
+   * @param string $langcode
+   *   Language code.
+   *
+   * @return array{
+   *   id: string,
+   *   name: string,
+   *   props: array<int, string>,
+   *   swatches: array<int, array{media: object, caption: string, alt: string, full: string}>
+   *   }
+   *   Mapped collection, or empty when the term has no displayable name.
+   */
+  public function mapFabricCollection(object $term, string $langcode): array {
+    $sourceTerm = method_exists($term, "getUntranslated") ? $term->getUntranslated() : $term;
+    $entity = $this->translate($term, $langcode);
+    $collectionName = trim((string) $entity->label());
+    if ($collectionName === "") {
+      return [];
+    }
+
+    $swatches = [];
+    $swatchSource = $entity;
+    if ((!$swatchSource->hasField("field_swatches") || $swatchSource->get("field_swatches")->isEmpty())
+      && $sourceTerm->hasField("field_swatches") && !$sourceTerm->get("field_swatches")->isEmpty()) {
+      $swatchSource = $sourceTerm;
+    }
+    if ($swatchSource->hasField("field_swatches") && !$swatchSource->get("field_swatches")->isEmpty()) {
+      $swatchIndex = 1;
+      foreach ($swatchSource->get("field_swatches")->referencedEntities() as $swatch) {
+        $swatchMedia = NULL;
+        $swatchCaption = "";
+        $swatchCode = "";
+        if ($swatch instanceof ParagraphInterface) {
+          $sourceSwatch = $swatch->getUntranslated();
+          $swatchEntity = $this->translate($swatch, $langcode);
+          $mediaSource = $swatchEntity;
+          if ((!$mediaSource->hasField("field_media") || $mediaSource->get("field_media")->isEmpty())
+            && $sourceSwatch->hasField("field_media") && !$sourceSwatch->get("field_media")->isEmpty()) {
+            $mediaSource = $sourceSwatch;
+          }
+          $swatchMedia = $mediaSource->hasField("field_media") ? $mediaSource->get("field_media")->entity : NULL;
+          $swatchCaption = trim((string) ($swatchEntity->get("field_name")->value ?? ""));
+          if ($sourceSwatch->hasField("field_code")) {
+            $swatchCode = trim((string) ($sourceSwatch->get("field_code")->value ?? ""));
+          }
+        }
+        else {
+          $swatchMedia = $swatch;
+        }
+        if (!$swatchMedia) {
+          $swatchIndex++;
+          continue;
+        }
+
+        if ($swatchCaption !== "" && preg_match('/(\.webp|362318_|shade)/i', $swatchCaption)) {
+          $swatchCaption = "";
+        }
+        $displayCaption = $swatchCaption !== ""
+          ? $swatchCaption
+          : $this->swatchFallbackCaption($collectionName, $swatchCode, $swatchIndex);
+
+        $swatches[] = [
+          "media" => $swatchMedia,
+          "caption" => $displayCaption,
+          "alt" => $displayCaption,
+          "full" => $this->mediaFullUrl($swatchMedia),
+        ];
+        $swatchIndex++;
+      }
+    }
+
+    return [
+      "id" => Html::getId($collectionName),
+      "name" => $collectionName,
+      "props" => $this->buildFabricProperties($entity, $langcode),
+      "swatches" => $swatches,
+    ];
+  }
+
+  /**
+   * Lowest published variant price on a product.
+   *
+   * @param \Drupal\node\NodeInterface $node
+   *   Product node.
+   *
+   * @return float
+   *   Minimum variant price, or 0 when none exist.
+   */
+  public function minVariantPrice(NodeInterface $node): float {
+    $min = 0.0;
+    if (!$node->hasField("field_variants") || $node->get("field_variants")->isEmpty()) {
+      return $min;
+    }
+    foreach ($node->get("field_variants")->referencedEntities() as $paragraph) {
+      $item = $this->translate($paragraph, $node->language()->getId());
+      if (!$item->hasField("field_price")) {
+        continue;
+      }
+      $price = $this->numericValue((string) ($item->get("field_price")->value ?? ""));
+      if ($price <= 0) {
+        continue;
+      }
+      if ($min <= 0 || $price < $min) {
+        $min = $price;
+      }
+    }
+    return $min;
   }
 
   /**
@@ -330,6 +391,30 @@ final class ProductContentBuilder {
       return $this->fileUrlGenerator->generateString($uri);
     }
     return "";
+  }
+
+  /**
+   * Frontend caption when the shade name is empty (admin keeps the field blank).
+   */
+  private function swatchFallbackCaption(string $collectionName, string $code, int $index): string {
+    $suffix = $code !== "" ? $code : sprintf("%02d", $index);
+    return $collectionName . " · " . $suffix;
+  }
+
+  /**
+   * Original file URL for a media image, if the file exists locally.
+   */
+  private function mediaFullUrl(object $media): string {
+    if (!method_exists($media, "hasField")
+      || !$media->hasField("field_media_image")
+      || $media->get("field_media_image")->isEmpty()) {
+      return "";
+    }
+    $file = $media->get("field_media_image")->entity;
+    if (!$file || !method_exists($file, "getFileUri")) {
+      return "";
+    }
+    return $this->resolveFullImageUrl((string) $file->getFileUri());
   }
 
   /**

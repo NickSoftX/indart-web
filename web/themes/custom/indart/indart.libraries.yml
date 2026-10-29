@@ -6,6 +6,7 @@ global:
       css/tokens.css: {}
       css/style-options.css: {}
       css/base.css: {}
+      css/tabs.css: {}
       components/hero-slider/hero-slider.css: {}
       components/hero-intro/hero-intro.css: {}
       components/image-card/image-card.css: {}
@@ -18,6 +19,18 @@ global:
   js:
     components/hero-slider/hero-slider.js: {}
     components/site-header/site-header.js: {}
+    js/tabs.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+media-zoom:
+  version: VERSION
+  css:
+    theme:
+      components/media-zoom/media-zoom.css: {}
+  js:
+    components/media-zoom/media-zoom.js: {}
   dependencies:
     - core/drupal
     - core/once
@@ -32,6 +45,7 @@ product-page:
   dependencies:
     - core/drupal
     - core/once
+    - indart/media-zoom
 
 custom-furniture:
   version: VERSION
@@ -65,3 +79,29 @@ contact-page:
   dependencies:
     - core/drupal
     - core/once
+
+info-page:
+  version: VERSION
+  css:
+    theme:
+      components/info-page/info-page.css: {}
+  dependencies:
+    - core/drupal
+
+category-term:
+  version: VERSION
+  css:
+    theme:
+      components/category-term/category-term.css: {}
+      components/info-page/info-page.css: {}
+  dependencies:
+    - core/drupal
+
+fabric-collection-list:
+  version: VERSION
+  css:
+    theme:
+      components/fabric-collection-list/fabric-collection-list.css: {}
+  dependencies:
+    - core/drupal
+    - indart/media-zoom

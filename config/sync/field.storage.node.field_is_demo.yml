@@ -1,0 +1,18 @@
+uuid: a8f3c2d1-4e5b-4a67-9c8d-1b2a3c4d5e6f
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_is_demo
+field_name: field_is_demo
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

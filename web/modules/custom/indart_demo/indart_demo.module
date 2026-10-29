@@ -1,0 +1,58 @@
+<?php
+
+/**
+ * @file
+ * INDART demo catalog content helpers.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\views\Plugin\views\query\QueryPluginBase;
+use Drupal\views\Plugin\views\query\Sql;
+use Drupal\views\ViewExecutable;
+
+/**
+ * Implements hook_form_views_exposed_form_alter().
+ */
+function indart_demo_form_views_exposed_form_alter(array &$form, FormStateInterface $form_state): void {
+  $view = $form_state->get("view");
+  if (!$view instanceof ViewExecutable) {
+    $view = $form["#view"] ?? NULL;
+  }
+  if (!$view instanceof ViewExecutable || $view->id() !== "content") {
+    return;
+  }
+  $form["demo"] = [
+    "#type" => "select",
+    "#title" => t("Demo"),
+    "#options" => [
+      "" => t("- Any -"),
+      "1" => t("Demo"),
+      "0" => t("Real"),
+    ],
+    "#default_value" => \Drupal::request()->query->get("demo", ""),
+  ];
+}
+
+/**
+ * Implements hook_views_query_alter().
+ */
+function indart_demo_views_query_alter(ViewExecutable $view, QueryPluginBase $query): void {
+  if ($view->id() !== "content" || !$query instanceof Sql) {
+    return;
+  }
+  $demo = \Drupal::request()->query->get("demo");
+  if ($demo === NULL || $demo === "") {
+    return;
+  }
+  $alias = $query->ensureTable("node__field_is_demo");
+  if (!is_string($alias) || $alias === "") {
+    return;
+  }
+  if ($demo === "1") {
+    $query->addWhere(0, $alias . ".field_is_demo_value", 1, "=");
+    return;
+  }
+  $query->addWhereExpression(0, $alias . ".field_is_demo_value IS NULL OR " . $alias . ".field_is_demo_value = 0");
+}

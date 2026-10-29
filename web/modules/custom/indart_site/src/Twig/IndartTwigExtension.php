@@ -14,6 +14,7 @@ use Drupal\indart_site\Service\CustomFurnitureViewModelBuilder;
 use Drupal\indart_site\Service\LeadWebformViewBuilder;
 use Drupal\indart_site\Service\MediaRenderBuilder;
 use Drupal\indart_site\Service\PageContextResolver;
+use Drupal\indart_site\Service\RemainingPagesViewModelBuilder;
 use Drupal\indart_site\Service\ThemeContentBuilder;
 use Drupal\node\NodeInterface;
 use Twig\Extension\AbstractExtension;
@@ -24,6 +25,9 @@ use Twig\TwigFunction;
  */
 final class IndartTwigExtension extends AbstractExtension {
 
+  /**
+   * Constructs an IndartTwigExtension object.
+   */
   public function __construct(
     private readonly LanguageManagerInterface $languageManager,
     private readonly PathMatcherInterface $pathMatcher,
@@ -35,6 +39,7 @@ final class IndartTwigExtension extends AbstractExtension {
     private readonly CustomFurnitureViewModelBuilder $customFurnitureViewModelBuilder,
     private readonly LeadWebformViewBuilder $leadWebformViewBuilder,
     private readonly ContactParagraphViewModelBuilder $contactParagraphViewModelBuilder,
+    private readonly RemainingPagesViewModelBuilder $remainingPagesViewModelBuilder,
   ) {}
 
   /**
@@ -65,13 +70,31 @@ final class IndartTwigExtension extends AbstractExtension {
       new TwigFunction('indart_contact_webform', $this->contactWebform(...)),
       new TwigFunction('indart_store_location', $this->storeLocation(...)),
       new TwigFunction('indart_contact_url', $this->contactUrl(...)),
+      new TwigFunction('indart_page_breadcrumb', $this->pageBreadcrumb(...)),
+      new TwigFunction('indart_contact_help', $this->contactHelp(...)),
+      new TwigFunction('indart_faq_accordion', $this->faqAccordion(...)),
     ];
   }
 
+  /**
+   * Current content language code.
+   *
+   * @return string
+   *   Language code.
+   */
   public function langcode(): string {
     return $this->languageManager->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   }
 
+  /**
+   * Render an icon media entity for Twig.
+   *
+   * @param object|null $media
+   *   Icon media entity.
+   *
+   * @return array
+   *   Icon markup payload.
+   */
   public function icon(?object $media): array {
     if (!$media) {
       return [];
@@ -79,6 +102,19 @@ final class IndartTwigExtension extends AbstractExtension {
     return $this->mediaRenderBuilder->renderIconMarkup($media, $this->langcode());
   }
 
+  /**
+   * Render media markup for a named image preset.
+   *
+   * @param object|null $media
+   *   Media entity.
+   * @param string $preset
+   *   Responsive image preset machine name.
+   * @param array $options
+   *   Render options (sizes, loading, alt).
+   *
+   * @return mixed
+   *   Media markup payload.
+   */
   public function media(?object $media, string $preset = '', array $options = []): mixed {
     if (!$media) {
       return [];
@@ -86,6 +122,15 @@ final class IndartTwigExtension extends AbstractExtension {
     return $this->mediaRenderBuilder->renderMediaMarkup($media, $this->langcode(), $preset !== '' ? $preset : NULL, $options);
   }
 
+  /**
+   * Render a hero poster image.
+   *
+   * @param object|null $media
+   *   Poster media entity.
+   *
+   * @return mixed
+   *   Poster markup payload.
+   */
   public function heroPoster(?object $media): mixed {
     if (!$media) {
       return [];
@@ -93,6 +138,15 @@ final class IndartTwigExtension extends AbstractExtension {
     return $this->mediaRenderBuilder->renderHeroPosterMarkup($media, $this->langcode());
   }
 
+  /**
+   * Render a product hero image.
+   *
+   * @param object|null $media
+   *   Hero media entity.
+   *
+   * @return mixed
+   *   Hero markup payload.
+   */
   public function productHero(?object $media): mixed {
     if (!$media) {
       return [];
@@ -100,6 +154,15 @@ final class IndartTwigExtension extends AbstractExtension {
     return $this->mediaRenderBuilder->renderProductHeroMarkup($media, $this->langcode());
   }
 
+  /**
+   * Desktop/tablet/mobile hero video source URLs.
+   *
+   * @param object|null $paragraph
+   *   Hero paragraph.
+   *
+   * @return array
+   *   Source URLs keyed by breakpoint.
+   */
   public function heroVideoSources(?object $paragraph): array {
     if (!$paragraph) {
       return ['desktop' => '', 'tablet' => '', 'mobile' => ''];
@@ -107,10 +170,25 @@ final class IndartTwigExtension extends AbstractExtension {
     return $this->themeContentBuilder->heroVideoSources($paragraph);
   }
 
+  /**
+   * Front-page H1 title, empty on other routes.
+   *
+   * @return string
+   *   Page title.
+   */
   public function frontTitle(): string {
     return $this->pathMatcher->isFrontPage() ? $this->pageContextResolver->frontPageTitle($this->langcode()) : '';
   }
 
+  /**
+   * Map an image_card paragraph.
+   *
+   * @param object|null $paragraph
+   *   Image card paragraph.
+   *
+   * @return array
+   *   Card payload.
+   */
   public function imageCard(?object $paragraph): array {
     if (!$paragraph) {
       return [
@@ -124,13 +202,22 @@ final class IndartTwigExtension extends AbstractExtension {
     return $this->themeContentBuilder->mapImageCardParagraph($paragraph, $this->langcode());
   }
 
+  /**
+   * Embed a View, or the homepage category cards for catalog/home displays.
+   *
+   * @param object|null $paragraph
+   *   Views-block paragraph.
+   *
+   * @return mixed
+   *   Renderable View or category-card payload.
+   */
   public function viewsBlock(?object $paragraph): mixed {
     if (!$paragraph || !method_exists($paragraph, 'hasField')) {
       return [];
     }
     $viewId = trim((string) ($paragraph->get('field_view_machine_name')->value ?? ''));
     $displayId = trim((string) ($paragraph->get('field_view_display_id')->value ?? ''));
-    if ($viewId === 'category_cards' && $displayId === 'block_home') {
+    if ($viewId === 'category_cards' && in_array($displayId, ['block_home', 'block_catalog'], TRUE)) {
       return $this->themeContentBuilder->buildHomeCategoryCards($this->langcode());
     }
     if ($viewId !== '' && $displayId !== '') {
@@ -139,6 +226,15 @@ final class IndartTwigExtension extends AbstractExtension {
     return [];
   }
 
+  /**
+   * Custom-furniture page breadcrumb.
+   *
+   * @param object|null $paragraph
+   *   Breadcrumb paragraph.
+   *
+   * @return array
+   *   Breadcrumb items.
+   */
   public function customFurnitureBreadcrumb(?object $paragraph): array {
     $node = $this->contextNode($paragraph);
     if (!$node) {
@@ -147,6 +243,15 @@ final class IndartTwigExtension extends AbstractExtension {
     return $this->pageContextResolver->buildCustomFurnitureBreadcrumb($node, $this->langcode());
   }
 
+  /**
+   * Single video URL and poster.
+   *
+   * @param object|null $paragraph
+   *   Video paragraph.
+   *
+   * @return array
+   *   Video payload.
+   */
   public function video(?object $paragraph): array {
     if (!$paragraph) {
       return ['url' => '', 'poster' => ''];
@@ -158,6 +263,15 @@ final class IndartTwigExtension extends AbstractExtension {
     ];
   }
 
+  /**
+   * Video grid items.
+   *
+   * @param object|null $paragraph
+   *   Video-grid paragraph.
+   *
+   * @return array
+   *   Grid items.
+   */
   public function videoGrid(?object $paragraph): array {
     if (!$paragraph) {
       return [];
@@ -165,6 +279,15 @@ final class IndartTwigExtension extends AbstractExtension {
     return $this->customFurnitureViewModelBuilder->buildVideoGridItems($paragraph);
   }
 
+  /**
+   * Accordion gallery items.
+   *
+   * @param object|null $paragraph
+   *   Accordion-gallery paragraph.
+   *
+   * @return array
+   *   Gallery items.
+   */
   public function accordionGallery(?object $paragraph): array {
     if (!$paragraph) {
       return [];
@@ -177,6 +300,15 @@ final class IndartTwigExtension extends AbstractExtension {
     );
   }
 
+  /**
+   * Accordion step items.
+   *
+   * @param object|null $paragraph
+   *   Accordion-steps paragraph.
+   *
+   * @return array
+   *   Step items.
+   */
   public function accordionSteps(?object $paragraph): array {
     if (!$paragraph) {
       return [];
@@ -188,6 +320,15 @@ final class IndartTwigExtension extends AbstractExtension {
     );
   }
 
+  /**
+   * Image grid payload including lightbox group and mobile limit.
+   *
+   * @param object|null $paragraph
+   *   Image-grid paragraph.
+   *
+   * @return array
+   *   Grid payload.
+   */
   public function imageGrid(?object $paragraph): array {
     if (!$paragraph) {
       return [
@@ -218,6 +359,15 @@ final class IndartTwigExtension extends AbstractExtension {
     ];
   }
 
+  /**
+   * Logo-grid items.
+   *
+   * @param object|null $paragraph
+   *   Logo-grid paragraph.
+   *
+   * @return array
+   *   Logo items.
+   */
   public function logoItems(?object $paragraph): array {
     if (!$paragraph) {
       return [];
@@ -229,6 +379,15 @@ final class IndartTwigExtension extends AbstractExtension {
     );
   }
 
+  /**
+   * CTA button list.
+   *
+   * @param object|null $paragraph
+   *   CTA-buttons paragraph.
+   *
+   * @return array
+   *   Button payloads.
+   */
   public function ctaButtons(?object $paragraph): array {
     if (!$paragraph) {
       return [];
@@ -236,6 +395,15 @@ final class IndartTwigExtension extends AbstractExtension {
     return $this->customFurnitureViewModelBuilder->buildCtaButtons($paragraph, $this->langcode());
   }
 
+  /**
+   * FAQ tabs payload.
+   *
+   * @param object|null $paragraph
+   *   FAQ-tabs paragraph.
+   *
+   * @return array
+   *   Tab payloads.
+   */
   public function faqTabs(?object $paragraph): array {
     if (!$paragraph) {
       return [];
@@ -248,7 +416,13 @@ final class IndartTwigExtension extends AbstractExtension {
   }
 
   /**
+   * Final CTA banner, including consultation dialog copy and form.
+   *
+   * @param object|null $paragraph
+   *   CTA-banner paragraph.
+   *
    * @return array<string, mixed>
+   *   Banner payload.
    */
   public function ctaBanner(?object $paragraph): array {
     $langcode = $this->langcode();
@@ -293,6 +467,15 @@ final class IndartTwigExtension extends AbstractExtension {
     ];
   }
 
+  /**
+   * Custom-furniture lead webform render array.
+   *
+   * @param object|null $paragraph
+   *   Webform paragraph.
+   *
+   * @return mixed
+   *   Webform render array.
+   */
   public function customFurnitureWebform(?object $paragraph): mixed {
     if (!$paragraph) {
       return [];
@@ -300,6 +483,15 @@ final class IndartTwigExtension extends AbstractExtension {
     return $this->leadWebformViewBuilder->buildCustomFurnitureWebform($paragraph, $this->langcode(), $this->contextNode($paragraph));
   }
 
+  /**
+   * Contact-page lead webform render array.
+   *
+   * @param object|null $paragraph
+   *   Webform paragraph.
+   *
+   * @return mixed
+   *   Webform render array.
+   */
   public function contactWebform(?object $paragraph): mixed {
     if (!$paragraph) {
       return [];
@@ -308,7 +500,13 @@ final class IndartTwigExtension extends AbstractExtension {
   }
 
   /**
+   * Store location paragraph payload.
+   *
+   * @param object|null $paragraph
+   *   Store-location paragraph.
+   *
    * @return array<string, mixed>
+   *   Location payload.
    */
   public function storeLocation(?object $paragraph): array {
     if (!$paragraph) {
@@ -317,10 +515,64 @@ final class IndartTwigExtension extends AbstractExtension {
     return $this->contactParagraphViewModelBuilder->build($paragraph, $this->langcode());
   }
 
+  /**
+   * Localized contact page URL.
+   *
+   * @return string
+   *   Contact URL.
+   */
   public function contactUrl(): string {
     return $this->pageContextResolver->contactUrl($this->langcode());
   }
 
+  /**
+   * In-flow breadcrumb for marketing pages.
+   *
+   * @param object|null $paragraph
+   *   The breadcrumb paragraph.
+   *
+   * @return array<int, array{label: string, url: string, current: bool}>
+   *   Breadcrumb items.
+   */
+  public function pageBreadcrumb(?object $paragraph): array {
+    return $this->remainingPagesViewModelBuilder->pageBreadcrumb($paragraph, $this->langcode());
+  }
+
+  /**
+   * Contact-help block payload for info pages.
+   *
+   * @param object|null $paragraph
+   *   The contact_help paragraph.
+   *
+   * @return array<string, mixed>
+   *   Title, body, phones, messengers, and showrooms.
+   */
+  public function contactHelp(?object $paragraph): array {
+    return $this->remainingPagesViewModelBuilder->contactHelp($paragraph, $this->langcode());
+  }
+
+  /**
+   * FAQ accordion items from a faq_accordion paragraph.
+   *
+   * @param object|null $paragraph
+   *   The faq_accordion paragraph.
+   *
+   * @return array<int, array{title: string, text: mixed, id: string}>
+   *   Accordion items.
+   */
+  public function faqAccordion(?object $paragraph): array {
+    return $this->remainingPagesViewModelBuilder->faqAccordion($paragraph, $this->langcode());
+  }
+
+  /**
+   * Parent node of a paragraph, or the node from the current route.
+   *
+   * @param object|null $paragraph
+   *   Paragraph entity.
+   *
+   * @return \Drupal\node\NodeInterface|null
+   *   Context node, if any.
+   */
   private function contextNode(?object $paragraph): ?NodeInterface {
     if ($paragraph && method_exists($paragraph, 'getParentEntity')) {
       $parent = $paragraph->getParentEntity();

@@ -1,0 +1,9 @@
+uuid: 7c1e9a24-6b50-4d8f-9e2a-1f3c5d7e9a0b
+langcode: ro
+status: true
+dependencies: {  }
+name: 'Media subject'
+vid: media_subject
+description: 'What an image actually shows, tagged by looking at the file.'
+weight: 0
+new_revision: false

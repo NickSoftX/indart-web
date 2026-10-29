@@ -1,0 +1,14 @@
+uuid: 11aa7df6-dbc1-4ea6-a3de-250785aca5e8
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.fabric_collection_list.field_fabric_collections
+    - paragraphs.paragraphs_type.fabric_collection_list
+id: paragraph.fabric_collection_list.default
+targetEntityType: paragraph
+bundle: fabric_collection_list
+mode: default
+content: {  }
+hidden:
+  field_fabric_collections: true

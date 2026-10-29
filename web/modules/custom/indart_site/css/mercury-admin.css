@@ -24,3 +24,17 @@
   max-width: 100%;
   box-sizing: border-box;
 }
+
+.me-edit-screen mercury-dialog .form-checkboxes,
+.me-edit-screen mercury-dialog .form-radios {
+  max-width: 100%;
+}
+
+.me-edit-screen mercury-dialog .form-checkboxes .form-item,
+.me-edit-screen mercury-dialog .form-radios .form-item {
+  margin-block: 0.4rem;
+}
+
+.me-edit-screen mercury-dialog .form-item__description {
+  max-width: 100%;
+}

@@ -107,17 +107,29 @@ function indart_preprocess_taxonomy_term(array &$variables): void {
   if (!$term instanceof TermInterface || $term->bundle() !== "category") {
     return;
   }
-  if (($variables["view_mode"] ?? "") !== "card") {
-    return;
-  }
-
-  if (!\Drupal::hasService("indart_site.block_content_view_model_builder")) {
-    return;
-  }
-
+  $viewMode = (string) ($variables["view_mode"] ?? "");
   $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
-  $variables["indart_category_card_image"] = \Drupal::service("indart_site.block_content_view_model_builder")
-    ->buildCategoryCardImage($term, $langcode);
+
+  if ($viewMode === "card") {
+    if (!\Drupal::hasService("indart_site.block_content_view_model_builder")) {
+      return;
+    }
+    $variables["indart_category_card_image"] = \Drupal::service("indart_site.block_content_view_model_builder")
+      ->buildCategoryCardImage($term, $langcode);
+    return;
+  }
+
+  if ($viewMode !== "full") {
+    return;
+  }
+  if (!\Drupal::hasService("indart_catalog.category_term_view_model_builder")) {
+    return;
+  }
+  $variables["#attached"]["library"][] = "indart/category-term";
+  $variables["category"] = \Drupal::service("indart_catalog.category_term_view_model_builder")->build($term, $langcode);
+  $variables["content"] = [];
+  $variables["#cache"]["tags"][] = "node_list:product";
+  $variables["#cache"]["contexts"][] = "languages:language_content";
 }
 
 /**
@@ -152,6 +164,13 @@ function indart_preprocess_paragraph(array &$variables): void {
   $langcode = \Drupal::languageManager()->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
   if ($paragraph->hasTranslation($langcode)) {
     $variables["paragraph"] = $paragraph->getTranslation($langcode);
+    $paragraph = $variables["paragraph"];
+  }
+
+  if (method_exists($paragraph, "bundle") && $paragraph->bundle() === "image_text"
+    && method_exists($paragraph, "getBehaviorSetting")
+    && (string) $paragraph->getBehaviorSetting("style_options", "layout") === "1") {
+    $variables["attributes"]["class"][] = "so-layout--image-left";
   }
 }
 

@@ -1,0 +1,16 @@
+uuid: 6fc78130-999a-4e23-b290-6a11af18646f
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.rich_text
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.rich_text
+target_entity_type_id: paragraph
+target_bundle: rich_text
+default_langcode: site_default
+language_alterable: true

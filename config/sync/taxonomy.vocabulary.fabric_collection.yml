@@ -2,8 +2,8 @@ uuid: d5f8c43b-ac49-4744-854e-19bdbae23553
 langcode: ro
 status: true
 dependencies: {  }
-name: 'Fabric collection'
+name: 'Colecții țesături'
 vid: fabric_collection
-description: null
+description: 'Colecție de țesături: nume, proprietăți, mostre. Produsele referă termenii; pagina /materiale îi listează.'
 weight: 0
 new_revision: false

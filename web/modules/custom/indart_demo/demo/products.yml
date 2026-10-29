@@ -1,0 +1,539 @@
+# Demo catalog. Images are media IDs tagged in media-subjects.yml.
+# Only products with matching real photos. No sofas/mattresses/kitchens.
+
+defaults:
+  bed:
+    fabrics: true
+    kicker: { ro: Patul, ru: Кровать }
+    price_note:
+      ro: '*Prețul afișat nu include salteaua. Costul final depinde de categoria de stofă.'
+      ru: '*Цена не включает матрас. Итог зависит от категории ткани.'
+  set:
+    fabrics: true
+    kicker: { ro: Setul, ru: Гарнитур }
+  dressing:
+    fabrics: false
+    kicker: { ro: Dressingul, ru: Гардеробная }
+  living:
+    fabrics: false
+    kicker: { ro: Livingul, ru: Гостиная }
+  office:
+    fabrics: false
+    kicker: { ro: Biroul, ru: Кабинет }
+  commercial:
+    fabrics: false
+    kicker: { ro: Mobilierul, ru: Мебель }
+
+products:
+  - key: corina
+    type: bed
+    fabrics: true
+    title: { ro: Corina, ru: Корина }
+    category: Mobilier tapițat
+    subcategory: Paturi tapițate
+    weight: 20
+    hero: 368
+    gallery: [368]
+    interior: []
+    lead:
+      ro: '<p>Corina are un capăt rotunjit, tapitat pe tot conturul, fără muchii ascuțite. Silueta stă jos, pe un soclu moale.</p><p>Două lățimi de dormit. Fără ladă — volumul rămâne aerisit, ușor de aspirat pe dedesubt.</p>'
+      ru: '<p>У Corina скруглённое изголовье, обитое по контуру, без острых рёбер. Низкий силуэт на мягком цоколе.</p><p>Две ширины спального места. Без ящика — объём лёгкий, пол доступен.</p>'
+    specs:
+      - { label: { ro: Lungime, ru: Длина }, value: { ro: '2180 mm', ru: '2180 мм' } }
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '1740 / 1940 mm', ru: '1740 / 1940 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '980 mm', ru: '980 мм' } }
+      - { label: { ro: Loc de dormit, ru: Спальное место }, value: { ro: '1600 × 2000 / 1800 × 2000 mm', ru: '1600 × 2000 / 1800 × 2000 мм' } }
+      - { label: { ro: Bază, ru: Основание }, value: { ro: 'grilaj ortopedic', ru: 'ортопедическое основание' } }
+      - { label: { ro: Ladă de depozitare, ru: Ящик }, value: { ro: 'nu', ru: 'нет' } }
+      - { label: { ro: Cadru, ru: Каркас }, value: { ro: 'lemn, metal', ru: 'дерево, металл' } }
+      - { label: { ro: Umplutură, ru: Наполнение }, value: { ro: 'spumă HR', ru: 'ППУ HR' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '21–30 zile lucrătoare', ru: '21–30 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'Corina 1.6', ru: 'Корина 1.6' }, dimensions: '1740 × 2180 mm', price: 34000 }
+      - { name: { ro: 'Corina 1.8', ru: 'Корина 1.8' }, dimensions: '1940 × 2180 mm', price: 36500 }
+
+  - key: mia
+    type: bed
+    fabrics: true
+    title: { ro: Mia, ru: Миа }
+    category: Mobilier tapițat
+    subcategory: Paturi tapițate
+    weight: 30
+    hero: 369
+    gallery: [369]
+    interior: []
+    lead:
+      ro: '<p>Mia are un capăt înalt, ușor înfășurat, în velur cărămiziu. Noptierele-puf repetă aceeași tapițerie.</p><p>Loc de dormit 160 / 180 × 200. Cadru combinat, bază lamele, fără ladă.</p>'
+      ru: '<p>У Mia высокое слегка обёрнутое изголовье в терракотовом велюре. Пуфы-тумбы в той же ткани.</p><p>Спальное место 160 / 180 × 200. Комбинированный каркас, ламели, без ящика.</p>'
+    specs:
+      - { label: { ro: Lungime, ru: Длина }, value: { ro: '2220 mm', ru: '2220 мм' } }
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '1780 / 1980 mm', ru: '1780 / 1980 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '1280 mm', ru: '1280 мм' } }
+      - { label: { ro: Loc de dormit, ru: Спальное место }, value: { ro: '1600 × 2000 / 1800 × 2000 mm', ru: '1600 × 2000 / 1800 × 2000 мм' } }
+      - { label: { ro: Bază, ru: Основание }, value: { ro: 'lamele 8 mm', ru: 'ламели 8 мм' } }
+      - { label: { ro: Ladă de depozitare, ru: Ящик }, value: { ro: 'nu', ru: 'нет' } }
+      - { label: { ro: Cadru, ru: Каркас }, value: { ro: 'lemn, placaj', ru: 'дерево, фанера' } }
+      - { label: { ro: Umplutură, ru: Наполнение }, value: { ro: 'spumă HR, vată siliconată', ru: 'ППУ HR, синтепон' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '21–30 zile lucrătoare', ru: '21–30 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'Mia 1.6', ru: 'Миа 1.6' }, dimensions: '1780 × 2220 mm', price: 34000 }
+      - { name: { ro: 'Mia 1.8', ru: 'Миа 1.8' }, dimensions: '1980 × 2220 mm', price: 36500 }
+
+  - key: kubo
+    type: bed
+    fabrics: true
+    title: { ro: Kubo, ru: Кубо }
+    category: Mobilier tapițat
+    subcategory: Paturi tapițate
+    weight: 40
+    hero: 370
+    gallery: [370]
+    interior: []
+    lead:
+      ro: '<p>Kubo este un pat drept, cu capăt din trei panouri și soclu jos, în stofă nisip. Noptierele sunt corpuri separate, pe picioare metalice.</p><p>Fără ladă. Bază grilaj. Două lățimi de saltea.</p>'
+      ru: '<p>Kubo — прямая кровать с изголовьем из трёх панелей и низким цоколем, ткань песочная. Тумбы отдельные, на металлических ножках.</p><p>Без ящика. Решётка. Две ширины матраса.</p>'
+    specs:
+      - { label: { ro: Lungime, ru: Длина }, value: { ro: '2160 mm', ru: '2160 мм' } }
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '1720 / 1920 mm', ru: '1720 / 1920 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '1050 mm', ru: '1050 мм' } }
+      - { label: { ro: Loc de dormit, ru: Спальное место }, value: { ro: '1600 × 2000 / 1800 × 2000 mm', ru: '1600 × 2000 / 1800 × 2000 мм' } }
+      - { label: { ro: Bază, ru: Основание }, value: { ro: 'grilaj ortopedic', ru: 'ортопедическое основание' } }
+      - { label: { ro: Ladă de depozitare, ru: Ящик }, value: { ro: 'nu', ru: 'нет' } }
+      - { label: { ro: Cadru, ru: Каркас }, value: { ro: 'lemn masiv', ru: 'массив' } }
+      - { label: { ro: Umplutură, ru: Наполнение }, value: { ro: 'spumă HR', ru: 'ППУ HR' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '18–28 zile lucrătoare', ru: '18–28 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'Kubo 1.6', ru: 'Кубо 1.6' }, dimensions: '1720 × 2160 mm', price: 34000 }
+      - { name: { ro: 'Kubo 1.8', ru: 'Кубо 1.8' }, dimensions: '1920 × 2160 mm', price: 36500 }
+
+  - key: vellora
+    type: bed
+    fabrics: true
+    title: { ro: Vellora, ru: Веллора }
+    category: Mobilier tapițat
+    subcategory: Paturi tapițate
+    weight: 50
+    hero: 371
+    gallery: [371]
+    interior: []
+    lead:
+      ro: '<p>Vellora are capăt canalizat vertical, în velur turcoaz. Noptierele sunt integrate în același blat.</p><p>Loc 160 / 180 × 200. Fără ladă. Picioarele sunt în soclu.</p>'
+      ru: '<p>Vellora — вертикальные каналы на изголовье, бирюзовый велюр. Тумбы в одной столешнице.</p><p>Место 160 / 180 × 200. Без ящика. Ножки в цоколе.</p>'
+    specs:
+      - { label: { ro: Lungime, ru: Длина }, value: { ro: '2240 mm', ru: '2240 мм' } }
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '1800 / 2000 mm', ru: '1800 / 2000 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '1100 mm', ru: '1100 мм' } }
+      - { label: { ro: Loc de dormit, ru: Спальное место }, value: { ro: '1600 × 2000 / 1800 × 2000 mm', ru: '1600 × 2000 / 1800 × 2000 мм' } }
+      - { label: { ro: Bază, ru: Основание }, value: { ro: 'grilaj ortopedic', ru: 'ортопедическое основание' } }
+      - { label: { ro: Ladă de depozitare, ru: Ящик }, value: { ro: 'nu', ru: 'нет' } }
+      - { label: { ro: Cadru, ru: Каркас }, value: { ro: 'lemn, metal', ru: 'дерево, металл' } }
+      - { label: { ro: Umplutură, ru: Наполнение }, value: { ro: 'spumă HR, holofiber', ru: 'ППУ HR, холофайбер' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '21–30 zile lucrătoare', ru: '21–30 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'Vellora 1.6', ru: 'Веллора 1.6' }, dimensions: '1800 × 2240 mm', price: 34000 }
+      - { name: { ro: 'Vellora 1.8', ru: 'Веллора 1.8' }, dimensions: '2000 × 2240 mm', price: 36500 }
+
+  - key: gracia
+    type: bed
+    fabrics: true
+    title: { ro: Gracia, ru: Грация }
+    category: Mobilier tapițat
+    subcategory: Paturi tapițate
+    weight: 60
+    hero: 372
+    gallery: [372]
+    interior: []
+    lead:
+      ro: '<p>Gracia este un pat clasic, cu captonaj chesterfield pe capăt și picioare înalte vizibile. Stofa de serie este crem, mată.</p><p>Ladă nu. Bază grilaj. 160 / 180 × 200.</p>'
+      ru: '<p>Gracia — классика с каретной стяжкой и видимыми ножками. Серийная ткань кремовая, матовая.</p><p>Без ящика. Решётка. 160 / 180 × 200.</p>'
+    specs:
+      - { label: { ro: Lungime, ru: Длина }, value: { ro: '2150 mm', ru: '2150 мм' } }
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '1700 / 1900 mm', ru: '1700 / 1900 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '1320 mm', ru: '1320 мм' } }
+      - { label: { ro: Loc de dormit, ru: Спальное место }, value: { ro: '1600 × 2000 / 1800 × 2000 mm', ru: '1600 × 2000 / 1800 × 2000 мм' } }
+      - { label: { ro: Bază, ru: Основание }, value: { ro: 'grilaj ortopedic', ru: 'ортопедическое основание' } }
+      - { label: { ro: Ladă de depozitare, ru: Ящик }, value: { ro: 'nu', ru: 'нет' } }
+      - { label: { ro: Picioare, ru: Ножки }, value: { ro: 'h 140 mm, lemn', ru: 'h 140 мм, дерево' } }
+      - { label: { ro: Umplutură, ru: Наполнение }, value: { ro: 'spumă HR, nasturi acoperiți', ru: 'ППУ HR, обтянутые пуговицы' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '24–32 zile lucrătoare', ru: '24–32 рабочих дня' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'Gracia 1.6', ru: 'Грация 1.6' }, dimensions: '1700 × 2150 mm', price: 34000 }
+      - { name: { ro: 'Gracia 1.8', ru: 'Грация 1.8' }, dimensions: '1900 × 2150 mm', price: 36500 }
+
+  - key: lira
+    type: bed
+    fabrics: true
+    title: { ro: Lira, ru: Лира }
+    category: Mobilier tapițat
+    subcategory: Paturi tapițate
+    weight: 70
+    hero: 373
+    gallery: [373]
+    interior: []
+    lead:
+      ro: '<p>Lira are un capăt drept, jos, în velur măsliniu. Soclul este plin, noptierele sunt cuburi mate, albe.</p><p>160 / 180 × 200. Fără ladă. Cadru lemn + metal.</p>'
+      ru: '<p>У Lira прямое низкое изголовье в оливковом велюре. Глухой цоколь, белые матовые кубы-тумбы.</p><p>160 / 180 × 200. Без ящика. Каркас дерево + металл.</p>'
+    specs:
+      - { label: { ro: Lungime, ru: Длина }, value: { ro: '2140 mm', ru: '2140 мм' } }
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '1700 / 1900 mm', ru: '1700 / 1900 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '920 mm', ru: '920 мм' } }
+      - { label: { ro: Loc de dormit, ru: Спальное место }, value: { ro: '1600 × 2000 / 1800 × 2000 mm', ru: '1600 × 2000 / 1800 × 2000 мм' } }
+      - { label: { ro: Bază, ru: Основание }, value: { ro: 'grilaj ortopedic', ru: 'ортопедическое основание' } }
+      - { label: { ro: Ladă de depozitare, ru: Ящик }, value: { ro: 'nu', ru: 'нет' } }
+      - { label: { ro: Cadru, ru: Каркас }, value: { ro: 'lemn, metal', ru: 'дерево, металл' } }
+      - { label: { ro: Umplutură, ru: Наполнение }, value: { ro: 'spumă HR', ru: 'ППУ HR' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '18–28 zile lucrătoare', ru: '18–28 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'Lira 1.6', ru: 'Лира 1.6' }, dimensions: '1700 × 2140 mm', price: 34000 }
+      - { name: { ro: 'Lira 1.8', ru: 'Лира 1.8' }, dimensions: '1900 × 2140 mm', price: 36500 }
+
+  - key: mona-liza
+    type: bed
+    fabrics: true
+    title: { ro: 'Mona Liza', ru: 'Мона Лиза' }
+    category: Mobilier tapițat
+    subcategory: Paturi tapițate
+    weight: 80
+    hero: 374
+    gallery: [374]
+    interior: []
+    lead:
+      ro: '<p>Mona Liza are capătul despărțit în două volume, în velur cărămiziu. Noptierele sunt îngropate în același blat de lemn, sub un brâu de marmură.</p><p>180 × 200 de serie; 160 la cerere. Fără ladă.</p>'
+      ru: '<p>У Mona Liza изголовье из двух объёмов, терракотовый велюр. Тумбы утоплены в общую деревянную столешницу под мраморным поясом.</p><p>Серия 180 × 200; 160 по запросу. Без ящика.</p>'
+    specs:
+      - { label: { ro: Lungime, ru: Длина }, value: { ro: '2260 mm', ru: '2260 мм' } }
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '1940 / 2140 mm', ru: '1940 / 2140 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '1080 mm', ru: '1080 мм' } }
+      - { label: { ro: Loc de dormit, ru: Спальное место }, value: { ro: '1600 × 2000 / 1800 × 2000 mm', ru: '1600 × 2000 / 1800 × 2000 мм' } }
+      - { label: { ro: Bază, ru: Основание }, value: { ro: 'grilaj ortopedic', ru: 'ортопедическое основание' } }
+      - { label: { ro: Ladă de depozitare, ru: Ящик }, value: { ro: 'nu', ru: 'нет' } }
+      - { label: { ro: Cadru, ru: Каркас }, value: { ro: 'lemn masiv', ru: 'массив' } }
+      - { label: { ro: Umplutură, ru: Наполнение }, value: { ro: 'spumă HR, holofiber', ru: 'ППУ HR, холофайбер' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '24–32 zile lucrătoare', ru: '24–32 рабочих дня' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'Mona Liza 1.6', ru: 'Мона Лиза 1.6' }, dimensions: '1940 × 2260 mm', price: 34000 }
+      - { name: { ro: 'Mona Liza 1.8', ru: 'Мона Лиза 1.8' }, dimensions: '2140 × 2260 mm', price: 36500 }
+
+  - key: eliza
+    type: bed
+    fabrics: true
+    title: { ro: Eliza, ru: Элиза }
+    category: Mobilier tapițat
+    subcategory: Paturi tapițate
+    weight: 90
+    hero: 376
+    gallery: [376]
+    interior: []
+    lead:
+      ro: '<p>Eliza are un capăt pernă, jos, în stofă gri. Soclul este tapițat, noptierele sunt corpuri de lemn separate.</p><p>160 / 180 × 200. Fără ladă. Bază lamele.</p>'
+      ru: '<p>У Eliza низкое подушкообразное изголовье, серая ткань. Цоколь мягкий, тумбы — отдельные деревянные корпуса.</p><p>160 / 180 × 200. Без ящика. Ламели.</p>'
+    specs:
+      - { label: { ro: Lungime, ru: Длина }, value: { ro: '2180 mm', ru: '2180 мм' } }
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '1740 / 1940 mm', ru: '1740 / 1940 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '900 mm', ru: '900 мм' } }
+      - { label: { ro: Loc de dormit, ru: Спальное место }, value: { ro: '1600 × 2000 / 1800 × 2000 mm', ru: '1600 × 2000 / 1800 × 2000 мм' } }
+      - { label: { ro: Bază, ru: Основание }, value: { ro: 'lamele 8 mm', ru: 'ламели 8 мм' } }
+      - { label: { ro: Ladă de depozitare, ru: Ящик }, value: { ro: 'nu', ru: 'нет' } }
+      - { label: { ro: Cadru, ru: Каркас }, value: { ro: 'lemn, placaj', ru: 'дерево, фанера' } }
+      - { label: { ro: Umplutură, ru: Наполнение }, value: { ro: 'spumă HR', ru: 'ППУ HR' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '18–28 zile lucrătoare', ru: '18–28 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'Eliza 1.6', ru: 'Элиза 1.6' }, dimensions: '1740 × 2180 mm', price: 34000 }
+      - { name: { ro: 'Eliza 1.8', ru: 'Элиза 1.8' }, dimensions: '1940 × 2180 mm', price: 36500 }
+
+  - key: loft
+    type: bed
+    fabrics: true
+    title: { ro: Loft, ru: Лофт }
+    category: Dormitor
+    subcategory: Paturi
+    weight: 20
+    hero: 378
+    gallery: [378]
+    interior: []
+    lead:
+      ro: '<p>Loft este un pat platformă, jos, în velur portocaliu, cu picioare metalice vizibile. Capătul este drept, subțire.</p><p>140 / 160 × 200. Fără ladă. Înălțime de la sol 280 mm.</p>'
+      ru: '<p>Loft — низкая кровать-платформа в оранжевом велюре, видимые металлические ножки. Прямое тонкое изголовье.</p><p>140 / 160 × 200. Без ящика. Высота от пола 280 мм.</p>'
+    specs:
+      - { label: { ro: Lungime, ru: Длина }, value: { ro: '2120 mm', ru: '2120 мм' } }
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '1540 / 1740 mm', ru: '1540 / 1740 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '780 mm', ru: '780 мм' } }
+      - { label: { ro: Loc de dormit, ru: Спальное место }, value: { ro: '1400 × 2000 / 1600 × 2000 mm', ru: '1400 × 2000 / 1600 × 2000 мм' } }
+      - { label: { ro: Bază, ru: Основание }, value: { ro: 'grilaj ortopedic', ru: 'ортопедическое основание' } }
+      - { label: { ro: Ladă de depozitare, ru: Ящик }, value: { ro: 'nu', ru: 'нет' } }
+      - { label: { ro: Picioare, ru: Ножки }, value: { ro: 'h 150 mm, metal', ru: 'h 150 мм, металл' } }
+      - { label: { ro: Umplutură, ru: Наполнение }, value: { ro: 'spumă HR', ru: 'ППУ HR' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '18–25 zile lucrătoare', ru: '18–25 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'Loft 1.4', ru: 'Лофт 1.4' }, dimensions: '1540 × 2120 mm', price: 34000 }
+      - { name: { ro: 'Loft 1.6', ru: 'Лофт 1.6' }, dimensions: '1740 × 2120 mm', price: 36500 }
+
+  - key: newday
+    type: bed
+    fabrics: true
+    title: { ro: Newday, ru: Ньюдей }
+    category: Dormitor
+    subcategory: Paturi
+    weight: 30
+    hero: 379
+    gallery: [379]
+    interior: []
+    lead:
+      ro: '<p>Newday are capătul din panouri pătrate, cu lumină în rosturi. Soclul este plin, noptierele sunt integrate în același blat.</p><p>160 / 180 × 200. Fără ladă. Cadru lemn.</p>'
+      ru: '<p>У Newday изголовье из квадратных панелей с подсветкой в швах. Глухой цоколь, тумбы в общей столешнице.</p><p>160 / 180 × 200. Без ящика. Деревянный каркас.</p>'
+    specs:
+      - { label: { ro: Lungime, ru: Длина }, value: { ro: '2200 mm', ru: '2200 мм' } }
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '1760 / 1960 mm', ru: '1760 / 1960 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '1020 mm', ru: '1020 мм' } }
+      - { label: { ro: Loc de dormit, ru: Спальное место }, value: { ro: '1600 × 2000 / 1800 × 2000 mm', ru: '1600 × 2000 / 1800 × 2000 мм' } }
+      - { label: { ro: Bază, ru: Основание }, value: { ro: 'grilaj ortopedic', ru: 'ортопедическое основание' } }
+      - { label: { ro: Ladă de depozitare, ru: Ящик }, value: { ro: 'nu', ru: 'нет' } }
+      - { label: { ro: Cadru, ru: Каркас }, value: { ro: 'lemn masiv', ru: 'массив' } }
+      - { label: { ro: Umplutură, ru: Наполнение }, value: { ro: 'spumă HR, holofiber', ru: 'ППУ HR, холофайбер' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '21–30 zile lucrătoare', ru: '21–30 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'Newday 1.6', ru: 'Ньюдей 1.6' }, dimensions: '1760 × 2200 mm', price: 34000 }
+      - { name: { ro: 'Newday 1.8', ru: 'Ньюдей 1.8' }, dimensions: '1960 × 2200 mm', price: 36500 }
+
+  - key: set-alba
+    type: set
+    fabrics: true
+    title: { ro: 'Set Alba', ru: 'Гарнитур Альба' }
+    category: Dormitor
+    subcategory: Seturi
+    weight: 70
+    hero: 21
+    gallery: [21, 24, 25]
+    interior: [26]
+    lead:
+      ro: '<p>Set Alba este un dormitor cu pat tapițat, noptiere integrate și dulapuri suspendate deasupra capătului, în MDF mat nisip/ciocolată.</p><p>Pat 160 × 200. Dulapurile de sus au amortizoare. Fără ladă sub somieră.</p>'
+      ru: '<p>Гарнитур Альба: мягкая кровать, встроенные тумбы и навесные шкафы над изголовьем, матовый МДФ песок/шоколад.</p><p>Кровать 160 × 200. Верхние шкафы с доводчиками. Без ящика под основанием.</p>'
+    specs:
+      - { label: { ro: Componență, ru: Состав }, value: { ro: 'pat 160, 2 noptiere, dulapuri suspendate', ru: 'кровать 160, 2 тумбы, навесные шкафы' } }
+      - { label: { ro: Loc de dormit, ru: Спальное место }, value: { ro: '1600 × 2000 / 1800 × 2000 mm', ru: '1600 × 2000 / 1800 × 2000 мм' } }
+      - { label: { ro: Bază, ru: Основание }, value: { ro: 'grilaj ortopedic', ru: 'ортопедическое основание' } }
+      - { label: { ro: Ladă de depozitare, ru: Ящик }, value: { ro: 'nu', ru: 'нет' } }
+      - { label: { ro: Material dulapuri, ru: Материал шкафов }, value: { ro: 'MDF vopsit mat', ru: 'крашеный матовый МДФ' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '30–40 zile lucrătoare', ru: '30–40 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'Alba 160', ru: 'Альба 160' }, dimensions: 'pat 1600 × 2000 mm', price: 28600 }
+      - { name: { ro: 'Alba 180', ru: 'Альба 180' }, dimensions: 'pat 1800 × 2000 mm', price: 31200 }
+
+  - key: dressing-loft
+    type: dressing
+    fabrics: false
+    title: { ro: 'Dressing Loft', ru: 'Dressing Loft' }
+    category: Dulapuri
+    weight: 20
+    hero: 3
+    gallery: [3, 2]
+    interior: []
+    lead:
+      ro: '<p>Dressing Loft închide un perete cu uși mate și un corp vitrină, cu LED pe polițe. Interiorul are bară, polițe și sertare.</p><p>Producție după lungimea peretelui. Fără prag la podea.</p>'
+      ru: '<p>Dressing Loft закрывает стену матовыми дверями и витриной с LED на полках. Внутри штанга, полки и ящики.</p><p>По длине стены. Без порога у пола.</p>'
+    specs:
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '3200 / 4000 mm', ru: '3200 / 4000 мм' } }
+      - { label: { ro: Adâncime, ru: Глубина }, value: { ro: '600 mm', ru: '600 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '2400 mm', ru: '2400 мм' } }
+      - { label: { ro: Uși, ru: Двери }, value: { ro: 'batante + vitrină', ru: 'распашные + витрина' } }
+      - { label: { ro: Material, ru: Материал }, value: { ro: 'MDF vopsit, sticlă', ru: 'крашеный МДФ, стекло' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '21–35 zile lucrătoare', ru: '21–35 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'linia 3.2 m', ru: 'линия 3.2 м' }, dimensions: '3200 × 600 × 2400 mm', price: 28600 }
+      - { name: { ro: 'linia 4.0 m', ru: 'линия 4.0 м' }, dimensions: '4000 × 600 × 2400 mm', price: 35400 }
+
+  - key: walk-in
+    type: dressing
+    fabrics: false
+    title: { ro: 'Walk-In Atelier', ru: 'Walk-In Atelier' }
+    category: Dulapuri
+    weight: 30
+    hero: 346
+    gallery: [346, 348, 338]
+    interior: []
+    lead:
+      ro: '<p>Walk-In Atelier este o garderobă deschisă, cu LED pe polițe, bară de haine și uși de sticlă. Producție pe lungimea peretelui.</p>'
+      ru: '<p>Walk-In Atelier — открытая гардеробная с LED на полках, штангой и стеклянными дверями. По длине стены.</p>'
+    specs:
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '2800 / 3600 mm', ru: '2800 / 3600 мм' } }
+      - { label: { ro: Adâncime, ru: Глубина }, value: { ro: '650 mm', ru: '650 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '2500 mm', ru: '2500 мм' } }
+      - { label: { ro: Uși, ru: Двери }, value: { ro: 'sticlă + cadru aluminiu', ru: 'стекло + алюминий' } }
+      - { label: { ro: Material, ru: Материал }, value: { ro: 'MDF vopsit, sticlă', ru: 'крашеный МДФ, стекло' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '21–35 zile lucrătoare', ru: '21–35 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'linia 2.8 m', ru: 'линия 2.8 м' }, dimensions: '2800 × 650 × 2500 mm', price: 28600 }
+      - { name: { ro: 'linia 3.6 m', ru: 'линия 3.6 м' }, dimensions: '3600 × 650 × 2500 mm', price: 35400 }
+
+  - key: comoara
+    type: living
+    fabrics: false
+    title: { ro: Comoara, ru: Комода }
+    category: 'Mobilier living'
+    weight: 10
+    hero: 343
+    gallery: [343, 274, 333]
+    interior: []
+    lead:
+      ro: '<p>Comoara este un perete TV cu corpuri suspendate, nișă pentru ecran și iluminare LED. Producție după lățimea peretelui.</p>'
+      ru: '<p>Комода — ТВ-стенка с навесными корпусами, нишей под экран и LED. По ширине стены.</p>'
+    specs:
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '2800 / 3600 mm', ru: '2800 / 3600 мм' } }
+      - { label: { ro: Adâncime, ru: Глубина }, value: { ro: '420 mm', ru: '420 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '1800 / 2200 mm', ru: '1800 / 2200 мм' } }
+      - { label: { ro: Material, ru: Материал }, value: { ro: 'MDF vopsit mat', ru: 'крашеный матовый МДФ' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '21–30 zile lucrătoare', ru: '21–30 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'linia 2.8 m', ru: 'линия 2.8 м' }, dimensions: '2800 × 420 × 1800 mm', price: 8900 }
+      - { name: { ro: 'linia 3.6 m', ru: 'линия 3.6 м' }, dimensions: '3600 × 420 × 2200 mm', price: 10200 }
+
+  - key: nubo
+    type: living
+    fabrics: false
+    title: { ro: Nubo, ru: Нубо }
+    category: 'Mobilier living'
+    weight: 20
+    hero: 351
+    gallery: [351, 332, 271]
+    interior: []
+    lead:
+      ro: '<p>Nubo combină peretele TV cu un birou integrat și corpuri suspendate. Blatul continuu, sertare cu amortizoare.</p>'
+      ru: '<p>Nubo соединяет ТВ-стенку со встроенным столом и навесными корпусами. Сплошная столешница, ящики с доводчиками.</p>'
+    specs:
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '3200 / 4000 mm', ru: '3200 / 4000 мм' } }
+      - { label: { ro: Adâncime, ru: Глубина }, value: { ro: '450 mm', ru: '450 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '1600 mm', ru: '1600 мм' } }
+      - { label: { ro: Material, ru: Материал }, value: { ro: 'MDF furnir, vopsit', ru: 'шпонированный МДФ' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '24–32 zile lucrătoare', ru: '24–32 рабочих дня' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'linia 3.2 m', ru: 'линия 3.2 м' }, dimensions: '3200 × 450 × 1600 mm', price: 24600 }
+      - { name: { ro: 'linia 4.0 m', ru: 'линия 4.0 м' }, dimensions: '4000 × 450 × 1600 mm', price: 31200 }
+
+  - key: linea
+    type: living
+    fabrics: false
+    title: { ro: Linea, ru: Линеа }
+    category: 'Mobilier living'
+    weight: 30
+    hero: 292
+    gallery: [292, 272, 344]
+    interior: []
+    lead:
+      ro: '<p>Linea este o bibliotecă-TV cu nișe deschise și corpuri închise, pe toată înălțimea camerei.</p>'
+      ru: '<p>Linea — стеллаж-ТВ с открытыми нишами и закрытыми корпусами на всю высоту комнаты.</p>'
+    specs:
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '2400 / 3000 mm', ru: '2400 / 3000 мм' } }
+      - { label: { ro: Adâncime, ru: Глубина }, value: { ro: '380 mm', ru: '380 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '2400 mm', ru: '2400 мм' } }
+      - { label: { ro: Material, ru: Материал }, value: { ro: 'MDF vopsit', ru: 'крашеный МДФ' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '18–28 zile lucrătoare', ru: '18–28 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'un modul', ru: 'один модуль' }, dimensions: '2400 × 380 × 2400 mm', price: 7600 }
+      - { name: { ro: 'pereche', ru: 'пара' }, dimensions: '3000 × 380 × 2400 mm', price: 14200 }
+
+  - key: desk-one
+    type: office
+    fabrics: false
+    title: { ro: 'Desk One', ru: 'Desk One' }
+    category: 'Home office'
+    weight: 10
+    hero: 264
+    gallery: [264, 254, 255]
+    interior: []
+    lead:
+      ro: '<p>Desk One este un birou în L, cu sertare și dulap jos. Blat mat, picioare metalice.</p>'
+      ru: '<p>Desk One — стол-Г с ящиками и нижним шкафом. Матовая столешница, металлические опоры.</p>'
+    specs:
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '1600 / 2000 mm', ru: '1600 / 2000 мм' } }
+      - { label: { ro: Adâncime, ru: Глубина }, value: { ro: '700 / 1600 mm', ru: '700 / 1600 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '750 mm', ru: '750 мм' } }
+      - { label: { ro: Material, ru: Материал }, value: { ro: 'MDF vopsit, metal', ru: 'крашеный МДФ, металл' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '18–25 zile lucrătoare', ru: '18–25 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'blat 1.6 m', ru: 'столешница 1.6 м' }, dimensions: '1600 × 700 × 750 mm', price: 6200 }
+      - { name: { ro: 'blat 2.0 m', ru: 'столешница 2.0 м' }, dimensions: '2000 × 700 × 750 mm', price: 6800 }
+
+  - key: arco
+    type: office
+    fabrics: false
+    title: { ro: Arco, ru: Арко }
+    category: 'Home office'
+    weight: 20
+    hero: 263
+    gallery: [263, 337, 341]
+    interior: []
+    lead:
+      ro: '<p>Arco este un birou de colț cu dulapuri suspendate deasupra. Blat continuitate L, sertare cu amortizoare.</p>'
+      ru: '<p>Арко — угловой стол с навесными шкафами. Столешница-Г, ящики с доводчиками.</p>'
+    specs:
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '1800 / 2200 mm', ru: '1800 / 2200 мм' } }
+      - { label: { ro: Adâncime, ru: Глубина }, value: { ro: '1600 mm', ru: '1600 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '750 / 2100 mm', ru: '750 / 2100 мм' } }
+      - { label: { ro: Material, ru: Материал }, value: { ro: 'PAL melaminat', ru: 'ламинированная ДСП' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '18–28 zile lucrătoare', ru: '18–28 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'L stânga', ru: 'Г левый' }, dimensions: '1800 × 1600 × 2100 mm', price: 9800 }
+      - { name: { ro: 'L dreapta', ru: 'Г правый' }, dimensions: '1800 × 1600 × 2100 mm', price: 9800 }
+
+  - key: studio
+    type: office
+    fabrics: false
+    title: { ro: Studio, ru: Студио }
+    category: 'Home office'
+    weight: 30
+    hero: 261
+    gallery: [261, 251, 259]
+    interior: []
+    lead:
+      ro: '<p>Studio este un birou drept, cu return și dulap jos lucios. Pentru un perete de 2–2,4 m.</p>'
+      ru: '<p>Studio — прямой стол с возвратом и глянцевым нижним шкафом. На стену 2–2,4 м.</p>'
+    specs:
+      - { label: { ro: Lățime, ru: Ширина }, value: { ro: '2000 / 2400 mm', ru: '2000 / 2400 мм' } }
+      - { label: { ro: Adâncime, ru: Глубина }, value: { ro: '600 / 1400 mm', ru: '600 / 1400 мм' } }
+      - { label: { ro: Înălțime, ru: Высота }, value: { ro: '750 mm', ru: '750 мм' } }
+      - { label: { ro: Material, ru: Материал }, value: { ro: 'MDF lucios, metal', ru: 'глянцевый МДФ, металл' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '18–25 zile lucrătoare', ru: '18–25 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'linia 2.0 m', ru: 'линия 2.0 м' }, dimensions: '2000 × 1400 × 750 mm', price: 5400 }
+      - { name: { ro: 'linia 2.4 m', ru: 'линия 2.4 м' }, dimensions: '2400 × 1400 × 750 mm', price: 7200 }
+
+  - key: reception-l
+    type: commercial
+    fabrics: false
+    title: { ro: 'Reception L', ru: 'Reception L' }
+    category: 'Mobilier comercial'
+    weight: 10
+    hero: 249
+    gallery: [249, 295, 248]
+    interior: []
+    lead:
+      ro: '<p>Reception L este un set pentru hol comercial: canapele de așteptare, măsuță și birouri albe. Producție la comandă.</p>'
+      ru: '<p>Reception L — набор для коммерческого холла: диваны ожидания, столик и белые столы. На заказ.</p>'
+    specs:
+      - { label: { ro: Componență, ru: Состав }, value: { ro: '2 canapele, măsuță, 2 birouri', ru: '2 дивана, столик, 2 стола' } }
+      - { label: { ro: Lățime zonă, ru: Ширина зоны }, value: { ro: '3200 / 4000 mm', ru: '3200 / 4000 мм' } }
+      - { label: { ro: Material, ru: Материал }, value: { ro: 'MDF vopsit, metal, stofă', ru: 'крашеный МДФ, металл, ткань' } }
+      - { label: { ro: Termen de execuție, ru: Срок изготовления }, value: { ro: '21–35 zile lucrătoare', ru: '21–35 рабочих дней' } }
+      - { label: { ro: Garanție, ru: Гарантия }, value: { ro: '24 luni', ru: '24 месяца' } }
+    variants:
+      - { name: { ro: 'zona 3.2 m', ru: 'зона 3.2 м' }, dimensions: '3200 mm lățime zonă', price: 18400 }
+      - { name: { ro: 'zona 4.0 m', ru: 'зона 4.0 м' }, dimensions: '4000 mm lățime zonă', price: 22600 }

@@ -495,6 +495,32 @@
   margin-top: calc(.35 * var(--vw));
 }
 
+.ind-c.so-layout--image-left .c-design {
+  display: grid;
+  grid-template-columns: minmax(0, 42vw) minmax(0, 1fr);
+  column-gap: calc(3.2 * var(--vw));
+  align-items: center;
+  padding: calc(3 * var(--vw)) calc(6.25 * var(--vw)) 0;
+}
+
+.ind-c.so-layout--image-left .c-design .indart-media {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 810 / 540;
+  margin: 0;
+}
+
+.ind-c.so-layout--image-left .c-design .t-lead:first-of-type {
+  margin-top: 0;
+}
+
+.ind-c.so-layout--image-left .c-design__text .t-lead {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+}
+
 .ind-c .grid3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1225,7 +1251,7 @@
 .ind-c .c-faq {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 57px 32px 157px;
+  padding: 57px 32px 0;
 }
 
 .ind-c .faq-tabs {
@@ -1333,7 +1359,7 @@
 }
 
 .ind-c .c-final {
-  padding: calc(2.64 * var(--vw)) 0 calc(8.13 * var(--vw));
+  padding: calc(2.64 * var(--vw)) 0 0;
   text-align: center;
 }
 
@@ -1586,6 +1612,18 @@
     margin-top: 4px;
   }
 
+  .ind-c.so-layout--image-left .c-design {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 24px;
+    padding: 32px 24px 0;
+  }
+
+  .ind-c.so-layout--image-left .c-design .indart-media {
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
   .ind-c .grid3 {
     padding: 0 calc(1.49 * var(--vw));
     row-gap: 19.75px;
@@ -1722,11 +1760,11 @@
   }
 
   .ind-c .c-faq {
-    padding-bottom: 102px;
+    padding-bottom: 0;
   }
 
   .ind-c .c-final {
-    padding: 24px 0 22px;
+    padding: 24px 0 0;
   }
 
   .ind-c .c-final .h-sec {
@@ -1909,6 +1947,23 @@
 
   .ind-c .c-design .t-lead:first-of-type {
     margin-top: 38px;
+  }
+
+  .ind-c.so-layout--image-left .c-design {
+    display: flex;
+    flex-direction: column;
+    padding: 0 13px;
+    gap: 24px;
+  }
+
+  .ind-c.so-layout--image-left .c-design .indart-media {
+    width: 100%;
+    height: auto;
+    margin: 0;
+  }
+
+  .ind-c.so-layout--image-left .c-design .t-lead:first-of-type {
+    margin-top: 0;
   }
 
   .ind-c .grid3 {
@@ -2145,13 +2200,13 @@
   }
 
   .ind-c .faq-a__body {
-    padding: 0 0 111px;
+    padding: 0 0 32px;
     font-size: 16px;
     line-height: 24px;
   }
 
   .ind-c .c-final {
-    padding: 11px 18px 162px;
+    padding: 11px 18px 0;
   }
 
   .ind-c .c-final .h-sec {

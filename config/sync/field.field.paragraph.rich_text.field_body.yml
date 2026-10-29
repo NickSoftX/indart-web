@@ -1,0 +1,24 @@
+uuid: 27aff131-d0c3-4d8b-8028-32594e878791
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_body
+    - filter.format.basic_html
+    - paragraphs.paragraphs_type.rich_text
+  module:
+    - text
+id: paragraph.rich_text.field_body
+field_name: field_body
+entity_type: paragraph
+bundle: rich_text
+label: Body
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - basic_html
+field_type: text_long

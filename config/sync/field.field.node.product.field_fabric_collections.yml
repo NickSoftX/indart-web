@@ -10,8 +10,8 @@ id: node.product.field_fabric_collections
 field_name: field_fabric_collections
 entity_type: node
 bundle: product
-label: 'Fabric collections'
-description: ''
+label: 'Colecții țesături'
+description: 'Referință la taxonomia Colecții țesături. Nu copia mostrele pe produs.'
 required: false
 translatable: false
 default_value: {  }

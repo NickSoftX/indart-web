@@ -11,6 +11,7 @@ use Drupal\indart_site\Service\MediaRenderBuilder;
 use Drupal\indart_site\Service\PageContextResolver;
 use Drupal\indart_site\Service\ThemeContentBuilder;
 use Drupal\node\NodeInterface;
+use Drupal\path_alias\AliasManagerInterface;
 
 /**
  * Builds full product page view-model outside the theme layer.
@@ -26,6 +27,7 @@ final class ProductPageViewModelBuilder {
     private readonly PageContextResolver $pageContextResolver,
     private readonly ConfigFactoryInterface $configFactory,
     private readonly TranslationInterface $stringTranslation,
+    private readonly AliasManagerInterface $pathAliasManager,
   ) {}
 
   /**
@@ -54,7 +56,10 @@ final class ProductPageViewModelBuilder {
     }
 
     $priceNote = $this->themeContentBuilder->nodeTextMarkup($node, "field_price_note");
-    $gallery = $this->mediaRenderBuilder->mediaItems($sourceNode, "field_gallery", $langcode, "product_gallery", "(max-width:750px) 99vw, (max-width:1000px) 99vw, 70vw");
+    $gallery = $this->galleryWithoutHero(
+      $this->mediaRenderBuilder->mediaItems($sourceNode, "field_gallery", $langcode, "product_gallery", "(max-width:750px) 99vw, (max-width:1000px) 99vw, 70vw"),
+      $heroMedia,
+    );
     $interior = $this->mediaRenderBuilder->mediaItems($sourceNode, "field_interior_gallery", $langcode, "gallery", "(max-width:750px) 100vw, 48vw");
 
     $messenger = [
@@ -96,9 +101,12 @@ final class ProductPageViewModelBuilder {
               "alt" => (string) ($swatch["alt"] ?? ""),
             ]),
             "caption" => (string) ($swatch["caption"] ?? ""),
+            "full" => (string) ($swatch["full"] ?? ""),
+            "alt" => (string) ($swatch["alt"] ?? ""),
           ];
         }
         $fabrics[] = [
+          "id" => (string) ($group["id"] ?? ""),
           "kicker" => (string) $this->stringTranslation->translate("Colecție", [], [
             "context" => "indart",
             "langcode" => $langcode,
@@ -198,8 +206,68 @@ final class ProductPageViewModelBuilder {
       "messenger" => $messenger,
       "projects" => $projects,
       "order_form" => $orderForm,
-      "materials_url" => $localizedBase . "/materiale",
+      "materials_url" => $this->materialsUrl($langcode, $localizedBase, $fabrics),
     ];
+  }
+
+  /**
+   * Localized /materiale URL, anchored on the first referenced collection.
+   *
+   * @param string $langcode
+   *   Language code.
+   * @param string $localizedBase
+   *   Language prefix, e.g. "/ru", or empty for default.
+   * @param array<int, array<string, mixed>> $fabrics
+   *   Fabric groups already mapped for the product.
+   */
+  private function materialsUrl(string $langcode, string $localizedBase, array $fabrics): string {
+    $internal = $this->pathAliasManager->getPathByAlias("/materiale", "ro");
+    $path = "/materiale";
+    if (str_starts_with($internal, "/node/")) {
+      $alias = $this->pathAliasManager->getAliasByPath($internal, $langcode);
+      $path = $alias !== "" ? $alias : $path;
+    }
+    elseif ($langcode === "ru") {
+      $path = "/materialy";
+    }
+    $url = ($localizedBase !== "" ? $localizedBase : "") . $path;
+    $anchor = (string) ($fabrics[0]["id"] ?? "");
+    return $anchor !== "" ? $url . "#" . $anchor : $url;
+  }
+
+  /**
+   * Drop the hero image from gallery slides; hide the slider below 2 extras.
+   *
+   * @param array<int, array<string, mixed>> $slides
+   *   Gallery slides.
+   * @param object|null $heroMedia
+   *   Hero media entity.
+   *
+   * @return array<int, array<string, mixed>>
+   *   Slides to render, or empty to skip the gallery.
+   */
+  private function galleryWithoutHero(array $slides, ?object $heroMedia): array {
+    $heroMid = 0;
+    $heroFid = 0;
+    if ($heroMedia && method_exists($heroMedia, "id")) {
+      $heroMid = (int) $heroMedia->id();
+      if (method_exists($heroMedia, "hasField") && $heroMedia->hasField("field_media_image") && !$heroMedia->get("field_media_image")->isEmpty()) {
+        $heroFid = (int) ($heroMedia->get("field_media_image")->target_id ?? 0);
+      }
+    }
+    $filtered = [];
+    foreach ($slides as $slide) {
+      $mid = (int) ($slide["media_id"] ?? 0);
+      $fid = (int) ($slide["fid"] ?? 0);
+      if ($heroMid > 0 && $mid === $heroMid) {
+        continue;
+      }
+      if ($heroFid > 0 && $fid === $heroFid) {
+        continue;
+      }
+      $filtered[] = $slide;
+    }
+    return count($filtered) >= 2 ? array_values($filtered) : [];
   }
 
 }

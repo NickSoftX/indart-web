@@ -1,0 +1,19 @@
+uuid: d9c9e7f3-9563-4cf5-9c32-4d40eb1decc2
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.faq_accordion
+id: paragraph.faq_accordion.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: faq_accordion
+label: Title
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

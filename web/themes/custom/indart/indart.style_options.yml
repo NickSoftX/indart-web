@@ -65,6 +65,15 @@ options:
       -
         label: L
         class: so-sb--l
+  layout:
+    plugin: css_class
+    label: Layout
+    options:
+      -
+        label: Default
+      -
+        label: 'Image left'
+        class: so-layout--image-left
   anchor:
     plugin: html_id
     label: 'Anchor id'
@@ -78,4 +87,8 @@ contexts:
         width: true
         spacing_top: true
         spacing_bottom: true
+        layout: false
         anchor: true
+    image_text:
+      options:
+        layout: true

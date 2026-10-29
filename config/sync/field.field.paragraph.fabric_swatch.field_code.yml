@@ -1,0 +1,19 @@
+uuid: 5c665fd1-2ece-402a-948c-896bb92b8314
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_code
+    - paragraphs.paragraphs_type.fabric_swatch
+id: paragraph.fabric_swatch.field_code
+field_name: field_code
+entity_type: paragraph
+bundle: fabric_swatch
+label: Cod
+description: 'Cod intern al nuanței, dacă există. Nu se afișează pe site.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

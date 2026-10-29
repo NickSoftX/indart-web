@@ -1,0 +1,78 @@
+[role="tablist"],
+.cat-term__tabs ul{
+  position:relative;
+}
+
+.indart-tabs__ink{
+  position:absolute;
+  left:0;
+  bottom:0;
+  z-index:1;
+  height:2px;
+  width:0;
+  background:#000;
+  pointer-events:none;
+  transform:translate3d(0,0,0);
+}
+
+.faq-tabs .indart-tabs__ink{
+  height:3px;
+  background:rgba(110,110,110,.93);
+}
+
+.cat-term__tabs ul .indart-tabs__ink{
+  bottom:-2px;
+}
+
+.tabs__list.has-ink .tabs__tab,
+.faq-tabs.has-ink .faq-tab,
+.cat-term__tabs ul.has-ink a{
+  transition:color .2s ease,border-color .2s ease;
+}
+
+.tabs__list.has-ink .tabs__tab[aria-selected="true"],
+.faq-tabs.has-ink .faq-tab[aria-selected="true"],
+.cat-term__tabs ul.has-ink a[aria-current="page"]{
+  border-bottom-color:transparent;
+}
+
+.indart-tabs__panel--enter{
+  animation:indart-tab-panel-in .32s cubic-bezier(.22,.61,.36,1) both;
+}
+
+@keyframes indart-tab-panel-in{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+
+@keyframes indart-tab-panel-out{
+  to{opacity:0;transform:translateY(-6px)}
+}
+
+html.is-tab-vt::view-transition-old(root),
+html.is-tab-vt::view-transition-new(root){
+  animation:none;
+}
+
+::view-transition-old(indart-tab-panel){
+  animation:180ms ease-out both indart-tab-panel-out;
+}
+
+::view-transition-new(indart-tab-panel){
+  animation:280ms cubic-bezier(.22,.61,.36,1) both indart-tab-panel-in;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .indart-tabs__ink{
+    transition:none!important;
+  }
+  .indart-tabs__panel--enter{
+    animation:none!important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(indart-tab-panel),
+  ::view-transition-new(indart-tab-panel){
+    animation:none!important;
+  }
+}

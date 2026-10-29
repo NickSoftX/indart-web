@@ -1,0 +1,14 @@
+uuid: bc35dc62-20eb-49c4-8218-eef4b7c06873
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.rich_text.field_body
+    - paragraphs.paragraphs_type.rich_text
+id: paragraph.rich_text.default
+targetEntityType: paragraph
+bundle: rich_text
+mode: default
+content: {  }
+hidden:
+  field_body: true

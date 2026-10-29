@@ -1,0 +1,20 @@
+uuid: aa8b3c7b-047f-481b-85bc-b5904b83db97
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - taxonomy
+id: paragraph.field_fabric_collections
+field_name: field_fabric_collections
+entity_type: paragraph
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

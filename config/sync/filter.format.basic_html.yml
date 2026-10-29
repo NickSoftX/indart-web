@@ -4,6 +4,7 @@ status: true
 dependencies:
   module:
     - editor
+    - indart_site
 _core:
   default_config_hash: mclCbTlJwWJORez4Y1eX2MqA0aGjSMAoJb3TaBABcK8
 name: 'HTML de bază'
@@ -34,7 +35,7 @@ filters:
     status: true
     weight: -10
     settings:
-      allowed_html: '<br> <p> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <cite> <dl> <dt> <dd> <a hreflang href> <blockquote cite> <ul type> <ol start type> <strong> <em> <code> <li> <img src alt data-entity-uuid data-entity-type height width data-caption data-align>'
+      allowed_html: '<br> <p class="note"> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <cite> <dl> <dt> <dd> <a hreflang href> <blockquote cite> <ul type> <ol start type> <strong> <em> <code> <li> <img src alt data-entity-uuid data-entity-type height width data-caption data-align> <table> <caption> <tbody> <thead> <tfoot> <tr> <td colspan rowspan data-label> <th colspan rowspan scope>'
       filter_html_help: false
       filter_html_nofollow: false
   filter_html_image_secure:
@@ -48,4 +49,10 @@ filters:
     provider: filter
     status: true
     weight: 15
+    settings: {  }
+  indart_table_data_labels:
+    id: indart_table_data_labels
+    provider: indart_site
+    status: true
+    weight: 0
     settings: {  }

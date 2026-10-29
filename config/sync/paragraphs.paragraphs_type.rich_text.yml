@@ -1,0 +1,14 @@
+uuid: e8bb5daf-d4f8-4567-af11-c71fd4230063
+langcode: ro
+status: true
+dependencies:
+  module:
+    - style_options
+id: rich_text
+label: 'Rich text'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins:
+  style_options:
+    enabled: true

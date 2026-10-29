@@ -9,7 +9,7 @@ id: taxonomy_term.fabric_collection.field_colors_count
 field_name: field_colors_count
 entity_type: taxonomy_term
 bundle: fabric_collection
-label: 'Colors count'
+label: 'Număr variante'
 description: ''
 required: false
 translatable: true

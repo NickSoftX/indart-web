@@ -1,0 +1,12 @@
+uuid: 26d9c925-25ea-413c-adab-12d3d1a1b41e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.breadcrumb_band
+id: paragraph.breadcrumb_band.default
+targetEntityType: paragraph
+bundle: breadcrumb_band
+mode: default
+content: {  }
+hidden: {  }

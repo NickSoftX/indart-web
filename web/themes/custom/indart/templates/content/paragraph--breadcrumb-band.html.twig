@@ -1,0 +1,21 @@
+{{ attach_library('indart/info-page') }}
+{% set crumbs = indart_page_breadcrumb(paragraph) %}
+<div{{ attributes }}>
+  {% if crumbs %}
+    <nav class="bc-band" aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
+      <div class="wrap">
+        <ol class="breadcrumb">
+          {% for crumb in crumbs %}
+            <li>
+              {% if crumb.current %}
+                <span aria-current="page">{{ crumb.label }}</span>
+              {% else %}
+                <a href="{{ crumb.url }}">{{ crumb.label }}</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </nav>
+  {% endif %}
+</div>
