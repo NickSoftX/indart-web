@@ -451,9 +451,9 @@
           event.preventDefault();
           opener = trigger;
           dialog.showModal();
-          const firstInput = dialog.querySelector(".lf input:not([type='hidden']), .lf textarea, .lf select, .lf button.webform-button--submit");
-          if (firstInput instanceof HTMLElement) {
-            firstInput.focus();
+          const closeButton = dialog.querySelector("[data-cf-consult-close]");
+          if (closeButton instanceof HTMLElement) {
+            closeButton.focus({ preventScroll: true });
           }
         }
         return;

@@ -48,7 +48,7 @@ product-page:
     - indart/media-zoom
 
 custom-furniture:
-  version: VERSION
+  version: 1.0.2
   css:
     theme:
       components/custom-furniture/custom-furniture.css: {}

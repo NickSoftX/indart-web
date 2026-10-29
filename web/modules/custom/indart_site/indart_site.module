@@ -197,6 +197,7 @@ function indart_site_normalize_lead_webform_form(array &$form, string $webformId
   indart_site_append_classes($form["#attributes"], ["lf", "calc-form"]);
   $form["#attributes"]["data-lead-form"] = $webformId;
   $form["#attributes"]["novalidate"] = "novalidate";
+  $form["#attributes"]["autocomplete"] = "off";
 
   $elements =& $form;
   if (isset($form["elements"]) && is_array($form["elements"])) {
@@ -208,12 +209,17 @@ function indart_site_normalize_lead_webform_form(array &$form, string $webformId
     $elements["name"]["#attributes"] = is_array($elements["name"]["#attributes"] ?? NULL) ? $elements["name"]["#attributes"] : [];
     indart_site_append_classes($elements["name"]["#wrapper_attributes"], ["lf__row"]);
     indart_site_append_classes($elements["name"]["#attributes"], ["lf__input"]);
+    $elements["name"]["#attributes"]["autocomplete"] = "off";
+    $elements["name"]["#attributes"]["autocorrect"] = "off";
+    $elements["name"]["#attributes"]["autocapitalize"] = "words";
   }
   if (isset($elements["phone"]) && is_array($elements["phone"])) {
     $elements["phone"]["#wrapper_attributes"] = is_array($elements["phone"]["#wrapper_attributes"] ?? NULL) ? $elements["phone"]["#wrapper_attributes"] : [];
     $elements["phone"]["#attributes"] = is_array($elements["phone"]["#attributes"] ?? NULL) ? $elements["phone"]["#attributes"] : [];
     indart_site_append_classes($elements["phone"]["#wrapper_attributes"], ["lf__row"]);
     indart_site_append_classes($elements["phone"]["#attributes"], ["lf__input"]);
+    $elements["phone"]["#attributes"]["autocomplete"] = "tel";
+    $elements["phone"]["#attributes"]["inputmode"] = "tel";
     if ($webformId === "contact" && empty($elements["phone"]["#attributes"]["placeholder"])) {
       $elements["phone"]["#attributes"]["placeholder"] = "+373 ___ __ ___";
     }
