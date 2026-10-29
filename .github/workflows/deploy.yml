@@ -27,6 +27,9 @@ jobs:
           tools: composer:v2
           coverage: none
 
+      - name: Install patch
+        run: sudo apt-get update && sudo apt-get install -y patch
+
       - name: Composer install
         run: composer install --no-dev --optimize-autoloader --no-interaction
 
