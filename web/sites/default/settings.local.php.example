@@ -1,0 +1,30 @@
+<?php
+
+/**
+ * @file
+ * Host-only overrides. Copy to settings.local.php on the server — never commit.
+ */
+
+$databases['default']['default'] = [
+  'database' => 'indart_web',
+  'username' => 'indart_web',
+  'password' => 'CHANGE_ME',
+  'prefix' => '',
+  'host' => 'localhost',
+  'port' => '3306',
+  'isolation_level' => 'READ COMMITTED',
+  'namespace' => 'Drupal\\mysql\\Driver\\Database\\mysql',
+  'driver' => 'mysql',
+  'autoload' => 'core/modules/mysql/src/Driver/Database/mysql/',
+];
+
+$settings['hash_salt'] = 'CHANGE_ME';
+$settings['trusted_host_patterns'] = [
+  '^indart-web\\.softx\\.pro$',
+];
+$settings['file_private_path'] = '/var/www/indart-web/private';
+$settings['config_sync_directory'] = '/var/www/indart-web/config/sync';
+
+$config['system.logging']['error_level'] = 'hide';
+$config['system.performance']['css']['preprocess'] = TRUE;
+$config['system.performance']['js']['preprocess'] = TRUE;

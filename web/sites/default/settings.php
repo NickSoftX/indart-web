@@ -788,6 +788,7 @@ $settings['container_yamls'][] = $app_root . '/' . $site_path . '/services.yml';
  */
 $settings['trusted_host_patterns'] = [
   '^indart-site\\.ddev\\.site$',
+  '^indart-web\\.softx\\.pro$',
   '^localhost$',
   '^127\\.0\\.0\\.1$',
 ];

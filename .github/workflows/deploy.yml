@@ -1,0 +1,66 @@
+name: deploy
+
+# Push to main (or manual run) rsyncs code+vendor to the Hetzner Drupal vhost
+# and runs drush deploy. Files and settings.local.php stay on the server.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: ${{ vars.ENABLE_DEPLOY == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, mysql, zip, intl, mbstring, opcache
+          tools: composer:v2
+          coverage: none
+
+      - name: Composer install
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      - name: rsync to origin
+        uses: Burnett01/rsync-deployments@9.0.2
+        with:
+          switches: -az --delete --exclude-from=infra/rsync-exclude.txt
+          path: ./
+          remote_path: /var/www/indart-web/
+          remote_host: ${{ secrets.DEPLOY_HOST }}
+          remote_user: ${{ secrets.DEPLOY_USER }}
+          remote_key: ${{ secrets.DEPLOY_SSH_KEY }}
+
+      - name: Drush deploy
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          command_timeout: 20m
+          script: |
+            set -euo pipefail
+            SITE=/var/www/indart-web
+            mkdir -p "$SITE/web/sites/default/files" "$SITE/private" "$SITE/tmp"
+            chown -R www-data:www-data "$SITE/web/sites/default/files" "$SITE/private" "$SITE/tmp"
+            chmod 750 "$SITE/web/sites/default"
+            if [ -f "$SITE/web/sites/default/settings.local.php" ]; then
+              chmod 640 "$SITE/web/sites/default/settings.local.php"
+            fi
+            cd "$SITE"
+            sudo -u www-data vendor/bin/drush deploy -y
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 -H "Host: indart-web.softx.pro" http://127.0.0.1/ || echo 000)
+            echo "origin HTTP $code"
+            if [ "$code" != "200" ] && [ "$code" != "301" ] && [ "$code" != "302" ]; then
+              echo "::error title=Origin not healthy::indart-web.softx.pro returned $code"
+              exit 1
+            fi

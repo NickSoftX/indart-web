@@ -21,3 +21,6 @@ capture/**/*.png
 capture/*
 !capture/*.json
 !capture/report.md
+*.sql
+*.sql.gz
+indart-web-bootstrap.sql.gz*
