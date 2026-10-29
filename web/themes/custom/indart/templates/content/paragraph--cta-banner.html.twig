@@ -19,12 +19,12 @@
   {% if cta.form is not empty %}
     <dialog class="lf-dlg" id="cfConsultDialog" aria-labelledby="cfConsultDialogTitle">
       <div class="lf-wrap">
-        <button class="lf__close" type="button" data-cf-consult-close aria-label="{{ cta.close_label|default('Închide') }}">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
-        </button>
         <h2 class="lf__title" id="cfConsultDialogTitle">{{ cta.dialog_title|default('Solicită o consultanță') }}</h2>
         <p class="lf__intro">{{ cta.dialog_intro|default('Lăsați datele și un manager INDART vă sună pentru a discuta proiectul.') }}</p>
         {{ cta.form }}
+        <button class="lf__close" type="button" data-cf-consult-close aria-label="{{ cta.close_label|default('Închide') }}">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path fill-rule="evenodd" d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
+        </button>
       </div>
     </dialog>
   {% endif %}

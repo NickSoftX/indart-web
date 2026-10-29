@@ -1202,6 +1202,7 @@
 
 .ind-c .lf-wrap {
   position: relative;
+  isolation: isolate;
   padding: 40px;
   background: #fff;
   border-radius: 16px;
@@ -1209,10 +1210,12 @@
 }
 
 .ind-c .lf-dlg .lf__title {
-  padding-right: 48px;
+  max-width: calc(100% - 56px);
+  padding-right: 0;
 }
 
 .ind-c .lf-dlg .lf {
+  position: static;
   width: auto;
   margin: 0;
   padding: 0;
@@ -1235,13 +1238,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 2;
+  z-index: 20;
 }
 
 .ind-c .lf__close svg {
   width: 14px;
   height: 14px;
   fill: currentColor;
+  pointer-events: none;
 }
 
 .ind-c .lf__close:hover {

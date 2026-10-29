@@ -444,21 +444,30 @@
       }
     };
 
+    const closeControl = dialog.querySelector("[data-cf-consult-close]");
+    if (closeControl instanceof HTMLElement) {
+      closeControl.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        close();
+      });
+    }
+
     document.addEventListener("click", (event) => {
-      const trigger = event.target instanceof HTMLElement ? event.target.closest("[data-cf-consult-trigger]") : null;
+      const target = event.target instanceof Element ? event.target : null;
+      const trigger = target ? target.closest("[data-cf-consult-trigger]") : null;
       if (trigger) {
         if (typeof dialog.showModal === "function") {
           event.preventDefault();
           opener = trigger;
           dialog.showModal();
-          const closeButton = dialog.querySelector("[data-cf-consult-close]");
-          if (closeButton instanceof HTMLElement) {
-            closeButton.focus({ preventScroll: true });
+          if (closeControl instanceof HTMLElement) {
+            closeControl.focus({ preventScroll: true });
           }
         }
         return;
       }
-      const closeButton = event.target instanceof HTMLElement ? event.target.closest("[data-cf-consult-close]") : null;
+      const closeButton = target ? target.closest("[data-cf-consult-close]") : null;
       if (closeButton) {
         event.preventDefault();
         close();
