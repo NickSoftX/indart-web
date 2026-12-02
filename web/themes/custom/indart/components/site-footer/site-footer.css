@@ -52,7 +52,8 @@
 .ds-footer .menu li{font-size:14px;line-height:1.6;color:#cfd5cc}
 .ds-footer .menu a{display:inline}
 
-.ds-footer__bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid #ffffff1f;font-size:12px;color:#8f978d}
+.ds-footer__bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid #ffffff1f;font-size:12px;line-height:1.6;color:#8f978d}
+.ds-footer__legal{display:block;font-size:12px;line-height:1.6}
 .ds-footer__bottom .block{margin:0}
 .ds-footer__bottom .block .field--name-body{margin:0}
 .ds-footer__bottom .block .field--name-body > *:first-child{margin-top:0}

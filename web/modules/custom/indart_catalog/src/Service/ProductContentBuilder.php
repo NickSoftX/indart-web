@@ -346,6 +346,7 @@ final class ProductContentBuilder {
    *   Minimum variant price, or 0 when none exist.
    */
   public function minVariantPrice(NodeInterface $node): float {
+    $node = $node->getUntranslated();
     $min = 0.0;
     if (!$node->hasField("field_variants") || $node->get("field_variants")->isEmpty()) {
       return $min;

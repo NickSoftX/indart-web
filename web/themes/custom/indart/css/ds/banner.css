@@ -4,11 +4,8 @@
 .ds-banner__copy{padding:clamp(34px,4.6vw,80px);display:flex;flex-direction:column;justify-content:center}
 .ds-banner__copy .ds-eyebrow{margin-bottom:24px}
 .ds-banner .ds-media{min-height:420px}
-.ds-section--flush .ds-banner .ds-media,.ds-section--dark .ds-banner .ds-media,.so-bg--dark .ds-banner .ds-media{min-height:508px}
 .ds-section.ds-section--flush{padding:0}
-.so-bg--dark .ds-banner__copy,.ds-section--dark .ds-banner__copy{justify-content:flex-start;padding-top:clamp(36px,4.4vw,68px)}
-@media (min-width:1101px){html[lang="ru"] .so-bg--dark .ds-banner .ds-media,html[lang="ru"] .ds-section--dark .ds-banner .ds-media{min-height:569px}}
-@media (max-width:1100px){.so-bg--dark .ds-banner .ds-media,.ds-section--dark .ds-banner .ds-media{min-height:575px}}
+.ds-cta-band .ds-eyebrow{margin-bottom:20px}
 .ds-section.ds-cta-band{padding:clamp(56px,6vw,96px) 0}
 .ds-cta-band.ds-section--lime{background:var(--lime);color:var(--ink)}
 .ds-cta-band.ds-section.ds-section--dark{background:var(--anth);color:#fff}

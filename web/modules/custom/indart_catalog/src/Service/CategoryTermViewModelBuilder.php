@@ -51,6 +51,9 @@ final class CategoryTermViewModelBuilder {
       $tabs[0]["count"] = count($products);
     }
     $subtitle = $term->hasField("field_card_subtitle") ? trim((string) $term->get("field_card_subtitle")->value) : "";
+    $heading = $this->heading($term);
+    $introLead = $this->introLead($term);
+    $count = count($products);
 
     return [
       "title" => (string) $term->label(),
@@ -62,10 +65,10 @@ final class CategoryTermViewModelBuilder {
           "context" => "indart",
           "langcode" => $langcode,
         ]),
-      "title_prefix" => count(preg_split("/\s+/u", trim((string) $term->label())) ?: []) < 2
-        ? (string) $this->configFactory->get("indart_site.settings")->get("category_title_prefix")
-        : "",
-      "lead" => $subtitle !== "" ? $subtitle : $this->plainDescription($term),
+      "title_prefix" => $heading["prefix"],
+      "title_em" => $heading["em"],
+      "lead" => $introLead !== "" ? $introLead : ($subtitle !== "" ? $subtitle : $this->plainDescription($term)),
+      "count_label" => $this->countLabel($count, $langcode),
       "description" => $this->description($term),
       "tabs" => $tabs,
       "products" => $products,
@@ -221,8 +224,12 @@ final class CategoryTermViewModelBuilder {
       }
       $badge = "";
       $badgeLabel = "";
-      if ($node->hasField("field_badge") && !$node->get("field_badge")->isEmpty()) {
-        $badge = trim((string) $node->get("field_badge")->value);
+      $badgeNode = $node;
+      if ($node->hasField("field_badge") && $node->get("field_badge")->isEmpty() && !$node->isDefaultTranslation()) {
+        $badgeNode = $node->getUntranslated();
+      }
+      if ($badgeNode->hasField("field_badge") && !$badgeNode->get("field_badge")->isEmpty()) {
+        $badge = trim((string) $badgeNode->get("field_badge")->value);
         $badgeLabel = $this->badgeLabel($badge, $langcode);
       }
       $catIds = [];
@@ -245,7 +252,7 @@ final class CategoryTermViewModelBuilder {
         "badge" => $badge,
         "badge_label" => $badgeLabel,
         "cat" => implode(" ", $catIds),
-        "created" => (int) $node->getCreatedTime(),
+        "created" => (int) $node->getUntranslated()->getCreatedTime(),
         "order" => count($items),
       ];
     }
@@ -257,7 +264,7 @@ final class CategoryTermViewModelBuilder {
    */
   private function badgeLabel(string $value, string $langcode): string {
     $labels = [
-      "bestseller" => $langcode === "ru" ? "Бестселлер" : "Bestseller",
+      "bestseller" => $langcode === "ru" ? "Хит продаж" : "Bestseller",
       "nou" => $langcode === "ru" ? "Новинка" : "Nou",
       "new" => $langcode === "ru" ? "Новинка" : "Nou",
       "sale" => $langcode === "ru" ? "Скидка" : "Reducere",
@@ -282,13 +289,56 @@ final class CategoryTermViewModelBuilder {
       return "";
     }
     $formatted = number_format($amount, 0, ".", " ");
-    $template = $langcode === "ru" ? "от @price лей" : "de la @price lei";
-    return (string) $this->stringTranslation->translate($template, [
-      "@price" => $formatted,
-    ], [
-      "context" => "indart",
-      "langcode" => $langcode,
-    ]);
+    return $langcode === "ru"
+      ? "от <b>" . $formatted . " лей</b>"
+      : "de la <b>" . $formatted . " lei</b>";
+  }
+
+  /**
+   * Heading lines stored as "prefix|em" on field_card_tagline.
+   *
+   * A newline in the prefix breaks before the emphasised word. When the
+   * tagline has no "|", the heading stays "prefix<br>term label".
+   *
+   * @return array{prefix: string, em: string}
+   *   Prefix (may contain newlines) and the emphasised last line.
+   */
+  private function heading(TermInterface $term): array {
+    $tagline = $term->hasField("field_card_tagline") ? trim((string) $term->get("field_card_tagline")->value) : "";
+    if (str_contains($tagline, "|")) {
+      [$prefix, $em] = explode("|", $tagline, 2);
+      return ["prefix" => $prefix, "em" => $em];
+    }
+    $words = preg_split("/\s+/u", trim((string) $term->label())) ?: [];
+    $prefix = count($words) < 2
+      ? (string) $this->configFactory->get("indart_site.settings")->get("category_title_prefix")
+      : "";
+    return ["prefix" => $prefix, "em" => ""];
+  }
+
+  /**
+   * Page lead from field_intro, kept apart from the catalog card subtitle.
+   */
+  private function introLead(TermInterface $term): string {
+    if (!$term->hasField("field_intro") || $term->get("field_intro")->isEmpty()) {
+      return "";
+    }
+    return trim(html_entity_decode(strip_tags((string) $term->get("field_intro")->value), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8"));
+  }
+
+  /**
+   * "13 modele" / "13 моделей", with the prototype's Russian plural.
+   */
+  private function countLabel(int $count, string $langcode): string {
+    if ($langcode === "ru") {
+      $n10 = $count % 10;
+      $n100 = $count % 100;
+      $word = ($n10 === 1 && $n100 !== 11)
+        ? "модель"
+        : (($n10 >= 2 && $n10 <= 4 && ($n100 < 12 || $n100 > 14)) ? "модели" : "моделей");
+      return $count . " " . $word;
+    }
+    return $count . " " . ($count === 1 ? "model" : "modele");
   }
 
   /**

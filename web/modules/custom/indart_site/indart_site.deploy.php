@@ -15,6 +15,7 @@ use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
 use Drupal\menu_link_content\MenuLinkContentInterface;
 use Drupal\paragraphs\Entity\Paragraph;
+use Drupal\taxonomy\TermInterface;
 
 /**
  * Align main menu, footer catalog and legal links with the approved design.
@@ -3511,6 +3512,350 @@ function _indart_site_translate_footer_ru(): int {
     $updated++;
   }
   return $updated;
+}
+
+/**
+ * Match the Dormitor category page to the approved prototype.
+ */
+function indart_site_deploy_category_dormitor(): string {
+  $updated = 0;
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $dormitor = $terms->load(2);
+  if ($dormitor instanceof TermInterface && $dormitor->label() === 'Dormitor') {
+    $dormitor->set('field_card_tagline', "Mobilă pentru\n|dormitor.");
+    $dormitor->set('field_intro', [
+      'value' => 'Seturi de dormitor, paturi, saltele și dulapuri INDART. Modele gata de ales și mobilă la comandă, după dimensiunile tale.',
+      'format' => 'basic_html',
+    ]);
+    $dormitor->set('description', [
+      'value' => 'Patul dă tonul întregului dormitor, de aceea la INDART îl producem noi înșine și îl adaptăm interiorului și dimensiunilor camerei tale. În catalog găsești paturi matrimoniale, paturi tapițate cu tăblie moale și modele cu ladă de depozitare. Nu ai găsit varianta potrivită? <a href="/mobila-la-comanda">Realizăm patul la comandă</a>, cu tapițeria și culoarea dorite.',
+      'format' => 'basic_html',
+    ]);
+    $dormitor->setNewRevision(FALSE);
+    $dormitor->save();
+    $updated++;
+    $ru = _indart_site_ru_translation($dormitor);
+    $ru->set('field_card_tagline', "Мебель\nдля |спальни.");
+    $ru->set('field_intro', [
+      'value' => 'Спальные гарнитуры, кровати, матрасы и шкафы INDART. Готовые модели и мебель на заказ по вашим размерам.',
+      'format' => 'basic_html',
+    ]);
+    $ru->set('description', [
+      'value' => 'Кровать задаёт тон всей спальне, поэтому в INDART мы производим её сами и адаптируем под интерьер и размеры вашей комнаты. В каталоге — двуспальные кровати, мягкие кровати с мягким изголовьем и модели с ящиком для хранения. Не нашли подходящий вариант? <a href="/ru/mebel-na-zakaz">Сделаем кровать на заказ</a> — с нужной обивкой и цветом.',
+      'format' => 'basic_html',
+    ]);
+    $ru->setNewRevision(FALSE);
+    $ru->save();
+    $updated++;
+  }
+
+  $tabNames = [
+    26 => ['Seturi pentru dormitor', 'Спальные гарнитуры'],
+    41 => ['Paturi single', 'Односпальные кровати'],
+    42 => ['Dulapuri', 'Шкафы'],
+  ];
+  foreach ($tabNames as $tid => [$roName, $ruName]) {
+    $term = $terms->load($tid);
+    if (!$term instanceof TermInterface) {
+      continue;
+    }
+    if ($term->label() !== $roName) {
+      $term->setName($roName);
+      $term->setNewRevision(FALSE);
+      $term->save();
+      $updated++;
+    }
+    $translation = _indart_site_ru_translation($term);
+    if ($translation->label() !== $ruName) {
+      $translation->setName($ruName);
+      $translation->setNewRevision(FALSE);
+      $translation->save();
+      $updated++;
+    }
+  }
+
+  $banner = \Drupal::entityTypeManager()->getStorage('paragraph')->load(3629);
+  if ($banner && (string) $banner->label() !== '') {
+    _indart_site_category_banner($banner, [
+      'eyebrow' => 'INDART / la comandă',
+      'title' => "Un dormitor\npe măsura ta.",
+      'lead' => 'Fiecare încăpere are proporțiile ei. Putem adapta dimensiunile patului, tăblia, noptierele și dulapul — sau proiectăm totul de la zero.',
+      'link' => 'Solicită proiectul',
+    ], [
+      'eyebrow' => 'INDART / на заказ',
+      'title' => "Спальня\nпо вашим меркам.",
+      'lead' => 'У каждой комнаты свои пропорции. Можем изменить размеры кровати, изголовье, тумбы и шкаф — или спроектировать всё с нуля.',
+      'link' => 'Заказать проект',
+    ]);
+    $updated++;
+  }
+
+  $faq = \Drupal::entityTypeManager()->getStorage('paragraph')->load(3635);
+  if ($faq && $faq->hasField('field_title')) {
+    $faq->set('field_eyebrow', 'Ghid INDART');
+    $faq->set('field_title', "Alege dormitorul\npotrivit.");
+    $faq->set('field_intro', [
+      'value' => '<p>În această secțiune găsești mobila pentru dormitor produsă de noi. Le poți alege în același stil și aceleași dimensiuni sau le poți comanda după măsurile tale.</p>',
+      'format' => 'basic_html',
+    ]);
+    $faq->setNewRevision(FALSE);
+    $faq->save();
+    $faqRu = _indart_site_ru_translation($faq);
+    $faqRu->set('field_eyebrow', 'Гид INDART');
+    $faqRu->set('field_title', "Как выбрать\nспальню.");
+    $faqRu->set('field_intro', [
+      'value' => '<p>Здесь собрана мебель для спальни нашего производства. Её можно выбрать в одном стиле и размере или заказать по вашим меркам.</p>',
+      'format' => 'basic_html',
+    ]);
+    $faqRu->setNewRevision(FALSE);
+    $faqRu->save();
+    $ruItems = [
+      'De unde începi când alegi dormitorul' => ['С чего начать выбор спальни', '<p>Начните с размера комнаты и матраса. Затем выберите стиль изголовья и решите, нужен ли ящик для хранения.</p>'],
+      'Set pentru dormitor sau piese separate' => ['Гарнитур или отдельные предметы', '<p>Гарнитур гарантирует единый дизайн. Отдельные предметы дают свободу — а отделку мы подберём сами.</p>'],
+      'Ce dimensiune alegi?' => ['Какой размер выбрать?', '<p>Самые популярные — 160 × 200 и 180 × 200 см. Для небольших комнат советуем 140 × 200 см.</p>'],
+      'Paturi pentru adulți, copii și adolescenți' => ['Кровати для взрослых, детей и подростков', '<p>Есть односпальные и двуспальные модели; для детской проектируем и мебель на заказ.</p>'],
+      'Livrare, montaj și magazine' => ['Доставка, сборка и магазины', '<p>Доставляем и собираем по всей Молдове. Модели можно посмотреть в шоурумах в Кишинёве.</p>'],
+    ];
+    foreach ($faq->get('field_items') as $item) {
+      $row = $item->entity;
+      if (!$row || !$row->hasField('field_title')) {
+        continue;
+      }
+      $source = (string) $row->getUntranslated()->get('field_title')->value;
+      if (!isset($ruItems[$source])) {
+        continue;
+      }
+      $translation = _indart_site_ru_translation($row);
+      $translation->set('field_title', $ruItems[$source][0]);
+      $translation->set('field_text', ['value' => $ruItems[$source][1], 'format' => 'basic_html']);
+      $translation->setNewRevision(FALSE);
+      $translation->save();
+      $updated++;
+    }
+  }
+
+  $consult = \Drupal::entityTypeManager()->getStorage('paragraph')->load(3636);
+  if ($consult && $consult->hasField('field_title')) {
+    $consult->set('field_eyebrow', 'Consultanță INDART');
+    $consult->set('field_title', "Hai să alegem\nîmpreună.");
+    $link = $consult->get('field_link')->getValue();
+    if ($link) {
+      $link[0]['title'] = 'Cere o consultație';
+      $consult->set('field_link', $link);
+    }
+    $consult->setNewRevision(FALSE);
+    $consult->save();
+    $consultRu = _indart_site_ru_translation($consult);
+    $consultRu->set('field_eyebrow', 'Консультация INDART');
+    $consultRu->set('field_title', "Давайте выберем\nвместе.");
+    $ruLink = $consultRu->get('field_link')->getValue();
+    if ($ruLink) {
+      $ruLink[0]['title'] = 'Получить консультацию';
+      $consultRu->set('field_link', $ruLink);
+    }
+    $consultRu->setNewRevision(FALSE);
+    $consultRu->save();
+    $updated++;
+  }
+
+  $catalog = [
+    ['titles' => ['Venezia'], 'name' => 'Venezia', 'weight' => 1, 'price' => 21840, 'kicker' => ['Patul', 'кровать']],
+    ['titles' => ['Milana'], 'name' => 'Milana', 'weight' => 2, 'price' => 12950, 'kicker' => ['set de dormitor', 'спальный гарнитур']],
+    ['titles' => ['Eliza'], 'name' => 'Eliza', 'weight' => 3, 'price' => 12950, 'kicker' => ['Patul', 'кровать']],
+    ['titles' => ['Lira'], 'name' => 'Lira', 'weight' => 4, 'price' => 11940, 'kicker' => ['Patul', 'кровать']],
+    ['titles' => ['Kubo'], 'name' => 'Kubo', 'weight' => 5, 'price' => 9820, 'kicker' => ['Patul', 'кровать']],
+    ['titles' => ['Loft'], 'name' => 'Loft', 'weight' => 6, 'price' => 12420, 'kicker' => ['Patul', 'кровать']],
+    ['titles' => ['Vellora'], 'name' => 'Vellora', 'weight' => 7, 'price' => 13280, 'kicker' => ['Patul', 'кровать']],
+    ['titles' => ['Corina'], 'name' => 'Corina', 'weight' => 8, 'price' => 14870, 'kicker' => ['Patul', 'кровать']],
+    ['titles' => ['Mona Liza', 'Mona'], 'name' => 'Mona', 'weight' => 9, 'price' => 18480, 'kicker' => ['Patul', 'кровать']],
+    ['titles' => ['Mia'], 'name' => 'Mia', 'weight' => 10, 'price' => 0, 'kicker' => ['Patul', 'кровать']],
+    ['titles' => ['Gracia'], 'name' => 'Gracia', 'weight' => 11, 'price' => 0, 'kicker' => ['Patul', 'кровать']],
+    ['titles' => ['Set Alba'], 'name' => 'Set Alba', 'weight' => 12, 'price' => 0, 'kicker' => ['set de dormitor', 'спальный гарнитур']],
+    ['titles' => ['Dulap Basic', 'Basic'], 'name' => 'Basic', 'weight' => 13, 'price' => 0, 'kicker' => ['Dulap', 'шкаф']],
+  ];
+  $nodes = \Drupal::entityTypeManager()->getStorage('node');
+  foreach ($catalog as $spec) {
+    $node = NULL;
+    foreach ($spec['titles'] as $title) {
+      $found = $nodes->loadByProperties(['type' => 'product', 'title' => $title]);
+      $node = $found ? reset($found) : NULL;
+      if ($node instanceof NodeInterface) {
+        break;
+      }
+    }
+    if (!$node instanceof NodeInterface) {
+      continue;
+    }
+    $node->set('field_weight', $spec['weight']);
+    $node->set('field_kicker', $spec['kicker'][0]);
+    if ($node->label() !== $spec['name']) {
+      $alias = \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $node->id(), 'ro');
+      $node->set('path', ['alias' => $alias, 'pathauto' => 0]);
+      $node->setTitle($spec['name']);
+    }
+    $node->setNewRevision(FALSE);
+    $node->save();
+    _indart_site_category_price($node, (float) $spec['price']);
+    if ($node->hasTranslation('ru')) {
+      $translation = $node->getTranslation('ru');
+      $translation->set('field_kicker', $spec['kicker'][1]);
+      if ($node->hasField('field_badge') && $translation->hasField('field_badge')) {
+        $translation->set('field_badge', $node->get('field_badge')->getValue());
+      }
+      if ($translation->label() !== $spec['name']) {
+        $alias = \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $node->id(), 'ru');
+        $translation->set('path', ['alias' => $alias, 'pathauto' => 0]);
+        $translation->setTitle($spec['name']);
+      }
+      $translation->setNewRevision(FALSE);
+      $translation->save();
+    }
+    $updated++;
+  }
+
+  $strings = [
+    'Sortează' => 'Сортировка',
+    'Recomandate' => 'Рекомендуемые',
+    'Preț crescător' => 'Цена по возрастанию',
+    'Preț descrescător' => 'Цена по убыванию',
+    'Noutăți' => 'Новинки',
+    'Vino în showroom' => 'Прийти в шоурум',
+  ];
+  foreach ($strings as $source => $translation) {
+    _indart_site_ru_ui($source, $translation);
+  }
+  return 'dormitor category copy: ' . $updated;
+}
+
+/**
+ * Write both languages of a category banner paragraph.
+ *
+ * @param array<string, string> $ro
+ * @param array<string, string> $ru
+ */
+function _indart_site_category_banner(object $paragraph, array $ro, array $ru): void {
+  $paragraph->set('field_eyebrow', $ro['eyebrow']);
+  $paragraph->set('field_title', $ro['title']);
+  $paragraph->set('field_lead', ['value' => '<p>' . $ro['lead'] . '</p>', 'format' => 'basic_html']);
+  $link = $paragraph->get('field_link')->getValue();
+  if ($link) {
+    $link[0]['title'] = $ro['link'];
+    $paragraph->set('field_link', $link);
+  }
+  $paragraph->setNewRevision(FALSE);
+  $paragraph->save();
+  $translation = _indart_site_ru_translation($paragraph);
+  $translation->set('field_eyebrow', $ru['eyebrow']);
+  $translation->set('field_title', $ru['title']);
+  $translation->set('field_lead', ['value' => '<p>' . $ru['lead'] . '</p>', 'format' => 'basic_html']);
+  $ruLink = $translation->get('field_link')->getValue() ?: $paragraph->getUntranslated()->get('field_link')->getValue();
+  if ($ruLink) {
+    $ruLink[0]['title'] = $ru['link'];
+    $translation->set('field_link', $ruLink);
+  }
+  $translation->setNewRevision(FALSE);
+  $translation->save();
+}
+
+/**
+ * Puts back Venezia size prices zeroed by a translation that shared them.
+ */
+function _indart_site_restore_venezia_prices(): void {
+  $prices = [
+    809 => '21840.00',
+    810 => '21840.00',
+    811 => '23290.00',
+    812 => '24780.00',
+  ];
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  foreach ($prices as $id => $price) {
+    $paragraph = $storage->load($id);
+    if (!$paragraph || !$paragraph->hasField('field_price')) {
+      continue;
+    }
+    if ((float) $paragraph->get('field_price')->value !== 0.0) {
+      continue;
+    }
+    $paragraph->set('field_price', $price);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    if ($paragraph->hasTranslation('ru')) {
+      $translation = $paragraph->getTranslation('ru');
+      $translation->set('field_price', $price);
+      $translation->setNewRevision(FALSE);
+      $translation->save();
+    }
+  }
+}
+
+function _indart_site_category_price(NodeInterface $node, float $target): void {
+  _indart_site_restore_venezia_prices();
+  $node = $node->getUntranslated();
+  if (!$node->hasField('field_variants')) {
+    return;
+  }
+  $variants = $node->get('field_variants')->referencedEntities();
+  $write = static function (object $paragraph, string $value): void {
+    $paragraph->set('field_price', $value);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    if ($paragraph->hasTranslation('ru')) {
+      $translation = $paragraph->getTranslation('ru');
+      if ($translation->hasField('field_price')) {
+        $translation->set('field_price', $value);
+        $translation->setNewRevision(FALSE);
+        $translation->save();
+      }
+    }
+  };
+  if ($target <= 0) {
+    foreach ($variants as $paragraph) {
+      $write($paragraph, '0');
+    }
+    return;
+  }
+  $cheapest = NULL;
+  $min = NULL;
+  foreach ($variants as $paragraph) {
+    $price = (float) ($paragraph->get('field_price')->value ?? 0);
+    if ($price <= 0) {
+      continue;
+    }
+    if ($min === NULL || $price < $min) {
+      $min = $price;
+      $cheapest = $paragraph;
+    }
+  }
+  if ($cheapest && $min !== $target) {
+    $write($cheapest, number_format($target, 2, '.', ''));
+  }
+}
+
+/**
+ * Russian interface translation used by the category toolbar and buttons.
+ */
+function _indart_site_ru_ui(string $source, string $translation): void {
+  $storage = \Drupal::service('locale.storage');
+  $string = $storage->findString(['source' => $source, 'context' => 'indart']);
+  if (!$string) {
+    $storage->createString(['source' => $source, 'context' => 'indart'])->save();
+    $string = $storage->findString(['source' => $source, 'context' => 'indart']);
+  }
+  if (!$string || !$string->getId()) {
+    return;
+  }
+  $existing = $storage->findTranslation(['lid' => $string->getId(), 'language' => 'ru']);
+  if ($existing && !$existing->isNew()) {
+    $existing->setString($translation);
+    $existing->setCustomized();
+    $existing->save();
+    return;
+  }
+  $storage->createTranslation([
+    'lid' => $string->getId(),
+    'language' => 'ru',
+    'translation' => $translation,
+  ])->setCustomized()->save();
 }
 
 /**

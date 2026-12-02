@@ -23,7 +23,7 @@ chrome:
   shop_contact: Контакты
   shop_route: 'Построить маршрут'
   shop_call: Позвонить
-category_empty_text: 'Модели этой подкатегории скоро появятся. Пока их можно посмотреть в шоуруме или <a href="/ru/mebel-na-zakaz">заказать</a>.'
+category_empty_text: 'Модели этой подкатегории скоро появятся. Пока их можно посмотреть в шоуруме или заказать <a href="/ru/mebel-na-zakaz">индивидуально</a>.'
 category_title_prefix: 'Мебель для'
 product_info_tabs:
   -

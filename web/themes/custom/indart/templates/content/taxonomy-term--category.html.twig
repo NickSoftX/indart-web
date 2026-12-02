@@ -13,7 +13,11 @@
           <p class="ds-eyebrow">{{ cat.eyebrow }}</p>
         {% endif %}
         <h1 class="ds-t-h1">
-          {% if cat.title_prefix %}{{ cat.title_prefix }}<br>{% elseif title_rest %}{{ title_rest }}<br>{% endif %}<em>{{ title_last }}</em>
+          {% if cat.title_em %}
+            {% for line in cat.title_prefix|split('\n') %}{% if not loop.first %}<br>{% endif %}{{ line }}{% if loop.last %}<em>{{ cat.title_em }}</em>{% endif %}{% endfor %}
+          {% else %}
+            {% if cat.title_prefix %}{{ cat.title_prefix }}<br>{% elseif title_rest %}{{ title_rest }}<br>{% endif %}<em>{{ title_last }}</em>
+          {% endif %}
         </h1>
       </div>
       {% if cat.lead %}
@@ -38,7 +42,7 @@
       <div class="ds-cat-text">{{ cat.description|raw }}</div>
     {% endif %}
     <div class="ds-toolbar">
-      <span data-count>{{ cat.products|length }} {{ 'modele'|t({}, {'context': 'indart'}) }}</span>
+      <span data-count>{{ cat.count_label }}</span>
       {#
         Sort stays in the browser. views.view.category_products has no pager,
         so the whole grid is already on the page and an exposed Views sort
@@ -56,7 +60,7 @@
     </div>
     <div class="ds-products" id="ds-cat-grid">
       {% for product in cat.products|default([]) %}
-        <a class="ds-product" href="{{ product.url }}" data-cat="{{ product.cat }}" data-price="{{ product.price_amount }}" data-created="{{ product.created }}" data-order="{{ product.order }}">
+        <a class="ds-product ds-reveal" href="{{ product.url }}" data-cat="{{ product.cat }}" data-price="{{ product.price_amount }}" data-created="{{ product.created }}" data-order="{{ product.order }}">
           <div class="ds-media">
             {% if product.badge %}
               <span class="ds-product__badge{{ product.badge in ['nou', 'new'] ? ' ds-product__badge--lime' : '' }}">{{ product.badge_label|default(product.badge) }}</span>
@@ -67,9 +71,9 @@
             <div>
               {% if product.kind %}<p class="ds-product__kind">{{ product.kind }}</p>{% endif %}
               <h3 class="ds-product__name">{{ product.title }}</h3>
-              <p class="ds-product__price">{{ product.price }}</p>
+              <p class="ds-product__price">{{ product.price|raw }}</p>
             </div>
-            <span class="ds-card__arrow" aria-hidden="true">↗</span>
+            <span class="ds-circle" aria-hidden="true">↗</span>
           </div>
         </a>
       {% endfor %}

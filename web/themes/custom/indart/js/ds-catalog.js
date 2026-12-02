@@ -40,9 +40,12 @@
           }
           if (count) {
             const lang = document.documentElement.lang || "ro";
-            count.textContent = lang.startsWith("ru")
-              ? `${n} ${n % 10 === 1 && n % 100 !== 11 ? "модель" : "моделей"}`
-              : `${n} ${n === 1 ? "model" : "modele"}`;
+            const n10 = n % 10;
+            const n100 = n % 100;
+            const word = lang.startsWith("ru")
+              ? (n10 === 1 && n100 !== 11 ? "модель" : (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? "модели" : "моделей"))
+              : (n === 1 ? "model" : "modele");
+            count.textContent = `${n} ${word}`;
           }
         };
         links.forEach((link) => {
@@ -60,13 +63,29 @@
           sort.addEventListener("change", () => {
             const cards = qa("[data-cat]", grid);
             const mode = sort.value;
+            const amount = (card) => {
+              const value = Number(card.dataset.price);
+              return value > 0 ? value : null;
+            };
             cards.sort((a, b) => {
               if (mode === "price-asc" || mode === "price-desc") {
                 const dir = mode === "price-asc" ? 1 : -1;
-                return ((Number(a.dataset.price) || 0) - (Number(b.dataset.price) || 0)) * dir;
+                const left = amount(a);
+                const right = amount(b);
+                if (left === null || right === null) {
+                  if (left === null && right === null) {
+                    return (Number(a.dataset.order) || 0) - (Number(b.dataset.order) || 0);
+                  }
+                  return left === null ? 1 : -1;
+                }
+                return (left - right) * dir;
               }
               if (mode === "new") {
-                return (Number(b.dataset.created) || 0) - (Number(a.dataset.created) || 0);
+                const created = (Number(b.dataset.created) || 0) - (Number(a.dataset.created) || 0);
+                if (created !== 0) {
+                  return created;
+                }
+                return (Number(a.dataset.order) || 0) - (Number(b.dataset.order) || 0);
               }
               return (Number(a.dataset.order) || 0) - (Number(b.dataset.order) || 0);
             });

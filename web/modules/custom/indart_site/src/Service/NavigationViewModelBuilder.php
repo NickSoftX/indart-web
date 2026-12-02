@@ -525,16 +525,17 @@ final class NavigationViewModelBuilder {
       return FALSE;
     }
 
-    $linkPath = trim((string) preg_replace('/[?#].*$/', "", $urlObject->toString()));
-    if ($linkPath === "") {
+    $langcode = $this->languageManager->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
+    $internal = "/" . ltrim($urlObject->getInternalPath(), "/");
+    $linkAlias = (string) $this->aliasManager->getAliasByPath($internal, $langcode);
+    if ($linkAlias === "") {
       return FALSE;
     }
 
-    $langcode = $this->languageManager->getCurrentLanguage(LanguageInterface::TYPE_CONTENT)->getId();
     $currentPath = $this->currentPath->getPath();
     $currentAlias = (string) $this->aliasManager->getAliasByPath($currentPath, $langcode);
     $normalizedCurrent = $this->normalizePath($currentAlias);
-    $normalizedLink = $this->normalizePath($linkPath);
+    $normalizedLink = $this->normalizePath($linkAlias);
 
     if ($normalizedCurrent === $normalizedLink) {
       return TRUE;

@@ -42,7 +42,9 @@
         {% if cta.url or cta.label %}
           <div class="ds-btn-row">
             <a class="ds-btn ds-btn--lime" href="{{ cta.url ?: cta.contact_url }}">{{ cta.label }}</a>
-            <a class="ds-btn ds-btn--white" href="{{ cta.contact_url }}">{{ cta.offer_label }}</a>
+            {% if not flush %}
+              <a class="ds-btn ds-btn--white" href="{{ cta.contact_url }}">{{ cta.offer_label }}</a>
+            {% endif %}
           </div>
         {% endif %}
       </div>
