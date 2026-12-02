@@ -610,6 +610,141 @@ function indart_site_deploy_homepage_card_images(): string {
 }
 
 /**
+ * Align homepage copy with the approved prototype on the current revision.
+ */
+function indart_site_deploy_homepage_copy(): string {
+  $node = \Drupal::entityTypeManager()->getStorage('node')->load(24);
+  if (!$node || !$node->hasField('field_components')) {
+    return 'Homepage node 24 was not found.';
+  }
+  $html = static fn (string $value): array => ['value' => $value, 'format' => 'basic_html'];
+  $plain = static function (object $paragraph): string {
+    $eyebrow = $paragraph->hasField('field_eyebrow') ? (string) $paragraph->get('field_eyebrow')->value : '';
+    $normalized = preg_replace('/\s+/u', ' ', $eyebrow);
+    return trim(is_string($normalized) ? $normalized : '');
+  };
+  $touch = static function (object $paragraph): object {
+    $paragraph = $paragraph->getUntranslated();
+    $paragraph->setNewRevision(FALSE);
+    return $paragraph;
+  };
+  $ru = static function (object $paragraph): object {
+    return $paragraph->hasTranslation('ru') ? $paragraph->getTranslation('ru') : $paragraph->addTranslation('ru');
+  };
+
+  foreach ($node->get('field_components')->referencedEntities() as $component) {
+    if (!$component) {
+      continue;
+    }
+    $component = $touch($component);
+    $bundle = $component->bundle();
+    if ($bundle === 'hero_video') {
+      $translation = $ru($component);
+      $translation->set('field_caption', "Современный дизайн. Настоящий комфорт.\nМебель для ваших моментов.");
+      $component->save();
+      continue;
+    }
+    if ($bundle === 'image_text' && str_starts_with($plain($component), '02 /')) {
+      $component->set('field_text', [$html('<p>De la dulapuri și dressinguri până la livinguri, birouri și mobilier pentru spații comerciale. Pornim de la dimensiunile, obiceiurile și bugetul tău.</p>')]);
+      $ru($component)->set('field_text', [$html('<p>От шкафов и гардеробных до гостиных, кабинетов и мебели для коммерческих помещений. Начинаем с ваших размеров, привычек и бюджета.</p>')]);
+      $facts = [
+        ['Проект', 'Замер на дому и 3D-проект до начала производства.'],
+        ['Производство', 'Собственная фабрика, проверенные материалы, чёткие сроки.'],
+      ];
+      foreach ($component->get('field_facts')->referencedEntities() as $index => $fact) {
+        if (!isset($facts[$index])) {
+          continue;
+        }
+        $fact = $touch($fact);
+        $ru($fact)->set('field_number', $facts[$index][0]);
+        $ru($fact)->set('field_label', $facts[$index][1]);
+        $fact->save();
+      }
+      $component->save();
+      continue;
+    }
+    if ($bundle === 'image_text' && $plain($component) === 'Un spațiu · o soluție') {
+      $translation = $ru($component);
+      $translation->set('field_rich_title', $html('Всё на<br>своих местах.'));
+      $translation->set('field_text', [$html('<p>Эргономика, хранение, материалы и отделка — в проекте, продуманном для каждого дня.</p>')]);
+      $component->save();
+      if ($component->hasField('field_heading') && !$component->get('field_heading')->isEmpty()) {
+        $heading = $touch($component->get('field_heading')->entity);
+        $heading->set('field_section_intro', $html('<p>Un spațiu în care estetica și funcționalitatea lucrează împreună. Proiectăm bucătăria după încăpere, stilul tău și felul în care gătești.</p>'));
+        $ru($heading)->set('field_section_intro', $html('<p>Пространство, где эстетика и функциональность работают вместе. Проектируем кухню под помещение, ваш стиль и то, как вы готовите.</p>'));
+        $heading->save();
+      }
+      continue;
+    }
+    if ($bundle === 'stats_band') {
+      $translation = $ru($component);
+      $translation->set('field_eyebrow', 'INDART / с 2004 года');
+      $translation->set('field_rich_title', $html('Производим.<br><span>А не просто обещаем.</span>'));
+      $labels = [
+        '2004' => 'Год, когда мы запустили производство в Кишинёве',
+        '20+' => 'Лет опыта в мебели',
+        '3D' => 'Визуальный проект перед каждым заказом',
+        '2' => 'Шоурума: Мирон Костин, 7 и CreatorMOLL',
+      ];
+      foreach ($component->get('field_items')->referencedEntities() as $item) {
+        $item = $touch($item);
+        $number = (string) $item->get('field_number')->value;
+        if (isset($labels[$number])) {
+          $ru($item)->set('field_label', $labels[$number]);
+          $item->save();
+        }
+      }
+      $component->save();
+      continue;
+    }
+    if ($bundle === 'image_grid' && $component->hasField('field_heading') && !$component->get('field_heading')->isEmpty()) {
+      $heading = $touch($component->get('field_heading')->entity);
+      $translation = $ru($heading);
+      $translation->set('field_rich_title', $html('Пространства,<br>которые рассказывают историю.'));
+      $translation->set('field_section_intro', $html('<p>Каждый проект начинается с людей, которые будут в нём жить. Несколько интерьеров, выполненных командой INDART.</p>'));
+      $heading->save();
+      continue;
+    }
+    if ($bundle === 'accordion_steps') {
+      $steps = [
+        ['01 / РАЗГОВОР', "Вы рассказываете,\nчто нужно.", '<p>В шоуруме, по телефону или онлайн — с размерами, фото или эскизом.</p>'],
+        ['02 / ПРОЕКТ', "Определяем\nрешение.", '<p>Замеры, материалы, 3D-проект и понятное предложение без скрытых платежей.</p>'],
+        ['03 / ПРОИЗВОДСТВО', "Изготавливаем\nмебель.", '<p>На собственной фабрике, с контролем на каждом этапе.</p>'],
+        ['04 / СБОРКА', "Привозим\nи собираем.", '<p>Доставка и сборка командой INDART, с гарантией.</p>'],
+      ];
+      foreach ($component->get('field_items')->referencedEntities() as $index => $step) {
+        if (!isset($steps[$index])) {
+          continue;
+        }
+        $step = $touch($step);
+        $translation = $ru($step);
+        $translation->set('field_step_label', $steps[$index][0]);
+        $translation->set('field_title', $steps[$index][1]);
+        $translation->set('field_text', [$html($steps[$index][2])]);
+        $step->save();
+      }
+      if ($component->hasField('field_heading') && !$component->get('field_heading')->isEmpty()) {
+        $heading = $touch($component->get('field_heading')->entity);
+        $translation = $ru($heading);
+        $translation->set('field_rich_title', $html('Вы выбираете путь.<br>Мы помогаем.'));
+        $translation->set('field_section_intro', $html('<p>Выбрали модель из каталога или у вас индивидуальный проект — команда INDART поможет прийти к правильному решению.</p>'));
+        $heading->save();
+      }
+      continue;
+    }
+    if ($bundle === 'lead_form') {
+      $component->set('field_title', "Ce ai\nîn plan?");
+      $component->set('field_lead', $html('<p>O canapea nouă, un dressing sau o bucătărie completă? Spune-ne ce cauți și alegem împreună direcția potrivită.</p>'));
+      $translation = $ru($component);
+      $translation->set('field_title', "Что вы\nзадумали?");
+      $translation->set('field_lead', $html('<p>Новый диван, гардеробная или кухня целиком? Расскажите, что ищете, и вместе выберем правильное направление.</p>'));
+      $component->save();
+    }
+  }
+  return 'Homepage copy aligned with the approved prototype.';
+}
+
+/**
  * Create or update one menu link, stamped with indart_key for reruns.
  *
  * @param array<string, mixed> $values
