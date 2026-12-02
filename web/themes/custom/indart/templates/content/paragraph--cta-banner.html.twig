@@ -35,7 +35,7 @@
       <div class="ds-banner">
       <div class="ds-banner__copy">
         {% if banner_eyebrow %}<p class="ds-eyebrow">{{ banner_eyebrow }}</p>{% endif %}
-        {% if banner_title %}<h2 class="ds-t-h2">{{ banner_title|nl2br }}</h2>{% endif %}
+        {% if banner_title %}<h2 class="ds-t-h2">{% include '@indart/ds/lines.html.twig' with {text: banner_title} only %}</h2>{% endif %}
         {% if paragraph.hasField('field_lead') and paragraph.field_lead.processed %}
           <div>{{ paragraph.field_lead.processed|raw }}</div>
         {% endif %}

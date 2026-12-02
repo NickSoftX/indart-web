@@ -24,5 +24,3 @@ display:
           sort_desc_label: 'По убыванию'
   feed_1:
     display_title: 'Поток данных'
-  page_1:
-    display_title: Страница

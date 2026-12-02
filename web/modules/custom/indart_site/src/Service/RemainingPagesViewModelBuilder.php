@@ -8,7 +8,6 @@ use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
-use Drupal\Core\Url;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\ParagraphInterface;
 
@@ -28,59 +27,6 @@ final class RemainingPagesViewModelBuilder {
     private readonly LanguageManagerInterface $languageManager,
     private readonly TranslationInterface $stringTranslation,
   ) {}
-
-  /**
-   * Build the in-flow breadcrumb for a marketing page.
-   *
-   * @param object|null $paragraph
-   *   The breadcrumb paragraph, or NULL when resolving from the request node.
-   * @param string $langcode
-   *   Language code.
-   *
-   * @return array<int, array{label: string, url: string, current: bool}>
-   *   Breadcrumb items.
-   */
-  public function pageBreadcrumb(?object $paragraph, string $langcode): array {
-    $frontUrl = Url::fromRoute("<front>")->toString();
-    $currentLabel = "";
-    if ($paragraph instanceof ParagraphInterface && method_exists($paragraph, "getParentEntity")) {
-      $parent = $paragraph->getParentEntity();
-      if ($parent instanceof NodeInterface) {
-        if ($parent->hasTranslation($langcode)) {
-          $parent = $parent->getTranslation($langcode);
-        }
-        $currentLabel = (string) $parent->label();
-      }
-    }
-    if ($currentLabel === "") {
-      $node = $this->pageContextResolver->requestNode();
-      if ($node instanceof NodeInterface) {
-        if ($node->hasTranslation($langcode)) {
-          $node = $node->getTranslation($langcode);
-        }
-        $currentLabel = (string) $node->label();
-      }
-    }
-
-    $items = [
-      [
-        "label" => (string) $this->stringTranslation->translate($langcode === "ru" ? "Главная" : "Principală", [], [
-          "context" => "indart",
-          "langcode" => $langcode,
-        ]),
-        "url" => $frontUrl,
-        "current" => FALSE,
-      ],
-    ];
-    if ($currentLabel !== "") {
-      $items[] = [
-        "label" => $currentLabel,
-        "url" => "",
-        "current" => TRUE,
-      ];
-    }
-    return $items;
-  }
 
   /**
    * Build the contact-help block from paragraph copy plus live site settings.

@@ -9,7 +9,6 @@ use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\indart_site\Service\MediaRenderBuilder;
-use Drupal\indart_site\Service\PageContextResolver;
 use Drupal\node\NodeInterface;
 use Drupal\taxonomy\TermInterface;
 
@@ -27,7 +26,6 @@ final class CategoryTermViewModelBuilder {
     private readonly MediaRenderBuilder $mediaRenderBuilder,
     private readonly ProductContentBuilder $productContentBuilder,
     private readonly TranslationInterface $stringTranslation,
-    private readonly PageContextResolver $pageContextResolver,
     private readonly ConfigFactoryInterface $configFactory,
   ) {}
 
@@ -40,7 +38,7 @@ final class CategoryTermViewModelBuilder {
    *   Language code.
    *
    * @return array<string, mixed>
-   *   Breadcrumb, title, description, subcategory tabs, and product cards.
+   *   Title, description, subcategory tabs, and product cards.
    */
   public function build(TermInterface $term, string $langcode): array {
     $term = $this->translateTerm($term, $langcode);
@@ -55,7 +53,6 @@ final class CategoryTermViewModelBuilder {
     $subtitle = $term->hasField("field_card_subtitle") ? trim((string) $term->get("field_card_subtitle")->value) : "";
 
     return [
-      "breadcrumb" => $this->breadcrumb($term, $parent, $langcode),
       "title" => (string) $term->label(),
       "eyebrow" => $parent
         ? $parent->label() . " / " . $term->label()
@@ -79,25 +76,6 @@ final class CategoryTermViewModelBuilder {
         "langcode" => $langcode,
       ]),
     ];
-  }
-
-  /**
-   * Build Principală / Catalog / [parent] / [term] breadcrumb items.
-   *
-   * @param \Drupal\taxonomy\TermInterface $term
-   *   The current category term.
-   * @param \Drupal\taxonomy\TermInterface|null $parent
-   *   Parent term when the current term is a subcategory.
-   * @param string $langcode
-   *   Language code.
-   *
-   * @return array<int, array{label: string, url: string, current: bool}>
-   *   Breadcrumb items.
-   */
-  private function breadcrumb(TermInterface $term, ?TermInterface $parent, string $langcode): array {
-    unset($parent);
-    $items = $this->pageContextResolver->homeCatalogCrumbs($langcode);
-    return array_merge($items, $this->pageContextResolver->termHierarchyCrumbs($term, $langcode, TRUE));
   }
 
   /**

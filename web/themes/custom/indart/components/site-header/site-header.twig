@@ -11,12 +11,12 @@
 {% endif %}
 
 {% if chrome.topbar_text or chrome.hours_label or primary_phone %}
-  <div class="ds-topbar">
+  <div class="topbar">
     <div class="ds-wrap">
       {% if chrome.topbar_text %}
-        <span class="ds-topbar__left">{{ chrome.topbar_text }}</span>
+        <span class="topbar__left">{{ chrome.topbar_text }}</span>
       {% endif %}
-      <span class="ds-topbar__right">
+      <span class="topbar__right">
         {% if chrome.hours_label %}
           <a href="{{ chrome.hours_url }}">{{ chrome.hours_label }}</a>
         {% endif %}
@@ -30,8 +30,8 @@
 
 <header class="ds-header" id="siteHeader" data-component="site-header">
   <div class="ds-wrap">
-    <a class="ds-logo" href="{{ home_url }}"{% if site_name %} aria-label="{{ site_name }}"{% endif %}>
-      <svg viewBox="0 0 166 33" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g>
+    <a class="ds-logo" href="{{ home_url }}"{% if chrome.logo_label or site_name %} aria-label="{{ chrome.logo_label|default(site_name) }}"{% endif %}>
+      <svg viewBox="0 0 166 33" preserveAspectRatio="xMidYMid meet" role="img" aria-label="INDART"><g>
         <path fill="currentColor" d="M134 16h6v-3h-6zm-29 11 7-19h9l6 18V8h17c0 1 1 1 2 1 0 1 1 1 1 2V8h19v5h-6v14h-7V13h-5c0 1-1 2-1 3l-2 2c1 0 1 1 1 1 1 1 1 1 1 3 0 3 0 4 1 4v1h-7c-1-1-1-1-1-3v-1c0-1 0-1-1-2h-5v6h-14v-2h-7l-1 2zm9-7h4l-2-6zM85 8h11c3 0 6 1 8 2 2 2 2 4 2 7s0 6-2 7c-2 2-5 3-8 3H85zm6 5v9h4c1 0 3-1 3-1 1-1 1-2 1-4 0-1 0-3-1-3 0-1-2-1-3-1zM62 27V8h8l6 11V8h7v19h-8l-7-11v11zm-9 0V8h7v19z"/>
         <path fill="currentColor" d="M17 4h14v12H17z"/><path fill="#b0cb1f" d="M0 4h14v12H0z"/><path fill="#b0cb1f" d="M0 18h14v12H0z"/><path fill="#b0cb1f" d="M17 18h14v12H17z"/><path fill="currentColor" d="M42 0h1v33h-1z"/>
       </g></svg>
@@ -42,7 +42,7 @@
         <ul class="ds-nav">
           {% for item in main_menu_tree %}
             <li{% if item.children %} class="has-sub"{% endif %}>
-              <a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+              <a href="{{ item.url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}{% if item.children %}<span class="ds-nav__chevron" aria-hidden="true"></span>{% endif %}</a>
               {% if item.children %}
                 <div class="ds-mega">
                   {% for child in item.children %}

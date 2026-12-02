@@ -1,0 +1,4 @@
+{%- for line in indart_lines(text|default('')) -%}
+{%- if not loop.first %}<br>{%- endif -%}
+{{- line -}}
+{%- endfor -%}

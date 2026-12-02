@@ -9,7 +9,7 @@
   font-weight:600;
   color:#fff;
   margin:0 0 18px;
-  line-height:1.4;
+  line-height:1.6;
 }
 .ds-footer li+li{margin-top:9px}
 .ds-footer a:hover{color:var(--lime)}
@@ -19,20 +19,21 @@
 .ds-footer__contacts .block .field--name-body > *:first-child{margin-top:0}
 .ds-footer__contacts .block .field--name-body > *:last-child{margin-bottom:0}
 .ds-footer__contacts .block p{margin:0}
-.ds-footer__contacts a,.ds-footer__contacts .addr{display:block}
+.ds-footer__contacts a,.ds-footer__contacts .addr,.ds-footer__contacts span{display:block}
+.ds-footer__contacts a+a,.ds-footer__contacts a+span,.ds-footer__contacts span+a{margin-top:6px}
 
 .ds-social{display:flex;gap:10px;margin-top:24px}
 .ds-social .block{margin:0}
 .ds-social .menu{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
 .ds-social .menu li{margin:0;padding:0;line-height:0}
-.ds-social a,.ds-social .menu a{
+.ds-footer .ds-social .menu a,.ds-social a{
   width:40px;
   height:40px;
   display:grid;
   place-items:center;
   border:1px solid #ffffff33;
-  font-size:0;
-  line-height:0;
+  font-size:14px;
+  line-height:1.6;
   color:#cfd5cc;
 }
 .ds-social a:hover,.ds-social .menu a:hover{
@@ -46,8 +47,9 @@
   fill:currentColor;
 }
 
+.ds-footer h2,.ds-footer h4{font-size:11px;line-height:1.6;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#fff;margin:0 0 18px}
 .ds-footer .menu{margin:0;padding:0;list-style:none}
-.ds-footer .menu li{font-size:14px;line-height:1.45;color:#cfd5cc}
+.ds-footer .menu li{font-size:14px;line-height:1.6;color:#cfd5cc}
 .ds-footer .menu a{display:inline}
 
 .ds-footer__bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid #ffffff1f;font-size:12px;color:#8f978d}
@@ -56,6 +58,7 @@
 .ds-footer__bottom .block .field--name-body > *:first-child{margin-top:0}
 .ds-footer__bottom .block .field--name-body > *:last-child{margin-bottom:0}
 .ds-footer__bottom .menu{display:flex;flex-wrap:wrap;align-items:center;gap:0}
+.ds-footer__bottom .menu li,.ds-footer__bottom .menu a{font-size:12px;line-height:1.6;color:#8f978d}
 .ds-footer__bottom .menu li+li{margin-top:0}
 .ds-footer__bottom .menu li+li::before{content:"·";margin:0 8px;color:#8f978d}
 .ds-footer a:focus-visible{outline:2px solid var(--lime);outline-offset:4px}

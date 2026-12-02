@@ -15,7 +15,7 @@
     <div class="ds-wrap ds-faq__grid">
       <div>
         {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
-        {% if paragraph.field_title.value %}<h2 class="ds-t-h2">{{ paragraph.field_title.value|nl2br }}</h2>{% endif %}
+        {% if paragraph.field_title.value %}<h2 class="ds-t-h2">{% include '@indart/ds/lines.html.twig' with {text: paragraph.field_title.value} only %}</h2>{% endif %}
         {% if paragraph.field_intro.processed %}<div class="ds-t-muted">{{ paragraph.field_intro.processed|raw }}</div>{% endif %}
       </div>
       <div class="ds-acc">

@@ -117,6 +117,21 @@ final class SiteSettingsForm extends ConfigFormBase {
       "#description" => $this->t("Appended to the contact page URL, without #. Example: mesaj"),
       "#default_value" => $config->get("chrome.cta_fragment") ?? "mesaj",
     ];
+    $form["chrome"]["chrome_logo_label"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Logo label"),
+      "#default_value" => $config->get("chrome.logo_label") ?? "",
+    ];
+    $form["chrome"]["chrome_visit_address"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Visit address"),
+      "#default_value" => $config->get("chrome.visit_address") ?? "",
+    ];
+    $form["chrome"]["chrome_manifest_line"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Manifest line"),
+      "#default_value" => $config->get("chrome.manifest_line") ?? "",
+    ];
     $form["chrome"]["chrome_footer_brand"] = [
       "#type" => "textarea",
       "#title" => $this->t("Footer brand text"),
@@ -221,6 +236,9 @@ final class SiteSettingsForm extends ConfigFormBase {
       ->set("chrome.cta_label", (string) $form_state->getValue("chrome_cta_label"))
       ->set("chrome.cta_fragment", trim((string) $form_state->getValue("chrome_cta_fragment"), "#"))
       ->set("chrome.footer_brand", (string) $form_state->getValue("chrome_footer_brand"))
+      ->set("chrome.logo_label", (string) $form_state->getValue("chrome_logo_label"))
+      ->set("chrome.visit_address", (string) $form_state->getValue("chrome_visit_address"))
+      ->set("chrome.manifest_line", (string) $form_state->getValue("chrome_manifest_line"))
       ->set("chrome.skip_label", (string) $form_state->getValue("chrome_skip_label"))
       ->set("chrome.menu_open_label", (string) $form_state->getValue("chrome_menu_open_label"))
       ->set("chrome.menu_close_label", (string) $form_state->getValue("chrome_menu_close_label"))

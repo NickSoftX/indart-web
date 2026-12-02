@@ -1,6 +1,6 @@
 uuid: e58324bb-e8b0-49e5-bc14-1602c5f2d390
 langcode: en
-status: false
+status: true
 dependencies:
   module:
     - system
@@ -10,7 +10,7 @@ _core:
   default_config_hash: VhBzWb7lMRtIOg9G7VSw_0uopi-7zXeHq4vXqqV1HFE
 id: indart_breadcrumbs
 theme: indart
-region: header
+region: breadcrumb
 weight: 0
 provider: null
 plugin: system_breadcrumb_block

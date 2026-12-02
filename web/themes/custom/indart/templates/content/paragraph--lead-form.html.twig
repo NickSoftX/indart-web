@@ -9,7 +9,7 @@
     <div>
       {% if paragraph.hasField('field_eyebrow') and paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
       {% if form_title %}
-        <h2 class="ds-t-h2" id="ds-lead-title">{{ form_title|nl2br }}</h2>
+        <h2 class="ds-t-h2" id="ds-lead-title">{% include '@indart/ds/lines.html.twig' with {text: form_title} only %}</h2>
       {% endif %}
       {% if form_lead %}
         <div class="ds-t-lead">{{ form_lead|raw }}</div>
@@ -21,6 +21,9 @@
           {% endif %}
           {% if lines.email %}
             <a href="mailto:{{ lines.email }}">{{ lines.email }}</a>
+          {% endif %}
+          {% if lines.visit_address %}
+            <span>{{ lines.visit_address }}</span>
           {% endif %}
         </div>
       {% endif %}

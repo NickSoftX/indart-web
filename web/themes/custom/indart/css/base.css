@@ -22,7 +22,7 @@ picture.indart-media>.indart-media__img{display:block;width:100%;height:auto}
 
 .ds-wrap{max-width:var(--max);margin:0 auto;padding:0 var(--side)}
 .ds-section{padding:clamp(80px,9.5vw,150px) 0}
-@media (min-width:1101px){html[lang="ru"] .field__item:has([data-ds="film"]) ~ .field__item:has([data-ds="card-grid"]) + .field__item > .ds-section{padding-top:calc(clamp(80px, 9.5vw, 150px) + 16px)}}
+.ds-section.ds-manifest{padding:clamp(80px,9vw,140px) 0}
 .ds-section--tight{padding:clamp(56px,6vw,96px) 0}
 .ds-section--soft{background:var(--soft)}
 .ds-section--dark{background:var(--anth);color:#fff}
@@ -55,7 +55,7 @@ a:hover .ds-media img,.ds-media--hover:hover img{transform:scale(1.04)}
 .ds-prose a{text-decoration:underline;text-underline-offset:4px}
 
 .ds-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:56px;padding:16px 22px;border:1px solid var(--ink);font-size:13px;font-weight:600;letter-spacing:.01em;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
-.ds-btn::after{content:"↗";font-size:20px;font-weight:400;line-height:1}
+.ds-btn::after{content:"↗";display:inline-block;min-width:20px;text-align:center;font-size:20px;font-weight:400;line-height:1}
 .ds-btn--down::after{content:"↓"}
 .ds-btn--none::after{display:none}
 .ds-btn:hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
@@ -68,6 +68,7 @@ a:hover .ds-media img,.ds-media--hover:hover img{transform:scale(1.04)}
 .ds-btn--block{width:100%}
 .ds-btn-row{display:flex;flex-wrap:wrap;gap:12px}
 .ds-circle{flex:none;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--ink);font-size:20px;transition:background .2s,border-color .2s}
+.ds-card__arrow,.ds-circle{font-size:20px;min-width:20px}
 a:hover .ds-circle{background:var(--lime);border-color:var(--lime)}
 .ds-link{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:6px}
 .ds-link::after{content:"↗"}

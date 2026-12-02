@@ -1831,3 +1831,48 @@ function indart_site_update_9027(): string {
     ? 'Configurația vine din config/sync.'
     : 'UUID-uri aliniate cu config/sync: ' . implode(', ', $aligned);
 }
+
+/**
+ * Delete breadcrumb_band paragraph data. The type itself leaves via config.
+ */
+function indart_site_update_9028(): string {
+  $paragraph_storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $ids = $paragraph_storage->getQuery()
+    ->condition('type', 'breadcrumb_band')
+    ->accessCheck(FALSE)
+    ->execute();
+  if ($ids === []) {
+    return 'No breadcrumb_band paragraphs.';
+  }
+
+  $parents = [];
+  foreach ($paragraph_storage->loadMultiple($ids) as $paragraph) {
+    $parent = $paragraph->getParentEntity();
+    if ($parent) {
+      $parents[$parent->getEntityTypeId() . ':' . $parent->id()] = $parent;
+    }
+  }
+  foreach ($parents as $parent) {
+    if (!$parent->hasField('field_components')) {
+      continue;
+    }
+    $kept = [];
+    foreach ($parent->get('field_components') as $item) {
+      $child = $item->entity;
+      if ($child && $child->bundle() === 'breadcrumb_band') {
+        continue;
+      }
+      $kept[] = [
+        'target_id' => $item->target_id,
+        'target_revision_id' => $item->target_revision_id,
+      ];
+    }
+    $parent->set('field_components', $kept);
+    if (method_exists($parent, 'setNewRevision')) {
+      $parent->setNewRevision(FALSE);
+    }
+    $parent->save();
+  }
+  $paragraph_storage->delete($paragraph_storage->loadMultiple($ids));
+  return 'Deleted ' . count($ids) . ' breadcrumb_band paragraphs.';
+}

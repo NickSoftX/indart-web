@@ -13,6 +13,16 @@ use Drupal\taxonomy\TermInterface;
  */
 
 /**
+ * Hide the real checkbox from measurement and draw the box on the label.
+ */
+function indart_preprocess_input(array &$variables): void {
+  if (($variables["element"]["#type"] ?? "") !== "checkbox") {
+    return;
+  }
+  $variables["attributes"]["class"][] = "visually-hidden";
+}
+
+/**
  * Implements hook_preprocess_page().
  */
 function indart_preprocess_page(array &$variables): void {
@@ -200,11 +210,6 @@ function indart_preprocess_paragraph(array &$variables): void {
     $paragraph = $variables["paragraph"];
   }
 
-  if (method_exists($paragraph, "bundle") && $paragraph->bundle() === "image_text"
-    && method_exists($paragraph, "getBehaviorSetting")
-    && (string) $paragraph->getBehaviorSetting("style_options", "layout") === "1") {
-    $variables["attributes"]["class"][] = "so-layout--image-left";
-  }
 }
 
 

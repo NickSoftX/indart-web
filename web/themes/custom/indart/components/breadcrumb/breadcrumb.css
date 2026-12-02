@@ -1,48 +1,5 @@
-nav.ds-crumbs{display:block;padding:0}
-.ds-intro-hero ol.ds-crumbs{padding:0}
-.ds-crumbs,
-ol.ds-crumbs,
-.ds-crumbs > ol,
-.ds-breadcrumb{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px 10px;
-  margin:0;
-  padding:22px 0 0;
-  list-style:none;
-  font-size:12px;
-  color:var(--muted);
-}
-
-.ds-crumbs li,
-.ds-breadcrumb li{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin:0;
-  padding:0;
-  list-style:none;
-  width:auto;
-  flex:0 0 auto;
-}
-
-.ds-crumbs li+li::before,
-.ds-breadcrumb li+li::before{
-  content:"/";
-  color:#aab1a8;
-}
-
-.ds-crumbs a:hover,
-.ds-breadcrumb a:hover{
-  color:var(--ink);
-}
-
-.ds-crumbs [aria-current],
-.ds-breadcrumb [aria-current]{
-  color:var(--ink);
-}
-
-.bc-band .ds-crumbs,
-.bc-band .ds-breadcrumb{
-  padding-top:0;
-}
+.crumbs{display:flex;flex-flow:row wrap;gap:6px 10px;font-size:12px;color:var(--muted);padding:22px 0 0}
+.crumbs li{display:flex;flex:0 0 auto;width:auto;align-items:center;gap:10px}
+.crumbs li+li::before{content:"/";color:#aab1a8}
+.crumbs a:hover{color:var(--ink)}
+.crumbs [aria-current]{color:var(--ink)}

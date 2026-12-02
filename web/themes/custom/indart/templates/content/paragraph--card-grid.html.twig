@@ -7,6 +7,9 @@
     <div class="ds-grid-3">
     {% for item in paragraph.field_items %}
       {% set card = item.entity %}
+      {% if card and card.hasTranslation(indart_langcode()) %}
+        {% set card = card.getTranslation(indart_langcode()) %}
+      {% endif %}
       {% if card %}
         {% set link = card.field_card_link.0 %}
         {% set url = link and link.url ? link.url.toString() : '' %}

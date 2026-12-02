@@ -2914,6 +2914,430 @@ function indart_site_deploy_restore_kitchen_alias(): string {
  * @param list<string> $sources
  *   Redirect source paths, without a leading slash.
  */
+/**
+ * Break the FAQ headings the way the prototype does: Bine / de știut.
+ */
+function indart_site_deploy_break_faq_titles(): string {
+  $breaks = [
+    'Bine de știut.' => "Bine\nde știut.",
+    'Полезно знать.' => "Полезно\nзнать.",
+  ];
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $ids = $storage->getQuery()
+    ->condition('type', 'faq_accordion')
+    ->accessCheck(FALSE)
+    ->execute();
+  $updated = 0;
+  foreach ($storage->loadMultiple($ids) as $paragraph) {
+    $languages = array_keys($paragraph->getTranslationLanguages());
+    foreach ($languages as $langcode) {
+      $translation = $paragraph->getTranslation($langcode);
+      if (!$translation->hasField('field_title')) {
+        continue;
+      }
+      $current = trim((string) $translation->get('field_title')->value);
+      if (!isset($breaks[$current])) {
+        continue;
+      }
+      $translation->set('field_title', $breaks[$current]);
+      $translation->setNewRevision(FALSE);
+      $translation->save();
+      $updated++;
+    }
+  }
+  return "FAQ headings split onto two lines: $updated.";
+}
+
+/**
+ * Align homepage sentences, footer labels and mosaic captions with the design.
+ */
+function indart_site_deploy_match_homepage_copy(): string {
+  $replacements = [
+    'Fiecare proiect pornește de la oamenii care îl vor folosi.' => 'Fiecare proiect pornește de la oamenii care îl vor folosi. Câteva interioare realizate de echipa INDART.',
+    'În showroom, la telefon sau online.' => 'În showroom, la telefon sau online — cu dimensiuni, fotografii sau o schiță.',
+    'Măsurători, materiale, proiect 3D și ofertă clară.' => 'Măsurători, materiale, proiect 3D și ofertă clară, fără costuri ascunse.',
+    'De regulă 21–45 de zile lucrătoare. Termenul exact apare în contract.' => 'De regulă 21–45 de zile lucrătoare, în funcție de complexitate și materiale. Termenul exact apare în contract.',
+    'Da, în Chișinău și în toată Moldova.' => 'Da, în Chișinău și în toată Moldova. Condițiile depind de produs și localitate.',
+  ];
+  $paragraphs = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $updated = 0;
+  foreach ($paragraphs->loadMultiple($paragraphs->getQuery()->accessCheck(FALSE)->execute()) as $paragraph) {
+    foreach (['field_text', 'field_section_intro', 'field_lead', 'field_body'] as $field) {
+      if (!$paragraph->hasField($field) || $paragraph->get($field)->isEmpty()) {
+        continue;
+      }
+      $plain = trim(html_entity_decode(strip_tags((string) $paragraph->get($field)->value)));
+      if (!isset($replacements[$plain])) {
+        continue;
+      }
+      $paragraph->set($field, [
+        'value' => '<p>' . $replacements[$plain] . '</p>',
+        'format' => $paragraph->get($field)->format ?: 'basic_html',
+      ]);
+      $paragraph->setNewRevision(FALSE);
+      $paragraph->save();
+      $updated++;
+    }
+  }
+
+  $captions = [
+    'LIVING · CHIȘINĂU',
+    'BUCĂTĂRIE',
+    'DRESSING',
+    'BIROU',
+    'COMERCIAL',
+  ];
+  $front = \Drupal::config('system.site')->get('page.front');
+  if (is_string($front) && preg_match('#^/node/(\d+)$#', $front, $matches)) {
+    $node = \Drupal::entityTypeManager()->getStorage('node')->load((int) $matches[1]);
+    if ($node instanceof NodeInterface && $node->hasField('field_components')) {
+      foreach ($node->get('field_components') as $item) {
+        $paragraph = $item->entity;
+        if (!$paragraph || $paragraph->bundle() !== 'image_grid' || !$paragraph->hasField('field_images')) {
+          continue;
+        }
+        $media_items = $paragraph->get('field_images')->referencedEntities();
+        if (count($media_items) < 5) {
+          continue;
+        }
+        foreach ($media_items as $index => $media) {
+          if (!isset($captions[$index]) || !str_starts_with((string) $media->label(), 'CF image')) {
+            continue;
+          }
+          $media->set('name', $captions[$index]);
+          $media->save();
+          $updated++;
+        }
+        break;
+      }
+    }
+  }
+
+  $titles = [
+    'Proiectare mobilier' => 'Proiectare 3D',
+    'Arhitecți & Designeri' => 'Arhitecți & designeri · B2B',
+    'Livrare' => 'Livrare și montare',
+    'FAQ' => 'Întrebări frecvente',
+  ];
+  $disable = ['Materiale', 'Montare', 'B2B'];
+  $links = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+  foreach ($links->loadMultiple($links->getQuery()->accessCheck(FALSE)->execute()) as $link) {
+    if (!str_starts_with($link->getMenuName(), 'indart_footer_')) {
+      continue;
+    }
+    $title = (string) $link->label();
+    if (isset($titles[$title])) {
+      $link->set('title', $titles[$title]);
+      $link->save();
+      $updated++;
+    }
+    elseif (in_array($title, $disable, TRUE) && $link->isEnabled() && $link->getMenuName() !== 'indart_footer_1') {
+      $link->set('enabled', 0);
+      $link->save();
+      $updated++;
+    }
+  }
+  return "Homepage copy aligned: $updated.";
+}
+
+/**
+ * The homepage film uses the small top gap from the prototype.
+ */
+function indart_site_deploy_homepage_film_gap(): string {
+  $front = \Drupal::config('system.site')->get('page.front');
+  if (!is_string($front) || !preg_match('#^/node/(\d+)$#', $front, $matches)) {
+    return 'No front page.';
+  }
+  $node = \Drupal::entityTypeManager()->getStorage('node')->load((int) $matches[1]);
+  if (!$node instanceof NodeInterface || !$node->hasField('field_components')) {
+    return 'Front page has no components.';
+  }
+  foreach ($node->get('field_components') as $item) {
+    $paragraph = $item->entity;
+    if (!$paragraph || $paragraph->bundle() !== 'hero_video') {
+      continue;
+    }
+    $settings = $paragraph->getAllBehaviorSettings();
+    $settings['style_options']['film_space']['css_class'] = '1';
+    $paragraph->setAllBehaviorSettings($settings);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    return 'Homepage film gap set to S.';
+  }
+  return 'No homepage film.';
+}
+
+/**
+ * Russian copy for the homepage, matched from the Romanian source text.
+ */
+function indart_site_deploy_homepage_russian(): string {
+  $map = [
+    'INDART · Producție & design · din 2004' => 'INDART · Производство и дизайн · с 2004 года',
+    'Alege ce ți se potrivește||01 — 03 ↓' => 'Выберите, что подходит вам||01 — 03 ↓',
+    '01 / COLECȚII' => '01 / КОЛЛЕКЦИИ',
+    'Canapele, paturi, dulapuri și piese gata de ales din catalog.' => 'Диваны, кровати, шкафы и другие модели — выбирайте из каталога.',
+    "Mobilier\nde colecție." => "Мебель\nиз коллекций.",
+    '02 / PERSONALIZARE' => '02 / НА ЗАКАЗ',
+    'Dulapuri, dressinguri, livinguri, birouri și spații comerciale.' => 'Шкафы, гардеробные, гостиные, кабинеты и коммерческие пространства.',
+    "Mobilier\nla comandă." => "Мебель\nна заказ.",
+    '03 / BUCĂTĂRII' => '03 / КУХНИ',
+    'Proiectare, ergonomie și finisaje adaptate casei tale.' => 'Проект, эргономика и отделка под ваш дом.',
+    "Bucătării\nla comandă." => "Кухни\nна заказ.",
+    '<p>Trei direcții, aceeași grijă pentru detalii: mobilier din colecțiile INDART, mobilier personalizat și bucătării realizate la comandă în Chișinău.</p>' => '<p>Три направления и одинаковое внимание к деталям: мебель из коллекций INDART, индивидуальная мебель и кухни на заказ в Кишинёве.</p>',
+    'Mobilier pentru<br>fiecare <em>spațiu.</em>' => 'Мебель<br>для каждого<br><em>пространства.</em>',
+    "Design actual. Confort autentic.\nMobilier pentru momentele tale." => "Современный дизайн. Настоящий комфорт.\nМебель для ваших моментов.",
+    'Experiență în mobilier' => 'Опыт в мебели',
+    'DIN 2004' => 'С 2004 ГОДА',
+    'Controlul calității' => 'Контроль качества',
+    'PRODUCȚIE PROPRIE' => 'СОБСТВЕННОЕ ПРОИЗВОДСТВО',
+    'Înainte de producție' => 'До начала производства',
+    'PROIECT 3D' => '3D-ПРОЕКТ',
+    'Chișinău' => 'Кишинёв',
+    '2 SHOWROOM-URI' => '2 ШОУРУМА',
+    '01 / Mobilier de colecție' => '01 / Мебель из коллекций',
+    'Piese pentru viața<br>de zi cu zi.' => 'Мебель для<br>каждого дня.',
+    '<p>Modele create pentru confort și utilizare zilnică. Alege din catalog sau adaptează dimensiunile și tapițeria la spațiul tău.</p>' => '<p>Модели для комфорта и ежедневного использования. Выберите из каталога или адаптируйте размеры и обивку под своё пространство.</p>',
+    'Vezi tot catalogul' => 'Весь каталог',
+    'Paturi, seturi, saltele, noptiere' => 'Кровати, гарнитуры, матрасы, тумбы',
+    'Dormitor' => 'Спальня',
+    'Canapele extensibile, modulare, lounge' => 'Раскладные, модульные, лаунж-диваны',
+    'Mobilier tapițat' => 'Мягкая мебель',
+    'Uși glisante, dressinguri' => 'Шкафы-купе, гардеробные',
+    'Dulapuri' => 'Шкафы',
+    'Comode și sisteme TV' => 'Комоды и ТВ-системы',
+    'Mobilier living' => 'Гостиная',
+    'Birouri, biblioteci, depozitare' => 'Столы, стеллажи, системы хранения',
+    'Home office' => 'Домашний офис',
+    'Birouri, recepții, HoReCa' => 'Офисы, ресепшн, HoReCa',
+    'Mobilier comercial' => 'Коммерческая мебель',
+    '02 / Mobilier la comandă' => '02 / Мебель на заказ',
+    'Măsurători la domiciliu și proiect 3D înainte de producție.' => 'Замер на дому и 3D-проект до начала производства.',
+    'Proiectare' => 'Проект',
+    'Fabrică proprie, materiale verificate, termene asumate.' => 'Собственная фабрика, проверенные материалы, чёткие сроки.',
+    'Producție' => 'Производство',
+    'Creat pentru<br>spațiul tău.' => 'Создано для<br>вашего пространства.',
+    '<p>De la dulapuri și dressinguri până la livinguri, birouri și mobilier pentru spații comerciale. Pornim de la dimensiunile, obiceiurile și bugetul tău.</p>' => '<p>От шкафов и гардеробных до гостиных, кабинетов и мебели для коммерческих помещений. Начинаем с ваших размеров, привычек и бюджета.</p>',
+    'Descoperă mobilierul la comandă' => 'Мебель на заказ',
+    'Un spațiu · o soluție' => 'Одно пространство · одно решение',
+    '03 / Bucătării la comandă' => '03 / Кухни на заказ',
+    'Bucătăria.<br>Inima casei.' => 'Кухня.<br>Сердце дома.',
+    '<p>Un spațiu în care estetica și funcționalitatea lucrează împreună. Proiectăm bucătăria după încăpere, stilul tău și felul în care gătești.</p>' => '<p>Пространство, где эстетика и функциональность работают вместе. Проектируем кухню под помещение, ваш стиль и то, как вы готовите.</p>',
+    "Totul la\nlocul lui." => "Всё на\nсвоих местах.",
+    'Totul la<br>locul lui.' => "Всё на<br>своих местах.",
+    '<p>Ergonomie, depozitare, materiale și finisaje — într-un proiect gândit pentru fiecare zi.</p>' => '<p>Эргономика, хранение, материалы и отделка — в проекте, продуманном для каждого дня.</p>',
+    'Vezi bucătăriile' => 'Смотреть кухни',
+    'INDART / din 2004' => 'INDART / с 2004 года',
+    'Anul în care am pornit producția în Chișinău' => 'Год, когда мы запустили производство в Кишинёве',
+    'Ani de experiență în mobilier' => 'Лет опыта в мебели',
+    'Proiect vizual înainte de fiecare comandă' => 'Визуальный проект перед каждым заказом',
+    'Showroom-uri: Miron Costin 7 și CreatorMOLL' => 'Шоурума: Мирон Костин, 7 и CreatorMOLL',
+    'Producem.<br><span>Nu doar promitem.</span>' => 'Производим.<br><span>А не просто обещаем.</span>',
+    'Povestea INDART' => 'История INDART',
+    '04 / Proiecte realizate' => '04 / Реализованные проекты',
+    'Spații care spun<br>o poveste.' => 'Пространства,<br>которые рассказывают историю.',
+    '<p>Fiecare proiect pornește de la oamenii care îl vor folosi. Câteva interioare realizate de echipa INDART.</p>' => '<p>Каждый проект начинается с людей, которые будут в нём жить. Несколько интерьеров, выполненных командой INDART.</p>',
+    'Vezi portofoliul' => 'Смотреть портфолио',
+    '05 / Cum lucrăm' => '05 / Как мы работаем',
+    'Alegi drumul.<br>Noi te ghidăm.' => 'Вы выбираете путь.<br>Мы помогаем.',
+    '<p>Fie că ai ales un model din catalog sau ai un proiect individual, echipa INDART te ajută să ajungi la soluția potrivită.</p>' => '<p>Выбрали модель из каталога или у вас индивидуальный проект — команда INDART поможет прийти к правильному решению.</p>',
+    '01 / DISCUȚIE' => '01 / РАЗГОВОР',
+    '<p>În showroom, la telefon sau online — cu dimensiuni, fotografii sau o schiță.</p>' => '<p>В шоуруме, по телефону или онлайн — с размерами, фото или эскизом.</p>',
+    "Ne spui ce\nai nevoie." => "Вы рассказываете,\nчто нужно.",
+    '02 / PROIECT' => '02 / ПРОЕКТ',
+    '<p>Măsurători, materiale, proiect 3D și ofertă clară, fără costuri ascunse.</p>' => '<p>Замеры, материалы, 3D-проект и понятное предложение без скрытых платежей.</p>',
+    "Definim\nsoluția." => "Определяем\nрешение.",
+    '03 / PRODUCȚIE' => '03 / ПРОИЗВОДСТВО',
+    '<p>În fabrica proprie, cu control la fiecare etapă.</p>' => '<p>На собственной фабрике, с контролем на каждом этапе.</p>',
+    "Realizăm\nmobilierul." => "Изготавливаем\nмебель.",
+    '04 / MONTAJ' => '04 / СБОРКА',
+    '<p>Livrare și montaj de echipa INDART, cu garanție.</p>' => '<p>Доставка и сборка командой INDART, с гарантией.</p>',
+    "Îl aducem\nla tine." => "Привозим\nи собираем.",
+    '06 / Întrebări frecvente' => '06 / Частые вопросы',
+    "Bine\nde știut." => "Полезно\nзнать.",
+    '<p>Răspunsuri scurte pentru primul pas. Detaliile le confirmăm individual.</p>' => '<p>Короткие ответы для первого шага. Детали подтверждаем индивидуально.</p>',
+    'Care este diferența dintre cele trei direcții?' => 'Чем отличаются три направления?',
+    '<p>Mobilierul de colecție sunt modele din catalog. Mobilierul la comandă se proiectează pentru spațiul tău. Bucătăriile sunt o direcție separată, cu accent pe ergonomie, măsurători și tehnică încorporată.</p>' => '<p>Мебель из коллекций — это модели из каталога. Мебель на заказ проектируется под ваше пространство. Кухни — отдельное направление: эргономика, замеры и встроенная техника.</p>',
+    'Pot personaliza o canapea sau un pat din catalog?' => 'Можно изменить диван или кровать из каталога?',
+    '<p>Da. Multe modele permit alegerea dimensiunii, a tapițeriei și a culorii. Opțiunile și prețul se confirmă pentru fiecare produs.</p>' => '<p>Да. Во многих моделях можно выбрать размер, обивку и цвет. Варианты и цена подтверждаются для каждого товара.</p>',
+    'Cât durează realizarea unei comenzi?' => 'Сколько времени занимает заказ?',
+    '<p>De regulă 21–45 de zile lucrătoare, în funcție de complexitate și materiale. Termenul exact apare în contract.</p>' => '<p>Обычно 21–45 рабочих дней, в зависимости от сложности и материалов. Точный срок указан в договоре.</p>',
+    'Oferiți livrare și montaj?' => 'Вы делаете доставку и сборку?',
+    '<p>Da, în Chișinău și în toată Moldova. Condițiile depind de produs și localitate.</p>' => '<p>Да, по Кишинёву и всей Молдове. Условия зависят от товара и населённого пункта.</p>',
+    'Cum încep un proiect pentru bucătărie?' => 'Как начать проект кухни?',
+    '<p>Trimite dimensiunile aproximative, câteva fotografii sau o schiță. Stabilim măsurătorile și pregătim proiectul 3D.</p>' => '<p>Пришлите примерные размеры, несколько фото или эскиз. Мы договоримся о замере и подготовим 3D-проект.</p>',
+    '07 / Hai să vorbim' => '07 / Давайте поговорим',
+    'Solicită o consultație' => 'Запросить консультацию',
+    '<p>O canapea nouă, un dressing sau o bucătărie completă? Spune-ne ce cauți și alegem împreună direcția potrivită.</p>' => '<p>Новый диван, гардеробная или кухня целиком? Расскажите, что ищете, и вместе выберем правильное направление.</p>',
+    "Ce ai\nîn plan?" => "Что вы\nзадумали?",
+    'LIVING · CHIȘINĂU' => 'ГОСТИНАЯ · КИШИНЁВ',
+    'BUCĂTĂRIE' => 'КУХНЯ',
+    'DRESSING' => 'ГАРДЕРОБНАЯ',
+    'BIROU' => 'КАБИНЕТ',
+    'COMERCIAL' => 'КОММЕРЦИЯ',
+  ];
+  $updated = _indart_site_translate_homepage_tree($map);
+  $updated += _indart_site_translate_footer_ru();
+  return "Homepage Russian copy updated on $updated fields.";
+}
+
+/**
+ * Russian footer labels that the homepage comparison reads.
+ */
+function _indart_site_translate_footer_ru(): int {
+  $updated = 0;
+  $menus = [
+    'Proiectare 3D' => '3D-проектирование',
+    'Arhitecți & designeri · B2B' => 'Архитекторам и дизайнерам · B2B',
+    'Livrare și montare' => 'Доставка и сборка',
+    'Întrebări frecvente' => 'Частые вопросы',
+  ];
+  $storage = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+  foreach ($storage->loadMultiple($storage->getQuery()->accessCheck(FALSE)->execute()) as $link) {
+    $title = (string) $link->label();
+    if (!isset($menus[$title])) {
+      continue;
+    }
+    $translation = _indart_site_ru_translation($link);
+    $translation->set('title', $menus[$title]);
+    $translation->save();
+    $updated++;
+  }
+  $blocks = \Drupal::entityTypeManager()->getStorage('block_content');
+  foreach ($blocks->loadMultiple($blocks->getQuery()->accessCheck(FALSE)->execute()) as $block) {
+    if (!$block->hasField('body') || $block->get('body')->isEmpty()) {
+      continue;
+    }
+    $body = (string) $block->get('body')->value;
+    $replacement = NULL;
+    if (str_contains($body, 'or. Chișinău, str. Miron Costin 7')) {
+      $replacement = str_replace('or. Chișinău, str. Miron Costin 7', 'г. Кишинёв, ул. Мирон Костин, 7', $body);
+    }
+    elseif (str_contains($body, 'Toate drepturile rezervate.')) {
+      $replacement = str_replace('Toate drepturile rezervate.', 'Все права защищены.', $body);
+    }
+    if ($replacement === NULL) {
+      continue;
+    }
+    $translation = _indart_site_ru_translation($block);
+    $value = $block->get('body')->getValue();
+    $value[0]['value'] = $replacement;
+    $translation->set('body', $value);
+    $translation->save();
+    $updated++;
+  }
+  return $updated;
+}
+
+/**
+ * Walk the front page and write Russian values for known Romanian strings.
+ */
+function _indart_site_translate_homepage_tree(array $map): int {
+  $front = \Drupal::config('system.site')->get('page.front');
+  if (!is_string($front) || !preg_match('#^/node/(\d+)$#', $front, $matches)) {
+    return 0;
+  }
+  $node = \Drupal::entityTypeManager()->getStorage('node')->load((int) $matches[1]);
+  if (!$node instanceof NodeInterface || !$node->hasField('field_components')) {
+    return 0;
+  }
+  $updated = 0;
+  $walk = function (object $entity) use (&$walk, $map, &$updated): void {
+    if (!method_exists($entity, 'getFields')) {
+      return;
+    }
+    foreach ($entity->getFields() as $name => $field) {
+      if (!str_starts_with($name, 'field_') || $field->isEmpty()) {
+        continue;
+      }
+      $type = $field->getFieldDefinition()->getType();
+      if ($type === 'entity_reference_revisions') {
+        foreach ($field->referencedEntities() as $child) {
+          $walk($child);
+        }
+        continue;
+      }
+      if ($type === 'entity_reference') {
+        foreach ($field->referencedEntities() as $child) {
+          if ($child instanceof \Drupal\media\MediaInterface) {
+            $updated += _indart_site_set_ru_value($child, 'name', $map);
+          }
+        }
+        continue;
+      }
+      if ($type === 'link') {
+        $changed = FALSE;
+        $translation = NULL;
+        $values = $entity->get($name)->getValue();
+        foreach ($values as $delta => $item) {
+          $title = (string) ($item['title'] ?? '');
+          if (!isset($map[$title])) {
+            continue;
+          }
+          $translation = _indart_site_ru_translation($entity);
+          $values[$delta]['title'] = $map[$title];
+          $changed = TRUE;
+          $updated++;
+        }
+        if ($changed && $translation) {
+          $translation->set($name, $values);
+          $translation->setNewRevision(FALSE);
+          $translation->save();
+        }
+        continue;
+      }
+      $raw = (string) $entity->getUntranslated()->get($name)->value;
+      if (!isset($map[$raw])) {
+        continue;
+      }
+      $translation = _indart_site_ru_translation($entity);
+      $value = $entity->getUntranslated()->get($name)->getValue();
+      if (isset($value[0]['value'])) {
+        $value[0]['value'] = $map[$raw];
+      }
+      $translation->set($name, $value);
+      $translation->setNewRevision(FALSE);
+      $translation->save();
+      $updated++;
+    }
+  };
+  foreach ($node->get('field_components') as $item) {
+    if ($item->entity) {
+      $walk($item->entity);
+    }
+  }
+  return $updated;
+}
+
+/**
+ * Russian translation of an entity, created from the source when missing.
+ */
+function _indart_site_ru_translation(object $entity): object {
+  if ($entity->hasTranslation('ru')) {
+    return $entity->getTranslation('ru');
+  }
+  $values = $entity->toArray();
+  $values['langcode'] = 'ru';
+  return $entity->addTranslation('ru', $values);
+}
+
+/**
+ * Set the Russian media name when the source name is in the map.
+ */
+function _indart_site_set_ru_value(object $entity, string $field, array $map): int {
+  if (!$entity->hasField($field) || $entity->get($field)->isEmpty()) {
+    return 0;
+  }
+  $raw = (string) $entity->getUntranslated()->get($field)->value;
+  if (!isset($map[$raw])) {
+    return 0;
+  }
+  $translation = _indart_site_ru_translation($entity);
+  $translation->set($field, $map[$raw]);
+  $translation->setNewRevision(FALSE);
+  $translation->save();
+  return 1;
+}
+
 function _indart_site_drop_node_redirects(array $sources): void {
   $storage = \Drupal::entityTypeManager()->getStorage('redirect');
   foreach ($sources as $source) {

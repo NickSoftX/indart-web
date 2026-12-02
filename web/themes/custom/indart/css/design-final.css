@@ -113,7 +113,8 @@
 /* ---------- contact / form ---------- */
 .ds-contact__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 6vw;align-items:start}
 .ds-contact__grid .ds-eyebrow{margin-bottom:22px}
-.ds-contact__grid>div:first-child>p{margin-top:24px;max-width:520px}
+.ds-contact__grid>div:first-child>p,.ds-contact__grid>div:first-child .ds-t-lead{max-width:520px}
+.ds-contact__grid>div:first-child .ds-t-lead{margin-top:24px}
 .ds-lines{margin-top:36px;border-top:1px solid var(--line)}
 .ds-lines a,.ds-lines span{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
 .ds-lines a::after{content:"↗";color:var(--muted)}
@@ -131,7 +132,7 @@
 .ds-form-field.has-error input,.ds-form-field.has-error textarea{border-color:#b3261e}
 .ds-form-field__err{display:none;color:#b3261e;font-weight:500;font-size:12px}
 .ds-form-field.has-error .ds-form-field__err{display:block}
-.ds-check{display:flex;gap:12px;align-items:flex-start;margin:6px 0 22px;font-size:12px;line-height:1.55;color:var(--muted)}
+.ds-check{display:flex;gap:19px;align-items:flex-start;margin:0 0 22px;font-size:12px;line-height:1.55;color:var(--muted)}
 .ds-check input{width:18px;height:18px;margin-top:1px;accent-color:var(--anth);flex:none}
 .ds-check a{text-decoration:underline}
 .ds-check.has-error{color:#b3261e}
@@ -171,7 +172,7 @@
    ===================================================================== */
 @media (max-width:1360px){.ds-header__phone{display:none}}
 @media (max-width:1200px){
-  .ds-nav,.ds-header .ds-btn,.ds-topbar__left{display:none}
+  .ds-nav,.ds-header .ds-btn,.topbar__left{display:none}
   .ds-burger{display:block}
 }
 @media (max-width:1100px){
@@ -202,7 +203,7 @@
 @media (max-width:680px){
   .ds-logo{width:116px}
   .ds-lang{display:none}
-  .ds-topbar .ds-wrap{justify-content:center}
+  .topbar .ds-wrap{justify-content:center}
   .ds-directions,.ds-grid-3,.ds-grid-2,.products,.products--3,.ds-steps,.ds-steps--3,.pf,.reach,.ds-form__row,.shop__cols,.specs{grid-template-columns:1fr}
   .ds-directions .ds-media{height:clamp(320px,98vw,460px)}
   .ds-numbers{grid-template-columns:1fr 1fr}

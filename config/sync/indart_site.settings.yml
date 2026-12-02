@@ -19,6 +19,9 @@ chrome:
   cta_label: 'Solicită ofertă'
   cta_fragment: mesaj
   footer_brand: 'Mobilier de colecție, mobilier la comandă și bucătării. Producător în Chișinău din 2004.'
+  logo_label: 'INDART — pagina principală'
+  visit_address: 'Chișinău, str. Miron Costin 7'
+  manifest_line: 'Mobilier de colecție / Mobilier la comandă / Bucătării'
   skip_label: 'Sari la conținut'
   menu_open_label: Meniu
   menu_close_label: 'Închide meniul'

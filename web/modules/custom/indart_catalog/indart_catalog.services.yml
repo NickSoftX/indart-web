@@ -32,7 +32,6 @@ services:
       - '@indart_site.media_render_builder'
       - '@indart_catalog.product_content_builder'
       - '@string_translation'
-      - '@indart_site.page_context_resolver'
       - '@config.factory'
   indart_catalog.product_page_view_model_builder:
     class: Drupal\indart_catalog\Service\ProductPageViewModelBuilder

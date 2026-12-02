@@ -3,22 +3,24 @@
 {% set hidden = element['#type']|default('') in ['hidden', 'value', 'token'] or webform_key in ['language', 'page_url', 'source', 'company_website', 'variant_id'] %}
 {% if webform_key == '' and element['#type']|default('') not in ['textfield', 'tel', 'email', 'textarea', 'select', 'checkbox', 'checkboxes', 'radios'] %}
   {{ children }}
+{% elseif webform_key == 'company_website' %}
+  <div class="visually-hidden">{{ children }}</div>
 {% elseif hidden %}
   {{ children }}
 {% elseif element['#type']|default('') == 'checkbox' %}
   <div class="ds-check{{ errors ? ' has-error' }}">
     {{ children }}
-    {{ label }}
+    <span class="ds-check__box" aria-hidden="true"></span>
+    {% if label %}
+      <label{{ label['#attributes'] }}>{{ label['#title'] }}</label>
+    {% endif %}
     {% if errors %}<span class="ds-field__err">{{ errors }}</span>{% endif %}
   </div>
 {% else %}
-  <div class="ds-field js-form-item-{{ webform_key }}{{ errors ? ' has-error' }}{{ webform_key in ['name', 'phone'] ? '' : ' ds-field--full' }}">
-    {% if label %}{{ label }}{% endif %}
-    {{ children }}
-    {% if errors %}<span class="ds-field__err">{{ errors }}</span>{% endif %}
-    {% if description.content %}
-      <div class="ds-form__note">{{ description.content }}</div>
-    {% endif %}
-  </div>
+  <label class="ds-field{{ element['#required'] ? ' js-form-required' : '' }}{{ webform_key in ['name', 'phone'] ? '' : ' ds-field--full' }}{{ errors ? ' has-error' : '' }}">
+    {{- element['#title'] -}}{% if element['#required'] %} *{% endif -%}
+    {{- children -}}
+    {%- if errors %}<span class="ds-field__err">{{ errors }}</span>{% endif -%}
+  </label>
 {% endif %}
 {{ suffix }}

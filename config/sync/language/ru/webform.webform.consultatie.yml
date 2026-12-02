@@ -4,9 +4,9 @@ elements: |
     '#title': 'Имя'
   phone:
     '#title': 'Телефон'
-  interest:
+    '#placeholder': '+373'
+  topic:
     '#title': 'Что вас интересует?'
-    '#empty_option': '- Выберите -'
     '#options':
       colectie: 'Мебель из коллекций'
       comanda: 'Мебель на заказ'
@@ -14,8 +14,9 @@ elements: |
       altceva: 'Другое'
   message:
     '#title': 'Сообщение'
+    '#placeholder': 'Расскажите о пространстве или нужной мебели'
   consent:
-    '#title': 'Согласен(на) с обработкой персональных данных согласно <a href="/ru/usloviya">условиям</a>.'
+    '#title': 'Я согласен(-на) на обработку данных согласно <a href="/ru/usloviya">политике конфиденциальности</a>.'
   actions:
     '#submit__label': 'Отправить заявку'
 settings:

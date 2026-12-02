@@ -22,7 +22,7 @@
       <div class="ds-s-head">
         <div>
           {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
-          {% if grid_heading %}<h2 class="ds-t-h2">{{ grid_heading|nl2br }}</h2>{% endif %}
+          {% if grid_heading %}<h2 class="ds-t-h2">{% include '@indart/ds/lines.html.twig' with {text: grid_heading} only %}</h2>{% endif %}
         </div>
         {% if grid_intro %}<div class="ds-s-head__aside">{{ grid_intro|raw }}</div>{% endif %}
       </div>

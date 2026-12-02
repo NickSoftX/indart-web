@@ -3,6 +3,9 @@
   <div class="ds-wrap">
     {% for item in paragraph.field_items %}
       {% set stat = item.entity %}
+      {% if stat and stat.hasTranslation(indart_langcode()) %}
+        {% set stat = stat.getTranslation(indart_langcode()) %}
+      {% endif %}
       {% if stat %}
         <span><b>{{ stat.field_number.value }}</b> · {{ stat.field_label.value }}</span>
       {% endif %}

@@ -48,6 +48,7 @@ final class IndartTwigExtension extends AbstractExtension {
   public function getFunctions(): array {
     return [
       new TwigFunction('indart_langcode', $this->langcode(...)),
+      new TwigFunction('indart_lines', $this->lines(...)),
       new TwigFunction('indart_icon', $this->icon(...)),
       new TwigFunction('indart_media', $this->media(...)),
       new TwigFunction('indart_hero_poster', $this->heroPoster(...)),
@@ -56,7 +57,6 @@ final class IndartTwigExtension extends AbstractExtension {
       new TwigFunction('indart_front_title', $this->frontTitle(...)),
       new TwigFunction('indart_image_card', $this->imageCard(...)),
       new TwigFunction('indart_views_block', $this->viewsBlock(...)),
-      new TwigFunction('indart_cf_breadcrumb', $this->customFurnitureBreadcrumb(...)),
       new TwigFunction('indart_video', $this->video(...)),
       new TwigFunction('indart_video_grid', $this->videoGrid(...)),
       new TwigFunction('indart_accordion_gallery', $this->accordionGallery(...)),
@@ -70,13 +70,26 @@ final class IndartTwigExtension extends AbstractExtension {
       new TwigFunction('indart_contact_webform', $this->contactWebform(...)),
       new TwigFunction('indart_store_location', $this->storeLocation(...)),
       new TwigFunction('indart_contact_url', $this->contactUrl(...)),
-      new TwigFunction('indart_page_breadcrumb', $this->pageBreadcrumb(...)),
       new TwigFunction('indart_contact_help', $this->contactHelp(...)),
       new TwigFunction('indart_contact_lines', $this->contactLines(...)),
       new TwigFunction('indart_faq_accordion', $this->faqAccordion(...)),
       new TwigFunction('indart_space_types', $this->spaceTypes(...)),
       new TwigFunction('indart_legal_rows', $this->legalRows(...)),
     ];
+  }
+
+  /**
+   * Lines of a title, split on newlines, without the space nl2br inserts.
+   *
+   * @return list<string>
+   *   Trimmed lines. Empty input returns an empty list.
+   */
+  public function lines(?string $text): array {
+    $text = str_replace(["\r\n", "\r"], "\n", (string) $text);
+    if (trim($text) === '') {
+      return [];
+    }
+    return array_values(array_map(static fn (string $line): string => trim($line), explode("\n", $text)));
   }
 
   /**
@@ -232,23 +245,6 @@ final class IndartTwigExtension extends AbstractExtension {
       return $this->themeContentBuilder->buildViewRenderable($viewId, $displayId, $args);
     }
     return [];
-  }
-
-  /**
-   * Custom-furniture page breadcrumb.
-   *
-   * @param object|null $paragraph
-   *   Breadcrumb paragraph.
-   *
-   * @return array
-   *   Breadcrumb items.
-   */
-  public function customFurnitureBreadcrumb(?object $paragraph): array {
-    $node = $this->contextNode($paragraph);
-    if (!$node) {
-      return [];
-    }
-    return $this->pageContextResolver->buildCustomFurnitureBreadcrumb($node, $this->langcode());
   }
 
   /**
@@ -530,19 +526,6 @@ final class IndartTwigExtension extends AbstractExtension {
    */
   public function contactUrl(): string {
     return $this->pageContextResolver->contactUrl($this->langcode());
-  }
-
-  /**
-   * In-flow breadcrumb for marketing pages.
-   *
-   * @param object|null $paragraph
-   *   The breadcrumb paragraph.
-   *
-   * @return array<int, array{label: string, url: string, current: bool}>
-   *   Breadcrumb items.
-   */
-  public function pageBreadcrumb(?object $paragraph): array {
-    return $this->remainingPagesViewModelBuilder->pageBreadcrumb($paragraph, $this->langcode());
   }
 
   /**

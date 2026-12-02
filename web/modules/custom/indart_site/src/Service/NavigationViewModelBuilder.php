@@ -178,6 +178,8 @@ final class NavigationViewModelBuilder {
       "shop_contact" => (string) ($chrome["shop_contact"] ?? ""),
       "shop_route" => (string) ($chrome["shop_route"] ?? ""),
       "shop_call" => (string) ($chrome["shop_call"] ?? ""),
+      "visit_address" => (string) ($chrome["visit_address"] ?? ""),
+      "manifest_line" => (string) ($chrome["manifest_line"] ?? ""),
     ];
   }
 
@@ -202,7 +204,7 @@ final class NavigationViewModelBuilder {
       $label = trim(strip_tags(html_entity_decode((string) ($match[2] ?? ""), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8")));
       $seen[$href] = TRUE;
       $links[] = [
-        "label" => $label !== "" ? $label : $href,
+        "label" => $this->displayPhone($href, $label),
         "href" => $href,
       ];
     }
@@ -424,6 +426,9 @@ final class NavigationViewModelBuilder {
       "cta_label" => (string) ($config->get("chrome.cta_label") ?? ""),
       "cta_url" => $ctaUrl,
       "footer_brand" => (string) ($config->get("chrome.footer_brand") ?? ""),
+      "logo_label" => (string) ($config->get("chrome.logo_label") ?? ""),
+      "visit_address" => (string) ($config->get("chrome.visit_address") ?? ""),
+      "manifest_line" => (string) ($config->get("chrome.manifest_line") ?? ""),
       "skip_label" => (string) ($config->get("chrome.skip_label") ?? ""),
       "menu_open_label" => (string) ($config->get("chrome.menu_open_label") ?? ""),
       "menu_close_label" => (string) ($config->get("chrome.menu_close_label") ?? ""),
@@ -566,6 +571,42 @@ final class NavigationViewModelBuilder {
       }
     }
     return "";
+  }
+
+  /**
+   * Rewrite visible labels of tel: links to the shared display format.
+   */
+  public function formatPhonesInHtml(string $html): string {
+    $formatted = preg_replace_callback(
+      '/<a([^>]*?)href="tel:([^"]+)"([^>]*)>(.*?)<\/a>/is',
+      function (array $match): string {
+        $href = $this->normalizePhoneHref($match[2]);
+        $label = trim(strip_tags(html_entity_decode($match[4], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')));
+        $shown = htmlspecialchars($this->displayPhone($href !== '' ? $href : $match[2], $label), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        return '<a' . $match[1] . 'href="tel:' . $match[2] . '"' . $match[3] . '>' . $shown . '</a>';
+      },
+      $html,
+    );
+    return is_string($formatted) ? $formatted : $html;
+  }
+
+  /**
+   * Prototype display for a Moldovan mobile: 067 200 500.
+   *
+   * Landlines keep the label written in the contacts block.
+   */
+  private function displayPhone(string $href, string $label): string {
+    $digits = preg_replace("/\D/", "", $href) ?? "";
+    if (str_starts_with($digits, "373")) {
+      $digits = substr($digits, 3);
+    }
+    if (preg_match("/^([67]\d)(\d{3})(\d{3})$/", $digits, $parts) === 1) {
+      return "0" . $parts[1] . " " . $parts[2] . " " . $parts[3];
+    }
+    if (preg_match("/^(22)(\d{2})(\d{2})(\d{2})$/", $digits, $parts) === 1) {
+      return "0" . $parts[1] . " " . $parts[2] . " " . $parts[3] . " " . $parts[4];
+    }
+    return $label !== "" ? $label : $href;
   }
 
   /**

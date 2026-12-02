@@ -1,4 +1,4 @@
-.ds-section[data-ds="faq"]{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 28px)}
+.ds-section[data-ds="faq"]{padding-bottom:clamp(80px, 9.5vw, 150px)}
 .ds-faq__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px 7vw}
 .ds-faq__grid .ds-eyebrow{margin-bottom:22px}
 @media (min-width:1101px){html[lang="ru"] section.ds-faq--page{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 48px)}}

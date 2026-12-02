@@ -49,7 +49,6 @@ final class IndartRemainingPagesSeeder {
     $this->deleteExistingComponents($node);
 
     $components = [];
-    $components[] = $this->ref($this->paragraph("breadcrumb_band", [], []));
     $components[] = $this->ref($this->paragraph("page_header", [
       "field_title" => $page["title_ro"],
       "field_lead" => $this->html((string) ($page["lead_ro"] ?? "")),
@@ -124,7 +123,6 @@ final class IndartRemainingPagesSeeder {
     ])->save();
 
     $components = [
-      $this->ref($this->paragraph("breadcrumb_band", [], [])),
       $this->ref($this->paragraph("page_header", [
         "field_title" => "Întrebări și răspunsuri",
         "field_lead" => $this->html("Întrebări frecvente"),
@@ -161,7 +159,6 @@ final class IndartRemainingPagesSeeder {
       $views->addTranslation("ru", [])->save();
     }
     $components = [
-      $this->ref($this->paragraph("breadcrumb_band", [], [])),
       $this->ref($this->paragraph("page_header", [
         "field_title" => "Catalog",
         "field_lead" => $this->html("Vă invităm să descoperiți gama noastră de produse din categoriile prezentate."),
@@ -194,7 +191,6 @@ final class IndartRemainingPagesSeeder {
     $list->save();
     $list->addTranslation("ru", [])->save();
     $components = [
-      $this->ref($this->paragraph("breadcrumb_band", [], [])),
       $this->ref($this->paragraph("page_header", [
         "field_title" => "Materiale",
         "field_lead" => $this->html("și configurații"),
@@ -222,7 +218,6 @@ final class IndartRemainingPagesSeeder {
     $this->deleteExistingComponents($node);
     $placeholder = $this->placeholderMedia();
     $components = [];
-    $components[] = $this->ref($this->paragraph("breadcrumb_band", [], []));
     $components[] = $this->ref($this->paragraph("page_header", [
       "field_title" => "Despre companie",
       "field_lead" => $this->html("Creăm mobilier care îmbină experiența, calitatea și atenția la detalii."),
@@ -407,7 +402,7 @@ final class IndartRemainingPagesSeeder {
     $values = ["type" => $type, "langcode" => "ro"] + $ro;
     $paragraph = Paragraph::create($values);
     $paragraph->save();
-    if ($ru !== [] || $type === "breadcrumb_band") {
+    if ($ru !== []) {
       if (!$paragraph->hasTranslation("ru")) {
         $paragraph->addTranslation("ru", $ru ?: $ro)->save();
       }

@@ -226,7 +226,6 @@ final class ProductPageViewModelBuilder {
     $category = $this->primaryCategory($sourceNode, $langcode);
     return [
       "hero_image" => $heroMedia ? $this->mediaRenderBuilder->renderProductHeroMarkup($heroMedia, $langcode) : [],
-      "breadcrumb" => $this->pageContextResolver->buildProductBreadcrumb($node, $langcode),
       "kicker" => trim((string) ($node->get("field_kicker")->value ?? "")),
       "title" => $node->label(),
       "lead" => $leadMarkup,

@@ -842,6 +842,18 @@ function indart_site_tokens(string $type, array $tokens, array $data, array $opt
 /**
  * Build CSV of manager emails from site settings.
  */
+/**
+ * One phone format in the footer contacts block, same as the header.
+ */
+function indart_site_preprocess_block(array &$variables): void {
+  if (($variables['elements']['#id'] ?? '') !== 'indart_footer_contacts') {
+    return;
+  }
+  $variables['content']['#post_render'][] = static function (string $html): string {
+    return \Drupal::service('indart_site.navigation_view_model_builder')->formatPhonesInHtml($html);
+  };
+}
+
 function indart_site_manager_emails_csv(): string {
   $emails = (array) (\Drupal::config('indart_site.settings')->get('manager_emails') ?? []);
   $emails = array_values(array_filter(array_map(static fn(string $mail): string => trim($mail), $emails)));

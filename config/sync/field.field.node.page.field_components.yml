@@ -8,7 +8,6 @@ dependencies:
     - paragraphs.paragraphs_type.accordion_gallery
     - paragraphs.paragraphs_type.accordion_steps
     - paragraphs.paragraphs_type.brand_list
-    - paragraphs.paragraphs_type.breadcrumb_band
     - paragraphs.paragraphs_type.card_grid
     - paragraphs.paragraphs_type.contact_card
     - paragraphs.paragraphs_type.contact_help
@@ -78,7 +77,6 @@ settings:
       store_location: store_location
       lead_form: lead_form
       legal_data: legal_data
-      breadcrumb_band: breadcrumb_band
       rich_text: rich_text
       faq_accordion: faq_accordion
       contact_help: contact_help

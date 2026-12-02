@@ -23,6 +23,9 @@
     <div class="ds-directions">
       {% for item in paragraph.field_items %}
         {% set card = item.entity %}
+        {% if card and card.hasTranslation(indart_langcode()) %}
+          {% set card = card.getTranslation(indart_langcode()) %}
+        {% endif %}
         {% if card %}
           {% set link = card.field_card_link.0 %}
           {% set url = link and link.url ? link.url.toString() : '' %}
@@ -31,7 +34,7 @@
               {{ card.field_card_image_media.entity ? indart_media(card.field_card_image_media.entity, 'product_gallery', {loading: 'eager', fetchpriority: loop.first ? 'high' : '', sizes: '(max-width: 680px) 100vw, 33vw'}) : '' }}
               <div class="ds-direction__over">
                 {% if card.field_card_kicker.value %}<span>{{ card.field_card_kicker.value }}</span>{% endif %}
-                {% if card.field_card_title.value %}<h2>{{ card.field_card_title.value|nl2br }}</h2>{% endif %}
+                {% if card.field_card_title.value %}<h2>{% include '@indart/ds/lines.html.twig' with {text: card.field_card_title.value} only %}</h2>{% endif %}
               </div>
             </div>
             <div class="ds-direction__foot">

@@ -4,12 +4,15 @@
     <div class="ds-wrap ds-faq__grid">
       <div>
         {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
-        {% if paragraph.field_title.value %}<h2 class="ds-t-h2">{{ paragraph.field_title.value|nl2br }}</h2>{% endif %}
+        {% if paragraph.field_title.value %}<h2 class="ds-t-h2">{% include '@indart/ds/lines.html.twig' with {text: paragraph.field_title.value} only %}</h2>{% endif %}
         {% if paragraph.field_intro.processed %}<div class="ds-t-muted">{{ paragraph.field_intro.processed|raw }}</div>{% endif %}
       </div>
       <div class="ds-acc">
         {% for item in paragraph.field_items %}
           {% set faq = item.entity %}
+          {% if faq and faq.hasTranslation(indart_langcode()) %}
+            {% set faq = faq.getTranslation(indart_langcode()) %}
+          {% endif %}
           {% if faq %}
             <details{{ loop.first ? ' open' : ''}}> <summary>{{ faq.field_title.value }}</summary> <div>{% if faq.field_text.processed %}{{ faq.field_text.processed|raw }}{% else %}{{ faq.field_text.value }}{% endif %}</div> </details> {% endif %} {% endfor %} </div> </div> </section> {% else %} {{ attach_library('indart/custom-furniture') }}
 {{ attach_library('indart/info-page') }}

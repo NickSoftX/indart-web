@@ -23,12 +23,11 @@ elements: |-
     '#type': tel
     '#title': Telefon
     '#required': true
+    '#placeholder': '+373'
     '#pattern': '^(\+|00)?[0-9][0-9\s().-]{6,}$'
-  interest:
+  topic:
     '#type': select
     '#title': 'Ce te interesează?'
-    '#required': true
-    '#empty_option': '- Selectează -'
     '#options':
       colectie: 'Mobilier de colecție'
       comanda: 'Mobilier la comandă'
@@ -38,6 +37,7 @@ elements: |-
     '#type': textarea
     '#title': Mesaj
     '#rows': 4
+    '#placeholder': 'Spune-ne despre spațiul sau produsul dorit'
   language:
     '#type': hidden
     '#title': Limba
@@ -53,7 +53,7 @@ elements: |-
     '#title': ''
   consent:
     '#type': checkbox
-    '#title': 'Sunt de acord cu prelucrarea datelor personale conform <a href="/termeni">termenilor</a>.'
+    '#title': 'Sunt de acord cu prelucrarea datelor conform <a href="/termeni">politicii de confidențialitate</a>.'
     '#required': true
   actions:
     '#type': webform_actions
@@ -304,5 +304,5 @@ handlers:
         language: language
         page_url: page_url
         source: source
-        category: interest
+        category: topic
 variants: {  }

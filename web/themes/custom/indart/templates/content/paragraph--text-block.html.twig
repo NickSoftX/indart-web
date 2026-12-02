@@ -2,24 +2,8 @@
 {{ attach_library('indart/ds-intro') }}
 {% set intro_text = paragraph.field_lead.processed|default('') %}
 {% set intro_heading = paragraph.field_title.value|default('')|trim %}
-{% set breadcrumb = indart_cf_breadcrumb(paragraph) %}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-intro" data-cf-intro>
-    {% if breadcrumb is not empty %}
-      <nav aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
-        <ol class="breadcrumb">
-          {% for crumb in breadcrumb %}
-            <li>
-              {% if crumb.current %}
-                <span aria-current="page">{{ crumb.label }}</span>
-              {% else %}
-                <a href="{{ crumb.url }}">{{ crumb.label }}</a>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ol>
-      </nav>
-    {% endif %}
     {% if intro_text %}
       <div class="t-lead ds-prose">{{ intro_text|raw }}</div>
     {% endif %}

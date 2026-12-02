@@ -3,8 +3,6 @@
 .ds-intro .ds-eyebrow{margin-bottom:24px}
 .ds-intro-hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:calc(100vh - var(--header) - 34px);max-height:880px}
 .ds-intro-hero__copy{padding:clamp(34px,4.4vw,80px) clamp(24px,4vw,70px) clamp(30px,3vw,50px) var(--side);display:flex;flex-direction:column;justify-content:space-between;gap:36px;background:var(--soft)}
-.ds-intro-hero .ds-crumbs{display:flex;gap:8px;margin:0 0 8px;padding:0;list-style:none;font-size:13px;color:var(--muted)}
-.ds-intro-hero .ds-crumbs a{color:inherit}
 .ds-intro-hero .ds-media{height:100%;min-height:520px}
 .ds-intro-hero__meta{display:flex;flex-wrap:wrap;gap:8px 26px;padding-top:18px;border-top:1px solid #cdd3ca;font-size:11px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;color:var(--muted)}
 .ds-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}

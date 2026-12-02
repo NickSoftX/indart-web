@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Legal links with the prototype's text separators, not a CSS glyph.
+ */
+#}
+{% if items %}
+  <span class="ds-footer__legal">
+    {% for item in items %}
+      {% if not loop.first %} · {% endif %}
+      {{ link(item.title, item.url) }}
+    {% endfor %}
+  </span>
+{% endif %}

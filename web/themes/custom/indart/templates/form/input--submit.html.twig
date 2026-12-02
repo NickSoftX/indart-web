@@ -1,0 +1,8 @@
+{#
+/**
+ * @file
+ * Submit control as a button, so its label is real text like the prototype.
+ */
+#}
+{% set label = attributes.value %}
+<button{{ attributes.removeAttribute('value').setAttribute('type', 'submit').addClass(['ds-btn', 'ds-btn--dark', 'ds-btn--block']) }}>{{ label }}</button>

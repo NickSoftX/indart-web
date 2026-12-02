@@ -8,7 +8,7 @@ replaced_titles: ''
 custom_paths: ''
 include_home_segment: true
 alternative_title_field: field_breadcrumb_title
-home_segment_title: Acasă
+home_segment_title: Principala
 home_segment_keep: false
 include_title_segment: true
 title_from_page_when_available: true

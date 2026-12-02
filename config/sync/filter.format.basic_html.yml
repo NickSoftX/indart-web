@@ -35,7 +35,7 @@ filters:
     status: true
     weight: -10
     settings:
-      allowed_html: '<br> <p class="note"> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <cite> <dl> <dt> <dd> <a hreflang href> <blockquote cite> <ul type> <ol start type> <strong> <em> <code> <li> <img src alt data-entity-uuid data-entity-type height width data-caption data-align> <table> <caption> <tbody> <thead> <tfoot> <tr> <td colspan rowspan data-label> <th colspan rowspan scope>'
+      allowed_html: '<br> <span> <p class="note"> <h2 id> <h3 id> <h4 id> <h5 id> <h6 id> <cite> <dl> <dt> <dd> <a hreflang href> <blockquote cite> <ul type> <ol start type> <strong> <em> <code> <li> <img src alt data-entity-uuid data-entity-type height width data-caption data-align> <table> <caption> <tbody> <thead> <tfoot> <tr> <td colspan rowspan data-label> <th colspan rowspan scope>'
       filter_html_help: false
       filter_html_nofollow: false
   filter_html_image_secure:

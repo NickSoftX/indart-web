@@ -9,14 +9,6 @@
   <section{{ attributes.addClass(['ds-intro-hero', 'df']).setAttribute('data-ds', 'hero-split') }}>
     <div class="ds-intro-hero__copy">
       <div>
-        {% set crumbs = indart_cf_breadcrumb(paragraph) %}
-        {% if crumbs %}
-          <ol class="ds-crumbs">
-            {% for crumb in crumbs %}
-              <li{% if crumb.current %} aria-current="page"{% endif %}>{% if crumb.url %}<a href="{{ crumb.url }}">{{ crumb.label }}</a>{% else %}{{ crumb.label }}{% endif %}</li>
-            {% endfor %}
-          </ol>
-        {% endif %}
         {% if paragraph.hasField('field_eyebrow') and paragraph.field_eyebrow.value %}
           <p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>
         {% endif %}

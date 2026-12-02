@@ -32,7 +32,6 @@ final class IndartRemainingPagesSetup {
 
   private function ensureParagraphTypes(): void {
     $types = [
-      "breadcrumb_band" => "Breadcrumb band",
       "rich_text" => "Rich text",
       "faq_accordion" => "FAQ accordion",
       "contact_help" => "Contact help",
@@ -74,8 +73,6 @@ final class IndartRemainingPagesSetup {
   }
 
   private function ensureDisplays(): void {
-    $this->ensureFormDisplay("paragraph", "breadcrumb_band", "default");
-    $this->ensureViewDisplay("paragraph", "breadcrumb_band", "default");
 
     $richForm = $this->loadOrCreateFormDisplay("paragraph", "rich_text");
     $richForm->setComponent("field_body", [
@@ -130,7 +127,6 @@ final class IndartRemainingPagesSetup {
 
   private function ensureTranslation(): void {
     foreach ([
-      "breadcrumb_band",
       "rich_text",
       "faq_accordion",
       "contact_help",
@@ -148,7 +144,6 @@ final class IndartRemainingPagesSetup {
     $handlerSettings = (array) $field->getSetting("handler_settings");
     $targetBundles = (array) ($handlerSettings["target_bundles"] ?? []);
     foreach ([
-      "breadcrumb_band",
       "rich_text",
       "faq_accordion",
       "contact_help",

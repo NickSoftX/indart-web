@@ -250,6 +250,7 @@ final class CustomFurnitureViewModelBuilder {
 
     $items = [];
     foreach ($paragraph->get("field_images")->referencedEntities() as $index => $media) {
+      $media = $this->entityRepository->getTranslationFromContext($media, $langcode);
       $wide = $index === 0;
       $items[] = [
         "markup" => $renderMedia($media, $langcode, "cf_grid", [
@@ -258,6 +259,7 @@ final class CustomFurnitureViewModelBuilder {
             : "(max-width: 680px) 50vw, (max-width: 1100px) 50vw, 33vw",
           "loading" => "lazy",
         ]),
+        "caption" => trim((string) $media->label()),
       ];
     }
 

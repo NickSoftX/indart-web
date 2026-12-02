@@ -2,22 +2,6 @@
 {% set heading_title = paragraph.field_title.value|default('')|trim %}
 {% set heading_lead = paragraph.field_lead.processed|default('') %}
 {% set heading_eyebrow = paragraph.field_eyebrow.value|default('')|trim %}
-{% set crumbs = indart_page_breadcrumb(paragraph) %}
-{% if crumbs %}
-<div class="ds-wrap" data-ds="crumbs">
-  <ol class="ds-crumbs">
-    {% for crumb in crumbs %}
-      <li>
-        {% if crumb.current %}
-          <span aria-current="page">{{ crumb.label }}</span>
-        {% else %}
-          <a href="{{ crumb.url }}">{{ crumb.label }}</a>
-        {% endif %}
-      </li>
-    {% endfor %}
-  </ol>
-</div>
-{% endif %}
 <section{{ attributes.addClass(['ds-intro', 'df']).setAttribute('data-ds', 'intro') }}>
   <div class="ds-wrap">
     <div class="ds-intro__grid">
@@ -54,7 +38,7 @@
           {% if lines.email %}<a href="mailto:{{ lines.email }}">{{ lines.email }}</a>{% endif %}
         </div>
         <div><small>{{ lines.reach_visit }}</small>
-          <a href="#showroom">{{ lines.reach_shops|nl2br }}</a>
+          <a href="#showroom">{% include '@indart/ds/lines.html.twig' with {text: lines.reach_shops} only %}</a>
         </div>
       </div>
     {% endif %}

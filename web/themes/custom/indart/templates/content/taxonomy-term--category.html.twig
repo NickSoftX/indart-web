@@ -5,24 +5,6 @@
 {% set title_last = title_words|last %}
 {% set title_rest = title_words|slice(0, title_words|length - 1)|join(' ') %}
 
-{% if cat.breadcrumb %}
-<div class="ds-wrap" data-ds="crumbs">
-  <nav class="ds-crumbs" aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
-    <ol class="ds-crumbs">
-      {% for crumb in cat.breadcrumb %}
-        <li>
-          {% if crumb.current %}
-            <span aria-current="page">{{ crumb.label }}</span>
-          {% else %}
-            <a href="{{ crumb.url }}">{{ crumb.label }}</a>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ol>
-  </nav>
-</div>
-{% endif %}
-
 <section class="ds-intro df" data-ds="intro">
   <div class="ds-wrap">
     <div class="ds-intro__grid">

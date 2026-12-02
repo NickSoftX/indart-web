@@ -1,5 +1,6 @@
 {{ attach_library('indart/ds-stats') }}
 {% set link = paragraph.field_link.0 %}
+{% set lines = indart_contact_lines() %}
 <section{{ attributes.addClass(['ds-section', 'ds-section--dark', 'ds-manifest', 'df']).setAttribute('data-ds', 'stats') }}>
   <div class="ds-wrap">
     <div class="ds-manifest__grid">
@@ -20,7 +21,12 @@
               {% endif %}
             {% endfor %}
           </div>
-        {% endif %} {% if link and link.url %} <div class="ds-manifest__foot"><a class="ds-link" href="{{ link.url.toString() }}">{{ link.title }}</a></div>
+        {% endif %}
+        {% if lines.manifest_line or (link and link.url) %}
+          <div class="ds-manifest__foot">
+            {% if lines.manifest_line %}<span>{{ lines.manifest_line }}</span>{% endif %}
+            {% if link and link.url %}<a class="ds-link" href="{{ link.url.toString() }}">{{ link.title }}</a>{% endif %}
+          </div>
         {% endif %}
       </div>
     </div>

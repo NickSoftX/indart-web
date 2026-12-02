@@ -7,18 +7,6 @@
   {{ title_prefix }}
   {{ title_suffix }}
 
-  {% if product.breadcrumb is not empty %}
-    <div class="ds-wrap" data-ds="crumbs">
-    <nav class="ds-crumbs" aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
-      <ol class="ds-crumbs">
-        {% for crumb in product.breadcrumb %}
-          <li>{% if crumb.current %}<span aria-current="page">{{ crumb.label }}</span>{% else %}<a href="{{ crumb.url }}">{{ crumb.label }}</a>{% endif %}</li>
-        {% endfor %}
-      </ol>
-    </nav>
-    </div>
-  {% endif %}
-
   <section class="ds-section ds-section--flush df" data-ds="gallery-buy" style="padding-bottom:clamp(70px,8vw,130px)">
     <div class="ds-wrap ds-pdp">
       <div class="ds-gallery" data-gallery>
