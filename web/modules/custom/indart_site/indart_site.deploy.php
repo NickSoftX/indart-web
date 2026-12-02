@@ -1509,8 +1509,41 @@ function _indart_site_kitchen_projects(object $term): void {
       'field_images' => ['target_id' => $mediaId],
     ]);
     $node->save();
-    $node->addTranslation('ru', ['title' => 'Кухня ' . ($index + 1), 'status' => 1])->save();
+    $translation = $node->addTranslation('ru', ['title' => 'Кухня ' . ($index + 1), 'status' => 1]);
+    _indart_site_copy_untranslatable_media($node, $translation);
+    $translation->save();
   }
+}
+
+/**
+ * Copy image and category values onto a translation created without them.
+ */
+function _indart_site_copy_untranslatable_media(object $source, object $translation): void {
+  foreach (['field_images', 'field_category'] as $fieldName) {
+    if ($translation->hasField($fieldName) && $translation->get($fieldName)->isEmpty() && $source->hasField($fieldName) && !$source->get($fieldName)->isEmpty()) {
+      $translation->set($fieldName, $source->get($fieldName)->getValue());
+    }
+  }
+}
+
+/**
+ * Repair kitchen project translations created before the image was copied.
+ */
+function indart_site_deploy_kitchen_translation_images(): string {
+  $fixed = [];
+  foreach (\Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'project']) as $project) {
+    if (!$project->hasTranslation('ru')) {
+      continue;
+    }
+    $translation = $project->getTranslation('ru');
+    $before = $translation->get('field_images')->isEmpty();
+    _indart_site_copy_untranslatable_media($project, $translation);
+    if ($before && !$translation->get('field_images')->isEmpty()) {
+      $translation->save();
+      $fixed[] = $project->label();
+    }
+  }
+  return $fixed === [] ? 'Kitchen translations already have images.' : 'Copied images onto: ' . implode(', ', $fixed) . '.';
 }
 
 /**
