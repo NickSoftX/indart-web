@@ -3181,6 +3181,103 @@ function indart_site_deploy_homepage_russian(): string {
 }
 
 /**
+ * Homepage sentences, mosaic captions and company-menu order.
+ *
+ * The first Russian pass ran before the Romanian sentences were extended,
+ * and mosaic files kept their original filename on the Russian translation.
+ */
+function indart_site_deploy_homepage_finish(): string {
+  $answers = [
+    'Mobilierul de colecție sunt modele din catalog. Mobilierul la comandă se proiectează pentru spațiul tău. Bucătăriile sunt o direcție separată.' => '<p>Mobilierul de colecție sunt modele din catalog. Mobilierul la comandă se proiectează pentru spațiul tău. Bucătăriile sunt o direcție separată, cu accent pe ergonomie, măsurători și tehnică încorporată.</p>',
+    'Da. Multe modele permit alegerea dimensiunii, a tapițeriei și a culorii.' => '<p>Da. Multe modele permit alegerea dimensiunii, a tapițeriei și a culorii. Opțiunile și prețul se confirmă pentru fiecare produs.</p>',
+    'Trimite dimensiunile aproximative, câteva fotografii sau o schiță.' => '<p>Trimite dimensiunile aproximative, câteva fotografii sau o schiță. Stabilim măsurătorile și pregătim proiectul 3D.</p>',
+  ];
+  $paragraphs = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $updated = 0;
+  foreach ($paragraphs->loadMultiple($paragraphs->getQuery()->accessCheck(FALSE)->execute()) as $paragraph) {
+    if (!$paragraph->hasField('field_text') || $paragraph->get('field_text')->isEmpty()) {
+      continue;
+    }
+    $plain = trim(html_entity_decode(strip_tags((string) $paragraph->get('field_text')->value)));
+    if (!isset($answers[$plain])) {
+      continue;
+    }
+    $paragraph->set('field_text', [
+      'value' => $answers[$plain],
+      'format' => $paragraph->get('field_text')->format ?: 'basic_html',
+    ]);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    $updated++;
+  }
+
+  $captions = [
+    ['LIVING · CHIȘINĂU', 'ГОСТИНАЯ · КИШИНЁВ'],
+    ['BUCĂTĂRIE', 'КУХНЯ'],
+    ['DRESSING', 'ГАРДЕРОБНАЯ'],
+    ['BIROU', 'КАБИНЕТ'],
+    ['COMERCIAL', 'КОММЕРЦИЯ'],
+  ];
+  $front = \Drupal::config('system.site')->get('page.front');
+  if (is_string($front) && preg_match('#^/node/(\d+)$#', $front, $matches)) {
+    $node = \Drupal::entityTypeManager()->getStorage('node')->load((int) $matches[1]);
+    if ($node instanceof NodeInterface && $node->hasField('field_components')) {
+      foreach ($node->get('field_components') as $item) {
+        $paragraph = $item->entity;
+        if (!$paragraph || $paragraph->bundle() !== 'image_grid' || !$paragraph->hasField('field_images')) {
+          continue;
+        }
+        $media_items = $paragraph->get('field_images')->referencedEntities();
+        if (count($media_items) < 5) {
+          continue;
+        }
+        foreach ($media_items as $index => $media) {
+          if (!isset($captions[$index])) {
+            continue;
+          }
+          $media->set('name', $captions[$index][0]);
+          $translation = _indart_site_ru_translation($media);
+          $translation->set('name', $captions[$index][1]);
+          $translation->setNewRevision(FALSE);
+          $translation->save();
+          $updated++;
+        }
+        break;
+      }
+    }
+  }
+
+  $weights = [
+    'Despre noi' => 0,
+    'Blog' => 1,
+    'Plată' => 2,
+    'Livrare și montare' => 3,
+    'Garanție' => 4,
+    'Întrebări frecvente' => 5,
+    'Contacte' => 6,
+  ];
+  $links = \Drupal::entityTypeManager()->getStorage('menu_link_content');
+  foreach ($links->loadMultiple($links->getQuery()->accessCheck(FALSE)->execute()) as $link) {
+    $title = (string) $link->label();
+    if ($title === 'Arhitecți & designeri · B2B' && $link->getMenuName() !== 'indart_footer_2') {
+      $link->set('menu_name', 'indart_footer_2');
+      $link->set('weight', 20);
+      $link->save();
+      $updated++;
+      continue;
+    }
+    if ($link->getMenuName() === 'indart_footer_3' && isset($weights[$title]) && (int) $link->getWeight() !== $weights[$title]) {
+      $link->set('weight', $weights[$title]);
+      $link->save();
+      $updated++;
+    }
+  }
+
+  $russian = indart_site_deploy_homepage_russian();
+  return "Homepage finish: $updated. $russian";
+}
+
+/**
  * Russian footer labels that the homepage comparison reads.
  */
 function _indart_site_translate_footer_ru(): int {
