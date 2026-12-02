@@ -1,0 +1,19 @@
+uuid: e35db6e6-651e-4312-9108-685d6b67953c
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_card_tag
+    - paragraphs.paragraphs_type.image_card
+id: paragraph.image_card.field_card_tag
+field_name: field_card_tag
+entity_type: paragraph
+bundle: image_card
+label: 'Card tag'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

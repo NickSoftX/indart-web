@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.page_header.field_eyebrow
     - field.field.paragraph.page_header.field_lead
     - field.field.paragraph.page_header.field_title
     - paragraphs.paragraphs_type.page_header
@@ -12,5 +13,6 @@ bundle: page_header
 mode: default
 content: {  }
 hidden:
+  field_eyebrow: true
   field_lead: true
   field_title: true

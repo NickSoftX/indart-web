@@ -9,10 +9,12 @@ dependencies:
     - paragraphs.paragraphs_type.accordion_steps
     - paragraphs.paragraphs_type.brand_list
     - paragraphs.paragraphs_type.breadcrumb_band
+    - paragraphs.paragraphs_type.card_grid
     - paragraphs.paragraphs_type.contact_card
     - paragraphs.paragraphs_type.contact_help
     - paragraphs.paragraphs_type.cta_banner
     - paragraphs.paragraphs_type.cta_buttons
+    - paragraphs.paragraphs_type.directions_hero
     - paragraphs.paragraphs_type.fabric_collection_list
     - paragraphs.paragraphs_type.faq_accordion
     - paragraphs.paragraphs_type.faq_tabs
@@ -28,6 +30,8 @@ dependencies:
     - paragraphs.paragraphs_type.page_header
     - paragraphs.paragraphs_type.rich_text
     - paragraphs.paragraphs_type.section_heading
+    - paragraphs.paragraphs_type.signal_strip
+    - paragraphs.paragraphs_type.stats_band
     - paragraphs.paragraphs_type.store_location
     - paragraphs.paragraphs_type.text_block
     - paragraphs.paragraphs_type.video
@@ -79,5 +83,9 @@ settings:
       faq_accordion: faq_accordion
       contact_help: contact_help
       fabric_collection_list: fabric_collection_list
+      directions_hero: directions_hero
+      signal_strip: signal_strip
+      card_grid: card_grid
+      stats_band: stats_band
     negate: 0
 field_type: entity_reference_revisions

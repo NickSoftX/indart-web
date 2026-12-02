@@ -1,0 +1,14 @@
+uuid: 43c5123d-f278-41c9-8983-83f42bcdcfaa
+langcode: ro
+status: true
+dependencies:
+  module:
+    - style_options
+id: directions_hero
+label: 'Directions hero'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins:
+  style_options:
+    enabled: true

@@ -1,0 +1,22 @@
+uuid: ef0a9e1e-da00-4087-a071-b0f9f8179f45
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_lead
+    - paragraphs.paragraphs_type.directions_hero
+  module:
+    - text
+id: paragraph.directions_hero.field_lead
+field_name: field_lead
+entity_type: paragraph
+bundle: directions_hero
+label: Lead
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

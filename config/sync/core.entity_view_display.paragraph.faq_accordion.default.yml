@@ -3,6 +3,8 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.faq_accordion.field_eyebrow
+    - field.field.paragraph.faq_accordion.field_intro
     - field.field.paragraph.faq_accordion.field_items
     - field.field.paragraph.faq_accordion.field_title
     - paragraphs.paragraphs_type.faq_accordion
@@ -12,5 +14,7 @@ bundle: faq_accordion
 mode: default
 content: {  }
 hidden:
+  field_eyebrow: true
+  field_intro: true
   field_items: true
   field_title: true

@@ -1,0 +1,24 @@
+uuid: 75691819-d7d4-4cd5-aec2-40fddfa408eb
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_image
+    - media.type.image
+    - paragraphs.paragraphs_type.cta_banner
+id: paragraph.cta_banner.field_image
+field_name: field_image
+entity_type: paragraph
+bundle: cta_banner
+label: Image
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

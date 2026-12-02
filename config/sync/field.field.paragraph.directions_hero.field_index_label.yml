@@ -1,0 +1,19 @@
+uuid: fe802493-21ca-4c40-b3d2-1ae45bc5ae03
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_index_label
+    - paragraphs.paragraphs_type.directions_hero
+id: paragraph.directions_hero.field_index_label
+field_name: field_index_label
+entity_type: paragraph
+bundle: directions_hero
+label: 'Index label'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

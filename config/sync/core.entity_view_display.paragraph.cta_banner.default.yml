@@ -4,6 +4,8 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.cta_banner.field_action
+    - field.field.paragraph.cta_banner.field_eyebrow
+    - field.field.paragraph.cta_banner.field_image
     - field.field.paragraph.cta_banner.field_link
     - field.field.paragraph.cta_banner.field_title
     - paragraphs.paragraphs_type.cta_banner
@@ -43,4 +45,6 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
-hidden: {  }
+hidden:
+  field_eyebrow: true
+  field_image: true

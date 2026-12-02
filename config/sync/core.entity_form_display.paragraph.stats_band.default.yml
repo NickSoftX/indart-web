@@ -1,0 +1,64 @@
+uuid: c1f20a32-c573-4666-991e-5f093a40f171
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.stats_band.field_eyebrow
+    - field.field.paragraph.stats_band.field_items
+    - field.field.paragraph.stats_band.field_link
+    - field.field.paragraph.stats_band.field_rich_title
+    - paragraphs.paragraphs_type.stats_band
+  module:
+    - link
+    - paragraphs
+    - text
+id: paragraph.stats_band.default
+targetEntityType: paragraph
+bundle: stats_band
+mode: default
+content:
+  field_eyebrow:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_items:
+    type: paragraphs
+    weight: 20
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+  field_link:
+    type: link_default
+    weight: 20
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_rich_title:
+    type: text_textarea
+    weight: 20
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

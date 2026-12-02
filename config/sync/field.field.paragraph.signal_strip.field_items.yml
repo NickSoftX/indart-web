@@ -1,0 +1,27 @@
+uuid: f03904c9-74c4-44ac-91b1-4ae57f14cef5
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.signal_strip
+    - paragraphs.paragraphs_type.stat_item
+  module:
+    - entity_reference_revisions
+id: paragraph.signal_strip.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: signal_strip
+label: Items
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      stat_item: stat_item
+    negate: 0
+field_type: entity_reference_revisions

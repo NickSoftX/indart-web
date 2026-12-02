@@ -1,0 +1,27 @@
+uuid: 7c96e593-708f-4b6a-b668-d17c99a32b42
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.card_grid
+    - paragraphs.paragraphs_type.image_card
+  module:
+    - entity_reference_revisions
+id: paragraph.card_grid.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: card_grid
+label: Cards
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      image_card: image_card
+    negate: 0
+field_type: entity_reference_revisions

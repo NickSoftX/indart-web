@@ -1,0 +1,14 @@
+uuid: feb4f21a-2d2e-4aa1-9c00-6b8fc35609e4
+langcode: ro
+status: true
+dependencies:
+  module:
+    - style_options
+id: signal_strip
+label: 'Signal strip'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins:
+  style_options:
+    enabled: true

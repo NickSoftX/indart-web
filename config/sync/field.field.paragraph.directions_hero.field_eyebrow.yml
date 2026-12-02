@@ -1,0 +1,19 @@
+uuid: c21c1d49-3a04-4c08-9c03-94985f247afd
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_eyebrow
+    - paragraphs.paragraphs_type.directions_hero
+id: paragraph.directions_hero.field_eyebrow
+field_name: field_eyebrow
+entity_type: paragraph
+bundle: directions_hero
+label: Eyebrow
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

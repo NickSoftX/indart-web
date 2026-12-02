@@ -1,0 +1,22 @@
+uuid: 47726856-4be8-4dba-8274-36031d29471d
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_rich_title
+    - paragraphs.paragraphs_type.section_heading
+  module:
+    - text
+id: paragraph.section_heading.field_rich_title
+field_name: field_rich_title
+entity_type: paragraph
+bundle: section_heading
+label: 'Formatted title'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

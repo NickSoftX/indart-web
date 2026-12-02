@@ -83,6 +83,57 @@ options:
       -
         label: 'Image left'
         class: so-layout--image-left
+      -
+        label: 'Aside lime'
+        class: so-layout--aside-lime
+  columns:
+    plugin: css_class
+    label: Columns
+    options:
+      -
+        label: Default
+      -
+        label: '2'
+        class: cols-2
+      -
+        label: '3'
+        class: cols-3
+  media_ratio:
+    plugin: css_class
+    label: 'Image ratio'
+    options:
+      -
+        label: Normal
+      -
+        label: Tall
+        class: media-tall
+  heading_layout:
+    plugin: css_class
+    label: 'Heading layout'
+    options:
+      -
+        label: Split
+      -
+        label: Center
+        class: heading-center
+  grid_layout:
+    plugin: css_class
+    label: 'Grid layout'
+    options:
+      -
+        label: Default
+      -
+        label: Mosaic
+        class: layout-mosaic
+  step_columns:
+    plugin: css_class
+    label: 'Step columns'
+    options:
+      -
+        label: '4'
+      -
+        label: '3'
+        class: steps-3
   anchor:
     plugin: html_id
     label: 'Anchor id'
@@ -106,6 +157,17 @@ contexts:
     image_text:
       options:
         layout: true
+    card_grid:
+      options:
+        columns: true
+        media_ratio: true
     section_heading:
       options:
+        heading_layout: true
         eyebrow: true
+    image_grid:
+      options:
+        grid_layout: true
+    accordion_steps:
+      options:
+        step_columns: true

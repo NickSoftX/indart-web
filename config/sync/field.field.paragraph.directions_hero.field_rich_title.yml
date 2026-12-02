@@ -1,0 +1,22 @@
+uuid: fa90d28d-ee38-4a88-8132-6c5bb9cb4fb5
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_rich_title
+    - paragraphs.paragraphs_type.directions_hero
+  module:
+    - text
+id: paragraph.directions_hero.field_rich_title
+field_name: field_rich_title
+entity_type: paragraph
+bundle: directions_hero
+label: Title
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

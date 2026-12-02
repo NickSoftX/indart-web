@@ -1,0 +1,21 @@
+uuid: 588133f5-f5fe-4dc4-9c27-225b682576f7
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_step_label
+field_name: field_step_label
+entity_type: paragraph
+type: string
+settings:
+  max_length: 64
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

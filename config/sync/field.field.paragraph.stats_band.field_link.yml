@@ -1,0 +1,23 @@
+uuid: f29e7c22-5b46-4e10-b91c-4c4693de991d
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_link
+    - paragraphs.paragraphs_type.stats_band
+  module:
+    - link
+id: paragraph.stats_band.field_link
+field_name: field_link
+entity_type: paragraph
+bundle: stats_band
+label: Link
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

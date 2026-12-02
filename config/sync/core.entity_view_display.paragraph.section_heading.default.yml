@@ -3,7 +3,10 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.section_heading.field_eyebrow
     - field.field.paragraph.section_heading.field_intro_variant
+    - field.field.paragraph.section_heading.field_link
+    - field.field.paragraph.section_heading.field_rich_title
     - field.field.paragraph.section_heading.field_section_class
     - field.field.paragraph.section_heading.field_section_intro
     - field.field.paragraph.section_heading.field_section_title
@@ -43,5 +46,8 @@ content:
     weight: 2
     region: content
 hidden:
+  field_eyebrow: true
   field_intro_variant: true
+  field_link: true
+  field_rich_title: true
   field_section_class: true

@@ -4,8 +4,10 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.image_card.field_card_image_media
+    - field.field.paragraph.image_card.field_card_kicker
     - field.field.paragraph.image_card.field_card_link
     - field.field.paragraph.image_card.field_card_subtitle
+    - field.field.paragraph.image_card.field_card_tag
     - field.field.paragraph.image_card.field_card_title
     - paragraphs.paragraphs_type.image_card
   module:
@@ -54,4 +56,6 @@ content:
     third_party_settings: {  }
     weight: 1
     region: content
-hidden: {  }
+hidden:
+  field_card_kicker: true
+  field_card_tag: true

@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.hero_video.field_caption
     - field.field.paragraph.hero_video.field_hero_image_media
     - field.field.paragraph.hero_video.field_hero_video_desktop
     - field.field.paragraph.hero_video.field_hero_video_mobile
@@ -16,6 +17,14 @@ targetEntityType: paragraph
 bundle: hero_video
 mode: default
 content:
+  field_caption:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_hero_image_media:
     type: media_library_widget
     weight: 0

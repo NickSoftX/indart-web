@@ -1,0 +1,19 @@
+uuid: 9a4f54fe-72dd-48db-9e61-8aaf38c685c2
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - text
+id: paragraph.field_rich_title
+field_name: field_rich_title
+entity_type: paragraph
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

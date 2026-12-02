@@ -1,0 +1,22 @@
+uuid: d9707777-6f93-4cf2-acae-6592cfb1386e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_rich_title
+    - paragraphs.paragraphs_type.image_text
+  module:
+    - text
+id: paragraph.image_text.field_rich_title
+field_name: field_rich_title
+entity_type: paragraph
+bundle: image_text
+label: Title
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

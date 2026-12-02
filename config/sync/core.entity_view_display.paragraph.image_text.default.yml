@@ -3,7 +3,11 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.image_text.field_eyebrow
+    - field.field.paragraph.image_text.field_facts
     - field.field.paragraph.image_text.field_image
+    - field.field.paragraph.image_text.field_link
+    - field.field.paragraph.image_text.field_rich_title
     - field.field.paragraph.image_text.field_text
     - paragraphs.paragraphs_type.image_text
 id: paragraph.image_text.default
@@ -12,5 +16,9 @@ bundle: image_text
 mode: default
 content: {  }
 hidden:
+  field_eyebrow: true
+  field_facts: true
   field_image: true
+  field_link: true
+  field_rich_title: true
   field_text: true

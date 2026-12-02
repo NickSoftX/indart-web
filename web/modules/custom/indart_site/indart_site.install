@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Drupal\Core\Entity\Entity\EntityFormDisplay;
 use Drupal\Core\Entity\Entity\EntityViewDisplay;
+use Drupal\field\Entity\FieldConfig;
 
 /**
  * Implements hook_schema().
@@ -1561,4 +1562,195 @@ function indart_site_update_9021(): string {
   $override->save();
 
   return 'Header/footer chrome strings seeded (RO + RU) and language switcher enabled.';
+}
+
+/**
+ * Add the approved-design paragraph types and optional fields.
+ */
+function indart_site_update_9022(): string {
+  foreach ([
+    'directions_hero' => 'Directions hero',
+    'signal_strip' => 'Signal strip',
+    'card_grid' => 'Card grid',
+    'stats_band' => 'Stats band',
+  ] as $id => $label) {
+    _indart_site_ensure_paragraph_type($id, $label);
+  }
+
+  _indart_site_ensure_storage('field_eyebrow', 'string', ['max_length' => 255]);
+  _indart_site_ensure_storage('field_caption', 'string', ['max_length' => 255]);
+  _indart_site_ensure_storage('field_card_kicker', 'string', ['max_length' => 255]);
+  _indart_site_ensure_storage('field_card_tag', 'string', ['max_length' => 64]);
+  _indart_site_ensure_storage('field_index_label', 'string', ['max_length' => 255]);
+  _indart_site_ensure_storage('field_step_label', 'string', ['max_length' => 64]);
+  _indart_site_ensure_storage('field_rich_title', 'text_long', []);
+  _indart_site_ensure_storage('field_facts', 'entity_reference_revisions', ['target_type' => 'paragraph'], -1, ['entity_reference_revisions']);
+
+  $string = [
+    ['image_card', 'field_card_kicker', 'Card kicker'],
+    ['image_card', 'field_card_tag', 'Card tag'],
+    ['hero_video', 'field_caption', 'Caption'],
+    ['section_heading', 'field_eyebrow', 'Eyebrow'],
+    ['directions_hero', 'field_eyebrow', 'Eyebrow'],
+    ['directions_hero', 'field_index_label', 'Index label'],
+    ['image_text', 'field_eyebrow', 'Eyebrow'],
+    ['stats_band', 'field_eyebrow', 'Eyebrow'],
+    ['faq_accordion', 'field_eyebrow', 'Eyebrow'],
+    ['cta_banner', 'field_eyebrow', 'Eyebrow'],
+    ['page_header', 'field_eyebrow', 'Eyebrow'],
+    ['accordion_step_item', 'field_step_label', 'Step label'],
+  ];
+  foreach ($string as [$bundle, $field, $label]) {
+    _indart_site_ensure_instance($bundle, $field, $field, $label, 'string');
+    _indart_site_form_component($bundle, $field, 'string_textfield');
+  }
+
+  foreach ([
+    ['directions_hero', 'field_rich_title', 'Title'],
+    ['section_heading', 'field_rich_title', 'Formatted title'],
+    ['image_text', 'field_rich_title', 'Title'],
+    ['stats_band', 'field_rich_title', 'Title'],
+    ['faq_accordion', 'field_intro', 'Intro'],
+    ['directions_hero', 'field_lead', 'Lead'],
+  ] as [$bundle, $field, $label]) {
+    $storage = in_array($field, ['field_intro', 'field_lead'], TRUE) ? $field : 'field_rich_title';
+    if (in_array($field, ['field_intro', 'field_lead'], TRUE)) {
+      _indart_site_ensure_storage($field, 'text_long', []);
+    }
+    _indart_site_ensure_instance($bundle, $field, $storage, $label, 'text_long');
+    _indart_site_form_component($bundle, $field, 'text_textarea');
+  }
+
+  _indart_site_ensure_instance('section_heading', 'field_link', 'field_link', 'Section link', 'link');
+  _indart_site_form_component('section_heading', 'field_link', 'link_default');
+  _indart_site_ensure_instance('image_text', 'field_link', 'field_link', 'Link', 'link');
+  _indart_site_form_component('image_text', 'field_link', 'link_default');
+  _indart_site_ensure_instance('stats_band', 'field_link', 'field_link', 'Link', 'link');
+  _indart_site_form_component('stats_band', 'field_link', 'link_default');
+  _indart_site_ensure_instance('cta_banner', 'field_image', 'field_image', 'Image', 'entity_reference', [
+    'handler' => 'default:media',
+    'handler_settings' => ['target_bundles' => ['image' => 'image']],
+  ]);
+  _indart_site_form_component('cta_banner', 'field_image', 'media_library_widget');
+
+  _indart_site_ensure_instance('directions_hero', 'field_items', 'field_items', 'Directions', 'entity_reference_revisions', _indart_site_paragraph_ref(['image_card' => 'image_card']));
+  _indart_site_form_component('directions_hero', 'field_items', 'paragraphs');
+  _indart_site_ensure_instance('card_grid', 'field_items', 'field_items', 'Cards', 'entity_reference_revisions', _indart_site_paragraph_ref(['image_card' => 'image_card']));
+  _indart_site_form_component('card_grid', 'field_items', 'paragraphs');
+  _indart_site_ensure_instance('signal_strip', 'field_items', 'field_items', 'Items', 'entity_reference_revisions', _indart_site_paragraph_ref(['stat_item' => 'stat_item']));
+  _indart_site_form_component('signal_strip', 'field_items', 'paragraphs');
+  _indart_site_ensure_instance('stats_band', 'field_items', 'field_items', 'Stats', 'entity_reference_revisions', _indart_site_paragraph_ref(['stat_item' => 'stat_item']));
+  _indart_site_form_component('stats_band', 'field_items', 'paragraphs');
+  _indart_site_ensure_instance('image_text', 'field_facts', 'field_facts', 'Facts', 'entity_reference_revisions', _indart_site_paragraph_ref(['stat_item' => 'stat_item']));
+  _indart_site_form_component('image_text', 'field_facts', 'paragraphs');
+
+  $components = \Drupal\field\Entity\FieldConfig::load('node.page.field_components');
+  if ($components) {
+    $settings = $components->getSetting('handler_settings') ?? [];
+    foreach (['directions_hero', 'signal_strip', 'card_grid', 'stats_band'] as $bundle) {
+      $settings['target_bundles'][$bundle] = $bundle;
+    }
+    $components->setSetting('handler_settings', $settings)->save();
+  }
+
+  return 'Approved-design paragraph types and optional fields are available.';
+}
+
+/**
+ * Ensure a paragraphs type exists and can use style options.
+ */
+function _indart_site_ensure_paragraph_type(string $id, string $label): void {
+  if (\Drupal\paragraphs\Entity\ParagraphsType::load($id)) {
+    return;
+  }
+  \Drupal\paragraphs\Entity\ParagraphsType::create([
+    'id' => $id,
+    'label' => $label,
+    'behavior_plugins' => [
+      'style_options' => ['enabled' => TRUE],
+    ],
+  ])->save();
+}
+
+/**
+ * Ensure a paragraph field storage exists.
+ *
+ * @param array<string, mixed> $settings
+ *   Storage settings.
+ * @param string[] $dependencies
+ *   Module dependencies.
+ */
+function _indart_site_ensure_storage(string $fieldName, string $type, array $settings, int $cardinality = 1, array $dependencies = []): void {
+  if (\Drupal\field\Entity\FieldStorageConfig::load('paragraph.' . $fieldName)) {
+    return;
+  }
+  $values = [
+    'field_name' => $fieldName,
+    'entity_type' => 'paragraph',
+    'type' => $type,
+    'cardinality' => $cardinality,
+    'settings' => $settings,
+    'translatable' => !in_array($type, ['entity_reference_revisions'], TRUE),
+  ];
+  if ($dependencies !== []) {
+    $values['dependencies'] = ['module' => $dependencies];
+  }
+  \Drupal\field\Entity\FieldStorageConfig::create($values)->save();
+}
+
+/**
+ * Ensure a field instance exists on a paragraph bundle.
+ *
+ * @param array<string, mixed> $settings
+ *   Instance settings.
+ */
+function _indart_site_ensure_instance(string $bundle, string $fieldName, string $storageName, string $label, string $type, array $settings = []): void {
+  $id = 'paragraph.' . $bundle . '.' . $fieldName;
+  if (\Drupal\field\Entity\FieldConfig::load($id)) {
+    return;
+  }
+  if ($fieldName !== $storageName) {
+    throw new \RuntimeException(sprintf('Field %s must use storage %s.', $fieldName, $storageName));
+  }
+  FieldConfig::create([
+    'field_name' => $fieldName,
+    'entity_type' => 'paragraph',
+    'bundle' => $bundle,
+    'label' => $label,
+    'required' => FALSE,
+    'translatable' => $type !== 'entity_reference_revisions',
+    'settings' => $settings,
+  ])->save();
+}
+
+/**
+ * Show a field on the paragraph form display.
+ */
+function _indart_site_form_component(string $bundle, string $fieldName, string $widget): void {
+  $display = \Drupal::service('entity_display.repository')->getFormDisplay('paragraph', $bundle, 'default');
+  $display->setComponent($fieldName, [
+    'type' => $widget,
+    'weight' => 20,
+    'region' => 'content',
+    'settings' => $widget === 'media_library_widget' ? ['media_types' => []] : [],
+  ])->save();
+}
+
+/**
+ * Handler settings for a paragraph reference field.
+ *
+ * @param array<string, string> $bundles
+ *   Target bundles.
+ *
+ * @return array<string, mixed>
+ *   Field instance settings.
+ */
+function _indart_site_paragraph_ref(array $bundles): array {
+  return [
+    'handler' => 'default:paragraph',
+    'handler_settings' => [
+      'target_bundles' => $bundles,
+      'negate' => 0,
+    ],
+  ];
 }

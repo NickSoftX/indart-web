@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.page_header.field_eyebrow
     - field.field.paragraph.page_header.field_lead
     - field.field.paragraph.page_header.field_title
     - paragraphs.paragraphs_type.page_header
@@ -13,6 +14,14 @@ targetEntityType: paragraph
 bundle: page_header
 mode: default
 content:
+  field_eyebrow:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_lead:
     type: text_textarea
     weight: 5

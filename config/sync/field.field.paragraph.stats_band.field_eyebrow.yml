@@ -1,0 +1,19 @@
+uuid: 17eb1c4b-92f6-4e64-9077-4ad3d54002e5
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_eyebrow
+    - paragraphs.paragraphs_type.stats_band
+id: paragraph.stats_band.field_eyebrow
+field_name: field_eyebrow
+entity_type: paragraph
+bundle: stats_band
+label: Eyebrow
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
