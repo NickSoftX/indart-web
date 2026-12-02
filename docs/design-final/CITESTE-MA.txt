@@ -1,0 +1,22 @@
+INDART — финальный дизайн / design final (prototip HTML/CSS/JS)
+
+▶ Начать отсюда (RU):  ru/decizii.html  — что утверждаем, 10 пунктов
+▶ Start aici (RO):      decizii.html
+
+Весь прототип есть на двух языках; переключатель RO / RU — в шапке каждой страницы.
+Prototipul e în două limbi; comutatorul RO / RU e în header pe fiecare pagină.
+
+Страницы / pagini (папка ru/ — русская версия):
+  index.html               Главная / Principala
+  catalog.html             Мебель из коллекций (+ материалы)
+  dormitor.html            Категория с вкладками (фильтрует сразу)
+  produs.html              Товар (Venezia) — варианты: размер · цена · фото
+  mobilier-la-comanda.html Мебель на заказ
+  bucatarii.html           Кухни на заказ
+  portofoliu.html          Портфолио с фильтрами
+  despre.html              О компании
+  contacte.html            Контакты и шоурумы
+  decizii.html             Что утверждаем / Ce confirmăm
+
+Нужен интернет: фото загружаются с indart-web.softx.pro.
+Формы тестовые: показывают подтверждение, данные не отправляют. Страницы с noindex.
