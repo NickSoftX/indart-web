@@ -45,7 +45,7 @@ final class HtmlCacheControlMiddleware implements HttpKernelInterface {
     if ($shared <= 0) {
       return $response;
     }
-    $response->headers->set('Cache-Control', 'public, max-age=0, s-maxage=' . $shared);
+    $response->headers->set('Cache-Control', 'public, max-age=0, s-maxage=' . $shared . ', must-revalidate');
     return $response;
   }
 
