@@ -1,3 +1,27 @@
+{% if 'ds-gallery--config' in attributes.class %}
+  {{ attach_library('indart/design-final') }}
+  {% set panels = indart_accordion_gallery(paragraph) %}
+  <div{{ attributes.addClass(['ds-split', 'df']) }} data-layouts>
+    <div class="ds-split__media">
+      {% for item in panels %}
+        <div class="ds-media ds-layout-img" data-layout-panel="{{ item.id }}"{{ loop.first ? '' : ' hidden' }}>
+          {% if item.images %}{{ item.images|first.markup }}{% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="ds-acc">
+      {% for item in panels %}
+        <details data-layout="{{ item.id }}"{{ loop.first ? ' open' : '' }}>
+          <summary>{{ item.title }}</summary>
+          <div>
+            {% if item.text %}{{ item.text }}{% endif %}
+            {% if item.link_url %}<a class="ds-btn ds-btn--dark" href="{{ item.link_url }}">{{ item.link_label }}</a>{% endif %}
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+  </div>
+{% else %}
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-acc" data-cf-accordion>
@@ -44,3 +68,4 @@
     </div>
   </section>
 </div>
+{% endif %}

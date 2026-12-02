@@ -1,10 +1,30 @@
-{{ attach_library('indart/custom-furniture') }}
 {% set hero_title = paragraph.field_title.value|default('')|trim %}
 {% set hero_subtitle = paragraph.field_subtitle.value|default('')|trim %}
 {% set overlay = paragraph.field_overlay.value|default('none')|trim %}
 {% if overlay not in ['none', 'light', 'medium', 'strong', 'gradient'] %}
   {% set overlay = 'none' %}
 {% endif %}
+{% if 'ds-hero--split' in attributes.class %}
+  {{ attach_library('indart/design-final') }}
+  <section class="ds-intro-hero df"{{ attributes }}>
+    <div class="ds-intro-hero__copy">
+      <div>
+        {% if hero_title %}<h1 class="ds-t-h1">{{ hero_title }}</h1>{% endif %}
+        {% if hero_subtitle %}<p class="ds-t-lead">{{ hero_subtitle }}</p>{% endif %}
+      </div>
+      {% if paragraph.field_items is not empty %}
+        <div class="ds-intro-hero__meta">
+          {% for item in paragraph.field_items %}
+            {% set stat = item.entity %}
+            {% if stat %}<span>{{ stat.field_number.value }} {{ stat.field_label.value }}</span>{% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="ds-media">{{ paragraph.field_media.entity ? indart_media(paragraph.field_media.entity, 'cf_slider', {loading: 'eager', sizes: '(max-width: 1100px) 100vw, 55vw'}) : '' }}</div>
+  </section>
+{% else %}
+{{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-hero c-hero--overlay-{{ overlay }}" data-cf-hero>
     {{ paragraph.field_media.entity ? indart_product_hero(paragraph.field_media.entity) : '' }}
@@ -29,3 +49,4 @@
     {% endif %}
   </section>
 </div>
+{% endif %}

@@ -14,7 +14,10 @@
     }]) %}
   {% endif %}
 {% endfor %}
-<div{{ attributes }}>
+{% if grid_variant in ['timeline', 'quality'] %}
+  {{ attach_library('indart/design-final') }}
+{% endif %}
+<div{{ attributes.addClass(grid_variant in ['timeline', 'quality'] ? 'df' : '') }}>
   {{ include('indart:icon-grid', {
     variant: grid_variant ?: 'usp_row',
     heading: grid_heading,

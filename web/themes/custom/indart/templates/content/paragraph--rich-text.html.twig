@@ -1,9 +1,10 @@
 {{ attach_library('indart/info-page') }}
+{{ attach_library('indart/design-final') }}
 {% set body = paragraph.field_body.processed|default('') %}
 <div{{ attributes }}>
   {% if body %}
-    <section class="rich">
-      <div class="wrap">{{ body|raw }}</div>
+    <section class="rich ds-prose">
+      <div class="ds-wrap">{{ body|raw }}</div>
     </section>
   {% endif %}
 </div>

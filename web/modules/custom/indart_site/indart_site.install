@@ -1657,6 +1657,25 @@ function indart_site_update_9022(): string {
 }
 
 /**
+ * Add Timeline and Quality to the icon grid variant list.
+ */
+function indart_site_update_9023(): string {
+  $storage = \Drupal\field\Entity\FieldStorageConfig::load('paragraph.field_grid_variant');
+  if (!$storage) {
+    return 'Icon grid variant field is missing.';
+  }
+  $allowed = $storage->getSetting('allowed_values');
+  if (!is_array($allowed)) {
+    $allowed = [];
+  }
+  $allowed['timeline'] = 'Timeline';
+  $allowed['quality'] = 'Quality';
+  $storage->setSetting('allowed_values', $allowed);
+  $storage->save();
+  return 'Icon grid variants Timeline and Quality are available.';
+}
+
+/**
  * Ensure a paragraphs type exists and can use style options.
  */
 function _indart_site_ensure_paragraph_type(string $id, string $label): void {

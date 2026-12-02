@@ -1,17 +1,30 @@
-{{ attach_library('indart/contact-page') }}
+{{ attach_library('indart/design-final') }}
 {{ attach_library('indart/lead-form') }}
 {% set form_title = paragraph.field_title.value|default('')|trim %}
 {% set form_lead = paragraph.field_lead.processed|default('') %}
-<div{{ attributes }}>
-  <section class="ct-form" id="mesaj" data-contact-lead-form aria-labelledby="ctFormTitle">
-    <div class="wrap">
+{% set lines = indart_contact_lines() %}
+<section{{ attributes.addClass(['ds-section', 'df']) }} id="mesaj" aria-labelledby="ds-lead-title">
+  <div class="ds-wrap ds-contact__grid">
+    <div>
       {% if form_title %}
-        <h2 class="h-sec" id="ctFormTitle">{{ form_title }}</h2>
+        <h2 class="ds-t-h2" id="ds-lead-title">{{ form_title }}</h2>
       {% endif %}
       {% if form_lead %}
-        <div class="t-lead">{{ form_lead|raw }}</div>
+        <div class="ds-t-lead">{{ form_lead|raw }}</div>
       {% endif %}
+      {% if lines.phones or lines.email %}
+        <div class="ds-lines">
+          {% for phone in lines.phones %}
+            <a href="tel:{{ phone.href }}">{{ phone.label }}</a>
+          {% endfor %}
+          {% if lines.email %}
+            <a href="mailto:{{ lines.email }}">{{ lines.email }}</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="ds-form">
       {{ indart_contact_webform(paragraph) }}
     </div>
-  </section>
-</div>
+  </div>
+</section>

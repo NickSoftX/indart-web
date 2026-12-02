@@ -93,6 +93,16 @@ final class RemainingPagesViewModelBuilder {
    * @return array<string, mixed>
    *   Title, body, phones, messengers, and showrooms.
    */
+  /**
+   * Site contact lines for the lead section.
+   *
+   * @return array{phones: array<int, array{label: string, href: string}>, email: string}
+   *   Phones and email from footer config.
+   */
+  public function contactLines(string $langcode): array {
+    return $this->navigationViewModelBuilder->buildContactLines($langcode);
+  }
+
   public function contactHelp(?object $paragraph, string $langcode): array {
     $title = "";
     $text = "";

@@ -9,6 +9,8 @@ props:
       enum:
         - usp_row
         - why_us_grid
+        - timeline
+        - quality
     heading:
       type: string
     intro:

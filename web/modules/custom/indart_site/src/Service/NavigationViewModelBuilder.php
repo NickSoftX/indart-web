@@ -153,6 +153,24 @@ final class NavigationViewModelBuilder {
    * @return array<int, array{label: string, href: string}>
    *   Phone links in deterministic order.
    */
+  /**
+   * Phones and email taken from the translated footer contacts block.
+   *
+   * @return array{phones: array<int, array{label: string, href: string}>, email: string}
+   *   Contact lines for the lead section.
+   */
+  public function buildContactLines(string $langcode): array {
+    $body = $this->footerContactsBody($langcode);
+    $email = "";
+    if (preg_match('/mailto:([^"\'>\s]+)/i', $body, $match) === 1) {
+      $email = trim((string) $match[1]);
+    }
+    return [
+      "phones" => $this->buildContactPhoneLinks($langcode),
+      "email" => $email,
+    ];
+  }
+
   public function buildContactPhoneLinks(string $langcode): array {
     $links = [];
     $seen = [];

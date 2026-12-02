@@ -1,4 +1,5 @@
 {{ attach_library('indart/custom-furniture') }}
+{{ attach_library('indart/design-final') }}
 {% set intro_text = paragraph.field_lead.processed|default('') %}
 {% set intro_heading = paragraph.field_title.value|default('')|trim %}
 {% set breadcrumb = indart_cf_breadcrumb(paragraph) %}
@@ -20,7 +21,7 @@
       </nav>
     {% endif %}
     {% if intro_text %}
-      <div class="t-lead">{{ intro_text|raw }}</div>
+      <div class="t-lead ds-prose">{{ intro_text|raw }}</div>
     {% endif %}
     {% if intro_heading %}
       <h2 class="h-sec">{{ intro_heading }}</h2>

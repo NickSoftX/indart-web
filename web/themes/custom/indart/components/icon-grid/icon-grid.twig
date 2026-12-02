@@ -1,5 +1,23 @@
 {{ attach_library('indart/icon-grid') }}
-{% if variant == 'why_us_grid' %}
+{% if variant == 'timeline' %}
+  <div class="ds-timeline" data-component="icon-grid">
+    {% for item in items %}
+      <div>
+        <b>{{ item.title }}</b>
+        {% if item.text %}<div>{{ item.text|raw }}</div>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% elseif variant == 'quality' %}
+  <div class="ds-quality" data-component="icon-grid">
+    {% for item in items %}
+      <div>
+        <h3>{{ item.title }}</h3>
+        {% if item.text %}<div>{{ item.text|raw }}</div>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% elseif variant == 'why_us_grid' %}
   <section class="why" data-component="icon-grid">
     {% if heading %}
       <h2 class="sec-title">{{ heading }}</h2>

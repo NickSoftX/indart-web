@@ -91,6 +91,12 @@ New markup is used only when the new optional fields are filled. Existing paragr
 | `.steps` | `accordion_steps` | items `accordion_step_item.field_step_label` | step columns 3/4, background |
 | FAQ `.acc` | `faq_accordion` | eyebrow, intro, existing items | background |
 | `.cta-band` / `.banner` | `cta_banner` | `field_eyebrow`, `field_image` | background. New fields are in the form; the banner template still uses the previous markup until the next pass |
-| lead form | `lead_form` | existing title, lead, webform | background. Two-column `.contact__grid` is not switched on yet, so current lead forms stay intact |
+| `.contact__grid` + `.form` | `lead_form` | existing title, lead, webform | background. Contact lines come from the footer contacts block. Webform AJAX stays. |
+| `.cta-band` / `.banner` | `cta_banner` | `field_eyebrow`, `field_image`. With an image it renders the banner; without, the band. Empty fields keep the previous dialog markup. | background |
+| `.intro` | `page_header` | title, lead, `field_eyebrow`, breadcrumb from the parent page | background |
+| `.intro-hero` | `hero_banner` | existing title, subtitle, media, stats | Hero layout: Default / Split |
+| configurations | `accordion_gallery` | existing items | Gallery layout: Default / Configurations. Configurations keeps one panel open and swaps the image. |
+| Timeline / Quality | `icon_grid` | existing items, `field_grid_variant` | variant `timeline` or `quality` |
+| prose | `text_block`, `rich_text` | existing body | class `ds-prose` |
 
 Homepage node 24 is rebuilt by `indart_site_deploy_homepage_components` and `indart_site_deploy_homepage_components_rest`. Old paragraph entities stay in the database; they are only unlinked from the page.

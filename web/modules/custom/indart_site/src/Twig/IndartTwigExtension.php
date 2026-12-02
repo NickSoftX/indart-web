@@ -72,6 +72,7 @@ final class IndartTwigExtension extends AbstractExtension {
       new TwigFunction('indart_contact_url', $this->contactUrl(...)),
       new TwigFunction('indart_page_breadcrumb', $this->pageBreadcrumb(...)),
       new TwigFunction('indart_contact_help', $this->contactHelp(...)),
+      new TwigFunction('indart_contact_lines', $this->contactLines(...)),
       new TwigFunction('indart_faq_accordion', $this->faqAccordion(...)),
     ];
   }
@@ -549,6 +550,16 @@ final class IndartTwigExtension extends AbstractExtension {
    */
   public function contactHelp(?object $paragraph): array {
     return $this->remainingPagesViewModelBuilder->contactHelp($paragraph, $this->langcode());
+  }
+
+  /**
+   * Phones and email from the existing footer contacts block.
+   *
+   * @return array{phones: array<int, array{label: string, href: string}>, email: string}
+   *   Contact lines.
+   */
+  public function contactLines(): array {
+    return $this->remainingPagesViewModelBuilder->contactLines($this->langcode());
   }
 
   /**

@@ -17,6 +17,12 @@ settings:
     -
       value: why_us_grid
       label: 'Why us grid'
+    -
+      value: timeline
+      label: Timeline
+    -
+      value: quality
+      label: Quality
   allowed_values_function: ''
 module: options
 locked: false
