@@ -1,5 +1,5 @@
 global:
-  version: 1.0.1
+  version: 2.0.0
   css:
     theme:
       css/fonts.css: {}
@@ -14,11 +14,12 @@ global:
       components/icon-grid/icon-grid.css: {}
       components/breadcrumb/breadcrumb.css: {}
       components/site-header/site-header.css: {}
-      components/drawer/drawer.css: {}
       components/site-footer/site-footer.css: {}
+      components/messenger-buttons/messenger-buttons.css: {}
   js:
     components/hero-slider/hero-slider.js: {}
     components/site-header/site-header.js: {}
+    js/ui.js: {}
     js/tabs.js: {}
   dependencies:
     - core/drupal

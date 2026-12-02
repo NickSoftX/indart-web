@@ -46,13 +46,16 @@
   {% if not indart_hide_shell_header %}
     {{ include('indart:site-header', {
       home_url: indart_home_url,
-      logo_src: indart_logo_src,
+      site_name: indart_site_name,
+      chrome: indart_chrome,
       phones: indart_phones,
       phone_links: indart_phone_links,
       main_menu_tree: indart_main_menu_tree,
       current_language_code: indart_current_language_code,
       language_switcher_links: indart_language_switcher_links,
-      social_links: indart_social_links
+      show_language_switcher: indart_show_language_switcher,
+      social_links: indart_social_links,
+      open_menu_label: indart_ui_open_menu_label
     }) }}
   {% endif %}
 
@@ -65,12 +68,22 @@
 
   {% if not indart_hide_shell_footer %}
     {{ include('indart:site-footer', {
+      chrome: indart_chrome,
+      site_name: indart_site_name,
       footer_contacts_block: page.footer.indart_footer_contacts|default([]),
       footer_catalog_block: page.footer.indart_footer_catalog|default([]),
       footer_services_block: page.footer.indart_footer_services|default([]),
       footer_company_block: page.footer.indart_footer_company|default([]),
       footer_social_block: page.footer.indart_footer_social|default([]),
-      footer_copyright_block: page.footer.indart_footer_copyright|default([])
+      footer_copyright_block: page.footer.indart_footer_copyright|default([]),
+      footer_legal_block: page.footer.indart_footer_legal|default([])
+    }) }}
+  {% endif %}
+
+  {% if not indart_hide_shell_footer and indart_messenger_links %}
+    {{ include('indart:messenger-buttons', {
+      links: indart_messenger_links,
+      toggle_label: indart_chrome.messenger_toggle|default('')
     }) }}
   {% endif %}
 

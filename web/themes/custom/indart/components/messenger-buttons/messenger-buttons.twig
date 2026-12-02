@@ -1,15 +1,17 @@
 {% if links is not empty %}
-  <aside class="indart-messenger" data-component="messenger-buttons" aria-label="Quick contacts">
-    {% for item in links %}
-      <a
-        class="indart-messenger__btn indart-messenger__btn--{{ item.type }}"
-        href="{{ item.url }}"
-        target="_blank"
-        rel="noopener"
-        aria-label="{{ item.label }}"
-      >
-        <span aria-hidden="true"></span>
-      </a>
-    {% endfor %}
-  </aside>
+  {% set toggle_label = toggle_label|default('') %}
+  <div class="msg-float" data-component="messenger-buttons">
+    <div class="msg-float__list" id="msgs">
+      {% for item in links %}
+        <a href="{{ item.url }}"{% if item.external %} target="_blank" rel="noopener"{% endif %}>
+          <i class="msg-float__dot msg-float__dot--{{ item.key }}"></i>{{ item.label }}
+        </a>
+      {% endfor %}
+    </div>
+    <button class="msg-float__btn" type="button" aria-expanded="false" aria-controls="msgs"{% if toggle_label %} aria-label="{{ toggle_label }}"{% endif %}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#111411" stroke-width="1.8" aria-hidden="true">
+        <path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/>
+      </svg>
+    </button>
+  </div>
 {% endif %}

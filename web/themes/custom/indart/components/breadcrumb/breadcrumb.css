@@ -1,48 +1,44 @@
+.crumbs,
 .breadcrumb{
-  margin:0;
-  padding:0;
-  list-style:none;
   display:flex;
   flex-wrap:wrap;
-  align-items:center;
-  font-size:15px;
-  line-height:normal;
-  color:var(--c-text);
-  text-align:left;
+  gap:6px 10px;
+  margin:0;
+  padding:22px 0 0;
+  list-style:none;
+  font-size:12px;
+  color:var(--muted);
 }
 
+.crumbs li,
 .breadcrumb li{
   display:flex;
   align-items:center;
-  flex:0 0 auto;
-  width:auto;
+  gap:10px;
   margin:0;
-  padding:0 10px;
+  padding:0;
   list-style:none;
-  white-space:nowrap;
+  width:auto;
+  flex:0 0 auto;
 }
 
-.breadcrumb li:first-child{
-  padding-left:0;
-}
-
-.breadcrumb li:last-child{
-  min-width:0;
-}
-
-.breadcrumb [aria-current="page"]{
-  display:block;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-
-.breadcrumb li:not(:last-child)::after{
+.crumbs li+li::before,
+.breadcrumb li+li::before{
   content:"/";
-  font-size:16px;
-  margin:0 -4px 0 16px;
+  color:#aab1a8;
 }
 
+.crumbs a:hover,
 .breadcrumb a:hover{
-  color:#000;
+  color:var(--ink);
+}
+
+.crumbs [aria-current],
+.breadcrumb [aria-current]{
+  color:var(--ink);
+}
+
+.bc-band .crumbs,
+.bc-band .breadcrumb{
+  padding-top:0;
 }

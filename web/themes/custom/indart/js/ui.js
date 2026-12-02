@@ -1,0 +1,33 @@
+((Drupal, once) => {
+  Drupal.behaviors.indartUi = {
+    attach(context) {
+      once("indart-reveal", ".reveal", context).forEach((el) => {
+        if (!("IntersectionObserver" in window)) {
+          el.classList.add("is-in");
+          return;
+        }
+        const io = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              return;
+            }
+            entry.target.classList.add("is-in");
+            observer.unobserve(entry.target);
+          });
+        }, { rootMargin: "0px 0px -8% 0px" });
+        io.observe(el);
+      });
+
+      once("indart-msg-float", ".msg-float", context).forEach((root) => {
+        const btn = root.querySelector(".msg-float__btn");
+        if (!btn) {
+          return;
+        }
+        btn.addEventListener("click", () => {
+          const open = root.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      });
+    },
+  };
+})(Drupal, once);
