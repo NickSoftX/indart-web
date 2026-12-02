@@ -1,0 +1,19 @@
+uuid: 55e8a013-7c42-4d19-a6b0-8f31d4c2e907
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_card_tag
+    - taxonomy.vocabulary.category
+id: taxonomy_term.category.field_card_tag
+field_name: field_card_tag
+entity_type: taxonomy_term
+bundle: category
+label: 'Card tag'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

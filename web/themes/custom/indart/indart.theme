@@ -126,6 +126,8 @@ function indart_preprocess_node(array &$variables): void {
 
   if (\Drupal::hasService("indart_catalog.product_page_view_model_builder")) {
     $variables["#attached"]["library"][] = "indart/product-page";
+    $variables["#attached"]["library"][] = "indart/ds-catalog";
+    $variables["#attached"]["library"][] = "indart/ds-form";
     $variables["indart_product"] = \Drupal::service("indart_catalog.product_page_view_model_builder")->build($node, $langcode);
   }
 }
@@ -157,8 +159,8 @@ function indart_preprocess_taxonomy_term(array &$variables): void {
     return;
   }
   $variables["#attached"]["library"][] = "indart/category-term";
+  $variables["#attached"]["library"][] = "indart/ds-catalog";
   $variables["category"] = \Drupal::service("indart_catalog.category_term_view_model_builder")->build($term, $langcode);
-  $variables["content"] = [];
   $variables["#cache"]["tags"][] = "node_list:product";
   $variables["#cache"]["contexts"][] = "languages:language_content";
 }

@@ -111,6 +111,12 @@ final class ProductContentBuilder {
 
       $price = $this->numericValue((string) $item->get("field_price")->value);
       $oldPrice = $this->numericValue((string) $item->get("field_old_price")->value);
+      if ($price <= 0) {
+        $price = $this->numericValue((string) $sourceParagraph->get("field_price")->value);
+      }
+      if ($oldPrice <= 0) {
+        $oldPrice = $this->numericValue((string) $sourceParagraph->get("field_old_price")->value);
+      }
       $discount = NULL;
       if ($oldPrice > 0 && $oldPrice > $price) {
         $discount = (int) round((($oldPrice - $price) / $oldPrice) * 100);
@@ -131,8 +137,13 @@ final class ProductContentBuilder {
         ? ($langcode === "ru" ? "Кровать {$variantName}" : "Patul {$variantName}")
         : "";
 
+      $isDefault = FALSE;
+      if ($item->hasField("field_is_default") && !$item->get("field_is_default")->isEmpty()) {
+        $isDefault = (bool) $item->get("field_is_default")->value;
+      }
       $variants[] = [
         "variant_id" => (int) $paragraph->id(),
+        "is_default" => $isDefault,
         "name" => $variantName,
         "dimensions" => trim((string) $item->get("field_dimensions")->value),
         "price" => $price,

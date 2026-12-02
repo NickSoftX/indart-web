@@ -4,12 +4,34 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.fabric_collection_list.field_fabric_collections
+    - field.field.paragraph.fabric_collection_list.field_heading
     - paragraphs.paragraphs_type.fabric_collection_list
+  module:
+    - entity_reference_revisions
+    - paragraphs
 id: paragraph.fabric_collection_list.default
 targetEntityType: paragraph
 bundle: fabric_collection_list
 mode: default
 content:
+  field_heading:
+    type: paragraphs
+    weight: -1
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: section_heading
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
   field_fabric_collections:
     type: options_buttons
     weight: 0

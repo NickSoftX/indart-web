@@ -86,6 +86,9 @@ options:
       -
         label: 'Aside lime'
         class: so-layout--aside-lime
+      -
+        label: 'Soft, no image'
+        class: so-layout--soft
   columns:
     plugin: css_class
     label: Columns

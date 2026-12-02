@@ -1,0 +1,22 @@
+uuid: 4c8e1a70-b2d9-4f63-9e15-7a60c3d84b22
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_lead
+    - paragraphs.paragraphs_type.cta_banner
+  module:
+    - text
+id: paragraph.cta_banner.field_lead
+field_name: field_lead
+entity_type: paragraph
+bundle: cta_banner
+label: 'Lead text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

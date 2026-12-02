@@ -1,0 +1,29 @@
+uuid: 2f6b8d10-91aa-4c55-b7e2-44d0a1c9e883
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_components
+    - paragraphs.paragraphs_type.cta_banner
+    - paragraphs.paragraphs_type.faq_accordion
+    - taxonomy.vocabulary.category
+  module:
+    - entity_reference_revisions
+id: taxonomy_term.category.field_components
+field_name: field_components
+entity_type: taxonomy_term
+bundle: category
+label: Components
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      cta_banner: cta_banner
+      faq_accordion: faq_accordion
+    negate: 0
+field_type: entity_reference_revisions

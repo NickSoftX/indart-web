@@ -1,52 +1,31 @@
-{{ attach_library('indart/fabric-collection-list') }}
-<div{{ attributes.addClass('js-media-zoom-root') }}>
-  <section class="fab-list" aria-label="{{ 'Colecții de țesături'|t({}, {'context': 'indart'}) }}">
+{{ attach_library('indart/ds-catalog') }}
+<section{{ attributes.addClass(['ds-section', 'ds-section--soft', 'df']).setAttribute('data-ds', 'materials').setAttribute('id', 'materiale') }}>
+  <div class="ds-wrap">
+    {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
+      {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
+    {% endif %}
     {% for collection in fabric_collections|default([]) %}
-      <article class="fab-list__row"{% if collection.id %} id="{{ collection.id }}"{% endif %}>
-        <div class="fab-list__info">
-          {% if collection.kicker %}
-            <p class="fab-list__kicker">{{ collection.kicker }}</p>
-          {% endif %}
-          {% if collection.name %}
-            <h2 class="fab-list__name">{{ collection.name }}</h2>
-          {% endif %}
+      <article class="ds-fabric"{% if collection.id %} id="{{ collection.id }}"{% endif %}>
+        <div>
+          {% if collection.kicker %}<p class="ds-eyebrow ds-eyebrow--plain">{{ collection.kicker }}</p>{% endif %}
+          {% if collection.name %}<h3 class="ds-t-h2">{{ collection.name }}</h3>{% endif %}
           {% if collection.props %}
-            <ul class="fab-list__props">
-              {% for line in collection.props %}
-                <li>{{ line }}</li>
-              {% endfor %}
-            </ul>
+            <p class="ds-fabric__props">
+              {% for line in collection.props %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+            </p>
           {% endif %}
         </div>
         {% if collection.swatches %}
-          <div class="fab-list__swatches">
-            {% for swatch in collection.swatches %}
-              <button type="button" class="media-zoom media-zoom--swatch fab-list__swatch"{% if swatch.full %} data-lightbox-src="{{ swatch.full }}" data-lightbox-group="swatches-{{ collection.id|default(loop.parent.index, true) }}"{% if swatch.caption %} data-lightbox-caption="{{ swatch.caption }}"{% endif %}{% endif %} aria-label="{{ swatch.caption|default(swatch.alt) }}">
+          <div class="ds-fabric__list">
+            {% for swatch in collection.swatches|slice(0, 5) %}
+              <figure>
                 {{ swatch.markup }}
-                {% if swatch.caption %}
-                  <span class="swatch__caption">{{ swatch.caption }}</span>
-                {% endif %}
-              </button>
+                {% if swatch.caption %}<figcaption>{{ swatch.caption }}</figcaption>{% endif %}
+              </figure>
             {% endfor %}
           </div>
         {% endif %}
       </article>
     {% endfor %}
-  </section>
-  <dialog class="dlg dlg--lightbox" role="dialog" aria-label="{{ 'Photo gallery'|t({}, {'context': 'indart'}) }}">
-    <div class="lightbox">
-      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lightbox-prev aria-label="{{ 'Previous image'|t({}, {'context': 'indart'}) }}">
-        <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
-      </button>
-      <button class="dlg__close" type="button" data-close aria-label="{{ 'Close'|t({}, {'context': 'indart'}) }}">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M.293.293a1 1 0 0 1 1.414 0L16 14.586 30.293.293a1 1 0 1 1 1.414 1.414L17.414 16l14.293 14.293a1 1 0 0 1-1.414 1.414L16 17.414 1.707 31.707a1 1 0 0 1-1.414-1.414L14.586 16 .293 1.707a1 1 0 0 1 0-1.414"/></svg>
-      </button>
-      <img alt="">
-      <p class="lightbox__caption" hidden></p>
-      <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next aria-label="{{ 'Next image'|t({}, {'context': 'indart'}) }}">
-        <svg viewBox="0 0 23 39" aria-hidden="true"><path d="M857.005,231.479L858.5,230l18.124,18-18.127,18-1.49-1.48L873.638,248Z" transform="translate(-855 -230)"/></svg>
-      </button>
-      <p class="visually-hidden" data-lightbox-counter aria-live="polite"></p>
-    </div>
-  </dialog>
-</div>
+  </div>
+</section>

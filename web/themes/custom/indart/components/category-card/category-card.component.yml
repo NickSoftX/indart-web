@@ -1,4 +1,37 @@
-$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
-name: Category Card
+$schema: https://git.drupalcode.org/project/drupal/-/raw/11.x/core/modules/sdc/src/metadata.schema.json
+name: Category card
 status: stable
-description: Category term card used in homepage and catalog listings.
+description: Category term card for catalog and homepage listings.
+libraryOverrides:
+  dependencies:
+    - indart/ds-cards
+props:
+  type: object
+  required:
+    - title
+  properties:
+    title:
+      type: string
+      title: Title
+    url:
+      type: string
+      title: URL
+    subtitle:
+      type: string
+      title: Subtitle
+    tag:
+      type: string
+      title: Tag
+    tagline:
+      type: string
+      title: Legacy tag
+    tall:
+      type: boolean
+      title: Tall media
+    cta:
+      type: string
+      title: Unused call to action
+slots:
+  image:
+    title: Image
+    description: Card media.

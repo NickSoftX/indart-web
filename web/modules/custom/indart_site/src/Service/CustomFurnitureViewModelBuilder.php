@@ -249,10 +249,13 @@ final class CustomFurnitureViewModelBuilder {
     }
 
     $items = [];
-    foreach ($paragraph->get("field_images")->referencedEntities() as $media) {
+    foreach ($paragraph->get("field_images")->referencedEntities() as $index => $media) {
+      $wide = $index === 0;
       $items[] = [
         "markup" => $renderMedia($media, $langcode, "cf_grid", [
-          "sizes" => "(max-width:750px) 100vw, (max-width:1000px) 32vw, 33vw",
+          "sizes" => $wide
+            ? "(max-width: 1100px) 100vw, 66vw"
+            : "(max-width: 680px) 50vw, (max-width: 1100px) 50vw, 33vw",
           "loading" => "lazy",
         ]),
       ];

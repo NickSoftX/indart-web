@@ -150,9 +150,17 @@ final class ThemeContentBuilder {
   }
 
   /**
-   * Build homepage category cards render array.
+   * Build category cards for the catalog and homepage displays.
+   *
+   * @param string $langcode
+   *   Active language.
+   * @param bool $tall
+   *   TRUE for the catalog grid (4/4.6 media).
+   *
+   * @return array<int|string, mixed>
+   *   Render array of category-card components.
    */
-  public function buildHomeCategoryCards(string $langcode): array {
+  public function buildHomeCategoryCards(string $langcode, bool $tall = FALSE): array {
     $query = $this->entityTypeManager->getStorage("taxonomy_term")->getQuery()
       ->condition("vid", "category")
       ->condition("status", 1)
@@ -167,24 +175,39 @@ final class ThemeContentBuilder {
     }
 
     $terms = $this->entityTypeManager->getStorage("taxonomy_term")->loadMultiple($ids);
-    $cards = [
-      "#type" => "container",
-      "#attributes" => ["class" => ["cat-grid"]],
-    ];
+    $cards = [];
 
     foreach ($terms as $term) {
       $item = $term->hasTranslation($langcode) ? $term->getTranslation($langcode) : $term;
       $media = !$item->get("field_card_image")->isEmpty() ? $item->get("field_card_image")->entity : NULL;
+      $tag = "";
+      if ($item->hasField("field_card_tag") && !$item->get("field_card_tag")->isEmpty()) {
+        $tag = (string) $item->get("field_card_tag")->value;
+      }
+      elseif ($item->hasField("field_card_tagline") && !$item->get("field_card_tagline")->isEmpty()) {
+        $tag = (string) $item->get("field_card_tagline")->value;
+      }
+      $image = [];
+      if ($media) {
+        $image = $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "category_card", [
+          "sizes" => $tall
+            ? "(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            : "(max-width: 680px) 100vw, 33vw",
+          "loading" => "lazy",
+        ]);
+      }
       $cards[] = [
-        "#type" => "inline_template",
-        "#template" => "{{ include('indart:category-card', props) }}",
-        "#context" => [
-          "props" => [
-            "title" => (string) $item->label(),
-            "subtitle" => (string) ($item->get("field_card_subtitle")->value ?? ""),
-            "image" => $media ? $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "category_card") : [],
-            "url" => $item->toUrl()->toString(),
-          ],
+        "#type" => "component",
+        "#component" => "indart:category-card",
+        "#props" => [
+          "title" => (string) $item->label(),
+          "subtitle" => (string) ($item->get("field_card_subtitle")->value ?? ""),
+          "tag" => $tag,
+          "url" => $item->toUrl()->toString(),
+          "tall" => $tall,
+        ],
+        "#slots" => [
+          "image" => $image,
         ],
         "#cache" => [
           "tags" => $item->getCacheTags(),

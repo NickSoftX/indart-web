@@ -225,6 +225,21 @@ ds-intro:
     theme:
       css/ds/intro.css: {}
 
+ds-catalog:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/catalog.css: {}
+  js:
+    js/ds-catalog.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - indart/ds-heading
+    - indart/ds-cards
+    - indart/ds-banner
+    - indart/ds-faq
+
 fabric-collection-list:
   version: VERSION
   css:

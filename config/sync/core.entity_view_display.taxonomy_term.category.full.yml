@@ -8,15 +8,27 @@ dependencies:
     - field.field.taxonomy_term.category.field_card_subtitle
     - field.field.taxonomy_term.category.field_card_tagline
     - field.field.taxonomy_term.category.field_intro
+    - field.field.taxonomy_term.category.field_card_tag
+    - field.field.taxonomy_term.category.field_components
     - field.field.taxonomy_term.category.field_show_on_home
     - taxonomy.vocabulary.category
   module:
+    - entity_reference_revisions
     - text
 id: taxonomy_term.category.full
 targetEntityType: taxonomy_term
 bundle: category
 mode: full
 content:
+  field_components:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 1
+    region: content
   description:
     type: text_default
     label: hidden

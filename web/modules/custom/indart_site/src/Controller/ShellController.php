@@ -367,15 +367,15 @@ final class ShellController extends ControllerBase {
         $media = $media->getTranslation($langcode);
       }
       $cards[] = [
-        '#type' => 'inline_template',
-        '#template' => "{{ include('indart:category-card', props) }}",
-        '#context' => [
-          'props' => [
-            'title' => (string) $item->label(),
-            'subtitle' => (string) ($item->get('field_card_subtitle')->value ?? ''),
-            'image' => $this->renderMediaImage($media, 'lazy'),
-            'url' => $item->toUrl()->toString(),
-          ],
+        '#type' => 'component',
+        '#component' => 'indart:category-card',
+        '#props' => [
+          'title' => (string) $item->label(),
+          'subtitle' => (string) ($item->get('field_card_subtitle')->value ?? ''),
+          'url' => $item->toUrl()->toString(),
+        ],
+        '#slots' => [
+          'image' => $this->renderMediaImage($media, 'lazy'),
         ],
       ];
     }

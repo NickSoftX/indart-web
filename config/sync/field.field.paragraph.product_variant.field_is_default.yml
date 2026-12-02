@@ -1,0 +1,23 @@
+uuid: 68c0e5f2-1a94-4b3d-8e70-9b14d6a2c481
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_is_default
+    - paragraphs.paragraphs_type.product_variant
+id: paragraph.product_variant.field_is_default
+field_name: field_is_default
+entity_type: paragraph
+bundle: product_variant
+label: 'Default variant'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Default'
+  off_label: 'Not default'
+field_type: boolean

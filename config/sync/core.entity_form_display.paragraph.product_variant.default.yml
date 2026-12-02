@@ -6,6 +6,7 @@ dependencies:
     - field.field.paragraph.product_variant.field_dimensions
     - field.field.paragraph.product_variant.field_erp_item_code
     - field.field.paragraph.product_variant.field_image
+    - field.field.paragraph.product_variant.field_is_default
     - field.field.paragraph.product_variant.field_name
     - field.field.paragraph.product_variant.field_old_price
     - field.field.paragraph.product_variant.field_price
@@ -17,6 +18,13 @@ targetEntityType: paragraph
 bundle: product_variant
 mode: default
 content:
+  field_is_default:
+    type: boolean_checkbox
+    weight: 0
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_dimensions:
     type: string_textfield
     weight: 1

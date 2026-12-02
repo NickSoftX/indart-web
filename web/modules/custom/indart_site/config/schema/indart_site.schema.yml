@@ -86,6 +86,31 @@ indart_site.settings:
         drawer_nav_label:
           type: label
           label: 'Mobile navigation label'
+        showroom_label:
+          type: label
+          label: 'Showroom line on the product offer'
+    category_empty_text:
+      type: text
+      label: 'Empty category tab text'
+    category_title_prefix:
+      type: label
+      label: 'Single-word category title prefix'
+    product_info_tabs:
+      type: sequence
+      label: 'Product payment, delivery and assembly tabs'
+      sequence:
+        type: mapping
+        label: 'Tab'
+        mapping:
+          id:
+            type: string
+            label: 'Tab id'
+          label:
+            type: label
+            label: 'Tab label'
+          body:
+            type: text
+            label: 'Tab HTML'
 
 webform.handler.indart_softxerp_lead:
   type: mapping

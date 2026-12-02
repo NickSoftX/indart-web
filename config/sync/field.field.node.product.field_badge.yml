@@ -1,0 +1,21 @@
+uuid: e19b60d4-8a27-4c51-b3f6-1d84a0e57c29
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_badge
+    - node.type.product
+  module:
+    - options
+id: node.product.field_badge
+field_name: field_badge
+entity_type: node
+bundle: product
+label: Badge
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

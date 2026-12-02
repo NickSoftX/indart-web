@@ -1,57 +1,94 @@
-{{ attach_library('indart/category-term') }}
+{{ attach_library('indart/ds-catalog') }}
+{{ attach_library('indart/ds-intro') }}
 {% set cat = category|default({}) %}
-<div{{ attributes.addClass('cat-term') }}>
-  {% if cat.breadcrumb %}
-    <nav class="bc-band" aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
-      <div class="wrap">
-        <ol class="breadcrumb">
-          {% for crumb in cat.breadcrumb %}
-            <li>
-              {% if crumb.current %}
-                <span aria-current="page">{{ crumb.label }}</span>
-              {% else %}
-                <a href="{{ crumb.url }}">{{ crumb.label }}</a>
-              {% endif %}
-            </li>
-          {% endfor %}
-        </ol>
-      </div>
-    </nav>
-  {% endif %}
+{% set title_words = cat.title|default(name)|split(' ') %}
+{% set title_last = title_words|last %}
+{% set title_rest = title_words|slice(0, title_words|length - 1)|join(' ') %}
 
-  <header class="cat-term__head">
-    <h1 class="h-sec">{{ cat.title|default(name) }}</h1>
-  </header>
-
-  {% if cat.tabs %}
-    <nav class="cat-term__tabs" aria-label="{{ 'Subcategorii'|t({}, {'context': 'indart'}) }}">
-      <ul>
-        {% for tab in cat.tabs %}
-          <li>
-            <a href="{{ tab.url }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>
-          </li>
-        {% endfor %}
-      </ul>
-    </nav>
-  {% endif %}
-
-  {% if cat.description %}
-    <div class="cat-term__desc">{{ cat.description|raw }}</div>
-  {% endif %}
-
-  {% if cat.products %}
-    <div class="cat-term__grid">
-      {% for product in cat.products %}
-        <a class="cat-tile" href="{{ product.url }}">
-          <span class="cat-tile__media">{{ product.image }}</span>
-          <span class="cat-tile__name">{{ product.title }}</span>
-          {% if product.price %}
-            <span class="cat-tile__price">{{ product.price }}</span>
+{% if cat.breadcrumb %}
+  <nav class="ds-crumbs" aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
+    <ol>
+      {% for crumb in cat.breadcrumb %}
+        <li>
+          {% if crumb.current %}
+            <span aria-current="page">{{ crumb.label }}</span>
+          {% else %}
+            <a href="{{ crumb.url }}">{{ crumb.label }}</a>
           {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}
+
+<section class="ds-intro df" data-ds="intro">
+  <div class="ds-wrap">
+    <div class="ds-intro__grid">
+      <div>
+        {% if cat.eyebrow %}
+          <p class="ds-eyebrow">{{ cat.eyebrow }}</p>
+        {% endif %}
+        <h1 class="ds-t-h1">
+          {% if cat.title_prefix %}{{ cat.title_prefix }}<br>{% elseif title_rest %}{{ title_rest }}<br>{% endif %}<em>{{ title_last }}</em>
+        </h1>
+      </div>
+      {% if cat.lead %}
+        <div class="ds-intro__aside ds-t-lead"><p>{{ cat.lead }}</p></div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="ds-section ds-section--flush df" data-ds="tabs-products" style="padding-bottom:clamp(80px,8vw,130px)">
+  <div class="ds-wrap">
+    {% if cat.tabs %}
+      <div class="ds-tabs" role="tablist" aria-label="{{ 'Subcategorii'|t({}, {'context': 'indart'}) }}" data-ds-tabs="#ds-cat-grid">
+        {% for tab in cat.tabs %}
+          <a role="tab" href="{{ tab.url }}" data-filter="{{ tab.id }}" aria-selected="{{ tab.active ? 'true' : 'false' }}">
+            {{ tab.label }}{% if tab.count > 0 %}<sup>{{ tab.count }}</sup>{% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if cat.description %}
+      <div class="ds-cat-text">{{ cat.description|raw }}</div>
+    {% endif %}
+    <div class="ds-toolbar">
+      <span data-count>{{ cat.products|length }} {{ 'modele'|t({}, {'context': 'indart'}) }}</span>
+      <label>
+        {{ 'Sortează'|t({}, {'context': 'indart'}) }}:
+        <select data-sort>
+          <option value="recommended">{{ 'Recomandate'|t({}, {'context': 'indart'}) }}</option>
+          <option value="price-asc">{{ 'Preț crescător'|t({}, {'context': 'indart'}) }}</option>
+          <option value="price-desc">{{ 'Preț descrescător'|t({}, {'context': 'indart'}) }}</option>
+          <option value="new">{{ 'Noutăți'|t({}, {'context': 'indart'}) }}</option>
+        </select>
+      </label>
+    </div>
+    <div class="ds-products" id="ds-cat-grid">
+      {% for product in cat.products|default([]) %}
+        <a class="ds-product" href="{{ product.url }}" data-cat="{{ product.cat }}" data-price="{{ product.price_amount }}" data-created="{{ product.created }}" data-order="{{ product.order }}">
+          <div class="ds-media">
+            {% if product.badge %}
+              <span class="ds-product__badge{{ product.badge == 'new' ? ' ds-product__badge--lime' : '' }}">{{ product.badge }}</span>
+            {% endif %}
+            {{ product.image }}
+          </div>
+          <div class="ds-product__body">
+            <div>
+              {% if product.kind %}<p class="ds-product__kind">{{ product.kind }}</p>{% endif %}
+              <h3 class="ds-product__name">{{ product.title }}</h3>
+              <p class="ds-product__price">{{ product.price }}</p>
+            </div>
+            <span class="ds-card__arrow" aria-hidden="true">↗</span>
+          </div>
         </a>
       {% endfor %}
+      <p class="ds-empty"{{ cat.products ? ' hidden' : '' }}>{{ cat.empty_html|raw }}</p>
     </div>
-  {% else %}
-    <p class="cat-term__empty">{{ cat.empty_label|default('În curând…'|t({}, {'context': 'indart'})) }}</p>
-  {% endif %}
-</div>
+  </div>
+</section>
+
+{% if term.hasField('field_components') %}
+  {{ content.field_components }}
+{% endif %}

@@ -1,16 +1,30 @@
-{% if url %}
-  <a class="card" href="{{ url }}" data-component="category-card">
-{% else %}
-  <div class="card" data-component="category-card">
+{% set tag_label = tag|default(tagline|default(''))|trim %}
+{% set card_classes = ['ds-card'] %}
+{% if tall %}
+  {% set card_classes = card_classes|merge(['ds-card--tall']) %}
 {% endif %}
-  {% if image %}
-    {{ image }}
-  {% endif %}
-  <div class="card__text">
-    <h5 class="card__title">{{ title }}</h5>
-    {% if subtitle %}
-      <p class="card__sub">{{ subtitle }}</p>
+
+{% if url %}
+  <a class="{{ card_classes|join(' ') }}" href="{{ url }}">
+{% else %}
+  <div class="{{ card_classes|join(' ') }}">
+{% endif %}
+  <div class="ds-media">
+    {% if tag_label %}
+      <span class="ds-card__tag">{{ tag_label }}</span>
     {% endif %}
+    {% block image %}{% endblock %}
+  </div>
+  <div class="ds-card__row">
+    <div>
+      {% if title %}
+        <h3>{{ title }}</h3>
+      {% endif %}
+      {% if subtitle %}
+        <p>{{ subtitle }}</p>
+      {% endif %}
+    </div>
+    <span class="ds-card__arrow" aria-hidden="true">↗</span>
   </div>
 {% if url %}
   </a>

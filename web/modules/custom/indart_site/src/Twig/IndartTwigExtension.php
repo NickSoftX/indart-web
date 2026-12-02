@@ -220,7 +220,7 @@ final class IndartTwigExtension extends AbstractExtension {
     $viewId = trim((string) ($paragraph->get('field_view_machine_name')->value ?? ''));
     $displayId = trim((string) ($paragraph->get('field_view_display_id')->value ?? ''));
     if ($viewId === 'category_cards' && in_array($displayId, ['block_home', 'block_catalog'], TRUE)) {
-      return $this->themeContentBuilder->buildHomeCategoryCards($this->langcode());
+      return $this->themeContentBuilder->buildHomeCategoryCards($this->langcode(), TRUE);
     }
     if ($viewId !== '' && $displayId !== '') {
       return $this->themeContentBuilder->buildViewRenderable($viewId, $displayId);

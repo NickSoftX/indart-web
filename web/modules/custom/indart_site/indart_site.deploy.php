@@ -11,6 +11,8 @@ use Drupal\file\Entity\File;
 use Drupal\file\FileInterface;
 use Drupal\media\Entity\Media;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
+use Drupal\node\Entity\Node;
+use Drupal\node\NodeInterface;
 use Drupal\menu_link_content\MenuLinkContentInterface;
 use Drupal\paragraphs\Entity\Paragraph;
 
@@ -745,6 +747,336 @@ function indart_site_deploy_homepage_copy(): string {
 }
 
 /**
+ * Build the catalog page and the category blocks under each collection.
+ */
+function indart_site_deploy_catalog_pages(): string {
+  $html = static fn (string $value): array => ['value' => $value, 'format' => 'basic_html'];
+  $ref = static function (Paragraph $paragraph): array {
+    return [
+      'target_id' => $paragraph->id(),
+      'target_revision_id' => $paragraph->getRevisionId(),
+    ];
+  };
+  $node = \Drupal::entityTypeManager()->getStorage('node')->load(114);
+  if ($node && $node->hasField('field_components')) {
+    $items = $node->get('field_components')->referencedEntities();
+    $hasFabric = FALSE;
+    $hasBanner = FALSE;
+    foreach ($items as $paragraph) {
+      if (!$paragraph) {
+        continue;
+      }
+      if ($paragraph->bundle() === 'page_header') {
+        $paragraph->setNewRevision(FALSE);
+        $paragraph->set('field_eyebrow', '01 / Mobilier de colecție');
+        $paragraph->set('field_title', "Alege spațiul.\nNoi aducem ideile.");
+        $paragraph->set('field_lead', $html('<p>Modele INDART gata de ales: paturi, canapele, dulapuri, mobilier pentru living, birou și spații comerciale. Multe pot fi adaptate ca dimensiune, tapițerie și culoare.</p>'));
+        $ru = $paragraph->hasTranslation('ru') ? $paragraph->getTranslation('ru') : $paragraph->addTranslation('ru');
+        $ru->set('field_eyebrow', '01 / Мебель из коллекций');
+        $ru->set('field_title', "Выберите пространство.\nИдеи — за нами.");
+        $ru->set('field_lead', $html('<p>Готовые модели INDART: кровати, диваны, шкафы, мебель для гостиной, кабинета и коммерческих помещений. Многие можно адаптировать по размеру, обивке и цвету.</p>'));
+        $paragraph->save();
+      }
+      $hasFabric = $hasFabric || $paragraph->bundle() === 'fabric_collection_list';
+      $hasBanner = $hasBanner || $paragraph->bundle() === 'cta_banner';
+    }
+    $extra = [];
+    if (!$hasFabric && $node->get('field_components')->getFieldDefinition()->getItemDefinition()) {
+      $heading = Paragraph::create([
+        'type' => 'section_heading',
+        'field_eyebrow' => '02 / Materiale',
+        'field_rich_title' => $html('Țesătura face<br>diferența.'),
+        'field_section_intro' => $html('<p>Colecții de tapițerie testate la uzură, ușor de curățat și disponibile în zeci de nuanțe. Mostrele fizice le vezi în showroom.</p>'),
+      ]);
+      $heading->save();
+      $heading->addTranslation('ru', [
+        'field_eyebrow' => '02 / Материалы',
+        'field_rich_title' => $html('Ткань решает<br>всё.'),
+        'field_section_intro' => $html('<p>Коллекции обивки, проверенные на износ, легко чистятся и доступны в десятках оттенков. Живые образцы — в шоуруме.</p>'),
+      ])->save();
+      $fabric = Paragraph::create(['type' => 'fabric_collection_list']);
+      if ($fabric->hasField('field_heading')) {
+        $fabric->set('field_heading', $ref($heading));
+      }
+      $fabric->save();
+      $extra[] = $fabric;
+    }
+    if (!$hasBanner) {
+      $mid = _indart_site_media_for_uri('public://seed/custom-furniture/images/1c9d92394a42e6b448888efc2ddbfcceba279eaa.jpg', 'Dulap realizat la comandă');
+      $banner = Paragraph::create([
+        'type' => 'cta_banner',
+        'field_eyebrow' => 'Nu ai găsit modelul potrivit?',
+        'field_title' => "Îl realizăm\nla comandă.",
+        'field_link' => ['uri' => 'internal:/mobila-la-comanda', 'title' => 'Mobilier la comandă'],
+      ]);
+      if ($mid > 0 && $banner->hasField('field_image')) {
+        $banner->set('field_image', ['target_id' => $mid]);
+      }
+      $banner->save();
+      $banner->addTranslation('ru', [
+        'field_eyebrow' => 'Не нашли подходящую модель?',
+        'field_title' => "Сделаем\nна заказ.",
+        'field_link' => ['uri' => 'internal:/mobila-la-comanda', 'title' => 'Мебель на заказ'],
+      ])->save();
+      $extra[] = $banner;
+    }
+    if ($extra !== []) {
+      $values = $node->get('field_components')->getValue();
+      foreach ($extra as $paragraph) {
+        $values[] = $ref($paragraph);
+      }
+      $node->set('field_components', $values);
+      $node->save();
+    }
+  }
+
+  $tags = [
+    2 => ['Popular', 'Популярное'],
+    1 => ['Nou', 'Новинки'],
+  ];
+  foreach ($tags as $tid => $labels) {
+    $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($tid);
+    if (!$term || !$term->hasField('field_card_tag')) {
+      continue;
+    }
+    $term->set('field_card_tag', $labels[0]);
+    if ($term->hasTranslation('ru')) {
+      $term->getTranslation('ru')->set('field_card_tag', $labels[1]);
+    }
+    $term->save();
+  }
+
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $ids = $storage->getQuery()->condition('vid', 'category')->condition('parent', 0)->accessCheck(FALSE)->execute();
+  foreach ($storage->loadMultiple($ids) as $term) {
+    if (!$term->hasField('field_components') || !$term->get('field_components')->isEmpty()) {
+      continue;
+    }
+    $isBedroom = (int) $term->id() === 2;
+    if ($isBedroom) {
+      $term->set('field_card_subtitle', 'Seturi de dormitor, paturi, saltele și dulapuri INDART. Modele gata de ales și mobilă la comandă, după dimensiunile tale.');
+      if ($term->hasField('field_intro')) {
+        $term->set('field_intro', $html('<p>Patul dă tonul întregului dormitor, de aceea la INDART îl producem noi înșine și îl adaptăm interiorului și dimensiunilor camerei tale. În catalog găsești paturi matrimoniale, paturi tapițate cu tăblie moale și modele cu ladă de depozitare. Nu ai găsit varianta potrivită? <a href="/mobila-la-comanda">Realizăm patul la comandă</a>, cu tapițeria și culoarea dorite.</p>'));
+      }
+    }
+    $mid = _indart_site_media_for_uri('public://seed/custom-furniture/images/1c9d92394a42e6b448888efc2ddbfcceba279eaa.jpg', (string) $term->label());
+    $banner = Paragraph::create([
+      'type' => 'cta_banner',
+      'field_eyebrow' => 'INDART / la comandă',
+      'field_title' => $isBedroom ? "Un dormitor\npe măsura ta." : "Un spațiu\npe măsura ta.",
+      'field_link' => ['uri' => 'internal:/mobila-la-comanda', 'title' => 'Solicită proiectul'],
+    ]);
+    $banner->setAllBehaviorSettings(['style_options' => ['background' => ['css_class' => '3']]]);
+    if ($mid > 0) {
+      $banner->set('field_image', ['target_id' => $mid]);
+    }
+    $banner->save();
+    $questions = $isBedroom ? [
+      ['De unde începi când alegi dormitorul', '<p>Pornește de la dimensiunea camerei și a saltelei. Apoi alegi stilul tăbliei și dacă ai nevoie de ladă de depozitare.</p>'],
+      ['Set pentru dormitor sau piese separate', '<p>Setul îți garantează aceeași linie de design. Piesele separate îți dau libertate — le potrivim noi ca finisaj.</p>'],
+      ['Ce dimensiune alegi?', '<p>Cele mai cerute sunt 160 × 200 și 180 × 200 cm. Pentru camere mici recomandăm 140 × 200 cm.</p>'],
+      ['Paturi pentru adulți, copii și adolescenți', '<p>Avem modele single și duble; pentru camera copiilor proiectăm și mobilier la comandă.</p>'],
+      ['Livrare, montaj și magazine', '<p>Livrăm și montăm în toată Moldova. Modelele pot fi văzute în showroom-urile din Chișinău.</p>'],
+    ] : [
+      ['Cum alegi', '<p>Pornește de la dimensiunea camerei, apoi de la stil și de la ce vrei să depozitezi.</p>'],
+    ];
+    $faqItems = [];
+    foreach ($questions as $question) {
+      $step = Paragraph::create([
+        'type' => 'accordion_step_item',
+        'field_title' => $question[0],
+        'field_text' => $html($question[1]),
+      ]);
+      $step->save();
+      $faqItems[] = $ref($step);
+    }
+    $faq = Paragraph::create([
+      'type' => 'faq_accordion',
+      'field_eyebrow' => 'Ghid INDART',
+      'field_title' => $isBedroom ? "Alege dormitorul\npotrivit." : "Alege piesa\npotrivită.",
+      'field_intro' => $html($isBedroom
+        ? '<p>În această secțiune găsești mobila pentru dormitor produsă de noi. Le poți alege în același stil și aceleași dimensiuni sau le poți comanda după măsurile tale.</p>'
+        : '<p>Modele gata de ales sau mobilier proiectat după dimensiunile tale.</p>'),
+      'field_items' => $faqItems,
+    ]);
+    $faq->save();
+    $band = Paragraph::create([
+      'type' => 'cta_banner',
+      'field_eyebrow' => 'Consultanță INDART',
+      'field_title' => "Hai să alegem\nîmpreună.",
+      'field_link' => ['uri' => 'internal:/contacte#mesaj', 'title' => 'Cere o consultație'],
+    ]);
+    $band->save();
+    $term->set('field_components', [$ref($banner), $ref($faq), $ref($band)]);
+    $term->save();
+  }
+
+  foreach ($storage->loadMultiple($ids) as $term) {
+    if (!$term->hasField('field_components')) {
+      continue;
+    }
+    foreach ($term->get('field_components')->referencedEntities() as $paragraph) {
+      if (!$paragraph || $paragraph->bundle() !== 'cta_banner') {
+        continue;
+      }
+      $paragraph->setNewRevision(FALSE);
+      if ($paragraph->get('field_image')->isEmpty()) {
+        $paragraph->setAllBehaviorSettings(['style_options' => ['background' => ['css_class' => '2']]]);
+      }
+      if ($paragraph->hasTranslation('ru') && !$paragraph->get('field_image')->isEmpty()) {
+        $ru = $paragraph->getTranslation('ru');
+        if ($ru->hasField('field_image') && $ru->get('field_image')->isEmpty()) {
+          $ru->set('field_image', $paragraph->get('field_image')->getValue());
+        }
+      }
+      $paragraph->save();
+    }
+  }
+
+  if ($node && $node->hasField('field_components')) {
+    $lead = $html('<p>Orice model din catalog poate fi adaptat — sau proiectăm de la zero, după dimensiunile tale.</p>');
+    $leadRu = $html('<p>Любую модель из каталога можно адаптировать — или спроектируем с нуля по вашим размерам.</p>');
+    $wanted = [];
+    foreach (\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['vid' => 'fabric_collection']) as $fabricTerm) {
+      $name = mb_strtolower((string) $fabricTerm->label());
+      if (str_contains($name, 'allure') || str_contains($name, 'great')) {
+        $wanted[] = ['target_id' => $fabricTerm->id()];
+      }
+    }
+    foreach ($node->get('field_components')->referencedEntities() as $paragraph) {
+      if (!$paragraph) {
+        continue;
+      }
+      $paragraph->setNewRevision(FALSE);
+      if ($paragraph->bundle() === 'fabric_collection_list' && $paragraph->hasField('field_fabric_collections') && $wanted !== []) {
+        $paragraph->set('field_fabric_collections', array_slice($wanted, 0, 2));
+      }
+      if ($paragraph->bundle() === 'cta_banner' && $paragraph->hasField('field_lead') && $paragraph->hasField('field_image') && !$paragraph->get('field_image')->isEmpty()) {
+        $paragraph->set('field_lead', $lead);
+        if ($paragraph->hasTranslation('ru')) {
+          $ru = $paragraph->getTranslation('ru');
+          $ru->set('field_lead', $leadRu);
+          if ($ru->get('field_image')->isEmpty()) {
+            $ru->set('field_image', $paragraph->get('field_image')->getValue());
+          }
+        }
+      }
+      $paragraph->save();
+    }
+  }
+
+  return 'Catalog page and category blocks are in place.';
+}
+
+/**
+ * Put upholstered beds on Dormitor as a second category, without changing URLs.
+ */
+function indart_site_deploy_category_membership(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $parent = $storage->load(2);
+  if (!$parent) {
+    return 'Dormitor term was not found.';
+  }
+  $childId = static function (string $name) use ($storage, $parent): int {
+    foreach ($storage->loadTree('category', (int) $parent->id(), 1, TRUE) as $term) {
+      if (mb_strtolower((string) $term->label()) === mb_strtolower($name)) {
+        return (int) $term->id();
+      }
+    }
+    $term = $storage->create([
+      'vid' => 'category',
+      'name' => $name,
+      'parent' => [(int) $parent->id()],
+      'status' => 1,
+    ]);
+    $term->save();
+    return (int) $term->id();
+  };
+  $single = $childId('Paturi single');
+  $wardrobes = $childId('Dulapuri');
+  unset($single);
+
+  $append = static function (int $nid, int $tid): void {
+    $node = \Drupal::entityTypeManager()->getStorage('node')->load($nid);
+    if (!$node || !$node->hasField('field_category')) {
+      return;
+    }
+    $ids = array_map(static fn ($item): int => (int) $item['target_id'], $node->get('field_category')->getValue());
+    if (in_array($tid, $ids, TRUE)) {
+      return;
+    }
+    $ids[] = $tid;
+    $node->set('field_category', array_map(static fn (int $id): array => ['target_id' => $id], $ids));
+    $node->save();
+  };
+
+  $beds = \Drupal::entityQuery('node')->accessCheck(FALSE)->condition('type', 'product')->condition('field_category.target_id', 40)->execute();
+  foreach ($beds as $nid) {
+    if ((int) $nid === 164) {
+      continue;
+    }
+    $append((int) $nid, 24);
+  }
+  $append(6, $wardrobes);
+  $dormitor = $storage->load(2);
+  if ($dormitor && $dormitor->hasField('field_card_subtitle')) {
+    $ruTerm = $dormitor->hasTranslation('ru') ? $dormitor->getTranslation('ru') : $dormitor->addTranslation('ru');
+    $ruTerm->set('field_card_subtitle', 'Гарнитуры, кровати, матрасы и шкафы INDART. Готовые модели и мебель на заказ по вашим размерам.');
+    $dormitor->save();
+  }
+  if ($dormitor && $dormitor->hasField('field_components')) {
+    foreach ($dormitor->get('field_components')->referencedEntities() as $paragraph) {
+      if (!$paragraph || $paragraph->bundle() !== 'cta_banner') {
+        continue;
+      }
+      $paragraph->setNewRevision(FALSE);
+      $ru = $paragraph->hasTranslation('ru') ? $paragraph->getTranslation('ru') : $paragraph->addTranslation('ru');
+      if (!$paragraph->get('field_image')->isEmpty()) {
+        $ru->set('field_title', "Спальня\nпо вашим меркам.");
+        $ru->set('field_eyebrow', 'INDART / на заказ');
+        $ru->set('field_image', $paragraph->get('field_image')->getValue());
+        if ($ru->hasField('field_lead')) {
+          $ru->set('field_lead', NULL);
+        }
+      }
+      else {
+        $ru->set('field_title', "Давайте выберем\nвместе.");
+        $ru->set('field_eyebrow', 'Консультация INDART');
+        $ru->set('field_link', ['uri' => 'internal:/contacte#mesaj', 'title' => 'Запросить консультацию']);
+      }
+      $paragraph->save();
+    }
+  }
+  $newday = \Drupal::entityTypeManager()->getStorage('node')->load(164);
+  if ($newday && $newday->hasField('field_category')) {
+    $newday->set('field_category', [['target_id' => 40]]);
+    $newday->save();
+  }
+
+  foreach ($storage->loadTree('category', 0, 1, TRUE) as $term) {
+    if (!$term->hasField('field_components')) {
+      continue;
+    }
+    foreach ($term->get('field_components')->referencedEntities() as $paragraph) {
+      if (!$paragraph || $paragraph->bundle() !== 'cta_banner' || !$paragraph->get('field_image')->isEmpty()) {
+        continue;
+      }
+      $paragraph->setNewRevision(FALSE);
+      $behavior = $paragraph->getAllBehaviorSettings();
+      $behavior['style_options']['layout']['css_class'] = '3';
+      $behavior['style_options']['background']['css_class'] = '2';
+      $paragraph->setAllBehaviorSettings($behavior);
+      $paragraph->set('field_title', "Hai să alegem\nîmpreună.");
+      $paragraph->set('field_eyebrow', 'Consultanță INDART');
+      $paragraph->set('field_link', ['uri' => 'internal:/contacte#mesaj', 'title' => 'Cere o consultație']);
+      $paragraph->save();
+    }
+  }
+
+  return 'Upholstered beds also belong to Dormitor, and the soft consultation band has no image.';
+}
+
+/**
  * Create or update one menu link, stamped with indart_key for reruns.
  *
  * @param array<string, mixed> $values
@@ -922,6 +1254,58 @@ function _indart_site_uri_candidates(string $uri): array {
     $candidates[] = substr($uri, 0, -4) . '.jpeg';
   }
   return array_values(array_unique($candidates));
+}
+
+/**
+ * Replace the footer copyright block body in RO and RU.
+ */
+/**
+ * Venezia matches the prototype: short lead and the six gallery frames.
+ */
+function indart_site_deploy_venezia_page(): string {
+  $node = Node::load(4);
+  if (!$node instanceof NodeInterface) {
+    return 'Venezia is not on this site.';
+  }
+  $leads = [
+    'ro' => 'Pat elegant cu efect de plutire, pe picioare înalte. Tăblia moale asigură confort, iar spațiul de sub pat face curățenia ușoară — inclusiv pentru robotul aspirator.',
+    'ru' => 'Элегантная кровать с эффектом парения на высоких ножках. Мягкое изголовье даёт комфорт, а пространство под кроватью облегчает уборку — даже для робота-пылесоса.',
+  ];
+  foreach ($leads as $langcode => $lead) {
+    $translation = $langcode === 'ro'
+      ? $node
+      : ($node->hasTranslation($langcode) ? $node->getTranslation($langcode) : $node->addTranslation($langcode));
+    foreach (['field_lead', 'field_intro'] as $fieldName) {
+      if (!$translation->hasField($fieldName)) {
+        continue;
+      }
+      $format = (string) ($translation->get($fieldName)->format ?? '');
+      $translation->set($fieldName, $format !== ''
+        ? ['value' => '<p>' . $lead . '</p>', 'format' => $format]
+        : $lead);
+    }
+  }
+  $frames = [
+    'public://seed/dd5c8d0ff63f-362318_372663ebc2ad470d9e5797dbea2475a5-mv2.jpg',
+    'public://seed/41be5830f0f0-362318_7094b6aa6bca4c42b22d5eca45234541-mv2.jpg',
+    'public://seed/430236bb6451-362318_d6aaba88a83941b083d40bc7da64aff0-mv2.jpg',
+    'public://seed/50e43d02ed8c-362318_d81cc153db53400ea333f1de6ba1e6f2-mv2.jpg',
+    'public://seed/9ba8e3591035-362318_18c4e5d841444219ab297f979e24ce98-mv2.jpg',
+    'public://seed/d5aa9be09ff2-362318_570012a5f566476f8de6559be2666bbd-mv2.jpg',
+  ];
+  $targets = [];
+  foreach ($frames as $uri) {
+    $mediaId = _indart_site_media_for_uri($uri, 'Venezia');
+    if ($mediaId > 0) {
+      $targets[] = ['target_id' => $mediaId];
+    }
+  }
+  if (count($targets) === 6 && $node->hasField('field_gallery')) {
+    $node->set('field_gallery', $targets);
+  }
+  $node->setNewRevision(FALSE);
+  $node->save();
+  return 'Venezia lead and gallery match the prototype (' . count($targets) . ' frames).';
 }
 
 /**

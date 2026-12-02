@@ -24,6 +24,11 @@
       "path": "/catalog/mobilier-tapitat/paturi-tapitate/venezia", "pathRu": "/ru/catalog/myagkaya-mebel/myagkie-krovati/veneciya",
       "sections": ["gallery-buy", "variants", "complete-room", "specs", "interior", "payment-tabs", "offer-form", "related"]
     },
+    "product-one-image": {
+      "proto": "docs/design-final/produs.html", "protoRu": "docs/design-final/ru/produs.html",
+      "path": "/catalog/mobilier-tapitat/paturi-tapitate/mia", "pathRu": "/ru/catalog/myagkaya-mebel/myagkie-krovati/mia",
+      "sections": ["gallery-buy", "variants", "complete-room", "specs", "interior", "payment-tabs", "offer-form", "related"]
+    },
     "custom-furniture": {
       "proto": "docs/design-final/mobilier-la-comanda.html", "protoRu": "docs/design-final/ru/mobilier-la-comanda.html",
       "path": "/mobila-la-comanda", "pathRu": "/ru/mebel-na-zakaz",

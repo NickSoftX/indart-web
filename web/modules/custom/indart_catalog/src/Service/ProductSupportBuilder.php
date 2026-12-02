@@ -74,10 +74,11 @@ final class ProductSupportBuilder {
     $submission = WebformSubmission::create([
       "webform_id" => "comanda",
       "langcode" => $langcode,
+      "entity_type" => $node->getEntityTypeId(),
+      "entity_id" => $node->id(),
     ]);
     $submission->setData([
       "variant_id" => "",
-      "product" => $node->label(),
       "variant_name" => "",
       "erp_item_code" => "",
       "price" => "",

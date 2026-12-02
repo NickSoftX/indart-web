@@ -26,3 +26,19 @@ chrome:
   messenger_call: 'Sună acum'
   nav_label: 'Meniu principal'
   drawer_nav_label: 'Meniu mobil'
+  showroom_label: 'Showroom: str. Miron Costin 7'
+category_empty_text: 'Modelele din această subcategorie apar în curând. Între timp, le poți vedea în showroom sau le realizăm <a href="/mobila-la-comanda">la comandă</a>.'
+category_title_prefix: 'Mobilă pentru'
+product_info_tabs:
+  -
+    id: pay
+    label: Plată
+    body: '<ul><li>Prețurile includ TVA, fără comisioane ascunse.</li><li>Card bancar online sau terminal POS în showroom.</li><li>Numerar la primirea produsului sau în showroom.</li><li>Transfer bancar pentru persoane juridice, cu pachet complet de documente.</li><li>Plată în rate prin băncile partenere.</li></ul>'
+  -
+    id: del
+    label: Livrare
+    body: '<ul><li>Livrare în Chișinău și în toată Moldova.</li><li>Termenul și costul se confirmă la comandă, în funcție de localitate.</li><li>Produsul ajunge ambalat, cu verificare la predare.</li></ul>'
+  -
+    id: mnt
+    label: Montare
+    body: '<ul><li>Montaj realizat de echipa INDART.</li><li>Reglaje la final și verificare împreună cu tine.</li><li>Garanție 24 de luni și service după montaj.</li></ul>'

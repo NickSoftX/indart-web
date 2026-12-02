@@ -3,28 +3,28 @@
 {% set heading_lead = paragraph.field_lead.processed|default('') %}
 {% set heading_eyebrow = paragraph.field_eyebrow.value|default('')|trim %}
 {% set crumbs = indart_page_breadcrumb(paragraph) %}
-<section{{ attributes.addClass(['ds-intro', 'df']) }}>
+{% if crumbs %}
+  <ol class="ds-crumbs">
+    {% for crumb in crumbs %}
+      <li>
+        {% if crumb.current %}
+          <span aria-current="page">{{ crumb.label }}</span>
+        {% else %}
+          <a href="{{ crumb.url }}">{{ crumb.label }}</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+{% endif %}
+<section{{ attributes.addClass(['ds-intro', 'df']).setAttribute('data-ds', 'intro') }}>
   <div class="ds-wrap">
-    {% if crumbs %}
-      <ol class="ds-crumbs">
-        {% for crumb in crumbs %}
-          <li>
-            {% if crumb.current %}
-              <span aria-current="page">{{ crumb.label }}</span>
-            {% else %}
-              <a href="{{ crumb.url }}">{{ crumb.label }}</a>
-            {% endif %}
-          </li>
-        {% endfor %}
-      </ol>
-    {% endif %}
     <div class="ds-intro__grid">
       <div>
         {% if heading_eyebrow %}
           <p class="ds-eyebrow">{{ heading_eyebrow }}</p>
         {% endif %}
         {% if heading_title %}
-          <h1 class="ds-t-h1">{{ heading_title }}</h1>
+          <h1 class="ds-t-h1">{{ heading_title|nl2br }}</h1>
         {% endif %}
       </div>
       {% if heading_lead %}

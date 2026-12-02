@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\indart_catalog\Service;
 
+use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
@@ -27,6 +28,7 @@ final class CategoryTermViewModelBuilder {
     private readonly ProductContentBuilder $productContentBuilder,
     private readonly TranslationInterface $stringTranslation,
     private readonly PageContextResolver $pageContextResolver,
+    private readonly ConfigFactoryInterface $configFactory,
   ) {}
 
   /**
@@ -46,13 +48,32 @@ final class CategoryTermViewModelBuilder {
     $tabSource = $parent ?? $term;
     $tabs = $this->childTabs($tabSource, $term, $langcode);
     $productTids = $this->productTermIds($term);
+    $products = $this->products($productTids, $langcode);
+    if ($tabs !== []) {
+      $tabs[0]["count"] = count($products);
+    }
+    $subtitle = $term->hasField("field_card_subtitle") ? trim((string) $term->get("field_card_subtitle")->value) : "";
 
     return [
       "breadcrumb" => $this->breadcrumb($term, $parent, $langcode),
       "title" => (string) $term->label(),
+      "eyebrow" => $parent
+        ? $parent->label() . " / " . $term->label()
+        : (string) $this->stringTranslation->translate($langcode === "ru" ? "Коллекция / @name" : "Colecție / @name", [
+          "@name" => (string) $term->label(),
+        ], [
+          "context" => "indart",
+          "langcode" => $langcode,
+        ]),
+      "title_prefix" => count(preg_split("/\s+/u", trim((string) $term->label())) ?: []) < 2
+        ? (string) $this->configFactory->get("indart_site.settings")->get("category_title_prefix")
+        : "",
+      "lead" => $subtitle !== "" ? $subtitle : $this->plainDescription($term),
       "description" => $this->description($term),
       "tabs" => $tabs,
-      "products" => $this->products($productTids, $langcode),
+      "products" => $products,
+      "custom_url" => $langcode === "ru" ? "/ru/mebel-na-zakaz" : "/mobila-la-comanda",
+      "empty_html" => (string) $this->configFactory->get("indart_site.settings")->get("category_empty_text"),
       "empty_label" => (string) $this->stringTranslation->translate($langcode === "ru" ? "Скоро…" : "În curând…", [], [
         "context" => "indart",
         "langcode" => $langcode,
@@ -109,17 +130,16 @@ final class CategoryTermViewModelBuilder {
       if (!$child instanceof TermInterface) {
         continue;
       }
-      if ($this->directProductCount($child) === 0) {
-        continue;
-      }
       $child = $this->translateTerm($child, $langcode);
       $childTabs[] = [
         "label" => (string) $child->label(),
         "url" => $child->toUrl()->toString(),
         "active" => (int) $child->id() === (int) $current->id(),
+        "count" => $this->directProductCount($child),
+        "id" => (string) $child->id(),
       ];
     }
-    if (count($childTabs) <= 1) {
+    if ($childTabs === []) {
       return [];
     }
     array_unshift($childTabs, [
@@ -129,6 +149,8 @@ final class CategoryTermViewModelBuilder {
       ]),
       "url" => $parent->toUrl()->toString(),
       "active" => (int) $parent->id() === (int) $current->id(),
+      "count" => 0,
+      "id" => "all",
     ]);
     return $childTabs;
   }
@@ -203,11 +225,34 @@ final class CategoryTermViewModelBuilder {
         continue;
       }
       $node = $this->entityRepository->getTranslationFromContext($node, $langcode);
+      $category = $node->hasField("field_category") ? $node->get("field_category")->entity : NULL;
+      $kind = "";
+      if ($node->hasField("field_kicker") && !$node->get("field_kicker")->isEmpty()) {
+        $kind = trim((string) $node->get("field_kicker")->value);
+      }
+      elseif ($category instanceof TermInterface) {
+        $category = $this->translateTerm($category, $langcode);
+        $kind = mb_strtolower((string) $category->label());
+      }
+      $badge = "";
+      if ($node->hasField("field_badge") && !$node->get("field_badge")->isEmpty()) {
+        $badge = trim((string) $node->get("field_badge")->value);
+      }
+      $amount = $this->productContentBuilder->minVariantPrice($node);
       $items[] = [
         "url" => $node->toUrl()->toString(),
         "title" => (string) $node->label(),
-        "price" => $this->priceLabel($node, $langcode),
+        "price" => $amount > 0 ? $this->priceLabel($node, $langcode) : (string) $this->stringTranslation->translate($langcode === "ru" ? "Цена по запросу" : "Preț la cerere", [], [
+          "context" => "indart",
+          "langcode" => $langcode,
+        ]),
+        "price_amount" => $amount,
         "image" => $this->cardImage($node, $langcode),
+        "kind" => $kind,
+        "badge" => $badge,
+        "cat" => $category instanceof TermInterface ? (string) $category->id() : "",
+        "created" => (int) $node->getCreatedTime(),
+        "order" => count($items),
       ];
     }
     return $items;
@@ -256,7 +301,7 @@ final class CategoryTermViewModelBuilder {
       return [];
     }
     return $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "product_gallery", [
-      "sizes" => "(max-width:750px) 100vw, (max-width:1000px) 50vw, 49.2vw",
+      "sizes" => "(max-width: 680px) 100vw, 50vw",
       "loading" => "lazy",
       "alt" => (string) $node->label(),
     ]);
@@ -281,6 +326,14 @@ final class CategoryTermViewModelBuilder {
       }
     }
     return NULL;
+  }
+
+  /**
+   * Plain lead used when the card subtitle is empty.
+   */
+  private function plainDescription(TermInterface $term): string {
+    $html = $this->description($term);
+    return trim(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8"));
   }
 
   /**

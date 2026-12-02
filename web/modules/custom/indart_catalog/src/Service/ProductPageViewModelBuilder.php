@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace Drupal\indart_catalog\Service;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\Core\Url;
+use Drupal\taxonomy\TermInterface;
 use Drupal\indart_site\Service\MediaRenderBuilder;
+use Drupal\indart_site\Service\NavigationViewModelBuilder;
 use Drupal\indart_site\Service\PageContextResolver;
 use Drupal\indart_site\Service\ThemeContentBuilder;
 use Drupal\node\NodeInterface;
@@ -28,6 +32,9 @@ final class ProductPageViewModelBuilder {
     private readonly ConfigFactoryInterface $configFactory,
     private readonly TranslationInterface $stringTranslation,
     private readonly AliasManagerInterface $pathAliasManager,
+    private readonly EntityTypeManagerInterface $entityTypeManager,
+    private readonly FileUrlGeneratorInterface $fileUrlGenerator,
+    private readonly NavigationViewModelBuilder $navigationViewModelBuilder,
   ) {}
 
   /**
@@ -153,6 +160,13 @@ final class ProductPageViewModelBuilder {
             "alt" => (string) ($item["image_alt"] ?? ""),
           ]);
         }
+        $imageUrl = "";
+        if ($media && method_exists($media, "hasField") && $media->hasField("field_media_image") && !$media->get("field_media_image")->isEmpty()) {
+          $file = $media->get("field_media_image")->entity;
+          if ($file && method_exists($file, "getFileUri")) {
+            $imageUrl = $this->fileUrlGenerator->generateString($file->getFileUri());
+          }
+        }
         $variants[] = [
           "variant_id" => (int) ($item["variant_id"] ?? 0),
           "name" => (string) ($item["name"] ?? ""),
@@ -161,6 +175,8 @@ final class ProductPageViewModelBuilder {
           "old_price" => (float) ($item["old_price"] ?? 0),
           "discount" => isset($item["discount"]) ? (is_int($item["discount"]) ? $item["discount"] : NULL) : NULL,
           "image" => $imageRender,
+          "image_url" => $imageUrl,
+          "is_default" => !empty($item["is_default"]),
           "price_display" => (string) ($item["price_display"] ?? ""),
           "old_price_display" => (string) ($item["old_price_display"] ?? ""),
           "erp_item_code" => (string) ($item["erp_item_code"] ?? ""),
@@ -184,11 +200,22 @@ final class ProductPageViewModelBuilder {
       $orderForm = [];
     }
 
-    $infoTabs = $this->productInfoTabsBuilder->build($langcode);
-    if (!is_array($infoTabs)) {
-      $infoTabs = [];
+    $infoTabs = $this->infoTabs($langcode);
+    if ($variants !== [] && !array_filter($variants, static fn (array $variant): bool => !empty($variant["is_default"]))) {
+      $variants[0]["is_default"] = TRUE;
+    }
+    $slides = $this->mediaRenderBuilder->mediaItems($sourceNode, "field_gallery", $langcode, "product_gallery", "(max-width: 680px) 100vw, 58vw");
+    $usps = $this->configFactory->get("indart_site.settings")->get("product_usps");
+    if (!is_array($usps) || $usps === []) {
+      $usps = [
+        (string) $this->stringTranslation->translate("Producție proprie INDART, Chișinău", [], ["context" => "indart", "langcode" => $langcode]),
+        (string) $this->stringTranslation->translate("Termen de execuție 21–30 zile lucrătoare", [], ["context" => "indart", "langcode" => $langcode]),
+        (string) $this->stringTranslation->translate("Garanție 24 de luni · livrare și montaj", [], ["context" => "indart", "langcode" => $langcode]),
+        (string) $this->stringTranslation->translate("Vezi modelul în showroom, str. Miron Costin 7", [], ["context" => "indart", "langcode" => $langcode]),
+      ];
     }
 
+    $category = $this->primaryCategory($sourceNode, $langcode);
     return [
       "hero_image" => $heroMedia ? $this->mediaRenderBuilder->renderProductHeroMarkup($heroMedia, $langcode) : [],
       "breadcrumb" => $this->pageContextResolver->buildProductBreadcrumb($node, $langcode),
@@ -196,6 +223,7 @@ final class ProductPageViewModelBuilder {
       "title" => $node->label(),
       "lead" => $leadMarkup,
       "gallery" => $gallery,
+      "slides" => $slides,
       "spec_rows" => $specRows,
       "fabrics" => $fabrics,
       "interior" => $interior,
@@ -207,6 +235,12 @@ final class ProductPageViewModelBuilder {
       "projects" => $projects,
       "order_form" => $orderForm,
       "materials_url" => $this->materialsUrl($langcode, $localizedBase, $fabrics),
+      "usps" => array_values(array_filter(array_map(static fn ($line): string => trim((string) $line), $usps))),
+      "room" => $this->roomCards($sourceNode, $langcode),
+      "related" => $this->relatedCards($sourceNode, $langcode),
+      "lines" => $this->offerLines($langcode),
+      "category_url" => $category["url"],
+      "category_link_label" => $category["label"],
     ];
   }
 
@@ -268,6 +302,192 @@ final class ProductPageViewModelBuilder {
       $filtered[] = $slide;
     }
     return count($filtered) >= 2 ? array_values($filtered) : [];
+  }
+
+  /**
+   * Sibling categories with a card image, for the room section.
+   *
+   * @return array<int, array{title: string, url: string, subtitle: string, image: mixed}>
+   *   Up to three cards.
+   */
+  private function roomCards(NodeInterface $node, string $langcode): array {
+    $category = $node->hasField("field_category") ? $node->get("field_category")->entity : NULL;
+    if (!$category instanceof TermInterface) {
+      return [];
+    }
+    $ids = $this->entityTypeManager->getStorage("taxonomy_term")->getQuery()
+      ->condition("vid", "category")
+      ->condition("parent", 0)
+      ->condition("status", 1)
+      ->condition("field_show_on_home.value", 1)
+      ->sort("weight", "ASC")
+      ->accessCheck(TRUE)
+      ->execute();
+    $cards = [];
+    foreach ($this->entityTypeManager->getStorage("taxonomy_term")->loadMultiple($ids) as $term) {
+      if (!$term instanceof TermInterface || (int) $term->id() === (int) $category->id()) {
+        continue;
+      }
+      $term = $term->hasTranslation($langcode) ? $term->getTranslation($langcode) : $term;
+      if (!$term->hasField("field_card_image") || $term->get("field_card_image")->isEmpty()) {
+        continue;
+      }
+      $media = $term->get("field_card_image")->entity;
+      if (!$media) {
+        continue;
+      }
+      $cards[] = [
+        "title" => (string) $term->label(),
+        "url" => $term->toUrl()->toString(),
+        "subtitle" => trim((string) ($term->get("field_card_subtitle")->value ?? "")),
+        "image" => $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "category_card", [
+          "sizes" => "(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw",
+          "loading" => "lazy",
+        ]),
+      ];
+      if (count($cards) === 2) {
+        break;
+      }
+    }
+    return $cards;
+  }
+
+  /**
+   * Three other products from the same category.
+   *
+   * @return array<int, array{title: string, url: string, kind: string, price: string, image: mixed}>
+   *   Related cards.
+   */
+  private function relatedCards(NodeInterface $node, string $langcode): array {
+    $tid = $node->hasField("field_category") ? (int) $node->get("field_category")->target_id : 0;
+    if ($tid === 0) {
+      return [];
+    }
+    $nids = $this->entityTypeManager->getStorage("node")->getQuery()
+      ->condition("type", "product")
+      ->condition("status", 1)
+      ->condition("field_category.target_id", $tid)
+      ->condition("nid", (int) $node->id(), "<>")
+      ->sort("field_weight", "ASC")
+      ->range(0, 3)
+      ->accessCheck(TRUE)
+      ->execute();
+    $cards = [];
+    foreach ($this->entityTypeManager->getStorage("node")->loadMultiple($nids) as $related) {
+      if (!$related instanceof NodeInterface) {
+        continue;
+      }
+      $related = $related->hasTranslation($langcode) ? $related->getTranslation($langcode) : $related;
+      $media = NULL;
+      foreach (["field_hero_image", "field_gallery"] as $fieldName) {
+        if ($related->hasField($fieldName) && !$related->get($fieldName)->isEmpty()) {
+          $media = $related->get($fieldName)->entity;
+          break;
+        }
+      }
+      $amount = $this->productContentBuilder->minVariantPrice($related);
+      $price = $amount > 0
+        ? (string) $this->stringTranslation->translate($langcode === "ru" ? "от @price лей" : "de la @price lei", ["@price" => number_format($amount, 0, ".", " ")], ["context" => "indart", "langcode" => $langcode])
+        : (string) $this->stringTranslation->translate($langcode === "ru" ? "Цена по запросу" : "Preț la cerere", [], ["context" => "indart", "langcode" => $langcode]);
+      $cards[] = [
+        "title" => (string) $related->label(),
+        "url" => $related->toUrl()->toString(),
+        "kind" => trim((string) ($related->get("field_kicker")->value ?? "")),
+        "price" => $price,
+        "image" => $media ? $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "product_gallery", [
+          "sizes" => "(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw",
+          "loading" => "lazy",
+        ]) : [],
+      ];
+    }
+    return $cards;
+  }
+
+  /**
+   * Payment, delivery and assembly copy from site settings.
+   *
+   * @return array<int, array{id: string, label: string, content: array<string, mixed>}>
+   *   Tabs for the product page.
+   */
+  private function infoTabs(string $langcode): array {
+    $configured = $this->configFactory->get("indart_site.settings")->get("product_info_tabs");
+    if (!is_array($configured) || $configured === []) {
+      $fallback = $this->productInfoTabsBuilder->build($langcode);
+      return is_array($fallback) ? $fallback : [];
+    }
+    $tabs = [];
+    foreach ($configured as $tab) {
+      if (!is_array($tab)) {
+        continue;
+      }
+      $body = trim((string) ($tab["body"] ?? ""));
+      if ($body === "") {
+        continue;
+      }
+      $tabs[] = [
+        "id" => (string) ($tab["id"] ?? "tab"),
+        "label" => (string) ($tab["label"] ?? ""),
+        "content" => [
+          "#type" => "processed_text",
+          "#text" => $body,
+          "#format" => "basic_html",
+        ],
+      ];
+    }
+    return $tabs;
+  }
+
+  /**
+   * Phone, email and showroom lines for the offer section.
+   *
+   * @return array<int, array{label: string, url: string}>
+   *   Contact lines.
+   */
+  private function offerLines(string $langcode): array {
+    $contact = $this->navigationViewModelBuilder->buildContactLines($langcode);
+    $lines = [];
+    $phone = $contact["phones"][0] ?? NULL;
+    if (is_array($phone) && ($phone["label"] ?? "") !== "") {
+      $lines[] = [
+        "label" => (string) $phone["label"],
+        "url" => (string) ($phone["href"] ?? ""),
+      ];
+    }
+    $email = trim((string) ($contact["email"] ?? ""));
+    if ($email !== "") {
+      $lines[] = ["label" => $email, "url" => "mailto:" . $email];
+    }
+    $showroom = trim((string) $this->configFactory->get("indart_site.settings")->get("chrome.showroom_label"));
+    if ($showroom !== "") {
+      $lines[] = ["label" => $showroom, "url" => ""];
+    }
+    return $lines;
+  }
+
+  /**
+   * Primary category is the first field value: URL and link label.
+   *
+   * @return array{url: string, label: string}
+   *   Category link, or empty strings.
+   */
+  private function primaryCategory(NodeInterface $node, string $langcode): array {
+    $term = $node->hasField("field_category") ? $node->get("field_category")->entity : NULL;
+    if (!$term instanceof TermInterface) {
+      return ["url" => "", "label" => ""];
+    }
+    if ($term->hasTranslation($langcode)) {
+      $term = $term->getTranslation($langcode);
+    }
+    $name = mb_strtolower((string) $term->label());
+    return [
+      "url" => $term->toUrl()->toString(),
+      "label" => (string) $this->stringTranslation->translate("Toate @name", [
+        "@name" => $name,
+      ], [
+        "context" => "indart",
+        "langcode" => $langcode,
+      ]),
+    ];
   }
 
 }

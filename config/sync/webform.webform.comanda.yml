@@ -21,9 +21,14 @@ elements: |-
     '#type': tel
     '#title': Telefon
     '#required': true
+  product:
+    '#type': textfield
+    '#title': Produs
+    '#readonly': true
+    '#default_value': '[webform_submission:source-entity:title]'
   message:
     '#type': textarea
-    '#title': Mesaj
+    '#title': Comentariu
     '#rows': 3
   variant_id:
     '#type': hidden

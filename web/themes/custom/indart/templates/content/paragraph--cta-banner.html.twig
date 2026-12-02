@@ -2,21 +2,47 @@
 {% set banner_eyebrow = paragraph.field_eyebrow.value|default('')|trim %}
 {% set banner_image = paragraph.field_image.entity ?? null %}
 {% set cta = indart_cta_banner(paragraph) %}
+{% set layout = paragraph.getBehaviorSetting('style_options', 'layout')|default({}) %}
+{% set soft = layout.css_class|default('') == '3' or 'so-layout--soft' in attributes.class %}
 {% if banner_eyebrow or banner_image %}
   {{ attach_library('indart/ds-banner') }}
-  {% if banner_image %}
-    <section class="ds-banner df"{{ attributes }}>
+  {% set background = paragraph.getBehaviorSetting('style_options', 'background')|default({}) %}
+  {% set flush = background.css_class|default('') == '3' or 'ds-section--dark' in attributes.class or 'so-bg--dark' in attributes.class %}
+  {% if soft %}
+    <section{{ attributes.addClass(['ds-cta-band', 'ds-section', 'ds-section--soft', 'df']).setAttribute('data-ds', 'cta-band') }}>
+      <div class="ds-wrap">
+        <div>
+          {% if banner_eyebrow %}<p class="ds-eyebrow">{{ banner_eyebrow }}</p>{% endif %}
+          {% if banner_title %}<h2 class="ds-t-h2">{{ banner_title|nl2br }}</h2>{% endif %}
+        </div>
+        <div class="ds-btn-row">
+          {% if cta.url or cta.label %}
+            <a class="ds-btn ds-btn--dark" href="{{ cta.url ?: cta.contact_url }}">{{ cta.label }}</a>
+          {% endif %}
+          <a class="ds-btn" href="{{ cta.contact_url }}">{{ 'Vino în showroom'|t({}, {'context': 'indart'}) }}</a>
+        </div>
+      </div>
+    </section>
+  {% elseif banner_image %}
+    <section{{ attributes.addClass(['ds-section', 'df', flush ? 'ds-section--flush' : '']).setAttribute('data-ds', 'cta-banner') }}>
+      {% if not flush %}<div class="ds-wrap">{% endif %}
+      <div class="ds-banner">
       <div class="ds-banner__copy">
         {% if banner_eyebrow %}<p class="ds-eyebrow">{{ banner_eyebrow }}</p>{% endif %}
-        {% if banner_title %}<h2 class="ds-t-h2">{{ banner_title }}</h2>{% endif %}
+        {% if banner_title %}<h2 class="ds-t-h2">{{ banner_title|nl2br }}</h2>{% endif %}
+        {% if paragraph.hasField('field_lead') and paragraph.field_lead.processed %}
+          <div>{{ paragraph.field_lead.processed|raw }}</div>
+        {% endif %}
         {% if cta.url or cta.label %}
-          <a class="ds-btn ds-btn--white" href="{{ cta.url ?: cta.contact_url }}">{{ cta.label }}</a>
+          <a class="ds-btn ds-btn--lime" href="{{ cta.url ?: cta.contact_url }}">{{ cta.label }}</a>
         {% endif %}
       </div>
       <div class="ds-media">{{ indart_media(banner_image, 'cf_slider', {loading: 'lazy', sizes: '(max-width: 1100px) 100vw, 55vw'}) }}</div>
+      </div>
+      {% if not flush %}</div>{% endif %}
     </section>
   {% else %}
-    <section class="ds-cta-band df"{{ attributes }}>
+    <section{{ attributes.addClass(['ds-cta-band', 'ds-section', 'df']).setAttribute('data-ds', 'cta-band') }}>
       <div class="ds-wrap">
         <div>
           {% if banner_eyebrow %}<p class="ds-eyebrow">{{ banner_eyebrow }}</p>{% endif %}
@@ -25,6 +51,7 @@
         {% if cta.url or cta.label %}
           <a class="ds-btn ds-btn--dark" href="{{ cta.url ?: cta.contact_url }}">{{ cta.label }}</a>
         {% endif %}
+        </div>
       </div>
     </section>
   {% endif %}

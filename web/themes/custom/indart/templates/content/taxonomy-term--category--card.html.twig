@@ -1,16 +1,25 @@
 {#
 /**
  * @file
- * Category card view mode mapped to SDC.
+ * Category card view mode mapped to the category-card component.
  */
 #}
 {% set category_url = path('entity.taxonomy_term.canonical', {'taxonomy_term': term.id()}) %}
+{% set card_tag = '' %}
+{% if term.hasField('field_card_tag') and not term.field_card_tag.isEmpty %}
+  {% set card_tag = term.field_card_tag.value %}
+{% elseif term.field_card_tagline.value %}
+  {% set card_tag = term.field_card_tagline.value %}
+{% endif %}
 
-{{ include('indart:category-card', {
+{% embed 'indart:category-card' with {
   title: name,
   subtitle: term.field_card_subtitle.value|default(''),
-  tagline: term.field_card_tagline.value|default(''),
-  image: indart_category_card_image|default(''),
+  tag: card_tag,
   url: category_url,
-  cta: '',
-}) }}
+  tall: true,
+} only %}
+  {% block image %}
+    {{ indart_category_card_image|default('') }}
+  {% endblock %}
+{% endembed %}

@@ -1,5 +1,17 @@
-<div{{ attributes }}>
-  {{ include('indart:views-block', {
-    content: indart_views_block(paragraph)
-  }) }}
-</div>
+{% set view_id = paragraph.field_view_machine_name.value|default('') %}
+{% if view_id == 'category_cards' %}
+  {{ attach_library('indart/ds-catalog') }}
+  <section{{ attributes.addClass(['ds-section', 'ds-section--tight-top', 'df']).setAttribute('data-ds', 'categories') }}>
+    <div class="ds-wrap">
+      <div class="ds-grid-3">
+        {{ indart_views_block(paragraph) }}
+      </div>
+    </div>
+  </section>
+{% else %}
+  <div{{ attributes }}>
+    {{ include('indart:views-block', {
+      content: indart_views_block(paragraph)
+    }) }}
+  </div>
+{% endif %}
