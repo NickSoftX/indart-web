@@ -6,6 +6,7 @@
 artifacts/
 capture/
 private/
+web/design-final/
 web/sites/default/files/
 web/sites/default/private/
 web/sites/default/settings.local.php

@@ -12,6 +12,8 @@ web/sites/*/files/
 web/sites/*/private/
 web/sites/*/settings.local.php
 web/sites/*/services.local.yml
+/web/design-final/
+INDART-design-final/
 .DS_Store
 
 capture/media/
