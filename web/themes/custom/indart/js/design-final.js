@@ -3,7 +3,7 @@
     attach(context) {
       once("indart-film", "[data-film]", context).forEach((box) => {
         const video = box.querySelector("video");
-        const button = box.querySelector(".film__toggle");
+        const button = box.querySelector(".ds-film__toggle");
         if (!video || !button) {
           return;
         }

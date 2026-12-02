@@ -10,13 +10,13 @@ options:
         class: so-bg--white
       -
         label: Soft
-        class: so-bg--light so-bg--soft section--soft
+        class: so-bg--light so-bg--soft ds-section--soft
       -
         label: Dark
-        class: so-bg--dark section--dark
+        class: so-bg--dark ds-section--dark
       -
         label: Lime
-        class: so-bg--lime section--lime
+        class: so-bg--lime ds-section--lime
   width:
     plugin: css_class
     label: Width

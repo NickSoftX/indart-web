@@ -3,21 +3,21 @@
   {{ attach_library('indart/design-final') }}
   {% set link = paragraph.field_link.0 %}
   <div{{ attributes.addClass('df') }}>
-    <div class="s-head">
+    <div class="ds-s-head">
       <div>
-        {% if paragraph.field_eyebrow.value %}<p class="eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
+        {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
         {% if paragraph.field_rich_title.processed %}
-          <h2 class="t-h2">{{ paragraph.field_rich_title.processed|raw }}</h2>
+          <h2 class="ds-t-h2">{{ paragraph.field_rich_title.processed|raw }}</h2>
         {% elseif paragraph.field_section_title.value %}
-          <h2 class="t-h2">{{ paragraph.field_section_title.value }}</h2>
+          <h2 class="ds-t-h2">{{ paragraph.field_section_title.value }}</h2>
         {% endif %}
       </div>
-      <div class="s-head__aside">
+      <div class="ds-s-head__aside">
         {% if paragraph.field_section_intro.processed %}
           <div>{{ paragraph.field_section_intro.processed|raw }}</div>
         {% endif %}
         {% if link and link.url %}
-          <a class="btn" href="{{ link.url.toString() }}">{{ link.title }}</a>
+          <a class="ds-btn" href="{{ link.url.toString() }}">{{ link.title }}</a>
         {% endif %}
       </div>
     </div>

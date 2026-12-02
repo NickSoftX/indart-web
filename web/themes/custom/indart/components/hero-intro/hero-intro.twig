@@ -1,4 +1,5 @@
 {% set visibility = show_on|default('both') %}
+{{ attach_library('indart/hero-intro') }}
 <section class="indart-hero-intro indart-hero-intro--show-{{ visibility }}" data-component="hero-intro">
   <h1 class="indart-hero-intro__title">{{ title }}</h1>
   {% if subtitle %}

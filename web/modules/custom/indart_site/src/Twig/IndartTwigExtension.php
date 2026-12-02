@@ -131,11 +131,12 @@ final class IndartTwigExtension extends AbstractExtension {
    * @return mixed
    *   Poster markup payload.
    */
-  public function heroPoster(?object $media): mixed {
+  public function heroPoster(?object $media, string $pictureClass = ""): mixed {
     if (!$media) {
       return [];
     }
-    return $this->mediaRenderBuilder->renderHeroPosterMarkup($media, $this->langcode());
+    $class = $pictureClass !== "" ? $pictureClass : "hero__poster indart-media--hero-poster";
+    return $this->mediaRenderBuilder->renderHeroPosterMarkup($media, $this->langcode(), $class);
   }
 
   /**

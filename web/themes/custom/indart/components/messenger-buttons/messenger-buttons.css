@@ -1,17 +1,17 @@
-.msg-float{position:fixed;right:20px;bottom:20px;z-index:var(--messenger-z,70);display:grid;justify-items:end;gap:10px}
-body.is-locked .msg-float{visibility:hidden;pointer-events:none}
-.msg-float__btn{width:56px;height:56px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 10px 26px #0003}
-.msg-float__btn svg{width:24px;height:24px}
-.msg-float__list{display:none;gap:8px}
-.msg-float.is-open .msg-float__list{display:grid}
-.msg-float__list a{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:10px 16px;font-size:13px;font-weight:600;box-shadow:0 8px 20px #0000001a;color:var(--ink)}
-.msg-float__dot{width:10px;height:10px;border-radius:50%;flex:none}
-.msg-float__dot--wa{background:#3fb94f}
-.msg-float__dot--tg{background:#2aa1da}
-.msg-float__dot--vb{background:#7d5bbe}
-.msg-float__dot--call{background:var(--anth)}
-.msg-float__btn:focus-visible,.msg-float__list a:focus-visible{outline:2px solid var(--lime-ink);outline-offset:4px}
+.ds-msg-float{position:fixed;right:20px;bottom:20px;z-index:var(--messenger-z,70);display:grid;justify-items:end;gap:10px}
+body.is-locked .ds-msg-float{visibility:hidden;pointer-events:none}
+.ds-msg-float__btn{width:56px;height:56px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 10px 26px #0003}
+.ds-msg-float__btn svg{width:24px;height:24px}
+.ds-msg-float__list{display:none;gap:8px}
+.ds-msg-float.is-open .ds-msg-float__list{display:grid}
+.ds-msg-float__list a{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);padding:10px 16px;font-size:13px;font-weight:600;box-shadow:0 8px 20px #0000001a;color:var(--ink)}
+.ds-msg-float__dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ds-msg-float__dot--wa{background:#3fb94f}
+.ds-msg-float__dot--tg{background:#2aa1da}
+.ds-msg-float__dot--vb{background:#7d5bbe}
+.ds-msg-float__dot--call{background:var(--anth)}
+.ds-msg-float__btn:focus-visible,.ds-msg-float__list a:focus-visible{outline:2px solid var(--lime-ink);outline-offset:4px}
 
 @media (max-width:680px){
-  .msg-float{right:12px;bottom:12px}
+  .ds-msg-float{right:12px;bottom:12px}
 }

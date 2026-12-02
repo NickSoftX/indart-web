@@ -6,12 +6,12 @@
 {% endfor %}
 {% if modern_steps %}
   {{ attach_library('indart/design-final') }}
-  <div{{ attributes.addClass(['steps', 'df', 'steps-3' in attributes.class ? 'steps--3' : '']) }}>
+  <div{{ attributes.addClass(['ds-steps', 'steps-3' in attributes.class ? 'ds-steps--3' : '']) }}>
     {% for item in paragraph.field_items %}
       {% set step = item.entity %}
       {% if step %}
-        <div class="step">
-          {% if step.field_step_label.value %}<span class="step__n">{{ step.field_step_label.value }}</span>{% endif %}
+        <div class="ds-step">
+          {% if step.field_step_label.value %}<span class="ds-step__n">{{ step.field_step_label.value }}</span>{% endif %}
           {% if step.field_title.value %}<h3>{{ step.field_title.value|nl2br }}</h3>{% endif %}
           {% if step.field_text.processed %}<div>{{ step.field_text.processed|raw }}</div>{% endif %}
         </div>

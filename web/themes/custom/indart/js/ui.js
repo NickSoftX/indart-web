@@ -1,7 +1,7 @@
 ((Drupal, once) => {
   Drupal.behaviors.indartUi = {
     attach(context) {
-      once("indart-reveal", ".reveal", context).forEach((el) => {
+      once("indart-reveal", ".ds-reveal", context).forEach((el) => {
         if (!("IntersectionObserver" in window)) {
           el.classList.add("is-in");
           return;
@@ -18,8 +18,8 @@
         io.observe(el);
       });
 
-      once("indart-msg-float", ".msg-float", context).forEach((root) => {
-        const btn = root.querySelector(".msg-float__btn");
+      once("indart-msg-float", ".ds-msg-float", context).forEach((root) => {
+        const btn = root.querySelector(".ds-msg-float__btn");
         if (!btn) {
           return;
         }

@@ -7,23 +7,52 @@ global:
       css/style-options.css: {}
       css/base.css: {}
       css/tabs.css: {}
-      components/hero-slider/hero-slider.css: {}
-      components/hero-intro/hero-intro.css: {}
-      components/image-card/image-card.css: {}
-      components/section-heading/section-heading.css: {}
-      components/icon-grid/icon-grid.css: {}
       components/breadcrumb/breadcrumb.css: {}
       components/site-header/site-header.css: {}
       components/site-footer/site-footer.css: {}
       components/messenger-buttons/messenger-buttons.css: {}
   js:
-    components/hero-slider/hero-slider.js: {}
     components/site-header/site-header.js: {}
     js/ui.js: {}
     js/tabs.js: {}
   dependencies:
     - core/drupal
     - core/once
+
+hero-slider:
+  version: VERSION
+  css:
+    theme:
+      components/hero-slider/hero-slider.css: {}
+  js:
+    components/hero-slider/hero-slider.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+hero-intro:
+  version: VERSION
+  css:
+    theme:
+      components/hero-intro/hero-intro.css: {}
+
+image-card:
+  version: VERSION
+  css:
+    theme:
+      components/image-card/image-card.css: {}
+
+section-heading:
+  version: VERSION
+  css:
+    theme:
+      components/section-heading/section-heading.css: {}
+
+icon-grid:
+  version: VERSION
+  css:
+    theme:
+      components/icon-grid/icon-grid.css: {}
 
 media-zoom:
   version: VERSION

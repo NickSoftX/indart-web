@@ -1,8 +1,8 @@
-.footer{background:var(--ink);color:#cfd5cc;padding:clamp(64px,6vw,96px) 0 28px;font-size:14px}
-.footer__grid{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:40px 4vw}
-.footer .logo{width:150px;margin-bottom:22px;color:#fff}
-.footer__brand p{max-width:330px;line-height:1.65}
-.footer h2,.footer h4,.footer .block h2{
+.ds-footer{background:var(--ink);color:#cfd5cc;padding:clamp(64px,6vw,96px) 0 28px;font-size:14px}
+.ds-footer__grid{display:grid;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));gap:40px 4vw}
+.ds-footer .ds-logo{width:150px;margin-bottom:22px;color:#fff}
+.ds-footer__brand p{max-width:330px;line-height:1.65}
+.ds-footer h2,.ds-footer h4,.ds-footer .block h2{
   font-size:11px;
   letter-spacing:.18em;
   text-transform:uppercase;
@@ -11,21 +11,21 @@
   margin:0 0 18px;
   line-height:1.4;
 }
-.footer li+li{margin-top:9px}
-.footer a:hover{color:var(--lime)}
-.footer__contacts{margin-top:24px;display:grid;gap:6px}
-.footer__contacts .block{margin:0}
-.footer__contacts .block .field--name-body{margin:0}
-.footer__contacts .block .field--name-body > *:first-child{margin-top:0}
-.footer__contacts .block .field--name-body > *:last-child{margin-bottom:0}
-.footer__contacts .block p{margin:0}
-.footer__contacts a,.footer__contacts .addr{display:block}
+.ds-footer li+li{margin-top:9px}
+.ds-footer a:hover{color:var(--lime)}
+.ds-footer__contacts{margin-top:24px;display:grid;gap:6px}
+.ds-footer__contacts .block{margin:0}
+.ds-footer__contacts .block .field--name-body{margin:0}
+.ds-footer__contacts .block .field--name-body > *:first-child{margin-top:0}
+.ds-footer__contacts .block .field--name-body > *:last-child{margin-bottom:0}
+.ds-footer__contacts .block p{margin:0}
+.ds-footer__contacts a,.ds-footer__contacts .addr{display:block}
 
-.social{display:flex;gap:10px;margin-top:24px}
-.social .block{margin:0}
-.social .menu{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-.social .menu li{margin:0;padding:0;line-height:0}
-.social a,.social .menu a{
+.ds-social{display:flex;gap:10px;margin-top:24px}
+.ds-social .block{margin:0}
+.ds-social .menu{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.ds-social .menu li{margin:0;padding:0;line-height:0}
+.ds-social a,.ds-social .menu a{
   width:40px;
   height:40px;
   display:grid;
@@ -35,35 +35,35 @@
   line-height:0;
   color:#cfd5cc;
 }
-.social a:hover,.social .menu a:hover{
+.ds-social a:hover,.ds-social .menu a:hover{
   background:var(--lime);
   border-color:var(--lime);
   color:var(--ink);
 }
-.social svg,.social .menu a svg{
+.ds-social svg,.ds-social .menu a svg{
   width:17px;
   height:17px;
   fill:currentColor;
 }
 
-.footer .menu{margin:0;padding:0;list-style:none}
-.footer .menu li{font-size:14px;line-height:1.45;color:#cfd5cc}
-.footer .menu a{display:inline}
+.ds-footer .menu{margin:0;padding:0;list-style:none}
+.ds-footer .menu li{font-size:14px;line-height:1.45;color:#cfd5cc}
+.ds-footer .menu a{display:inline}
 
-.footer__bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid #ffffff1f;font-size:12px;color:#8f978d}
-.footer__bottom .block{margin:0}
-.footer__bottom .block .field--name-body{margin:0}
-.footer__bottom .block .field--name-body > *:first-child{margin-top:0}
-.footer__bottom .block .field--name-body > *:last-child{margin-bottom:0}
-.footer__bottom .menu{display:flex;flex-wrap:wrap;align-items:center;gap:0}
-.footer__bottom .menu li+li{margin-top:0}
-.footer__bottom .menu li+li::before{content:"·";margin:0 8px;color:#8f978d}
-.footer a:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.ds-footer__bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid #ffffff1f;font-size:12px;color:#8f978d}
+.ds-footer__bottom .block{margin:0}
+.ds-footer__bottom .block .field--name-body{margin:0}
+.ds-footer__bottom .block .field--name-body > *:first-child{margin-top:0}
+.ds-footer__bottom .block .field--name-body > *:last-child{margin-bottom:0}
+.ds-footer__bottom .menu{display:flex;flex-wrap:wrap;align-items:center;gap:0}
+.ds-footer__bottom .menu li+li{margin-top:0}
+.ds-footer__bottom .menu li+li::before{content:"·";margin:0 8px;color:#8f978d}
+.ds-footer a:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
 
 @media (max-width:1100px){
-  .footer__grid{grid-template-columns:1fr 1fr}
+  .ds-footer__grid{grid-template-columns:1fr 1fr}
 }
 
 @media (max-width:680px){
-  .footer__grid{grid-template-columns:1fr}
+  .ds-footer__grid{grid-template-columns:1fr}
 }

@@ -1,5 +1,7 @@
 # INDART design system — foundation mapping
 
+Approved prototype class `.x` is `.ds-x` in Drupal (`ds-wrap`, `ds-hero`, `ds-btn--dark`, `ds-card__row`). The form label is `ds-form-field`, not `.field`. New CSS does not select Drupal classes (`.field`, `.media`, `.block`, `.node`) and does not style global tags outside the reset in `css/base.css`. Old component CSS (`hero-slider`, `hero-intro`, `image-card`, `section-heading`, `icon-grid`) loads only from the template that renders that component.
+
 Approved 1:1 reference: `docs/design-final/` (`assets/indart.css`, `assets/indart.js`, `decizii.html`).
 
 New chrome (header, footer, breadcrumb, messenger float) uses the 2026 tokens and classes. Page interiors stay on the Wix-era `--vw` layout until later stages.

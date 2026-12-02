@@ -1,5 +1,5 @@
-.crumbs,
-.breadcrumb{
+.ds-crumbs,
+.ds-breadcrumb{
   display:flex;
   flex-wrap:wrap;
   gap:6px 10px;
@@ -10,8 +10,8 @@
   color:var(--muted);
 }
 
-.crumbs li,
-.breadcrumb li{
+.ds-crumbs li,
+.ds-breadcrumb li{
   display:flex;
   align-items:center;
   gap:10px;
@@ -22,23 +22,23 @@
   flex:0 0 auto;
 }
 
-.crumbs li+li::before,
-.breadcrumb li+li::before{
+.ds-crumbs li+li::before,
+.ds-breadcrumb li+li::before{
   content:"/";
   color:#aab1a8;
 }
 
-.crumbs a:hover,
-.breadcrumb a:hover{
+.ds-crumbs a:hover,
+.ds-breadcrumb a:hover{
   color:var(--ink);
 }
 
-.crumbs [aria-current],
-.breadcrumb [aria-current]{
+.ds-crumbs [aria-current],
+.ds-breadcrumb [aria-current]{
   color:var(--ink);
 }
 
-.bc-band .crumbs,
-.bc-band .breadcrumb{
+.bc-band .ds-crumbs,
+.bc-band .ds-breadcrumb{
   padding-top:0;
 }

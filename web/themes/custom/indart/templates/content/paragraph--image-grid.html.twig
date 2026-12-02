@@ -1,10 +1,10 @@
 {% if 'layout-mosaic' in attributes.class %}
   {{ attach_library('indart/design-final') }}
   {% set grid = indart_image_grid(paragraph) %}
-  <div{{ attributes.addClass(['mosaic', 'df']) }} data-zoom-group>
+  <div{{ attributes.addClass(['ds-mosaic', 'df']) }} data-zoom-group>
     {% for image in grid.images %}
-      <figure class="{{ loop.index0 == 0 ? 'm-wide' : (loop.index0 == 1 ? 'm-tall' : '') }}">
-        <span class="media">{{ image.markup }}</span>
+      <figure class="{{ loop.index0 == 0 ? 'ds-m-wide' : (loop.index0 == 1 ? 'ds-m-tall' : '') }}">
+        <span class="ds-media">{{ image.markup }}</span>
       </figure>
     {% endfor %}
   </div>
@@ -16,12 +16,7 @@
     <div class="grid3{{ grid.mobile_limit ? ' grid3--more' : '' }}"{% if grid.group %} data-grid="{{ grid.group }}"{% endif %}>
       {% for image in grid.images %}
         <button class="grid3__item" type="button" data-lb="{{ grid.group }}">
-          <span class="grid3__inner">{{ image.markup }}</span>
-        </button>
-      {% endfor %}
-    </div>
-    {% if grid.mobile_limit and (grid.images|length) > grid.mobile_limit %}
-      <button class="btn btn--dark grid3__more" type="button" data-more>{{ grid.more_label }}</button>
+          <span class="grid3__inner">{{ image.markup }}</span> </button> {% endfor %} </div> {% if grid.mobile_limit and (grid.images|length) > grid.mobile_limit %} <button class="btn btn--dark grid3__more" type="button" data-more>{{ grid.more_label }}</button>
     {% endif %}
   </section>
 </div>

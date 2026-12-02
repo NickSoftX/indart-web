@@ -1,14 +1,14 @@
 {% if paragraph.field_caption.value %}
   {{ attach_library('indart/design-final') }}
-  <section{{ attributes.addClass(['film', 'df']) }} data-film aria-label="{{ paragraph.field_caption.value }}">
-    {% set hero_poster = paragraph.field_hero_image_media.entity ? indart_hero_poster(paragraph.field_hero_image_media.entity) : {} %}
+  <section{{ attributes.addClass('ds-film') }} data-film aria-label="{{ paragraph.field_caption.value }}">
+    {% set hero_poster = paragraph.field_hero_image_media.entity ? indart_hero_poster(paragraph.field_hero_image_media.entity, 'ds-film__poster') : {} %}
     {% set hero_video_sources = indart_hero_video_sources(paragraph) %}
     {{ hero_poster }}
     {% if hero_video_sources.desktop|default('') or hero_video_sources.tablet|default('') or hero_video_sources.mobile|default('') %}
       <video muted loop playsinline preload="none" aria-hidden="true" data-desktop="{{ hero_video_sources.desktop|default('') }}" data-laptop="{{ hero_video_sources.tablet|default('') }}" data-mobile="{{ hero_video_sources.mobile|default('') }}"></video>
     {% endif %}
-    <p class="film__caption">{{ paragraph.field_caption.value|nl2br }}</p>
-    <button class="film__toggle" type="button" data-play="{{ 'Play video'|t({}, {'context': 'indart'}) }}" data-pause="{{ 'Pause video'|t({}, {'context': 'indart'}) }}" aria-label="{{ 'Pause video'|t({}, {'context': 'indart'}) }}">❚❚</button>
+    <p class="ds-film__caption">{{ paragraph.field_caption.value|nl2br }}</p>
+    <button class="ds-film__toggle" type="button" data-play="{{ 'Play video'|t({}, {'context': 'indart'}) }}" data-pause="{{ 'Pause video'|t({}, {'context': 'indart'}) }}" aria-label="{{ 'Pause video'|t({}, {'context': 'indart'}) }}">❚❚</button>
   </section>
 {% else %}
 <div{{ attributes }}>

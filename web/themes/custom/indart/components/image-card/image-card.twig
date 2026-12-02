@@ -1,3 +1,4 @@
+{{ attach_library('indart/image-card') }}
 {% set card_href = cta_url|default('')|trim %}
 {% if card_href in ['/', '/ru', '/ru/'] %}
   {% set card_href = '' %}
