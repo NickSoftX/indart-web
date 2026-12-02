@@ -2851,11 +2851,17 @@ function indart_site_deploy_audit_content(): string {
     }
     $page = $page->getUntranslated();
     $page->set('field_metatag', serialize(['description' => $copy['ro']]));
+    if ($page->hasField('path')) {
+      $page->set('path', ['pathauto' => 0]);
+    }
     $page->setNewRevision(FALSE);
     $page->save();
     if ($page->hasTranslation('ru')) {
       $translation = $page->getTranslation('ru');
       $translation->set('field_metatag', serialize(['description' => $copy['ru']]));
+      if ($translation->hasField('path')) {
+        $translation->set('path', ['pathauto' => 0]);
+      }
       $translation->setNewRevision(FALSE);
       $translation->save();
     }
@@ -2867,4 +2873,55 @@ function indart_site_deploy_audit_content(): string {
     $generator->generate('backend');
   }
   return 'Venezia prices, meta descriptions and the sitemap were updated.';
+}
+
+/**
+ * Put the kitchens page back on /bucatarii after Pathauto rewrote the alias.
+ */
+function indart_site_deploy_restore_kitchen_alias(): string {
+  _indart_site_drop_node_redirects(['bucatarii', 'kuhni']);
+  $node = _indart_site_page_by_alias('/bucatarii')
+    ?? _indart_site_page_by_alias('/bucatarii-la-comanda');
+  if ($node instanceof NodeInterface) {
+    $node = $node->getUntranslated();
+    if ($node->hasField('path')) {
+      $node->set('path', ['alias' => '/bucatarii', 'pathauto' => 0]);
+    }
+    $node->setNewRevision(FALSE);
+    $node->save();
+    if ($node->hasTranslation('ru')) {
+      $translation = $node->getTranslation('ru');
+      if ($translation->hasField('path')) {
+        $translation->set('path', ['alias' => '/kuhni', 'pathauto' => 0]);
+      }
+      $translation->setNewRevision(FALSE);
+      $translation->save();
+    }
+    _indart_site_keep_alias($node, 'ro', '/bucatarii');
+    _indart_site_keep_alias($node, 'ru', '/kuhni');
+  }
+  _indart_site_drop_node_redirects(['bucatarii', 'kuhni']);
+  _indart_site_redirect('bucatarii-la-comanda', 'internal:/bucatarii');
+  _indart_site_redirect('bucataria-la-comanda', 'internal:/bucatarii');
+  _indart_site_redirect('kukhni-na-zakaz', 'internal:/kuhni', 'ru');
+  _indart_site_redirect('kukhnya-na-zakaz', 'internal:/kuhni', 'ru');
+  return 'Kitchen page alias is /bucatarii again.';
+}
+
+/**
+ * Delete redirects that send a canonical path back to a node.
+ *
+ * @param list<string> $sources
+ *   Redirect source paths, without a leading slash.
+ */
+function _indart_site_drop_node_redirects(array $sources): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('redirect');
+  foreach ($sources as $source) {
+    foreach ($storage->loadByProperties(['redirect_source__path' => $source]) as $redirect) {
+      $target = $redirect->get('redirect_redirect')->first();
+      if ($target && str_starts_with((string) $target->uri, 'internal:/node/')) {
+        $redirect->delete();
+      }
+    }
+  }
 }
