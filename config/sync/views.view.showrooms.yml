@@ -142,18 +142,3 @@ display:
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }
-  page_contacte:
-    id: page_contacte
-    display_title: 'Contacte page'
-    display_plugin: page
-    position: 1
-    display_options:
-      display_extenders: {  }
-      path: showroom-uri
-    cache_metadata:
-      max-age: -1
-      contexts:
-        - 'languages:language_interface'
-        - 'user.node_grants:view'
-        - user.permissions
-      tags: {  }

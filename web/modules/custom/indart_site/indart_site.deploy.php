@@ -1385,14 +1385,22 @@ function _indart_site_alias(string $path, string $alias, string $langcode): void
 /**
  * 301 redirect, skipped when the source already exists.
  */
-function _indart_site_redirect(string $source, string $destination, string $language = 'und'): void {
+function _indart_site_redirect(string $source, string $destination, string $language = 'und', string $fragment = ''): void {
   $storage = \Drupal::entityTypeManager()->getStorage('redirect');
-  $existing = $storage->loadByProperties(['redirect_source__path' => $source]);
+  $existing = $storage->loadByProperties([
+    'redirect_source__path' => $source,
+    'language' => $language,
+  ]);
+  $targetValue = ['uri' => $destination];
+  if ($fragment !== '') {
+    $targetValue['options'] = ['fragment' => $fragment];
+  }
   if ($existing !== []) {
     foreach ($existing as $redirect) {
       $target = $redirect->get('redirect_redirect')->first();
-      if (!$target || (string) $target->uri !== $destination || (string) $redirect->language->value !== $language) {
-        $redirect->set('redirect_redirect', ['uri' => $destination]);
+      $currentFragment = (string) ($target->options['fragment'] ?? '');
+      if (!$target || (string) $target->uri !== $destination || $currentFragment !== $fragment || (string) $redirect->language->value !== $language) {
+        $redirect->set('redirect_redirect', $targetValue);
         $redirect->set('status_code', 301);
         $redirect->set('language', $language);
         $redirect->save();
@@ -1402,7 +1410,7 @@ function _indart_site_redirect(string $source, string $destination, string $lang
   }
   $storage->create([
     'redirect_source' => $source,
-    'redirect_redirect' => $destination,
+    'redirect_redirect' => $targetValue,
     'status_code' => 301,
     'language' => $language,
   ])->save();
@@ -2777,4 +2785,17 @@ function _indart_site_contact_components(): array {
     'field_link' => ['uri' => 'internal:/mobila-la-comanda', 'title' => 'Мебель на заказ'],
   ], ['layout' => ['css_class' => '3'], 'background' => ['css_class' => '4']]);
   return array_map('_indart_site_ref', [$header, $shops, $form, $legal, $band]);
+}
+
+/**
+ * Send the removed view pages to the designed pages.
+ */
+function indart_site_deploy_retire_view_pages(): string {
+  _indart_site_redirect('proiecte', 'internal:/portofoliu', 'ro');
+  _indart_site_redirect('proiecte', 'internal:/portfolio', 'ru');
+  _indart_site_redirect('showroom-uri', 'internal:/contacte', 'ro', 'showroom');
+  _indart_site_redirect('showroom-uri', 'internal:/kontakty', 'ru', 'showroom');
+  _indart_site_redirect('node', 'internal:/', 'ro');
+  _indart_site_redirect('node', 'internal:/', 'ru');
+  return 'Removed view pages redirect to the designed pages.';
 }
