@@ -8,18 +8,21 @@
   {{ attach_library('indart/ds-banner') }}
   {% set background = paragraph.getBehaviorSetting('style_options', 'background')|default({}) %}
   {% set flush = background.css_class|default('') == '3' or 'ds-section--dark' in attributes.class or 'so-bg--dark' in attributes.class %}
+  {% set lime = background.css_class|default('') == '4' or 'ds-section--lime' in attributes.class %}
   {% if soft %}
-    <section{{ attributes.addClass(['ds-cta-band', 'ds-section', 'ds-section--soft', 'df']).setAttribute('data-ds', 'cta-band') }}>
+    <section{{ attributes.addClass(['ds-cta-band', 'ds-section', lime ? 'ds-section--lime' : 'ds-section--soft', 'df']).setAttribute('data-ds', 'cta-band') }}>
       <div class="ds-wrap">
         <div>
-          {% if banner_eyebrow %}<p class="ds-eyebrow">{{ banner_eyebrow }}</p>{% endif %}
+          {% if banner_eyebrow %}<p class="ds-eyebrow{{ lime ? ' ds-eyebrow--plain' : '' }}">{{ banner_eyebrow }}</p>{% endif %}
           {% if banner_title %}<h2 class="ds-t-h2">{{ banner_title|nl2br }}</h2>{% endif %}
         </div>
         <div class="ds-btn-row">
           {% if cta.url or cta.label %}
             <a class="ds-btn ds-btn--dark" href="{{ cta.url ?: cta.contact_url }}">{{ cta.label }}</a>
           {% endif %}
-          <a class="ds-btn" href="{{ cta.contact_url }}">{{ 'Vino în showroom'|t({}, {'context': 'indart'}) }}</a>
+          {% if not lime %}
+            <a class="ds-btn" href="{{ cta.contact_url }}">{{ 'Vino în showroom'|t({}, {'context': 'indart'}) }}</a>
+          {% endif %}
         </div>
       </div>
     </section>

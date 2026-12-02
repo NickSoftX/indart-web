@@ -44,25 +44,6 @@
         }, { threshold: 0.25 }).observe(box);
       });
 
-      once("indart-layouts", "[data-layouts]", context).forEach((box) => {
-        const panels = box.querySelectorAll("[data-layout-panel]");
-        box.querySelectorAll("details").forEach((detail) => {
-          detail.addEventListener("toggle", () => {
-            if (!detail.open) {
-              return;
-            }
-            box.querySelectorAll("details").forEach((other) => {
-              if (other !== detail) {
-                other.open = false;
-              }
-            });
-            const id = detail.dataset.layout;
-            panels.forEach((panel) => {
-              panel.hidden = panel.dataset.layoutPanel !== id;
-            });
-          });
-        });
-      });
     },
   };
 })(Drupal, once);

@@ -171,6 +171,14 @@ ds-split:
   dependencies:
     - indart/ds-heading
 
+ds-layouts:
+  version: 1.0.0
+  js:
+    js/ds-layouts.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
 ds-stats:
   version: 1.0.0
   css:

@@ -22,6 +22,7 @@ picture.indart-media>.indart-media__img{display:block;width:100%;height:auto}
 
 .ds-wrap{max-width:var(--max);margin:0 auto;padding:0 var(--side)}
 .ds-section{padding:clamp(80px,9.5vw,150px) 0}
+@media (min-width:1101px){html[lang="ru"] .field__item:has([data-ds="film"]) ~ .field__item:has([data-ds="card-grid"]) + .field__item > .ds-section{padding-top:calc(clamp(80px, 9.5vw, 150px) + 16px)}}
 .ds-section--tight{padding:clamp(56px,6vw,96px) 0}
 .ds-section--soft{background:var(--soft)}
 .ds-section--dark{background:var(--anth);color:#fff}

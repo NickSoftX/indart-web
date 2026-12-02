@@ -3,7 +3,7 @@
 {% set form_title = paragraph.field_title.value|default('')|trim %}
 {% set form_lead = paragraph.field_lead.processed|default('') %}
 {% set lines = indart_contact_lines() %}
-<section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'lead-form') }} id="mesaj" aria-labelledby="ds-lead-title">
+<section{{ attributes.addClass(['ds-section', 'df', paragraph.field_lead_source.value ? 'ds-lead--page' : '']).setAttribute('data-ds', 'lead-form') }} id="mesaj" aria-labelledby="ds-lead-title">
   <div class="ds-wrap ds-contact__grid">
     <div>
       {% if paragraph.hasField('field_eyebrow') and paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}

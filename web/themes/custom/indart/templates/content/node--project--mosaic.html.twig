@@ -1,0 +1,7 @@
+<figure class="ds-mosaic__item">
+  <span class="ds-media">
+    {% if node.field_images.entity %}
+      {{ indart_media(node.field_images.entity, 'card', {loading: 'lazy', sizes: '(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw'}) }}
+    {% endif %}
+  </span>
+</figure>

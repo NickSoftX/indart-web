@@ -1,0 +1,19 @@
+uuid: 7c1a0e2b-4d55-4a1e-9c33-1b8e6f0a2d41
+langcode: ro
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+id: paragraph.field_actions
+field_name: field_actions
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 2
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

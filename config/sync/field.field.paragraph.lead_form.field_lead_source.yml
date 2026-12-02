@@ -1,0 +1,19 @@
+uuid: 3e6b8c17-2a94-4f50-9d31-7c4a1e5b0d68
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_lead_source
+    - paragraphs.paragraphs_type.lead_form
+id: paragraph.lead_form.field_lead_source
+field_name: field_lead_source
+entity_type: paragraph
+bundle: lead_form
+label: 'Sursă lead'
+description: 'Value sent to the ERP as the lead source. The webform reads it from this paragraph.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

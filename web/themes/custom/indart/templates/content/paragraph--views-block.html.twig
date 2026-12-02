@@ -1,9 +1,36 @@
 {% set view_id = paragraph.field_view_machine_name.value|default('') %}
+{% set display_id = paragraph.field_view_display_id.value|default('') %}
 {% if view_id == 'category_cards' %}
   {{ attach_library('indart/ds-catalog') }}
   <section{{ attributes.addClass(['ds-section', 'ds-section--tight-top', 'df']).setAttribute('data-ds', 'categories') }}>
     <div class="ds-wrap">
       <div class="ds-grid-3">
+        {{ indart_views_block(paragraph) }}
+      </div>
+    </div>
+  </section>
+{% elseif view_id == 'faq' %}
+  {{ attach_library('indart/ds-faq') }}
+  <section{{ attributes.addClass(['ds-section', 'df', 'ds-faq--page']).setAttribute('data-ds', 'faq') }}>
+    <div class="ds-wrap ds-faq__grid">
+      <div>
+        {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
+        {% if paragraph.field_title.value %}<h2 class="ds-t-h2">{{ paragraph.field_title.value|nl2br }}</h2>{% endif %}
+        {% if paragraph.field_intro.processed %}<div class="ds-t-muted">{{ paragraph.field_intro.processed|raw }}</div>{% endif %}
+      </div>
+      <div class="ds-acc">
+        {{ indart_views_block(paragraph) }}
+      </div>
+    </div>
+  </section>
+{% elseif view_id == 'projects' and display_id == 'block_mosaic' %}
+  {{ attach_library('indart/ds-mosaic') }}
+  <section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'gallery') }}>
+    <div class="ds-wrap">
+      {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
+        {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
+      {% endif %}
+      <div class="ds-mosaic" data-zoom-group>
         {{ indart_views_block(paragraph) }}
       </div>
     </div>

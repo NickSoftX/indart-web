@@ -1,0 +1,4 @@
+{% for row in rows %}
+  {% set classes = loop.index0 == 0 ? 'ds-m-wide' : (loop.index0 == 1 ? 'ds-m-tall' : '') %}
+  <div class="{{ classes }}">{{ row.content }}</div>
+{% endfor %}

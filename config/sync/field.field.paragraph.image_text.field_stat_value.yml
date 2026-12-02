@@ -1,0 +1,19 @@
+uuid: 8f1e5b23-0d47-4a96-c308-2b6d9a1e4c75
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_stat_value
+    - paragraphs.paragraphs_type.image_text
+id: paragraph.image_text.field_stat_value
+field_name: field_stat_value
+entity_type: paragraph
+bundle: image_text
+label: 'Stat value'
+description: 'Optional badge number over the image, for example 20+.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

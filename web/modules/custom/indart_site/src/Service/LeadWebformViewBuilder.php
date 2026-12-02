@@ -53,15 +53,8 @@ final class LeadWebformViewBuilder {
 
     $source = $sourceNode instanceof NodeInterface ? $this->pageContextResolver->sourceSlug($sourceNode) : "";
 
-    return $this->withConfigLanguage($langcode, function () use ($webform, $langcode, $source): array {
-      $submission = $this->webformSubmissionStorage->create([
-        "webform_id" => $webform->id(),
-      ]);
-      $submission->setData([
-        "language" => $langcode,
-        "page_url" => $this->pageContextResolver->currentPageUrl(),
-        "source" => $source,
-      ]);
+    return $this->withConfigLanguage($langcode, function () use ($webform, $paragraph, $langcode, $source): array {
+      $submission = $this->submissionForLead($webform, $paragraph, $langcode, $source);
       $form = $this->entityFormBuilder->getForm($submission, "add");
       if (!is_array($form)) {
         return [];
@@ -97,15 +90,8 @@ final class LeadWebformViewBuilder {
 
     $source = $sourceNode instanceof NodeInterface ? $this->pageContextResolver->sourceSlug($sourceNode) : "contacte";
 
-    return $this->withConfigLanguage($langcode, function () use ($webform, $langcode, $source): array {
-      $submission = $this->webformSubmissionStorage->create([
-        "webform_id" => $webform->id(),
-      ]);
-      $submission->setData([
-        "language" => $langcode,
-        "page_url" => $this->pageContextResolver->currentPageUrl(),
-        "source" => $source,
-      ]);
+    return $this->withConfigLanguage($langcode, function () use ($webform, $paragraph, $langcode, $source): array {
+      $submission = $this->submissionForLead($webform, $paragraph, $langcode, $source);
       $form = $this->entityFormBuilder->getForm($submission, "add");
       if (!is_array($form)) {
         return [];
@@ -157,6 +143,31 @@ final class LeadWebformViewBuilder {
    * @return array<string, mixed>
    *   Mutated render array.
    */
+  /**
+   * Submission whose source token reads the paragraph lead-source field.
+   */
+  private function submissionForLead(WebformInterface $webform, object $paragraph, string $langcode, string $fallbackSource): object {
+    $leadSource = "";
+    if (method_exists($paragraph, "hasField") && $paragraph->hasField("field_lead_source")) {
+      $leadSource = trim((string) $paragraph->get("field_lead_source")->value);
+    }
+    $values = ["webform_id" => $webform->id()];
+    if ($leadSource !== "" && method_exists($paragraph, "getEntityTypeId") && method_exists($paragraph, "id")) {
+      $values["entity_type"] = $paragraph->getEntityTypeId();
+      $values["entity_id"] = $paragraph->id();
+    }
+    $submission = $this->webformSubmissionStorage->create($values);
+    $data = [
+      "language" => $langcode,
+      "page_url" => $this->pageContextResolver->currentPageUrl(),
+    ];
+    if ($leadSource === "") {
+      $data["source"] = $fallbackSource;
+    }
+    $submission->setData($data);
+    return $submission;
+  }
+
   private function prepareLeadForm(array $form, string $webformId, string $langcode, string $source = ""): array {
     indart_site_normalize_lead_webform_form($form, $webformId, $langcode, $source);
     return $form;

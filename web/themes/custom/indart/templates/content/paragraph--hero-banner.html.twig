@@ -6,11 +6,34 @@
 {% endif %}
 {% if 'ds-hero--split' in attributes.class %}
   {{ attach_library('indart/ds-intro') }}
-  <section class="ds-intro-hero df"{{ attributes }}>
+  <section{{ attributes.addClass(['ds-intro-hero', 'df']).setAttribute('data-ds', 'hero-split') }}>
     <div class="ds-intro-hero__copy">
       <div>
-        {% if hero_title %}<h1 class="ds-t-h1">{{ hero_title }}</h1>{% endif %}
+        {% set crumbs = indart_cf_breadcrumb(paragraph) %}
+        {% if crumbs %}
+          <ol class="ds-crumbs">
+            {% for crumb in crumbs %}
+              <li{% if crumb.current %} aria-current="page"{% endif %}>{% if crumb.url %}<a href="{{ crumb.url }}">{{ crumb.label }}</a>{% else %}{{ crumb.label }}{% endif %}</li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+        {% if paragraph.hasField('field_eyebrow') and paragraph.field_eyebrow.value %}
+          <p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>
+        {% endif %}
+        {% if hero_title %}
+          {% set title_lines = hero_title|split('\n') %}
+          <h1 class="ds-t-h1">{% for line in title_lines %}{% if not loop.first %}<br>{% endif %}{% if loop.last and title_lines|length > 1 %}<em>{{ line }}</em>{% else %}{{ line }}{% endif %}{% endfor %}</h1>
+        {% endif %}
         {% if hero_subtitle %}<p class="ds-t-lead">{{ hero_subtitle }}</p>{% endif %}
+        {% if paragraph.hasField('field_actions') and not paragraph.field_actions.isEmpty %}
+          <div class="ds-btn-row">
+            {% for link in paragraph.field_actions %}
+              {% if link.url %}
+                <a class="ds-btn{{ loop.first ? ' ds-btn--dark' : ' ds-btn--down' }}" href="{{ link.url.toString() }}">{{ link.title }}</a>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
       </div>
       {% if paragraph.field_items is not empty %}
         <div class="ds-intro-hero__meta">

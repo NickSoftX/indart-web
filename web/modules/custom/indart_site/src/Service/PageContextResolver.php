@@ -164,7 +164,7 @@ final class PageContextResolver {
   public function buildCustomFurnitureBreadcrumb(NodeInterface $node, string $langcode): array {
     return [
       [
-        "label" => (string) $this->stringTranslation->translate("Home", [], [
+        "label" => (string) $this->stringTranslation->translate($langcode === "ru" ? "Главная" : "Principala", [], [
           "langcode" => $langcode,
           "context" => "indart",
         ]),

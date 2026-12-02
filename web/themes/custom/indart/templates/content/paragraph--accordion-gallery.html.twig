@@ -1,7 +1,12 @@
 {% if 'ds-gallery--config' in attributes.class %}
   {{ attach_library('indart/ds-split') }}
-  {{ attach_library('indart/ds-ui') }}
+  {{ attach_library('indart/ds-layouts') }}
   {% set panels = indart_accordion_gallery(paragraph) %}
+  <section class="ds-section df" data-ds="configurations">
+  <div class="ds-wrap">
+    {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
+      {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
+    {% endif %}
   <div{{ attributes.addClass(['ds-split', 'df']) }} data-layouts>
     <div class="ds-split__media">
       {% for item in panels %}
@@ -22,6 +27,8 @@
       {% endfor %}
     </div>
   </div>
+  </div>
+  </section>
 {% else %}
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>

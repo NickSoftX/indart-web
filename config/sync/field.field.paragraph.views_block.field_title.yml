@@ -1,0 +1,19 @@
+uuid: 9d6f3b04-8e52-4c71-b030-4f7e0c2a5b83
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.views_block
+id: paragraph.views_block.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: views_block
+label: Title
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

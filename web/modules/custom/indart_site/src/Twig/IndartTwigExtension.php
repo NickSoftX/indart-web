@@ -223,7 +223,11 @@ final class IndartTwigExtension extends AbstractExtension {
       return $this->themeContentBuilder->buildHomeCategoryCards($this->langcode(), TRUE);
     }
     if ($viewId !== '' && $displayId !== '') {
-      return $this->themeContentBuilder->buildViewRenderable($viewId, $displayId);
+      $args = [];
+      if ($paragraph->hasField('field_view_argument') && !$paragraph->get('field_view_argument')->isEmpty()) {
+        $args[] = (string) $paragraph->get('field_view_argument')->target_id;
+      }
+      return $this->themeContentBuilder->buildViewRenderable($viewId, $displayId, $args);
     }
     return [];
   }
