@@ -15,6 +15,7 @@ use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
 use Drupal\menu_link_content\MenuLinkContentInterface;
 use Drupal\paragraphs\Entity\Paragraph;
+use Drupal\paragraphs\ParagraphInterface;
 use Drupal\taxonomy\TermInterface;
 
 /**
@@ -3725,6 +3726,121 @@ function indart_site_deploy_category_dormitor(): string {
     _indart_site_ru_ui($source, $translation);
   }
   return 'dormitor category copy: ' . $updated;
+}
+
+/**
+ * Writes the Dormitor banner lead and Russian FAQ onto the term's own paragraphs.
+ *
+ * The first pass addressed fixed paragraph ids from the local database. On the
+ * server those ids are different paragraphs, so the rendered blocks kept the
+ * empty lead and the Romanian FAQ.
+ */
+function indart_site_deploy_category_dormitor_blocks(): string {
+  $dormitor = NULL;
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties([
+    'vid' => 'category',
+    'name' => 'Dormitor',
+  ]);
+  foreach ($terms as $term) {
+    if ($term instanceof TermInterface && $term->label() === 'Dormitor') {
+      $dormitor = $term;
+      break;
+    }
+  }
+  if (!$dormitor instanceof TermInterface || !$dormitor->hasField('field_components')) {
+    return 'Dormitor components were not found.';
+  }
+
+  $updated = 0;
+  $ruItems = [
+    'De unde începi când alegi dormitorul' => ['С чего начать выбор спальни', '<p>Начните с размера комнаты и матраса. Затем выберите стиль изголовья и решите, нужен ли ящик для хранения.</p>'],
+    'Set pentru dormitor sau piese separate' => ['Гарнитур или отдельные предметы', '<p>Гарнитур гарантирует единый дизайн. Отдельные предметы дают свободу — а отделку мы подберём сами.</p>'],
+    'Ce dimensiune alegi?' => ['Какой размер выбрать?', '<p>Самые популярные — 160 × 200 и 180 × 200 см. Для небольших комнат советуем 140 × 200 см.</p>'],
+    'Paturi pentru adulți, copii și adolescenți' => ['Кровати для взрослых, детей и подростков', '<p>Есть односпальные и двуспальные модели; для детской проектируем и мебель на заказ.</p>'],
+    'Livrare, montaj și magazine' => ['Доставка, сборка и магазины', '<p>Доставляем и собираем по всей Молдове. Модели можно посмотреть в шоурумах в Кишинёве.</p>'],
+  ];
+  foreach ($dormitor->get('field_components')->referencedEntities() as $paragraph) {
+    if (!$paragraph instanceof ParagraphInterface) {
+      continue;
+    }
+    if ($paragraph->bundle() === 'cta_banner' && $paragraph->hasField('field_image') && !$paragraph->get('field_image')->isEmpty()) {
+      _indart_site_category_banner($paragraph, [
+        'eyebrow' => 'INDART / la comandă',
+        'title' => "Un dormitor\npe măsura ta.",
+        'lead' => 'Fiecare încăpere are proporțiile ei. Putem adapta dimensiunile patului, tăblia, noptierele și dulapul — sau proiectăm totul de la zero.',
+        'link' => 'Solicită proiectul',
+      ], [
+        'eyebrow' => 'INDART / на заказ',
+        'title' => "Спальня\nпо вашим меркам.",
+        'lead' => 'У каждой комнаты свои пропорции. Можем изменить размеры кровати, изголовье, тумбы и шкаф — или спроектировать всё с нуля.',
+        'link' => 'Заказать проект',
+      ]);
+      $updated++;
+      continue;
+    }
+    if ($paragraph->bundle() === 'faq_accordion' && $paragraph->hasField('field_title')) {
+      $paragraph->set('field_eyebrow', 'Ghid INDART');
+      $paragraph->set('field_title', "Alege dormitorul\npotrivit.");
+      $paragraph->set('field_intro', [
+        'value' => '<p>În această secțiune găsești mobila pentru dormitor produsă de noi. Le poți alege în același stil și aceleași dimensiuni sau le poți comanda după măsurile tale.</p>',
+        'format' => 'basic_html',
+      ]);
+      $paragraph->setNewRevision(FALSE);
+      $paragraph->save();
+      $faqRu = _indart_site_ru_translation($paragraph);
+      $faqRu->set('field_eyebrow', 'Гид INDART');
+      $faqRu->set('field_title', "Как выбрать\nспальню.");
+      $faqRu->set('field_intro', [
+        'value' => '<p>Здесь собрана мебель для спальни нашего производства. Её можно выбрать в одном стиле и размере или заказать по вашим меркам.</p>',
+        'format' => 'basic_html',
+      ]);
+      $faqRu->setNewRevision(FALSE);
+      $faqRu->save();
+      foreach ($paragraph->get('field_items') as $item) {
+        $row = $item->entity;
+        if (!$row || !$row->hasField('field_title')) {
+          continue;
+        }
+        $source = (string) $row->getUntranslated()->get('field_title')->value;
+        if (!isset($ruItems[$source])) {
+          continue;
+        }
+        $translation = _indart_site_ru_translation($row);
+        $translation->set('field_title', $ruItems[$source][0]);
+        $translation->set('field_text', [
+          'value' => $ruItems[$source][1],
+          'format' => 'basic_html',
+        ]);
+        $translation->setNewRevision(FALSE);
+        $translation->save();
+      }
+      $updated++;
+      continue;
+    }
+    if ($paragraph->bundle() === 'cta_banner' && $paragraph->hasField('field_link')) {
+      $link = $paragraph->get('field_link')->getValue();
+      if ($link) {
+        $link[0]['title'] = 'Cere o consultație';
+        $paragraph->set('field_link', $link);
+      }
+      $paragraph->set('field_eyebrow', 'Consultanță INDART');
+      $paragraph->set('field_title', "Hai să alegem\nîmpreună.");
+      $paragraph->setNewRevision(FALSE);
+      $paragraph->save();
+      $consultRu = _indart_site_ru_translation($paragraph);
+      $consultRu->set('field_eyebrow', 'Консультация INDART');
+      $consultRu->set('field_title', "Давайте выберем\nвместе.");
+      $ruLink = $consultRu->get('field_link')->getValue() ?: $paragraph->getUntranslated()->get('field_link')->getValue();
+      if ($ruLink) {
+        $ruLink[0]['title'] = 'Получить консультацию';
+        $consultRu->set('field_link', $ruLink);
+      }
+      $consultRu->setNewRevision(FALSE);
+      $consultRu->save();
+      $updated++;
+    }
+  }
+  return 'dormitor blocks: ' . $updated;
 }
 
 /**
