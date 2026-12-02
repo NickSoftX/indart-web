@@ -70,3 +70,25 @@ Do not drop `--vw` until these are migrated:
 - `css/base.css` `.indart-main` bottom padding and the ≥1601px `--container-offset` pass for old sections
 
 Header and footer no longer participate in the `--container-offset` widescreen hack; they use `.wrap` + `--side`.
+
+## Components (etapa 2)
+
+New markup is used only when the new optional fields are filled. Existing paragraphs without those fields keep their previous templates.
+
+| Prototype | Paragraph | Fields | Style options |
+| --- | --- | --- | --- |
+| `.hero` directions | `directions_hero` | eyebrow, rich title, lead, index label, items = `image_card` | background, spacing |
+| image card kicker/tag | `image_card` | `field_card_kicker`, `field_card_tag` | — |
+| `.film` | `hero_video` | `field_caption` plus existing poster and video sources | — |
+| `.signal` | `signal_strip` | items = `stat_item` | — |
+| `.s-head` | `section_heading` | `field_eyebrow`, `field_rich_title` (`<em>`), intro, `field_link` | Eyebrow number, heading layout Split/Center, background |
+| `.card` grid | `card_grid` | items = `image_card` | columns 2/3, image ratio Normal/Tall |
+| `.split` / `.kitchen__grid` | `image_text` | eyebrow, rich title, link, facts = `stat_item`, existing image and text | Image left, Aside lime, background |
+| `.manifest` + `.numbers` | `stats_band` | eyebrow, rich title, items = `stat_item`, link | background (dark class is on the template) |
+| `.mosaic` | `image_grid` | existing images | Grid layout Mosaic |
+| `.steps` | `accordion_steps` | items `accordion_step_item.field_step_label` | step columns 3/4, background |
+| FAQ `.acc` | `faq_accordion` | eyebrow, intro, existing items | background |
+| `.cta-band` / `.banner` | `cta_banner` | `field_eyebrow`, `field_image` | background. New fields are in the form; the banner template still uses the previous markup until the next pass |
+| lead form | `lead_form` | existing title, lead, webform | background. Two-column `.contact__grid` is not switched on yet, so current lead forms stay intact |
+
+Homepage node 24 is rebuilt by `indart_site_deploy_homepage_components` and `indart_site_deploy_homepage_components_rest`. Old paragraph entities stay in the database; they are only unlinked from the page.
