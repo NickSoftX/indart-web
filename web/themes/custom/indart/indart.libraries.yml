@@ -227,6 +227,14 @@ ds-banner:
     theme:
       css/ds/banner.css: {}
 
+ds-studio:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/studio.css: {}
+  dependencies:
+    - indart/ds-intro
+
 ds-intro:
   version: 1.0.0
   css:

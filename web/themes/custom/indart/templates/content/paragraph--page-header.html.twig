@@ -24,12 +24,37 @@
           <p class="ds-eyebrow">{{ heading_eyebrow }}</p>
         {% endif %}
         {% if heading_title %}
-          <h1 class="ds-t-h1">{{ heading_title|nl2br }}</h1>
+          {% set title_lines = heading_title|split('\n') %}
+          {% set display_title = 'ds-title--display' in attributes.class %}
+          <h1 class="{{ display_title ? 'ds-t-display' : 'ds-t-h1' }}">{% for line in title_lines %}{% if not loop.first %}<br>{% endif %}{% if loop.last and title_lines|length > 1 %}<em>{{ line }}</em>{% else %}{{ line }}{% endif %}{% endfor %}</h1>
         {% endif %}
       </div>
-      {% if heading_lead %}
-        <div class="ds-intro__aside ds-t-lead">{{ heading_lead|raw }}</div>
+      {% if heading_lead or (paragraph.hasField('field_actions') and not paragraph.field_actions.isEmpty) %}
+        <div class="ds-intro__aside ds-t-lead">
+          {% if heading_lead %}{{ heading_lead|raw }}{% endif %}
+          {% if paragraph.hasField('field_actions') and not paragraph.field_actions.isEmpty %}
+            <div class="ds-btn-row">
+              {% for link in paragraph.field_actions %}
+                {% if link.url %}<a class="ds-btn{{ 'ds-intro--reach' in attributes.class and loop.first ? ' ds-btn--lime' : '' }}{{ 'ds-intro--reach' not in attributes.class ? ' ds-btn--down' : '' }}" href="{{ link.url.toString() }}">{{ link.title }}</a>{% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
       {% endif %}
     </div>
+    {% if 'ds-intro--reach' in attributes.class %}
+      {% set lines = indart_contact_lines() %}
+      <div class="ds-reach">
+        <div><small>{{ lines.reach_call }}</small>
+          {% for phone in lines.phones|slice(0, 2) %}<a href="{{ phone.href }}">{{ phone.label }}</a>{% endfor %}
+        </div>
+        <div><small>{{ lines.reach_write }}</small>
+          {% if lines.email %}<a href="mailto:{{ lines.email }}">{{ lines.email }}</a>{% endif %}
+        </div>
+        <div><small>{{ lines.reach_visit }}</small>
+          <a href="#showroom">{{ lines.reach_shops|nl2br }}</a>
+        </div>
+      </div>
+    {% endif %}
   </div>
 </section>

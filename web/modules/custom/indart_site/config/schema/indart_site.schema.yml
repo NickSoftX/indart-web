@@ -89,6 +89,33 @@ indart_site.settings:
         showroom_label:
           type: label
           label: 'Showroom line on the product offer'
+        reach_call:
+          type: label
+          label: 'Contact reach call label'
+        reach_write:
+          type: label
+          label: 'Contact reach email label'
+        reach_visit:
+          type: label
+          label: 'Contact reach visit label'
+        reach_shops:
+          type: text
+          label: 'Contact reach showroom line'
+        shop_kicker:
+          type: label
+          label: 'Showroom card kicker'
+        shop_hours:
+          type: label
+          label: 'Showroom hours heading'
+        shop_contact:
+          type: label
+          label: 'Showroom contact heading'
+        shop_route:
+          type: label
+          label: 'Showroom route button'
+        shop_call:
+          type: label
+          label: 'Showroom call button'
     category_empty_text:
       type: text
       label: 'Empty category tab text'
@@ -111,6 +138,19 @@ indart_site.settings:
           body:
             type: text
             label: 'Tab HTML'
+    legal:
+      type: sequence
+      label: 'Legal details shown on the contact page'
+      sequence:
+        type: mapping
+        label: 'Legal row'
+        mapping:
+          label:
+            type: label
+            label: 'Row label'
+          value:
+            type: text
+            label: 'Row value'
 
 webform.handler.indart_softxerp_lead:
   type: mapping

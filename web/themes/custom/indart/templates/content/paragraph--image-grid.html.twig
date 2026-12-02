@@ -1,4 +1,12 @@
-{% if 'layout-mosaic' in attributes.class %}
+{% if 'ds-media-role--hero' in attributes.class or 'ds-media-role--hero-tall' in attributes.class %}
+  {{ attach_library('indart/ds-studio') }}
+  {% set grid = indart_image_grid(paragraph) %}
+  <div{{ attributes.addClass(['ds-wrap', 'df']).setAttribute('data-ds', 'hero-image') }}>
+    <div class="ds-media ds-hero-image">
+      {% if grid.images %}{{ grid.images|first.markup }}{% endif %}
+    </div>
+  </div>
+{% elseif 'layout-mosaic' in attributes.class %}
   {{ attach_library('indart/ds-mosaic') }}
   {% set grid = indart_image_grid(paragraph) %}
   <section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'image-grid') }}>

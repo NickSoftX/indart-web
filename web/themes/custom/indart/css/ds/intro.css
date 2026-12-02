@@ -12,8 +12,14 @@
 .ds-timeline b{display:block;font-weight:400;font-size:clamp(32px,3vw,48px);letter-spacing:-.06em}
 .ds-quality{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .ds-quality>div{background:#fff;padding:28px 26px 34px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+.ds-quality h3{font-weight:400;font-size:24px;letter-spacing:-.04em;line-height:1.2}
+.ds-quality p,.ds-timeline p{font-size:14px;color:var(--muted);margin-top:10px}
+.ds-quality span{font-size:12px;font-weight:600;color:var(--lime-ink)}
+.ds-intro--reach .ds-intro__grid{margin-bottom:clamp(40px,5vw,80px)}
+.ds-intro__aside .ds-btn-row{margin-top:28px}
 .ds-prose p+p{margin-top:1em}
 .ds-prose a{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:1100px){.ds-intro__grid,.ds-intro-hero{grid-template-columns:1fr;min-height:0;max-height:none}section.ds-intro-hero .ds-media{height:780px;min-height:0;max-height:none;aspect-ratio:auto}.ds-timeline,.ds-quality{grid-template-columns:1fr 1fr}}
+@media (max-width:1100px){.ds-intro__grid,.ds-intro-hero{grid-template-columns:1fr;min-height:0;max-height:none}section.ds-intro.ds-title--display .ds-intro__grid,section.ds-intro.ds-intro--reach .ds-intro__grid{grid-template-columns:1fr}section.ds-intro-hero .ds-media{height:780px;min-height:0;max-height:none;aspect-ratio:auto}.ds-timeline,.ds-quality{grid-template-columns:1fr 1fr}}
 @media (max-width:680px){section.ds-intro-hero .ds-media{height:300px}html[lang="ru"] section.ds-intro-hero .ds-intro-hero__copy{padding-bottom:58px}}
-@media (max-width:680px){.ds-timeline,.ds-quality{grid-template-columns:1fr}}
+@media (max-width:1100px) and (min-width:681px){section.ds-intro.ds-title--display{padding-bottom:calc(clamp(36px, 4vw, 64px) + 36px)}}
+@media (max-width:680px){.ds-timeline,.ds-quality{grid-template-columns:1fr}.ds-quality>div{min-height:0;gap:20px}html[lang="ru"] section[data-ds="story-timeline"]{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 40px)}html[lang="ru"] section[data-ds="quality"]{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 72px)}}

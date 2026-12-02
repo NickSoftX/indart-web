@@ -1,0 +1,27 @@
+uuid: c9d0e1f2-a3b4-4567-c890-bcdef0123456
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.portfolio_card
+    - field.field.node.project.field_category
+    - field.field.node.project.field_description
+    - field.field.node.project.field_images
+    - field.field.node.project.field_space
+    - field.field.node.project.field_video
+    - node.type.project
+  module:
+    - user
+id: node.project.portfolio_card
+targetEntityType: node
+bundle: project
+mode: portfolio_card
+content: {  }
+hidden:
+  field_category: true
+  field_description: true
+  field_images: true
+  field_space: true
+  field_video: true
+  langcode: true
+  links: true

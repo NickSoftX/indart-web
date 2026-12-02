@@ -11,9 +11,13 @@
 {% elseif variant == 'quality' %}
   <div class="ds-quality" data-component="icon-grid">
     {% for item in items %}
+      {% set bits = item.title|split('\n') %}
       <div>
-        <h3>{{ item.title }}</h3>
-        {% if item.text %}<div>{{ item.text|raw }}</div>{% endif %}
+        {% if bits|length > 1 %}<span>{{ bits|first }}</span>{% endif %}
+        <div>
+          <h3>{{ bits|length > 1 ? bits|slice(1)|join(' ') : item.title }}</h3>
+          {% if item.text %}<div>{{ item.text|raw }}</div>{% endif %}
+        </div>
       </div>
     {% endfor %}
   </div>

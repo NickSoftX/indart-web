@@ -1,3 +1,24 @@
+{% set rows = indart_legal_rows() %}
+{% if rows %}
+  {{ attach_library('indart/ds-studio') }}
+  <section{{ attributes.addClass(['ds-section', 'ds-section--tight', 'df']).setAttribute('data-ds', 'legal') }}>
+    <div class="ds-wrap">
+      <div class="ds-acc">
+        <details>
+          <summary>{{ paragraph.field_title.value }}</summary>
+          <div>
+            <dl class="ds-legal">
+              {% for row in rows %}
+                <dt>{{ row.label }}</dt>
+                <dd>{{ row.value }}</dd>
+              {% endfor %}
+            </dl>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+{% else %}
 {{ attach_library('indart/contact-page') }}
 {% set legal_title = paragraph.field_title.value|default('')|trim %}
 {% set legal_rows = paragraph.field_items|default([]) %}
@@ -14,21 +35,9 @@
             {% if row_entity %}
               {% set row_label = row_entity.field_label.value|default('')|trim %}
               {% set row_value = row_entity.field_value.value|default('')|trim %}
-              {% set row_link_item = row_entity.field_link.0|default(null) %}
-              {% set row_uri = row_link_item.uri|default('') %}
-              {% set row_url = row_link_item and row_uri and row_uri not in ['internal:/', 'internal:', 'route:<front>'] and row_link_item.url ? row_link_item.url.toString() : '' %}
-              {% if row_url in ['/', '/ru', '/ru/'] %}
-                {% set row_url = '' %}
-              {% endif %}
               {% if row_label and row_value %}
             <dt>{{ row_label }}</dt>
-            <dd>
-              {% if row_url %}
-                <a href="{{ row_url }}">{{ row_value }}</a>
-              {% else %}
-                {{ row_value }}
-              {% endif %}
-            </dd>
+            <dd>{{ row_value }}</dd>
               {% endif %}
             {% endif %}
           {% endfor %}
@@ -37,3 +46,4 @@
     </div>
   </section>
 </div>
+{% endif %}

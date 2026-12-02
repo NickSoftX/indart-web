@@ -16,8 +16,26 @@
 {% endfor %}
 {% if grid_variant in ['timeline', 'quality'] %}
   {{ attach_library('indart/ds-intro') }}
-{% endif %}
-<div{{ attributes.addClass(grid_variant in ['timeline', 'quality'] ? 'df' : '') }}>
+  {{ attach_library('indart/ds-studio') }}
+  <section{{ attributes.addClass(['ds-section', 'df', grid_variant == 'quality' ? 'ds-section--soft' : '']).setAttribute('data-ds', grid_variant == 'timeline' ? 'story-timeline' : 'quality') }}>
+    <div class="ds-wrap">
+      <div class="ds-s-head">
+        <div>
+          {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
+          {% if grid_heading %}<h2 class="ds-t-h2">{{ grid_heading|nl2br }}</h2>{% endif %}
+        </div>
+        {% if grid_intro %}<div class="ds-s-head__aside">{{ grid_intro|raw }}</div>{% endif %}
+      </div>
+      {{ include('indart:icon-grid', {
+        variant: grid_variant,
+        heading: '',
+        intro: '',
+        items: items
+      }) }}
+    </div>
+  </section>
+{% else %}
+<div{{ attributes }}>
   {{ include('indart:icon-grid', {
     variant: grid_variant ?: 'usp_row',
     heading: grid_heading,
@@ -25,3 +43,4 @@
     items: items
   }) }}
 </div>
+{% endif %}

@@ -89,6 +89,9 @@ options:
       -
         label: 'Soft, no image'
         class: so-layout--soft
+      -
+        label: 'Media first'
+        class: ds-media-first
   columns:
     plugin: css_class
     label: Columns
@@ -178,6 +181,36 @@ options:
       -
         label: L
         class: ds-film--space-l
+  title_scale:
+    plugin: css_class
+    label: 'Title size'
+    options:
+      -
+        label: Default
+      -
+        label: Display
+        class: ds-title--display
+  media_role:
+    plugin: css_class
+    label: 'Media role'
+    options:
+      -
+        label: Default
+      -
+        label: 'Hero image'
+        class: ds-media-role--hero
+      -
+        label: 'Hero image tall'
+        class: ds-media-role--hero-tall
+  intro_extra:
+    plugin: css_class
+    label: 'Intro extra'
+    options:
+      -
+        label: None
+      -
+        label: Reach
+        class: ds-intro--reach
 
 contexts:
   paragraphs:
@@ -204,12 +237,20 @@ contexts:
     image_grid:
       options:
         grid_layout: true
+        media_role: true
     accordion_steps:
       options:
         step_columns: true
     hero_banner:
       options:
         hero_layout: true
+    page_header:
+      options:
+        title_scale: true
+        intro_extra: true
+    cta_banner:
+      options:
+        title_scale: true
     accordion_gallery:
       options:
         gallery_layout: true

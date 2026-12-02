@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\indart_site\Service;
 
+use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
@@ -21,6 +22,7 @@ final class ThemeContentBuilder {
     private readonly FileUrlGeneratorInterface $fileUrlGenerator,
     private readonly MediaRenderBuilder $mediaRenderBuilder,
     private readonly PageContextResolver $pageContextResolver,
+    private readonly ConfigFactoryInterface $configFactory,
   ) {}
 
   /**
@@ -256,6 +258,65 @@ final class ThemeContentBuilder {
     }
 
     return $this->fileUrlGenerator->generateString($uri);
+  }
+
+  /**
+   * Portfolio space types ordered by weight, with published project counts.
+   *
+   * @return array{total: int, items: list<array{id: int, label: string, count: int}>}
+   *   Terms and the total of projects that have a space type.
+   */
+  public function spaceTypes(string $langcode): array {
+    $storage = $this->entityTypeManager->getStorage("taxonomy_term");
+    $ids = $storage->getQuery()
+      ->accessCheck(TRUE)
+      ->condition("vid", "space_type")
+      ->sort("weight")
+      ->sort("name")
+      ->execute();
+    $items = [];
+    $total = 0;
+    $node_storage = $this->entityTypeManager->getStorage("node");
+    foreach ($storage->loadMultiple($ids) as $term) {
+      $term = $this->entityRepository->getTranslationFromContext($term, $langcode);
+      $count = (int) $node_storage->getQuery()
+        ->accessCheck(TRUE)
+        ->condition("type", "project")
+        ->condition("status", 1)
+        ->condition("field_space", $term->id())
+        ->count()
+        ->execute();
+      $total += $count;
+      $items[] = [
+        "id" => (int) $term->id(),
+        "label" => $term->label(),
+        "count" => $count,
+      ];
+    }
+    return ["total" => $total, "items" => $items];
+  }
+
+  /**
+   * Legal rows from site settings, translated with the active config language.
+   *
+   * @return list<array{label: string, value: string}>
+   *   Label and value pairs.
+   */
+  public function legalRows(string $langcode): array {
+    unset($langcode);
+    $rows = $this->configFactory->get("indart_site.settings")->get("legal") ?? [];
+    $out = [];
+    foreach ($rows as $row) {
+      if (!is_array($row)) {
+        continue;
+      }
+      $label = trim((string) ($row["label"] ?? ""));
+      $value = trim((string) ($row["value"] ?? ""));
+      if ($label !== "" && $value !== "") {
+        $out[] = ["label" => $label, "value" => $value];
+      }
+    }
+    return $out;
   }
 
 }

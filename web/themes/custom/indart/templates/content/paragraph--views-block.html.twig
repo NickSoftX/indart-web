@@ -23,6 +23,29 @@
       </div>
     </div>
   </section>
+{% elseif view_id == 'projects' and display_id == 'block_portfolio' %}
+  {{ attach_library('indart/ds-studio') }}
+  {{ attach_library('indart/ds-catalog') }}
+  <section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'projects') }}>
+    <div class="ds-wrap">
+      {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
+        {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
+      {% endif %}
+      {{ indart_views_block(paragraph) }}
+    </div>
+  </section>
+{% elseif view_id == 'showrooms' %}
+  {{ attach_library('indart/ds-studio') }}
+  <section{{ attributes.addClass(['ds-section', 'ds-section--soft', 'df']).setAttribute('data-ds', 'showrooms') }} id="showroom">
+    <div class="ds-wrap">
+      {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
+        {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
+      {% endif %}
+      <div class="ds-shops">
+        {{ indart_views_block(paragraph) }}
+      </div>
+    </div>
+  </section>
 {% elseif view_id == 'projects' and display_id == 'block_mosaic' %}
   {{ attach_library('indart/ds-mosaic') }}
   <section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'gallery') }}>

@@ -165,9 +165,19 @@ final class NavigationViewModelBuilder {
     if (preg_match('/mailto:([^"\'>\s]+)/i', $body, $match) === 1) {
       $email = trim((string) $match[1]);
     }
+    $chrome = $this->configFactory->get("indart_site.settings")->get("chrome") ?? [];
     return [
       "phones" => $this->buildContactPhoneLinks($langcode),
       "email" => $email,
+      "reach_call" => (string) ($chrome["reach_call"] ?? ""),
+      "reach_write" => (string) ($chrome["reach_write"] ?? ""),
+      "reach_visit" => (string) ($chrome["reach_visit"] ?? ""),
+      "reach_shops" => (string) ($chrome["reach_shops"] ?? ""),
+      "shop_kicker" => (string) ($chrome["shop_kicker"] ?? ""),
+      "shop_hours" => (string) ($chrome["shop_hours"] ?? ""),
+      "shop_contact" => (string) ($chrome["shop_contact"] ?? ""),
+      "shop_route" => (string) ($chrome["shop_route"] ?? ""),
+      "shop_call" => (string) ($chrome["shop_call"] ?? ""),
     ];
   }
 

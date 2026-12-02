@@ -27,6 +27,15 @@ chrome:
   nav_label: 'Meniu principal'
   drawer_nav_label: 'Meniu mobil'
   showroom_label: 'Showroom: str. Miron Costin 7'
+  reach_call: '01 / Sună-ne'
+  reach_write: '02 / Scrie-ne'
+  reach_visit: '03 / Vizitează-ne'
+  reach_shops: "2 showroom-uri\nîn Chișinău"
+  shop_kicker: 'Showroom INDART'
+  shop_hours: Program
+  shop_contact: Contact
+  shop_route: 'Deschide traseul'
+  shop_call: Sună
 category_empty_text: 'Modelele din această subcategorie apar în curând. Între timp, le poți vedea în showroom sau le realizăm <a href="/mobila-la-comanda">la comandă</a>.'
 category_title_prefix: 'Mobilă pentru'
 product_info_tabs:
@@ -42,3 +51,28 @@ product_info_tabs:
     id: mnt
     label: Montare
     body: '<ul><li>Montaj realizat de echipa INDART.</li><li>Reglaje la final și verificare împreună cu tine.</li><li>Garanție 24 de luni și service după montaj.</li></ul>'
+legal:
+  -
+    label: Compania
+    value: 'S.C. „INDART” S.R.L.'
+  -
+    label: 'Cod fiscal'
+    value: '1004600064948'
+  -
+    label: 'Cod TVA'
+    value: '0403649'
+  -
+    label: Adresa
+    value: 'MD-2068, mun. Chișinău, str. Miron Costin 7'
+  -
+    label: 'Adresa juridică'
+    value: 'mun. Chișinău, str. Meșterul Manole 9'
+  -
+    label: Banca
+    value: 'OTP Bank S.A.'
+  -
+    label: IBAN
+    value: 'MD56MO2224ASV12080007100'
+  -
+    label: 'Codul băncii'
+    value: MOBBMD22

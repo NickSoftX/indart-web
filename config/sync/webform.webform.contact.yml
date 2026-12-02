@@ -65,7 +65,7 @@ elements: |-
   source:
     '#type': hidden
     '#title': Sursă
-    '#default_value': contacte
+    '#default_value': '[webform_submission:source-entity:field_lead_source:value]'
   company_website:
     '#type': textfield
     '#title': ''

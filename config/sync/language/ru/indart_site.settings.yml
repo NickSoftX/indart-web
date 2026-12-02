@@ -11,6 +11,15 @@ chrome:
   nav_label: 'Главное меню'
   drawer_nav_label: 'Мобильное меню'
   showroom_label: 'Шоурум: ул. Мирон Костин 7'
+  reach_call: '01 / Позвоните'
+  reach_write: '02 / Напишите'
+  reach_visit: '03 / Приходите'
+  reach_shops: "2 шоурума\nв Кишинёве"
+  shop_kicker: 'Шоурум INDART'
+  shop_hours: 'Часы работы'
+  shop_contact: Контакты
+  shop_route: 'Построить маршрут'
+  shop_call: Позвонить
 category_empty_text: 'Модели этой подкатегории скоро появятся. Пока их можно посмотреть в шоуруме или <a href="/ru/mebel-na-zakaz">заказать</a>.'
 category_title_prefix: 'Мебель для'
 product_info_tabs:
@@ -26,3 +35,28 @@ product_info_tabs:
     id: mnt
     label: Сборка
     body: '<ul><li>Сборку выполняет команда INDART.</li><li>Регулировка в конце и проверка вместе с вами.</li><li>Гарантия 24 месяца и сервис после сборки.</li></ul>'
+legal:
+  -
+    label: Компания
+    value: 'S.C. „INDART” S.R.L.'
+  -
+    label: 'Фискальный код'
+    value: '1004600064948'
+  -
+    label: 'Код НДС'
+    value: '0403649'
+  -
+    label: Адрес
+    value: 'MD-2068, мун. Кишинёв, ул. Мирон Костин, 7'
+  -
+    label: 'Юридический адрес'
+    value: 'мун. Кишинёв, ул. Мештерул Маноле, 9'
+  -
+    label: Банк
+    value: 'OTP Bank S.A.'
+  -
+    label: IBAN
+    value: 'MD56MO2224ASV12080007100'
+  -
+    label: 'Код банка'
+    value: MOBBMD22

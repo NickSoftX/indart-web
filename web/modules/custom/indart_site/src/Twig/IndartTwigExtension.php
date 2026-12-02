@@ -74,6 +74,8 @@ final class IndartTwigExtension extends AbstractExtension {
       new TwigFunction('indart_contact_help', $this->contactHelp(...)),
       new TwigFunction('indart_contact_lines', $this->contactLines(...)),
       new TwigFunction('indart_faq_accordion', $this->faqAccordion(...)),
+      new TwigFunction('indart_space_types', $this->spaceTypes(...)),
+      new TwigFunction('indart_legal_rows', $this->legalRows(...)),
     ];
   }
 
@@ -577,6 +579,26 @@ final class IndartTwigExtension extends AbstractExtension {
    */
   public function faqAccordion(?object $paragraph): array {
     return $this->remainingPagesViewModelBuilder->faqAccordion($paragraph, $this->langcode());
+  }
+
+  /**
+   * Space-type terms for the portfolio filters, ordered by weight.
+   *
+   * @return array{total: int, items: list<array{id: int, label: string, count: int}>}
+   *   Terms and counts.
+   */
+  public function spaceTypes(): array {
+    return $this->themeContentBuilder->spaceTypes($this->langcode());
+  }
+
+  /**
+   * Legal rows from indart_site.settings, in the active language.
+   *
+   * @return list<array{label: string, value: string}>
+   *   Label and value pairs.
+   */
+  public function legalRows(): array {
+    return $this->themeContentBuilder->legalRows($this->langcode());
   }
 
   /**

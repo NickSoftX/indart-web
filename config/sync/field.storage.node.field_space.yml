@@ -1,0 +1,20 @@
+uuid: b2c3d4e5-f6a7-4890-b123-456789abcdef
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_space
+field_name: field_space
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

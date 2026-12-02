@@ -1,0 +1,30 @@
+{% set lines = indart_contact_lines() %}
+{% set parts = node.field_address.value|default('')|split('\n\n') %}
+{% set route = node.field_geo.0 %}
+<article class="ds-shop">
+  <div class="ds-shop__map">
+    {% if node.field_map_embed.value %}
+      <iframe title="{{ node.label }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{{ node.field_map_embed.value }}"></iframe>
+    {% endif %}
+  </div>
+  <div class="ds-shop__body">
+    <div>
+      <small>{{ lines.shop_kicker }}</small>
+      <h3 class="ds-t-h3">{{ node.label }}</h3>
+      {% if parts|first %}<p class="ds-t-muted">{{ parts|first|nl2br }}</p>{% endif %}
+    </div>
+    <div class="ds-shop__cols">
+      {% if parts|length > 1 %}
+        <div><b>{{ lines.shop_hours }}</b>{{ parts[1]|nl2br }}</div>
+      {% endif %}
+      <div><b>{{ lines.shop_contact }}</b>
+        {% for phone in node.field_phones %}<a href="tel:{{ phone.value }}">{{ phone.value }}</a><br>{% endfor %}
+        {% for email in node.field_emails %}<a href="mailto:{{ email.value }}">{{ email.value }}</a>{% endfor %}
+      </div>
+    </div>
+    <div class="ds-btn-row">
+      {% if route and route.url %}<a class="ds-btn ds-btn--lime" href="{{ route.url.toString() }}" target="_blank" rel="noopener">{{ lines.shop_route }}</a>{% endif %}
+      {% if node.field_phones.0.value %}<a class="ds-btn" href="tel:{{ node.field_phones.0.value }}">{{ lines.shop_call }}</a>{% endif %}
+    </div>
+  </div>
+</article>

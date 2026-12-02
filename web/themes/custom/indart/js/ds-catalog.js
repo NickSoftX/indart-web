@@ -22,7 +22,11 @@
         const apply = (key) => {
           let n = 0;
           links.forEach((link) => {
-            link.setAttribute("aria-selected", link.dataset.filter === key ? "true" : "false");
+            const selected = link.dataset.filter === key ? "true" : "false";
+            link.setAttribute("aria-selected", selected);
+            if (link.hasAttribute("aria-pressed")) {
+              link.setAttribute("aria-pressed", selected);
+            }
           });
           qa("[data-cat]", grid).forEach((card) => {
             const show = key === "all" || card.dataset.cat.split(" ").includes(key);

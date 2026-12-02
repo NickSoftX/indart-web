@@ -114,6 +114,34 @@ display:
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }
+  block_shops:
+    id: block_shops
+    display_title: 'Showroom cards'
+    display_plugin: block
+    position: 2
+    display_options:
+      defaults:
+        row: false
+        style: false
+      style:
+        type: default
+        options:
+          grouping: {  }
+          row_class: ''
+          default_row_class: false
+          uses_fields: false
+      row:
+        type: 'entity:node'
+        options:
+          view_mode: shop
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
   page_contacte:
     id: page_contacte
     display_title: 'Contacte page'
@@ -121,7 +149,7 @@ display:
     position: 1
     display_options:
       display_extenders: {  }
-      path: contacte
+      path: showroom-uri
     cache_metadata:
       max-age: -1
       contexts:

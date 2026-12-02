@@ -75,6 +75,7 @@ services:
       - '@file_url_generator'
       - '@indart_site.media_render_builder'
       - '@indart_site.page_context_resolver'
+      - '@config.factory'
   indart_site.remaining_pages_view_model_builder:
     class: Drupal\indart_site\Service\RemainingPagesViewModelBuilder
     arguments:

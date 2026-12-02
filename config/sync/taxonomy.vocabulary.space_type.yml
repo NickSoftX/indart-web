@@ -1,0 +1,9 @@
+uuid: a1b2c3d4-e5f6-4789-a012-3456789abcde
+langcode: ro
+status: true
+dependencies: {  }
+name: 'Space type'
+vid: space_type
+description: 'Portfolio space types used as project filters.'
+weight: 0
+new_revision: false

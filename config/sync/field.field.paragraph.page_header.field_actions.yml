@@ -1,0 +1,23 @@
+uuid: f6a7b8c9-d0e1-4234-f567-89abcdef0123
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_actions
+    - paragraphs.paragraphs_type.page_header
+  module:
+    - link
+id: paragraph.page_header.field_actions
+field_name: field_actions
+entity_type: paragraph
+bundle: page_header
+label: Buttons
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

@@ -2,6 +2,7 @@
 .ds-contact__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 6vw;align-items:start}
 .ds-contact__grid .ds-eyebrow{margin-bottom:22px}
 @media (max-width:1100px){section.ds-lead--page{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 56px)}}
+@media (max-width:680px){section.ds-section--dark[data-ds="lead-form"]{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 120px)}}
 @media (min-width:1101px){html[lang="ru"] section.ds-lead--page{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 20px)}}
 .ds-lines{margin-top:36px;border-top:1px solid var(--line)}
 .ds-lines a,.ds-lines span{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}

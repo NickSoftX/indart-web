@@ -1,0 +1,31 @@
+uuid: e1f2a3b4-c5d6-4789-e012-def012345678
+langcode: ro
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.shop
+    - field.field.node.showroom.field_address
+    - field.field.node.showroom.field_emails
+    - field.field.node.showroom.field_geo
+    - field.field.node.showroom.field_hours
+    - field.field.node.showroom.field_map_embed
+    - field.field.node.showroom.field_phones
+    - field.field.node.showroom.field_weight
+    - node.type.showroom
+  module:
+    - user
+id: node.showroom.shop
+targetEntityType: node
+bundle: showroom
+mode: shop
+content: {  }
+hidden:
+  field_address: true
+  field_emails: true
+  field_geo: true
+  field_hours: true
+  field_map_embed: true
+  field_phones: true
+  field_weight: true
+  langcode: true
+  links: true

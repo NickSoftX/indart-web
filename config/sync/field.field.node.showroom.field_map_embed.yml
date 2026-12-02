@@ -1,0 +1,20 @@
+uuid: e5f6a7b8-c9d0-4123-e456-789abcdef012
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_map_embed
+    - node.type.showroom
+id: node.showroom.field_map_embed
+field_name: field_map_embed
+entity_type: node
+bundle: showroom
+label: 'Map embed URL'
+description: 'Google Maps embed URL. No API key.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  case_sensitive: false
+field_type: string_long

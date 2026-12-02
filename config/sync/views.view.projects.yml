@@ -251,6 +251,96 @@ display:
         - 'user.node_grants:view'
         - user.permissions
       tags: {  }
+  block_portfolio:
+    id: block_portfolio
+    display_title: 'Portfolio grid'
+    display_plugin: block
+    position: 4
+    display_options:
+      defaults:
+        pager: false
+        row: false
+        filters: false
+        style: false
+        sorts: false
+      sorts:
+        created:
+          id: created
+          table: node_field_data
+          field: created
+          plugin_id: date
+          order: ASC
+        nid:
+          id: nid
+          table: node_field_data
+          field: nid
+          plugin_id: standard
+          order: ASC
+      pager:
+        type: none
+        options:
+          offset: 0
+      filters:
+        status:
+          id: status
+          table: node_field_data
+          field: status
+          entity_type: node
+          entity_field: status
+          plugin_id: boolean
+          operator: '='
+          value: '1'
+        type:
+          id: type
+          table: node_field_data
+          field: type
+          entity_type: node
+          entity_field: type
+          plugin_id: bundle
+          operator: in
+          value:
+            project: project
+        langcode:
+          id: langcode
+          table: node_field_data
+          field: langcode
+          entity_type: node
+          entity_field: langcode
+          plugin_id: language
+          operator: in
+          value:
+            '***LANGUAGE_language_content***': '***LANGUAGE_language_content***'
+        field_space_target_id:
+          id: field_space_target_id
+          table: node__field_space
+          field: field_space_target_id
+          entity_type: node
+          entity_field: field_space
+          plugin_id: numeric
+          operator: '>'
+          value:
+            min: ''
+            max: ''
+            value: '0'
+      style:
+        type: default
+        options:
+          grouping: {  }
+          row_class: ''
+          default_row_class: false
+          uses_fields: false
+      row:
+        type: 'entity:node'
+        options:
+          view_mode: portfolio_card
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_interface'
+        - 'user.node_grants:view'
+        - user.permissions
+      tags: {  }
   page_portofoliu:
     id: page_portofoliu
     display_title: 'Portofoliu page'
@@ -258,7 +348,7 @@ display:
     position: 1
     display_options:
       display_extenders: {  }
-      path: portofoliu
+      path: proiecte
     cache_metadata:
       max-age: -1
       contexts:

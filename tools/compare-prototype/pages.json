@@ -1,5 +1,5 @@
 {
-  "_doc": "O intrare pe pagină. proto/protoRu = fișierele din docs/design-final (relativ la rădăcina repo-ului). path/pathRu = căile Drupal. sections = numele secțiunilor, în ordinea în care apar (aceeași în prototip și în Drupal). Prototip: copiii lui <main>, fără breadcrumb. Drupal: elementele cu [data-ds] (doar rădăcinile) din <main>, fără breadcrumb. Căile marcate TODO se completează când pagina există în Drupal.",
+  "_doc": "O intrare pe pagină. proto/protoRu = fișierele din docs/design-final (relativ la rădăcina repo-ului). path/pathRu = căile Drupal. sections = numele secțiunilor, în ordinea în care apar (aceeași în prototip și în Drupal). Prototip: copiii lui <main>, fără breadcrumb. Drupal: elementele cu [data-ds] (doar rădăcinile) din <main>, fără breadcrumb.",
   "protoSelector": "main > *",
   "protoSkip": ".wrap:has(> .crumbs)",
   "drupalSelector": "main [data-ds]",
@@ -41,12 +41,12 @@
     },
     "portfolio": {
       "proto": "docs/design-final/portofoliu.html", "protoRu": "docs/design-final/ru/portofoliu.html",
-      "path": "TODO /portofoliu", "pathRu": "TODO /ru/portfolio",
+      "path": "/portofoliu", "pathRu": "/ru/portfolio",
       "sections": ["intro", "hero-image", "projects", "split", "process", "cta-band"]
     },
     "about": {
       "proto": "docs/design-final/despre.html", "protoRu": "docs/design-final/ru/despre.html",
-      "path": "/despre-noi", "pathRu": "TODO /ru/o-nas",
+      "path": "/despre-noi", "pathRu": "/ru/o-nas",
       "sections": ["intro", "hero-image", "story-timeline", "values", "directions", "quality", "process", "cta-band"]
     },
     "contacts": {
