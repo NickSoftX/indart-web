@@ -55,6 +55,11 @@
     {% endif %}
     <div class="ds-toolbar">
       <span data-count>{{ cat.products|length }} {{ 'modele'|t({}, {'context': 'indart'}) }}</span>
+      {#
+        Sort stays in the browser. views.view.category_products has no pager,
+        so the whole grid is already on the page and an exposed Views sort
+        would reload it for no gain. Recommended order is field_weight.
+      #}
       <label>
         {{ 'Sortează'|t({}, {'context': 'indart'}) }}:
         <select data-sort>
@@ -70,7 +75,7 @@
         <a class="ds-product" href="{{ product.url }}" data-cat="{{ product.cat }}" data-price="{{ product.price_amount }}" data-created="{{ product.created }}" data-order="{{ product.order }}">
           <div class="ds-media">
             {% if product.badge %}
-              <span class="ds-product__badge{{ product.badge == 'new' ? ' ds-product__badge--lime' : '' }}">{{ product.badge }}</span>
+              <span class="ds-product__badge{{ product.badge in ['nou', 'new'] ? ' ds-product__badge--lime' : '' }}">{{ product.badge_label|default(product.badge) }}</span>
             {% endif %}
             {{ product.image }}
           </div>

@@ -356,6 +356,10 @@ final class ProductContentBuilder {
         continue;
       }
       $price = $this->numericValue((string) ($item->get("field_price")->value ?? ""));
+      if ($price <= 0 && method_exists($paragraph, "getUntranslated")) {
+        $source = $paragraph->getUntranslated();
+        $price = $this->numericValue((string) ($source->get("field_price")->value ?? ""));
+      }
       if ($price <= 0) {
         continue;
       }

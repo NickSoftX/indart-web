@@ -340,8 +340,8 @@ final class ProductPageViewModelBuilder {
         "title" => (string) $term->label(),
         "url" => $term->toUrl()->toString(),
         "subtitle" => trim((string) ($term->get("field_card_subtitle")->value ?? "")),
-        "image" => $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "category_card", [
-          "sizes" => "(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "image" => $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
+          "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
           "loading" => "lazy",
         ]),
       ];
@@ -394,8 +394,8 @@ final class ProductPageViewModelBuilder {
         "url" => $related->toUrl()->toString(),
         "kind" => trim((string) ($related->get("field_kicker")->value ?? "")),
         "price" => $price,
-        "image" => $media ? $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "product_gallery", [
-          "sizes" => "(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "image" => $media ? $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
+          "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
           "loading" => "lazy",
         ]) : [],
       ];

@@ -1,0 +1,21 @@
+uuid: 8bed996f-1c18-4d09-b10e-2bcd2bdf108b
+langcode: ro
+status: true
+dependencies: { }
+name: indart_card_800_webp
+label: 'Card image 800w webp'
+effects:
+  45c80775-56f2-499c-9287-e0b6f06ac1cf:
+    uuid: 45c80775-56f2-499c-9287-e0b6f06ac1cf
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp
+  7cf08dc5-ade8-48a6-8d1f-dfb1ba6770b9:
+    uuid: 7cf08dc5-ade8-48a6-8d1f-dfb1ba6770b9
+    id: image_scale
+    weight: 1
+    data:
+      width: 800
+      height: null
+      upscale: false

@@ -81,7 +81,7 @@ New markup is used only when the new optional fields are filled. Existing paragr
 | --- | --- | --- | --- |
 | `.hero` directions | `directions_hero` | eyebrow, rich title, lead, index label, items = `image_card` | background, spacing |
 | image card kicker/tag | `image_card` | `field_card_kicker`, `field_card_tag` | — |
-| `.film` | `hero_video` | `field_caption` plus existing poster and video sources | — |
+| `.film` | `hero_video` | `field_caption` plus existing poster and video sources | Spațiu deasupra: None / S / M / L (`ds-film--space-*`). Homepage uses M. |
 | `.signal` | `signal_strip` | items = `stat_item` | — |
 | `.s-head` | `section_heading` | `field_eyebrow`, `field_rich_title` (`<em>`), intro, `field_link` | Eyebrow number, heading layout Split/Center, background |
 | `.card` grid | `card_grid` | items = `image_card` | columns 2/3, image ratio Normal/Tall |
@@ -100,3 +100,7 @@ New markup is used only when the new optional fields are filled. Existing paragr
 | prose | `text_block`, `rich_text` | existing body | class `ds-prose` |
 
 Homepage node 24 is rebuilt by `indart_site_deploy_homepage_components` and `indart_site_deploy_homepage_components_rest`. Old paragraph entities stay in the database; they are only unlinked from the page.
+
+## Category toolbar sort
+
+The category page renders every product in `CategoryTermViewModelBuilder`. `views.view.category_products` has `pager: none`, so there is nothing left to page. The toolbar (Recomandate / Preț / Noutăți) sorts that grid in the browser (`js/ds-catalog.js`, `data-sort`). Recommended order is `field_weight` on the product, not the node id. An exposed Views sort would reload the same full list.

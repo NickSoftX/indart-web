@@ -1,0 +1,21 @@
+uuid: 936f1003-ba19-4713-8813-1bf343ff69cb
+langcode: ro
+status: true
+dependencies: { }
+name: indart_card_600_webp
+label: 'Card image 600w webp'
+effects:
+  12a532c8-ef3f-4a0d-bb6a-d0d6e0b5709e:
+    uuid: 12a532c8-ef3f-4a0d-bb6a-d0d6e0b5709e
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp
+  e5e6a07c-730f-4739-b087-a8082bb1f88e:
+    uuid: e5e6a07c-730f-4739-b087-a8082bb1f88e
+    id: image_scale
+    weight: 1
+    data:
+      width: 600
+      height: null
+      upscale: false

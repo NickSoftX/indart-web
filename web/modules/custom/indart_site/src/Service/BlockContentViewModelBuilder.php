@@ -28,7 +28,9 @@ final class BlockContentViewModelBuilder {
       $term = $term->getTranslation($langcode);
     }
     $media = !$term->get("field_card_image")->isEmpty() ? $term->get("field_card_image")->entity : NULL;
-    return $media ? $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "category_card") : [];
+    return $media ? $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
+      "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
+    ]) : [];
   }
 
   /**

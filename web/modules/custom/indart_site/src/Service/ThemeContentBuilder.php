@@ -189,10 +189,8 @@ final class ThemeContentBuilder {
       }
       $image = [];
       if ($media) {
-        $image = $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "category_card", [
-          "sizes" => $tall
-            ? "(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw"
-            : "(max-width: 680px) 100vw, 33vw",
+        $image = $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
+          "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
           "loading" => "lazy",
         ]);
       }

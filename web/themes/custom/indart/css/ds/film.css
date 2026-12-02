@@ -1,4 +1,8 @@
 .ds-film{position:relative;height:clamp(420px,54vw,900px);background:#1b1f1c;overflow:hidden;color:#fff}
+.ds-film--space-s{margin-top:clamp(12px,1.2vw,20px)}
+.ds-film--space-m{margin-top:clamp(40px,4vw,72px)}
+.ds-film--space-l{margin-top:clamp(64px,6vw,120px)}
+.ds-film::after{content:"";position:absolute;inset:0 0 auto;height:40%;background:linear-gradient(rgba(5,8,6,.45),transparent);pointer-events:none}
 .ds-film picture.ds-film__poster,.ds-film picture.ds-film__poster img,.ds-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .ds-film picture.ds-film__poster{display:block}
 .ds-film__caption{position:absolute;z-index:1;top:clamp(20px,3vw,48px);right:var(--side);max-width:440px;text-align:right;font-size:clamp(15px,1.25vw,20px);line-height:1.45}

@@ -1260,6 +1260,116 @@ function _indart_site_uri_candidates(string $uri): array {
  * Replace the footer copyright block body in RO and RU.
  */
 /**
+ * Open a gap above the homepage film. Only the existing paragraph's behavior.
+ */
+function indart_site_deploy_film_space(): string {
+  $paragraph = \Drupal::service('entity.repository')->loadEntityByUuid('paragraph', '4e8d65dd-cc8d-44b7-8c45-0bd4f3125434');
+  if (!$paragraph || $paragraph->bundle() !== 'hero_video') {
+    return 'Homepage film paragraph was not found.';
+  }
+  $paragraph = $paragraph->getUntranslated();
+  $settings = $paragraph->getAllBehaviorSettings();
+  $settings['style_options']['film_space']['css_class'] = '2';
+  $paragraph->setAllBehaviorSettings($settings);
+  $paragraph->setNewRevision(FALSE);
+  $paragraph->save();
+  return 'Homepage film uses the M space above.';
+}
+
+/**
+ * Dormitor demo: tab weights, Set Milana, Venezia first with badges.
+ */
+function indart_site_deploy_dormitor_demo(): string {
+  $weights = [
+    'Seturi' => 0,
+    'Paturi' => 1,
+    'Paturi single' => 2,
+    'Saltele' => 3,
+    'Dulapuri' => 4,
+  ];
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree('category', 2, 1, TRUE);
+  foreach ($terms as $term) {
+    $name = (string) $term->label();
+    if (!isset($weights[$name]) || (int) $term->getWeight() === $weights[$name]) {
+      continue;
+    }
+    $term->setWeight($weights[$name]);
+    $term->save();
+  }
+
+  $milana = Node::load(5);
+  if ($milana instanceof NodeInterface) {
+    $milana = $milana->getUntranslated();
+    $milana->setTitle('Milana');
+    if ($milana->hasField('field_kicker')) {
+      $milana->set('field_kicker', 'set de dormitor');
+    }
+    $milana->set('field_category', [['target_id' => 26]]);
+    $milana->set('field_weight', 5);
+    $mediaId = _indart_site_media_for_uri('public://seed/37249d8169ff-362318_acd375ad8d8a41ee9222213d303f4af4-mv2.jpg', 'Set de dormitor Milana');
+    if ($mediaId > 0 && $milana->hasField('field_hero_image')) {
+      $milana->set('field_hero_image', ['target_id' => $mediaId]);
+    }
+    foreach ($milana->get('field_variants')->referencedEntities() as $variant) {
+      $source = $variant->getUntranslated();
+      $source->set('field_price', '12950');
+      if ($source->hasTranslation('ru')) {
+        $source->getTranslation('ru')->set('field_price', '12950');
+      }
+      $source->setNewRevision(FALSE);
+      $source->save();
+      break;
+    }
+    $ru = $milana->hasTranslation('ru') ? $milana->getTranslation('ru') : $milana->addTranslation('ru');
+    $ru->setTitle('Милана');
+    if ($ru->hasField('field_kicker')) {
+      $ru->set('field_kicker', 'спальный гарнитур');
+    }
+    if ($milana->hasField('path')) {
+      $milana->set('path', ['pathauto' => 1]);
+    }
+    $milana->setNewRevision(FALSE);
+    $milana->save();
+  }
+
+  $venezia = Node::load(4);
+  if ($venezia instanceof NodeInterface) {
+    $venezia->set('field_weight', 0);
+    $venezia->set('field_badge', 'bestseller');
+    $venezia->setNewRevision(FALSE);
+    $venezia->save();
+  }
+  $corina = Node::load(152);
+  if ($corina instanceof NodeInterface) {
+    $corina->set('field_badge', 'nou');
+    $corina->setNewRevision(FALSE);
+    $corina->save();
+  }
+
+  $dormitor = [2];
+  foreach (\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree('category', 2) as $child) {
+    $dormitor[] = (int) $child->tid;
+  }
+  $nids = \Drupal::entityTypeManager()->getStorage('node')->getQuery()
+    ->condition('type', 'product')
+    ->condition('field_category.target_id', $dormitor, 'IN')
+    ->accessCheck(FALSE)
+    ->execute();
+  foreach (Node::loadMultiple($nids) as $product) {
+    if ((int) $product->id() === 4) {
+      continue;
+    }
+    $weight = $product->get('field_weight')->value;
+    if ($weight === NULL || $weight === '') {
+      $product->set('field_weight', 10);
+      $product->setNewRevision(FALSE);
+      $product->save();
+    }
+  }
+  return 'Dormitor tabs, Set Milana and the recommended order are set.';
+}
+
+/**
  * Venezia matches the prototype: short lead and the six gallery frames.
  */
 function indart_site_deploy_venezia_page(): string {

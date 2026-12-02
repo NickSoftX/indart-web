@@ -163,6 +163,21 @@ options:
       -
         label: Configurations
         class: ds-gallery--config
+  film_space:
+    plugin: css_class
+    label: 'Spațiu deasupra'
+    options:
+      -
+        label: None
+      -
+        label: S
+        class: ds-film--space-s
+      -
+        label: M
+        class: ds-film--space-m
+      -
+        label: L
+        class: ds-film--space-l
 
 contexts:
   paragraphs:
@@ -198,3 +213,7 @@ contexts:
     accordion_gallery:
       options:
         gallery_layout: true
+    hero_video:
+      options:
+        spacing_top: false
+        film_space: true

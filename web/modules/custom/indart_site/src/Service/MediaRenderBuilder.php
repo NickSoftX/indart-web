@@ -45,6 +45,7 @@ final class MediaRenderBuilder {
       "decoding" => $options["decoding"] ?? "async",
       "fetchpriority" => $options["fetchpriority"] ?? "",
       "img_style" => $options["img_style"] ?? "",
+      "sizes" => $options["sizes"] ?? "",
     ]);
   }
 
@@ -228,6 +229,7 @@ final class MediaRenderBuilder {
     static $map = [
       "promo_card" => "indart_promo_card",
       "category_card" => "indart_category_card",
+      "card" => "indart_card",
       "gallery" => "indart_gallery",
       "product_gallery" => "indart_product_gallery",
       "cf_slider" => "indart_cf_slider",
@@ -278,6 +280,10 @@ final class MediaRenderBuilder {
     $fetchpriority = trim((string) ($options["fetchpriority"] ?? ""));
     if ($fetchpriority !== "") {
       $attributes["fetchpriority"] = $fetchpriority;
+    }
+    $sizes = trim((string) ($options["sizes"] ?? ""));
+    if ($sizes !== "") {
+      $attributes["sizes"] = $sizes;
     }
     $imgStyle = trim((string) ($options["img_style"] ?? ""));
     if ($imgStyle !== "") {

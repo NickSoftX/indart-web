@@ -125,8 +125,15 @@ final class CategoryTermViewModelBuilder {
     if ($ids === []) {
       return [];
     }
+    $children = array_filter(
+      $this->entityTypeManager->getStorage("taxonomy_term")->loadMultiple($ids),
+      static fn ($child): bool => $child instanceof TermInterface,
+    );
+    usort($children, static function (TermInterface $left, TermInterface $right): int {
+      return ($left->getWeight() <=> $right->getWeight()) ?: strcasecmp($left->label(), $right->label());
+    });
     $childTabs = [];
-    foreach ($this->entityTypeManager->getStorage("taxonomy_term")->loadMultiple($ids) as $child) {
+    foreach ($children as $child) {
       if (!$child instanceof TermInterface) {
         continue;
       }
@@ -235,8 +242,16 @@ final class CategoryTermViewModelBuilder {
         $kind = mb_strtolower((string) $category->label());
       }
       $badge = "";
+      $badgeLabel = "";
       if ($node->hasField("field_badge") && !$node->get("field_badge")->isEmpty()) {
         $badge = trim((string) $node->get("field_badge")->value);
+        $badgeLabel = $this->badgeLabel($badge, $langcode);
+      }
+      $catIds = [];
+      if ($node->hasField("field_category")) {
+        foreach ($node->get("field_category") as $categoryItem) {
+          $catIds[] = (string) $categoryItem->target_id;
+        }
       }
       $amount = $this->productContentBuilder->minVariantPrice($node);
       $items[] = [
@@ -250,12 +265,26 @@ final class CategoryTermViewModelBuilder {
         "image" => $this->cardImage($node, $langcode),
         "kind" => $kind,
         "badge" => $badge,
-        "cat" => $category instanceof TermInterface ? (string) $category->id() : "",
+        "badge_label" => $badgeLabel,
+        "cat" => implode(" ", $catIds),
         "created" => (int) $node->getCreatedTime(),
         "order" => count($items),
       ];
     }
     return $items;
+  }
+
+  /**
+   * Translated badge label for the product list values.
+   */
+  private function badgeLabel(string $value, string $langcode): string {
+    $labels = [
+      "bestseller" => $langcode === "ru" ? "Бестселлер" : "Bestseller",
+      "nou" => $langcode === "ru" ? "Новинка" : "Nou",
+      "new" => $langcode === "ru" ? "Новинка" : "Nou",
+      "sale" => $langcode === "ru" ? "Скидка" : "Reducere",
+    ];
+    return $labels[$value] ?? $value;
   }
 
   /**
@@ -300,8 +329,8 @@ final class CategoryTermViewModelBuilder {
     if (!$media) {
       return [];
     }
-    return $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "product_gallery", [
-      "sizes" => "(max-width: 680px) 100vw, 50vw",
+    return $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
+      "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
       "loading" => "lazy",
       "alt" => (string) $node->label(),
     ]);

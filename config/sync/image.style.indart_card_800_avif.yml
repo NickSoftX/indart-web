@@ -1,0 +1,21 @@
+uuid: 05e18a77-c79d-4d6c-8f00-63b10a8ae44f
+langcode: ro
+status: true
+dependencies: { }
+name: indart_card_800_avif
+label: 'Card image 800w avif'
+effects:
+  7752a627-66ca-4473-af23-c8e076964b85:
+    uuid: 7752a627-66ca-4473-af23-c8e076964b85
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null
+  352b4773-1d39-4101-8cbb-d7830c35fee6:
+    uuid: 352b4773-1d39-4101-8cbb-d7830c35fee6
+    id: image_scale
+    weight: 1
+    data:
+      width: 800
+      height: null
+      upscale: false

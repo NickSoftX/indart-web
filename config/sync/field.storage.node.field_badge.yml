@@ -12,7 +12,7 @@ type: list_string
 settings:
   allowed_values:
     -
-      value: new
+      value: nou
       label: Nou
     -
       value: bestseller

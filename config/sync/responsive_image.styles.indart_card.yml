@@ -1,0 +1,23 @@
+uuid: d39f3a7e-e2ee-449a-a1e9-d2f4470c4e01
+langcode: ro
+status: true
+dependencies:
+  config:
+    - image.style.indart_card_400_webp
+    - image.style.indart_card_600_webp
+    - image.style.indart_card_800_webp
+id: indart_card
+label: 'Card image'
+image_style_mappings:
+  -
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw'
+      sizes_image_styles:
+        - indart_card_800_webp
+        - indart_card_600_webp
+        - indart_card_400_webp
+    breakpoint_id: responsive_image.viewport_sizing
+    multiplier: 1x
+breakpoint_group: responsive_image
+fallback_image_style: indart_card_600_webp

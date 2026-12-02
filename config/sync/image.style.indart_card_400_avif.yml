@@ -1,0 +1,21 @@
+uuid: b1a0769f-f4a0-4288-a9bf-393b5307d2bd
+langcode: ro
+status: true
+dependencies: { }
+name: indart_card_400_avif
+label: 'Card image 400w avif'
+effects:
+  b434fc0b-1af5-4f01-b8e6-22b0ee05298f:
+    uuid: b434fc0b-1af5-4f01-b8e6-22b0ee05298f
+    id: image_convert_avif
+    weight: 10
+    data:
+      extension: null
+  36472cb7-6ed3-4142-9a2c-2ce09528492e:
+    uuid: 36472cb7-6ed3-4142-9a2c-2ce09528492e
+    id: image_scale
+    weight: 1
+    data:
+      width: 400
+      height: null
+      upscale: false
