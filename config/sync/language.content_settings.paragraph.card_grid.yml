@@ -1,0 +1,16 @@
+uuid: a029dea4-4bf6-47a7-8a7d-bee38b6f122b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.card_grid
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.card_grid
+target_entity_type_id: paragraph
+target_bundle: card_grid
+default_langcode: site_default
+language_alterable: true

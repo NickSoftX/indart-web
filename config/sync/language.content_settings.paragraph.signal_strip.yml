@@ -1,0 +1,16 @@
+uuid: f86ad065-cb18-42e8-bfc2-86ba92af2939
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.signal_strip
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.signal_strip
+target_entity_type_id: paragraph
+target_bundle: signal_strip
+default_langcode: site_default
+language_alterable: true
