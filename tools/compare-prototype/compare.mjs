@@ -8,7 +8,7 @@
  * Pentru fiecare pagină × limbă × lățime măsoară, în prototip și în Drupal:
  *   - înălțimea fiecărei secțiuni, padding-ul de sus (până la primul text), x-ul primului text,
  *     mărimea titlului, culoarea de fundal;
- *   - imaginile: goale / neîncărcate / care nu umplu containerul;
+ *   - imaginile: container .ds-media gol, neîncărcate, sau care nu umplu containerul;
  *   - scroll orizontal pe pagină.
  * Scrie tools/compare-prototype/report/index.html (capturi alăturate + tabel) și report.json.
  * Cod de ieșire 1 dacă există diferențe peste toleranță — agentul NU dă push până nu e 0.
@@ -79,6 +79,10 @@ async function measure(page, selector, skip) {
         const ft = firstText(el);
         const h = el.querySelector('h1,h2,h3');
         const imgs = [...el.querySelectorAll('img')].filter(i => i.offsetParent !== null || getComputedStyle(i).position === 'absolute');
+        const emptyMedia = [...el.querySelectorAll('.ds-media')].filter(box => {
+          const img = box.querySelector('img');
+          return !img || !(img.getAttribute('src') || '').trim();
+        }).length;
         const badImgs = [];
         for (const i of imgs) {
           const ib = i.getBoundingClientRect();
@@ -95,7 +99,7 @@ async function measure(page, selector, skip) {
           tag: el.tagName.toLowerCase(), cls: (el.getAttribute('data-ds') || el.className || '').toString().split(' ').slice(0, 3).join('.'),
           top: Math.round(r.top + scrollY), h: Math.round(r.height), w: Math.round(r.width),
           padTop: ft ? Math.round(ft.y - (r.top + scrollY)) : null, x: ft ? Math.round(ft.x) : null, firstText: ft?.text || '',
-          headFs: h ? parseFloat(getComputedStyle(h).fontSize) : null, bg: bg(el), imgs: imgs.length, badImgs,
+          headFs: h ? parseFloat(getComputedStyle(h).fontSize) : null, bg: bg(el), imgs: imgs.length, emptyMedia, badImgs,
         };
       }),
     };
@@ -153,6 +157,7 @@ for (const key of pageKeys) {
           if (a.headFs && b.headFs && Math.abs(a.headFs - b.headFs) > TOL.font) row.diffs.push(`titlu ${b.headFs}px vs ${a.headFs}px`);
           if (a.bg !== b.bg) row.diffs.push(`fundal ${b.bg} vs ${a.bg}`);
           if (b.imgs < a.imgs) row.diffs.push(`imagini ${b.imgs} vs ${a.imgs}`);
+          if (b.emptyMedia) row.diffs.push(b.emptyMedia === 1 ? 'container imagine gol' : `containere imagine goale ×${b.emptyMedia}`);
           b.badImgs.forEach(m => row.diffs.push('imagine ' + m));
         }
         const tag = `${key}-${lang}-${vw}-${String(i + 1).padStart(2, '0')}`;

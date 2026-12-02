@@ -7,6 +7,9 @@
 
 declare(strict_types=1);
 
+use Drupal\file\Entity\File;
+use Drupal\file\FileInterface;
+use Drupal\media\Entity\Media;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
 use Drupal\menu_link_content\MenuLinkContentInterface;
 use Drupal\paragraphs\Entity\Paragraph;
@@ -131,14 +134,8 @@ function indart_site_deploy_homepage_components(): string {
     return 'Homepage already uses the approved components.';
   }
 
-  $media = static function (string $filename): int {
-    $fids = \Drupal::entityQuery('file')->accessCheck(FALSE)->condition('filename', $filename)->range(0, 1)->execute();
-    $fid = (int) (reset($fids) ?: 0);
-    if ($fid === 0) {
-      return 0;
-    }
-    $mids = \Drupal::entityQuery('media')->accessCheck(FALSE)->condition('field_media_image.target_id', $fid)->range(0, 1)->execute();
-    return (int) (reset($mids) ?: 0);
+  $media = static function (string $uri, string $alt = ''): int {
+    return _indart_site_media_for_uri($uri, $alt);
   };
   $ref = static function (Paragraph $paragraph): array {
     return [
@@ -176,9 +173,9 @@ function indart_site_deploy_homepage_components(): string {
   };
 
   $directions = [
-    $card(['title' => "Mobilier\nde colecție.", 'subtitle' => 'Canapele, paturi, dulapuri și piese gata de ales din catalog.', 'kicker' => '01 / COLECȚII', 'uri' => 'internal:/catalog'], ['title' => "Мебель\nиз коллекций.", 'subtitle' => 'Диваны, кровати, шкафы и модели из каталога.', 'kicker' => '01 / КОЛЛЕКЦИИ'], $media('50e43d02ed8c-362318_d81cc153db53400ea333f1de6ba1e6f2-mv2.jpg')),
-    $card(['title' => "Mobilier\nla comandă.", 'subtitle' => 'Dulapuri, dressinguri, livinguri, birouri și spații comerciale.', 'kicker' => '02 / PERSONALIZARE', 'uri' => 'entity:node/12'], ['title' => "Мебель\nна заказ.", 'subtitle' => 'Шкафы, гардеробные, гостиные, кабинеты и коммерческие пространства.', 'kicker' => '02 / ИНДИВИДУАЛЬНО'], $media('2d7fdfa708cbc05c57a68daed23186b091ef1a98.jpg')),
-    $card(['title' => "Bucătării\nla comandă.", 'subtitle' => 'Proiectare, ergonomie și finisaje adaptate casei tale.', 'kicker' => '03 / BUCĂTĂRII', 'uri' => 'internal:/mobila-la-comanda#bucatarii'], ['title' => "Кухни\nна заказ.", 'subtitle' => 'Проектирование, эргономика и отделка под ваш дом.', 'kicker' => '03 / КУХНИ'], $media('362318_981395b4b37c4fb88cfba9c5df936841-mv2.png.png')),
+    $card(['title' => "Mobilier\nde colecție.", 'subtitle' => 'Canapele, paturi, dulapuri și piese gata de ales din catalog.', 'kicker' => '01 / COLECȚII', 'uri' => 'internal:/catalog'], ['title' => "Мебель\nиз коллекций.", 'subtitle' => 'Диваны, кровати, шкафы и модели из каталога.', 'kicker' => '01 / КОЛЛЕКЦИИ'], $media('public://seed/50e43d02ed8c-362318_d81cc153db53400ea333f1de6ba1e6f2-mv2.jpg', 'Mobilier de colecție')),
+    $card(['title' => "Mobilier\nla comandă.", 'subtitle' => 'Dulapuri, dressinguri, livinguri, birouri și spații comerciale.', 'kicker' => '02 / PERSONALIZARE', 'uri' => 'entity:node/12'], ['title' => "Мебель\nна заказ.", 'subtitle' => 'Шкафы, гардеробные, гостиные, кабинеты и коммерческие пространства.', 'kicker' => '02 / ИНДИВИДУАЛЬНО'], $media('public://seed/custom-furniture/images/2d7fdfa708cbc05c57a68daed23186b091ef1a98.jpg', 'Mobilier la comandă')),
+    $card(['title' => "Bucătării\nla comandă.", 'subtitle' => 'Proiectare, ergonomie și finisaje adaptate casei tale.', 'kicker' => '03 / BUCĂTĂRII', 'uri' => 'internal:/mobila-la-comanda#bucatarii'], ['title' => "Кухни\nна заказ.", 'subtitle' => 'Проектирование, эргономика и отделка под ваш дом.', 'kicker' => '03 / КУХНИ'], $media('public://seed/media/362318_981395b4b37c4fb88cfba9c5df936841-mv2.png.png', 'Bucătării la comandă')),
   ];
   $components = [];
   $components[] = $save('directions_hero', [
@@ -217,15 +214,15 @@ function indart_site_deploy_homepage_components(): string {
 
   $catalogCards = [];
   $catalog = [
-    ['Dormitor', 'Paturi, seturi, saltele, noptiere', 'Спальня', 'Кровати, гарнитуры, матрасы', 'entity:taxonomy_term/2', '362318_1308a2aecd554841bf37f57b627ec7cd-mv2.png.png'],
-    ['Mobilier tapițat', 'Canapele extensibile, modulare, lounge', 'Мягкая мебель', 'Раскладные, модульные, лаунж', 'entity:taxonomy_term/1', '362318_6934d090ba334ce5ae380a475e11687e-mv2.png.png'],
-    ['Dulapuri', 'Uși glisante, dressinguri', 'Шкафы', 'Купе, гардеробные', 'entity:taxonomy_term/3', '362318_4958beb33bf740d09259a139f1355240-mv2.jpeg.jpeg'],
-    ['Mobilier living', 'Comode și sisteme TV', 'Гостиная', 'Комоды и ТВ-системы', 'entity:taxonomy_term/4', '362318_3042fae7f12e4d3d9c290e0c2acb533c-mv2.jpeg.jpeg'],
-    ['Home office', 'Birouri, biblioteci, depozitare', 'Домашний офис', 'Столы, стеллажи, хранение', 'entity:taxonomy_term/5', '362318_0e5c06b66b744e25bf21cfcfc80c224e-mv2.jpeg.jpeg'],
-    ['Mobilier comercial', 'Birouri, recepții, HoReCa', 'Коммерческая мебель', 'Офисы, ресепшн, HoReCa', 'entity:taxonomy_term/6', '362318_0d63de99f995457e9630adf4cafdc67e-mv2.png.png'],
+    ['Dormitor', 'Paturi, seturi, saltele, noptiere', 'Спальня', 'Кровати, гарнитуры, матрасы', 'entity:taxonomy_term/2', 'public://seed/media/362318_1308a2aecd554841bf37f57b627ec7cd-mv2.png.png'],
+    ['Mobilier tapițat', 'Canapele extensibile, modulare, lounge', 'Мягкая мебель', 'Раскладные, модульные, лаунж', 'entity:taxonomy_term/1', 'public://seed/media/362318_6934d090ba334ce5ae380a475e11687e-mv2.png.png'],
+    ['Dulapuri', 'Uși glisante, dressinguri', 'Шкафы', 'Купе, гардеробные', 'entity:taxonomy_term/3', 'public://seed/media/362318_4958beb33bf740d09259a139f1355240-mv2.jpeg.jpeg'],
+    ['Mobilier living', 'Comode și sisteme TV', 'Гостиная', 'Комоды и ТВ-системы', 'entity:taxonomy_term/4', 'public://seed/media/362318_3042fae7f12e4d3d9c290e0c2acb533c-mv2.jpeg.jpeg'],
+    ['Home office', 'Birouri, biblioteci, depozitare', 'Домашний офис', 'Столы, стеллажи, хранение', 'entity:taxonomy_term/5', 'public://seed/media/362318_0e5c06b66b744e25bf21cfcfc80c224e-mv2.jpeg.jpeg'],
+    ['Mobilier comercial', 'Birouri, recepții, HoReCa', 'Коммерческая мебель', 'Офисы, ресепшн, HoReCa', 'entity:taxonomy_term/6', 'public://seed/media/362318_0d63de99f995457e9630adf4cafdc67e-mv2.png.png'],
   ];
   foreach ($catalog as $row) {
-    $catalogCards[] = $card(['title' => $row[0], 'subtitle' => $row[1], 'uri' => $row[4]], ['title' => $row[2], 'subtitle' => $row[3]], $media($row[5]));
+    $catalogCards[] = $card(['title' => $row[0], 'subtitle' => $row[1], 'uri' => $row[4]], ['title' => $row[2], 'subtitle' => $row[3]], $media($row[5], $row[0]));
   }
   $components[] = $save('section_heading', [
     'field_eyebrow' => '01 / Mobilier de colecție',
@@ -249,7 +246,7 @@ function indart_site_deploy_homepage_components(): string {
     'field_rich_title' => $html('Creat pentru<br>spațiul tău.'),
     'field_text' => [$html('<p>De la dulapuri și dressinguri până la livinguri, birouri și mobilier pentru spații comerciale. Pornim de la dimensiunile, obiceiurile și bugetul tău.</p>')],
     'field_link' => ['uri' => 'entity:node/12', 'title' => 'Descoperă mobilierul la comandă'],
-    'field_image' => ['target_id' => $media('0265e90a2e8232d136390144d97d5d286138ba59.jpg')],
+    'field_image' => ['target_id' => $media('public://seed/custom-furniture/images/0265e90a2e8232d136390144d97d5d286138ba59.jpg', 'Mobilier la comandă')],
     'field_facts' => array_map($ref, $facts),
   ], [
     'field_eyebrow' => '02 / Мебель на заказ',
@@ -272,7 +269,7 @@ function indart_site_deploy_homepage_components(): string {
     'field_rich_title' => $html('Totul la<br>locul lui.'),
     'field_text' => [$html('<p>Ergonomie, depozitare, materiale și finisaje — într-un proiect gândit pentru fiecare zi.</p>')],
     'field_link' => ['uri' => 'internal:/mobila-la-comanda#bucatarii', 'title' => 'Vezi bucătăriile'],
-    'field_image' => ['target_id' => $media('eda0895d014cb689ebecdf569c6c4bbe56786442.jpg')],
+    'field_image' => ['target_id' => $media('public://seed/custom-furniture/images/eda0895d014cb689ebecdf569c6c4bbe56786442.jpg', 'Bucătărie la comandă')],
   ], [
     'field_eyebrow' => 'Одно пространство · одно решение',
     'field_rich_title' => $html('Всё на<br>своих местах.'),
@@ -319,14 +316,8 @@ function indart_site_deploy_homepage_components_rest(): string {
     }
   }
 
-  $media = static function (string $filename): int {
-    $fids = \Drupal::entityQuery('file')->accessCheck(FALSE)->condition('filename', $filename)->range(0, 1)->execute();
-    $fid = (int) (reset($fids) ?: 0);
-    if ($fid === 0) {
-      return 0;
-    }
-    $mids = \Drupal::entityQuery('media')->accessCheck(FALSE)->condition('field_media_image.target_id', $fid)->range(0, 1)->execute();
-    return (int) (reset($mids) ?: 0);
+  $media = static function (string $uri, string $alt = ''): int {
+    return _indart_site_media_for_uri($uri, $alt);
   };
   $ref = static function (Paragraph $paragraph): array {
     return ['target_id' => $paragraph->id(), 'target_revision_id' => $paragraph->getRevisionId()];
@@ -358,13 +349,13 @@ function indart_site_deploy_homepage_components_rest(): string {
   ]);
   $images = [];
   foreach ([
-    '8dad8f8be424f85bff62c1b4cd3ec27a11e2eed2.jpg',
-    '3671d714696e465543efbb6b9abb32388972fbd3.jpg',
-    'cb06ed4ae9009b45fcd199c10245ed2b4383fa48.jpg',
-    '16f7d89524f993bb66a6f6d617d53c28e2324ad9.jpg',
-    '857c8804986ff37527949d763e9ed0688bca19ef.jpg',
-  ] as $filename) {
-    $mid = $media($filename);
+    'public://seed/custom-furniture/images/8dad8f8be424f85bff62c1b4cd3ec27a11e2eed2.jpg',
+    'public://seed/custom-furniture/images/3671d714696e465543efbb6b9abb32388972fbd3.jpg',
+    'public://seed/custom-furniture/images/cb06ed4ae9009b45fcd199c10245ed2b4383fa48.jpg',
+    'public://seed/custom-furniture/images/16f7d89524f993bb66a6f6d617d53c28e2324ad9.jpg',
+    'public://seed/custom-furniture/images/857c8804986ff37527949d763e9ed0688bca19ef.jpg',
+  ] as $uri) {
+    $mid = $media($uri, 'Proiect INDART');
     if ($mid > 0) {
       $images[] = ['target_id' => $mid];
     }
@@ -546,6 +537,79 @@ function indart_site_deploy_homepage_sections(): string {
 }
 
 /**
+ * Fill empty homepage card images from stable file URIs.
+ *
+ * field_card_image_media is not translatable, so one write covers RO and RU.
+ */
+function indart_site_deploy_homepage_card_images(): string {
+  $node = \Drupal::entityTypeManager()->getStorage('node')->load(24);
+  if (!$node || !$node->hasField('field_components')) {
+    return 'Homepage node 24 was not found.';
+  }
+  $map = [
+    'Mobilier de colecție.' => 'public://seed/50e43d02ed8c-362318_d81cc153db53400ea333f1de6ba1e6f2-mv2.jpg',
+    'Mobilier la comandă.' => 'public://seed/custom-furniture/images/2d7fdfa708cbc05c57a68daed23186b091ef1a98.jpg',
+    'Bucătării la comandă.' => 'public://seed/media/362318_981395b4b37c4fb88cfba9c5df936841-mv2.png.png',
+    'Dormitor' => 'public://seed/media/362318_1308a2aecd554841bf37f57b627ec7cd-mv2.png.png',
+    'Mobilier tapițat' => 'public://seed/media/362318_6934d090ba334ce5ae380a475e11687e-mv2.png.png',
+    'Dulapuri' => 'public://seed/media/362318_4958beb33bf740d09259a139f1355240-mv2.jpeg.jpeg',
+    'Mobilier living' => 'public://seed/media/362318_3042fae7f12e4d3d9c290e0c2acb533c-mv2.jpeg.jpeg',
+    'Home office' => 'public://seed/media/362318_0e5c06b66b744e25bf21cfcfc80c224e-mv2.jpeg.jpeg',
+    'Mobilier comercial' => 'public://seed/media/362318_0d63de99f995457e9630adf4cafdc67e-mv2.png.png',
+  ];
+  $filled = [];
+  $missing = [];
+  $walk = static function ($paragraph) use (&$walk, $map, &$filled, &$missing): void {
+    if (!$paragraph || !method_exists($paragraph, 'bundle')) {
+      return;
+    }
+    if ($paragraph->bundle() === 'image_card' && $paragraph->hasField('field_card_image_media')) {
+      $card = $paragraph->getUntranslated();
+      $normalized = preg_replace('/\s+/u', ' ', (string) $card->get('field_card_title')->value);
+      $title = trim(is_string($normalized) ? $normalized : '');
+      if ($card->get('field_card_image_media')->isEmpty()) {
+        $uri = $map[$title] ?? '';
+        if ($uri === '') {
+          \Drupal::logger('indart_site')->warning('Homepage card "@title" has no image and no known file.', ['@title' => $title]);
+          $missing[] = $title;
+        }
+        else {
+          $mid = _indart_site_media_for_uri($uri, $title);
+          if ($mid > 0) {
+            $card->setNewRevision(FALSE);
+            $card->set('field_card_image_media', ['target_id' => $mid]);
+            $card->save();
+            $filled[] = $title;
+          }
+          else {
+            $missing[] = $title;
+          }
+        }
+      }
+    }
+    foreach ($paragraph->getFields() as $field) {
+      if ($field->getFieldDefinition()->getType() !== 'entity_reference_revisions') {
+        continue;
+      }
+      foreach ($field->referencedEntities() as $child) {
+        $walk($child);
+      }
+    }
+  };
+  foreach ($node->get('field_components')->referencedEntities() as $component) {
+    $walk($component);
+  }
+  if ($filled === [] && $missing === []) {
+    return 'Homepage card images already set.';
+  }
+  $message = $filled === [] ? 'No homepage card images were filled.' : 'Filled homepage card images: ' . implode(', ', $filled) . '.';
+  if ($missing !== []) {
+    $message .= ' Missing: ' . implode(', ', $missing) . '.';
+  }
+  return $message;
+}
+
+/**
  * Create or update one menu link, stamped with indart_key for reruns.
  *
  * @param array<string, mixed> $values
@@ -639,6 +703,90 @@ function _indart_site_menu_disable(string $menuName, string $uri): void {
       $link->save();
     }
   }
+}
+
+/**
+ * Resolve a media image by file URI, creating it from the file when needed.
+ *
+ * Accepts the doubled extensions stored on disk (.png.png, .jpeg.jpeg) and
+ * the single-extension form of the same file.
+ */
+function _indart_site_media_for_uri(string $uri, string $alt = ''): int {
+  $file = NULL;
+  $storage = \Drupal::entityTypeManager()->getStorage('file');
+  foreach (_indart_site_uri_candidates($uri) as $candidate) {
+    $existing = $storage->loadByProperties(['uri' => $candidate]);
+    $found = reset($existing);
+    if ($found) {
+      $file = $found;
+      break;
+    }
+    $realpath = \Drupal::service('file_system')->realpath($candidate);
+    if (is_string($realpath) && is_file($realpath)) {
+      $file = File::create([
+        'uri' => $candidate,
+        'status' => FileInterface::STATUS_PERMANENT,
+        'uid' => 1,
+      ]);
+      $file->save();
+      break;
+    }
+  }
+  if (!$file) {
+    \Drupal::logger('indart_site')->warning('Homepage image file not found: @uri', ['@uri' => $uri]);
+    return 0;
+  }
+
+  $mids = \Drupal::entityQuery('media')
+    ->accessCheck(FALSE)
+    ->condition('bundle', 'image')
+    ->condition('field_media_image.target_id', $file->id())
+    ->sort('mid')
+    ->range(0, 1)
+    ->execute();
+  if ($mids !== []) {
+    return (int) reset($mids);
+  }
+
+  $label = $alt !== '' ? $alt : $file->getFilename();
+  $media = Media::create([
+    'bundle' => 'image',
+    'name' => $label,
+    'status' => TRUE,
+    'uid' => 1,
+    'field_media_image' => [
+      'target_id' => $file->id(),
+      'alt' => $label,
+    ],
+  ]);
+  $media->save();
+  return (int) $media->id();
+}
+
+/**
+ * URI variants for files imported with a doubled extension.
+ *
+ * @return string[]
+ *   Candidate URIs, exact match first.
+ */
+function _indart_site_uri_candidates(string $uri): array {
+  $candidates = [$uri];
+  $pairs = ['.png.png' => '.png', '.jpeg.jpeg' => '.jpeg', '.jpg.jpg' => '.jpg'];
+  foreach ($pairs as $doubled => $single) {
+    if (str_ends_with($uri, $doubled)) {
+      $candidates[] = substr($uri, 0, -strlen($doubled)) . $single;
+    }
+    elseif (str_ends_with($uri, $single)) {
+      $candidates[] = substr($uri, 0, -strlen($single)) . $doubled;
+    }
+  }
+  if (str_ends_with($uri, '.jpeg')) {
+    $candidates[] = substr($uri, 0, -5) . '.jpg';
+  }
+  elseif (str_ends_with($uri, '.jpg')) {
+    $candidates[] = substr($uri, 0, -4) . '.jpeg';
+  }
+  return array_values(array_unique($candidates));
 }
 
 /**
