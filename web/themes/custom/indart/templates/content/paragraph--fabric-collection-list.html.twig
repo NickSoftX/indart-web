@@ -5,7 +5,7 @@
       {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
     {% endif %}
     {% for collection in fabric_collections|default([]) %}
-      <article class="ds-fabric"{% if collection.id %} id="{{ collection.id }}"{% endif %}>
+      <article class="ds-fabric ds-reveal"{% if collection.id %} id="{{ collection.id }}"{% endif %}>
         <div>
           {% if collection.kicker %}<p class="ds-eyebrow ds-eyebrow--plain">{{ collection.kicker }}</p>{% endif %}
           {% if collection.name %}<h3 class="ds-t-h2">{{ collection.name|upper }}</h3>{% endif %}

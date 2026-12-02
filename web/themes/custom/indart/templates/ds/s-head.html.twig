@@ -3,7 +3,7 @@
 {% endif %}
 {% if heading %}
   {% set link = heading.field_link is defined ? heading.field_link.0 : null %}
-  <div class="ds-s-head">
+  <div class="ds-s-head ds-reveal">
     <div>
       {% if heading.field_eyebrow.value %}<p class="ds-eyebrow">{{ heading.field_eyebrow.value }}</p>{% endif %}
       {% if heading.field_rich_title.processed %}

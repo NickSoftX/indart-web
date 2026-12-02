@@ -1,5 +1,5 @@
 {% set tag_label = tag|default(tagline|default(''))|trim %}
-{% set card_classes = ['ds-card'] %}
+{% set card_classes = ['ds-card', 'ds-reveal'] %}
 {% if tall %}
   {% set card_classes = card_classes|merge(['ds-card--tall']) %}
 {% endif %}

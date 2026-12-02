@@ -53,7 +53,7 @@
       {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
         {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
       {% endif %}
-      <div class="ds-mosaic" data-zoom-group>
+      <div class="ds-mosaic ds-reveal" data-zoom-group>
         {{ indart_views_block(paragraph) }}
       </div>
     </div>

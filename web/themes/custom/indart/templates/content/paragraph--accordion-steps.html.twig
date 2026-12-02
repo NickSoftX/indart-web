@@ -18,7 +18,7 @@
         {% set step = step.getTranslation(indart_langcode()) %}
       {% endif %}
       {% if step %}
-        <div class="ds-step">
+        <div class="ds-step ds-reveal">
           {% if step.field_step_label.value %}<span class="ds-step__n">{{ step.field_step_label.value }}</span>{% endif %}
           {% if step.field_title.value %}<h3>{% include '@indart/ds/lines.html.twig' with {text: step.field_title.value} only %}</h3>{% endif %}
           {% if step.field_text.processed %}<div>{{ step.field_text.processed|raw }}</div>{% endif %}

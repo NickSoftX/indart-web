@@ -14,7 +14,7 @@
     {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
       {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
     {% endif %}
-  <div class="ds-mosaic" data-zoom-group>
+  <div class="ds-mosaic ds-reveal" data-zoom-group>
     {% for image in grid.images %}
       <figure class="{{ loop.index0 == 0 ? 'ds-m-wide' : (loop.index0 == 1 ? 'ds-m-tall' : '') }}">
         <span class="ds-media">{{ image.markup }}</span>

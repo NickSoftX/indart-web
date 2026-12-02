@@ -96,8 +96,9 @@ section.ds-section[data-ds="offer-form"]{padding-top:clamp(96px,11.2vw,176px)}
 .ds-fabric__list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .ds-fabric__list figure{position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#e6e8e3}
 .ds-fabric__list picture,.ds-fabric__list img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-.ds-fabric__list figcaption{position:absolute;inset:auto 0 0;padding:26px 10px 10px;background:linear-gradient(transparent,#000a);color:#fff;font-size:12px}
-@media (max-width:680px){.ds-fabric__list figcaption{font-size:10px;line-height:1.6;padding:18px 6px 6px}}
+.ds-fabric__list figcaption{position:absolute;inset:auto 0 0;padding:26px 10px 10px;background:linear-gradient(transparent,#000a);color:#fff;font-size:12px;opacity:0;transition:.2s}
+.ds-fabric__list figure:hover figcaption,.ds-fabric__list figure:focus-within figcaption{opacity:1}
+@media (max-width:680px){.ds-fabric__list figcaption{opacity:1;font-size:10px;line-height:1.6;padding:18px 6px 6px}}
 .ds-interior{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:12px}
 .ds-interior .ds-media{display:block;width:100%;height:clamp(320px,34vw,600px)}
 .ds-interior__side{display:grid;gap:12px}
