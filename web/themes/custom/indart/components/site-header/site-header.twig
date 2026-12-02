@@ -75,7 +75,7 @@
       {% if cta_label and cta_url %}
         <a class="btn btn--dark" href="{{ cta_url }}">{{ cta_label }}</a>
       {% endif %}
-      <button class="burger" type="button" aria-controls="drawer" aria-expanded="false" id="burger"{% if menu_open_label %} aria-label="{{ menu_open_label }}"{% endif %}>
+      <button class="burger" type="button" aria-controls="drawer" aria-expanded="false" id="burger"{% if menu_open_label %} aria-label="{{ menu_open_label }}"{% endif %}{% if menu_open_label %} data-label-open="{{ menu_open_label }}"{% endif %}{% if chrome.menu_close_label %} data-label-close="{{ chrome.menu_close_label }}"{% endif %}>
         <span></span>
       </button>
     </div>

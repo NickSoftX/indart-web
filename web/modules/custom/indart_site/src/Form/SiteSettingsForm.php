@@ -133,6 +133,11 @@ final class SiteSettingsForm extends ConfigFormBase {
       "#title" => $this->t("Open menu label"),
       "#default_value" => $config->get("chrome.menu_open_label") ?? "",
     ];
+    $form["chrome"]["chrome_menu_close_label"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Close menu label"),
+      "#default_value" => $config->get("chrome.menu_close_label") ?? "",
+    ];
     $form["chrome"]["chrome_nav_label"] = [
       "#type" => "textfield",
       "#title" => $this->t("Main navigation label"),
@@ -218,6 +223,7 @@ final class SiteSettingsForm extends ConfigFormBase {
       ->set("chrome.footer_brand", (string) $form_state->getValue("chrome_footer_brand"))
       ->set("chrome.skip_label", (string) $form_state->getValue("chrome_skip_label"))
       ->set("chrome.menu_open_label", (string) $form_state->getValue("chrome_menu_open_label"))
+      ->set("chrome.menu_close_label", (string) $form_state->getValue("chrome_menu_close_label"))
       ->set("chrome.nav_label", (string) $form_state->getValue("chrome_nav_label"))
       ->set("chrome.drawer_nav_label", (string) $form_state->getValue("chrome_drawer_nav_label"))
       ->set("chrome.messenger_toggle", (string) $form_state->getValue("chrome_messenger_toggle"))

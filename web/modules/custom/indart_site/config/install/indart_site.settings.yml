@@ -19,6 +19,7 @@ chrome:
   footer_brand: 'Mobilier de colecție, mobilier la comandă și bucătării. Producător în Chișinău din 2004.'
   skip_label: 'Sari la conținut'
   menu_open_label: Meniu
+  menu_close_label: 'Închide meniul'
   messenger_toggle: Scrie-ne
   messenger_call: 'Sună acum'
   nav_label: 'Meniu principal'

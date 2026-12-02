@@ -5,6 +5,7 @@ chrome:
   footer_brand: 'Мебель из коллекций, мебель на заказ и кухни. Производитель в Кишинёве с 2004 года.'
   skip_label: 'Перейти к содержанию'
   menu_open_label: Меню
+  menu_close_label: 'Закрыть меню'
   messenger_toggle: Написать
   messenger_call: Позвонить
   nav_label: 'Главное меню'

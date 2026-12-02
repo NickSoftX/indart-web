@@ -12,6 +12,10 @@
           drawer.classList.toggle("is-open", open);
           burger.setAttribute("aria-expanded", open ? "true" : "false");
           document.body.classList.toggle("is-locked", open);
+          const label = open ? burger.dataset.labelClose : burger.dataset.labelOpen;
+          if (label) {
+            burger.setAttribute("aria-label", label);
+          }
         };
 
         burger.addEventListener("click", () => {

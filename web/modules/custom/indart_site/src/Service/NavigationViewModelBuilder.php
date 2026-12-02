@@ -398,6 +398,7 @@ final class NavigationViewModelBuilder {
       "footer_brand" => (string) ($config->get("chrome.footer_brand") ?? ""),
       "skip_label" => (string) ($config->get("chrome.skip_label") ?? ""),
       "menu_open_label" => (string) ($config->get("chrome.menu_open_label") ?? ""),
+      "menu_close_label" => (string) ($config->get("chrome.menu_close_label") ?? ""),
       "messenger_toggle" => (string) ($config->get("chrome.messenger_toggle") ?? ""),
       "messenger_call" => (string) ($config->get("chrome.messenger_call") ?? ""),
       "nav_label" => (string) ($config->get("chrome.nav_label") ?? ""),

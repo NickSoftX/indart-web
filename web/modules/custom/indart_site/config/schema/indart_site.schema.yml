@@ -71,6 +71,9 @@ indart_site.settings:
         menu_open_label:
           type: label
           label: 'Open menu label'
+        menu_close_label:
+          type: label
+          label: 'Close menu label'
         messenger_toggle:
           type: label
           label: 'Messenger toggle label'

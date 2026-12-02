@@ -55,8 +55,9 @@
 .footer__bottom .block .field--name-body{margin:0}
 .footer__bottom .block .field--name-body > *:first-child{margin-top:0}
 .footer__bottom .block .field--name-body > *:last-child{margin-bottom:0}
-.footer__bottom .menu{display:flex;flex-wrap:wrap;gap:8px 14px}
+.footer__bottom .menu{display:flex;flex-wrap:wrap;align-items:center;gap:0}
 .footer__bottom .menu li+li{margin-top:0}
+.footer__bottom .menu li+li::before{content:"·";margin:0 8px;color:#8f978d}
 .footer a:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
 
 @media (max-width:1100px){
