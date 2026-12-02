@@ -1775,137 +1775,59 @@ function _indart_site_paragraph_ref(array $bundles): array {
 }
 
 /**
- * Let section containers embed one section heading.
+ * Configuration for section headings ships in config/sync.
  */
 function indart_site_update_9024(): string {
-  _indart_site_ensure_storage('field_heading', 'entity_reference_revisions', ['target_type' => 'paragraph'], 1, ['entity_reference_revisions']);
-  _indart_site_ensure_storage('field_form_title', 'string', ['max_length' => 255]);
-  $ref = _indart_site_paragraph_ref(['section_heading' => 'section_heading']);
-  foreach (['card_grid', 'image_grid', 'accordion_steps', 'image_text'] as $bundle) {
-    _indart_site_ensure_instance($bundle, 'field_heading', 'field_heading', 'Heading', 'entity_reference_revisions', $ref);
-    _indart_site_form_component($bundle, 'field_heading', 'paragraphs');
-  }
-  _indart_site_ensure_instance('lead_form', 'field_form_title', 'field_form_title', 'Form title', 'string');
-  _indart_site_form_component('lead_form', 'field_form_title', 'string_textfield');
-  _indart_site_ensure_instance('lead_form', 'field_eyebrow', 'field_eyebrow', 'Eyebrow', 'string');
-  _indart_site_form_component('lead_form', 'field_eyebrow', 'string_textfield');
-  return 'Section containers can embed a heading, and the lead form has an eyebrow and panel title.';
+  return 'Configurația vine din config/sync.';
 }
 
 /**
- * Create the short homepage consultation webform.
+ * The consultation webform ships in config/sync.
  */
 function indart_site_update_9025(): string {
-  if (\Drupal\webform\Entity\Webform::load('consultatie')) {
-    return 'Consultation webform already exists.';
-  }
-  $elements = [
-    'name' => [
-      '#type' => 'textfield',
-      '#title' => 'Nume',
-      '#required' => TRUE,
-    ],
-    'phone' => [
-      '#type' => 'tel',
-      '#title' => 'Telefon',
-      '#required' => TRUE,
-    ],
-    'interest' => [
-      '#type' => 'select',
-      '#title' => 'Ce te interesează?',
-      '#required' => TRUE,
-      '#empty_option' => '- Selectează -',
-      '#options' => [
-        'colectie' => 'Mobilier de colecție',
-        'comanda' => 'Mobilier la comandă',
-        'bucatarie' => 'Bucătărie la comandă',
-        'altceva' => 'Altceva',
-      ],
-    ],
-    'message' => [
-      '#type' => 'textarea',
-      '#title' => 'Mesaj',
-      '#rows' => 4,
-    ],
-    'language' => ['#type' => 'hidden', '#title' => 'Limba'],
-    'page_url' => ['#type' => 'hidden', '#title' => 'URL'],
-    'source' => ['#type' => 'hidden', '#title' => 'Sursă', '#default_value' => 'homepage'],
-    'company_website' => ['#type' => 'textfield', '#title' => ''],
-    'consent' => [
-      '#type' => 'checkbox',
-      '#title' => 'Sunt de acord cu prelucrarea datelor personale conform <a href="/termeni">termenilor</a>.',
-      '#required' => TRUE,
-    ],
-    'actions' => ['#type' => 'webform_actions', '#submit__label' => 'Trimite solicitarea'],
-  ];
-  $webform = \Drupal\webform\Entity\Webform::create([
-    'id' => 'consultatie',
-    'title' => 'Consultație',
-  ]);
-  $webform->setElements($elements);
-  $webform->setSetting('ajax', TRUE);
-  $webform->setSetting('confirmation_message', '<p>Mulțumim! Te contactăm în cel mult o zi lucrătoare.</p>');
-  $manager = \Drupal::service('plugin.manager.webform.handler');
-  $webform->addWebformHandler($manager->createInstance('indart_softxerp_lead', [
-    'handler_id' => 'softxerp_lead_queue',
-    'label' => 'INDART softxERP lead queue',
-    'settings' => [
-      'lead_type' => 'homepage',
-      'states' => ['completed'],
-      'field_map' => [
-        'name' => 'name',
-        'phone' => 'phone',
-        'message' => 'message',
-        'language' => 'language',
-        'page_url' => 'page_url',
-        'source' => 'source',
-        'category' => 'interest',
-      ],
-    ],
-  ]));
-  $webform->save();
-
-  _indart_site_consultatie_ru_override();
-  return 'Homepage consultation webform created.';
+  return 'Configurația vine din config/sync.';
 }
 
 /**
- * Store the RU consultation form as a YAML string, not a nested array.
+ * The Russian consultation form ships in config/sync.
  */
 function indart_site_update_9026(): string {
-  _indart_site_consultatie_ru_override();
-  return 'RU consultation webform translation stored as YAML.';
+  return 'Configurația vine din config/sync.';
 }
 
 /**
- * Write the RU config translation for the consultation webform.
+ * Align config created by 9024–9026 with the UUIDs in config/sync.
  */
-function _indart_site_consultatie_ru_override(): void {
-  $elements = <<<'YAML'
-name:
-  '#title': 'Имя'
-phone:
-  '#title': 'Телефон'
-interest:
-  '#title': 'Что вас интересует?'
-  '#empty_option': '- Выберите -'
-  '#options':
-    colectie: 'Мебель из коллекций'
-    comanda: 'Мебель на заказ'
-    bucatarie: 'Кухня на заказ'
-    altceva: 'Другое'
-message:
-  '#title': 'Сообщение'
-consent:
-  '#title': 'Согласен(на) с обработкой персональных данных согласно <a href="/ru/usloviya">условиям</a>.'
-actions:
-  '#submit__label': 'Отправить заявку'
-YAML;
-  $ru = \Drupal::languageManager()->getLanguageConfigOverride('ru', 'webform.webform.consultatie');
-  $ru->set('title', 'Консультация');
-  $ru->set('elements', $elements);
-  $ru->set('settings', [
-    'confirmation_message' => '<p>Спасибо! Мы свяжемся с вами в течение рабочего дня.</p>',
-  ]);
-  $ru->save();
+function indart_site_update_9027(): string {
+  $names = [
+    'field.storage.paragraph.field_heading',
+    'field.storage.paragraph.field_form_title',
+    'field.field.paragraph.accordion_steps.field_heading',
+    'field.field.paragraph.card_grid.field_heading',
+    'field.field.paragraph.image_grid.field_heading',
+    'field.field.paragraph.image_text.field_heading',
+    'field.field.paragraph.lead_form.field_eyebrow',
+    'field.field.paragraph.lead_form.field_form_title',
+    'webform.webform.consultatie',
+  ];
+  $sync = \Drupal::service('config.storage.sync');
+  $factory = \Drupal::configFactory();
+  $aligned = [];
+  foreach ($names as $name) {
+    if (!$sync->exists($name)) {
+      continue;
+    }
+    $active = $factory->getEditable($name);
+    if ($active->isNew()) {
+      continue;
+    }
+    $syncUuid = $sync->read($name)['uuid'] ?? '';
+    if ($syncUuid !== '' && $active->get('uuid') !== $syncUuid) {
+      $active->set('uuid', $syncUuid)->save(TRUE);
+      $aligned[] = $name;
+    }
+  }
+  return $aligned === []
+    ? 'Configurația vine din config/sync.'
+    : 'UUID-uri aliniate cu config/sync: ' . implode(', ', $aligned);
 }
