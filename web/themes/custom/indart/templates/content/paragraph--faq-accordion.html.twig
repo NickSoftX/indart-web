@@ -1,6 +1,6 @@
 {% if paragraph.field_eyebrow.value or paragraph.field_intro.value %}
-  {{ attach_library('indart/design-final') }}
-  <section{{ attributes.addClass(['ds-section', 'df']) }}>
+  {{ attach_library('indart/ds-faq') }}
+  <section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'faq') }}>
     <div class="ds-wrap ds-faq__grid">
       <div>
         {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}

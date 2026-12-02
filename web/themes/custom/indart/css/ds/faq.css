@@ -1,0 +1,13 @@
+.ds-section[data-ds="faq"]{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 28px)}
+.ds-faq__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px 7vw}
+.ds-faq__grid .ds-eyebrow{margin-bottom:22px}
+.ds-faq__grid>div:first-child p{margin-top:22px;max-width:380px}
+.ds-acc{border-top:1px solid #ccd2c7}
+.ds-acc details{border-bottom:1px solid #ccd2c7}
+.ds-acc summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;list-style:none;font-size:clamp(16px,1.25vw,19px);line-height:1.4}
+.ds-acc summary::-webkit-details-marker{display:none}
+.ds-acc summary::after{content:"+";flex:none;width:34px;height:34px;display:grid;place-items:center;border:1px solid currentColor;font-size:20px;transition:.2s}
+.ds-acc details[open] summary::after{content:"−";background:var(--lime);border-color:var(--lime)}
+.ds-acc details>div{padding:0 50px 24px 0;color:var(--muted);font-size:15px;line-height:1.7}
+@media (max-width:1100px){.ds-faq__grid{grid-template-columns:1fr}}
+@media (max-width:680px){.ds-acc details>div{padding-right:0}}

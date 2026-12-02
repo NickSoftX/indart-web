@@ -1,27 +1,11 @@
 {% set modern_heading = paragraph.field_rich_title.value or paragraph.field_eyebrow.value or paragraph.field_link.uri %}
 {% if modern_heading %}
-  {{ attach_library('indart/design-final') }}
-  {% set link = paragraph.field_link.0 %}
-  <div{{ attributes.addClass('df') }}>
-    <div class="ds-s-head">
-      <div>
-        {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
-        {% if paragraph.field_rich_title.processed %}
-          <h2 class="ds-t-h2">{{ paragraph.field_rich_title.processed|raw }}</h2>
-        {% elseif paragraph.field_section_title.value %}
-          <h2 class="ds-t-h2">{{ paragraph.field_section_title.value }}</h2>
-        {% endif %}
-      </div>
-      <div class="ds-s-head__aside">
-        {% if paragraph.field_section_intro.processed %}
-          <div>{{ paragraph.field_section_intro.processed|raw }}</div>
-        {% endif %}
-        {% if link and link.url %}
-          <a class="ds-btn" href="{{ link.url.toString() }}">{{ link.title }}</a>
-        {% endif %}
-      </div>
+  {{ attach_library('indart/ds-heading') }}
+  <section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'section-heading') }}>
+    <div class="ds-wrap">
+      {% include '@indart/ds/s-head.html.twig' with {heading: paragraph} only %}
     </div>
-  </div>
+  </section>
 {% else %}
 {% set wrapper_class = paragraph.field_section_class.value|default('')|trim %}
 {% set heading_title = paragraph.field_section_title.value|default('')|trim %}

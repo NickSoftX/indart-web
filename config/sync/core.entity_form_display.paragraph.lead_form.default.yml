@@ -3,6 +3,8 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.lead_form.field_eyebrow
+    - field.field.paragraph.lead_form.field_form_title
     - field.field.paragraph.lead_form.field_lead
     - field.field.paragraph.lead_form.field_title
     - field.field.paragraph.lead_form.field_webform
@@ -14,6 +16,22 @@ targetEntityType: paragraph
 bundle: lead_form
 mode: default
 content:
+  field_eyebrow:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_form_title:
+    type: string_textfield
+    weight: 20
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_lead:
     type: text_textarea
     weight: 1

@@ -1,0 +1,24 @@
+{% if heading and heading.hasTranslation(indart_langcode()) %}
+  {% set heading = heading.getTranslation(indart_langcode()) %}
+{% endif %}
+{% if heading %}
+  {% set link = heading.field_link is defined ? heading.field_link.0 : null %}
+  <div class="ds-s-head">
+    <div>
+      {% if heading.field_eyebrow.value %}<p class="ds-eyebrow">{{ heading.field_eyebrow.value }}</p>{% endif %}
+      {% if heading.field_rich_title.processed %}
+        <h2 class="ds-t-h2">{{ heading.field_rich_title.processed|raw }}</h2>
+      {% elseif heading.field_section_title.value %}
+        <h2 class="ds-t-h2">{{ heading.field_section_title.value }}</h2>
+      {% endif %}
+    </div>
+    <div class="ds-s-head__aside">
+      {% if heading.field_section_intro.processed %}
+        <div>{{ heading.field_section_intro.processed|raw }}</div>
+      {% endif %}
+      {% if link and link.url %}
+        <a class="ds-btn" href="{{ link.url.toString() }}">{{ link.title }}</a>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

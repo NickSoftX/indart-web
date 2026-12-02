@@ -1,0 +1,27 @@
+uuid: 9381581d-042b-4b94-a2af-1ce512994bfc
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.image_grid
+    - paragraphs.paragraphs_type.section_heading
+  module:
+    - entity_reference_revisions
+id: paragraph.image_grid.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: image_grid
+label: Heading
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      section_heading: section_heading
+    negate: 0
+field_type: entity_reference_revisions

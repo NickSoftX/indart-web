@@ -1,5 +1,5 @@
-{{ attach_library('indart/design-final') }}
-<section{{ attributes.addClass(['ds-hero', 'df']) }}>
+{{ attach_library('indart/ds-hero') }}
+<section{{ attributes.addClass(['ds-hero', 'df']).setAttribute('data-ds', 'hero') }}>
   <div class="ds-wrap">
     <div class="ds-hero__top">
       <div>
@@ -15,7 +15,8 @@
           <div class="ds-t-lead">{{ paragraph.field_lead.processed|raw }}</div>
         {% endif %}
         {% if paragraph.field_index_label.value %}
-          <div class="ds-hero__index"><span>{{ paragraph.field_index_label.value }}</span></div>
+          {% set index_parts = paragraph.field_index_label.value|split('||') %}
+          <div class="ds-hero__index"><span>{{ index_parts[0]|trim }}</span>{% if index_parts[1] is defined %}<span>{{ index_parts[1]|trim }}</span>{% endif %}</div>
         {% endif %}
       </div>
     </div>
@@ -27,7 +28,7 @@
           {% set url = link and link.url ? link.url.toString() : '' %}
           <a class="ds-direction" href="{{ url }}">
             <div class="ds-media">
-              {{ card.field_card_image_media.entity ? indart_media(card.field_card_image_media.entity, 'product_gallery', {loading: loop.first ? 'eager' : 'lazy', sizes: '(max-width: 680px) 100vw, 33vw'}) : '' }}
+              {{ card.field_card_image_media.entity ? indart_media(card.field_card_image_media.entity, 'product_gallery', {loading: 'eager', fetchpriority: loop.first ? 'high' : '', sizes: '(max-width: 680px) 100vw, 33vw'}) : '' }}
               <div class="ds-direction__over">
                 {% if card.field_card_kicker.value %}<span>{{ card.field_card_kicker.value }}</span>{% endif %}
                 {% if card.field_card_title.value %}<h2>{{ card.field_card_title.value|nl2br }}</h2>{% endif %}

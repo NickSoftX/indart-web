@@ -1,6 +1,10 @@
-{{ attach_library('indart/design-final') }}
-<div{{ attributes.addClass('df') }}>
-  <div class="ds-grid-3">
+{{ attach_library('indart/ds-cards') }}
+<section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'card-grid') }}>
+  <div class="ds-wrap">
+    {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
+      {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
+    {% endif %}
+    <div class="ds-grid-3">
     {% for item in paragraph.field_items %}
       {% set card = item.entity %}
       {% if card %}
@@ -21,5 +25,6 @@
         </a>
       {% endif %}
     {% endfor %}
+    </div>
   </div>
-</div>
+</section>

@@ -127,17 +127,103 @@ category-term:
   dependencies:
     - core/drupal
 
-design-final:
+ds-ui:
   version: 1.0.0
-  css:
-    theme:
-      css/design-final.css: {}
   js:
     js/design-final.js: {}
   dependencies:
-    - indart/global
     - core/drupal
     - core/once
+
+ds-hero:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/hero.css: {}
+  dependencies:
+    - indart/ds-heading
+
+ds-signal:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/signal.css: {}
+
+ds-heading:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/heading.css: {}
+
+ds-cards:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/card-grid.css: {}
+  dependencies:
+    - indart/ds-heading
+
+ds-split:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/split.css: {}
+  dependencies:
+    - indart/ds-heading
+
+ds-stats:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/stats.css: {}
+
+ds-steps:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/steps.css: {}
+  dependencies:
+    - indart/ds-heading
+
+ds-mosaic:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/mosaic.css: {}
+  dependencies:
+    - indart/ds-heading
+
+ds-faq:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/faq.css: {}
+
+ds-form:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/form.css: {}
+
+ds-film:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/film.css: {}
+  dependencies:
+    - indart/ds-ui
+
+ds-banner:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/banner.css: {}
+
+ds-intro:
+  version: 1.0.0
+  css:
+    theme:
+      css/ds/intro.css: {}
 
 fabric-collection-list:
   version: VERSION

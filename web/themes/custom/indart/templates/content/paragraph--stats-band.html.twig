@@ -1,6 +1,6 @@
-{{ attach_library('indart/design-final') }}
+{{ attach_library('indart/ds-stats') }}
 {% set link = paragraph.field_link.0 %}
-<section{{ attributes.addClass(['ds-section--dark', 'ds-manifest', 'df']) }}>
+<section{{ attributes.addClass(['ds-section', 'ds-section--dark', 'ds-manifest', 'df']).setAttribute('data-ds', 'stats') }}>
   <div class="ds-wrap">
     <div class="ds-manifest__grid">
       {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
@@ -9,7 +9,18 @@
           <h2>{{ paragraph.field_rich_title.processed|raw }}</h2>
         {% endif %}
         {% if paragraph.field_items %}
-          <div class="ds-numbers"> {% for item in paragraph.field_items %} {% set stat = item.entity %} {% if stat %} <div><b>{{ stat.field_number.value }}</b><span>{{ stat.field_label.value }}</span></div> {% endif %} {% endfor %} </div> {% endif %} {% if link and link.url %} <div class="ds-manifest__foot"><a class="ds-link" href="{{ link.url.toString() }}">{{ link.title }}</a></div>
+          <div class="ds-numbers">
+            {% for item in paragraph.field_items %}
+              {% set stat = item.entity %}
+              {% if stat and stat.hasTranslation(indart_langcode()) %}
+                {% set stat = stat.getTranslation(indart_langcode()) %}
+              {% endif %}
+              {% if stat %}
+                <div><b>{{ stat.field_number.value }}</b><span>{{ stat.field_label.value }}</span></div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %} {% if link and link.url %} <div class="ds-manifest__foot"><a class="ds-link" href="{{ link.url.toString() }}">{{ link.title }}</a></div>
         {% endif %}
       </div>
     </div>

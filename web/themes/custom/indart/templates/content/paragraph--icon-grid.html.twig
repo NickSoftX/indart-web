@@ -15,7 +15,7 @@
   {% endif %}
 {% endfor %}
 {% if grid_variant in ['timeline', 'quality'] %}
-  {{ attach_library('indart/design-final') }}
+  {{ attach_library('indart/ds-intro') }}
 {% endif %}
 <div{{ attributes.addClass(grid_variant in ['timeline', 'quality'] ? 'df' : '') }}>
   {{ include('indart:icon-grid', {

@@ -1,5 +1,6 @@
 {% if 'ds-gallery--config' in attributes.class %}
-  {{ attach_library('indart/design-final') }}
+  {{ attach_library('indart/ds-split') }}
+  {{ attach_library('indart/ds-ui') }}
   {% set panels = indart_accordion_gallery(paragraph) %}
   <div{{ attributes.addClass(['ds-split', 'df']) }} data-layouts>
     <div class="ds-split__media">

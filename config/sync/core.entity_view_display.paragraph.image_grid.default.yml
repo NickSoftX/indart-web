@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.image_grid.field_heading
     - field.field.paragraph.image_grid.field_images
     - field.field.paragraph.image_grid.field_lightbox_group
     - field.field.paragraph.image_grid.field_mobile_limit
@@ -14,6 +15,7 @@ bundle: image_grid
 mode: default
 content: {  }
 hidden:
+  field_heading: true
   field_images: true
   field_lightbox_group: true
   field_mobile_limit: true

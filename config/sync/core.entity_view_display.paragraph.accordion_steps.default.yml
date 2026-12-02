@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.accordion_steps.field_heading
     - field.field.paragraph.accordion_steps.field_items
     - paragraphs.paragraphs_type.accordion_steps
 id: paragraph.accordion_steps.default
@@ -11,4 +12,5 @@ bundle: accordion_steps
 mode: default
 content: {  }
 hidden:
+  field_heading: true
   field_items: true

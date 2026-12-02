@@ -1,9 +1,13 @@
 {% set modern_split = paragraph.field_eyebrow.value or paragraph.field_rich_title.value %}
 {% if modern_split %}
-  {{ attach_library('indart/design-final') }}
+  {{ attach_library('indart/ds-split') }}
   {% set link = paragraph.field_link.0 %}
   {% set aside = 'so-layout--aside-lime' in attributes.class %}
-  <div{{ attributes.addClass('df') }}>
+  <section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'image-text') }}>
+    <div class="ds-wrap">
+    {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
+      {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
+    {% endif %}
     {% if aside %}
       <div class="ds-kitchen__grid">
         <div class="ds-media">{{ paragraph.field_image.entity ? indart_media(paragraph.field_image.entity, 'cf_slider', {loading: 'lazy', sizes: '(max-width: 1100px) 100vw, 60vw'}) : '' }}</div>
@@ -24,7 +28,8 @@
             <div class="ds-facts"> {% for fact in paragraph.field_facts %} {% set stat = fact.entity %} {% if stat %}<div><b>{{ stat.field_number.value }}</b><span>{{ stat.field_label.value }}</span></div>{% endif %} {% endfor %} </div> {% endif %} </div> <div class="ds-split__media"><div class="ds-media">{{ paragraph.field_image.entity ? indart_media(paragraph.field_image.entity, 'cf_slider', {loading: 'lazy', sizes: '(max-width: 1100px) 100vw, 50vw'}) : '' }}</div></div>
       </div>
     {% endif %}
-  </div>
+    </div>
+  </section>
 {% else %}
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>

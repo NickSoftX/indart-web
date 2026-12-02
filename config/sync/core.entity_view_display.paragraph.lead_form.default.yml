@@ -3,6 +3,8 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.lead_form.field_eyebrow
+    - field.field.paragraph.lead_form.field_form_title
     - field.field.paragraph.lead_form.field_lead
     - field.field.paragraph.lead_form.field_title
     - field.field.paragraph.lead_form.field_webform
@@ -13,6 +15,8 @@ bundle: lead_form
 mode: default
 content: {  }
 hidden:
+  field_eyebrow: true
+  field_form_title: true
   field_lead: true
   field_title: true
   field_webform: true

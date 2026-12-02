@@ -1,0 +1,22 @@
+title: Консультация
+elements: |
+  name:
+    '#title': 'Имя'
+  phone:
+    '#title': 'Телефон'
+  interest:
+    '#title': 'Что вас интересует?'
+    '#empty_option': '- Выберите -'
+    '#options':
+      colectie: 'Мебель из коллекций'
+      comanda: 'Мебель на заказ'
+      bucatarie: 'Кухня на заказ'
+      altceva: 'Другое'
+  message:
+    '#title': 'Сообщение'
+  consent:
+    '#title': 'Согласен(на) с обработкой персональных данных согласно <a href="/ru/usloviya">условиям</a>.'
+  actions:
+    '#submit__label': 'Отправить заявку'
+settings:
+  confirmation_message: '<p>Спасибо! Мы свяжемся с вами в течение рабочего дня.</p>'

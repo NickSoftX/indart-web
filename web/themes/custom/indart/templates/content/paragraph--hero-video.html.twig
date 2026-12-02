@@ -1,6 +1,6 @@
 {% if paragraph.field_caption.value %}
-  {{ attach_library('indart/design-final') }}
-  <section{{ attributes.addClass('ds-film') }} data-film aria-label="{{ paragraph.field_caption.value }}">
+  {{ attach_library('indart/ds-film') }}
+  <section{{ attributes.addClass('ds-film').setAttribute('data-ds', 'film') }} data-film aria-label="{{ paragraph.field_caption.value }}">
     {% set hero_poster = paragraph.field_hero_image_media.entity ? indart_hero_poster(paragraph.field_hero_image_media.entity, 'ds-film__poster') : {} %}
     {% set hero_video_sources = indart_hero_video_sources(paragraph) %}
     {{ hero_poster }}

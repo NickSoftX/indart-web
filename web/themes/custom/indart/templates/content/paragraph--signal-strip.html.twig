@@ -1,5 +1,5 @@
-{{ attach_library('indart/design-final') }}
-<div{{ attributes.addClass(['ds-signal', 'df']) }}>
+{{ attach_library('indart/ds-signal') }}
+<div{{ attributes.addClass(['ds-signal', 'df']).setAttribute('data-ds', 'signal') }}>
   <div class="ds-wrap">
     {% for item in paragraph.field_items %}
       {% set stat = item.entity %}

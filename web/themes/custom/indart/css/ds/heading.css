@@ -1,0 +1,6 @@
+.ds-s-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px 6vw;align-items:end;margin-bottom:clamp(36px,4vw,64px)}
+.ds-s-head .ds-eyebrow{margin-bottom:22px}
+.ds-s-head p{max-width:540px}
+.ds-s-head__aside{display:grid;gap:22px;justify-items:start}
+.heading-center .ds-s-head{grid-template-columns:1fr}
+@media (max-width:1100px){.ds-s-head{grid-template-columns:1fr}}

@@ -1,0 +1,4 @@
+.ds-signal{border-bottom:1px solid var(--line)}
+.ds-signal .ds-wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 28px;padding-top:26px;padding-bottom:26px;font-size:12px;letter-spacing:.07em}
+.ds-signal b{font-weight:600}
+@media (max-width:680px){.ds-signal .ds-wrap{display:grid;gap:8px}}

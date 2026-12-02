@@ -3,7 +3,7 @@
 {% set banner_image = paragraph.field_image.entity ?? null %}
 {% set cta = indart_cta_banner(paragraph) %}
 {% if banner_eyebrow or banner_image %}
-  {{ attach_library('indart/design-final') }}
+  {{ attach_library('indart/ds-banner') }}
   {% if banner_image %}
     <section class="ds-banner df"{{ attributes }}>
       <div class="ds-banner__copy">

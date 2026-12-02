@@ -5,10 +5,18 @@
   {% endif %}
 {% endfor %}
 {% if modern_steps %}
-  {{ attach_library('indart/design-final') }}
-  <div{{ attributes.addClass(['ds-steps', 'steps-3' in attributes.class ? 'ds-steps--3' : '']) }}>
+  {{ attach_library('indart/ds-steps') }}
+  <section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'steps') }}>
+  <div class="ds-wrap">
+    {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
+      {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
+    {% endif %}
+  <div class="ds-steps{{ 'steps-3' in attributes.class ? ' ds-steps--3' : '' }}">
     {% for item in paragraph.field_items %}
       {% set step = item.entity %}
+      {% if step and step.hasTranslation(indart_langcode()) %}
+        {% set step = step.getTranslation(indart_langcode()) %}
+      {% endif %}
       {% if step %}
         <div class="ds-step">
           {% if step.field_step_label.value %}<span class="ds-step__n">{{ step.field_step_label.value }}</span>{% endif %}
@@ -18,6 +26,8 @@
       {% endif %}
     {% endfor %}
   </div>
+  </div>
+  </section>
 {% else %}
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>

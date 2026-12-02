@@ -1,13 +1,20 @@
 {% if 'layout-mosaic' in attributes.class %}
-  {{ attach_library('indart/design-final') }}
+  {{ attach_library('indart/ds-mosaic') }}
   {% set grid = indart_image_grid(paragraph) %}
-  <div{{ attributes.addClass(['ds-mosaic', 'df']) }} data-zoom-group>
+  <section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'image-grid') }}>
+  <div class="ds-wrap">
+    {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
+      {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
+    {% endif %}
+  <div class="ds-mosaic" data-zoom-group>
     {% for image in grid.images %}
       <figure class="{{ loop.index0 == 0 ? 'ds-m-wide' : (loop.index0 == 1 ? 'ds-m-tall' : '') }}">
         <span class="ds-media">{{ image.markup }}</span>
       </figure>
     {% endfor %}
   </div>
+  </div>
+  </section>
 {% else %}
 {{ attach_library('indart/custom-furniture') }}
 {% set grid = indart_image_grid(paragraph) %}
