@@ -40,7 +40,10 @@
           <div>{{ paragraph.field_lead.processed|raw }}</div>
         {% endif %}
         {% if cta.url or cta.label %}
-          <a class="ds-btn ds-btn--lime" href="{{ cta.url ?: cta.contact_url }}">{{ cta.label }}</a>
+          <div class="ds-btn-row">
+            <a class="ds-btn ds-btn--lime" href="{{ cta.url ?: cta.contact_url }}">{{ cta.label }}</a>
+            <a class="ds-btn ds-btn--white" href="{{ cta.contact_url }}">{{ cta.offer_label }}</a>
+          </div>
         {% endif %}
       </div>
       <div class="ds-media">{{ indart_media(banner_image, 'cf_slider', {loading: 'lazy', sizes: '(max-width: 1100px) 100vw, 55vw'}) }}</div>

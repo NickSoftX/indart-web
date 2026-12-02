@@ -1,5 +1,7 @@
 .ds-section.ds-section--flush{padding:0}
-.ds-banner h2,.ds-banner .ds-t-h2{font-size:clamp(38px,4vw,66px);line-height:1.05;letter-spacing:-.06em}
+.ds-banner h2,.ds-banner .ds-t-h2{font-size:clamp(38px,4vw,66px);line-height:1.06;letter-spacing:-.065em}
+.ds-banner .ds-btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.ds-fabric h3.ds-t-h2{font-size:clamp(40px,4vw,64px);line-height:1.06;letter-spacing:-.065em}
 .ds-ptabs h3{margin:0 0 22px;font-weight:400;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.04em}
 section.ds-section[data-ds="offer-form"]{padding-top:clamp(96px,11.2vw,176px)}
 [data-ds="offer-form"] .ds-form{background:#323833;color:#fff}
@@ -89,27 +91,13 @@ section.ds-section[data-ds="offer-form"]{padding-top:clamp(96px,11.2vw,176px)}
 .ds-specs dt{color:var(--muted)}
 .ds-specs dd{text-align:right}
 .ds-specs .off{color:#b3b9b1}
-.ds-section[data-ds="materials"]{padding-bottom:calc(clamp(80px, 9.5vw, 150px) - 48px)}
-.ds-section[data-ds="materials"] .ds-s-head{margin-bottom:28px}
-@media (min-width:1101px){
-  .ds-section:not(.ds-section--flush) .ds-banner .ds-media{min-height:548px}
-  .ds-section:not(.ds-section--flush) .ds-banner__copy{transform:translateY(-34px)}
-  html[lang="ru"] .ds-section:not(.ds-section--flush) .ds-banner__copy{transform:translateY(-21px)}
-}
-@media (max-width:1100px) and (min-width:681px){
-  section.ds-intro{padding-bottom:calc(clamp(36px, 4vw, 64px) + 32px)}
-  html[lang="ru"] section.ds-intro{padding-bottom:calc(clamp(36px, 4vw, 64px) + 36px)}
-}
-@media (max-width:680px){
-  .ds-section:not(.ds-section--flush) .ds-banner .ds-media{min-height:489px}
-  html[lang="ru"] section.ds-intro{padding-bottom:calc(clamp(36px, 4vw, 64px) + 20px)}
-}
-.ds-fabric{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,.65fr);gap:30px;padding:20px 0;border-top:1px solid var(--line)}
-.ds-fabric__props{margin-top:14px;font-size:14px;line-height:1.55;color:var(--muted)}
+.ds-fabric{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,.65fr);gap:30px;padding:34px 0;border-top:1px solid var(--line)}
+.ds-fabric__props{margin-top:14px;font-size:14px;line-height:1.8;color:var(--muted)}
 .ds-fabric__list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .ds-fabric__list figure{position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#e6e8e3}
-.ds-fabric__list img{width:100%;height:100%;object-fit:cover}
+.ds-fabric__list picture,.ds-fabric__list img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .ds-fabric__list figcaption{position:absolute;inset:auto 0 0;padding:26px 10px 10px;background:linear-gradient(transparent,#000a);color:#fff;font-size:12px}
+@media (max-width:680px){.ds-fabric__list figcaption{font-size:10px;line-height:1.6;padding:18px 6px 6px}}
 .ds-interior{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:12px}
 .ds-interior .ds-media{display:block;width:100%;height:clamp(320px,34vw,600px)}
 .ds-interior__side{display:grid;gap:12px}
@@ -130,7 +118,7 @@ section.ds-section[data-ds="offer-form"]{padding-top:clamp(96px,11.2vw,176px)}
 .ds-ptabs [role="tabpanel"]{max-width:860px;color:var(--muted);font-size:15px;line-height:1.75}
 .ds-ptabs [role="tabpanel"] li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .ds-banner__copy p{margin:22px 0 32px;max-width:440px;color:#d5dbd2}
-.ds-banner .ds-btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.ds-banner .ds-btn-row{display:flex;flex-wrap:wrap;gap:12px}
 @media (max-width:1100px){
   .ds-pdp,.ds-fabric,.ds-interior{grid-template-columns:1fr}
   .ds-buy{position:static}

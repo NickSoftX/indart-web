@@ -433,6 +433,7 @@ final class IndartTwigExtension extends AbstractExtension {
     $empty = [
       'url' => '',
       'label' => '',
+      'offer_label' => '',
       'action' => '',
       'contact_url' => $this->pageContextResolver->contactUrl($langcode),
       'dialog_title' => '',
@@ -449,6 +450,10 @@ final class IndartTwigExtension extends AbstractExtension {
     return [
       'url' => $normalizedUrl,
       'label' => trim((string) ($link?->title ?? '')) ?: (string) $this->stringTranslation->translate($langcode === 'ru' ? 'Свяжитесь с нами' : 'Contactați-ne', [], [
+        'context' => 'indart',
+        'langcode' => $langcode,
+      ]),
+      'offer_label' => (string) $this->stringTranslation->translate($langcode === 'ru' ? 'Запросить предложение' : 'Cere o ofertă', [], [
         'context' => 'indart',
         'langcode' => $langcode,
       ]),

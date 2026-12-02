@@ -11,6 +11,7 @@
 .ds-nav>li{position:relative}
 .ds-nav a,.ds-nav button{display:block;font-size:13px;font-weight:500;padding:30px 0;white-space:nowrap}
 .ds-nav a:hover,.ds-nav button:hover,.ds-nav [aria-current=page]{color:var(--lime-ink)}
+.ds-mega a[aria-current=page]{color:var(--ink);box-shadow:none}
 .ds-nav [aria-current=page]{box-shadow:inset 0 -2px 0 var(--lime)}
 .ds-nav .has-sub>a{position:relative}
 .ds-nav__chevron{position:absolute;left:100%;top:50%;width:6px;height:6px;margin-left:8px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-6px) rotate(45deg)}

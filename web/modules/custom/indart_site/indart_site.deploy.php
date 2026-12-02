@@ -3095,6 +3095,167 @@ function indart_site_deploy_homepage_film_gap_m(): string {
 }
 
 /**
+ * Catalog title, category cards and fabric lines from the approved design.
+ */
+function indart_site_deploy_catalog_copy(): string {
+  $updated = 0;
+  $alias_manager = \Drupal::service('path_alias.manager');
+  $path = $alias_manager->getPathByAlias('/catalog', 'ro');
+  if (preg_match('#^/node/(\d+)$#', $path, $matches)) {
+    $node = \Drupal::entityTypeManager()->getStorage('node')->load((int) $matches[1]);
+    if ($node instanceof NodeInterface) {
+      $node->set('path', ['pathauto' => 0]);
+      $node->setTitle('Mobilier de colecție');
+      $node->setNewRevision(FALSE);
+      $node->save();
+      $updated++;
+      if ($node->hasTranslation('ru')) {
+        $translation = $node->getTranslation('ru');
+        $translation->set('path', ['pathauto' => 0]);
+        $translation->setTitle('Мебель из коллекций');
+        $translation->setNewRevision(FALSE);
+        $translation->save();
+        $updated++;
+      }
+      if ($node->hasField('field_components')) {
+        foreach ($node->get('field_components') as $item) {
+          $paragraph = $item->entity;
+          if (!$paragraph || !$paragraph->hasField('field_title')) {
+            continue;
+          }
+          $title = (string) $paragraph->get('field_title')->value;
+          if (!str_starts_with($title, 'Alege spațiul')) {
+            continue;
+          }
+          $paragraph->set('field_title', "Alege spațiul.\nNoi aducem <em>ideile.</em>");
+          $paragraph->setNewRevision(FALSE);
+          $paragraph->save();
+          $updated++;
+          if ($paragraph->hasTranslation('ru')) {
+            $ru = $paragraph->getTranslation('ru');
+            $ru->set('field_title', "Выберите пространство.\nИдеи — <em>за нами.</em>");
+            $ru->setNewRevision(FALSE);
+            $ru->save();
+            $updated++;
+          }
+        }
+      }
+    }
+  }
+
+  $subtitles = [
+    'Dormitor' => ['Paturi, seturi, saltele, noptiere', 'Кровати, гарнитуры, матрасы, тумбы'],
+    'Mobilier tapițat' => ['Canapele extensibile, modulare, lounge', 'Раскладные, модульные, лаунж-диваны'],
+    'Dulapuri' => ['Uși glisante, dressinguri', 'Шкафы-купе, гардеробные'],
+    'Mobilier living' => ['Comode și sisteme TV', 'Комоды и ТВ-системы'],
+    'Home office' => ['Birouri, biblioteci, depozitare', 'Столы, стеллажи, хранение'],
+    'Mobilier comercial' => ['Birouri, recepții, HoReCa', 'Офисы, ресепшн, HoReCa'],
+  ];
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  foreach ($terms->loadByProperties(['vid' => 'category']) as $term) {
+    $label = (string) $term->label();
+    if (!isset($subtitles[$label]) || !$term->hasField('field_card_subtitle')) {
+      continue;
+    }
+    $term->set('field_card_subtitle', $subtitles[$label][0]);
+    $term->save();
+    $updated++;
+    if ($term->hasTranslation('ru')) {
+      $ru = $term->getTranslation('ru');
+      $ru->set('field_card_subtitle', $subtitles[$label][1]);
+      $ru->save();
+      $updated++;
+    }
+  }
+
+  $fabric = [
+    'Allure' => [
+      'Test Martindale: 80 000',
+      'Tip: velur · hidrofugă',
+      'Rezistență sporită · ușor de curățat',
+      'Paletă: 15 nuanțe',
+    ],
+    'Great' => [
+      'Test Martindale: 69 998',
+      'Tip: velur · hidrofugă',
+      'Rezistență sporită · ușor de curățat',
+      'Paletă: 12 nuanțe',
+    ],
+  ];
+  $fabric_ru = [
+    'Allure' => [
+      'Тест Мартиндейла: 80 000',
+      'Тип: велюр · водоотталкивающая',
+      'Повышенная прочность · легко чистится',
+      'Палитра: 15 оттенков',
+    ],
+    'Great' => [
+      'Тест Мартиндейла: 69 998',
+      'Тип: велюр · водоотталкивающая',
+      'Повышенная прочность · легко чистится',
+      'Палитра: 12 оттенков',
+    ],
+  ];
+  foreach ($terms->loadByProperties(['vid' => 'fabric_collection']) as $term) {
+    $label = (string) $term->label();
+    if (!isset($fabric[$label]) || !$term->hasField('field_properties')) {
+      continue;
+    }
+    $term->set('field_properties', $fabric[$label]);
+    if ($label === 'Great' && $term->hasField('field_swatches')) {
+      $kept = [];
+      $swatches = $term->get('field_swatches')->referencedEntities();
+      foreach ($swatches as $index => $swatch) {
+        $name = trim((string) ($swatch->get('field_name')->value ?? ''));
+        if ($name === 'Great Light Grey') {
+          $swatch->set('field_name', 'Light Grey');
+          $swatch->setNewRevision(FALSE);
+          $swatch->save();
+          $kept[] = ['target_id' => $swatch->id(), 'target_revision_id' => $swatch->getRevisionId()];
+          continue;
+        }
+        if ($name === '' && $index === 3) {
+          continue;
+        }
+        $kept[] = ['target_id' => $swatch->id(), 'target_revision_id' => $swatch->getRevisionId()];
+      }
+      $term->set('field_swatches', $kept);
+    }
+    if ($label === 'Allure' && $term->hasField('field_swatches')) {
+      foreach ($term->get('field_swatches')->referencedEntities() as $swatch) {
+        $name = trim((string) ($swatch->get('field_name')->value ?? ''));
+        if (str_starts_with($name, 'Allure ')) {
+          $swatch->set('field_name', substr($name, strlen('Allure ')));
+          $swatch->setNewRevision(FALSE);
+          $swatch->save();
+        }
+      }
+    }
+    if ($term->hasField('field_swatches')) {
+      foreach ($term->get('field_swatches')->referencedEntities() as $swatch) {
+        if (!$swatch->hasTranslation('ru')) {
+          continue;
+        }
+        $ru_swatch = $swatch->getTranslation('ru');
+        $ru_swatch->set('field_name', (string) $swatch->get('field_name')->value);
+        $ru_swatch->setNewRevision(FALSE);
+        $ru_swatch->save();
+      }
+    }
+    $term->save();
+    $updated++;
+    if ($term->hasTranslation('ru') && $term->get('field_properties')->getFieldDefinition()->isTranslatable()) {
+      $ru = $term->getTranslation('ru');
+      $ru->set('field_properties', $fabric_ru[$label]);
+      $ru->save();
+      $updated++;
+    }
+  }
+
+  return "Catalog copy updated: $updated.";
+}
+
+/**
  * Russian copy for the homepage, matched from the Romanian source text.
  */
 function indart_site_deploy_homepage_russian(): string {

@@ -8,7 +8,7 @@
       <article class="ds-fabric"{% if collection.id %} id="{{ collection.id }}"{% endif %}>
         <div>
           {% if collection.kicker %}<p class="ds-eyebrow ds-eyebrow--plain">{{ collection.kicker }}</p>{% endif %}
-          {% if collection.name %}<h3 class="ds-t-h2">{{ collection.name }}</h3>{% endif %}
+          {% if collection.name %}<h3 class="ds-t-h2">{{ collection.name|upper }}</h3>{% endif %}
           {% if collection.props %}
             <p class="ds-fabric__props">
               {% for line in collection.props %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
