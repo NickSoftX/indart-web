@@ -3068,6 +3068,33 @@ function indart_site_deploy_homepage_film_gap(): string {
 }
 
 /**
+ * The approved film gap is M. The previous hook had set S.
+ */
+function indart_site_deploy_homepage_film_gap_m(): string {
+  $front = \Drupal::config('system.site')->get('page.front');
+  if (!is_string($front) || !preg_match('#^/node/(\d+)$#', $front, $matches)) {
+    return 'No front page.';
+  }
+  $node = \Drupal::entityTypeManager()->getStorage('node')->load((int) $matches[1]);
+  if (!$node instanceof NodeInterface || !$node->hasField('field_components')) {
+    return 'Front page has no components.';
+  }
+  foreach ($node->get('field_components') as $item) {
+    $paragraph = $item->entity;
+    if (!$paragraph || $paragraph->bundle() !== 'hero_video') {
+      continue;
+    }
+    $settings = $paragraph->getAllBehaviorSettings();
+    $settings['style_options']['film_space']['css_class'] = '2';
+    $paragraph->setAllBehaviorSettings($settings);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    return 'Homepage film gap set to M.';
+  }
+  return 'No homepage film.';
+}
+
+/**
  * Russian copy for the homepage, matched from the Romanian source text.
  */
 function indart_site_deploy_homepage_russian(): string {

@@ -18,6 +18,20 @@
         io.observe(el);
       });
 
+      once("indart-check-face", ".ds-check", context).forEach((row) => {
+        const face = row.querySelector(".ds-check__face");
+        const real = row.querySelector("input[type='checkbox'][name]");
+        if (!face || !real) {
+          return;
+        }
+        face.addEventListener("change", () => {
+          real.checked = face.checked;
+        });
+        real.addEventListener("change", () => {
+          face.checked = real.checked;
+        });
+      });
+
       once("indart-msg-float", ".ds-msg-float", context).forEach((root) => {
         const btn = root.querySelector(".ds-msg-float__btn");
         if (!btn) {

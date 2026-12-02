@@ -20,8 +20,6 @@ html[lang="ru"] .ds-section--soft .ds-facts{margin-bottom:0}
 .ds-kitchen__aside p{max-width:360px;margin-top:22px}
 .ds-layout-img[hidden]{display:none}
 @media (max-width:1100px){
-  .ds-split__media .ds-media{height:calc(clamp(460px, 48vw, 760px) - 20px)}
-  .ds-media-first .ds-split__media .ds-media{height:clamp(460px,48vw,760px)}
   .ds-split,.ds-split--rev,.ds-kitchen__grid{grid-template-columns:1fr}
   .ds-split--rev .ds-split__media{order:0}
   .ds-kitchen__grid .ds-media{height:clamp(360px,60vw,620px)}

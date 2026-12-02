@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d7719467e2f08aade2aa2d3ae663500f",
+    "content-hash": "fe10719256ddd1ef29474d7797a15e0d",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1441,6 +1441,72 @@
             "homepage": "https://www.drupal.org/project/canvas",
             "support": {
                 "source": "https://git.drupalcode.org/project/canvas"
+            }
+        },
+        {
+            "name": "drupal/cloudflare_purge",
+            "version": "3.1.7",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/cloudflare_purge.git",
+                "reference": "3.1.7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/cloudflare_purge-3.1.7.zip",
+                "reference": "3.1.7",
+                "shasum": "6e1a01b07c04e2a08587232d36e3b0dbd206db56"
+            },
+            "require": {
+                "drupal/core": "^10 || ^11 || ^12",
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "drupal/core-dev": "^10 || ^11 || ^12",
+                "drupal/key": "^1.22"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "3.1.7",
+                    "datestamp": "1795919600",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "scripts": {
+                "check-log-rendering": [
+                    "php scripts/check-log-message-rendering.php"
+                ]
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Alaa Haddad",
+                    "homepage": "https://alaahaddad.com",
+                    "email": "alaa@flashwebcenter.com",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "Flash Web Center LLC",
+                    "homepage": "https://flashwebcenter.com",
+                    "role": "Organization"
+                }
+            ],
+            "description": "Cloudflare CDN cache purging via API with support for Bearer Token and API Key authentication methods.",
+            "homepage": "https://www.drupal.org/project/cloudflare_purge",
+            "keywords": [
+                "Actively maintained",
+                "Administration tools"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/cloudflare_purge",
+                "issues": "https://www.drupal.org/project/issues/cloudflare_purge"
             }
         },
         {
@@ -14777,10 +14843,10 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": [],
     "prefer-stable": true,
     "prefer-lowest": false,
-    "platform": {},
-    "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "platform": [],
+    "platform-dev": [],
+    "plugin-api-version": "2.6.0"
 }

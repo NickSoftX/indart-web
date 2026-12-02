@@ -42,7 +42,7 @@ a:hover .ds-media img,.ds-media--hover:hover img{transform:scale(1.04)}
 .ds-t-h2{font-weight:400;font-size:clamp(38px,5vw,84px);line-height:1.06;letter-spacing:-.065em}
 .ds-t-h3{font-weight:400;font-size:clamp(26px,2.5vw,40px);line-height:1.15;letter-spacing:-.05em}
 .ds-t-h4{font-weight:400;font-size:clamp(20px,1.6vw,26px);line-height:1.25;letter-spacing:-.03em}
-.ds-t-lead{font-size:clamp(17px,1.3vw,20px);line-height:1.7}
+.ds-t-lead,.ds-t-lead p{font-size:clamp(17px,1.3vw,20px);line-height:1.7}
 .ds-t-small{font-size:14px;line-height:1.6}
 .ds-t-muted{color:var(--muted)}
 .ds-accent{color:var(--lime-ink)}
@@ -55,7 +55,7 @@ a:hover .ds-media img,.ds-media--hover:hover img{transform:scale(1.04)}
 .ds-prose a{text-decoration:underline;text-underline-offset:4px}
 
 .ds-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:56px;padding:16px 22px;border:1px solid var(--ink);font-size:13px;font-weight:600;letter-spacing:.01em;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
-.ds-btn::after{content:"↗";display:inline-block;min-width:20px;text-align:center;font-size:20px;font-weight:400;line-height:1}
+.ds-btn::after{content:"↗";font-size:20px;font-weight:400;line-height:1}
 .ds-btn--down::after{content:"↓"}
 .ds-btn--none::after{display:none}
 .ds-btn:hover{background:var(--lime);border-color:var(--lime);color:var(--ink)}
@@ -86,15 +86,7 @@ a:hover .ds-circle{background:var(--lime);border-color:var(--lime)}
 .ds-reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .ds-reveal.is-in{opacity:1;transform:none}
 
-.indart-main{
-  background:var(--c-surface);
-  padding-bottom:calc(5.5 * var(--vw));
-}
-@media (max-width:1000px){
-  .indart-main{
-    padding-bottom:48px;
-  }
-}
+.indart-main{background:var(--c-surface)}
 
 /* WCAG touch-target baseline for links/buttons surfaced on category/product pages. */
 .node__links a,

@@ -931,6 +931,13 @@ if (!$isLocalRequestHost) {
  * - Rerouting outgoing emails.
  *
  * Keep this code block at the end of this file to take full effect.
+ *
+ * Cloudflare credentials belong only in settings.local.php on the server,
+ * never in config or git:
+ * $settings['cloudflare_purge_credentials'] = [
+ *   'zone_id' => '',
+ *   'bearer_token' => '',
+ * ];
  */
 #
 if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {

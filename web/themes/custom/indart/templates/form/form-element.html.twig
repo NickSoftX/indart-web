@@ -9,8 +9,8 @@
   {{ children }}
 {% elseif element['#type']|default('') == 'checkbox' %}
   <div class="ds-check{{ errors ? ' has-error' }}">
+    <input type="checkbox" class="ds-check__face" aria-hidden="true" tabindex="-1">
     {{ children }}
-    <span class="ds-check__box" aria-hidden="true"></span>
     {% if label %}
       <label{{ label['#attributes'] }}>{{ label['#title'] }}</label>
     {% endif %}

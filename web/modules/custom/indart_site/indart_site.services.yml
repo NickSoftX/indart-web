@@ -1,4 +1,9 @@
 services:
+  indart_site.html_cache_control:
+    class: Drupal\indart_site\StackMiddleware\HtmlCacheControlMiddleware
+    arguments: ['@config.factory']
+    tags:
+      - { name: http_middleware, priority: 210 }
   indart_site.breadcrumb:
     class: Drupal\indart_site\Breadcrumb\IndartBreadcrumbBuilder
     arguments:

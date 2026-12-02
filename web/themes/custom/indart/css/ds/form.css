@@ -10,14 +10,7 @@
 .ds-lines a,.ds-lines span{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
 .ds-lines a::after{content:"↗";color:var(--muted)}
 .ds-form{background:var(--soft);padding:clamp(26px,3.6vw,60px)}
-@media (max-width:1100px) and (min-width:681px){
-  .ds-form{padding-bottom:calc(clamp(26px, 3.6vw, 60px) + 72px)}
-  html[lang="ru"] .ds-section[data-ds="lead-form"]{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 36px)}
-}
 @media (max-width:680px){
-  .ds-form{padding:26px 26px 16px}
-  .path-frontpage .ds-form{padding-bottom:140px}
-  .ds-section:not(.ds-section--soft):not(.ds-section--dark) .ds-form{padding-bottom:160px}
   .ds-form .lf .form-item{margin:0 0 12px}
 }
 .ds-section--soft .ds-form{background:#fff}
@@ -42,10 +35,11 @@
 .ds-section--dark .ds-form input,.ds-section--dark .ds-form select,.ds-section--dark .ds-form textarea{background:#2b302c;border-color:#4b524c;color:#fff}
 .ds-section--dark .ds-form .ds-check,.ds-section--dark .ds-form .ds-field__label{color:#c8cfc5}
 .ds-field__err{color:#b3261e;font-weight:500;font-size:12px}
-.ds-check{display:flex;gap:19px;align-items:flex-start;margin:0 0 22px;font-size:12px;line-height:1.55;color:var(--muted)}
-.ds-check input{width:18px;height:18px;margin-top:1px;accent-color:var(--anth);flex:none}
-.ds-check__box{flex:none;width:18px;height:18px;margin-top:1px;border:1px solid currentColor}
+.ds-check{display:flex;gap:12px;align-items:flex-start;margin:0 0 22px;font-size:12px;line-height:1.55;color:var(--muted)}
+.ds-check__face{width:18px;height:18px;margin-top:1px;accent-color:var(--anth);flex:none}
+.ds-check input.visually-hidden{position:absolute!important}
 .ds-check label,.ds-check a{font-weight:400;letter-spacing:0;line-height:1.55}
+.ds-check a{text-decoration:underline}
 .ds-form .form-textarea-wrapper{display:block;line-height:0}
 .ds-form textarea{display:block;height:120px;min-height:120px;line-height:1.6;resize:vertical;vertical-align:top}
 .ds-check label,.ds-check span{font-weight:400;letter-spacing:0}

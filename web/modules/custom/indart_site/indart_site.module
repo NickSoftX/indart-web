@@ -207,6 +207,15 @@ function indart_site_normalize_lead_webform_form(array &$form, string $webformId
     $elements["source"]["#default_value"] = $source;
     $elements["source"]["#value"] = $source;
   }
+  if (isset($elements["topic"]) && ($elements["topic"]["#type"] ?? "") === "select") {
+    unset($elements["topic"]["#empty_option"], $elements["topic"]["#empty_value"]);
+    if (($elements["topic"]["#default_value"] ?? "") === "") {
+      $first = array_key_first($elements["topic"]["#options"] ?? []);
+      if ($first !== NULL) {
+        $elements["topic"]["#default_value"] = $first;
+      }
+    }
+  }
   if (isset($elements["page_url"]) && is_array($elements["page_url"])) {
     $pageUrl = \Drupal::requestStack()->getCurrentRequest()?->getUri() ?? "";
     if ($pageUrl !== "") {

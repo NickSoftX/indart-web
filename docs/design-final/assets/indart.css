@@ -575,7 +575,7 @@ a:hover .circle{background:var(--lime);border-color:var(--lime)}
 @media (max-width:680px){.vslider__track{grid-auto-columns:84%}}
 
 /* ---------- video pe toată lățimea (Principala) ---------- */
-.film{position:relative;margin-top:clamp(12px,1.2vw,20px);height:clamp(420px,54vw,900px);background:#1b1f1c;overflow:hidden;color:#fff}
+.film{position:relative;margin-top:clamp(40px,4vw,72px);height:clamp(420px,54vw,900px);background:#1b1f1c;overflow:hidden;color:#fff}
 .film video,.film__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .film::after{content:"";position:absolute;inset:0 0 auto;height:40%;background:linear-gradient(rgba(5,8,6,.45),transparent);pointer-events:none}
 .film__caption{position:absolute;z-index:1;top:clamp(20px,3vw,48px);right:var(--side);max-width:440px;text-align:right;font-size:clamp(15px,1.25vw,20px);line-height:1.45;letter-spacing:-.01em}
