@@ -1,19 +1,35 @@
 :root{
+  /* Approved INDART 2026 tokens. New components use these, not --vw. */
+  --ink:#111411;
+  --anth:#292e2b;
+  --lime:#b0cb1f;
+  --lime-ink:#6f8212;
+  --soft:#f3f4f2;
+  --line:#dce1d9;
+  --line-dark:#ffffff33;
+  --muted:#5f685f;
+  --side:clamp(20px,5.2vw,94px);
+  --max:1720px;
+  --header:80px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+
+  /* Legacy --vw freeze: keep old components working until they are migrated. */
   --vw:min(1vw,16px);
   --container-max:1600px;
   --container-offset:max(0px,calc((100vw - var(--container-max)) / 2));
-  --c-page:#f0f0f0;
+
+  --c-page:var(--soft);
   --c-surface:#ffffff;
-  --c-dark:#131313;
-  --c-footer:rgba(19,19,19,.95);
-  --c-heading:#000000;
-  --c-text:#6e6e6e;
-  --c-nav:#f0f0f0;
+  --c-dark:var(--ink);
+  --c-footer:var(--ink);
+  --c-heading:var(--ink);
+  --c-text:var(--muted);
+  --c-nav:#cfd5cc;
   --c-link:#c2c2c2;
   --c-white:#ffffff;
-  --c-accent:#b0ca1f;
+  --c-accent:var(--lime);
   --font:"Montserrat",sans-serif;
-  --card-grad:linear-gradient(0deg, rgba(19,19,19,.84) 0%, rgba(242,242,242,0) 100%);
+  --card-grad:linear-gradient(0deg, rgba(17,20,17,.84) 0%, rgba(242,242,242,0) 100%);
   --hover-dur:0s;
   --c-whatsapp:#1ccc48;
   --c-telegram:#3e99d8;
@@ -21,12 +37,18 @@
   --fs-12:12px;
   --radius-pill:999px;
   --shadow-soft:0 4px 20px rgba(0, 0, 0, 0.08);
-  --messenger-z:60;
+  --messenger-z:70;
 }
 
 @media (max-width:1000px){
   :root{
     --vw:1vw;
     --container-offset:0px;
+  }
+}
+
+@media (max-width:680px){
+  :root{
+    --header:66px;
   }
 }

@@ -8,6 +8,9 @@
 {% endif %}
 
 <section class="{{ root_classes|join(' ') }}" data-component="section-heading">
+  {% if eyebrow %}
+    <p class="eyebrow">{{ eyebrow }}</p>
+  {% endif %}
   {% if title %}
     <h2 class="sec-title">{{ title }}</h2>
   {% endif %}

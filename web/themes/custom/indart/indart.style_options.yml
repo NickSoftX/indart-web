@@ -9,11 +9,14 @@ options:
         label: White
         class: so-bg--white
       -
-        label: Light
-        class: so-bg--light
+        label: Soft
+        class: so-bg--light so-bg--soft section--soft
       -
         label: Dark
-        class: so-bg--dark
+        class: so-bg--dark section--dark
+      -
+        label: Lime
+        class: so-bg--lime section--lime
   width:
     plugin: css_class
     label: Width
@@ -47,6 +50,9 @@ options:
       -
         label: L
         class: so-st--l
+      -
+        label: Tight
+        class: so-st--tight
   spacing_bottom:
     plugin: css_class
     label: 'Spacing bottom'
@@ -65,6 +71,9 @@ options:
       -
         label: L
         class: so-sb--l
+      -
+        label: Tight
+        class: so-sb--tight
   layout:
     plugin: css_class
     label: Layout
@@ -78,6 +87,10 @@ options:
     plugin: html_id
     label: 'Anchor id'
     description: 'Optional HTML id for in-page links (letters, numbers, dash).'
+  eyebrow:
+    plugin: eyebrow
+    label: 'Eyebrow number'
+    description: 'Short label shown above the heading, e.g. 01.'
 
 contexts:
   paragraphs:
@@ -89,6 +102,10 @@ contexts:
         spacing_bottom: true
         layout: false
         anchor: true
+        eyebrow: false
     image_text:
       options:
         layout: true
+    section_heading:
+      options:
+        eyebrow: true

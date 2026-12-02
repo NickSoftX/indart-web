@@ -1,3 +1,5 @@
+/* Local 400 covers latin + latin-ext + cyrillic. 500/600/700 are requested in CSS
+   and synthesize from this file until dedicated weights are added. */
 @font-face {
   font-family: "Montserrat";
   font-style: normal;

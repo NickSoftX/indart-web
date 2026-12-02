@@ -5,16 +5,22 @@
 }
 
 .so-bg--white {
-  background: var(--c-surface);
+  background: #fff;
 }
 
-.so-bg--light {
-  background: #f2f2f2;
+.so-bg--light,
+.so-bg--soft {
+  background: var(--soft);
 }
 
 .so-bg--dark {
-  background: var(--c-dark);
-  color: var(--c-white);
+  background: var(--anth);
+  color: #fff;
+}
+
+.so-bg--lime {
+  background: var(--lime);
+  color: var(--ink);
 }
 
 .so-bg--dark .h-sec,
@@ -43,6 +49,10 @@
   padding-top: 0;
 }
 
+.so-st--tight {
+  padding-top: clamp(56px, 6vw, 96px);
+}
+
 .so-st--s {
   padding-top: var(--so-space-s);
 }
@@ -57,6 +67,10 @@
 
 .so-sb--0 {
   padding-bottom: 0;
+}
+
+.so-sb--tight {
+  padding-bottom: clamp(56px, 6vw, 96px);
 }
 
 .so-sb--s {

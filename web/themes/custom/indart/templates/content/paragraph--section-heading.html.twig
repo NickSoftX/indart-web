@@ -3,6 +3,9 @@
 {% set heading_intro = paragraph.field_section_intro.processed|default('')|trim %}
 {% set heading_tight = paragraph.field_tight_letter_spacing.value|default(false) %}
 {% set heading_intro_variant = paragraph.field_intro_variant.value|default('default')|trim %}
+{% set so_eyebrow = paragraph.getBehaviorSetting('style_options', 'eyebrow') %}
+{% set heading_eyebrow = so_eyebrow is iterable ? so_eyebrow.eyebrow|default('') : so_eyebrow|default('') %}
+{% set heading_eyebrow = heading_eyebrow|trim %}
 {% set root_classes = [] %}
 {% if wrapper_class and not (wrapper_class starts with 'ct-') %}
   {% set root_classes = ['ind-c'] %}
@@ -13,6 +16,9 @@
     {{ attach_library('indart/contact-page') }}
     <section class="{{ wrapper_class }}">
       <div class="wrap">
+        {% if heading_eyebrow %}
+          <p class="eyebrow">{{ heading_eyebrow }}</p>
+        {% endif %}
         {% if heading_title %}
           <h2 class="h-sec{{ heading_tight ? ' h-sec--tight' : '' }}">{{ heading_title }}</h2>
         {% endif %}
@@ -24,6 +30,9 @@
   {% elseif wrapper_class %}
     {{ attach_library('indart/custom-furniture') }}
     <section class="{{ wrapper_class }}">
+      {% if heading_eyebrow %}
+        <p class="eyebrow">{{ heading_eyebrow }}</p>
+      {% endif %}
       {% if heading_title %}
         <h2 class="h-sec{{ heading_tight ? ' h-sec--tight' : '' }}">{{ heading_title }}</h2>
       {% endif %}
@@ -35,6 +44,7 @@
     {{ include('indart:section-heading', {
       title: heading_title,
       intro: heading_intro,
+      eyebrow: heading_eyebrow,
       tight: heading_tight ? true : false,
       intro_variant: heading_intro_variant ?: 'default'
     }) }}
