@@ -1,0 +1,45 @@
+{{ attach_library('indart/design-final') }}
+<section{{ attributes.addClass(['hero', 'df']) }}>
+  <div class="wrap">
+    <div class="hero__top">
+      <div>
+        {% if paragraph.field_eyebrow.value %}
+          <p class="eyebrow">{{ paragraph.field_eyebrow.value }}</p>
+        {% endif %}
+        {% if paragraph.field_rich_title.processed %}
+          <h1 class="t-display">{{ paragraph.field_rich_title.processed|raw }}</h1>
+        {% endif %}
+      </div>
+      <div class="hero__copy">
+        {% if paragraph.field_lead.processed %}
+          <div class="t-lead">{{ paragraph.field_lead.processed|raw }}</div>
+        {% endif %}
+        {% if paragraph.field_index_label.value %}
+          <div class="hero__index"><span>{{ paragraph.field_index_label.value }}</span></div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="directions">
+      {% for item in paragraph.field_items %}
+        {% set card = item.entity %}
+        {% if card %}
+          {% set link = card.field_card_link.0 %}
+          {% set url = link and link.url ? link.url.toString() : '' %}
+          <a class="direction" href="{{ url }}">
+            <div class="media">
+              {{ card.field_card_image_media.entity ? indart_media(card.field_card_image_media.entity, 'product_gallery', {loading: loop.first ? 'eager' : 'lazy', sizes: '(max-width: 680px) 100vw, 33vw'}) : '' }}
+              <div class="direction__over">
+                {% if card.field_card_kicker.value %}<span>{{ card.field_card_kicker.value }}</span>{% endif %}
+                {% if card.field_card_title.value %}<h2>{{ card.field_card_title.value|nl2br }}</h2>{% endif %}
+              </div>
+            </div>
+            <div class="direction__foot">
+              {% if card.field_card_subtitle.value %}<p>{{ card.field_card_subtitle.value }}</p>{% endif %}
+              <span class="circle" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

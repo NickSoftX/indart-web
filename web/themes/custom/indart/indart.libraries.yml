@@ -98,6 +98,18 @@ category-term:
   dependencies:
     - core/drupal
 
+design-final:
+  version: 1.0.0
+  css:
+    theme:
+      css/design-final.css: {}
+  js:
+    js/design-final.js: {}
+  dependencies:
+    - indart/global
+    - core/drupal
+    - core/once
+
 fabric-collection-list:
   version: VERSION
   css:

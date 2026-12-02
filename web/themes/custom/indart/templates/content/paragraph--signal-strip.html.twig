@@ -1,0 +1,11 @@
+{{ attach_library('indart/design-final') }}
+<div{{ attributes.addClass(['signal', 'df']) }}>
+  <div class="wrap">
+    {% for item in paragraph.field_items %}
+      {% set stat = item.entity %}
+      {% if stat %}
+        <span><b>{{ stat.field_number.value }}</b> · {{ stat.field_label.value }}</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

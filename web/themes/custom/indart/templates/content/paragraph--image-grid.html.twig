@@ -1,3 +1,14 @@
+{% if 'layout-mosaic' in attributes.class %}
+  {{ attach_library('indart/design-final') }}
+  {% set grid = indart_image_grid(paragraph) %}
+  <div{{ attributes.addClass(['mosaic', 'df']) }} data-zoom-group>
+    {% for image in grid.images %}
+      <figure class="{{ loop.index0 == 0 ? 'm-wide' : (loop.index0 == 1 ? 'm-tall' : '') }}">
+        <span class="media">{{ image.markup }}</span>
+      </figure>
+    {% endfor %}
+  </div>
+{% else %}
 {{ attach_library('indart/custom-furniture') }}
 {% set grid = indart_image_grid(paragraph) %}
 <div{{ attributes.addClass('ind-c') }}>
@@ -14,3 +25,4 @@
     {% endif %}
   </section>
 </div>
+{% endif %}

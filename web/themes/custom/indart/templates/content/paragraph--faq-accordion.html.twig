@@ -1,3 +1,26 @@
+{% if paragraph.field_eyebrow.value or paragraph.field_intro.value %}
+  {{ attach_library('indart/design-final') }}
+  <section{{ attributes.addClass(['section', 'df']) }}>
+    <div class="wrap faq__grid">
+      <div>
+        {% if paragraph.field_eyebrow.value %}<p class="eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
+        {% if paragraph.field_title.value %}<h2 class="t-h2">{{ paragraph.field_title.value }}</h2>{% endif %}
+        {% if paragraph.field_intro.processed %}<div class="t-muted">{{ paragraph.field_intro.processed|raw }}</div>{% endif %}
+      </div>
+      <div class="acc">
+        {% for item in paragraph.field_items %}
+          {% set faq = item.entity %}
+          {% if faq %}
+            <details{{ loop.first ? ' open' : '' }}>
+              <summary>{{ faq.field_title.value }}</summary>
+              <div>{% if faq.field_text.processed %}{{ faq.field_text.processed|raw }}{% else %}{{ faq.field_text.value }}{% endif %}</div>
+            </details>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% else %}
 {{ attach_library('indart/custom-furniture') }}
 {{ attach_library('indart/info-page') }}
 {% set heading = paragraph.field_title.value|default('')|trim %}
@@ -24,3 +47,4 @@
     </div>
   </section>
 </div>
+{% endif %}

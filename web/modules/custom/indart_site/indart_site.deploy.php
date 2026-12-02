@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Drupal\menu_link_content\Entity\MenuLinkContent;
 use Drupal\menu_link_content\MenuLinkContentInterface;
+use Drupal\paragraphs\Entity\Paragraph;
 
 /**
  * Align main menu, footer catalog and legal links with the approved design.
@@ -115,6 +116,327 @@ function indart_site_deploy_approved_navigation(): string {
 
   \Drupal::service('plugin.manager.menu.link')->rebuild();
   return 'Approved main menu, footer catalog, legal links and copyright applied.';
+}
+
+/**
+ * Rebuild the homepage from the approved components, without deleting types.
+ */
+function indart_site_deploy_homepage_components(): string {
+  $node = \Drupal::entityTypeManager()->getStorage('node')->load(24);
+  if (!$node || !$node->hasField('field_components')) {
+    return 'Homepage node 24 was not found.';
+  }
+  $first = $node->get('field_components')->entity;
+  if ($first && $first->bundle() === 'directions_hero') {
+    return 'Homepage already uses the approved components.';
+  }
+
+  $media = static function (string $filename): int {
+    $fids = \Drupal::entityQuery('file')->accessCheck(FALSE)->condition('filename', $filename)->range(0, 1)->execute();
+    $fid = (int) (reset($fids) ?: 0);
+    if ($fid === 0) {
+      return 0;
+    }
+    $mids = \Drupal::entityQuery('media')->accessCheck(FALSE)->condition('field_media_image.target_id', $fid)->range(0, 1)->execute();
+    return (int) (reset($mids) ?: 0);
+  };
+  $ref = static function (Paragraph $paragraph): array {
+    return [
+      'target_id' => $paragraph->id(),
+      'target_revision_id' => $paragraph->getRevisionId(),
+    ];
+  };
+  $save = static function (string $type, array $values, array $ru = [], array $behavior = []) use ($ref): Paragraph {
+    $paragraph = Paragraph::create(['type' => $type] + $values);
+    if ($behavior !== []) {
+      $paragraph->setAllBehaviorSettings(['style_options' => $behavior]);
+    }
+    $paragraph->save();
+    if ($ru !== []) {
+      $paragraph->addTranslation('ru', $ru)->save();
+    }
+    return $paragraph;
+  };
+  $html = static fn (string $value): array => ['value' => $value, 'format' => 'basic_html'];
+  $card = static function (array $ro, array $ru, int $mid) use ($save): Paragraph {
+    $values = [
+      'field_card_title' => $ro['title'],
+      'field_card_subtitle' => $ro['subtitle'] ?? '',
+      'field_card_kicker' => $ro['kicker'] ?? '',
+      'field_card_link' => ['uri' => $ro['uri'], 'title' => ''],
+    ];
+    if ($mid > 0) {
+      $values['field_card_image_media'] = ['target_id' => $mid];
+    }
+    return $save('image_card', $values, [
+      'field_card_title' => $ru['title'] ?? $ro['title'],
+      'field_card_subtitle' => $ru['subtitle'] ?? ($ro['subtitle'] ?? ''),
+      'field_card_kicker' => $ru['kicker'] ?? ($ro['kicker'] ?? ''),
+    ]);
+  };
+
+  $directions = [
+    $card(['title' => "Mobilier\nde colecție.", 'subtitle' => 'Canapele, paturi, dulapuri și piese gata de ales din catalog.', 'kicker' => '01 / COLECȚII', 'uri' => 'internal:/catalog'], ['title' => "Мебель\nиз коллекций.", 'subtitle' => 'Диваны, кровати, шкафы и модели из каталога.', 'kicker' => '01 / КОЛЛЕКЦИИ'], $media('50e43d02ed8c-362318_d81cc153db53400ea333f1de6ba1e6f2-mv2.jpg')),
+    $card(['title' => "Mobilier\nla comandă.", 'subtitle' => 'Dulapuri, dressinguri, livinguri, birouri și spații comerciale.', 'kicker' => '02 / PERSONALIZARE', 'uri' => 'entity:node/12'], ['title' => "Мебель\nна заказ.", 'subtitle' => 'Шкафы, гардеробные, гостиные, кабинеты и коммерческие пространства.', 'kicker' => '02 / ИНДИВИДУАЛЬНО'], $media('2d7fdfa708cbc05c57a68daed23186b091ef1a98.jpg')),
+    $card(['title' => "Bucătării\nla comandă.", 'subtitle' => 'Proiectare, ergonomie și finisaje adaptate casei tale.', 'kicker' => '03 / BUCĂTĂRII', 'uri' => 'internal:/mobila-la-comanda#bucatarii'], ['title' => "Кухни\nна заказ.", 'subtitle' => 'Проектирование, эргономика и отделка под ваш дом.', 'kicker' => '03 / КУХНИ'], $media('362318_981395b4b37c4fb88cfba9c5df936841-mv2.png')),
+  ];
+  $components = [];
+  $components[] = $save('directions_hero', [
+    'field_eyebrow' => 'INDART · Producție & design · din 2004',
+    'field_rich_title' => $html('Mobilier pentru<br>fiecare <em>spațiu.</em>'),
+    'field_lead' => $html('<p>Trei direcții, aceeași grijă pentru detalii: mobilier din colecțiile INDART, mobilier personalizat și bucătării realizate la comandă în Chișinău.</p>'),
+    'field_index_label' => 'Alege ce ți se potrivește',
+    'field_items' => array_map($ref, $directions),
+  ], [
+    'field_eyebrow' => 'INDART · Производство и дизайн · с 2004',
+    'field_rich_title' => $html('Мебель для<br>каждого <em>пространства.</em>'),
+    'field_lead' => $html('<p>Три направления и одно внимание к деталям: мебель из коллекций INDART, мебель на заказ и кухни, сделанные в Кишинёве.</p>'),
+    'field_index_label' => 'Выберите, что вам ближе',
+  ]);
+
+  $video = Paragraph::load(1559);
+  if ($video && $video->hasField('field_caption')) {
+    $video->set('field_caption', "Design actual. Confort autentic.\nMobilier pentru momentele tale.");
+    $video->save();
+    $videoRu = $video->hasTranslation('ru') ? $video->getTranslation('ru') : $video->addTranslation('ru');
+    $videoRu->set('field_caption', "Актуальный дизайн. Настоящий комфорт.\nМебель для ваших моментов.");
+    $videoRu->save();
+    $components[] = $video;
+  }
+
+  $signals = [];
+  foreach ([
+    ['DIN 2004', 'Experiență în mobilier', 'С 2004', 'Опыт в мебели'],
+    ['PRODUCȚIE PROPRIE', 'Controlul calității', 'СВОЁ ПРОИЗВОДСТВО', 'Контроль качества'],
+    ['PROIECT 3D', 'Înainte de producție', '3D-ПРОЕКТ', 'До производства'],
+    ['2 SHOWROOM-URI', 'Chișinău', '2 ШОУРУМА', 'Кишинёв'],
+  ] as $row) {
+    $signals[] = $save('stat_item', ['field_number' => $row[0], 'field_label' => $row[1]], ['field_number' => $row[2], 'field_label' => $row[3]]);
+  }
+  $components[] = $save('signal_strip', ['field_items' => array_map($ref, $signals)]);
+
+  $catalogCards = [];
+  $catalog = [
+    ['Dormitor', 'Paturi, seturi, saltele, noptiere', 'Спальня', 'Кровати, гарнитуры, матрасы', 'entity:taxonomy_term/2', '362318_1308a2aecd554841bf37f57b627ec7cd-mv2.png'],
+    ['Mobilier tapițat', 'Canapele extensibile, modulare, lounge', 'Мягкая мебель', 'Раскладные, модульные, лаунж', 'entity:taxonomy_term/1', '362318_6934d090ba334ce5ae380a475e11687e-mv2.png'],
+    ['Dulapuri', 'Uși glisante, dressinguri', 'Шкафы', 'Купе, гардеробные', 'entity:taxonomy_term/3', '362318_4958beb33bf740d09259a139f1355240-mv2.jpeg'],
+    ['Mobilier living', 'Comode și sisteme TV', 'Гостиная', 'Комоды и ТВ-системы', 'entity:taxonomy_term/4', '362318_3042fae7f12e4d3d9c290e0c2acb533c-mv2.jpeg'],
+    ['Home office', 'Birouri, biblioteci, depozitare', 'Домашний офис', 'Столы, стеллажи, хранение', 'entity:taxonomy_term/5', '362318_0e5c06b66b744e25bf21cfcfc80c224e-mv2.jpeg'],
+    ['Mobilier comercial', 'Birouri, recepții, HoReCa', 'Коммерческая мебель', 'Офисы, ресепшн, HoReCa', 'entity:taxonomy_term/6', '362318_0d63de99f995457e9630adf4cafdc67e-mv2.png'],
+  ];
+  foreach ($catalog as $row) {
+    $catalogCards[] = $card(['title' => $row[0], 'subtitle' => $row[1], 'uri' => $row[4]], ['title' => $row[2], 'subtitle' => $row[3]], $media($row[5]));
+  }
+  $components[] = $save('section_heading', [
+    'field_eyebrow' => '01 / Mobilier de colecție',
+    'field_rich_title' => $html('Piese pentru viața<br>de zi cu zi.'),
+    'field_section_intro' => $html('<p>Modele create pentru confort și utilizare zilnică. Alege din catalog sau adaptează dimensiunile și tapițeria la spațiul tău.</p>'),
+    'field_link' => ['uri' => 'internal:/catalog', 'title' => 'Vezi tot catalogul'],
+  ], [
+    'field_eyebrow' => '01 / Мебель из коллекций',
+    'field_rich_title' => $html('Вещи для<br>каждого дня.'),
+    'field_section_intro' => $html('<p>Модели для комфорта и ежедневного использования. Выберите из каталога или адаптируйте размер и обивку.</p>'),
+    'field_link' => ['uri' => 'internal:/catalog', 'title' => 'Весь каталог'],
+  ]);
+  $components[] = $save('card_grid', ['field_items' => array_map($ref, $catalogCards)]);
+
+  $facts = [
+    $save('stat_item', ['field_number' => 'Proiectare', 'field_label' => 'Măsurători la domiciliu și proiect 3D înainte de producție.'], ['field_number' => 'Проект', 'field_label' => 'Замеры и 3D-проект до производства.']),
+    $save('stat_item', ['field_number' => 'Producție', 'field_label' => 'Fabrică proprie, materiale verificate, termene asumate.'], ['field_number' => 'Производство', 'field_label' => 'Своя фабрика, проверенные материалы, согласованные сроки.']),
+  ];
+  $components[] = $save('image_text', [
+    'field_eyebrow' => '02 / Mobilier la comandă',
+    'field_rich_title' => $html('Creat pentru<br>spațiul tău.'),
+    'field_text' => [$html('<p>De la dulapuri și dressinguri până la livinguri, birouri și mobilier pentru spații comerciale.</p>')],
+    'field_link' => ['uri' => 'entity:node/12', 'title' => 'Descoperă mobilierul la comandă'],
+    'field_image' => ['target_id' => $media('0265e90a2e8232d136390144d97d5d286138ba59.jpg')],
+    'field_facts' => array_map($ref, $facts),
+  ], [
+    'field_eyebrow' => '02 / Мебель на заказ',
+    'field_rich_title' => $html('Создано для<br>вашего пространства.'),
+    'field_text' => [$html('<p>От шкафов и гардеробных до гостиных, кабинетов и мебели для коммерческих пространств.</p>')],
+    'field_link' => ['uri' => 'entity:node/12', 'title' => 'Мебель на заказ'],
+  ], ['background' => ['css_class' => '2']]);
+
+  $components[] = $save('section_heading', [
+    'field_eyebrow' => '03 / Bucătării la comandă',
+    'field_rich_title' => $html('Bucătăria.<br>Inima casei.'),
+    'field_section_intro' => $html('<p>Un spațiu în care estetica și funcționalitatea lucrează împreună.</p>'),
+  ], [
+    'field_eyebrow' => '03 / Кухни на заказ',
+    'field_rich_title' => $html('Кухня.<br>Сердце дома.'),
+    'field_section_intro' => $html('<p>Пространство, в котором эстетика и функция работают вместе.</p>'),
+  ]);
+  $components[] = $save('image_text', [
+    'field_eyebrow' => 'Un spațiu · o soluție',
+    'field_rich_title' => $html('Totul la<br>locul lui.'),
+    'field_text' => [$html('<p>Ergonomie, depozitare, materiale și finisaje — într-un proiect gândit pentru fiecare zi.</p>')],
+    'field_link' => ['uri' => 'internal:/mobila-la-comanda#bucatarii', 'title' => 'Vezi bucătăriile'],
+    'field_image' => ['target_id' => $media('eda0895d014cb689ebecdf569c6c4bbe56786442.jpg')],
+  ], [
+    'field_eyebrow' => 'Одно пространство · одно решение',
+    'field_rich_title' => $html('Всё на<br>своём месте.'),
+    'field_link' => ['uri' => 'internal:/mobila-la-comanda#bucatarii', 'title' => 'Смотреть кухни'],
+  ], ['layout' => ['css_class' => '2']]);
+
+  $numbers = [];
+  foreach ([
+    ['2004', 'Anul în care am pornit producția în Chișinău', '2004', 'Год, когда мы начали производство в Кишинёве'],
+    ['20+', 'Ani de experiență în mobilier', '20+', 'Лет опыта в мебели'],
+    ['3D', 'Proiect vizual înainte de fiecare comandă', '3D', 'Визуальный проект перед каждым заказом'],
+    ['2', 'Showroom-uri: Miron Costin 7 și CreatorMOLL', '2', 'Шоурумы: Мирон Костин 7 и CreatorMOLL'],
+  ] as $row) {
+    $numbers[] = $save('stat_item', ['field_number' => $row[0], 'field_label' => $row[1]], ['field_number' => $row[2], 'field_label' => $row[3]]);
+  }
+  $components[] = $save('stats_band', [
+    'field_eyebrow' => 'INDART / din 2004',
+    'field_rich_title' => $html('Producem.<br><em>Nu doar promitem.</em>'),
+    'field_items' => array_map($ref, $numbers),
+    'field_link' => ['uri' => 'internal:/despre-noi', 'title' => 'Povestea INDART'],
+  ], [
+    'field_eyebrow' => 'INDART / с 2004',
+    'field_rich_title' => $html('Производим.<br><em>Не только обещаем.</em>'),
+    'field_link' => ['uri' => 'internal:/despre-noi', 'title' => 'История INDART'],
+  ]);
+
+  $node->set('field_components', array_map($ref, $components));
+  $node->save();
+  return 'Homepage rebuilt from the approved components. Previous paragraphs were unlinked, not deleted.';
+}
+
+/**
+ * Append the remaining homepage sections from the approved prototype.
+ */
+function indart_site_deploy_homepage_components_rest(): string {
+  $node = \Drupal::entityTypeManager()->getStorage('node')->load(24);
+  if (!$node) {
+    return 'Homepage node 24 was not found.';
+  }
+  foreach ($node->get('field_components') as $item) {
+    if ($item->entity && $item->entity->bundle() === 'faq_accordion') {
+      return 'Homepage already includes the FAQ section.';
+    }
+  }
+
+  $media = static function (string $filename): int {
+    $fids = \Drupal::entityQuery('file')->accessCheck(FALSE)->condition('filename', $filename)->range(0, 1)->execute();
+    $fid = (int) (reset($fids) ?: 0);
+    if ($fid === 0) {
+      return 0;
+    }
+    $mids = \Drupal::entityQuery('media')->accessCheck(FALSE)->condition('field_media_image.target_id', $fid)->range(0, 1)->execute();
+    return (int) (reset($mids) ?: 0);
+  };
+  $ref = static function (Paragraph $paragraph): array {
+    return ['target_id' => $paragraph->id(), 'target_revision_id' => $paragraph->getRevisionId()];
+  };
+  $save = static function (string $type, array $values, array $ru = [], array $behavior = []): Paragraph {
+    $paragraph = Paragraph::create(['type' => $type] + $values);
+    if ($behavior !== []) {
+      $paragraph->setAllBehaviorSettings(['style_options' => $behavior]);
+    }
+    $paragraph->save();
+    if ($ru !== []) {
+      $paragraph->addTranslation('ru', $ru)->save();
+    }
+    return $paragraph;
+  };
+  $html = static fn (string $value): array => ['value' => $value, 'format' => 'basic_html'];
+
+  $extra = [];
+  $extra[] = $save('section_heading', [
+    'field_eyebrow' => '04 / Proiecte realizate',
+    'field_rich_title' => $html('Spații care spun<br>o poveste.'),
+    'field_section_intro' => $html('<p>Fiecare proiect pornește de la oamenii care îl vor folosi.</p>'),
+    'field_link' => ['uri' => 'internal:/portofoliu', 'title' => 'Vezi portofoliul'],
+  ], [
+    'field_eyebrow' => '04 / Реализованные проекты',
+    'field_rich_title' => $html('Пространства, которые<br>рассказывают историю.'),
+    'field_link' => ['uri' => 'internal:/portofoliu', 'title' => 'Смотреть портфолио'],
+  ]);
+  $images = [];
+  foreach ([
+    '8dad8f8be424f85bff62c1b4cd3ec27a11e2eed2.jpg',
+    '3671d714696e465543efbb6b9abb32388972fbd3.jpg',
+    'cb06ed4ae9009b45fcd199c10245ed2b4383fa48.jpg',
+    '16f7d89524f993bb66a6f6d617d53c28e2324ad9.jpg',
+    '857c8804986ff37527949d763e9ed0688bca19ef.jpg',
+  ] as $filename) {
+    $mid = $media($filename);
+    if ($mid > 0) {
+      $images[] = ['target_id' => $mid];
+    }
+  }
+  $extra[] = $save('image_grid', ['field_images' => $images], [], ['grid_layout' => ['css_class' => '1']]);
+
+  $steps = [];
+  foreach ([
+    ['01 / DISCUȚIE', 'Ne spui ce ai nevoie.', 'În showroom, la telefon sau online.', '01 / РАЗГОВОР', 'Расскажите, что нужно.'],
+    ['02 / PROIECT', 'Definim soluția.', 'Măsurători, materiale, proiect 3D și ofertă clară.', '02 / ПРОЕКТ', 'Определяем решение.'],
+    ['03 / PRODUCȚIE', 'Realizăm mobilierul.', 'În fabrica proprie, cu control la fiecare etapă.', '03 / ПРОИЗВОДСТВО', 'Делаем мебель.'],
+    ['04 / MONTAJ', 'Îl aducem la tine.', 'Livrare și montaj de echipa INDART, cu garanție.', '04 / МОНТАЖ', 'Привозим к вам.'],
+  ] as $row) {
+    $steps[] = $save('accordion_step_item', [
+      'field_step_label' => $row[0],
+      'field_title' => $row[1],
+      'field_text' => $html('<p>' . $row[2] . '</p>'),
+    ], [
+      'field_step_label' => $row[3],
+      'field_title' => $row[4],
+    ]);
+  }
+  $extra[] = $save('section_heading', [
+    'field_eyebrow' => '05 / Cum lucrăm',
+    'field_rich_title' => $html('Alegi drumul.<br>Noi te ghidăm.'),
+    'field_section_intro' => $html('<p>Fie că ai ales un model din catalog sau ai un proiect individual, echipa INDART te ajută să ajungi la soluția potrivită.</p>'),
+  ], [
+    'field_eyebrow' => '05 / Как мы работаем',
+    'field_rich_title' => $html('Вы выбираете путь.<br>Мы ведём.'),
+  ], ['background' => ['css_class' => '2']]);
+  $extra[] = $save('accordion_steps', ['field_items' => array_map($ref, $steps)], [], ['background' => ['css_class' => '2']]);
+
+  $faqs = [];
+  foreach ([
+    ['Care este diferența dintre cele trei direcții?', 'Mobilierul de colecție sunt modele din catalog. Mobilierul la comandă se proiectează pentru spațiul tău. Bucătăriile sunt o direcție separată.', 'Чем отличаются три направления?', 'Мебель из коллекций — модели из каталога. Мебель на заказ проектируется под ваше пространство. Кухни — отдельное направление.'],
+    ['Pot personaliza o canapea sau un pat din catalog?', 'Da. Multe modele permit alegerea dimensiunii, a tapițeriei și a culorii.', 'Можно изменить диван или кровать из каталога?', 'Да. Многие модели позволяют выбрать размер, обивку и цвет.'],
+    ['Cât durează realizarea unei comenzi?', 'De regulă 21–45 de zile lucrătoare. Termenul exact apare în contract.', 'Сколько времени занимает заказ?', 'Обычно 21–45 рабочих дней. Точный срок указан в договоре.'],
+    ['Oferiți livrare și montaj?', 'Da, în Chișinău și în toată Moldova.', 'Вы делаете доставку и сборку?', 'Да, в Кишинёве и по всей Молдове.'],
+    ['Cum încep un proiect pentru bucătărie?', 'Trimite dimensiunile aproximative, câteva fotografii sau o schiță.', 'Как начать проект кухни?', 'Пришлите примерные размеры, несколько фотографий или эскиз.'],
+  ] as $row) {
+    $faqs[] = $save('accordion_step_item', [
+      'field_title' => $row[0],
+      'field_text' => $html('<p>' . $row[1] . '</p>'),
+    ], [
+      'field_title' => $row[2],
+      'field_text' => $html('<p>' . $row[3] . '</p>'),
+    ]);
+  }
+  $extra[] = $save('faq_accordion', [
+    'field_eyebrow' => '06 / Întrebări frecvente',
+    'field_title' => 'Bine de știut.',
+    'field_intro' => $html('<p>Răspunsuri scurte pentru primul pas. Detaliile le confirmăm individual.</p>'),
+    'field_items' => array_map($ref, $faqs),
+  ], [
+    'field_eyebrow' => '06 / Частые вопросы',
+    'field_title' => 'Полезно знать.',
+    'field_intro' => $html('<p>Короткие ответы для первого шага. Детали подтверждаем индивидуально.</p>'),
+  ]);
+  $extra[] = $save('lead_form', [
+    'field_title' => 'Ce ai în plan?',
+    'field_lead' => $html('<p>O canapea nouă, un dressing sau o bucătărie completă? Spune-ne ce cauți.</p>'),
+    'field_webform' => ['target_id' => 'calcul_pret'],
+  ], [
+    'field_title' => 'Что вы планируете?',
+    'field_lead' => $html('<p>Новый диван, гардеробная или кухня целиком? Расскажите, что ищете.</p>'),
+  ], ['background' => ['css_class' => '2']]);
+
+  $items = $node->get('field_components')->getValue();
+  foreach ($extra as $paragraph) {
+    $items[] = $ref($paragraph);
+  }
+  $node->set('field_components', $items);
+  $node->save();
+  return 'Appended portfolio, steps, FAQ and lead form to the homepage.';
 }
 
 /**

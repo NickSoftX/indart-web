@@ -1,0 +1,25 @@
+{{ attach_library('indart/design-final') }}
+<div{{ attributes.addClass('df') }}>
+  <div class="grid-3">
+    {% for item in paragraph.field_items %}
+      {% set card = item.entity %}
+      {% if card %}
+        {% set link = card.field_card_link.0 %}
+        {% set url = link and link.url ? link.url.toString() : '' %}
+        <a class="card{{ 'media-tall' in attributes.class ? ' card--tall' : '' }}" href="{{ url }}">
+          <div class="media">
+            {% if card.field_card_tag.value %}<span class="card__tag">{{ card.field_card_tag.value }}</span>{% endif %}
+            {{ card.field_card_image_media.entity ? indart_media(card.field_card_image_media.entity, 'category_card', {loading: 'lazy', sizes: '(max-width: 680px) 100vw, 33vw'}) : '' }}
+          </div>
+          <div class="card__row">
+            <div>
+              {% if card.field_card_title.value %}<h3>{{ card.field_card_title.value }}</h3>{% endif %}
+              {% if card.field_card_subtitle.value %}<p>{{ card.field_card_subtitle.value }}</p>{% endif %}
+            </div>
+            <span class="card__arrow">↗</span>
+          </div>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>

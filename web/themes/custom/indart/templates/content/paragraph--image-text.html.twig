@@ -1,3 +1,42 @@
+{% set modern_split = paragraph.field_eyebrow.value or paragraph.field_rich_title.value %}
+{% if modern_split %}
+  {{ attach_library('indart/design-final') }}
+  {% set link = paragraph.field_link.0 %}
+  {% set aside = 'so-layout--aside-lime' in attributes.class %}
+  <div{{ attributes.addClass('df') }}>
+    {% if aside %}
+      <div class="kitchen__grid">
+        <div class="media">{{ paragraph.field_image.entity ? indart_media(paragraph.field_image.entity, 'cf_slider', {loading: 'lazy', sizes: '(max-width: 1100px) 100vw, 60vw'}) : '' }}</div>
+        <div class="kitchen__aside">
+          <div>
+            {% if paragraph.field_eyebrow.value %}<p class="eyebrow eyebrow--plain">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
+            {% if paragraph.field_rich_title.processed %}<h3 class="t-h3">{{ paragraph.field_rich_title.processed|raw }}</h3>{% endif %}
+            {% for item in paragraph.field_text %}{% if item.processed %}<div>{{ item.processed|raw }}</div>{% endif %}{% endfor %}
+          </div>
+          {% if link and link.url %}<a class="btn btn--block" href="{{ link.url.toString() }}">{{ link.title }}</a>{% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div class="split{{ 'so-layout--image-left' in attributes.class ? ' split--rev' : '' }}">
+        <div class="split__copy">
+          {% if paragraph.field_eyebrow.value %}<p class="eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
+          {% if paragraph.field_rich_title.processed %}<h2 class="t-h2">{{ paragraph.field_rich_title.processed|raw }}</h2>{% endif %}
+          {% for item in paragraph.field_text %}{% if item.processed %}<div class="t-lead">{{ item.processed|raw }}</div>{% endif %}{% endfor %}
+          {% if link and link.url %}<a class="btn btn--dark" href="{{ link.url.toString() }}">{{ link.title }}</a>{% endif %}
+          {% if paragraph.field_facts %}
+            <div class="facts">
+              {% for fact in paragraph.field_facts %}
+                {% set stat = fact.entity %}
+                {% if stat %}<div><b>{{ stat.field_number.value }}</b><span>{{ stat.field_label.value }}</span></div>{% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+        <div class="split__media"><div class="media">{{ paragraph.field_image.entity ? indart_media(paragraph.field_image.entity, 'cf_slider', {loading: 'lazy', sizes: '(max-width: 1100px) 100vw, 50vw'}) : '' }}</div></div>
+      </div>
+    {% endif %}
+  </div>
+{% else %}
 {{ attach_library('indart/custom-furniture') }}
 <div{{ attributes.addClass('ind-c') }}>
   <section class="c-design" data-cf-image-text>
@@ -11,3 +50,4 @@
     </div>
   </section>
 </div>
+{% endif %}
