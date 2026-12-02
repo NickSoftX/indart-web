@@ -46,7 +46,8 @@ const FREEZE = `*,*::before,*::after{transition:none!important;animation:none!im
 video,img,picture,svg image{visibility:hidden!important}
 *{background-image:none!important}
 img,video,picture{outline:2px solid #f0f!important;outline-offset:-2px}
-.proto,.msg-float,.ds-msg-float,.toast,.ds-toast{display:none!important}`;
+.proto,.msg-float,.ds-msg-float,.toast,.ds-toast{display:none!important}
+header,.ds-header,.ds-topbar,.top{position:static!important}`;
 
 async function prepare(page) {
   await page.addStyleTag({ content: FREEZE });
@@ -64,8 +65,8 @@ async function prepare(page) {
 
 async function regions(page, mainSel) {
   return page.evaluate(sel => {
-    const roots = [...document.querySelectorAll(sel)].filter((e, _, all) => !all.some(o => o !== e && o.contains(e)));
     const crumbs = document.querySelector('ol.crumbs')?.closest('.wrap,.ds-wrap');
+    const roots = [...document.querySelectorAll(sel)].filter((e, _, all) => e !== crumbs && !all.some(o => o !== e && o.contains(e)));
     const list = [];
     const header = document.querySelector('body > header, .ds-header, header');
     if (header) list.push(['header', header]);
@@ -73,14 +74,17 @@ async function regions(page, mainSel) {
     roots.forEach((r, i) => list.push(['s' + i, r]));
     const footer = document.querySelector('footer');
     if (footer) list.push(['footer', footer]);
-    return list.map(([k, e]) => { const r = e.getBoundingClientRect(); return { k, x: 0, y: Math.round(r.top + scrollY), w: document.documentElement.clientWidth, h: Math.round(r.height) }; })
-      .filter(r => r.h > 0);
+    return list.map(([k, e]) => {
+      e.setAttribute('data-px', k);
+      const r = e.getBoundingClientRect();
+      return { k, h: r.height };
+    }).filter(r => r.h > 0);
   }, mainSel);
 }
 
 async function shot(page, r) {
   await page.bringToFront();
-  const buf = await page.screenshot({ fullPage: true, timeout: 90000, animations: 'disabled', clip: { x: r.x, y: r.y, width: r.w, height: Math.max(1, r.h) } });
+  const buf = await page.locator(`[data-px="${r.k}"]`).screenshot({ animations: 'disabled', timeout: 90000 });
   return PNG.sync.read(buf);
 }
 
