@@ -15,6 +15,7 @@ elements: |-
     '#type': tel
     '#title': Телефон
     '#required': true
+    '#pattern': '^(\+|00)?[0-9][0-9\s().-]{6,}$'
     '#title_display': before
     '#wrapper_attributes':
       class:
@@ -25,6 +26,17 @@ elements: |-
       inputmode: tel
       autocomplete: tel
       placeholder: '+373 ___ __ ___'
+  subject:
+    '#type': select
+    '#title': Тема
+    '#required': true
+    '#empty_option': '- Выберите -'
+    '#options':
+      comanda: 'Мебель на заказ'
+      bucatarie: 'Кухня на заказ'
+      catalog: 'Товар из каталога'
+      b2b: 'Сотрудничество B2B / дизайнеры'
+      altceva: Другое
   message:
     '#type': textarea
     '#title': Сообщение
@@ -72,4 +84,4 @@ elements: |-
     '#type': webform_actions
     '#submit__label': 'Trimite mesajul'
 settings:
-  confirmation_message: '<p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>'
+  confirmation_message: '<div class="ds-form__thanks"><div><h3>Спасибо</h3><p>Сообщение получено командой INDART.</p></div></div>'

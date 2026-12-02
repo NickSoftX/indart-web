@@ -31,6 +31,7 @@ module:
   help: 0
   honeypot: 0
   image: 0
+  inline_form_errors: 0
   imagemagick: 0
   indart_catalog: 0
   indart_demo: 0

@@ -79,3 +79,5 @@ content: |
   Disallow: /index.php/user/logout
   Disallow: /index.php/media/oembed
   Disallow: /index.php/*/media/oembed
+
+  Sitemap: https://indart-web.softx.pro/sitemap.xml

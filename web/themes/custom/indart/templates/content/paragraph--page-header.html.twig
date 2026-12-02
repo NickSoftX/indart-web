@@ -4,6 +4,7 @@
 {% set heading_eyebrow = paragraph.field_eyebrow.value|default('')|trim %}
 {% set crumbs = indart_page_breadcrumb(paragraph) %}
 {% if crumbs %}
+<div class="ds-wrap" data-ds="crumbs">
   <ol class="ds-crumbs">
     {% for crumb in crumbs %}
       <li>
@@ -15,6 +16,7 @@
       </li>
     {% endfor %}
   </ol>
+</div>
 {% endif %}
 <section{{ attributes.addClass(['ds-intro', 'df']).setAttribute('data-ds', 'intro') }}>
   <div class="ds-wrap">

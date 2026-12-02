@@ -95,11 +95,19 @@ async function measure(page, selector, skip) {
             if (cov < 0.95) badImgs.push(`nu umple containerul (${Math.round(cov * 100)}%): ` + (i.currentSrc || i.src).split('/').pop().slice(0, 40));
           }
         }
+        const fields = [...el.querySelectorAll('.field input, .field select, .field textarea, .ds-field input, .ds-field select, .ds-field textarea')]
+          .filter(i => i.type !== 'hidden' && i.type !== 'checkbox' && i.offsetParent !== null)
+          .slice(0, 6)
+          .map(i => {
+            const box = i.getBoundingClientRect();
+            const style = getComputedStyle(i);
+            return { x: Math.round(box.left), y: Math.round(box.top + scrollY), w: Math.round(box.width), h: Math.round(box.height), bg: style.backgroundColor, radius: style.borderRadius };
+          });
         return {
           tag: el.tagName.toLowerCase(), cls: (el.getAttribute('data-ds') || el.className || '').toString().split(' ').slice(0, 3).join('.'),
           top: Math.round(r.top + scrollY), h: Math.round(r.height), w: Math.round(r.width),
           padTop: ft ? Math.round(ft.y - (r.top + scrollY)) : null, x: ft ? Math.round(ft.x) : null, firstText: ft?.text || '',
-          headFs: h ? parseFloat(getComputedStyle(h).fontSize) : null, bg: bg(el), imgs: imgs.length, emptyMedia, badImgs,
+          headFs: h ? parseFloat(getComputedStyle(h).fontSize) : null, bg: bg(el), imgs: imgs.length, emptyMedia, badImgs, fields,
         };
       }),
     };
@@ -159,12 +167,30 @@ for (const key of pageKeys) {
           if (b.imgs < a.imgs) row.diffs.push(`imagini ${b.imgs} vs ${a.imgs}`);
           if (b.emptyMedia) row.diffs.push(b.emptyMedia === 1 ? 'container imagine gol' : `containere imagine goale ×${b.emptyMedia}`);
           b.badImgs.forEach(m => row.diffs.push('imagine ' + m));
+          const fields = Math.min(a.fields?.length || 0, b.fields?.length || 0);
+          for (let f = 0; f < fields; f++) {
+            const pf = a.fields[f], df = b.fields[f];
+            if (f < 2 && Math.abs(pf.w - df.w) > 14) row.diffs.push(`câmp ${f + 1} lățime ${df.w} vs ${pf.w}`);
+            if (f < 2 && Math.abs(pf.h - df.h) > 8) row.diffs.push(`câmp ${f + 1} înălțime ${df.h} vs ${pf.h}`);
+            if (pf.radius !== df.radius) row.diffs.push(`câmp ${f + 1} radius ${df.radius} vs ${pf.radius}`);
+            if (pf.bg !== df.bg) row.diffs.push(`câmp ${f + 1} fundal ${df.bg} vs ${pf.bg}`);
+            if (f === 1 && Math.abs(pf.y - a.fields[0].y) < 8 && Math.abs(df.y - b.fields[0].y) > 20) {
+              row.diffs.push('Nume și Telefon nu stau pe același rând');
+            }
+          }
         }
         const tag = `${key}-${lang}-${vw}-${String(i + 1).padStart(2, '0')}`;
         row.pImg = (await shoot(pp, cfg.protoSelector, p.protoSkip || cfg.protoSkip, i, path.join(outDir, 'img', tag + '-p.png'))) ? `img/${tag}-p.png` : null;
         row.dImg = (await shoot(dp, p.drupalSelector || cfg.drupalSelector, p.drupalSkip, i, path.join(outDir, 'img', tag + '-d.png'))) ? `img/${tag}-d.png` : null;
         if (row.diffs.length) failures++;
         run.rows.push(row);
+      }
+      if (vw === 1440 || vw === 390) {
+        const pFile = path.join(outDir, 'img', `${key}-${lang}-${vw}-page-p.png`);
+        const dFile = path.join(outDir, 'img', `${key}-${lang}-${vw}-page-d.png`);
+        await pp.screenshot({ path: pFile, fullPage: true }).catch(() => {});
+        await dp.screenshot({ path: dFile, fullPage: true }).catch(() => {});
+        run.pageShot = { p: `img/${key}-${lang}-${vw}-page-p.png`, d: `img/${key}-${lang}-${vw}-page-d.png` };
       }
       failures += run.issues.length;
       results.push(run);
@@ -187,7 +213,7 @@ const html = `<!doctype html><html lang="ro"><meta charset="utf-8"><title>Protot
 details{margin:6px 0}summary{cursor:pointer}</style>
 <h1>Prototip vs Drupal</h1><p>${esc(base)} · ${new Date().toLocaleString('ro-RO')} · toleranțe: înălțime ±${TOL.heightPct}% (min ${TOL.heightPx}px), x ±${TOL.x}px, spațiu sus ±${TOL.padTop}px, titlu ±${TOL.font}px</p>
 ${results.map(r => `<h2>${esc(r.page)} · ${r.lang.toUpperCase()} · ${r.vw}px <span class="${r.issues.length || r.rows.some(x => x.diffs.length) ? 'bad' : 'ok'}">${r.issues.length || r.rows.some(x => x.diffs.length) ? '✗' : '✓'}</span></h2>
-<p><a href="${esc(r.url)}">${esc(r.url)}</a> ↔ ${esc(r.proto)}</p>${r.issues.map(m => `<p class="bad">! ${esc(m)}</p>`).join('')}
+<p><a href="${esc(r.url)}">${esc(r.url)}</a> ↔ ${esc(r.proto)}</p>${r.pageShot ? `<div class="pair"><div><p>prototip, pagină</p><img src="${r.pageShot.p}" loading="lazy"></div><div><p>Drupal, pagină</p><img src="${r.pageShot.d}" loading="lazy"></div></div>` : ''}${r.issues.map(m => `<p class="bad">! ${esc(m)}</p>`).join('')}
 <table><tr><th>#</th><th>Secțiune</th><th>Prototip</th><th>Drupal</th><th>Diferențe</th></tr>
 ${r.rows.map(x => `<tr><td>${x.i + 1}</td><td>${esc(x.name)}<br><small>${esc(x.drupal?.cls || '')}</small></td>
 <td>${x.proto ? `h ${x.proto.h} · x ${x.proto.x} · sus ${x.proto.padTop}` : '—'}</td><td>${x.drupal ? `h ${x.drupal.h} · x ${x.drupal.x} · sus ${x.drupal.padTop}` : '—'}</td>

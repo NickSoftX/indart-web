@@ -23,6 +23,7 @@ elements: |-
     '#type': tel
     '#title': Telefon
     '#required': true
+    '#pattern': '^(\+|00)?[0-9][0-9\s().-]{6,}$'
   interest:
     '#type': select
     '#title': 'Ce te interesează?'
@@ -65,12 +66,12 @@ settings:
   ajax_progress_type: ''
   ajax_effect: ''
   ajax_speed: null
-  page: true
+  page: false
   page_submit_path: ''
   page_confirm_path: ''
   page_theme_name: ''
   form_title: both
-  form_submit_once: false
+  form_submit_once: true
   form_open_message: ''
   form_close_message: ''
   form_exception_message: ''
@@ -162,10 +163,10 @@ settings:
   draft_loaded_message: ''
   draft_pending_single_message: ''
   draft_pending_multiple_message: ''
-  confirmation_type: page
+  confirmation_type: inline
   confirmation_url: ''
   confirmation_title: ''
-  confirmation_message: '<p>Mulțumim! Te contactăm în cel mult o zi lucrătoare.</p>'
+  confirmation_message: '<div class="ds-form__thanks"><div><h3>Mulțumim</h3><p>Un consultant INDART te sună în cel mult o zi lucrătoare.</p></div></div>'
   confirmation_attributes: {  }
   confirmation_back: true
   confirmation_back_label: ''
@@ -242,6 +243,48 @@ access:
     users: {  }
     permissions: {  }
 handlers:
+  manager_notification:
+    id: email
+    handler_id: manager_notification
+    label: 'Manager notification'
+    notes: ''
+    status: true
+    conditions: {  }
+    weight: 10
+    settings:
+      states:
+        - completed
+      to_mail: '[indart:manager_emails]'
+      to_options: {  }
+      bcc_mail: ''
+      bcc_options: {  }
+      cc_mail: ''
+      cc_options: {  }
+      from_mail: _default
+      from_options: {  }
+      from_name: _default
+      reply_to: ''
+      return_path: ''
+      sender_mail: ''
+      sender_name: ''
+      subject: '[INDART] Cerere consultație'
+      body: |-
+        Nume: [webform_submission:values:name]
+        Telefon: [webform_submission:values:phone]
+        Pagina: [webform_submission:values:page_url]
+        Mesaj: [webform_submission:values:message]
+      excluded_elements: {  }
+      ignore_access: false
+      exclude_empty: true
+      exclude_empty_checkbox: false
+      exclude_attachments: false
+      html: false
+      attachments: false
+      twig: false
+      theme_name: ''
+      langcode: ''
+      parameters: {  }
+      debug: false
   softxerp_lead_queue:
     id: indart_softxerp_lead
     handler_id: softxerp_lead_queue

@@ -21,6 +21,7 @@ elements: |-
     '#type': tel
     '#title': Telefon
     '#required': true
+    '#pattern': '^(\+|00)?[0-9][0-9\s().-]{6,}$'
   product:
     '#type': textfield
     '#title': Produs
@@ -70,12 +71,12 @@ settings:
   ajax_progress_type: ''
   ajax_effect: ''
   ajax_speed: null
-  page: true
+  page: false
   page_submit_path: ''
   page_confirm_path: ''
   page_theme_name: ''
-  form_title: both
-  form_submit_once: false
+  form_title: none
+  form_submit_once: true
   form_open_message: ''
   form_close_message: ''
   form_exception_message: ''
@@ -170,7 +171,7 @@ settings:
   confirmation_type: inline
   confirmation_url: ''
   confirmation_title: ''
-  confirmation_message: '<p>Mulțumim! Revenim în cel mai scurt timp.</p>'
+  confirmation_message: '<div class="ds-form__thanks"><div><h3>Mulțumim</h3><p>Revenim cu oferta în aceeași zi lucrătoare.</p></div></div>'
   confirmation_attributes: {  }
   confirmation_back: false
   confirmation_back_label: ''

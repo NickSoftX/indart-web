@@ -93,4 +93,4 @@ elements: |-
     '#type': webform_actions
     '#submit__label': Отправить
 settings:
-  confirmation_message: '<p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>'
+  confirmation_message: '<div class="ds-form__thanks"><div><h3>Спасибо</h3><p>Дизайнер INDART свяжется с вами, чтобы уточнить детали.</p></div></div>'

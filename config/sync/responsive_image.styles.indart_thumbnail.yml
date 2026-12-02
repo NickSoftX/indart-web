@@ -15,15 +15,10 @@ image_style_mappings:
   -
     image_mapping_type: sizes
     image_mapping:
-      sizes: 100vw
+      sizes: 100px
       sizes_image_styles:
-        - indart_thumbnail_1600_webp
-        - indart_thumbnail_1200_webp
-        - indart_thumbnail_900_webp
-        - indart_thumbnail_640_webp
-        - indart_thumbnail_480_webp
         - indart_thumbnail_320_webp
     breakpoint_id: responsive_image.viewport_sizing
     multiplier: 1x
 breakpoint_group: responsive_image
-fallback_image_style: indart_thumbnail_1200_webp
+fallback_image_style: indart_thumbnail_320_webp

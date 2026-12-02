@@ -2799,3 +2799,71 @@ function indart_site_deploy_retire_view_pages(): string {
   _indart_site_redirect('node', 'internal:/', 'ru');
   return 'Removed view pages redirect to the designed pages.';
 }
+
+/**
+ * Venezia prices, short meta descriptions, and the sitemap queue.
+ */
+function indart_site_deploy_audit_content(): string {
+  $node = _indart_site_page_by_alias('/catalog/mobilier-tapitat/paturi-tapitate/venezia');
+  if ($node instanceof NodeInterface && $node->hasField('field_variants')) {
+    $prices = [
+      '1.2' => ['20390', '23200'],
+      '1.4' => ['21840', '24800'],
+      '1.6' => ['23290', '26400'],
+      '1.8' => ['24780', '28100'],
+    ];
+    foreach ($node->get('field_variants')->referencedEntities() as $variant) {
+      $variant = $variant->getUntranslated();
+      $name = (string) $variant->get('field_name')->value;
+      $matched = '';
+      foreach (array_keys($prices) as $key) {
+        if (str_contains($name, $key)) {
+          $matched = $key;
+        }
+      }
+      if ($matched === '') {
+        continue;
+      }
+      $variant->set('field_price', $prices[$matched][0]);
+      $variant->set('field_old_price', $prices[$matched][1]);
+      if ($variant->hasField('field_is_default')) {
+        $variant->set('field_is_default', $matched === '1.6' ? 1 : 0);
+      }
+      $variant->setNewRevision(FALSE);
+      $variant->save();
+    }
+  }
+
+  $descriptions = [
+    '/bucatarii' => [
+      'ro' => 'Bucătării la comandă de la INDART, producător în Chișinău din 2004. Proiect 3D, materiale alese împreună și montaj de echipa noastră.',
+      'ru' => 'Кухни на заказ от INDART, производителя в Кишинёве с 2004 года. 3D-проект, материалы, которые выбираем вместе, и сборка нашей командой.',
+    ],
+    '/portofoliu' => [
+      'ro' => 'Portofoliul INDART: bucătării, livinguri, dormitoare și spații comerciale realizate în fabrica noastră din Chișinău, din 2004.',
+      'ru' => 'Портфолио INDART: кухни, гостиные, спальни и коммерческие пространства, сделанные на нашей фабрике в Кишинёве с 2004 года.',
+    ],
+  ];
+  foreach ($descriptions as $alias => $copy) {
+    $page = _indart_site_page_by_alias($alias);
+    if (!$page instanceof NodeInterface || !$page->hasField('field_metatag')) {
+      continue;
+    }
+    $page = $page->getUntranslated();
+    $page->set('field_metatag', serialize(['description' => $copy['ro']]));
+    $page->setNewRevision(FALSE);
+    $page->save();
+    if ($page->hasTranslation('ru')) {
+      $translation = $page->getTranslation('ru');
+      $translation->set('field_metatag', serialize(['description' => $copy['ru']]));
+      $translation->setNewRevision(FALSE);
+      $translation->save();
+    }
+  }
+
+  if (\Drupal::hasService('simple_sitemap.generator')) {
+    \Drupal::service('simple_sitemap.generator')->rebuildQueue();
+    \Drupal::service('simple_sitemap.generator')->generate('drush');
+  }
+  return 'Venezia prices, meta descriptions and the sitemap were updated.';
+}

@@ -1,4 +1,8 @@
+nav.ds-crumbs{display:block;padding:0}
+.ds-intro-hero ol.ds-crumbs{padding:0}
 .ds-crumbs,
+ol.ds-crumbs,
+.ds-crumbs > ol,
 .ds-breadcrumb{
   display:flex;
   flex-wrap:wrap;

@@ -25,24 +25,36 @@ elements: |-
     '#title_display': before
     '#wrapper_attributes':
       class:
-        - lf__row
+        - ds-field
     '#attributes':
       class:
-        - lf__input
+        - ds-input
   phone:
     '#type': tel
     '#title': Telefon
     '#required': true
+    '#pattern': '^(\+|00)?[0-9][0-9\s().-]{6,}$'
     '#title_display': before
     '#wrapper_attributes':
       class:
-        - lf__row
+        - ds-field
     '#attributes':
       class:
-        - lf__input
+        - ds-input
       inputmode: tel
       autocomplete: tel
       placeholder: '+373 ___ __ ___'
+  subject:
+    '#type': select
+    '#title': Subiect
+    '#required': true
+    '#empty_option': '- Selectează -'
+    '#options':
+      comanda: 'Mobilier la comandă'
+      bucatarie: 'Bucătărie la comandă'
+      catalog: 'Produs din catalog'
+      b2b: 'Colaborare B2B / designeri'
+      altceva: Altceva
   message:
     '#type': textarea
     '#title': Mesaj
@@ -51,10 +63,10 @@ elements: |-
     '#title_display': before
     '#wrapper_attributes':
       class:
-        - lf__row
+        - ds-field
     '#attributes':
       class:
-        - lf__input
+        - ds-input
       placeholder: 'Cu ce vă putem ajuta?'
   language:
     '#type': hidden
@@ -85,7 +97,7 @@ elements: |-
     '#required': true
     '#wrapper_attributes':
       class:
-        - lf__row
+        - ds-field
   actions:
     '#type': webform_actions
     '#submit__label': 'Trimite mesajul'
@@ -97,12 +109,12 @@ settings:
   ajax_progress_type: ''
   ajax_effect: ''
   ajax_speed: null
-  page: true
+  page: false
   page_submit_path: ''
   page_confirm_path: ''
   page_theme_name: ''
   form_title: source_entity_webform
-  form_submit_once: false
+  form_submit_once: true
   form_open_message: ''
   form_close_message: ''
   form_exception_message: ''
@@ -197,7 +209,7 @@ settings:
   confirmation_type: inline
   confirmation_url: '<front>'
   confirmation_title: ''
-  confirmation_message: '<p>Mulțumim! Revenim în cel mai scurt timp.</p>'
+  confirmation_message: '<div class="ds-form__thanks"><div><h3>Mulțumim</h3><p>Mesajul a ajuns la echipa INDART.</p></div></div>'
   confirmation_attributes: {  }
   confirmation_back: false
   confirmation_back_label: ''

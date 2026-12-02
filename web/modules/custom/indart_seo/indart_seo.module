@@ -18,13 +18,21 @@ function indart_seo_page_attachments(array &$attachments): void {
 
   $defaultLangcode = \Drupal::languageManager()->getDefaultLanguage()->getId();
   $defaultNode = $node->hasTranslation($defaultLangcode) ? $node->getTranslation($defaultLangcode) : $node;
+  $front = (string) \Drupal::config("system.site")->get("page.front");
+  $href = $defaultNode->toUrl("canonical", ["absolute" => TRUE])->toString();
+  if ($front === "/node/" . $defaultNode->id()) {
+    $href = \Drupal\Core\Url::fromRoute("<front>", [], [
+      "absolute" => TRUE,
+      "language" => \Drupal::languageManager()->getDefaultLanguage(),
+    ])->toString();
+  }
   $attachments["#attached"]["html_head"][] = [
     [
       "#tag" => "link",
       "#attributes" => [
         "rel" => "alternate",
         "hreflang" => "x-default",
-        "href" => $defaultNode->toUrl("canonical", ["absolute" => TRUE])->toString(),
+        "href" => $href,
       ],
       "#cache" => [
         "tags" => $defaultNode->getCacheTags(),

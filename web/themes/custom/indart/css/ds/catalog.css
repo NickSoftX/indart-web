@@ -48,7 +48,7 @@ section.ds-section[data-ds="offer-form"]{padding-top:clamp(96px,11.2vw,176px)}
 .ds-empty a{text-decoration:underline}
 .ds-pdp{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,.62fr);gap:clamp(30px,4vw,70px);align-items:start;padding-top:22px}
 .ds-gallery__main{position:relative;aspect-ratio:16/11.55;background:#e6e8e3;overflow:hidden}
-.ds-gallery__main img{width:100%;height:100%;object-fit:cover}
+.ds-gallery__main picture,.ds-gallery__main img{display:block;width:100%;height:100%;object-fit:cover}
 .ds-gallery__nav{position:absolute;inset:auto 16px 16px auto;display:flex;gap:6px;z-index:1}
 .ds-gallery__nav button{width:46px;height:46px;background:#fff;display:grid;place-items:center;font-size:18px}
 .ds-gallery__nav button:hover{background:var(--lime)}

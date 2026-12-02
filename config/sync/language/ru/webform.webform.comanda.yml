@@ -32,4 +32,4 @@ elements: |-
     '#type': hidden
     '#title': Источник
 settings:
-  confirmation_message: '<p>Спасибо! Мы свяжемся с вами в ближайшее время.</p>'
+  confirmation_message: '<div class="ds-form__thanks"><div><h3>Спасибо</h3><p>Пришлём предложение в тот же рабочий день.</p></div></div>'

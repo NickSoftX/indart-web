@@ -8,13 +8,15 @@
   {{ title_suffix }}
 
   {% if product.breadcrumb is not empty %}
+    <div class="ds-wrap" data-ds="crumbs">
     <nav class="ds-crumbs" aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
-      <ol>
+      <ol class="ds-crumbs">
         {% for crumb in product.breadcrumb %}
           <li>{% if crumb.current %}<span aria-current="page">{{ crumb.label }}</span>{% else %}<a href="{{ crumb.url }}">{{ crumb.label }}</a>{% endif %}</li>
         {% endfor %}
       </ol>
     </nav>
+    </div>
   {% endif %}
 
   <section class="ds-section ds-section--flush df" data-ds="gallery-buy" style="padding-bottom:clamp(70px,8vw,130px)">
@@ -35,7 +37,7 @@
         {% if slides %}
           <div class="ds-gallery__thumbs">
             {% for slide in slides %}
-              <button type="button" data-full="{{ slide.src }}" aria-current="{{ loop.first ? 'true' : 'false' }}" aria-label="{{ slide.alt|default(product.title) }}">{{ slide.markup }}</button>
+              <button type="button" data-full="{{ slide.src }}" aria-current="{{ loop.first ? 'true' : 'false' }}" aria-label="{{ slide.alt|default(product.title) }}">{{ slide.thumb|default(slide.markup) }}</button>
             {% endfor %}
           </div>
         {% endif %}

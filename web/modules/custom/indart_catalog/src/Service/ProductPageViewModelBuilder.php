@@ -102,8 +102,8 @@ final class ProductPageViewModelBuilder {
             continue;
           }
           $swatches[] = [
-            "markup" => $this->mediaRenderBuilder->renderMediaMarkup($swatchMedia, $langcode, "gallery", [
-              "sizes" => "(max-width:750px) 48vw, 26vw",
+            "markup" => $this->mediaRenderBuilder->renderMediaMarkup($swatchMedia, $langcode, "thumbnail", [
+              "sizes" => "80px",
               "loading" => "lazy",
               "alt" => (string) ($swatch["alt"] ?? ""),
             ]),
@@ -202,7 +202,15 @@ final class ProductPageViewModelBuilder {
 
     $infoTabs = $this->infoTabs($langcode);
     if ($variants !== [] && !array_filter($variants, static fn (array $variant): bool => !empty($variant["is_default"]))) {
-      $variants[0]["is_default"] = TRUE;
+      $cheapest = 0;
+      foreach ($variants as $index => $variant) {
+        $price = (float) ($variant["price"] ?? 0);
+        $best = (float) ($variants[$cheapest]["price"] ?? 0);
+        if ($price > 0 && ($best <= 0 || $price < $best)) {
+          $cheapest = $index;
+        }
+      }
+      $variants[$cheapest]["is_default"] = TRUE;
     }
     $slides = $this->mediaRenderBuilder->mediaItems($sourceNode, "field_gallery", $langcode, "product_gallery", "(max-width: 680px) 100vw, 58vw");
     $usps = $this->configFactory->get("indart_site.settings")->get("product_usps");

@@ -169,6 +169,10 @@ final class MediaRenderBuilder {
           "loading" => $delta === 0 ? "eager" : "lazy",
           "fetchpriority" => $delta === 0 ? "high" : "",
         ]),
+        "thumb" => $preset === "product_gallery" ? $this->renderMediaMarkup($entity, $langcode, "thumbnail", [
+          "sizes" => "100px",
+          "loading" => "lazy",
+        ]) : [],
         "src" => $fullUrl,
         "alt" => trim((string) ($imageItem->alt ?? "")),
       ];

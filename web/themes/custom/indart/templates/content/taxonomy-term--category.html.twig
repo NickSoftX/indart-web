@@ -6,8 +6,9 @@
 {% set title_rest = title_words|slice(0, title_words|length - 1)|join(' ') %}
 
 {% if cat.breadcrumb %}
+<div class="ds-wrap" data-ds="crumbs">
   <nav class="ds-crumbs" aria-label="{{ 'Breadcrumb'|t({}, {'context': 'indart'}) }}">
-    <ol>
+    <ol class="ds-crumbs">
       {% for crumb in cat.breadcrumb %}
         <li>
           {% if crumb.current %}
@@ -19,6 +20,7 @@
       {% endfor %}
     </ol>
   </nav>
+</div>
 {% endif %}
 
 <section class="ds-intro df" data-ds="intro">

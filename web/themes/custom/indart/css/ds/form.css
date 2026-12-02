@@ -7,21 +7,41 @@
 .ds-lines{margin-top:36px;border-top:1px solid var(--line)}
 .ds-lines a,.ds-lines span{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
 .ds-lines a::after{content:"↗";color:var(--muted)}
-.ds-form{background:var(--soft);padding:clamp(48px,5vw,84px) clamp(26px,3.6vw,60px)}
+.ds-form{background:var(--soft);padding:clamp(26px,3.6vw,60px)}
 @media (max-width:1100px) and (min-width:681px){
-  .ds-form .lf .form-item{margin:0 0 44px}
+  .ds-form{padding-bottom:calc(clamp(26px, 3.6vw, 60px) + 72px)}
   html[lang="ru"] .ds-section[data-ds="lead-form"]{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 36px)}
 }
 @media (max-width:680px){
-  .ds-form{padding:12px 20px 16px}
+  .ds-form{padding:16px 26px 16px}
+  .path-frontpage .ds-form{padding-bottom:140px}
+  .ds-section:not(.ds-section--soft):not(.ds-section--dark) .ds-form{padding-bottom:160px}
   .ds-form .lf .form-item{margin:0 0 12px}
 }
 .ds-section--soft .ds-form{background:#fff}
 .ds-form h3{margin:0 0 26px;font-weight:400;font-size:clamp(26px,2.5vw,40px);letter-spacing:-.05em}
+.ds-section:not(.ds-section--soft) .ds-form h3{display:none}
+@media (min-width:1101px){.webform-submission-comanda-form{margin-bottom:-48px}}
 .ds-form__row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .ds-form .lf{padding:0;background:transparent;border-radius:0;box-shadow:none}
 .ds-form label,.ds-form .fieldset-legend,.ds-form .lf label{font-size:12px;font-weight:600;letter-spacing:.02em;text-transform:none}
-.ds-form input[type="text"],.ds-form input[type="tel"],.ds-form input[type="email"],.ds-form select,.ds-form textarea,.ds-form .lf__input{width:100%;min-height:54px;height:auto;padding:14px 16px;border:1px solid #c9cfc5;border-radius:0;background:#fff;font-size:15px;font-weight:400}
+.ds-form form,.ds-form .webform-submission-form{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.ds-form .ds-field--full,.ds-form .ds-check,.ds-form .form-actions,.ds-form .ds-form__thanks{grid-column:1 / -1}
+.ds-form .ds-field{display:grid;gap:8px;margin-bottom:0;font-size:12px;font-weight:600;letter-spacing:.02em}
+.ds-form .form-actions{margin:0}
+.ds-form .messages,.ds-form [data-drupal-messages]{display:none}
+.ds-form input[type="text"],.ds-form input[type="tel"],.ds-form input[type="email"],.ds-form select,.ds-form textarea{width:100%;min-height:54px;height:auto;padding:14px 16px;border:1px solid #c9cfc5;border-radius:0;background:#fff;font-size:15px;font-weight:400;appearance:none}
+.ds-form select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
+.ds-form .form-actions .button,.ds-form .form-actions input[type="submit"]{width:100%}
+.ds-form__thanks{display:flex;align-items:flex-start;gap:14px;padding:8px 0 12px}
+.ds-section--dark .ds-form__thanks,.ds-section--dark .ds-form__thanks p,.ds-section--dark .ds-form__thanks h3{color:#fff}
+.ds-form__thanks::before{content:"✓";display:grid;place-items:center;width:28px;height:28px;background:var(--lime);color:var(--ink);font-weight:700;flex:none}
+.ds-section--dark .ds-form{background:#323833}
+.ds-section--dark .ds-form input,.ds-section--dark .ds-form select,.ds-section--dark .ds-form textarea{background:#2b302c;border-color:#4b524c;color:#fff}
+.ds-section--dark .ds-form .ds-check,.ds-section--dark .ds-form .ds-field__label{color:#c8cfc5}
+.ds-field__err{color:#b3261e;font-weight:500;font-size:12px}
+.ds-check{display:flex;gap:12px;align-items:flex-start;margin:6px 0 22px;font-size:12px;line-height:1.55;color:var(--muted)}
+.ds-check input{width:18px;height:18px;margin-top:1px;accent-color:var(--anth);flex:none}
 .ds-form textarea{min-height:120px;resize:vertical}
 .ds-form input:focus,.ds-form select:focus,.ds-form textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .ds-form .form-item--error input,.ds-form .form-item--error textarea,.ds-form .form-item--error select{border-color:#b3261e}
@@ -31,4 +51,4 @@
 .ds-form .form-radios .form-item,.ds-form .form-checkboxes .form-item{margin:0}
 .ds-form .js-form-type-managed-file .button,.ds-form .form-managed-file .button{display:inline-flex;align-items:center;min-height:56px;padding:16px 22px;border:1px solid var(--ink);background:transparent;border-radius:0;font-weight:600}
 @media (max-width:1100px){.ds-contact__grid{grid-template-columns:1fr}}
-@media (max-width:680px){.ds-form__row{grid-template-columns:1fr}}
+@media (max-width:680px){.ds-form form,.ds-form .webform-submission-form,.ds-form__row{grid-template-columns:1fr}}

@@ -19,4 +19,4 @@ elements: |
   actions:
     '#submit__label': 'Отправить заявку'
 settings:
-  confirmation_message: '<p>Спасибо! Мы свяжемся с вами в течение рабочего дня.</p>'
+  confirmation_message: '<div class="ds-form__thanks"><div><h3>Спасибо</h3><p>Консультант INDART позвонит вам в течение рабочего дня.</p></div></div>'
