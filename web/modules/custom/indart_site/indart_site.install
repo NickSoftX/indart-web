@@ -1512,3 +1512,53 @@ function _indart_site_import_legacy_redirects_from_csv(): string {
 
   return sprintf('Legacy redirect import complete: created %d, updated %d, removed %d stale und redirects.', $created, $updated, $deletedLegacyUnd);
 }
+
+/**
+ * Seed translatable header/footer chrome strings for the approved design.
+ */
+function indart_site_update_9021(): string {
+  $defaults = [
+    'topbar_text' => 'Producător de mobilier din 2004 · Showroom-uri în Chișinău',
+    'hours_label' => 'Luni–Vineri 09:00–18:00',
+    'cta_label' => 'Solicită ofertă',
+    'cta_fragment' => 'mesaj',
+    'footer_brand' => 'Mobilier de colecție, mobilier la comandă și bucătării. Producător în Chișinău din 2004.',
+    'skip_label' => 'Sari la conținut',
+    'menu_open_label' => 'Meniu',
+    'messenger_toggle' => 'Scrie-ne',
+    'messenger_call' => 'Sună acum',
+    'nav_label' => 'Meniu principal',
+    'drawer_nav_label' => 'Meniu mobil',
+  ];
+  $ru = [
+    'topbar_text' => 'Производитель мебели с 2004 года · Шоурумы в Кишинёве',
+    'hours_label' => 'Пн–Пт 09:00–18:00',
+    'cta_label' => 'Оставить заявку',
+    'footer_brand' => 'Мебель из коллекций, мебель на заказ и кухни. Производитель в Кишинёве с 2004 года.',
+    'skip_label' => 'Перейти к содержанию',
+    'menu_open_label' => 'Меню',
+    'messenger_toggle' => 'Написать',
+    'messenger_call' => 'Позвонить',
+    'nav_label' => 'Главное меню',
+    'drawer_nav_label' => 'Мобильное меню',
+  ];
+
+  $editable = \Drupal::configFactory()->getEditable('indart_site.settings');
+  foreach ($defaults as $key => $value) {
+    if ($editable->get('chrome.' . $key) === NULL || $editable->get('chrome.' . $key) === '') {
+      $editable->set('chrome.' . $key, $value);
+    }
+  }
+  $editable->set('show_language_switcher', TRUE);
+  $editable->save();
+
+  $override = \Drupal::languageManager()->getLanguageConfigOverride('ru', 'indart_site.settings');
+  foreach ($ru as $key => $value) {
+    if ($override->get('chrome.' . $key) === NULL || $override->get('chrome.' . $key) === '') {
+      $override->set('chrome.' . $key, $value);
+    }
+  }
+  $override->save();
+
+  return 'Header/footer chrome strings seeded (RO + RU) and language switcher enabled.';
+}

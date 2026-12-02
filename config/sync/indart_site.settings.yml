@@ -12,4 +12,16 @@ messenger:
 erp:
   endpoint_url: ''
   timeout: 10
-show_language_switcher: false
+show_language_switcher: true
+chrome:
+  topbar_text: 'Producător de mobilier din 2004 · Showroom-uri în Chișinău'
+  hours_label: 'Luni–Vineri 09:00–18:00'
+  cta_label: 'Solicită ofertă'
+  cta_fragment: mesaj
+  footer_brand: 'Mobilier de colecție, mobilier la comandă și bucătării. Producător în Chișinău din 2004.'
+  skip_label: 'Sari la conținut'
+  menu_open_label: Meniu
+  messenger_toggle: Scrie-ne
+  messenger_call: 'Sună acum'
+  nav_label: 'Meniu principal'
+  drawer_nav_label: 'Meniu mobil'

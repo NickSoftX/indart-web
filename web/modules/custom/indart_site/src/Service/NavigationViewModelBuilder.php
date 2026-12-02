@@ -41,7 +41,7 @@ final class NavigationViewModelBuilder {
   /**
    * Build structured main navigation tree for header/drawer Twig macros.
    *
-   * @return array<int, array{title: string, url: string, active: bool, children: array}>
+   * @return array<int, array{title: string, url: string, active: bool, description: string, classes: array<int, string>, children: array}>
    *   Plain menu-tree items.
    */
   public function buildMainMenuTree(int $depth = 3): array {
@@ -344,14 +344,140 @@ final class NavigationViewModelBuilder {
         }
       }
       $isActive = $this->menuLinkIsActive($element, $urlObject) || $hasActiveChild;
+      $classes = [];
+      $options = $urlObject->getOptions();
+      if (!empty($options["attributes"]["class"]) && is_array($options["attributes"]["class"])) {
+        foreach ($options["attributes"]["class"] as $class) {
+          $value = trim((string) $class);
+          if ($value !== "") {
+            $classes[] = $value;
+          }
+        }
+      }
+      $description = "";
+      if (method_exists($element->link, "getDescription")) {
+        $description = trim((string) $element->link->getDescription());
+      }
+      $url = "";
+      if (!$urlObject->isRouted() || $urlObject->getRouteName() !== "<nolink>") {
+        $url = $urlObject->toString();
+      }
       $items[] = [
         "title" => (string) $element->link->getTitle(),
-        "url" => $urlObject->toString(),
+        "url" => $url,
         "active" => $isActive,
+        "description" => $description,
+        "classes" => $classes,
         "children" => $children,
       ];
     }
     return $items;
+  }
+
+  /**
+   * Translatable chrome strings and URLs for header/footer.
+   *
+   * @return array<string, string>
+   *   Chrome payload.
+   */
+  public function buildChrome(string $langcode): array {
+    $config = $this->configFactory->get("indart_site.settings");
+    $contactUrl = $this->contactUrl($langcode);
+    $fragment = trim((string) ($config->get("chrome.cta_fragment") ?? ""), "#");
+    $ctaUrl = $contactUrl;
+    if ($fragment !== "") {
+      $ctaUrl .= "#" . $fragment;
+    }
+
+    return [
+      "topbar_text" => (string) ($config->get("chrome.topbar_text") ?? ""),
+      "hours_label" => (string) ($config->get("chrome.hours_label") ?? ""),
+      "hours_url" => $contactUrl,
+      "cta_label" => (string) ($config->get("chrome.cta_label") ?? ""),
+      "cta_url" => $ctaUrl,
+      "footer_brand" => (string) ($config->get("chrome.footer_brand") ?? ""),
+      "skip_label" => (string) ($config->get("chrome.skip_label") ?? ""),
+      "menu_open_label" => (string) ($config->get("chrome.menu_open_label") ?? ""),
+      "messenger_toggle" => (string) ($config->get("chrome.messenger_toggle") ?? ""),
+      "messenger_call" => (string) ($config->get("chrome.messenger_call") ?? ""),
+      "nav_label" => (string) ($config->get("chrome.nav_label") ?? ""),
+      "drawer_nav_label" => (string) ($config->get("chrome.drawer_nav_label") ?? ""),
+    ];
+  }
+
+  /**
+   * Messenger float links from site settings plus primary phone.
+   *
+   * @param array<int, array{label: string, href: string}> $phoneLinks
+   *   Phone links already resolved for the current language.
+   *
+   * @return array<int, array{key: string, label: string, url: string, external: bool}>
+   *   Messenger payloads.
+   */
+  public function buildMessengerLinks(string $langcode, array $phoneLinks = []): array {
+    $config = $this->configFactory->get("indart_site.settings");
+    $items = [];
+
+    $whatsapp = preg_replace("/[^0-9]/", "", (string) ($config->get("messenger.whatsapp") ?? "")) ?? "";
+    if ($whatsapp !== "") {
+      $items[] = [
+        "key" => "wa",
+        "label" => "WhatsApp",
+        "url" => "https://wa.me/" . $whatsapp,
+        "external" => TRUE,
+      ];
+    }
+
+    $telegram = trim((string) ($config->get("messenger.telegram") ?? ""));
+    if ($telegram !== "") {
+      $url = str_starts_with($telegram, "http")
+        ? $telegram
+        : "https://t.me/" . ltrim($telegram, "@");
+      $items[] = [
+        "key" => "tg",
+        "label" => "Telegram",
+        "url" => $url,
+        "external" => TRUE,
+      ];
+    }
+
+    $viber = preg_replace("/[^0-9+]/", "", (string) ($config->get("messenger.viber") ?? "")) ?? "";
+    if ($viber !== "") {
+      $items[] = [
+        "key" => "vb",
+        "label" => "Viber",
+        "url" => "viber://chat?number=" . rawurlencode($viber),
+        "external" => FALSE,
+      ];
+    }
+
+    $callLabel = trim((string) ($config->get("chrome.messenger_call") ?? ""));
+    $primary = $phoneLinks[0] ?? NULL;
+    if (is_array($primary) && trim((string) ($primary["href"] ?? "")) !== "") {
+      $items[] = [
+        "key" => "call",
+        "label" => $callLabel !== "" ? $callLabel : (string) $primary["label"],
+        "url" => "tel:" . ltrim((string) $primary["href"], "tel:"),
+        "external" => FALSE,
+      ];
+    }
+
+    return $items;
+  }
+
+  /**
+   * Localized contact page URL from configured node.
+   */
+  private function contactUrl(string $langcode): string {
+    $contactNodeId = (int) ($this->configFactory->get("indart_site.settings")->get("contact_page_nid") ?? 0);
+    $language = $this->languageManager->getLanguage($langcode);
+    if ($contactNodeId > 0) {
+      $node = $this->entityTypeManager->getStorage("node")->load($contactNodeId);
+      if ($node instanceof NodeInterface) {
+        return $node->toUrl("canonical", ["language" => $language])->toString();
+      }
+    }
+    return Url::fromRoute("<front>", [], ["language" => $language])->toString();
   }
 
   /**

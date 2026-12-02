@@ -1,0 +1,11 @@
+chrome:
+  topbar_text: 'Производитель мебели с 2004 года · Шоурумы в Кишинёве'
+  hours_label: 'Пн–Пт 09:00–18:00'
+  cta_label: 'Оставить заявку'
+  footer_brand: 'Мебель из коллекций, мебель на заказ и кухни. Производитель в Кишинёве с 2004 года.'
+  skip_label: 'Перейти к содержанию'
+  menu_open_label: Меню
+  messenger_toggle: Написать
+  messenger_call: Позвонить
+  nav_label: 'Главное меню'
+  drawer_nav_label: 'Мобильное меню'

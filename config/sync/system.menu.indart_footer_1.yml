@@ -3,6 +3,6 @@ langcode: ro
 status: true
 dependencies: {  }
 id: indart_footer_1
-label: Catalog
+label: 'Mobilier de colecție'
 description: 'Footer links column 1'
 locked: false

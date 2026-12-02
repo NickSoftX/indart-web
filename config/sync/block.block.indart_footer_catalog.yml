@@ -16,7 +16,7 @@ provider: null
 plugin: 'system_menu_block:indart_footer_1'
 settings:
   id: 'system_menu_block:indart_footer_1'
-  label: Catalog
+  label: 'Mobilier de colecție'
   label_display: visible
   provider: system
   level: 1

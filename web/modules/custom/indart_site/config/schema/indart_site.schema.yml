@@ -46,6 +46,43 @@ indart_site.settings:
     show_language_switcher:
       type: boolean
       label: 'Show language switcher in header'
+    chrome:
+      type: mapping
+      label: 'Header and footer chrome'
+      mapping:
+        topbar_text:
+          type: label
+          label: 'Top bar text'
+        hours_label:
+          type: label
+          label: 'Opening hours label'
+        cta_label:
+          type: label
+          label: 'Header CTA label'
+        cta_fragment:
+          type: string
+          label: 'Header CTA URL fragment'
+        footer_brand:
+          type: text
+          label: 'Footer brand text'
+        skip_label:
+          type: label
+          label: 'Skip to content label'
+        menu_open_label:
+          type: label
+          label: 'Open menu label'
+        messenger_toggle:
+          type: label
+          label: 'Messenger toggle label'
+        messenger_call:
+          type: label
+          label: 'Messenger call label'
+        nav_label:
+          type: label
+          label: 'Main navigation label'
+        drawer_nav_label:
+          type: label
+          label: 'Mobile navigation label'
 
 webform.handler.indart_softxerp_lead:
   type: mapping

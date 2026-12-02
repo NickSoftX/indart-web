@@ -91,6 +91,69 @@ final class SiteSettingsForm extends ConfigFormBase {
       "#required" => TRUE,
     ];
 
+    $form["chrome"] = [
+      "#type" => "details",
+      "#title" => $this->t("Header and footer"),
+      "#open" => TRUE,
+    ];
+    $form["chrome"]["chrome_topbar_text"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Top bar text"),
+      "#default_value" => $config->get("chrome.topbar_text") ?? "",
+    ];
+    $form["chrome"]["chrome_hours_label"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Opening hours label"),
+      "#default_value" => $config->get("chrome.hours_label") ?? "",
+    ];
+    $form["chrome"]["chrome_cta_label"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Header CTA label"),
+      "#default_value" => $config->get("chrome.cta_label") ?? "",
+    ];
+    $form["chrome"]["chrome_cta_fragment"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Header CTA URL fragment"),
+      "#description" => $this->t("Appended to the contact page URL, without #. Example: mesaj"),
+      "#default_value" => $config->get("chrome.cta_fragment") ?? "mesaj",
+    ];
+    $form["chrome"]["chrome_footer_brand"] = [
+      "#type" => "textarea",
+      "#title" => $this->t("Footer brand text"),
+      "#rows" => 3,
+      "#default_value" => $config->get("chrome.footer_brand") ?? "",
+    ];
+    $form["chrome"]["chrome_skip_label"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Skip to content label"),
+      "#default_value" => $config->get("chrome.skip_label") ?? "",
+    ];
+    $form["chrome"]["chrome_menu_open_label"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Open menu label"),
+      "#default_value" => $config->get("chrome.menu_open_label") ?? "",
+    ];
+    $form["chrome"]["chrome_nav_label"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Main navigation label"),
+      "#default_value" => $config->get("chrome.nav_label") ?? "",
+    ];
+    $form["chrome"]["chrome_drawer_nav_label"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Mobile navigation label"),
+      "#default_value" => $config->get("chrome.drawer_nav_label") ?? "",
+    ];
+    $form["chrome"]["chrome_messenger_toggle"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Messenger toggle label"),
+      "#default_value" => $config->get("chrome.messenger_toggle") ?? "",
+    ];
+    $form["chrome"]["chrome_messenger_call"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Messenger call label"),
+      "#default_value" => $config->get("chrome.messenger_call") ?? "",
+    ];
+
     $form["messenger"] = [
       "#type" => "details",
       "#title" => $this->t("Messenger links"),
@@ -148,6 +211,17 @@ final class SiteSettingsForm extends ConfigFormBase {
     $this->configFactory()->getEditable("indart_site.settings")
       ->set("contact_page_nid", (int) $form_state->getValue("contact_page_nid"))
       ->set("show_language_switcher", (bool) $form_state->getValue("show_language_switcher"))
+      ->set("chrome.topbar_text", (string) $form_state->getValue("chrome_topbar_text"))
+      ->set("chrome.hours_label", (string) $form_state->getValue("chrome_hours_label"))
+      ->set("chrome.cta_label", (string) $form_state->getValue("chrome_cta_label"))
+      ->set("chrome.cta_fragment", trim((string) $form_state->getValue("chrome_cta_fragment"), "#"))
+      ->set("chrome.footer_brand", (string) $form_state->getValue("chrome_footer_brand"))
+      ->set("chrome.skip_label", (string) $form_state->getValue("chrome_skip_label"))
+      ->set("chrome.menu_open_label", (string) $form_state->getValue("chrome_menu_open_label"))
+      ->set("chrome.nav_label", (string) $form_state->getValue("chrome_nav_label"))
+      ->set("chrome.drawer_nav_label", (string) $form_state->getValue("chrome_drawer_nav_label"))
+      ->set("chrome.messenger_toggle", (string) $form_state->getValue("chrome_messenger_toggle"))
+      ->set("chrome.messenger_call", (string) $form_state->getValue("chrome_messenger_call"))
       ->set("manager_emails", $managerEmails)
       ->set("image_quality.webp", (int) $form_state->getValue("image_quality_webp"))
       ->set("image_quality.avif", (int) $form_state->getValue("image_quality_avif"))

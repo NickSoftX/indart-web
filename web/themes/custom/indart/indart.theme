@@ -33,9 +33,15 @@ function indart_preprocess_page(array &$variables): void {
   $variables["indart_main_menu_tree"] = $navBuilder->buildMainMenuTree(3);
   $variables["indart_language_switcher_links"] = $navBuilder->buildLanguageSwitcherLinks();
   $variables["indart_current_language_code"] = strtoupper($contentLangcode);
-  $variables["indart_ui_open_menu_label"] = (string) \Drupal::translation()->translate("Open menu", [], ["context" => "indart"]);
-  $variables["indart_ui_close_menu_label"] = (string) \Drupal::translation()->translate("Close menu", [], ["context" => "indart"]);
+  $variables["indart_chrome"] = $navBuilder->buildChrome($contentLangcode);
+  $variables["indart_messenger_links"] = $navBuilder->buildMessengerLinks($contentLangcode, $phoneLinks);
+  $variables["indart_show_language_switcher"] = (bool) (\Drupal::config("indart_site.settings")->get("show_language_switcher") ?? FALSE);
+  $variables["indart_site_name"] = (string) (\Drupal::config("system.site")->get("name") ?? "");
+  $variables["indart_ui_open_menu_label"] = (string) ($variables["indart_chrome"]["menu_open_label"] ?? "");
+  $variables["indart_ui_close_menu_label"] = (string) ($variables["indart_chrome"]["menu_open_label"] ?? "");
   $variables["indart_social_links"] = $navBuilder->buildSocialLinks();
+  $variables["#cache"]["tags"][] = "config:indart_site.settings";
+  $variables["#cache"]["contexts"][] = "languages:language_content";
 
   $variables["indart_dev_section_mode"] = $isSectionHarness;
   $variables["indart_dev_section_name"] = $sectionName;
