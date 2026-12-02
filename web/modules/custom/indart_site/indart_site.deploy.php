@@ -2862,8 +2862,9 @@ function indart_site_deploy_audit_content(): string {
   }
 
   if (\Drupal::hasService('simple_sitemap.generator')) {
-    \Drupal::service('simple_sitemap.generator')->rebuildQueue();
-    \Drupal::service('simple_sitemap.generator')->generate('drush');
+    $generator = \Drupal::service('simple_sitemap.generator');
+    $generator->rebuildQueue();
+    $generator->generate('backend');
   }
   return 'Venezia prices, meta descriptions and the sitemap were updated.';
 }
