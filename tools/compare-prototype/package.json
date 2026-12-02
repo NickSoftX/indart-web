@@ -1,0 +1,13 @@
+{
+  "name": "indart-compare-prototype",
+  "private": true,
+  "type": "module",
+  "description": "Compară paginile Drupal cu prototipul aprobat (docs/design-final) secțiune cu secțiune.",
+  "scripts": {
+    "compare": "node compare.mjs",
+    "install-browser": "playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "1.49.1"
+  }
+}

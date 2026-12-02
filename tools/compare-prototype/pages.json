@@ -1,0 +1,53 @@
+{
+  "_doc": "O intrare pe pagină. proto/protoRu = fișierele din docs/design-final (relativ la rădăcina repo-ului). path/pathRu = căile Drupal. sections = numele secțiunilor, în ordinea în care apar (aceeași în prototip și în Drupal). Prototip: copiii lui <main>, fără breadcrumb. Drupal: elementele cu [data-ds] (doar rădăcinile) din <main>, fără breadcrumb. Căile marcate TODO se completează când pagina există în Drupal.",
+  "protoSelector": "main > *",
+  "protoSkip": ".wrap:has(> .crumbs)",
+  "drupalSelector": "main [data-ds]",
+  "pages": {
+    "home": {
+      "proto": "docs/design-final/index.html", "protoRu": "docs/design-final/ru/index.html",
+      "path": "/", "pathRu": "/ru",
+      "sections": ["hero", "film", "signal", "categories", "custom", "kitchen", "stats", "projects", "steps", "faq", "form"]
+    },
+    "catalog": {
+      "proto": "docs/design-final/catalog.html", "protoRu": "docs/design-final/ru/catalog.html",
+      "path": "/catalog", "pathRu": "/ru/catalog",
+      "sections": ["intro", "categories", "materials", "custom-banner"]
+    },
+    "category": {
+      "proto": "docs/design-final/dormitor.html", "protoRu": "docs/design-final/ru/dormitor.html",
+      "path": "/catalog/dormitor", "pathRu": "/ru/catalog/spalnya",
+      "sections": ["intro", "tabs-products", "custom-banner", "guide-faq", "cta-band"]
+    },
+    "product": {
+      "proto": "docs/design-final/produs.html", "protoRu": "docs/design-final/ru/produs.html",
+      "path": "/catalog/mobilier-tapitat/paturi-tapitate/venezia", "pathRu": "/ru/catalog/myagkaya-mebel/myagkie-krovati/veneciya",
+      "sections": ["gallery-buy", "variants", "complete-room", "specs", "interior", "payment-tabs", "offer-form", "related"]
+    },
+    "custom-furniture": {
+      "proto": "docs/design-final/mobilier-la-comanda.html", "protoRu": "docs/design-final/ru/mobilier-la-comanda.html",
+      "path": "/mobila-la-comanda", "pathRu": "/ru/mebel-na-zakaz",
+      "sections": ["hero-split", "solutions", "why-indart", "inspiration", "process", "kitchen-band", "faq", "form"]
+    },
+    "kitchens": {
+      "proto": "docs/design-final/bucatarii.html", "protoRu": "docs/design-final/ru/bucatarii.html",
+      "path": "TODO /bucatarii", "pathRu": "TODO /ru/kuhni",
+      "sections": ["hero-split", "configurations", "editorial", "materials", "process", "gallery", "faq", "form"]
+    },
+    "portfolio": {
+      "proto": "docs/design-final/portofoliu.html", "protoRu": "docs/design-final/ru/portofoliu.html",
+      "path": "TODO /portofoliu", "pathRu": "TODO /ru/portfolio",
+      "sections": ["intro", "hero-image", "projects", "split", "process", "cta-band"]
+    },
+    "about": {
+      "proto": "docs/design-final/despre.html", "protoRu": "docs/design-final/ru/despre.html",
+      "path": "/despre-noi", "pathRu": "TODO /ru/o-nas",
+      "sections": ["intro", "hero-image", "story-timeline", "values", "directions", "quality", "process", "cta-band"]
+    },
+    "contacts": {
+      "proto": "docs/design-final/contacte.html", "protoRu": "docs/design-final/ru/contacte.html",
+      "path": "/contacte", "pathRu": "/ru/kontakty",
+      "sections": ["intro-reach", "showrooms", "form", "legal", "cta-band"]
+    }
+  }
+}
