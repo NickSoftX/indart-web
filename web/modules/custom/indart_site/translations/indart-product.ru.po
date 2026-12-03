@@ -499,3 +499,7 @@ msgid_plural "@count modele"
 msgstr[0] "@count модель"
 msgstr[1] "@count модели"
 msgstr[2] "@count моделей"
+
+msgctxt "indart"
+msgid "Toate"
+msgstr "Все"

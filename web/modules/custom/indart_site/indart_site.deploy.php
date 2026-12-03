@@ -5859,3 +5859,10 @@ function indart_site_deploy_variant_size_unit(): string {
   }
   return "variant units {$updated}";
 }
+
+/**
+ * Re-import interface strings after the category tab label was added.
+ */
+function indart_site_deploy_import_ru_interface_strings_toate(): string {
+  return indart_site_deploy_import_ru_interface_strings();
+}
