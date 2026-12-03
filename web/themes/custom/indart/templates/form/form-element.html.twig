@@ -17,7 +17,7 @@
     {% if errors %}<span class="ds-field__err">{{ errors }}</span>{% endif %}
   </div>
 {% else %}
-  <label class="ds-field{{ element['#required'] ? ' js-form-required' : '' }}{{ webform_key in ['name', 'phone'] ? '' : ' ds-field--full' }}{{ errors ? ' has-error' : '' }}">
+  <label class="ds-field{{ element['#required'] ? ' js-form-required' : '' }}{{ webform_key in ['name', 'phone'] or 'ds-field--half' in element['#wrapper_attributes'].class|default([]) ? '' : ' ds-field--full' }}{{ errors ? ' has-error' : '' }}">
     {{- element['#title'] -}}{% if element['#required'] %} *{% endif -%}
     {{- children -}}
     {%- if errors %}<span class="ds-field__err">{{ errors }}</span>{% endif -%}

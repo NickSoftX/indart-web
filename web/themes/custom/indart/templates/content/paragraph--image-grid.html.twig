@@ -18,7 +18,7 @@
     {% for image in grid.images %}
       <figure class="{{ loop.index0 == 0 ? 'ds-m-wide' : (loop.index0 == 1 ? 'ds-m-tall' : '') }}">
         <span class="ds-media">{{ image.markup }}</span>
-        {% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}
+        {% if image.caption and 'ds-mosaic--plain' not in attributes.class %}<figcaption>{{ image.caption }}</figcaption>{% endif %}
       </figure>
     {% endfor %}
   </div>

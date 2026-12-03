@@ -157,6 +157,15 @@ options:
       -
         label: Split
         class: ds-hero--split
+  hero_fit:
+    plugin: css_class
+    label: 'Hero fit'
+    options:
+      -
+        label: Default
+      -
+        label: Room
+        class: ds-hero--room
   gallery_layout:
     plugin: css_class
     label: 'Gallery layout'
@@ -229,6 +238,42 @@ options:
       -
         label: Circle
         class: ds-arrow--circle
+  lead_tone:
+    plugin: css_class
+    label: 'Lead tone'
+    options:
+      -
+        label: Default
+      -
+        label: Mist
+        class: ds-lead--mist
+  form_title:
+    plugin: css_class
+    label: 'Form title'
+    options:
+      -
+        label: Default
+      -
+        label: Kicker
+        class: ds-form--kicker
+  faq_pad:
+    plugin: css_class
+    label: 'FAQ padding'
+    options:
+      -
+        label: Default
+      -
+        label: Extended
+        class: ds-faq--page
+  mosaic_captions:
+    plugin: css_class
+    label: 'Mosaic captions'
+    options:
+      -
+        label: Show
+      -
+        label: Hidden
+        class: ds-mosaic--plain
 
 contexts:
   paragraphs:
@@ -245,6 +290,13 @@ contexts:
       options:
         layout: true
         facts_scale: true
+        lead_tone: true
+    lead_form:
+      options:
+        form_title: true
+    views_block:
+      options:
+        faq_pad: true
     card_grid:
       options:
         columns: true
@@ -258,12 +310,14 @@ contexts:
       options:
         grid_layout: true
         media_role: true
+        mosaic_captions: true
     accordion_steps:
       options:
         step_columns: true
     hero_banner:
       options:
         hero_layout: true
+        hero_fit: true
     page_header:
       options:
         title_scale: true

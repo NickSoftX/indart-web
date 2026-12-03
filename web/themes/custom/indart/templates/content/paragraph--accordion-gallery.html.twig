@@ -8,13 +8,6 @@
       {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
     {% endif %}
   <div{{ attributes.addClass(['ds-split', 'df']) }} data-layouts>
-    <div class="ds-split__media">
-      {% for item in panels %}
-        <div class="ds-media ds-layout-img" data-layout-panel="{{ item.id }}"{{ loop.first ? '' : ' hidden' }}>
-          {% if item.images %}{{ item.images|first.markup }}{% endif %}
-        </div>
-      {% endfor %}
-    </div>
     <div class="ds-acc">
       {% for item in panels %}
         <details data-layout="{{ item.id }}"{{ loop.first ? ' open' : '' }}>
@@ -24,6 +17,13 @@
             {% if item.link_url %}<a class="ds-btn ds-btn--dark" href="{{ item.link_url }}">{{ item.link_label }}</a>{% endif %}
           </div>
         </details>
+      {% endfor %}
+    </div>
+    <div class="ds-split__media">
+      {% for item in panels %}
+        <div class="ds-media ds-layout-img" data-layout-panel="{{ item.id }}"{{ loop.first ? '' : ' hidden' }}>
+          {% if item.images %}{{ item.images|first.markup }}{% endif %}
+        </div>
       {% endfor %}
     </div>
   </div>

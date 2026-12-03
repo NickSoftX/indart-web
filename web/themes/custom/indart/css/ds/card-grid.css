@@ -6,6 +6,7 @@
 .ds-card__tag{position:absolute;z-index:1;left:14px;top:14px;background:var(--lime);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.14em;padding:6px 9px;text-transform:uppercase}
 .ds-card__row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:18px 0 22px;border-bottom:1px solid var(--line)}
 .ds-card__row h3{font-weight:400;font-size:clamp(23px,2.1vw,34px);line-height:1.15;letter-spacing:-.055em}
+.ds-card__row .ds-step__n+h3{margin-top:10px}
 .ds-card__row p{margin-top:6px;font-size:13px;color:var(--muted)}
 .ds-card__arrow{font-size:20px;line-height:1;transition:transform .25s}
 .ds-card:hover .ds-card__arrow{transform:translate(3px,-3px);color:var(--lime-ink)}

@@ -1,4 +1,5 @@
 .ds-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,7vw,120px);align-items:center}
+.ds-split[data-layouts]{align-items:start}
 .ds-split--rev{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
 .ds-split--rev .ds-split__media{order:-1}
 .ds-split__copy .ds-eyebrow{margin-bottom:24px}
@@ -7,7 +8,8 @@
 .ds-split__media{position:relative}
 .ds-split__media .ds-media{height:clamp(460px,48vw,760px)}
 .ds-stat-badge{position:absolute;left:0;bottom:0;z-index:1;background:var(--lime);color:var(--ink);padding:26px 30px}
-.ds-stat-badge b{display:block;font-weight:400;font-size:clamp(40px,4vw,56px);letter-spacing:-.07em;line-height:1}
+.ds-stat-badge b{display:block;font-weight:400;font-size:56px;letter-spacing:-.07em;line-height:1}
+.ds-lead--mist .ds-t-lead,.ds-lead--mist .ds-t-lead p{color:#d5dbd2}
 .ds-stat-badge span{font-size:12px;letter-spacing:.14em;font-weight:600}
 .ds-facts{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:46px;padding-top:20px;border-top:1px solid #cbd1c8}
 html[lang="ru"] .ds-section--soft .ds-facts{margin-bottom:0}

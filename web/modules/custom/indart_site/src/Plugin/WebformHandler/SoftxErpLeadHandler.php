@@ -316,6 +316,7 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
       $categoryValues
     ), static fn(string $value): bool => in_array($value, self::ESTIMATE_CATEGORIES, TRUE)));
 
+    $source = trim((string) $this->mappedValue($data, 'source', ''));
     $attachmentValue = $this->mappedValue($data, 'attachment', NULL);
     $fileId = 0;
     if (is_array($attachmentValue)) {
@@ -346,6 +347,7 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
       'attachment_private_link' => $privateLink,
       'language' => $langcode,
       'page_url' => trim((string) $this->mappedValue($data, 'page_url', '')),
+      'source' => $source,
     ];
   }
 

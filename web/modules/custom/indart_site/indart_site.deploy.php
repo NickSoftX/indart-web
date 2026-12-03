@@ -1761,7 +1761,7 @@ function _indart_site_custom_page_components(object $faqTerm): array {
   ], [
     'field_eyebrow' => '05 / Частые вопросы',
     'field_title' => "Полезно\nзнать.",
-  ]);
+  ], ['faq_pad' => ['css_class' => '1']]);
 
   $form = _indart_site_save_paragraph('lead_form', [
     'field_eyebrow' => '06 / Despre proiectul tău',
@@ -1792,7 +1792,7 @@ function _indart_site_kitchen_page_components(object $faqTerm, object $space): a
   $base = 'public://seed/custom-furniture/images/';
   $hero = _indart_site_save_paragraph('hero_banner', [
     'field_eyebrow' => 'INDART / Bucătării la comandă',
-    'field_title' => "Bucătăria\nîncepe cu tine.",
+    'field_title' => "Bucătăria\nîncepe cu *tine.*",
     'field_subtitle' => 'O bucătărie trebuie să se potrivească spațiului, ritmului și obiceiurilor tale. Proiectăm și realizăm mobilier personalizat, de la prima idee până la montaj.',
     'field_actions' => [
       ['uri' => 'internal:/bucatarii#mesaj', 'title' => 'Discută proiectul'],
@@ -1807,13 +1807,13 @@ function _indart_site_kitchen_page_components(object $faqTerm, object $space): a
     ],
   ], [
     'field_eyebrow' => 'INDART / Кухни на заказ',
-    'field_title' => "Кухня\nначинается с вас.",
+    'field_title' => "Кухня\nначинается *с вас.*",
     'field_subtitle' => 'Кухня должна подходить пространству, ритму и привычкам. Проектируем и производим индивидуальную мебель — от первой идеи до сборки.',
     'field_actions' => [
       ['uri' => 'internal:/kuhni#mesaj', 'title' => 'Обсудить проект'],
       ['uri' => 'internal:/kuhni#configuratii', 'title' => 'Смотреть решения'],
     ],
-  ], ['hero_layout' => ['css_class' => '1']]);
+  ], ['hero_layout' => ['css_class' => '1'], 'hero_fit' => ['css_class' => '1']]);
 
   $layouts = [
     ['Bucătărie liniară', 'Ideală pentru spații înguste sau open-space: totul pe un singur perete, cu circulație liberă.', $base . 'eda0895d014cb689ebecdf569c6c4bbe56786442.jpg', 'Прямая кухня', 'Идеальна для узких помещений и open-space: всё вдоль одной стены, проход свободен.'],
@@ -1859,7 +1859,7 @@ function _indart_site_kitchen_page_components(object $faqTerm, object $space): a
     'field_link' => ['uri' => 'internal:/kuhni#mesaj', 'title' => 'Обсудить проект'],
     'field_stat_value' => '20+',
     'field_stat_label' => 'ЛЕТ ОПЫТА',
-  ], ['layout' => ['css_class' => '1'], 'background' => ['css_class' => '3']]);
+  ], ['layout' => ['css_class' => '1'], 'background' => ['css_class' => '3'], 'lead_tone' => ['css_class' => '1']]);
 
   $materials = [
     ['01 / FRONTURI', 'Textură și culoare.', 'MDF vopsit mat sau lucios, furnir, PAL texturat.', $base . '8599ccb73374d2b16b33417e8909280323ade991.jpg', '01 / ФАСАДЫ', 'Фактура и цвет.', 'Крашеный МДФ — матовый или глянцевый, шпон, текстурное ЛДСП.'],
@@ -1923,22 +1923,32 @@ function _indart_site_kitchen_page_components(object $faqTerm, object $space): a
     'field_items' => $stepItems,
   ], [], ['background' => ['css_class' => '2']]);
 
-  $gallery = _indart_site_save_paragraph('views_block', [
-    'field_view_machine_name' => 'projects',
-    'field_view_display_id' => 'block_mosaic',
-    'field_view_argument' => ['target_id' => $space->id()],
+  $galleryUris = [
+    $base . 'd6d26a21439913299c79df19136c5e29b56125ca.jpg',
+    $base . '3671d714696e465543efbb6b9abb32388972fbd3.jpg',
+    $base . 'f5e5aa07c0de3c53a65a8b7f7ad6fc4f5e0b2c4a.jpg',
+    $base . '846eb4225a28d3d52f6d53528d498262f37da799.jpg',
+    'public://seed/media/362318_981395b4b37c4fb88cfba9c5df936841-mv2.png.png',
+  ];
+  $galleryImages = [];
+  foreach ($galleryUris as $uri) {
+    $id = $media($uri, 'Bucătărie realizată de INDART');
+    if ($id > 0) {
+      $galleryImages[] = ['target_id' => $id];
+    }
+  }
+  $gallery = _indart_site_save_paragraph('image_grid', [
     'field_heading' => _indart_site_ref(_indart_site_save_paragraph('section_heading', [
       'field_eyebrow' => '05 / Inspirație',
       'field_rich_title' => $html('Bucătării care<br>dau idei.'),
       'field_section_intro' => $html('<p>De la compoziții simple până la spații cu insulă — câteva bucătării realizate de INDART.</p>'),
-      'field_link' => ['uri' => 'internal:/portofoliu', 'title' => 'Vezi tot portofoliul'],
     ], [
       'field_eyebrow' => '05 / Вдохновение',
       'field_rich_title' => $html('Кухни, которые<br>дают идеи.'),
       'field_section_intro' => $html('<p>От простых композиций до пространств с островом — несколько кухонь от INDART.</p>'),
-      'field_link' => ['uri' => 'internal:/portofoliu', 'title' => 'Смотреть всё портфолио'],
     ])),
-  ]);
+    'field_images' => $galleryImages,
+  ], [], ['grid_layout' => ['css_class' => '1'], 'mosaic_captions' => ['css_class' => '1']]);
   $faq = _indart_site_save_paragraph('views_block', [
     'field_view_machine_name' => 'faq',
     'field_view_display_id' => 'block_by_group',
@@ -1956,14 +1966,14 @@ function _indart_site_kitchen_page_components(object $faqTerm, object $space): a
     'field_title' => "Hai să desenăm\nbucătăria ta.",
     'field_lead' => $html('<p>Spune-ne ce îți dorești. Dacă nu știi exact, începem împreună de la ce ai deja.</p>'),
     'field_form_title' => 'Solicită o consultație',
-    'field_webform' => ['target_id' => 'consultatie'],
+    'field_webform' => ['target_id' => 'bucatarie'],
     'field_lead_source' => 'bucatarii',
   ], [
     'field_eyebrow' => '07 / Начать проект',
     'field_title' => "Давайте нарисуем\nвашу кухню.",
     'field_lead' => $html('<p>Расскажите, что хотите. Если пока не знаете точно — начнём вместе с того, что уже есть.</p>'),
     'field_form_title' => 'Запросить консультацию',
-  ]);
+  ], ['form_title' => ['css_class' => '1']]);
 
   return array_map('_indart_site_ref', [$hero, $configurations, $editorial, $materialGrid, $process, $gallery, $faq, $form]);
 }
@@ -5868,6 +5878,24 @@ function indart_site_deploy_import_ru_interface_strings_toate(): string {
 }
 
 /**
+ * Rebuild the kitchens page from the current section builder.
+ */
+function indart_site_deploy_kitchens_sections(): string {
+  $kitchenTerm = _indart_site_faq_term('Bucătării', 'Кухни');
+  $space = _indart_site_named_term('category', 'Bucătării', 'Кухни');
+  $kitchens = _indart_site_page_by_alias('/bucatarii');
+  if (!$kitchens instanceof NodeInterface) {
+    return 'Kitchens page was not found.';
+  }
+  $kitchens->set('field_components', _indart_site_kitchen_page_components($kitchenTerm, $space));
+  $kitchens->setNewRevision(FALSE);
+  $kitchens->save();
+  _indart_site_keep_alias($kitchens, 'ro', '/bucatarii');
+  _indart_site_keep_alias($kitchens, 'ru', '/kuhni');
+  return 'Kitchens sections rebuilt from the prototype.';
+}
+
+/**
  * Home shared components: plain facts and arrows, captions on the home mosaic.
  */
 function indart_site_deploy_home_shared_components(): string {
@@ -5932,4 +5960,31 @@ function indart_site_deploy_home_shared_components(): string {
   }
 
   return "facts big {$facts}, circle arrows {$arrows}, home captions {$written}";
+}
+
+/**
+ * Custom-furniture FAQ uses the extended bottom padding; other FAQ blocks do not.
+ */
+function indart_site_deploy_cf_faq_pad(): string {
+  $custom = \Drupal::service('entity.repository')->loadEntityByUuid('node', '43b5e966-8581-4f68-8481-b01fa6aed008');
+  if (!$custom instanceof NodeInterface || !$custom->hasField('field_components')) {
+    return 'Custom furniture page missing.';
+  }
+  $updated = 0;
+  foreach ($custom->get('field_components') as $item) {
+    $paragraph = $item->entity;
+    if (!$paragraph instanceof ParagraphInterface || $paragraph->bundle() !== 'views_block') {
+      continue;
+    }
+    if ((string) $paragraph->get('field_view_machine_name')->value !== 'faq') {
+      continue;
+    }
+    $settings = $paragraph->getAllBehaviorSettings();
+    $settings['style_options']['faq_pad']['css_class'] = '1';
+    $paragraph->setAllBehaviorSettings($settings);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    $updated++;
+  }
+  return "Custom-furniture FAQ pad: {$updated}.";
 }

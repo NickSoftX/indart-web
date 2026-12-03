@@ -14,6 +14,8 @@
 .ds-section--soft .ds-form{background:#fff}
 .ds-form h3{margin:0 0 26px;font-weight:400;font-size:clamp(26px,2.5vw,40px);line-height:1.15;letter-spacing:-.05em}
 .ds-section:not(.ds-section--soft) .ds-form h3{display:none}
+.ds-section.ds-form--kicker .ds-form h3{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.4}
+.ds-section.ds-form--kicker .ds-form h3::before{display:none}
 @media (min-width:1101px){.webform-submission-comanda-form{margin-bottom:-48px}}
 .ds-form__row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 .ds-form .lf{padding:0;background:transparent;border-radius:0;box-shadow:none}

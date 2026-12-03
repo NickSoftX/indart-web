@@ -21,14 +21,15 @@ skip_suffixes = {".po", ".install"}
 skip_names = {"indart_site.deploy.php"}
 
 rules = [
-    ("cyrillic", re.compile(r"[\u0400-\u04FF]"), "Cyrillic in runtime PHP/Twig"),
-    ("langcode-ru", re.compile(r"\$langcode\s*===?\s*['\"]ru['\"]"), "langcode compared to ru"),
-    ("langcode-starts-ru", re.compile(r"str_starts_with\(\s*\$langcode\s*,\s*['\"]ru"), "langcode starts with ru"),
-    ("entity-load-id", re.compile(r"(?:->|::)load\(\s*\d+\s*\)"), "entity load by numeric id"),
-    ("node-load-id", re.compile(r"Node::load\(\s*\d+\s*\)"), "Node::load by numeric id"),
-    ("diacritic-compare", re.compile(r"[=]{2,3}\s*['\"][^'\"]*[ăâîșțĂÂÎȘȚ]"), "compare against Romanian diacritics"),
-    ("slash-compare", re.compile(r"[=]{2,3}\s*['\"][^'\"]* / "), "compare against slash-labelled copy"),
-    ("twig-capital-if", re.compile(r"\{%\s*if\b[^%]*[=]{2,3}\s*['\"][A-ZĂÂÎȘȚÁÉÍÓÚ]"), "Twig if compared to capitalised copy"),
+    ("cyrillic", re.compile(r"[\u0400-\u04FF]"), "Cyrillic in runtime PHP/Twig", {".php", ".twig"}),
+    ("langcode-ru", re.compile(r"\$langcode\s*===?\s*['\"]ru['\"]"), "langcode compared to ru", {".php", ".twig"}),
+    ("langcode-starts-ru", re.compile(r"str_starts_with\(\s*\$langcode\s*,\s*['\"]ru"), "langcode starts with ru", {".php", ".twig"}),
+    ("entity-load-id", re.compile(r"(?:->|::)load\(\s*\d+\s*\)"), "entity load by numeric id", {".php", ".twig"}),
+    ("node-load-id", re.compile(r"Node::load\(\s*\d+\s*\)"), "Node::load by numeric id", {".php", ".twig"}),
+    ("diacritic-compare", re.compile(r"[=]{2,3}\s*['\"][^'\"]*[ăâîșțĂÂÎȘȚ]"), "compare against Romanian diacritics", {".php", ".twig"}),
+    ("slash-compare", re.compile(r"[=]{2,3}\s*['\"][^'\"]* / "), "compare against slash-labelled copy", {".php", ".twig"}),
+    ("twig-capital-if", re.compile(r"\{%\s*if\b[^%]*[=]{2,3}\s*['\"][A-ZĂÂÎȘȚÁÉÍÓÚ]"), "Twig if compared to capitalised copy", {".php", ".twig"}),
+    ("page-selector", re.compile(r"\.page-|\.path-|\[data-nid\]|body\.node-\d+"), "page-scoped CSS selector", {".css"}),
 ]
 
 allowlist = []
@@ -65,7 +66,7 @@ for scan in scan_roots:
     if not scan.exists():
         continue
     for path in scan.rglob("*"):
-        if not path.is_file() or path.suffix not in {".php", ".twig"}:
+        if not path.is_file() or path.suffix not in {".php", ".twig", ".css"}:
             continue
         if skipped(path):
             continue
@@ -74,7 +75,9 @@ for scan in scan_roots:
         for lineno, line in enumerate(text.splitlines(), 1):
             if allowed(rel, line):
                 continue
-            for rule_id, regex, title in rules:
+            for rule_id, regex, title, suffixes in rules:
+                if path.suffix not in suffixes:
+                    continue
                 if regex.search(line):
                     findings.append(f"{rel}:{lineno}: [{rule_id}] {title}: {line.strip()}")
 

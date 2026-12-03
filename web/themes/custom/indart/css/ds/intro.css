@@ -5,6 +5,12 @@
 .ds-intro-hero__copy{padding:clamp(34px,4.4vw,80px) clamp(24px,4vw,70px) clamp(30px,3vw,50px) var(--side);display:flex;flex-direction:column;justify-content:space-between;gap:36px;background:var(--soft)}
 .ds-intro-hero .ds-media{height:100%;min-height:520px}
 .ds-intro-hero__meta{display:flex;flex-wrap:wrap;gap:8px 26px;padding-top:18px;border-top:1px solid #cdd3ca;font-size:11px;letter-spacing:.14em;font-weight:600;text-transform:uppercase;color:var(--muted)}
+@media (min-width:1101px){.ds-intro-hero__copy>div:first-child{max-width:516px}}
+.ds-intro-hero .ds-eyebrow,.ds-intro-hero .ds-t-lead{max-width:470px}
+.ds-intro-hero .crumbs+.ds-eyebrow{margin:26px 0 24px}
+.ds-intro-hero .ds-t-lead{margin-top:26px}
+.ds-intro-hero .ds-btn-row{margin-top:32px}
+@media (min-width:1101px){.ds-intro-hero.ds-hero--room{min-height:792px}}
 .ds-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .ds-timeline>div{border-top:1px solid var(--ink);padding-top:18px}
 .ds-timeline b{display:block;font-weight:400;font-size:clamp(32px,3vw,48px);letter-spacing:-.06em}

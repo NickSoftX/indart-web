@@ -11,7 +11,7 @@
   </section>
 {% elseif view_id == 'faq' %}
   {{ attach_library('indart/ds-faq') }}
-  <section{{ attributes.addClass(['ds-section', 'df', 'ds-faq--page']).setAttribute('data-ds', 'faq') }}>
+  <section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'faq') }}>
     <div class="ds-wrap ds-faq__grid">
       <div>
         {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}

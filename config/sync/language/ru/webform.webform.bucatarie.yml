@@ -1,0 +1,78 @@
+title: 'Кухня на заказ'
+elements: |-
+  name:
+    '#type': textfield
+    '#title': Имя
+    '#required': true
+    '#title_display': before
+  phone:
+    '#type': tel
+    '#title': Телефон
+    '#required': true
+    '#placeholder': '+373'
+  topic:
+    '#type': select
+    '#title': 'Тип кухни'
+    '#title_display': before
+    '#options':
+      unknown: 'Пока не знаю'
+      liniara: Прямая
+      colt: 'Угловая (Г)'
+      insula: 'С островом / П-образная'
+    '#empty_option': ''
+    '#default_value': unknown
+    '#wrapper_attributes':
+      class:
+        - ds-field--half
+  dimensions:
+    '#type': textfield
+    '#title': 'Примерные размеры'
+    '#placeholder': 'напр. 3,2 × 2,4 м'
+    '#wrapper_attributes':
+      class:
+        - ds-field--half
+  message:
+    '#type': textarea
+    '#title': 'Расскажите о проекте'
+    '#rows': 3
+    '#wrapper_attributes':
+      class:
+        - ds-field--full
+    '#attributes':
+      placeholder: 'Какой стиль вам нравится? Какая у вас техника?'
+  language:
+    '#type': hidden
+    '#title': Язык
+  page_url:
+    '#type': hidden
+    '#title': URL
+  source:
+    '#type': hidden
+    '#title': Источник
+    '#default_value': '[webform_submission:source-entity:field_lead_source:value]'
+  company_website:
+    '#type': textfield
+    '#title': ''
+    '#title_display': invisible
+    '#wrapper_attributes':
+      class:
+        - visually-hidden
+      aria-hidden: 'true'
+      hidden: hidden
+    '#attributes':
+      autocomplete: 'off'
+      tabindex: '-1'
+      aria-hidden: 'true'
+  consent:
+    '#type': checkbox
+    '#title': 'Я согласен(-на) на обработку данных согласно <a href="/ru/politika-konfidentsialnosti">политике конфиденциальности</a>.'
+    '#required': true
+    '#wrapper_attributes':
+      class:
+        - ds-field--full
+        - ds-check
+  actions:
+    '#type': webform_actions
+    '#submit__label': 'Отправить заявку'
+settings:
+  confirmation_message: '<div class="ds-form__thanks"><div><h3>Спасибо</h3><p>Мы позвоним, чтобы согласовать замер.</p></div></div>'
