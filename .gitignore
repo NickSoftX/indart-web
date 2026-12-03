@@ -28,7 +28,7 @@ capture/*
 indart-web-bootstrap.sql.gz*
 
 /private/
-/indart-info-termeni-reference.html
+/indart-info-*-reference.html
 tools/*/artifacts/
 tools/*/test-results/
 tools/compare-prototype/form-report/

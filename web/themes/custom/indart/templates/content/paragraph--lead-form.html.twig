@@ -30,8 +30,8 @@
     </div>
     <div class="ds-form">
       {% if paragraph.hasField('field_form_title') and paragraph.field_form_title.value %}
-        {% if 'ds-form--kicker' in attributes.class %}
-          <p class="ds-eyebrow">{{ paragraph.field_form_title.value }}</p>
+        {% if 'ds-form-title--plain' in attributes.class %}
+          <p class="ds-eyebrow ds-eyebrow--plain">{{ paragraph.field_form_title.value }}</p>
         {% else %}
           <h3>{{ paragraph.field_form_title.value }}</h3>
         {% endif %}

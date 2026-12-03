@@ -263,8 +263,8 @@ options:
       -
         label: Default
       -
-        label: Kicker
-        class: ds-form--kicker
+        label: Plain
+        class: ds-form-title--plain
   faq_pad:
     plugin: css_class
     label: 'FAQ padding'
