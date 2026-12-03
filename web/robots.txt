@@ -63,6 +63,7 @@ Disallow: /user/login
 Disallow: /user/logout
 Disallow: /media/oembed
 Disallow: /*/media/oembed
+Disallow: /design-final/
 # Paths (no clean URLs)
 Disallow: /index.php/admin/
 Disallow: /index.php/comment/reply/
@@ -76,5 +77,6 @@ Disallow: /index.php/user/login
 Disallow: /index.php/user/logout
 Disallow: /index.php/media/oembed
 Disallow: /index.php/*/media/oembed
+Disallow: /index.php/design-final/
 
 Sitemap: https://indart-web.softx.pro/sitemap.xml

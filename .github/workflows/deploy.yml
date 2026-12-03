@@ -33,6 +33,11 @@ jobs:
       - name: Composer install
         run: composer install --no-dev --optimize-autoloader --no-interaction
 
+      - name: Publish design-final build files
+        run: |
+          chmod +x scripts/sync-design-final.sh
+          ./scripts/sync-design-final.sh
+
       - name: rsync to origin
         uses: Burnett01/rsync-deployments@9.0.2
         with:
