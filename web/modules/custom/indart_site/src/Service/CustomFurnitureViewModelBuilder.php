@@ -248,29 +248,18 @@ final class CustomFurnitureViewModelBuilder {
       return [];
     }
 
-    $captionMap = [];
-    $headingEyebrow = '';
-    if (method_exists($paragraph, 'hasField') && $paragraph->hasField('field_heading') && !$paragraph->get('field_heading')->isEmpty()) {
-      $heading = $paragraph->get('field_heading')->entity;
-      if ($heading) {
-        $heading = $this->entityRepository->getTranslationFromContext($heading, $langcode);
-        $headingEyebrow = mb_strtolower(trim((string) ($heading->get('field_eyebrow')->value ?? '')));
-      }
-    }
-    if (str_contains($headingEyebrow, 'inspira')) {
-      $captionMap = ['PROIECT 3D', 'LIVING', 'PROIECT 3D', 'DRESSING', 'COMERCIAL'];
-    }
-    elseif (str_contains($headingEyebrow, 'вдохнов')) {
-      $captionMap = ['3D-ПРОЕКТ', 'ГОСТИНАЯ', '3D-ПРОЕКТ', 'ГАРДЕРОБНАЯ', 'КОММЕРЦИЯ'];
-    }
-
     $items = [];
     foreach ($paragraph->get("field_images")->referencedEntities() as $index => $media) {
       $media = $this->entityRepository->getTranslationFromContext($media, $langcode);
       $wide = $index === 0;
-      $caption = trim((string) ($captionMap[$index] ?? ''));
-      if ($caption === '') {
-        $caption = trim((string) $media->label());
+      $caption = '';
+      foreach (['field_caption', 'field_proj_caption_title'] as $captionField) {
+        if (method_exists($media, 'hasField') && $media->hasField($captionField) && !$media->get($captionField)->isEmpty()) {
+          $caption = trim((string) ($media->get($captionField)->value ?? ''));
+          if ($caption !== '') {
+            break;
+          }
+        }
       }
       $items[] = [
         "markup" => $renderMedia($media, $langcode, "cf_grid", [
