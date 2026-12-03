@@ -8,6 +8,7 @@ use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
+use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\node\NodeInterface;
 
 /**
@@ -20,6 +21,7 @@ final class MediaRenderBuilder {
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly FileUrlGeneratorInterface $fileUrlGenerator,
     private readonly FileSystemInterface $fileSystem,
+    private readonly TranslationInterface $stringTranslation,
   ) {}
 
   /**
@@ -214,7 +216,13 @@ final class MediaRenderBuilder {
       $fullUrl = $this->fileUrlGenerator->generateString($file->getFileUri());
       // Content images never ship an empty alt: "{title} – imaginea {n}".
       $alt = trim((string) ($imageItem->alt ?? ""));
-      $fallback = $altBase !== "" ? sprintf("%s – %s %d", $altBase, $langcode === "ru" ? "изображение" : "imaginea", $delta + 1) : "";
+      $fallback = $altBase !== "" ? (string) $this->stringTranslation->translate("@title – imaginea @n", [
+        "@title" => $altBase,
+        "@n" => (string) ($delta + 1),
+      ], [
+        "context" => "indart",
+        "langcode" => $langcode,
+      ]) : "";
       if ($alt === "") {
         $alt = $fallback;
       }

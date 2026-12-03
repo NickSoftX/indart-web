@@ -103,7 +103,7 @@ final class DemoContentGenerator {
     $inventoryPath = $this->writeMediaInventory();
     $stats["log"][] = "Wrote media inventory: " . $inventoryPath;
 
-    $this->ensureCategoryChild("Mobilier tapițat", "Paturi tapițate", "Мягкие кровати", -10);
+    $this->ensureCategoryChild("Mobilier tapițat", "Paturi tapițate", -10);
 
     $data = $this->loadData();
     $defaults = is_array($data["defaults"] ?? NULL) ? $data["defaults"] : [];
@@ -390,7 +390,7 @@ final class DemoContentGenerator {
   /**
    * Create a child category term if missing, then refresh aliases.
    */
-  private function ensureCategoryChild(string $parentName, string $nameRo, string $nameRu, int $weight): void {
+  private function ensureCategoryChild(string $parentName, string $nameRo, int $weight): void {
     $storage = $this->entityTypeManager->getStorage("taxonomy_term");
     $parents = $storage->loadByProperties(["vid" => "category", "name" => $parentName]);
     $parent = $parents ? reset($parents) : NULL;
@@ -417,14 +417,6 @@ final class DemoContentGenerator {
     else {
       $term->set("weight", $weight);
       $term->save();
-    }
-    if (!$term->hasTranslation("ru")) {
-      $term->addTranslation("ru", ["name" => $nameRu, "status" => 1])->save();
-    }
-    else {
-      $ru = $term->getTranslation("ru");
-      $ru->setName($nameRu);
-      $ru->save();
     }
     $this->pathautoGenerator->updateEntityAlias($term, "update");
     if ($term->hasTranslation("ru")) {

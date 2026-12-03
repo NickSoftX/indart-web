@@ -64,15 +64,15 @@ final class RemainingPagesViewModelBuilder {
       "messengers" => $this->messengerButtons($langcode),
       "shops" => $this->showrooms($langcode),
       "contact_url" => $this->pageContextResolver->contactUrl($langcode),
-      "call_label" => (string) $this->stringTranslation->translate($langcode === "ru" ? "Звоните:" : "Sunați la:", [], [
+      "call_label" => (string) $this->stringTranslation->translate("Sunați la:", [], [
         "context" => "indart",
         "langcode" => $langcode,
       ]),
-      "write_label" => (string) $this->stringTranslation->translate($langcode === "ru" ? "Напишите в WhatsApp / Telegram:" : "Scrieți pe WhatsApp / Telegram:", [], [
+      "write_label" => (string) $this->stringTranslation->translate("Scrieți pe WhatsApp / Telegram:", [], [
         "context" => "indart",
         "langcode" => $langcode,
       ]),
-      "visit_label" => (string) $this->stringTranslation->translate($langcode === "ru" ? "Приезжайте в наши шоурумы:" : "Veniți în showroom-urile noastre:", [], [
+      "visit_label" => (string) $this->stringTranslation->translate("Veniți în showroom-urile noastre:", [], [
         "context" => "indart",
         "langcode" => $langcode,
       ]),
@@ -176,11 +176,13 @@ final class RemainingPagesViewModelBuilder {
       return $shops;
     }
 
-    $config = $this->configFactory->get("indart_site.settings");
-    $ru = $this->languageManager->getLanguageConfigOverride("ru", "indart_site.settings");
-    $stores = $langcode === "ru" && $ru->get("stores")
-      ? (array) $ru->get("stores")
-      : (array) ($config->get("stores") ?? []);
+    $language = $this->languageManager->getLanguage($langcode);
+    $previous = $this->languageManager->getConfigOverrideLanguage();
+    if ($language) {
+      $this->languageManager->setConfigOverrideLanguage($language);
+    }
+    $stores = (array) ($this->configFactory->get("indart_site.settings")->get("stores") ?? []);
+    $this->languageManager->setConfigOverrideLanguage($previous);
     $shops = [];
     foreach ($stores as $store) {
       if (!is_array($store)) {
@@ -215,11 +217,7 @@ final class RemainingPagesViewModelBuilder {
    *   Showroom links.
    */
   private function showroomsFromContactPage(string $langcode, string $contactUrl): array {
-    $nid = (int) ($this->configFactory->get("indart_site.settings")->get("contact_page_nid") ?? 0);
-    if ($nid <= 0) {
-      return [];
-    }
-    $node = $this->entityTypeManager->getStorage("node")->load($nid);
+    $node = $this->pageContextResolver->nodeFromSetting("contact_page_uuid");
     if (!$node instanceof NodeInterface || !$node->hasField("field_components")) {
       return [];
     }

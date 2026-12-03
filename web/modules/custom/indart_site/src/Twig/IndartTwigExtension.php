@@ -469,25 +469,25 @@ final class IndartTwigExtension extends AbstractExtension {
     $node = $this->contextNode($paragraph);
     return [
       'url' => $normalizedUrl,
-      'label' => trim((string) ($link?->title ?? '')) ?: (string) $this->stringTranslation->translate($langcode === 'ru' ? 'Свяжитесь с нами' : 'Contactați-ne', [], [
+      'label' => trim((string) ($link?->title ?? '')) ?: (string) $this->stringTranslation->translate('Contactați-ne', [], [
         'context' => 'indart',
         'langcode' => $langcode,
       ]),
-      'offer_label' => (string) $this->stringTranslation->translate($langcode === 'ru' ? 'Запросить предложение' : 'Cere o ofertă', [], [
+      'offer_label' => (string) $this->stringTranslation->translate('Cere o ofertă', [], [
         'context' => 'indart',
         'langcode' => $langcode,
       ]),
       'action' => $this->pageContextResolver->actionMode($paragraph, $normalizedUrl),
       'contact_url' => $this->pageContextResolver->contactUrl($langcode),
-      'dialog_title' => (string) $this->stringTranslation->translate($langcode === 'ru' ? 'Запросить консультацию' : 'Solicită o consultanță', [], [
+      'dialog_title' => (string) $this->stringTranslation->translate('Solicită o consultanță', [], [
         'context' => 'indart',
         'langcode' => $langcode,
       ]),
-      'dialog_intro' => (string) $this->stringTranslation->translate($langcode === 'ru' ? 'Оставьте контактные данные, и менеджер INDART свяжется с вами для обсуждения проекта.' : 'Lăsați datele și un manager INDART vă sună pentru a discuta proiectul.', [], [
+      'dialog_intro' => (string) $this->stringTranslation->translate('Lăsați datele și un manager INDART vă sună pentru a discuta proiectul.', [], [
         'context' => 'indart',
         'langcode' => $langcode,
       ]),
-      'close_label' => (string) $this->stringTranslation->translate($langcode === 'ru' ? 'Закрыть' : 'Închide', [], [
+      'close_label' => (string) $this->stringTranslation->translate('Închide', [], [
         'context' => 'indart',
         'langcode' => $langcode,
       ]),

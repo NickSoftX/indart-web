@@ -392,3 +392,110 @@ msgstr "Отправить запрос"
 
 msgid "Sunt de acord cu prelucrarea datelor conform <a href=\"/politica-de-confidentialitate\">politicii de confidențialitate</a>."
 msgstr "Я согласен(-на) на обработку данных согласно <a href=\"/ru/politika-konfidentsialnosti\">политике конфиденциальности</a>."
+
+msgctxt "indart"
+msgid "@amount lei"
+msgstr "@amount лей"
+
+msgctxt "indart"
+msgid "de la <b>@amount lei</b>"
+msgstr "от <b>@amount лей</b>"
+
+msgctxt "indart"
+msgid "@title – imaginea @n"
+msgstr "@title – изображение @n"
+
+msgctxt "indart"
+msgid "Închis"
+msgstr "Выходной"
+
+msgctxt "indart"
+msgid "Compania"
+msgstr "Компания"
+
+msgctxt "indart"
+msgid "Cod fiscal"
+msgstr "Фискальный код"
+
+msgctxt "indart"
+msgid "Cod TVA"
+msgstr "Код НДС"
+
+msgctxt "indart"
+msgid "Adresa"
+msgstr "Адрес"
+
+msgctxt "indart"
+msgid "Adresa juridică"
+msgstr "Юридический адрес"
+
+msgctxt "indart"
+msgid "Banca"
+msgstr "Банк"
+
+msgctxt "indart"
+msgid "IBAN"
+msgstr "IBAN"
+
+msgctxt "indart"
+msgid "Codul băncii"
+msgstr "Код банка"
+
+msgctxt "indart"
+msgid "Colecție / @name"
+msgstr "Коллекция / @name"
+
+msgctxt "indart"
+msgid "În curând…"
+msgstr "Скоро…"
+
+msgctxt "indart"
+msgid "de la"
+msgstr "от"
+
+msgctxt "indart"
+msgid "Preț la cerere"
+msgstr "Цена по запросу"
+
+msgctxt "indart"
+msgid "Variantă"
+msgstr "Вариант"
+
+msgctxt "indart"
+msgid "Contactați-ne"
+msgstr "Свяжитесь с нами"
+
+msgctxt "indart"
+msgid "Cere o ofertă"
+msgstr "Запросить предложение"
+
+msgctxt "indart"
+msgid "Solicită o consultanță"
+msgstr "Запросить консультацию"
+
+msgctxt "indart"
+msgid "Lăsați datele și un manager INDART vă sună pentru a discuta proiectul."
+msgstr "Оставьте данные — менеджер INDART перезвонит, чтобы обсудить проект."
+
+msgctxt "indart"
+msgid "Sunați la:"
+msgstr "Позвоните:"
+
+msgctxt "indart"
+msgid "Scrieți pe WhatsApp / Telegram:"
+msgstr "Напишите в WhatsApp / Telegram:"
+
+msgctxt "indart"
+msgid "Veniți în showroom-urile noastre:"
+msgstr "Приходите в наши шоурумы:"
+
+msgctxt "indart"
+msgid "Principala"
+msgstr "Главная"
+
+msgctxt "indart"
+msgid "@count model"
+msgid_plural "@count modele"
+msgstr[0] "@count модель"
+msgstr[1] "@count модели"
+msgstr[2] "@count моделей"

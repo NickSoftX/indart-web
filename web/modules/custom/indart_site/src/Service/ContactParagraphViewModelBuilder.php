@@ -162,10 +162,10 @@ final class ContactParagraphViewModelBuilder {
       return [];
     }
 
-    $dayLabels = $langcode === "ru"
-      ? [0 => "Воскресенье", 1 => "Понедельник", 2 => "Вторник", 3 => "Среда", 4 => "Четверг", 5 => "Пятница", 6 => "Суббота"]
-      : [0 => "Duminică", 1 => "Luni", 2 => "Marți", 3 => "Miercuri", 4 => "Joi", 5 => "Vineri", 6 => "Sâmbătă"];
-    $closedLabel = $langcode === "ru" ? "Выходной" : "Închis";
+    $closedLabel = (string) $this->stringTranslation->translate("Închis", [], [
+      "context" => "indart",
+      "langcode" => $langcode,
+    ]);
     $slotsByDay = array_fill(0, 7, []);
     $hasValues = FALSE;
 
@@ -194,12 +194,32 @@ final class ContactParagraphViewModelBuilder {
     foreach ([1, 2, 3, 4, 5, 6, 0] as $day) {
       $dailyRows[] = [
         "day_index" => $day,
-        "day" => $dayLabels[$day],
+        "day" => $this->weekdayLabel($day, $langcode),
         "hours" => $slotsByDay[$day] !== [] ? implode(", ", $slotsByDay[$day]) : $closedLabel,
       ];
     }
 
     return $this->groupOfficeHoursRows($dailyRows);
+  }
+
+  /**
+   * Localized weekday label for an Office Hours day index (0 = Sunday).
+   */
+  private function weekdayLabel(int $dayIndex, string $langcode): string {
+    $date = (new \DateTimeImmutable('Sunday'))->modify('+' . $dayIndex . ' days');
+    $formatter = new \IntlDateFormatter(
+      $langcode,
+      \IntlDateFormatter::NONE,
+      \IntlDateFormatter::NONE,
+      $date->getTimezone(),
+      \IntlDateFormatter::GREGORIAN,
+      'EEEE',
+    );
+    $label = $formatter->format($date);
+    if (!is_string($label) || $label === '') {
+      return '';
+    }
+    return mb_strtoupper(mb_substr($label, 0, 1)) . mb_substr($label, 1);
   }
 
   /**

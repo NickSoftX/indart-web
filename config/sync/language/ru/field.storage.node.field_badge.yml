@@ -1,0 +1,11 @@
+settings:
+  allowed_values:
+    -
+      value: nou
+      label: Новинка
+    -
+      value: bestseller
+      label: 'Хит продаж'
+    -
+      value: sale
+      label: Скидка

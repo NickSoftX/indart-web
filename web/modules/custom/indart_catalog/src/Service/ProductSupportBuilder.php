@@ -175,8 +175,11 @@ final class ProductSupportBuilder {
       }
       $priceRaw = str_replace(",", ".", trim((string) ($variant->get("field_price")->value ?? "")));
       $price = (float) preg_replace('/[^0-9.\-]/', "", $priceRaw);
-      $currency = str_starts_with($langcode, "ru") ? "лей" : "lei";
-      $priceDisplay = $price > 0 ? number_format($price, 0, ".", " ") . " " . $currency : "";
+      $priceDisplay = $price > 0
+        ? (string) $this->stringTranslation->translate("@amount lei", [
+          "@amount" => number_format($price, 0, ".", " "),
+        ], ["context" => "indart", "langcode" => $langcode])
+        : "";
       $candidates[] = [
         "id" => (string) $paragraph->id(),
         "label" => $label,

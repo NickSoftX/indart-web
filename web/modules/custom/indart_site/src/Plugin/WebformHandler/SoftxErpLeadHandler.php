@@ -230,7 +230,7 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
       trim((string) ($resolved['product'] ?? '')),
       trim((string) ($resolved['variant_name'] ?? '')),
       trim((string) $resolvedFabric),
-      $resolved['price'] !== '' ? $resolved['price'] . ' ' . ($langcode === 'ru' ? 'лей' : 'lei') : '',
+      $resolved['price'] !== '' ? (string) $this->t('@amount lei', ['@amount' => $resolved['price']], ['context' => 'indart', 'langcode' => $langcode]) : '',
     ], static fn(string $value): bool => $value !== ''));
     if ($productSummary !== []) {
       $data['product'] = implode(' · ', $productSummary);
