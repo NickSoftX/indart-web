@@ -41,11 +41,11 @@
         </div>
         {% if variants %}
           <div class="ds-opt">
-            <p class="ds-opt__label">{{ 'Loc de dormit'|t({}, {'context': 'indart'}) }} <span id="o-size">{{ current.dimensions|default(current.name) }}</span></p>
+            <p class="ds-opt__label">{{ product.variant_label }} <span id="o-size">{{ current.option_label|default(current.name) }}</span></p>
             <div class="ds-chips">
               {% for variant in variants %}
-                <button type="button" data-v="{{ variant.variant_id }}" data-v-pick data-price="{{ variant.price_display }}" data-old="{{ variant.old_price_display }}" data-label="{{ variant.dimensions|default(variant.name) }}" data-img="{{ variant.image_url }}" aria-pressed="{{ variant.is_default ? 'true' : 'false' }}">
-                  {{ variant.name }}
+                <button type="button" data-v="{{ variant.variant_id }}" data-v-pick data-price="{{ variant.price_display }}" data-old="{{ variant.old_price_display }}" data-label="{{ variant.option_label|default(variant.name) }}" data-img="{{ variant.image_url }}" aria-pressed="{{ variant.is_default ? 'true' : 'false' }}">
+                  {{ variant.short_label|default(variant.name) }}
                   {% if variant.price_display %}<small>{{ variant.price_display }}</small>{% endif %}
                 </button>
               {% endfor %}
@@ -103,7 +103,7 @@
       <div class="ds-vslider" data-vslider>
         <div class="ds-vslider__track">
           {% for variant in variants %}
-            <article class="ds-variant" data-v="{{ variant.variant_id }}" aria-current="{{ variant.is_default ? 'true' : 'false' }}" data-price="{{ variant.price_display }}" data-old="{{ variant.old_price_display }}" data-label="{{ variant.dimensions|default(variant.name) }}" data-img="{{ variant.image_url }}">
+            <article class="ds-variant" data-v="{{ variant.variant_id }}" aria-current="{{ variant.is_default ? 'true' : 'false' }}" data-price="{{ variant.price_display }}" data-old="{{ variant.old_price_display }}" data-label="{{ variant.option_label|default(variant.name) }}" data-img="{{ variant.image_url }}">
               <div class="ds-media">{{ variant.image }}</div>
               <div class="ds-variant__body">
                 <h3>{{ variant.name }}</h3>
@@ -169,6 +169,7 @@
     </div>
   </section>
 
+  {% if product.interior %}
   <section class="ds-section df" data-ds="interior">
     <div class="ds-wrap">
       <div class="ds-s-head">
@@ -189,6 +190,7 @@
       {% endif %}
     </div>
   </section>
+  {% endif %}
 
   <section class="ds-section ds-section--tight ds-ptabs df" data-ds="payment-tabs" data-ptabs>
     <div class="ds-wrap">

@@ -17,7 +17,7 @@
           <div class="ds-media">
             {% if card.field_card_tag.value %}<span class="ds-card__tag">{{ card.field_card_tag.value }}</span>{% endif %}
             {% set card_sizes = 'cols-2' in attributes.class ? '50vw' : '(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw' %}
-            {{ card.field_card_image_media.entity ? indart_media(card.field_card_image_media.entity, 'card', {loading: 'lazy', sizes: '(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw'}) : '' }}
+            {{ card.field_card_image_media.entity ? indart_media(card.field_card_image_media.entity, 'card', {loading: 'lazy', sizes: '(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw', alt: card.field_card_title.value|default('')|replace({"\n": ' ', "\r": ''})|striptags|trim, alt_fallback: card.field_card_title.value|default('')|striptags|trim}) : '' }}
           </div>
           <div class="ds-card__row">
             <div>

@@ -64,10 +64,10 @@ final class ProductPageViewModelBuilder {
 
     $priceNote = $this->themeContentBuilder->nodeTextMarkup($node, "field_price_note");
     $gallery = $this->galleryWithoutHero(
-      $this->mediaRenderBuilder->mediaItems($sourceNode, "field_gallery", $langcode, "product_gallery", "(max-width:750px) 99vw, (max-width:1000px) 99vw, 70vw"),
+      $this->mediaRenderBuilder->mediaItems($sourceNode, "field_gallery", $langcode, "product_gallery", "(max-width:750px) 99vw, (max-width:1000px) 99vw, 70vw", (string) $node->label()),
       $heroMedia,
     );
-    $interior = $this->mediaRenderBuilder->mediaItems($sourceNode, "field_interior_gallery", $langcode, "gallery", "(max-width:750px) 100vw, 48vw");
+    $interior = $this->mediaRenderBuilder->mediaItems($sourceNode, "field_interior_gallery", $langcode, "gallery", "(max-width:750px) 100vw, 48vw", (string) $node->label());
 
     $messenger = [
       "whatsapp" => "",
@@ -158,6 +158,7 @@ final class ProductPageViewModelBuilder {
             "loading" => "lazy",
             "decoding" => "async",
             "alt" => (string) ($item["image_alt"] ?? ""),
+            "alt_fallback" => (string) $node->label(),
           ]);
         }
         $imageUrl = "";
@@ -170,6 +171,8 @@ final class ProductPageViewModelBuilder {
         $variants[] = [
           "variant_id" => (int) ($item["variant_id"] ?? 0),
           "name" => (string) ($item["name"] ?? ""),
+          "short_label" => (string) ($item["short_label"] ?? ""),
+          "option_label" => (string) ($item["option_label"] ?? ""),
           "dimensions" => (string) ($item["dimensions"] ?? ""),
           "price" => (float) ($item["price"] ?? 0),
           "old_price" => (float) ($item["old_price"] ?? 0),
@@ -212,7 +215,7 @@ final class ProductPageViewModelBuilder {
       }
       $variants[$cheapest]["is_default"] = TRUE;
     }
-    $slides = $this->mediaRenderBuilder->mediaItems($sourceNode, "field_gallery", $langcode, "product_gallery", "(max-width: 680px) 100vw, 58vw");
+    $slides = $this->mediaRenderBuilder->mediaItems($sourceNode, "field_gallery", $langcode, "product_gallery", "(max-width: 680px) 100vw, 58vw", (string) $node->label());
     $usps = $this->configFactory->get("indart_site.settings")->get("product_usps");
     if (!is_array($usps) || $usps === []) {
       $usps = [
@@ -225,7 +228,7 @@ final class ProductPageViewModelBuilder {
 
     $category = $this->primaryCategory($sourceNode, $langcode);
     return [
-      "hero_image" => $heroMedia ? $this->mediaRenderBuilder->renderProductHeroMarkup($heroMedia, $langcode) : [],
+      "hero_image" => $heroMedia ? $this->mediaRenderBuilder->renderProductHeroMarkup($heroMedia, $langcode, (string) $node->label()) : [],
       "kicker" => trim((string) ($node->get("field_kicker")->value ?? "")),
       "title" => $node->label(),
       "lead" => $leadMarkup,
@@ -236,6 +239,7 @@ final class ProductPageViewModelBuilder {
       "interior" => $interior,
       "video" => $video,
       "variants" => $variants,
+      "variant_label" => $this->variantGroupLabel($node, $langcode),
       "price_note" => $priceNote,
       "info_tabs" => $infoTabs,
       "messenger" => $messenger,
@@ -249,6 +253,17 @@ final class ProductPageViewModelBuilder {
       "category_url" => $category["url"],
       "category_link_label" => $category["label"],
     ];
+  }
+
+  /**
+   * Title of the variant buttons, from the product field.
+   */
+  private function variantGroupLabel(NodeInterface $node, string $langcode): string {
+    $label = trim((string) ($node->get("field_variant_label")->value ?? ""));
+    if ($label === "" && $node->hasTranslation("ro")) {
+      $label = trim((string) ($node->getTranslation("ro")->get("field_variant_label")->value ?? ""));
+    }
+    return $label !== "" ? $label : (string) $this->stringTranslation->translate("Variantă", [], ["context" => "indart", "langcode" => $langcode]);
   }
 
   /**
@@ -350,6 +365,7 @@ final class ProductPageViewModelBuilder {
         "image" => $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
           "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
           "loading" => "lazy",
+          "alt" => (string) $term->label(),
         ]),
       ];
       if (count($cards) === 2) {

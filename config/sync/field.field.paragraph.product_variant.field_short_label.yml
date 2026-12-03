@@ -1,0 +1,19 @@
+uuid: 3cf30a65-d955-4808-a049-f53480649e2b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_short_label
+    - paragraphs.paragraphs_type.product_variant
+id: paragraph.product_variant.field_short_label
+field_name: field_short_label
+entity_type: paragraph
+bundle: product_variant
+label: 'Etichetă scurtă (buton)'
+description: 'Textul din butonul de alegere, ex. „140 × 200” sau „2 uși”.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

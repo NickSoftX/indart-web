@@ -133,9 +133,13 @@ final class ProductContentBuilder {
       }
 
       $variantName = trim((string) $item->get("field_name")->value);
-      $imageAlt = $variantName !== ""
-        ? ($langcode === "ru" ? "Кровать {$variantName}" : "Patul {$variantName}")
-        : "";
+      // Alt comes from the variant itself; no product-type word is hardcoded.
+      $title = trim((string) $node->label());
+      $imageAlt = $variantName === ""
+        ? $title
+        : (($title !== "" && mb_stripos($variantName, $title) === FALSE) ? "{$title} – {$variantName}" : $variantName);
+      $shortLabel = $this->variantText($item, $sourceParagraph, "field_short_label");
+      $optionLabel = $this->variantText($item, $sourceParagraph, "field_option_label");
 
       $isDefault = FALSE;
       if ($item->hasField("field_is_default") && !$item->get("field_is_default")->isEmpty()) {
@@ -145,6 +149,8 @@ final class ProductContentBuilder {
         "variant_id" => (int) $paragraph->id(),
         "is_default" => $isDefault,
         "name" => $variantName,
+        "short_label" => $shortLabel !== "" ? $shortLabel : $variantName,
+        "option_label" => $optionLabel !== "" ? $optionLabel : $variantName,
         "dimensions" => trim((string) $item->get("field_dimensions")->value),
         "price" => $price,
         "old_price" => $oldPrice,
@@ -158,6 +164,18 @@ final class ProductContentBuilder {
     }
 
     return $variants;
+  }
+
+  /**
+   * Text of a variant field, falling back to the untranslated paragraph.
+   */
+  private function variantText(object $item, object $source, string $field): string {
+    foreach ([$item, $source] as $paragraph) {
+      if ($paragraph->hasField($field) && !$paragraph->get($field)->isEmpty()) {
+        return trim((string) $paragraph->get($field)->value);
+      }
+    }
+    return "";
   }
 
   /**

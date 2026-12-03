@@ -8,8 +8,10 @@ dependencies:
     - field.field.paragraph.product_variant.field_image
     - field.field.paragraph.product_variant.field_is_default
     - field.field.paragraph.product_variant.field_name
+    - field.field.paragraph.product_variant.field_option_label
     - field.field.paragraph.product_variant.field_old_price
     - field.field.paragraph.product_variant.field_price
+    - field.field.paragraph.product_variant.field_short_label
     - paragraphs.paragraphs_type.product_variant
   module:
     - media_library
@@ -51,6 +53,22 @@ content:
   field_name:
     type: string_textfield
     weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_option_label:
+    type: string_textfield
+    weight: 7
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_short_label:
+    type: string_textfield
+    weight: 6
     region: content
     settings:
       size: 60

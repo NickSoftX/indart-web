@@ -10,6 +10,7 @@ declare(strict_types=1);
 use Drupal\file\Entity\File;
 use Drupal\file\FileInterface;
 use Drupal\media\Entity\Media;
+use Drupal\media\MediaInterface;
 use Drupal\menu_link_content\Entity\MenuLinkContent;
 use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
@@ -4818,4 +4819,391 @@ function _indart_site_texts_fix_glue_everywhere(): int {
     }
   }
   return $fixed;
+}
+
+/**
+ * Demo prices, variant labels, Basic variants, alt texts and product images.
+ *
+ * Demo prices stay plausible until softxERP prices replace them: every larger
+ * size is the previous one +7 % (rounded to 10 lei), a "+ ladă" variant is the
+ * base variant +12 %, an old price (only where a discount exists) is +13 % of
+ * the current one. Idempotent: values are derived from the first variant.
+ */
+function indart_site_deploy_variants_prices_media(): string {
+  $db = \Drupal::database();
+  $nodes = \Drupal::entityTypeManager()->getStorage('node');
+  $count = 0;
+  $byTitle = static function (string $title) use ($nodes): ?NodeInterface {
+    $found = $nodes->loadByProperties(['type' => 'product', 'title' => $title]);
+    $node = reset($found);
+    return $node instanceof NodeInterface ? $node : NULL;
+  };
+  $writeField = static function (int $paragraphId, string $field, ?float $value) use ($db): void {
+    foreach (["paragraph__{$field}", "paragraph_revision__{$field}"] as $table) {
+      if ($value === NULL) {
+        $db->delete($table)->condition('entity_id', $paragraphId)->execute();
+      }
+      else {
+        $db->update($table)->fields(["{$field}_value" => number_format($value, 2, '.', '')])->condition('entity_id', $paragraphId)->execute();
+      }
+    }
+  };
+  $round10 = static fn (float $amount): float => (float) (round($amount / 10) * 10);
+
+  // 2. Variant labels come from the variant fields, not from the template.
+  $groupLabels = [
+    'Venezia' => ['Loc de dormit', 'Спальное место'], 'Milana' => ['Loc de dormit', 'Спальное место'],
+    'Corina' => ['Loc de dormit', 'Спальное место'], 'Gracia' => ['Loc de dormit', 'Спальное место'],
+    'Lira' => ['Loc de dormit', 'Спальное место'], 'Eliza' => ['Loc de dormit', 'Спальное место'],
+    'Mia' => ['Loc de dormit', 'Спальное место'], 'Vellora' => ['Loc de dormit', 'Спальное место'],
+    'Mona' => ['Loc de dormit', 'Спальное место'], 'Kubo' => ['Loc de dormit', 'Спальное место'],
+    'Loft' => ['Loc de dormit', 'Спальное место'], 'Newday' => ['Loc de dormit', 'Спальное место'],
+    'Set Alba' => ['Loc de dormit', 'Спальное место'],
+    'Basic' => ['Număr de uși', 'Количество дверей'],
+    'Walk-In Atelier' => ['Lungime', 'Длина'], 'Dressing Loft' => ['Lungime', 'Длина'],
+    'Comoara' => ['Lungime', 'Длина'], 'Nubo' => ['Lungime', 'Длина'], 'Studio' => ['Lungime', 'Длина'],
+    'Linea' => ['Configurație', 'Конфигурация'], 'Desk One' => ['Lungime blat', 'Длина столешницы'],
+    'Arco' => ['Orientare', 'Ориентация'], 'Reception L' => ['Lățime zonă', 'Ширина зоны'],
+  ];
+  $beds = ['Venezia', 'Milana', 'Corina', 'Gracia', 'Lira', 'Eliza', 'Mia', 'Vellora', 'Mona', 'Kubo', 'Loft', 'Newday', 'Set Alba'];
+  $setText = static function (object $entity, string $field, string $value): bool {
+    if ((string) $entity->get($field)->value === $value) {
+      return FALSE;
+    }
+    $entity->set($field, $value);
+    return TRUE;
+  };
+
+  // 2a. Basic is a wardrobe: three door variants.
+  $basic = $byTitle('Basic');
+  if ($basic) {
+    $variants = [
+      ['2 uși', '2 двери', 17000.0, 'Dulapul Basic, 2 uși', 'Шкаф Basic, 2 двери', '1200 × 600 × 2400'],
+      ['3 uși', '3 двери', 22900.0, 'Dulapul Basic, 3 uși', 'Шкаф Basic, 3 двери', '1800 × 600 × 2400'],
+      ['4 uși', '4 двери', 28600.0, 'Dulapul Basic, 4 uși', 'Шкаф Basic, 4 двери', '2400 × 600 × 2400'],
+    ];
+    $existing = $basic->getUntranslated()->get('field_variants')->referencedEntities();
+    $imageField = $basic->getUntranslated()->get('field_hero_image')->target_id;
+    $refs = [];
+    foreach ($variants as $i => [$shortRo, $shortRu, $price, $nameRo, $nameRu, $dims]) {
+      $paragraph = $existing[$i] ?? Paragraph::create(['type' => 'product_variant']);
+      $rows = [
+        'ro' => ['field_name' => $nameRo, 'field_short_label' => $shortRo, 'field_option_label' => "$shortRo · $dims", 'field_dimensions' => $dims],
+        'ru' => ['field_name' => $nameRu, 'field_short_label' => $shortRu, 'field_option_label' => "$shortRu · $dims", 'field_dimensions' => $dims],
+      ];
+      foreach ($rows['ro'] as $field => $value) {
+        $paragraph->getUntranslated()->set($field, $value);
+      }
+      $paragraph->getUntranslated()->set('field_price', $price);
+      $paragraph->getUntranslated()->set('field_old_price', NULL);
+      if ($imageField) {
+        $paragraph->getUntranslated()->set('field_image', ['target_id' => $imageField]);
+      }
+      $translation = $paragraph->hasTranslation('ru') ? $paragraph->getTranslation('ru') : $paragraph->addTranslation('ru');
+      foreach ($rows['ru'] as $field => $value) {
+        $translation->set($field, $value);
+      }
+      $translation->set('field_price', $price);
+      $translation->set('field_old_price', NULL);
+      if ($imageField) {
+        $translation->set('field_image', ['target_id' => $imageField]);
+      }
+      $paragraph->setNewRevision(FALSE);
+      $paragraph->save();
+      $refs[] = ['target_id' => $paragraph->id(), 'target_revision_id' => $paragraph->getRevisionId()];
+    }
+    $basic->getUntranslated()->set('field_variants', $refs);
+    if ($basic->hasTranslation('ru')) {
+      $basic->getTranslation('ru')->set('field_variants', $refs);
+    }
+    $basic->setNewRevision(FALSE);
+    $basic->save();
+    $count += 3;
+  }
+
+  // 2b. Group titles; chip and selection labels for the other products.
+  foreach ($groupLabels as $title => [$ro, $ru]) {
+    $node = $byTitle($title);
+    if (!$node) {
+      continue;
+    }
+    $touched = $setText($node->getUntranslated(), 'field_variant_label', $ro);
+    if ($node->hasTranslation('ru')) {
+      $touched = $setText($node->getTranslation('ru'), 'field_variant_label', $ru) || $touched;
+    }
+    if ($title !== 'Basic') {
+      foreach ($node->getUntranslated()->get('field_variants')->referencedEntities() as $paragraph) {
+        $name = (string) $paragraph->getUntranslated()->get('field_name')->value;
+        $dims = (string) $paragraph->getUntranslated()->get('field_dimensions')->value;
+        $short = $name;
+        $shortRu = $paragraph->hasTranslation('ru') ? (string) $paragraph->getTranslation('ru')->get('field_name')->value : $name;
+        if (in_array($title, $beds, TRUE)) {
+          $width = 0;
+          if (preg_match('/(\d)\.(\d)\s*$/', $name, $m)) {
+            $width = (int) ($m[1] . $m[2]) * 10;
+          }
+          elseif (preg_match('/\b(\d{3})\b/', $name, $m)) {
+            $width = (int) $m[1];
+          }
+          elseif (preg_match('/(\d{4}) × 2000/u', $dims, $m)) {
+            $width = (int) ($m[1] / 10);
+          }
+          if ($width > 0) {
+            $short = $shortRu = "$width × 200";
+          }
+        }
+        elseif (preg_match('/(\d+)\.(\d+) m$/u', $name, $m)) {
+          $short = "{$m[1]},{$m[2]} m";
+          $shortRu = "{$m[1]},{$m[2]} м";
+        }
+        if ($title === 'Reception L' && preg_match('/(\d{4})/', $dims, $m)) {
+          $paragraph->getUntranslated()->set('field_dimensions', "Lățime zonă {$m[1]} mm");
+          $paragraph->hasTranslation('ru') && $paragraph->getTranslation('ru')->set('field_dimensions', "Ширина зоны {$m[1]} мм");
+        }
+        if ($title === 'Set Alba') {
+          $paragraph->getUntranslated()->set('field_dimensions', 'Pat ' . preg_replace('/^pat /i', '', $dims));
+          $paragraph->hasTranslation('ru') && $paragraph->getTranslation('ru')->set('field_dimensions', 'Кровать ' . preg_replace('/^pat /i', '', str_replace(' mm', ' мм', $dims)));
+        }
+        $option = str_ends_with($short, ' × 200') ? "$short cm" : $short;
+        $paragraph->getUntranslated()->set('field_short_label', $short);
+        $paragraph->getUntranslated()->set('field_option_label', $option);
+        if ($paragraph->hasTranslation('ru')) {
+          $ruShort = $shortRu ?? $short;
+          $paragraph->getTranslation('ru')->set('field_short_label', $ruShort);
+          $paragraph->getTranslation('ru')->set('field_option_label', str_ends_with($ruShort, ' × 200') ? "$ruShort см" : $ruShort);
+        }
+        $paragraph->setNewRevision(FALSE);
+        $paragraph->save();
+      }
+    }
+    if ($touched) {
+      $node->setNewRevision(FALSE);
+      $node->save();
+    }
+    $count++;
+  }
+
+  // 2c. Venezia like the approved prototype: 140, 160, 180 and 160 + ladă.
+  $venezia = $byTitle('Venezia');
+  if ($venezia) {
+    $paragraphs = $venezia->getUntranslated()->get('field_variants')->referencedEntities();
+    if (count($paragraphs) === 4) {
+      // Find the four rows by their current name, so a rerun keeps the mapping.
+      $pick = static function (string $pattern) use ($paragraphs): ?object {
+        foreach ($paragraphs as $paragraph) {
+          if (preg_match($pattern, (string) $paragraph->getUntranslated()->get('field_name')->value)) {
+            return $paragraph;
+          }
+        }
+        return NULL;
+      };
+      $extra = $pick('/1\.2|\+/');
+      $w140 = $pick('/1\.4/');
+      $w160 = $pick('/1\.6(?! m \+)(?!.*\+)/');
+      $w180 = $pick('/1\.8/');
+      if ($extra && $w140 && $w160 && $w180) {
+      $spec = [
+        [$w140, 'Patul Venezia 1.4 m', 'Кровать Venezia 1.4 м', '1400 × 2000 · h 1200', '1400 × 2000 · h 1200', '140 × 200', '140 × 200 cm', '140 × 200 см', NULL, NULL],
+        [$w160, 'Patul Venezia 1.6 m', 'Кровать Venezia 1.6 м', '1600 × 2000 · h 1200', '1600 × 2000 · h 1200', '160 × 200', '160 × 200 cm', '160 × 200 см', NULL, NULL],
+        [$w180, 'Patul Venezia 1.8 m', 'Кровать Venezia 1.8 м', '1800 × 2000 · h 1200', '1800 × 2000 · h 1200', '180 × 200', '180 × 200 cm', '180 × 200 см', NULL, NULL],
+        [$extra, 'Patul Venezia 1.6 m + ladă', 'Кровать Venezia 1.6 м + ящик', '1600 × 2000 · ladă de depozitare', '1600 × 2000 · ящик для хранения', '160 × 200 + ladă', '160 × 200 cm + ladă', '160 × 200 см + ящик', 25980.0, 29300.0],
+      ];
+      foreach ($spec as [$paragraph, $nameRo, $nameRu, $dimsRo, $dimsRu, $short, $optionRo, $optionRu, $price, $old]) {
+        $ru = $paragraph->hasTranslation('ru') ? $paragraph->getTranslation('ru') : $paragraph->addTranslation('ru');
+        $paragraph->getUntranslated()->set('field_name', $nameRo)->set('field_dimensions', $dimsRo)->set('field_option_label', $optionRo);
+        $paragraph->getUntranslated()->set('field_short_label', $short);
+        $ru->set('field_name', $nameRu)->set('field_dimensions', $dimsRu)->set('field_option_label', $optionRu);
+        $ru->set('field_short_label', str_replace('+ ladă', '+ ящик', $short));
+        if ($price !== NULL) {
+          $paragraph->getUntranslated()->set('field_price', $price)->set('field_old_price', $old);
+          $ru->set('field_price', $price)->set('field_old_price', $old);
+          $paragraph->getUntranslated()->set('field_is_default', 0);
+          $ru->set('field_is_default', 0);
+        }
+        $paragraph->setNewRevision(FALSE);
+        $paragraph->save();
+      }
+      $order = array_map(static fn ($p): array => ['target_id' => $p->id(), 'target_revision_id' => $p->getRevisionId()], [$w140, $w160, $w180, $extra]);
+      $venezia->getUntranslated()->set('field_variants', $order);
+      if ($venezia->hasTranslation('ru')) {
+        $venezia->getTranslation('ru')->set('field_variants', $order);
+      }
+      $venezia->setNewRevision(FALSE);
+      $venezia->save();
+      $count++;
+      }
+    }
+  }
+
+  // 1. Prices (after the paragraph saves above, which would restore stale rows).
+  \Drupal::entityTypeManager()->getStorage('paragraph')->resetCache();
+  foreach (['Corina', 'Lira', 'Eliza', 'Vellora', 'Mona', 'Kubo', 'Loft', 'Newday', 'Milana'] as $title) {
+    $node = $byTitle($title);
+    if (!$node) {
+      continue;
+    }
+    $paragraphs = $node->getUntranslated()->get('field_variants')->referencedEntities();
+    $previous = 0.0;
+    foreach ($paragraphs as $index => $paragraph) {
+      $hadOld = (float) $paragraph->getUntranslated()->get('field_old_price')->value > 0;
+      if ($index === 0) {
+        $price = (float) $paragraph->getUntranslated()->get('field_price')->value;
+        if ($price <= 0) {
+          break;
+        }
+      }
+      else {
+        $price = $round10($previous * 1.07);
+      }
+      $writeField((int) $paragraph->id(), 'field_price', $price);
+      if ($hadOld) {
+        $writeField((int) $paragraph->id(), 'field_old_price', $round10($price * 1.13));
+      }
+      $previous = $price;
+      $count++;
+    }
+  }
+
+  // 3. Alt texts (RO, RU). Decorative icons keep an empty alt on purpose.
+  $mediaStorage = \Drupal::entityTypeManager()->getStorage('media');
+  // Writes the alt through the entity API, adding the RU translation row when it is missing.
+  $setMediaAlt = static function (int $mid, string $langcode, string $alt) use ($mediaStorage): int {
+    $media = $mediaStorage->load($mid);
+    if (!$media instanceof MediaInterface) {
+      return 0;
+    }
+    $source = $media->getUntranslated();
+    if ($langcode === $source->language()->getId()) {
+      $target = $source;
+    }
+    elseif ($media->hasTranslation($langcode)) {
+      $target = $media->getTranslation($langcode);
+    }
+    else {
+      $target = $media->addTranslation($langcode, ['name' => $source->label()]);
+      $target->set('field_media_image', $source->get('field_media_image')->getValue());
+    }
+    $item = $target->get('field_media_image')->first();
+    if (!$item || (string) $item->get('alt')->getValue() === $alt) {
+      return 0;
+    }
+    $item->set('alt', $alt);
+    $target->setNewRevision(FALSE);
+    $media->save();
+    return 1;
+  };
+  $setAlt = static function (string $uriLike, string $langcode, string $alt) use ($db, $setMediaAlt): int {
+    $total = 0;
+    $mids = $db->query(
+      'SELECT DISTINCT a.entity_id FROM {media__field_media_image} a JOIN {file_managed} f ON f.fid = a.field_media_image_target_id WHERE f.uri LIKE :uri',
+      [':uri' => $uriLike]
+    )->fetchCol();
+    foreach ($mids as $mid) {
+      $total += $setMediaAlt((int) $mid, $langcode, $alt);
+    }
+    return $total;
+  };
+  // Category card images: alt = category name, per language.
+  $termStorage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  foreach ($termStorage->loadByProperties(['vid' => 'category']) as $term) {
+    if (!$term->hasField('field_card_image') || $term->get('field_card_image')->isEmpty()) {
+      continue;
+    }
+    $mid = (int) $term->get('field_card_image')->target_id;
+    foreach (['ro', 'ru'] as $langcode) {
+      $label = $term->hasTranslation($langcode) ? $term->getTranslation($langcode)->label() : '';
+      if ($label !== '') {
+        $count += $setMediaAlt($mid, $langcode, (string) $label);
+      }
+    }
+  }
+  foreach (['USP icon%', 'Why-us icon%'] as $pattern) {
+    foreach (['media__field_media_image', 'media_revision__field_media_image'] as $table) {
+      $count += (int) $db->update($table)->fields(['field_media_image_alt' => ''])->condition('field_media_image_alt', $pattern, 'LIKE')->execute();
+    }
+  }
+  $count += $setAlt('%/hero-poster-source.jpg', 'ro', 'INDART — mobilă la comandă, Chișinău');
+  $count += $setAlt('%/hero-poster-source.jpg', 'ru', 'INDART — мебель на заказ, Кишинёв');
+  $count += $setAlt('%/a73ee56d42890a5db128f1f7d03ddd15107d5ae4.png', 'ro', 'Bucătărie la comandă cu vitrină iluminată LED și fronturi bej');
+  $count += $setAlt('%/a73ee56d42890a5db128f1f7d03ddd15107d5ae4.png', 'ru', 'Кухня на заказ с подсвеченной витриной и бежевыми фасадами');
+  $count += $setAlt('%/content-placeholder.png', 'ro', 'Mobilier INDART realizat la comandă');
+  $count += $setAlt('%/d5aa9be09ff2-362318_570012a5f566476f8de6559be2666bbd-mv2.jpg', 'ro', 'Patul Venezia în dormitor, compoziție completă');
+  $count += $setAlt('%/d5aa9be09ff2-362318_570012a5f566476f8de6559be2666bbd-mv2.jpg', 'ru', 'Кровать Venezia в спальне, полный ракурс');
+  $count += $setAlt('%/37249d8169ff-362318_acd375ad8d8a41ee9222213d303f4af4-mv2.jpg', 'ro', 'Milana, tăblie tapițată turcoaz și noptieră');
+  $count += $setAlt('%/37249d8169ff-362318_acd375ad8d8a41ee9222213d303f4af4-mv2.jpg', 'ru', 'Milana, бирюзовое мягкое изголовье и тумба');
+  $count += $setAlt('%/48904bafc1a0-362318_9d31431062a74722b9e9d822140c960d-mv2.jpg', 'ro', 'Milana, dormitor cu pat tapițat turcoaz și dulap');
+  $count += $setAlt('%/48904bafc1a0-362318_9d31431062a74722b9e9d822140c960d-mv2.jpg', 'ru', 'Milana, спальня с бирюзовой мягкой кроватью и шкафом');
+
+  // 4. Images: every product shows only its own photos.
+  // Price rows were written with SQL: drop cached entities before re-saving.
+  $nodes->resetCache();
+  \Drupal::entityTypeManager()->getStorage('paragraph')->resetCache();
+  $mediaByUri = static function (string $uriLike) use ($db): ?int {
+    $mid = $db->query(
+      'SELECT MIN(a.entity_id) FROM {media__field_media_image} a JOIN {file_managed} f ON f.fid = a.field_media_image_target_id WHERE f.uri LIKE :uri AND a.langcode = :lang',
+      [':uri' => $uriLike, ':lang' => 'ro']
+    )->fetchField();
+    return $mid ? (int) $mid : NULL;
+  };
+  $milanaHero = $mediaByUri('%/37249d8169ff-362318_acd375ad8d8a41ee9222213d303f4af4-mv2.jpg');
+  $milanaRoom = $mediaByUri('%/48904bafc1a0-362318_9d31431062a74722b9e9d822140c960d-mv2.jpg');
+  $milana = $byTitle('Milana');
+  if ($milana && $milanaHero && $milanaRoom) {
+    $ids = [$milanaHero, $milanaRoom];
+    foreach ([$milana->getUntranslated(), $milana->hasTranslation('ru') ? $milana->getTranslation('ru') : NULL] as $entity) {
+      if (!$entity) {
+        continue;
+      }
+      $entity->set('field_hero_image', [['target_id' => $milanaHero]]);
+      $entity->set('field_gallery', array_map(static fn (int $id): array => ['target_id' => $id], $ids));
+      $entity->set('field_interior_gallery', []);
+    }
+    foreach ($milana->getUntranslated()->get('field_variants')->referencedEntities() as $i => $paragraph) {
+      $target = $ids[min($i, 1)];
+      foreach (['ro' => $paragraph->getUntranslated(), 'ru' => $paragraph->hasTranslation('ru') ? $paragraph->getTranslation('ru') : NULL] as $entity) {
+        $entity?->set('field_image', [['target_id' => $target]]);
+      }
+      $paragraph->setNewRevision(FALSE);
+      $paragraph->save();
+    }
+    $milana->setNewRevision(FALSE);
+    $milana->save();
+    $count++;
+  }
+  $basic = $byTitle('Basic');
+  if ($basic) {
+    $own = [];
+    foreach ($basic->getUntranslated()->get('field_gallery')->referencedEntities() as $media) {
+      $alt = (string) $media->getUntranslated()->get('field_media_image')->alt;
+      if (!in_array($alt, ['Set Alba', 'Milana'], TRUE)) {
+        $own[] = ['target_id' => $media->id()];
+      }
+    }
+    foreach ([$basic->getUntranslated(), $basic->hasTranslation('ru') ? $basic->getTranslation('ru') : NULL] as $entity) {
+      $entity?->set('field_gallery', $own);
+      $entity?->set('field_interior_gallery', []);
+    }
+    $basic->setNewRevision(FALSE);
+    $basic->save();
+    $count++;
+  }
+  $venezia = $byTitle('Venezia');
+  if ($venezia && $milanaHero) {
+    $kept = [];
+    $milanaFids = $db->query('SELECT field_media_image_target_id FROM {media__field_media_image} WHERE entity_id = :id AND langcode = :l', [':id' => $milanaHero, ':l' => 'ro'])->fetchCol();
+    foreach ($venezia->getUntranslated()->get('field_interior_gallery')->referencedEntities() as $media) {
+      if (!in_array($media->getUntranslated()->get('field_media_image')->target_id, $milanaFids, FALSE)) {
+        $kept[] = ['target_id' => $media->id()];
+      }
+    }
+    foreach ([$venezia->getUntranslated(), $venezia->hasTranslation('ru') ? $venezia->getTranslation('ru') : NULL] as $entity) {
+      $entity?->set('field_interior_gallery', $kept);
+    }
+    $venezia->setNewRevision(FALSE);
+    $venezia->save();
+    $count++;
+  }
+
+  drupal_flush_all_caches();
+  return 'variants, prices, alts, images: ' . $count;
 }

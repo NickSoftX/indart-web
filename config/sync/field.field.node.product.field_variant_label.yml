@@ -1,0 +1,19 @@
+uuid: 7df6a54e-0b35-4595-9aa7-69b6f9a90c2e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_variant_label
+    - node.type.product
+id: node.product.field_variant_label
+field_name: field_variant_label
+entity_type: node
+bundle: product
+label: 'Titlu grup variante'
+description: 'Titlul butoanelor de variantă, ex. „Loc de dormit”, „Număr de uși”.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

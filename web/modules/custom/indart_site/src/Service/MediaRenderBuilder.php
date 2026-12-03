@@ -41,6 +41,7 @@ final class MediaRenderBuilder {
     return $this->renderResponsiveImageMarkup($media, $langcode, $responsiveStyleId, [
       "picture_class" => trim("indart-media--{$preset} " . $classes),
       "alt" => $options["alt"] ?? NULL,
+      "alt_fallback" => $options["alt_fallback"] ?? "",
       "loading" => $options["loading"] ?? "lazy",
       "decoding" => $options["decoding"] ?? "async",
       "fetchpriority" => $options["fetchpriority"] ?? "",
@@ -52,7 +53,7 @@ final class MediaRenderBuilder {
   /**
    * Render product hero image with focal-point object-position.
    */
-  public function renderProductHeroMarkup(object $media, string $langcode): mixed {
+  public function renderProductHeroMarkup(object $media, string $langcode, string $altFallback = ""): mixed {
     $media = $this->entityRepository->getTranslationFromContext($media, $langcode);
     if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
       return [];
@@ -71,10 +72,12 @@ final class MediaRenderBuilder {
       "loading" => "eager",
       "decoding" => "async",
       "fetchpriority" => "high",
+      "alt_fallback" => $altFallback,
       "img_style" => "object-position:{$posX}% {$posY}%",
     ]);
     if ($markup === []) {
       return $this->renderMediaMarkup($media, $langcode, "product_gallery", [
+        "alt_fallback" => $altFallback,
         "loading" => "eager",
         "fetchpriority" => "high",
         "class" => "indart-media--product-hero",
@@ -141,7 +144,7 @@ final class MediaRenderBuilder {
    * @return array<int, array{markup: mixed, src: string, alt: string}>
    *   Prepared image slides.
    */
-  public function mediaItems(NodeInterface $node, string $fieldName, string $langcode, string $preset, string $sizes): array {
+  public function mediaItems(NodeInterface $node, string $fieldName, string $langcode, string $preset, string $sizes, string $altBase = ""): array {
     if (!$node->hasField($fieldName) || $node->get($fieldName)->isEmpty()) {
       return [];
     }
@@ -161,6 +164,12 @@ final class MediaRenderBuilder {
         continue;
       }
       $fullUrl = $this->fileUrlGenerator->generateString($file->getFileUri());
+      // Content images never ship an empty alt: "{title} – imaginea {n}".
+      $alt = trim((string) ($imageItem->alt ?? ""));
+      $fallback = $altBase !== "" ? sprintf("%s – %s %d", $altBase, $langcode === "ru" ? "изображение" : "imaginea", $delta + 1) : "";
+      if ($alt === "") {
+        $alt = $fallback;
+      }
       $items[] = [
         "media_id" => (int) $entity->id(),
         "fid" => (int) $file->id(),
@@ -168,13 +177,15 @@ final class MediaRenderBuilder {
           "sizes" => $sizes,
           "loading" => $delta === 0 ? "eager" : "lazy",
           "fetchpriority" => $delta === 0 ? "high" : "",
+          "alt_fallback" => $fallback,
         ]),
         "thumb" => $preset === "product_gallery" ? $this->renderMediaMarkup($entity, $langcode, "thumbnail", [
           "sizes" => "100px",
           "loading" => "lazy",
+          "alt_fallback" => $fallback,
         ]) : [],
         "src" => $fullUrl,
-        "alt" => trim((string) ($imageItem->alt ?? "")),
+        "alt" => $alt,
       ];
     }
 
@@ -275,6 +286,9 @@ final class MediaRenderBuilder {
     }
 
     $alt = trim((string) ($options["alt"] ?? (string) ($item->alt ?? "")));
+    if ($alt === "") {
+      $alt = trim((string) ($options["alt_fallback"] ?? ""));
+    }
     $attributes = [
       "class" => ["indart-media__img"],
       "alt" => $alt,

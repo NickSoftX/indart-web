@@ -1,0 +1,19 @@
+uuid: ffa69258-d48a-4345-80e8-fe84237d1394
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_option_label
+    - paragraphs.paragraphs_type.product_variant
+id: paragraph.product_variant.field_option_label
+field_name: field_option_label
+entity_type: paragraph
+bundle: product_variant
+label: 'Etichetă selecție'
+description: 'Textul afișat lângă titlul grupului după alegere, ex. „140 × 200 cm”.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
