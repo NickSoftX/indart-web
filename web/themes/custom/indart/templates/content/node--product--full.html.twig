@@ -20,7 +20,7 @@
       <div class="ds-gallery" data-gallery>
         <div class="ds-gallery__main">
           {% if slides %}
-            <img src="{{ slides|first.src }}" alt="{{ slides|first.alt|default(product.title) }}" loading="eager" fetchpriority="high">
+            <img src="{{ slides|first.display_src|default(slides|first.src) }}" alt="{{ slides|first.alt|default(product.title) }}" loading="eager" fetchpriority="high" width="800" height="550">
           {% elseif product.hero_image %}
             {{ product.hero_image }}
           {% endif %}
@@ -33,7 +33,7 @@
         {% if slides %}
           <div class="ds-gallery__thumbs">
             {% for slide in slides %}
-              <button type="button" data-full="{{ slide.src }}" data-lightbox-src="{{ slide.src }}" data-lightbox-caption="{{ slide.alt|default(product.title) }}" data-lightbox-group="product-gallery" aria-current="{{ loop.first ? 'true' : 'false' }}" aria-label="{{ 'Imaginea @n'|t({'@n': loop.index}, {'context': 'indart'}) }}"><img src="{{ slide.src }}" alt="{{ slide.alt|default(product.title) }}" loading="lazy"></button>
+              <button type="button" data-full="{{ slide.src }}" data-lightbox-src="{{ slide.src }}" data-lightbox-caption="{{ slide.alt|default(product.title) }}" data-lightbox-group="product-gallery" aria-current="{{ loop.first ? 'true' : 'false' }}" aria-label="{{ 'Imaginea @n'|t({'@n': loop.index}, {'context': 'indart'}) }}"><img src="{{ slide.display_src|default(slide.src) }}" alt="{{ slide.alt|default(product.title) }}" loading="lazy" width="800" height="550"></button>
             {% endfor %}
           </div>
         {% endif %}

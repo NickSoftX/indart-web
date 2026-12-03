@@ -213,7 +213,13 @@ final class MediaRenderBuilder {
       if (!$this->fileEntityExistsLocally($file)) {
         continue;
       }
-      $fullUrl = $this->fileUrlGenerator->generateString($file->getFileUri());
+      $uri = (string) $file->getFileUri();
+      $fullUrl = $this->fileUrlGenerator->generateString($uri);
+      $displaySrc = $fullUrl;
+      $style = $this->entityTypeManager->getStorage("image_style")->load("indart_product_gallery_800_webp");
+      if ($style && method_exists($style, "buildUrl")) {
+        $displaySrc = $style->buildUrl($uri);
+      }
       // Content images never ship an empty alt: "{title} – imaginea {n}".
       $alt = trim((string) ($imageItem->alt ?? ""));
       $fallback = $altBase !== "" ? (string) $this->stringTranslation->translate("@title – imaginea @n", [
@@ -241,6 +247,7 @@ final class MediaRenderBuilder {
           "alt_fallback" => $fallback,
         ]) : [],
         "src" => $fullUrl,
+        "display_src" => $displaySrc,
         "alt" => $alt,
       ];
     }
