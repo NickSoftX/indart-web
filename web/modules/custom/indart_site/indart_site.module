@@ -223,6 +223,22 @@ function indart_site_normalize_lead_webform_form(array &$form, string $webformId
       $elements["page_url"]["#value"] = $pageUrl;
     }
   }
+  foreach (["url", "company_website"] as $honeypotKey) {
+    if (isset($elements[$honeypotKey]) && is_array($elements[$honeypotKey])) {
+      $elements[$honeypotKey]["#wrapper_attributes"] = is_array($elements[$honeypotKey]["#wrapper_attributes"] ?? NULL)
+        ? $elements[$honeypotKey]["#wrapper_attributes"]
+        : [];
+      indart_site_append_classes($elements[$honeypotKey]["#wrapper_attributes"], ["visually-hidden"]);
+      $elements[$honeypotKey]["#wrapper_attributes"]["aria-hidden"] = "true";
+      $elements[$honeypotKey]["#wrapper_attributes"]["hidden"] = "hidden";
+      $elements[$honeypotKey]["#attributes"] = is_array($elements[$honeypotKey]["#attributes"] ?? NULL)
+        ? $elements[$honeypotKey]["#attributes"]
+        : [];
+      $elements[$honeypotKey]["#attributes"]["autocomplete"] = "off";
+      $elements[$honeypotKey]["#attributes"]["tabindex"] = "-1";
+      $elements[$honeypotKey]["#attributes"]["aria-hidden"] = "true";
+    }
+  }
 
   $sourceEntity = NULL;
   $submission = $form["#webform_submission"] ?? NULL;

@@ -5273,3 +5273,45 @@ function indart_site_deploy_venezia_erp_codes(): string {
   }
   return "venezia erp codes updated: {$updates}";
 }
+
+/**
+ * Import custom RU interface strings used by shared product templates.
+ */
+function indart_site_deploy_import_ru_interface_strings(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('locale')) {
+    return 'locale module not enabled';
+  }
+
+  $path = DRUPAL_ROOT . '/modules/custom/indart_site/translations/indart-product.ru.po';
+  if (!is_file($path)) {
+    return 'ru translation file missing';
+  }
+
+  $file = (object) [
+    'langcode' => 'ru',
+    'uri' => $path,
+  ];
+
+  try {
+    \Drupal\locale\Gettext::fileToDatabase($file, [
+      'customized' => LOCALE_CUSTOMIZED,
+      'overwrite_options' => [
+        'not_customized' => TRUE,
+        'customized' => TRUE,
+      ],
+    ]);
+    drupal_flush_all_caches();
+  }
+  catch (\Throwable $exception) {
+    return 'failed to import ru interface strings: ' . $exception->getMessage();
+  }
+
+  return 'ru interface strings imported';
+}
+
+/**
+ * Retry RU interface import after initial hook run.
+ */
+function indart_site_deploy_import_ru_interface_strings_retry(): string {
+  return indart_site_deploy_import_ru_interface_strings();
+}
