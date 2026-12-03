@@ -5745,3 +5745,83 @@ function _indart_site_ensure_complement_term(string $ro, string $ru, string $sub
   $term->save();
   return $term;
 }
+
+/**
+ * Share non-linguistic settings onto translations: FAQ open-state and warranty.
+ */
+function indart_site_deploy_share_translation_settings(): string {
+  $weights = 0;
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $faqIds = $storage->getQuery()->condition('type', 'faq')->accessCheck(FALSE)->execute();
+  foreach ($storage->loadMultiple($faqIds) as $node) {
+    if (!$node instanceof NodeInterface || !$node->hasField('field_weight')) {
+      continue;
+    }
+    $source = $node->getUntranslated();
+    $weight = $source->get('field_weight')->value;
+    $changed = FALSE;
+    foreach ($source->getTranslationLanguages() as $langcode => $language) {
+      if ($langcode === $source->language()->getId()) {
+        continue;
+      }
+      $translation = $source->getTranslation($langcode);
+      if ((string) $translation->get('field_weight')->value === (string) $weight) {
+        continue;
+      }
+      $translation->set('field_weight', $weight);
+      $changed = TRUE;
+      $weights++;
+    }
+    if ($changed) {
+      $source->setNewRevision(FALSE);
+      $source->save();
+    }
+  }
+
+  $warranty = 0;
+  $productIds = $storage->getQuery()->condition('type', 'product')->exists('field_specs')->accessCheck(FALSE)->execute();
+  foreach ($storage->loadMultiple($productIds) as $node) {
+    if (!$node instanceof NodeInterface) {
+      continue;
+    }
+    $source = $node->getUntranslated();
+    $warrantyRef = NULL;
+    foreach ($source->get('field_specs')->referencedEntities() as $row) {
+      if (!$row instanceof ParagraphInterface) {
+        continue;
+      }
+      $label = mb_strtolower(trim((string) ($row->getUntranslated()->get('field_label')->value ?? '')));
+      if (in_array($label, ['garanție', 'garantie'], TRUE)) {
+        $warrantyRef = _indart_site_ref($row);
+        break;
+      }
+    }
+    if ($warrantyRef === NULL) {
+      continue;
+    }
+    foreach ($source->getTranslationLanguages() as $langcode => $language) {
+      $translation = $source->getTranslation($langcode);
+      if (!$translation->hasField('field_specs')) {
+        continue;
+      }
+      $has = FALSE;
+      foreach ($translation->get('field_specs')->getValue() as $item) {
+        if ((int) ($item['target_id'] ?? 0) === (int) $warrantyRef['target_id']) {
+          $has = TRUE;
+          break;
+        }
+      }
+      if ($has) {
+        continue;
+      }
+      $values = $translation->get('field_specs')->getValue();
+      $values[] = $warrantyRef;
+      $translation->set('field_specs', $values);
+      $translation->setNewRevision(FALSE);
+      $translation->save();
+      $warranty++;
+    }
+  }
+
+  return "faq weights {$weights}, warranty on translations {$warranty}";
+}

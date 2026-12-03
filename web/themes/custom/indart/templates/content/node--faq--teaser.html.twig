@@ -1,4 +1,5 @@
-<details{{ node.field_weight.value in [0, '0'] ? ' open' : '' }}>
+{% set faq_weight = node.getUntranslated().field_weight.value %}
+<details{{ faq_weight in [0, '0'] ? ' open' : '' }}>
   <summary>{{ node.label }}</summary>
   <div><p>{{ node.field_answer.value|striptags }}</p></div>
 </details>

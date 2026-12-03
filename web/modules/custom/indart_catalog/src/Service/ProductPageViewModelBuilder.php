@@ -383,16 +383,23 @@ final class ProductPageViewModelBuilder {
       if (!$term instanceof TermInterface) {
         continue;
       }
+      $sourceTerm = $term->getUntranslated();
       $term = $term->hasTranslation($langcode) ? $term->getTranslation($langcode) : $term;
-      if (!$term->hasField("field_card_image") || $term->get("field_card_image")->isEmpty()) {
+      $imageTerm = ($term->hasField("field_card_image") && !$term->get("field_card_image")->isEmpty())
+        ? $term
+        : $sourceTerm;
+      if (!$imageTerm->hasField("field_card_image") || $imageTerm->get("field_card_image")->isEmpty()) {
         continue;
       }
-      $media = $term->get("field_card_image")->entity;
+      $media = $imageTerm->get("field_card_image")->entity;
       if (!$media) {
         continue;
       }
       $title = (string) $term->label();
       $subtitle = $term->hasField("field_card_subtitle") ? trim((string) ($term->get("field_card_subtitle")->value ?? "")) : "";
+      if ($subtitle === "" && $sourceTerm->hasField("field_card_subtitle")) {
+        $subtitle = trim((string) ($sourceTerm->get("field_card_subtitle")->value ?? ""));
+      }
       $cards[] = [
         "title" => $title,
         "url" => $term->toUrl()->toString(),
