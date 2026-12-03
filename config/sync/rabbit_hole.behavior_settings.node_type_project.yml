@@ -1,0 +1,14 @@
+uuid: 60fa440b-d891-4001-9efb-13d37686158e
+langcode: ro
+status: true
+dependencies:
+  config:
+    - node.type.project
+id: node_type_project
+entity_type_id: node_type
+entity_id: project
+action: page_redirect
+allow_override: 0
+redirect: '[indart:portfolio_path]#project-[node:nid]'
+redirect_code: 301
+redirect_fallback_action: access_denied

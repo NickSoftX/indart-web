@@ -4347,3 +4347,189 @@ function _indart_site_drop_node_redirects(array $sources): void {
     }
   }
 }
+
+/**
+ * Retires pages that have no design, adds subcategory meta descriptions and
+ * restores product model names in Russian.
+ *
+ * - /paturi and /materiale-pentru-tapiterie redirect to the real pages.
+ * - /arhitecti-designeri and /parteneriate-b2b have no prototype page (the
+ *   prototype footer links "Arhitecți & designeri · B2B" to contacte.html), so
+ *   they redirect to the contact page and the footer link follows.
+ * - Subcategories without a description get one in RO and RU; the metatag
+ *   default reads [term:description].
+ * - Model names are not translated: RU keeps the Latin title.
+ *
+ * @see indart_site_deploy_category_index()
+ */
+function indart_site_deploy_retire_pages_and_meta(): string {
+  $contactNid = (int) (\Drupal::config('indart_site.settings')->get('contact_page_nid') ?? 0);
+  $aliasManager = \Drupal::service('path_alias.manager');
+  $nodes = \Drupal::entityTypeManager()->getStorage('node');
+  $count = 0;
+
+  $paturi = $aliasManager->getPathByAlias('/catalog/dormitor/paturi', 'ro');
+  $materials = $aliasManager->getPathByAlias('/materiale', 'ro');
+  $contact = $contactNid > 0 ? '/node/' . $contactNid : '';
+  $retired = [
+    '/paturi' => $paturi,
+    '/materiale-pentru-tapiterie' => $materials,
+    '/arhitecti-designeri' => $contact,
+    '/parteneriate-b2b' => $contact,
+  ];
+  $moved = [];
+  foreach ($retired as $roAlias => $target) {
+    $systemPath = $aliasManager->getPathByAlias($roAlias, 'ro');
+    if (!preg_match('#^/node/(\d+)$#', $systemPath, $matches) || !preg_match('#^/(node|taxonomy/term)/\d+$#', $target)) {
+      continue;
+    }
+    $node = $nodes->load((int) $matches[1]);
+    if (!$node instanceof NodeInterface) {
+      continue;
+    }
+    $sources = [];
+    foreach (['ro', 'ru'] as $langcode) {
+      $alias = $aliasManager->getAliasByPath($systemPath, $langcode);
+      if ($alias !== $systemPath) {
+        $sources[$langcode] = ltrim($alias, '/');
+      }
+    }
+    foreach ($node->getTranslationLanguages() as $language) {
+      $translation = $node->getTranslation($language->getId());
+      $translation->setUnpublished();
+      $translation->path->pathauto = PathautoState::SKIP;
+    }
+    $node->setNewRevision(FALSE);
+    $node->save();
+    foreach (\Drupal::entityTypeManager()->getStorage('path_alias')->loadByProperties(['path' => $systemPath]) as $pathAlias) {
+      $pathAlias->delete();
+    }
+    foreach ($sources as $langcode => $source) {
+      _indart_site_ensure_redirect($source, $target, $langcode);
+    }
+    $moved[ltrim($systemPath, '/')] = $target;
+    $count++;
+  }
+  // Older redirects (legacy URLs) that still point at a retired node.
+  foreach (\Drupal::entityTypeManager()->getStorage('redirect')->loadMultiple() as $redirect) {
+    $uri = (string) ($redirect->getRedirect()['uri'] ?? '');
+    $key = ltrim(substr($uri, strlen('internal:')), '/');
+    if (str_starts_with($uri, 'internal:/') && isset($moved[$key])) {
+      $redirect->setRedirect($moved[$key]);
+      $redirect->save();
+    }
+  }
+
+  // The footer link follows the prototype: it opens the contact page.
+  if ($contactNid > 0) {
+    foreach (\Drupal::entityTypeManager()->getStorage('menu_link_content')->loadByProperties(['menu_name' => 'indart_footer_2']) as $link) {
+      if (!$link instanceof MenuLinkContentInterface) {
+        continue;
+      }
+      if (!in_array((string) $link->get('link')->uri, ['entity:node/14', 'entity:node/15'], TRUE)) {
+        continue;
+      }
+      foreach ($link->getTranslationLanguages() as $language) {
+        $link->getTranslation($language->getId())->set('link', ['uri' => 'entity:node/' . $contactNid]);
+      }
+      $link->save();
+      $count++;
+    }
+  }
+
+  $descriptions = [
+    'Canapele extensibile' => [
+      '<p>Canapele extensibile INDART: stai confortabil ziua și ai loc de dormit noaptea, cu tapițeria aleasă de tine.</p>',
+      '<p>Раскладные диваны INDART: днём удобное место для отдыха, ночью спальное место, обивка на ваш выбор.</p>',
+    ],
+    'Canapele lounge' => [
+      '<p>Canapele lounge INDART pentru zone de relaxare: forme moi, tapițerie la alegere și dimensiuni potrivite camerei tale.</p>',
+      '<p>Лаунж-диваны INDART для зон отдыха: мягкие формы, обивка на выбор и размеры под вашу комнату.</p>',
+    ],
+    'Canapele modulare' => [
+      '<p>Canapele modulare INDART: îmbini modulele după spațiul tău și alegi tapițeria dintr-o gamă largă de țesături.</p>',
+      '<p>Модульные диваны INDART: собирайте модули под своё пространство и выбирайте обивку из широкой палитры тканей.</p>',
+    ],
+    'Paturi' => [
+      '<p>Paturi INDART pentru dormitor: modele tapițate sau cu ladă de depozitare, produse în atelierul nostru din Chișinău.</p>',
+      '<p>Кровати INDART для спальни: мягкие модели и модели с ящиком для хранения, производство в нашей мастерской в Кишинёве.</p>',
+    ],
+    'Saltele' => [
+      '<p>Saltele pentru dormitor, alese potrivit patului și dimensiunilor lui. Cere o recomandare în showroom-ul INDART.</p>',
+      '<p>Матрасы для спальни, подобранные под кровать и её размеры. Попросите рекомендацию в шоуруме INDART.</p>',
+    ],
+    'Seturi pentru dormitor' => [
+      '<p>Seturi pentru dormitor INDART: piese din aceeași linie, potrivite între ele, pentru un dormitor coerent.</p>',
+      '<p>Спальные гарнитуры INDART: предметы из одной линии, подобранные друг к другу, для цельной спальни.</p>',
+    ],
+    'Paturi tapițate' => [
+      '<p>Paturi tapițate INDART cu tăblie moale, în țesăturile și culorile alese de tine, produse în atelierul nostru.</p>',
+      '<p>Мягкие кровати INDART с мягким изголовьем, в тканях и цветах на ваш выбор, производство в нашей мастерской.</p>',
+    ],
+    'Paturi single' => [
+      '<p>Paturi single INDART pentru camere compacte, camera de oaspeți sau camera copilului, cu finisaje la alegere.</p>',
+      '<p>Односпальные кровати INDART для небольших комнат, гостевой или детской, с отделкой на выбор.</p>',
+    ],
+    'Dulapuri' => [
+      '<p>Dulapuri pentru dormitor INDART: spațiu de depozitare adaptat camerei tale, cu finisaje și compartimentări la alegere.</p>',
+      '<p>Шкафы для спальни INDART: системы хранения под вашу комнату, с отделкой и наполнением на выбор.</p>',
+    ],
+  ];
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  foreach ($terms->loadByProperties(['vid' => 'category']) as $term) {
+    if (!$term instanceof TermInterface) {
+      continue;
+    }
+    $label = $term->getUntranslated()->label();
+    if (!isset($descriptions[$label]) || trim((string) $term->getUntranslated()->get('description')->value) !== '') {
+      continue;
+    }
+    // The top-level Dulapuri already has a description; only the Dormitor
+    // child is empty, so the empty check above selects the right term.
+    [$ro, $ru] = $descriptions[$label];
+    $term->getUntranslated()->set('description', ['value' => $ro, 'format' => 'basic_html']);
+    if ($term->hasTranslation('ru')) {
+      $term->getTranslation('ru')->set('description', ['value' => $ru, 'format' => 'basic_html']);
+    }
+    $term->setNewRevision(FALSE);
+    $term->save();
+    $count++;
+  }
+
+  // Model names stay as written in Romanian.
+  foreach ($nodes->loadByProperties(['type' => 'product']) as $node) {
+    if (!$node instanceof NodeInterface || !$node->hasTranslation('ru')) {
+      continue;
+    }
+    $ro = (string) $node->getUntranslated()->label();
+    $ru = $node->getTranslation('ru');
+    if ($ro !== '' && (string) $ru->label() !== $ro) {
+      $ru->setTitle($ro);
+      $node->setNewRevision(FALSE);
+      $node->save();
+      $count++;
+    }
+    // Saving does not touch the alias of a translation: regenerate it, the
+    // redirect module keeps a 301 from the old one.
+    $ru = $node->getTranslation('ru');
+    $ru->path->pathauto = PathautoState::CREATE;
+    \Drupal::service('pathauto.generator')->updateEntityAlias($ru, 'bulkupdate', ['force' => TRUE]);
+  }
+
+  _indart_site_flatten_redirects();
+  if (\Drupal::hasService('simple_sitemap.generator')) {
+    \Drupal::moduleHandler()->resetImplementations();
+    $generator = \Drupal::service('simple_sitemap.generator');
+    $generator->rebuildQueue();
+    $worker = \Drupal::service('simple_sitemap.queue_worker');
+    $guard = 0;
+    do {
+      $before = $worker->getQueuedElementCount(TRUE) ?? 0;
+      $generator->generate('backend');
+      $after = $worker->getQueuedElementCount(TRUE) ?? 0;
+      $guard++;
+    } while ($after > 0 && $after < $before && $guard < 30);
+  }
+
+  return 'retire pages and meta: ' . $count;
+}

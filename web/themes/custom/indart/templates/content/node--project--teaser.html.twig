@@ -4,7 +4,7 @@
  * Project teaser view mode mapped to SDC.
  */
 #}
-{% set project_url = path('entity.node.canonical', {'node': node.id()}) %}
+{% set project_url = indart_portfolio_url() ~ '#project-' ~ node.id() %}
 {% set description = node.field_description.value|default('')|striptags|trim %}
 
 {{ include('indart:project-card', {

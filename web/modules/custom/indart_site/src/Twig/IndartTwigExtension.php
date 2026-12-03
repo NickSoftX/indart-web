@@ -70,6 +70,7 @@ final class IndartTwigExtension extends AbstractExtension {
       new TwigFunction('indart_contact_webform', $this->contactWebform(...)),
       new TwigFunction('indart_store_location', $this->storeLocation(...)),
       new TwigFunction('indart_contact_url', $this->contactUrl(...)),
+      new TwigFunction('indart_portfolio_url', $this->portfolioUrl(...)),
       new TwigFunction('indart_contact_help', $this->contactHelp(...)),
       new TwigFunction('indart_contact_lines', $this->contactLines(...)),
       new TwigFunction('indart_faq_accordion', $this->faqAccordion(...)),
@@ -531,6 +532,16 @@ final class IndartTwigExtension extends AbstractExtension {
    */
   public function contactUrl(): string {
     return $this->pageContextResolver->contactUrl($this->langcode());
+  }
+
+  /**
+   * Localized portfolio page URL.
+   *
+   * @return string
+   *   Portfolio URL.
+   */
+  public function portfolioUrl(): string {
+    return $this->pageContextResolver->portfolioUrl($this->langcode());
   }
 
   /**

@@ -46,6 +46,31 @@ final class PageContextResolver {
   }
 
   /**
+   * System path of the portfolio page, for URL generators to localize.
+   *
+   * The portfolio page is the node behind the Romanian alias /portofoliu. The
+   * URL generator turns /node/N into the alias and prefix of the current
+   * content language, so one value serves RO and RU.
+   */
+  public function portfolioPath(): string {
+    $path = $this->aliasManager->getPathByAlias('/portofoliu', 'ro');
+    return str_starts_with($path, '/node/') ? $path : '/';
+  }
+
+  /**
+   * Localized portfolio page URL.
+   */
+  public function portfolioUrl(string $langcode): string {
+    $path = $this->portfolioPath();
+    if (!preg_match('#^/node/(\d+)$#', $path, $matches)) {
+      return Url::fromRoute('<front>', [], ['language' => $this->languageManager->getLanguage($langcode)])->toString();
+    }
+    return Url::fromRoute('entity.node.canonical', ['node' => (int) $matches[1]], [
+      'language' => $this->languageManager->getLanguage($langcode),
+    ])->toString();
+  }
+
+  /**
    * Node from the current request, if the route loaded one.
    */
   public function requestNode(): ?NodeInterface {

@@ -1,6 +1,11 @@
+{#
+  Portfolio card. Projects have no pages of their own: the node route redirects
+  to the portfolio page (Rabbit Hole), anchored on this card's id. A click opens
+  the lightbox; without JavaScript the link scrolls to the same card.
+#}
 {% set space = node.field_space.0.entity ?? null %}
 {% if space %}
-  <a class="ds-pf__card" href="{{ path('entity.node.canonical', {'node': node.id()}) }}" data-cat="{{ space.id() }}" data-lightbox-group="portfolio">
+  <a class="ds-pf__card" id="project-{{ node.id() }}" href="{{ indart_portfolio_url() }}#project-{{ node.id() }}" data-cat="{{ space.id() }}" data-lightbox-group="portfolio">
     <div class="ds-media">
       {% if node.field_images.entity %}
         {{ indart_media(node.field_images.entity, 'card', {loading: 'lazy', sizes: '(max-width:680px) 100vw, 50vw'}) }}

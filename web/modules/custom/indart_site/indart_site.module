@@ -821,6 +821,10 @@ function indart_site_token_info(): array {
           'name' => t('Manager emails'),
           'description' => t('Comma-separated manager email list from INDART settings.'),
         ],
+        'portfolio_path' => [
+          'name' => t('Portfolio page path'),
+          'description' => t('System path of the portfolio page (/node/N). The URL generator adds the language prefix and alias.'),
+        ],
       ],
     ],
   ];
@@ -843,6 +847,10 @@ function indart_site_tokens(string $type, array $tokens, array $data, array $opt
   foreach ($tokens as $name => $original) {
     if ($name === 'manager_emails') {
       $replacements[$original] = indart_site_manager_emails_csv();
+    }
+    elseif ($name === 'portfolio_path') {
+      $replacements[$original] = \Drupal::service('indart_site.page_context_resolver')->portfolioPath();
+      $bubbleable_metadata?->addCacheTags(['node_list']);
     }
   }
   return $replacements;
