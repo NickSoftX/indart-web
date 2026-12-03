@@ -11,7 +11,9 @@
  *   - the page prints "Postat de" / "Submitted by" / "Отправлено" (node byline leaked);
  *   - the meta description is missing or shorter than --min-desc characters (default 50);
  *   - the robots meta says noindex;
- *   - the <title> is empty, or <link rel="canonical"> differs from the sitemap URL.
+ *   - the <title> is empty, or <link rel="canonical"> differs from the sitemap URL;
+ *   - a sentence end is glued to the next sentence ("sertare.Producție") in the meta
+ *     description, og:description, JSON-LD description or the visible text of <main>.
  * Exit code 1 on any failure.
  */
 import process from 'node:process';
@@ -26,6 +28,20 @@ const concurrency = Number(args.concurrency || 6);
 if (/ddev\.site/.test(base)) process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
 const BYLINE = /Postat de|Submitted by|Отправлено|Опубликовано пользователем|\(neverificat\)|\(не проверен/i;
+
+const GLUE = /[a-zăâîșțа-яё][.!?][A-ZĂÂÎȘȚА-ЯЁ]/u;
+// Returns the offending word when a sentence end is glued to the next sentence.
+// Tokens that look like URLs, domains or e-mail addresses are ignored.
+const gluedWord = (text) => {
+  for (const word of text.split(/\s+/)) {
+    if (GLUE.test(word) && !/:\/\/|@|^www\.|\.(md|com|ru|ro|eu)\b/i.test(word)) return word;
+  }
+  return null;
+};
+// Block boundaries become a space, so only a real text-node glue is reported.
+const visibleText = (html) => html
+  .replace(/<(script|style|template|noscript)[\s\S]*?<\/\1>/gi, ' ')
+  .replace(/<[^>]*>/g, ' ');
 
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 const metaContent = (html, name) => {
@@ -72,6 +88,14 @@ function audit(url, res) {
   if (!title) problems.push('empty <title>');
   const canonical = html.match(/<link\s[^>]*rel=["']canonical["'][^>]*>/i)?.[0]?.match(/href=["']([^"']+)["']/i)?.[1];
   if (canonical && decode(canonical).replace(/\/$/, '') !== url.replace(/\/$/, '')) problems.push(`canonical ${canonical} ≠ sitemap URL`);
+  const ld = [...html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)].flatMap((m) => [...m[1].matchAll(/"description"\s*:\s*"((?:[^"\\]|\\.)*)"/g)].map((d) => { try { return JSON.parse(`"${d[1]}"`); } catch { return d[1]; } }));
+  const sources = { 'meta description': desc, 'og:description': metaContent(html, 'og:description') ?? (html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']*)/i)?.[1] ?? ''), 'JSON-LD description': ld.join(' ') };
+  for (const [label, text] of Object.entries(sources)) {
+    const word = text ? gluedWord(decode(text)) : null;
+    if (word) problems.push(`glued sentences in ${label}: "${word}"`);
+  }
+  const word = main ? gluedWord(decode(visibleText(main))) : null;
+  if (word) problems.push(`glued sentences in page text: "${word}"`);
   return problems;
 }
 
