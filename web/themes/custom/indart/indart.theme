@@ -67,24 +67,25 @@ function indart_preprocess_html(array &$variables): void {
   $themePath = \Drupal::service("extension.list.theme")->getPath("indart");
   $themeHref = base_path() . $themePath;
   $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
-  $subsets = $langcode === "ru" ? ["cyrillic"] : ["latin", "latin-ext"];
-  foreach (["400", "500", "600"] as $weight) {
-    foreach ($subsets as $subset) {
-      $filename = "montserrat-{$weight}-{$subset}.woff2";
-      if (!is_file(DRUPAL_ROOT . "/" . $themePath . "/fonts/montserrat/" . $filename)) {
-        continue;
-      }
-      $variables["#attached"]["html_head_link"][] = [
-        [
-          "rel" => "preload",
-          "href" => $themeHref . "/fonts/montserrat/" . $filename,
-          "as" => "font",
-          "type" => "font/woff2",
-          "crossorigin" => "anonymous",
-        ],
-        "indart_font_preload_{$weight}_{$subset}",
-      ];
+  // The large titles are weight 400. Romanian needs the extended Latin
+  // range for diacritics; Russian needs Cyrillic.
+  $files = $langcode === "ru"
+    ? ["montserrat-400-cyrillic.woff2"]
+    : ["montserrat-400-latin.woff2", "montserrat-400-latin-ext.woff2"];
+  foreach ($files as $filename) {
+    if (!is_file(DRUPAL_ROOT . "/" . $themePath . "/fonts/montserrat/" . $filename)) {
+      continue;
     }
+    $variables["#attached"]["html_head_link"][] = [
+      [
+        "rel" => "preload",
+        "href" => $themeHref . "/fonts/montserrat/" . $filename,
+        "as" => "font",
+        "type" => "font/woff2",
+        "crossorigin" => "anonymous",
+      ],
+      "indart_font_preload_" . $filename,
+    ];
   }
   $variables["#attached"]["html_head_link"][] = [
     [

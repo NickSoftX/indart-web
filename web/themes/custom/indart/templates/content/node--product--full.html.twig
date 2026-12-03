@@ -20,7 +20,7 @@
       <div class="ds-gallery" data-gallery>
         <div class="ds-gallery__main">
           {% if slides %}
-            <img src="{{ slides|first.display_src|default(slides|first.src) }}" alt="{{ slides|first.alt|default(product.title) }}" loading="eager" fetchpriority="high" width="800" height="550">
+            <img src="{{ slides|first.display_src|default(slides|first.src) }}" {% if slides|first.display_srcset %}srcset="{{ slides|first.display_srcset }}" sizes="(max-width: 1100px) calc(100vw - 2 * clamp(20px, 5.2vw, 94px)), calc((min(100vw, 1720px) - 2 * clamp(20px, 5.2vw, 94px) - clamp(30px, 4vw, 70px)) * 0.69)"{% endif %} alt="{{ slides|first.alt|default(product.title) }}" loading="eager" fetchpriority="high" width="800" height="550">
           {% elseif product.hero_image %}
             {{ product.hero_image }}
           {% endif %}

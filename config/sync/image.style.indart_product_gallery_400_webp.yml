@@ -1,0 +1,21 @@
+uuid: 8acb183d-ca24-48bb-8db4-ccb9ed2b4e07
+langcode: ro
+status: true
+dependencies: {  }
+name: indart_product_gallery_400_webp
+label: 'Product gallery image 400w webp'
+effects:
+  9141f41a-b48c-4b62-a70a-e0f4532924e0:
+    uuid: 9141f41a-b48c-4b62-a70a-e0f4532924e0
+    id: image_convert
+    weight: 10
+    data:
+      extension: webp
+  df962d27-22bb-4d0e-8804-d20645e7c8c7:
+    uuid: df962d27-22bb-4d0e-8804-d20645e7c8c7
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 400
+      height: 267
+      anchor: center-center

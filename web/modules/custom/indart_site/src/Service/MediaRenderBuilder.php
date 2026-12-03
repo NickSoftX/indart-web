@@ -216,9 +216,21 @@ final class MediaRenderBuilder {
       $uri = (string) $file->getFileUri();
       $fullUrl = $this->fileUrlGenerator->generateString($uri);
       $displaySrc = $fullUrl;
-      $style = $this->entityTypeManager->getStorage("image_style")->load("indart_product_gallery_800_webp");
-      if ($style && method_exists($style, "buildUrl")) {
-        $displaySrc = $style->buildUrl($uri);
+      $displaySrcset = "";
+      if ($preset === "product_gallery") {
+        $candidates = [];
+        foreach ([400, 600, 800, 1200] as $width) {
+          $style = $this->entityTypeManager->getStorage("image_style")->load("indart_product_gallery_{$width}_webp");
+          if (!$style || !method_exists($style, "buildUrl")) {
+            continue;
+          }
+          $url = $style->buildUrl($uri);
+          $candidates[] = $url . " " . $width . "w";
+          if ($width === 800) {
+            $displaySrc = $url;
+          }
+        }
+        $displaySrcset = implode(", ", $candidates);
       }
       // Content images never ship an empty alt: "{title} – imaginea {n}".
       $alt = trim((string) ($imageItem->alt ?? ""));
@@ -248,6 +260,7 @@ final class MediaRenderBuilder {
         ]) : [],
         "src" => $fullUrl,
         "display_src" => $displaySrc,
+        "display_srcset" => $displaySrcset,
         "alt" => $alt,
       ];
     }
