@@ -5825,3 +5825,37 @@ function indart_site_deploy_share_translation_settings(): string {
 
   return "faq weights {$weights}, warranty on translations {$warranty}";
 }
+
+/**
+ * Variant size unit on RU translations is the same latin "m" as the prototype.
+ */
+function indart_site_deploy_variant_size_unit(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $ids = $storage->getQuery()->condition('type', 'product_variant')->accessCheck(FALSE)->execute();
+  $updated = 0;
+  foreach ($storage->loadMultiple($ids) as $paragraph) {
+    if (!$paragraph instanceof ParagraphInterface || !$paragraph->hasTranslation('ru')) {
+      continue;
+    }
+    $translation = $paragraph->getTranslation('ru');
+    $changed = FALSE;
+    foreach (['field_name', 'field_short_label', 'field_option_label'] as $fieldName) {
+      if (!$translation->hasField($fieldName) || $translation->get($fieldName)->isEmpty()) {
+        continue;
+      }
+      $value = (string) $translation->get($fieldName)->value;
+      $next = preg_replace('/(\d(?:\.\d+)?)\s*м\b/u', '$1 m', $value) ?? $value;
+      if ($next === $value) {
+        continue;
+      }
+      $translation->set($fieldName, $next);
+      $changed = TRUE;
+    }
+    if ($changed) {
+      $translation->setNewRevision(FALSE);
+      $translation->save();
+      $updated++;
+    }
+  }
+  return "variant units {$updated}";
+}
