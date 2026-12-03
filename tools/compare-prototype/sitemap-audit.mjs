@@ -13,9 +13,18 @@
  *   - the robots meta says noindex;
  *   - the <title> is empty, or <link rel="canonical"> differs from the sitemap URL;
  *   - a sentence end is glued to the next sentence ("sertare.Producție") in the meta
- *     description, og:description, JSON-LD description or the visible text of <main>.
+ *     description, og:description, JSON-LD description or the visible text of <main>;
+ *   - an <img> has no alt, a technical alt ("USP icon 0", "Category card", "[CONTENT]", a file
+ *     name, English words on RO/RU pages, Romanian on RU pages), or an empty alt while it is
+ *     content (decorative = inside a control with aria-label/text, a <figure> with figcaption,
+ *     role="presentation" or aria-hidden);
+ *   - on a product page, sizes that differ do not have increasing prices, or the "de la" price of
+ *     a category card differs from the cheapest variant of that product;
+ *   - a gallery/interior/variant image of one product also appears on another product
+ *     (matched by the 32-hex image id; intentional exceptions: shared-images.json).
  * Exit code 1 on any failure.
  */
+import fs from 'node:fs';
 import process from 'node:process';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, all) => {
@@ -54,6 +63,129 @@ const metaContent = (html, name) => {
   }
   return null;
 };
+
+// ---- images -------------------------------------------------------------------------------
+const TECH_ALT = [
+  /^\[.*\]$/, /\b(usp|why-us)\b/i, /\bicon\b/i, /\bposter\b/i, /\bplaceholder\b/i, /\bthumb(nail)?\b/i,
+  /\bcategory card\b/i, /\bhero\b/i, /\.(jpe?g|png|webp|avif|svg|gif)\b/i, /\b[0-9a-f]{12,}\b/i,
+  /^(image|img|photo|picture|untitled)\s*\d*$/i,
+];
+const EN_ALT = /\b(card|image|photo|picture|front view|side view|bedroom|living room|kitchen)\b/i;
+const RO_ALT_ON_RU = /[ăâîșțĂÂÎȘȚ]|\b(proiect|vedere|pentru|dormitor|bucătărie|detaliu|în interior)\b/i;
+
+// Is the empty-alt image at `index` decorative? Looks at the innermost enclosing link, button or figure.
+function isDecorative(html, index, tag) {
+  if (/\s(role=["']presentation["']|aria-hidden=["']true["'])/i.test(tag)) return true;
+  const stack = [];
+  const re = /<(\/?)(a|button|figure)\b([^>]*)>/gi;
+  re.lastIndex = 0;
+  for (let m; (m = re.exec(html)) && m.index < index;) {
+    if (m[1]) { const i = stack.map((e) => e.name).lastIndexOf(m[2].toLowerCase()); if (i >= 0) stack.length = i; }
+    else stack.push({ name: m[2].toLowerCase(), attrs: m[3], start: m.index });
+  }
+  for (const el of stack.reverse()) {
+    if (/aria-hidden=["']true["']/i.test(el.attrs)) return true;
+    const closeRe = new RegExp(`</${el.name}>`, 'i');
+    const rest = html.slice(el.start);
+    const end = rest.search(closeRe);
+    const inner = end >= 0 ? rest.slice(0, end) : rest.slice(0, 2000);
+    if (el.name === 'figure') return /<figcaption/i.test(inner);
+    if (/aria-label=["'][^"']+["']/i.test(el.attrs)) return true;
+    if (visibleText(inner.replace(/<img\b[^>]*>/gi, '')).trim() !== '') return true;
+    return false;
+  }
+  return false;
+}
+
+function checkImages(url, html, problems) {
+  const ru = /^\/ru(\/|$)/.test(new URL(url).pathname);
+  const body = html.match(/<body[\s\S]*<\/body>/i)?.[0] ?? html;
+  const seen = new Set();
+  for (const m of body.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = m[0];
+    const alt = tag.match(/\salt=("([^"]*)"|'([^']*)')/i);
+    const label = (tag.match(/\ssrc=["']([^"']+)/i)?.[1] ?? '').replace(/^.*\//, '').replace(/\?.*$/, '').slice(0, 48);
+    let msg = '';
+    if (!alt) msg = `<img> without alt (${label})`;
+    else {
+      const text = decode(alt[2] ?? alt[3] ?? '').trim();
+      if (text === '') {
+        if (!isDecorative(body, m.index, tag)) msg = `content <img> with empty alt (${label})`;
+      } else if (TECH_ALT.some((r) => r.test(text))) msg = `technical alt "${text}"`;
+      else if (EN_ALT.test(text)) msg = `English alt "${text}"`;
+      else if (ru && RO_ALT_ON_RU.test(text)) msg = `Romanian alt on RU page "${text}"`;
+    }
+    if (msg && !seen.has(msg)) { seen.add(msg); problems.push(msg); }
+  }
+}
+
+// ---- product prices and gallery images ------------------------------------------------------
+const products = [];   // { url, title, chips: [{ price, label }], ids: Set }
+const cards = [];      // { url, href, price }
+const priceOf = (text) => Number(String(text).replace(/[^\d]/g, '')) || 0;
+const sectionHtml = (html, name) => html.match(new RegExp(`<section[^>]*data-ds="${name}"[\\s\\S]*?</section>`, 'i'))?.[0] ?? '';
+
+function collectCatalogData(url, html) {
+  const path = new URL(url).pathname;
+  if (/data-ds="gallery-buy"/.test(html)) {
+    const chips = [...sectionHtml(html, 'gallery-buy').matchAll(/<button[^>]*data-v-pick[^>]*data-price="([^"]*)"[^>]*data-label="([^"]*)"/gi)]
+      .map((m) => ({ price: priceOf(decode(m[1])), label: decode(m[2]) }));
+    const title = decode((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '').replace(/<[^>]*>/g, '').trim());
+    const ids = new Set();
+    // Gallery column of gallery-buy (not the fabric swatches in <aside>), variant cards and interior.
+    const buy = sectionHtml(html, 'gallery-buy');
+    const gallery = buy.slice(0, Math.max(buy.indexOf('<aside'), 0) || buy.length);
+    for (const part of [gallery, sectionHtml(html, 'variants'), sectionHtml(html, 'interior')]) {
+      for (const m of part.matchAll(/[0-9a-f]{32}/g)) ids.add(m[0]);
+    }
+    products.push({ url, path, title, chips, ids });
+  }
+  for (const m of html.matchAll(/<a\b[^>]*class="[^"]*\bds-product\b[^"]*"[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>/gi)) {
+    const price = m[0].match(/<p class="ds-product__price">[^<]*<b>([^<]*)<\/b>/i)?.[1];
+    if (price) cards.push({ url, href: decode(m[1]), price: priceOf(price) });
+  }
+}
+
+function productProblems() {
+  const out = [];
+  const add = (url, msg) => out.push({ url, problems: [msg] });
+  let allowed = {};
+  try { allowed = JSON.parse(fs.readFileSync(new URL('./shared-images.json', import.meta.url), 'utf8')).ids ?? {}; } catch { /* no exceptions */ }
+
+  const minByPath = new Map();
+  for (const p of products) {
+    const priced = p.chips.filter((c) => c.price > 0);
+    if (priced.length) minByPath.set(p.path, Math.min(...priced.map((c) => c.price)));
+    // Larger size, higher price: compare variants that differ in their first number; "+ …" extras are skipped.
+    const sized = priced.filter((c) => !/\+/.test(c.label)).map((c) => ({ ...c, size: Number((c.label.match(/\d+(?:[.,]\d+)?/)?.[0] ?? '').replace(',', '.')) })).filter((c) => c.size > 0);
+    const distinct = [...new Set(sized.map((c) => c.size))].sort((a, b) => a - b);
+    if (distinct.length > 1) {
+      const lowest = distinct.map((size) => Math.min(...sized.filter((c) => c.size === size).map((c) => c.price)));
+      lowest.forEach((price, i) => {
+        if (i > 0 && price <= lowest[i - 1]) add(p.url, `price does not grow with size: ${distinct[i - 1]} → ${distinct[i]} = ${lowest[i - 1]} → ${price}`);
+      });
+    }
+  }
+  for (const c of cards) {
+    const min = minByPath.get(c.href.replace(/^https?:\/\/[^/]+/, '').replace(/[?#].*$/, ''));
+    if (min !== undefined && c.price !== min) add(c.url, `card "${c.href}" says de la ${c.price}, cheapest variant is ${min}`);
+  }
+
+  const owners = new Map();
+  for (const p of products) {
+    for (const id of p.ids) {
+      if (!owners.has(id)) owners.set(id, new Map());
+      owners.get(id).set(p.title.toLowerCase(), p.title);
+    }
+  }
+  for (const p of products) {
+    for (const id of p.ids) {
+      const others = [...owners.get(id).values()].filter((t) => t.toLowerCase() !== p.title.toLowerCase());
+      if (others.length && !(id in allowed)) add(p.url, `image ${id} also on ${others.join(', ')}`);
+    }
+  }
+  return out;
+}
 
 async function get(url) {
   const ctl = new AbortController();
@@ -96,6 +228,8 @@ function audit(url, res) {
   }
   const word = main ? gluedWord(decode(visibleText(main))) : null;
   if (word) problems.push(`glued sentences in page text: "${word}"`);
+  checkImages(url, html, problems);
+  collectCatalogData(url, html);
   return problems;
 }
 
@@ -118,6 +252,11 @@ await Promise.all(Array.from({ length: concurrency }, async () => {
   }
 }));
 
+console.log(`catalog data: ${products.length} product pages, ${cards.length} "de la" cards, ${products.reduce((n, p) => n + p.chips.length, 0)} variants`);
+for (const extra of productProblems()) {
+  const existing = failures.find((f) => f.url === extra.url);
+  if (existing) existing.problems.push(...extra.problems); else failures.push(extra);
+}
 failures.sort((a, b) => a.url.localeCompare(b.url));
 for (const f of failures) console.log(`✗ ${f.url}\n    ${f.problems.join('\n    ')}`);
 console.log(failures.length ? `\n✗ ${failures.length} of ${urls.length} URLs have problems` : `\n✓ ${urls.length} URLs, 0 problems`);
