@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - field.field.paragraph.spec_row.field_always_available
     - field.field.paragraph.spec_row.field_default_option_index
     - field.field.paragraph.spec_row.field_label
     - field.field.paragraph.spec_row.field_link
@@ -15,6 +16,13 @@ targetEntityType: paragraph
 bundle: spec_row
 mode: default
 content:
+  field_always_available:
+    type: boolean_checkbox
+    weight: 4
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_default_option_index:
     type: number
     weight: 3

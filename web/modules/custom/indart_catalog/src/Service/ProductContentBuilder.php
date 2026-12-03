@@ -44,14 +44,6 @@ final class ProductContentBuilder {
       $item = $this->translate($paragraph, $langcode);
       $label = trim((string) ($item->get("field_label")->value ?? ""));
       $rawValue = trim((string) ($item->get("field_value")->value ?? ""));
-      if (str_starts_with($langcode, "ru")) {
-        if (mb_strtolower($label) === "наполнение") {
-          $label = "Наполнитель";
-        }
-        if (mb_strtolower($label) === "основание" && mb_strtolower($rawValue) === "ортопедическое основание") {
-          $rawValue = "ортопедическая решётка";
-        }
-      }
       if ($label === "" && $rawValue === "") {
         continue;
       }
@@ -62,7 +54,7 @@ final class ProductContentBuilder {
       if ($item->hasField("field_default_option_index")) {
         $defaultIndex = max(0, (int) ($item->get("field_default_option_index")->value ?? 0));
       }
-      $alwaysAvailable = in_array(mb_strtolower($label), ["picioare", "ножки"], TRUE);
+      $alwaysAvailable = $item->hasField("field_always_available") && (bool) $item->get("field_always_available")->value;
       if (count($parts) <= 1) {
         $values[] = [
           "text" => $rawValue,
@@ -84,42 +76,10 @@ final class ProductContentBuilder {
 
       $rows[] = [
         "label" => $label,
-        "values" => $this->normalizeSpecValues($label, $values),
+        "values" => $values,
       ];
     }
     return $rows;
-  }
-
-  /**
-   * Normalize edge-case rows to match approved display semantics.
-   *
-   * @param string $label
-   *   Spec row label.
-   * @param array<int, array{text: string, is_default: bool}> $values
-   *   Row values.
-   *
-   * @return array<int, array{text: string, is_default: bool}>
-   *   Normalized values.
-   */
-  private function normalizeSpecValues(string $label, array $values): array {
-    if (!in_array(mb_strtolower($label), ["cadru", "каркас"], TRUE) || count($values) < 3) {
-      return $values;
-    }
-    $default = $values[0]["text"] ?? "";
-    $off = [];
-    foreach (array_slice($values, 1) as $value) {
-      $text = trim((string) ($value["text"] ?? ""));
-      if ($text !== "") {
-        $off[] = $text;
-      }
-    }
-    if ($default === "" || $off === []) {
-      return $values;
-    }
-    return [
-      ["text" => $default, "is_default" => TRUE],
-      ["text" => implode(" / ", $off), "is_default" => FALSE],
-    ];
   }
 
   /**
@@ -454,8 +414,12 @@ final class ProductContentBuilder {
     if ($amount <= 0) {
       return "";
     }
-    $currency = $langcode === "ru" ? "лей" : "lei";
-    return number_format((float) round($amount), 0, ".", " ") . " " . $currency;
+    return (string) $this->stringTranslation->translate("@amount lei", [
+      "@amount" => number_format((float) round($amount), 0, ".", " "),
+    ], [
+      "context" => "indart",
+      "langcode" => $langcode,
+    ]);
   }
 
   /**

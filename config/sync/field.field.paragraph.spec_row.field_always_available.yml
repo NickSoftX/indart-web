@@ -1,0 +1,23 @@
+uuid: 070e7984-352f-4ab8-a2f9-546c29dbb231
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_always_available
+    - paragraphs.paragraphs_type.spec_row
+id: paragraph.spec_row.field_always_available
+field_name: field_always_available
+entity_type: paragraph
+bundle: spec_row
+label: 'All options always available'
+description: 'When checked, every value in this row is shown as selected (for example legs that are always included).'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean
