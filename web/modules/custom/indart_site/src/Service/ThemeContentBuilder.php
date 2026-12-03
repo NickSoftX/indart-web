@@ -7,6 +7,7 @@ namespace Drupal\indart_site\Service;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
@@ -23,6 +24,7 @@ final class ThemeContentBuilder {
     private readonly EntityRepositoryInterface $entityRepository,
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly FileUrlGeneratorInterface $fileUrlGenerator,
+    private readonly FileSystemInterface $fileSystem,
     private readonly MediaRenderBuilder $mediaRenderBuilder,
     private readonly PageContextResolver $pageContextResolver,
     private readonly ConfigFactoryInterface $configFactory,
@@ -121,10 +123,16 @@ final class ThemeContentBuilder {
   }
 
   public function heroVideoSources(object $paragraph): array {
+    $desktop = $this->heroVideoSourceFromMediaField($paragraph, "field_hero_video_desktop");
+    $tablet = $this->heroVideoSourceFromMediaField($paragraph, "field_hero_video_tablet");
+    $mobile = $this->heroVideoSourceFromMediaField($paragraph, "field_hero_video_mobile");
     return [
-      "desktop" => $this->heroVideoSourceFromMediaField($paragraph, "field_hero_video_desktop"),
-      "tablet" => $this->heroVideoSourceFromMediaField($paragraph, "field_hero_video_tablet"),
-      "mobile" => $this->heroVideoSourceFromMediaField($paragraph, "field_hero_video_mobile"),
+      "desktop" => $desktop["mp4"],
+      "desktop_webm" => $desktop["webm"],
+      "tablet" => $tablet["mp4"],
+      "tablet_webm" => $tablet["webm"],
+      "mobile" => $mobile["mp4"],
+      "mobile_webm" => $mobile["webm"],
     ];
   }
 
@@ -167,7 +175,7 @@ final class ThemeContentBuilder {
    * @return array<int|string, mixed>
    *   Render array of category-card components.
    */
-  public function buildHomeCategoryCards(string $langcode, bool $tall = FALSE): array {
+  public function buildHomeCategoryCards(string $langcode, bool $tall = FALSE, bool $lead = FALSE): array {
     $query = $this->entityTypeManager->getStorage("taxonomy_term")->getQuery()
       ->condition("vid", "category")
       ->condition("status", 1)
@@ -183,6 +191,7 @@ final class ThemeContentBuilder {
 
     $terms = $this->entityTypeManager->getStorage("taxonomy_term")->loadMultiple($ids);
     $cards = [];
+    $leadUsed = FALSE;
 
     foreach ($terms as $term) {
       $item = $term->hasTranslation($langcode) ? $term->getTranslation($langcode) : $term;
@@ -195,10 +204,15 @@ final class ThemeContentBuilder {
         $tag = (string) $item->get("field_card_tagline")->value;
       }
       $image = [];
+      $priority = $lead && !$leadUsed && $media;
+      if ($priority) {
+        $leadUsed = TRUE;
+      }
       if ($media) {
         $image = $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
           "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
-          "loading" => "lazy",
+          "loading" => $priority ? "eager" : "lazy",
+          "fetchpriority" => $priority ? "high" : "",
         ]);
       }
       $cards[] = [
@@ -236,33 +250,49 @@ final class ThemeContentBuilder {
   }
 
   /**
-   * Resolve one local video source URL from a media-reference field.
+   * Resolve the H.264 URL and a sibling AV1 WebM when that file exists.
+   *
+   * @return array{mp4: string, webm: string}
+   *   Public URLs. webm is empty until the derivative is on disk.
    */
-  private function heroVideoSourceFromMediaField(object $paragraph, string $fieldName): string {
+  private function heroVideoSourceFromMediaField(object $paragraph, string $fieldName): array {
+    $empty = ["mp4" => "", "webm" => ""];
     if (!method_exists($paragraph, "hasField") || !$paragraph->hasField($fieldName) || $paragraph->get($fieldName)->isEmpty()) {
-      return "";
+      return $empty;
     }
 
     $media = $paragraph->get($fieldName)->entity;
     if (!$media) {
-      return "";
+      return $empty;
     }
     $media = $this->entityRepository->getTranslationFromContext($media);
     if (!$media->hasField("field_media_video_file") || $media->get("field_media_video_file")->isEmpty()) {
-      return "";
+      return $empty;
     }
 
     $file = $media->get("field_media_video_file")->entity;
     if (!$file || !method_exists($file, "getFileUri")) {
-      return "";
+      return $empty;
     }
 
     $uri = (string) $file->getFileUri();
     if ($uri === "") {
-      return "";
+      return $empty;
     }
 
-    return $this->fileUrlGenerator->generateString($uri);
+    $webm = "";
+    $webmUri = preg_replace('/\.mp4$/i', '.webm', $uri) ?? "";
+    if ($webmUri !== "" && $webmUri !== $uri) {
+      $real = $this->fileSystem->realpath($webmUri);
+      if (is_string($real) && is_file($real)) {
+        $webm = $this->fileUrlGenerator->generateString($webmUri);
+      }
+    }
+
+    return [
+      "mp4" => $this->fileUrlGenerator->generateString($uri),
+      "webm" => $webm,
+    ];
   }
 
   /**

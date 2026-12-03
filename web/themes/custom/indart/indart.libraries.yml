@@ -1,12 +1,11 @@
 global:
-  version: 2.0.0
+  version: 2.0.1
   css:
     theme:
       css/fonts.css: {}
       css/tokens.css: {}
       css/style-options.css: {}
       css/base.css: {}
-      css/tabs.css: {}
       components/breadcrumb/breadcrumb.css: {}
       components/site-header/site-header.css: {}
       components/site-footer/site-footer.css: {}
@@ -14,6 +13,16 @@ global:
   js:
     components/site-header/site-header.js: {}
     js/ui.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+tabs:
+  version: 1.0.0
+  css:
+    theme:
+      css/tabs.css: {}
+  js:
     js/tabs.js: {}
   dependencies:
     - core/drupal
@@ -128,7 +137,7 @@ category-term:
     - core/drupal
 
 ds-ui:
-  version: 1.0.0
+  version: 1.0.5
   js:
     js/design-final.js: {}
   dependencies:

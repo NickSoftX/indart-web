@@ -179,12 +179,12 @@ final class MediaRenderBuilder {
   /**
    * Render hero poster art-direction image.
    */
-  public function renderHeroPosterMarkup(object $media, string $langcode, string $pictureClass = "hero__poster indart-media--hero-poster"): mixed {
+  public function renderHeroPosterMarkup(object $media, string $langcode, string $pictureClass = "hero__poster indart-media--hero-poster", array $overrides = []): mixed {
     return $this->renderResponsiveImageMarkup($media, $langcode, "indart_hero_poster", [
       "picture_class" => $pictureClass,
-      "loading" => "eager",
+      "loading" => (string) ($overrides["loading"] ?? "eager"),
       "decoding" => "async",
-      "fetchpriority" => "high",
+      "fetchpriority" => (string) ($overrides["fetchpriority"] ?? "high"),
     ]);
   }
 

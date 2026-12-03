@@ -31,7 +31,7 @@
           {% set url = link and link.url ? link.url.toString() : '' %}
           <a class="ds-direction" href="{{ url }}">
             <div class="ds-media">
-              {{ card.field_card_image_media.entity ? indart_media(card.field_card_image_media.entity, 'product_gallery', {loading: 'eager', fetchpriority: loop.first ? 'high' : '', sizes: '(max-width: 680px) 100vw, 33vw', alt: card.field_card_title.value|default('')|replace({"\n": ' ', "\r": ''})|striptags|trim}) : '' }}
+              {{ card.field_card_image_media.entity ? indart_media(card.field_card_image_media.entity, 'product_gallery', {loading: loop.first ? 'eager' : 'lazy', fetchpriority: loop.first ? 'high' : '', sizes: '(max-width: 680px) 100vw, 33vw', alt: card.field_card_title.value|default('')|replace({"\n": ' ', "\r": ''})|striptags|trim}) : '' }}
               <div class="ds-direction__over">
                 {% if card.field_card_kicker.value %}<span>{{ card.field_card_kicker.value }}</span>{% endif %}
                 {% if card.field_card_title.value %}<h2>{% include '@indart/ds/lines.html.twig' with {text: card.field_card_title.value} only %}</h2>{% endif %}

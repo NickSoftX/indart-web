@@ -97,6 +97,7 @@ services:
       - '@entity.repository'
       - '@entity_type.manager'
       - '@file_url_generator'
+      - '@file_system'
       - '@indart_site.media_render_builder'
       - '@indart_site.page_context_resolver'
       - '@config.factory'

@@ -5,7 +5,7 @@
     {% set hero_video_sources = indart_hero_video_sources(paragraph) %}
     {{ hero_poster }}
     {% if hero_video_sources.desktop|default('') or hero_video_sources.tablet|default('') or hero_video_sources.mobile|default('') %}
-      <video muted loop playsinline preload="none" aria-hidden="true" data-desktop="{{ hero_video_sources.desktop|default('') }}" data-laptop="{{ hero_video_sources.tablet|default('') }}" data-mobile="{{ hero_video_sources.mobile|default('') }}"></video>
+      <video muted loop playsinline preload="none" aria-hidden="true" data-desktop="{{ hero_video_sources.desktop|default('') }}" data-desktop-webm="{{ hero_video_sources.desktop_webm|default('') }}" data-laptop="{{ hero_video_sources.tablet|default('') }}" data-laptop-webm="{{ hero_video_sources.tablet_webm|default('') }}" data-mobile="{{ hero_video_sources.mobile|default('') }}" data-mobile-webm="{{ hero_video_sources.mobile_webm|default('') }}"></video>
     {% endif %}
     <p class="ds-film__caption">{% include '@indart/ds/lines.html.twig' with {text: paragraph.field_caption.value} only %}</p>
     <button class="ds-film__toggle" type="button" data-play="{{ 'Play video'|t({}, {'context': 'indart'}) }}" data-pause="{{ 'Pause video'|t({}, {'context': 'indart'}) }}" aria-label="{{ 'Pause video'|t({}, {'context': 'indart'}) }}">❚❚</button>

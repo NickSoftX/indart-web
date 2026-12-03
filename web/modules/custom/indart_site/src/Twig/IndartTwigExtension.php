@@ -174,7 +174,11 @@ final class IndartTwigExtension extends AbstractExtension {
       return [];
     }
     $class = $pictureClass !== "" ? $pictureClass : "hero__poster indart-media--hero-poster";
-    return $this->mediaRenderBuilder->renderHeroPosterMarkup($media, $this->langcode(), $class);
+    $belowFold = str_contains($class, "ds-film__poster");
+    return $this->mediaRenderBuilder->renderHeroPosterMarkup($media, $this->langcode(), $class, $belowFold ? [
+      "loading" => "lazy",
+      "fetchpriority" => "",
+    ] : []);
   }
 
   /**
@@ -257,7 +261,10 @@ final class IndartTwigExtension extends AbstractExtension {
     $viewId = trim((string) ($paragraph->get('field_view_machine_name')->value ?? ''));
     $displayId = trim((string) ($paragraph->get('field_view_display_id')->value ?? ''));
     if ($viewId === 'category_cards' && in_array($displayId, ['block_home', 'block_catalog'], TRUE)) {
-      return $this->themeContentBuilder->buildHomeCategoryCards($this->langcode(), TRUE);
+      $node = $this->routeMatch->getParameter('node');
+      $path = $node instanceof NodeInterface ? rtrim($node->toUrl()->toString(), '/') : '';
+      $lead = $path === '/catalog' || $path === '/ru/catalog';
+      return $this->themeContentBuilder->buildHomeCategoryCards($this->langcode(), TRUE, $lead);
     }
     if ($viewId !== '' && $displayId !== '') {
       $args = [];

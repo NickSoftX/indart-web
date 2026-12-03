@@ -249,7 +249,7 @@ final class CategoryTermViewModelBuilder {
           "langcode" => $langcode,
         ]),
         "price_amount" => $amount,
-        "image" => $this->cardImage($node, $langcode),
+        "image" => $this->cardImage($node, $langcode, $items === []),
         "kind" => $kind,
         "badge" => $badge,
         "badge_label" => $badgeLabel,
@@ -399,14 +399,15 @@ final class CategoryTermViewModelBuilder {
    * @return mixed
    *   Media markup payload, or an empty array.
    */
-  private function cardImage(NodeInterface $node, string $langcode): mixed {
+  private function cardImage(NodeInterface $node, string $langcode, bool $priority = FALSE): mixed {
     $media = $this->heroMedia($node);
     if (!$media) {
       return [];
     }
     return $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
       "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
-      "loading" => "lazy",
+      "loading" => $priority ? "eager" : "lazy",
+      "fetchpriority" => $priority ? "high" : "",
       "alt" => (string) $node->label(),
     ]);
   }

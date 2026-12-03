@@ -20,7 +20,7 @@
       <div class="ds-gallery" data-gallery>
         <div class="ds-gallery__main">
           {% if slides %}
-            <img src="{{ slides|first.src }}" alt="{{ slides|first.alt|default(product.title) }}" loading="eager">
+            <img src="{{ slides|first.src }}" alt="{{ slides|first.alt|default(product.title) }}" loading="eager" fetchpriority="high">
           {% elseif product.hero_image %}
             {{ product.hero_image }}
           {% endif %}

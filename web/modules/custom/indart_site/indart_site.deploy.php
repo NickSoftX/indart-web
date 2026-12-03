@@ -6313,3 +6313,28 @@ function indart_site_deploy_contact_details(): string {
   }
   return "Contact forms {$forms}.";
 }
+
+/**
+ * Replace the homepage hero files with the compressed H.264 and AV1 copies.
+ */
+function indart_site_deploy_hero_video_files(): string {
+  $source = DRUPAL_ROOT . '/' . \Drupal::service('extension.list.module')->getPath('indart_site') . '/assets/hero';
+  $directory = \Drupal::service('file_system')->realpath('public://seed/media/hero');
+  if (!is_string($directory) || !is_dir($directory)) {
+    return 'Hero directory missing.';
+  }
+  $copied = 0;
+  foreach (['hero-video-desktop-1920', 'hero-video-desktop-1280', 'hero-video-mobile-720'] as $base) {
+    foreach (['mp4', 'webm'] as $extension) {
+      $from = $source . '/' . $base . '.' . $extension;
+      if (!is_file($from)) {
+        continue;
+      }
+      if (!copy($from, $directory . '/' . $base . '.' . $extension)) {
+        continue;
+      }
+      $copied++;
+    }
+  }
+  return "Hero videos {$copied}.";
+}
