@@ -1,0 +1,19 @@
+uuid: 4287d1cb-7562-4840-945e-9b00140ad0a4
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_display_title
+    - taxonomy.vocabulary.category
+id: taxonomy_term.category.field_display_title
+field_name: field_display_title
+entity_type: taxonomy_term
+bundle: category
+label: 'Titlu afișat'
+description: 'H1-ul paginii. O linie nouă rupe rândul. Gol înseamnă numele categoriei, fără un tipar adăugat.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

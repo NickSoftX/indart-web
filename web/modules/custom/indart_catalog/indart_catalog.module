@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\paragraphs\ParagraphInterface;
+use Drupal\simple_sitemap\Entity\SimpleSitemapInterface;
 use Drupal\taxonomy\TermInterface;
 use Drupal\views\Plugin\views\query\QueryPluginBase;
 use Drupal\views\ViewExecutable;
@@ -47,6 +48,72 @@ function indart_catalog_preprocess_paragraph(array &$variables): void {
   }
   $langcode = \Drupal::languageManager()->getCurrentLanguage()->getId();
   $variables["fabric_collections"] = \Drupal::service("indart_catalog.fabric_collection_list_builder")->build($langcode, $paragraph);
+}
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * A category with no published products stays reachable as a tab, but it is
+ * not an indexable page.
+ */
+function indart_catalog_page_attachments(array &$attachments): void {
+  $term = \Drupal::routeMatch()->getParameter("taxonomy_term");
+  if (!$term instanceof TermInterface || $term->bundle() !== "category") {
+    return;
+  }
+  if (!\Drupal::hasService("indart_catalog.category_term_view_model_builder")) {
+    return;
+  }
+  if (\Drupal::service("indart_catalog.category_term_view_model_builder")->hasPublishedProducts($term)) {
+    return;
+  }
+  $attachments["#attached"]["html_head"][] = [
+    [
+      "#tag" => "meta",
+      "#attributes" => [
+        "name" => "robots",
+        "content" => "noindex, follow",
+      ],
+    ],
+    "indart_category_noindex",
+  ];
+}
+
+/**
+ * Implements hook_simple_sitemap_links_alter().
+ *
+ * Categories with no published products are omitted, and the front page node
+ * is omitted because its canonical URL is already the site front page.
+ */
+function indart_catalog_simple_sitemap_links_alter(array &$links, SimpleSitemapInterface $sitemap): void {
+  if (!\Drupal::hasService("indart_catalog.category_term_view_model_builder")) {
+    return;
+  }
+  $builder = \Drupal::service("indart_catalog.category_term_view_model_builder");
+  $storage = \Drupal::entityTypeManager()->getStorage("taxonomy_term");
+  $front = (string) \Drupal::config("system.site")->get("page.front");
+  $indexable = [];
+  foreach ($links as $key => $link) {
+    $info = $link["meta"]["entity_info"] ?? [];
+    if (($info["entity_type"] ?? "") === "node" && "/node/" . ($info["id"] ?? "") === $front) {
+      $path = (string) parse_url((string) ($link["url"] ?? ""), PHP_URL_PATH);
+      if (preg_match("#/node/" . (int) $info["id"] . "$#", $path)) {
+        unset($links[$key]);
+        continue;
+      }
+    }
+    if (($info["entity_type"] ?? "") !== "taxonomy_term" || ($info["bundle"] ?? "") !== "category") {
+      continue;
+    }
+    $id = (int) ($info["id"] ?? 0);
+    if (!array_key_exists($id, $indexable)) {
+      $term = $storage->load($id);
+      $indexable[$id] = $term instanceof TermInterface && $term->isPublished() && $builder->hasPublishedProducts($term);
+    }
+    if (!$indexable[$id]) {
+      unset($links[$key]);
+    }
+  }
 }
 
 /**

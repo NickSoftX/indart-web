@@ -7,7 +7,9 @@ dependencies:
     - field.field.taxonomy_term.category.field_card_image
     - field.field.taxonomy_term.category.field_card_subtitle
     - field.field.taxonomy_term.category.field_card_tagline
+    - field.field.taxonomy_term.category.field_display_title
     - field.field.taxonomy_term.category.field_intro
+    - field.field.taxonomy_term.category.field_title_emphasis
     - field.field.taxonomy_term.category.field_show_on_home
     - taxonomy.vocabulary.category
   module:
@@ -28,7 +30,9 @@ hidden:
   field_card_image: true
   field_card_subtitle: true
   field_card_tagline: true
+  field_display_title: true
   field_intro: true
+  field_title_emphasis: true
   field_needs_translation: true
   field_show_on_home: true
   langcode: true

@@ -7,3 +7,4 @@ dependencies:
   - drupal:block_content
   - indart_site
   - drupal:webform
+  - simple_sitemap:simple_sitemap

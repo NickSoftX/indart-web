@@ -6,7 +6,9 @@ dependencies:
     - field.field.taxonomy_term.category.field_card_image
     - field.field.taxonomy_term.category.field_card_subtitle
     - field.field.taxonomy_term.category.field_card_tagline
+    - field.field.taxonomy_term.category.field_display_title
     - field.field.taxonomy_term.category.field_intro
+    - field.field.taxonomy_term.category.field_title_emphasis
     - field.field.taxonomy_term.category.field_card_tag
     - field.field.taxonomy_term.category.field_components
     - field.field.taxonomy_term.category.field_show_on_home
@@ -100,6 +102,22 @@ content:
     region: content
     settings:
       include_locked: true
+    third_party_settings: {  }
+  field_display_title:
+    type: string_textarea
+    weight: -19
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings: {  }
+  field_title_emphasis:
+    type: string_textfield
+    weight: -18
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   name:
     type: string_textfield

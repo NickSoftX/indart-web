@@ -1,0 +1,19 @@
+uuid: 018ebfa6-efca-46c8-aa41-1e0fa687bcf1
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_title_emphasis
+    - taxonomy.vocabulary.category
+id: taxonomy_term.category.field_title_emphasis
+field_name: field_title_emphasis
+entity_type: taxonomy_term
+bundle: category
+label: 'Cuvânt evidențiat'
+description: 'Fragmentul din titlul afișat care apare verde. Trebuie să fie scris identic în titlu.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

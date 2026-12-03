@@ -65,8 +65,7 @@ final class CategoryTermViewModelBuilder {
           "context" => "indart",
           "langcode" => $langcode,
         ]),
-      "title_prefix" => $heading["prefix"],
-      "title_em" => $heading["em"],
+      "heading" => $heading,
       "lead" => $introLead !== "" ? $introLead : ($subtitle !== "" ? $subtitle : $this->plainDescription($term)),
       "count_label" => $this->countLabel($count, $langcode),
       "description" => $this->description($term),
@@ -295,25 +294,65 @@ final class CategoryTermViewModelBuilder {
   }
 
   /**
-   * Heading lines stored as "prefix|em" on field_card_tagline.
+   * Whether the category page shows at least one published product.
    *
-   * A newline in the prefix breaks before the emphasised word. When the
-   * tagline has no "|", the heading stays "prefix<br>term label".
+   * Descendants count. An empty parent whose children have products is
+   * indexable; an empty subcategory is not.
+   */
+  public function hasPublishedProducts(TermInterface $term): bool {
+    $ids = $this->productTermIds($term);
+    if ($ids === []) {
+      return FALSE;
+    }
+    $nids = $this->entityTypeManager->getStorage("node")->getQuery()
+      ->condition("type", "product")
+      ->condition("status", 1)
+      ->condition("field_category.target_id", $ids, "IN")
+      ->accessCheck(FALSE)
+      ->range(0, 1)
+      ->execute();
+    return $nids !== [];
+  }
+
+  /**
+   * H1 lines from the display title, with the emphasis phrase wrapped.
    *
-   * @return array{prefix: string, em: string}
-   *   Prefix (may contain newlines) and the emphasised last line.
+   * An empty display title falls back to the term name, with no prefix and
+   * no emphasised word.
+   *
+   * @return list<array{before: string, em: string, after: string}>
+   *   One entry per visual line. Empty when the term name should be used.
    */
   private function heading(TermInterface $term): array {
-    $tagline = $term->hasField("field_card_tagline") ? trim((string) $term->get("field_card_tagline")->value) : "";
-    if (str_contains($tagline, "|")) {
-      [$prefix, $em] = explode("|", $tagline, 2);
-      return ["prefix" => $prefix, "em" => $em];
+    if (!$term->hasField("field_display_title") || $term->get("field_display_title")->isEmpty()) {
+      return [];
     }
-    $words = preg_split("/\s+/u", trim((string) $term->label())) ?: [];
-    $prefix = count($words) < 2
-      ? (string) $this->configFactory->get("indart_site.settings")->get("category_title_prefix")
-      : "";
-    return ["prefix" => $prefix, "em" => ""];
+    $title = trim((string) $term->get("field_display_title")->value);
+    if ($title === "") {
+      return [];
+    }
+    $emphasis = $term->hasField("field_title_emphasis") ? trim((string) $term->get("field_title_emphasis")->value) : "";
+    $lines = preg_split("/\r\n|\n|\r/u", $title) ?: [];
+    $wrapped = FALSE;
+    $heading = [];
+    foreach ($lines as $line) {
+      $before = $line;
+      $em = "";
+      $after = "";
+      if (!$wrapped && $emphasis !== "" && str_contains($line, $emphasis)) {
+        $position = mb_strpos($line, $emphasis);
+        $before = mb_substr($line, 0, $position);
+        $em = $emphasis;
+        $after = mb_substr($line, $position + mb_strlen($emphasis));
+        $wrapped = TRUE;
+      }
+      $heading[] = [
+        "before" => $before,
+        "em" => $em,
+        "after" => $after,
+      ];
+    }
+    return $heading;
   }
 
   /**

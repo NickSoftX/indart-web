@@ -16,6 +16,8 @@ use Drupal\node\NodeInterface;
 use Drupal\menu_link_content\MenuLinkContentInterface;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\paragraphs\ParagraphInterface;
+use Drupal\pathauto\PathautoState;
+use Drupal\redirect\Entity\Redirect;
 use Drupal\taxonomy\TermInterface;
 
 /**
@@ -3841,6 +3843,256 @@ function indart_site_deploy_category_dormitor_blocks(): string {
     }
   }
   return 'dormitor blocks: ' . $updated;
+}
+
+/**
+ * Sets category H1s, retires empty top-level terms, and regenerates aliases.
+ */
+function indart_site_deploy_category_index(): string {
+  $titles = [
+    'Dormitor' => ["Mobilă pentru\ndormitor.", 'dormitor.', "Мебель\nдля спальни.", 'спальни.'],
+    'Mobilier tapițat' => ["Mobilier\ntapițat.", 'tapițat.', "Мягкая\nмебель.", 'мебель.'],
+    'Dulapuri' => ["Dulapuri și\ndressinguri.", 'dressinguri.', "Шкафы и\nгардеробные.", 'гардеробные.'],
+    'Mobilier living' => ["Mobilier pentru\nliving.", 'living.', "Мебель для\nгостиной.", 'гостиной.'],
+    'Home office' => ["Mobilier pentru\nbirou.", 'birou.', "Мебель для\nкабинета.", 'кабинета.'],
+    'Mobilier comercial' => ["Mobilier\ncomercial.", 'comercial.', "Коммерческая\nмебель.", 'мебель.'],
+    'Bucătării' => ["Bucătării\nla comandă.", 'la comandă.', "Кухни\nна заказ.", 'на заказ.'],
+    'Camera copiilor' => ["Mobilier pentru\ncamera copiilor.", 'camera copiilor.', "Мебель для\nдетской.", 'детской.'],
+    'Hol de intrare' => ["Mobilier pentru\nhol.", 'hol.', "Мебель для\nприхожей.", 'прихожей.'],
+    'Paturi' => ["Paturi pentru\ndormitor.", 'dormitor.', "Кровати для\nспальни.", 'спальни.'],
+    'Saltele' => ["Saltele pentru\ndormitor.", 'dormitor.', "Матрасы для\nспальни.", 'спальни.'],
+    'Seturi pentru dormitor' => ["Seturi pentru\ndormitor.", 'dormitor.', "Гарнитуры для\nспальни.", 'спальни.'],
+    'Paturi single' => ["Paturi\nsingle.", 'single.', "Односпальные\nкровати.", 'кровати.'],
+    'Paturi tapițate' => ["Paturi\ntapițate.", 'tapițate.', "Мягкие\nкровати.", 'кровати.'],
+    'Canapele extensibile' => ["Canapele\nextensibile.", 'extensibile.', "Раскладные\nдиваны.", 'диваны.'],
+    'Canapele lounge' => ["Canapele\nlounge.", 'lounge.', "Лаунж\nдиваны.", 'диваны.'],
+    'Canapele modulare' => ["Canapele\nmodulare.", 'modulare.', "Модульные\nдиваны.", 'диваны.'],
+  ];
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $updated = 0;
+  foreach ($storage->loadByProperties(['vid' => 'category']) as $term) {
+    if (!$term instanceof TermInterface || !isset($titles[$term->label()])) {
+      continue;
+    }
+    [$roTitle, $roEm, $ruTitle, $ruEm] = $titles[$term->label()];
+    _indart_site_set_display_title($term, $roTitle, $roEm, $ruTitle, $ruEm);
+    $updated++;
+  }
+
+  $dormitorWardrobes = NULL;
+  foreach ($storage->loadByProperties(['vid' => 'category', 'name' => 'Dulapuri']) as $term) {
+    if (!$term instanceof TermInterface) {
+      continue;
+    }
+    $parents = $storage->loadParents($term->id());
+    $parent = $parents ? reset($parents) : NULL;
+    if ($parent instanceof TermInterface && $parent->label() === 'Dormitor') {
+      $dormitorWardrobes = $term;
+      _indart_site_set_display_title($term, "Dulapuri pentru\ndormitor.", 'dormitor.', "Шкафы для\nспальни.", 'спальни.');
+      $updated++;
+    }
+  }
+  unset($dormitorWardrobes);
+
+  $generator = \Drupal::service('pathauto.generator');
+  foreach ($storage->loadTree('category', 0, NULL, TRUE) as $term) {
+    if (!$term instanceof TermInterface || !$term->isPublished()) {
+      continue;
+    }
+    $term->path->pathauto = PathautoState::CREATE;
+    $generator->updateEntityAlias($term, 'bulkupdate', ['force' => TRUE]);
+    if ($term->hasTranslation('ru')) {
+      $translation = $term->getTranslation('ru');
+      $translation->path->pathauto = PathautoState::CREATE;
+      $generator->updateEntityAlias($translation, 'bulkupdate', ['force' => TRUE]);
+    }
+  }
+
+  $nodes = \Drupal::entityTypeManager()->getStorage('node');
+  foreach ($nodes->loadByProperties(['type' => 'product']) as $node) {
+    if (!$node instanceof NodeInterface) {
+      continue;
+    }
+    $node->path->pathauto = PathautoState::CREATE;
+    $generator->updateEntityAlias($node, 'bulkupdate', ['force' => TRUE]);
+    if ($node->hasTranslation('ru')) {
+      $translation = $node->getTranslation('ru');
+      $translation->path->pathauto = PathautoState::CREATE;
+      $generator->updateEntityAlias($translation, 'bulkupdate', ['force' => TRUE]);
+    }
+    $updated++;
+  }
+
+  $kitchens = NULL;
+  foreach ($nodes->loadByProperties(['type' => 'page', 'title' => 'Bucătării la comandă']) as $node) {
+    if (!$node instanceof NodeInterface) {
+      continue;
+    }
+    if (!$node->isPublished()) {
+      $node->path->pathauto = PathautoState::SKIP;
+      $node->setNewRevision(FALSE);
+      $node->save();
+      $aliases = \Drupal::entityTypeManager()->getStorage('path_alias')->loadByProperties([
+        'path' => '/node/' . $node->id(),
+      ]);
+      foreach ($aliases as $alias) {
+        $alias->delete();
+      }
+      continue;
+    }
+    $kitchens = $node;
+  }
+  if ($kitchens instanceof NodeInterface) {
+    _indart_site_delete_redirect('bucatarii', 'ro');
+    $kitchens->set('path', ['alias' => '/bucatarii', 'pathauto' => PathautoState::SKIP]);
+    $kitchens->setNewRevision(FALSE);
+    $kitchens->save();
+    $alias_storage = \Drupal::entityTypeManager()->getStorage('path_alias');
+    foreach ($alias_storage->loadByProperties(['path' => '/node/' . $kitchens->id(), 'langcode' => 'ro']) as $alias) {
+      if ($alias->getAlias() === '/bucatarii-la-comanda') {
+        $alias->delete();
+      }
+    }
+    _indart_site_ensure_redirect('bucatarii-la-comanda', '/node/' . $kitchens->id(), 'ro');
+    _indart_site_ensure_redirect('catalog/bucatarii', '/node/' . $kitchens->id(), 'ro');
+    _indart_site_ensure_redirect('catalog/kukhni', '/node/' . $kitchens->id(), 'ru');
+  }
+
+  foreach (['Bucătării', 'Camera copiilor', 'Hol de intrare'] as $name) {
+    foreach ($storage->loadByProperties(['vid' => 'category', 'name' => $name]) as $term) {
+      if (!$term instanceof TermInterface) {
+        continue;
+      }
+      $term->setUnpublished();
+      $term->path->pathauto = PathautoState::SKIP;
+      $term->setNewRevision(FALSE);
+      $term->save();
+      if ($term->hasTranslation('ru')) {
+        $translation = $term->getTranslation('ru');
+        $translation->setUnpublished();
+        $translation->path->pathauto = PathautoState::SKIP;
+        $translation->setNewRevision(FALSE);
+        $translation->save();
+      }
+      $aliases = \Drupal::entityTypeManager()->getStorage('path_alias')->loadByProperties([
+        'path' => '/taxonomy/term/' . $term->id(),
+      ]);
+      foreach ($aliases as $alias) {
+        $alias->delete();
+      }
+      $updated++;
+    }
+  }
+
+  _indart_site_flatten_redirects();
+  if (\Drupal::hasService('simple_sitemap.generator')) {
+    // Deploy hooks run before the cache rebuild, so the new sitemap alter is
+    // not in the cached implementation list yet.
+    \Drupal::moduleHandler()->resetImplementations();
+    $generator = \Drupal::service('simple_sitemap.generator');
+    $generator->rebuildQueue();
+    $worker = \Drupal::service('simple_sitemap.queue_worker');
+    $guard = 0;
+    do {
+      $before = $worker->getQueuedElementCount(TRUE) ?? 0;
+      $generator->generate('backend');
+      $after = $worker->getQueuedElementCount(TRUE) ?? 0;
+      $guard++;
+    } while ($after > 0 && $after < $before && $guard < 30);
+  }
+  return 'category index: ' . $updated;
+}
+
+/**
+ * Stores the H1 and its emphasised phrase on both languages of a term.
+ */
+function _indart_site_set_display_title(TermInterface $term, string $roTitle, string $roEm, string $ruTitle, string $ruEm): void {
+  if (!$term->hasField('field_display_title')) {
+    return;
+  }
+  $term = $term->getUntranslated();
+  $term->set('field_display_title', $roTitle);
+  $term->set('field_title_emphasis', $roEm);
+  if ($term->hasField('field_card_tagline') && str_contains((string) $term->get('field_card_tagline')->value, '|')) {
+    $term->set('field_card_tagline', NULL);
+  }
+  $term->setNewRevision(FALSE);
+  $term->save();
+  $translation = _indart_site_ru_translation($term);
+  $translation->set('field_display_title', $ruTitle);
+  $translation->set('field_title_emphasis', $ruEm);
+  if ($translation->hasField('field_card_tagline') && str_contains((string) $translation->get('field_card_tagline')->value, '|')) {
+    $translation->set('field_card_tagline', NULL);
+  }
+  $translation->setNewRevision(FALSE);
+  $translation->save();
+}
+
+/**
+ * Adds a 301 when that source does not already redirect.
+ */
+function _indart_site_ensure_redirect(string $source, string $uri, string $langcode): void {
+  $existing = \Drupal::entityTypeManager()->getStorage('redirect')->loadByProperties([
+    'redirect_source__path' => $source,
+    'language' => $langcode,
+  ]);
+  if ($existing) {
+    $redirect = reset($existing);
+    $redirect->setRedirect($uri);
+    $redirect->setStatusCode(301);
+    $redirect->save();
+    return;
+  }
+  Redirect::create([
+    'redirect_source' => $source,
+    'redirect_redirect' => 'internal:' . $uri,
+    'language' => $langcode,
+    'status_code' => 301,
+  ])->save();
+}
+
+/**
+ * Removes one redirect source so a real alias can take the path.
+ */
+function _indart_site_delete_redirect(string $source, string $langcode): void {
+  $existing = \Drupal::entityTypeManager()->getStorage('redirect')->loadByProperties([
+    'redirect_source__path' => $source,
+    'language' => $langcode,
+  ]);
+  foreach ($existing as $redirect) {
+    $redirect->delete();
+  }
+}
+
+/**
+ * Points redirects that land on another redirect straight at the final path.
+ */
+function _indart_site_flatten_redirects(): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('redirect');
+  $bySource = [];
+  foreach ($storage->loadMultiple() as $redirect) {
+    $bySource[$redirect->getSource()['path'] . '|' . $redirect->language()->getId()] = $redirect;
+  }
+  foreach ($bySource as $redirect) {
+    $target = (string) ($redirect->getRedirect()['uri'] ?? '');
+    $langcode = $redirect->language()->getId();
+    $guard = 0;
+    while ($guard < 6 && str_starts_with($target, 'internal:/')) {
+      $path = ltrim(substr($target, strlen('internal:')), '/');
+      $path = preg_replace('/[?#].*$/', '', $path) ?? $path;
+      $next = $bySource[$path . '|' . $langcode] ?? $bySource[$path . '|und'] ?? NULL;
+      if (!$next || $next->id() === $redirect->id()) {
+        break;
+      }
+      $target = (string) ($next->getRedirect()['uri'] ?? '');
+      $guard++;
+    }
+    $current = (string) ($redirect->getRedirect()['uri'] ?? '');
+    if ($target !== '' && $target !== $current) {
+      $redirect->setRedirect(str_starts_with($target, 'internal:') ? substr($target, strlen('internal:')) : $target);
+      $redirect->save();
+    }
+  }
 }
 
 /**

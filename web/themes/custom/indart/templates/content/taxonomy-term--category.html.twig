@@ -1,9 +1,6 @@
 {{ attach_library('indart/ds-catalog') }}
 {{ attach_library('indart/ds-intro') }}
 {% set cat = category|default({}) %}
-{% set title_words = cat.title|default(name)|split(' ') %}
-{% set title_last = title_words|last %}
-{% set title_rest = title_words|slice(0, title_words|length - 1)|join(' ') %}
 
 <section class="ds-intro df" data-ds="intro">
   <div class="ds-wrap">
@@ -13,10 +10,10 @@
           <p class="ds-eyebrow">{{ cat.eyebrow }}</p>
         {% endif %}
         <h1 class="ds-t-h1">
-          {% if cat.title_em %}
-            {% for line in cat.title_prefix|split('\n') %}{% if not loop.first %}<br>{% endif %}{{ line }}{% if loop.last %}<em>{{ cat.title_em }}</em>{% endif %}{% endfor %}
+          {% if cat.heading %}
+            {% for line in cat.heading %}{% if not loop.first %}<br>{% endif %}{{ line.before }}{% if line.em %}<em>{{ line.em }}</em>{% endif %}{{ line.after }}{% endfor %}
           {% else %}
-            {% if cat.title_prefix %}{{ cat.title_prefix }}<br>{% elseif title_rest %}{{ title_rest }}<br>{% endif %}<em>{{ title_last }}</em>
+            {{ cat.title|default(name) }}
           {% endif %}
         </h1>
       </div>
