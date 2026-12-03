@@ -79,8 +79,10 @@
         {% endif %}
         <div class="ds-buy__actions">
           <a class="ds-btn ds-btn--dark" href="#oferta" data-scroll-offer>{{ 'Solicită oferta pentru @product'|t({'@product': product.title}, {'context': 'indart'}) }}</a>
-          {% if product.messenger.viber %}
+          {% if product.messenger.whatsapp or product.messenger.telegram or product.messenger.viber %}
             <div class="ds-buy__msg">
+              {% if product.messenger.whatsapp %}<a href="{{ product.messenger.whatsapp }}"><i style="background:#3fb94f"></i>WhatsApp</a>{% endif %}
+              {% if product.messenger.telegram %}<a href="{{ product.messenger.telegram }}"><i style="background:#2aa1da"></i>Telegram</a>{% endif %}
               {% if product.messenger.viber %}<a href="{{ product.messenger.viber }}"><i style="background:#7d5bbe"></i>Viber</a>{% endif %}
             </div>
           {% endif %}

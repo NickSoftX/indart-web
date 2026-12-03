@@ -207,26 +207,6 @@ function indart_site_normalize_lead_webform_form(array &$form, string $webformId
     $elements["source"]["#default_value"] = $source;
     $elements["source"]["#value"] = $source;
   }
-  if (isset($elements["consent"]) && is_array($elements["consent"])) {
-    if (str_starts_with($langcode, "ru")) {
-      $elements["consent"]["#title"] = 'Я согласен(-на) на обработку данных согласно <a href="/ru/politika-konfidentsialnosti">политике конфиденциальности</a>.';
-    }
-    else {
-      $elements["consent"]["#title"] = (string) \Drupal::translation()->translate(
-        'Sunt de acord cu prelucrarea datelor conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>.',
-        [],
-        ["context" => "indart", "langcode" => $langcode]
-      );
-    }
-  }
-  if (str_starts_with($langcode, "ru")) {
-    if (isset($elements["message"]) && is_array($elements["message"])) {
-      $elements["message"]["#placeholder"] = "Размер, обивка, адрес доставки…";
-    }
-    if (isset($elements["actions"]) && is_array($elements["actions"])) {
-      $elements["actions"]["#submit__label"] = "Отправить запрос";
-    }
-  }
   if (isset($elements["topic"]) && ($elements["topic"]["#type"] ?? "") === "select") {
     unset($elements["topic"]["#empty_option"], $elements["topic"]["#empty_value"]);
     if (($elements["topic"]["#default_value"] ?? "") === "") {
@@ -268,19 +248,6 @@ function indart_site_normalize_lead_webform_form(array &$form, string $webformId
   if ($productLabel !== "") {
     indart_site_set_webform_element_value($elements, "product", $productLabel);
     indart_site_set_webform_element_value($form, "product", $productLabel);
-  }
-  // Honeypot must stay active server-side, but never visible in the UI.
-  if (isset($elements["url"]) && is_array($elements["url"])) {
-    $elements["url"]["#access"] = FALSE;
-  }
-  if (isset($form["url"]) && is_array($form["url"])) {
-    $form["url"]["#access"] = FALSE;
-  }
-  if (isset($elements["company_website"]) && is_array($elements["company_website"])) {
-    $elements["company_website"]["#access"] = FALSE;
-  }
-  if (isset($form["company_website"]) && is_array($form["company_website"])) {
-    $form["company_website"]["#access"] = FALSE;
   }
 }
 

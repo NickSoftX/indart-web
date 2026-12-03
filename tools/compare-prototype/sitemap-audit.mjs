@@ -120,7 +120,7 @@ function checkImages(url, html, problems) {
 }
 
 // ---- product prices and gallery images ------------------------------------------------------
-const products = [];   // { url, title, chips: [{ price, label }], ids: Set }
+const products = [];   // { url, title, chips: [{ price, label, sku }], ids: Set }
 const cards = [];      // { url, href, price }
 const priceOf = (text) => Number(String(text).replace(/[^\d]/g, '')) || 0;
 const sectionHtml = (html, name) => html.match(new RegExp(`<section[^>]*data-ds="${name}"[\\s\\S]*?</section>`, 'i'))?.[0] ?? '';
@@ -128,8 +128,8 @@ const sectionHtml = (html, name) => html.match(new RegExp(`<section[^>]*data-ds=
 function collectCatalogData(url, html) {
   const path = new URL(url).pathname;
   if (/data-ds="gallery-buy"/.test(html)) {
-    const chips = [...sectionHtml(html, 'gallery-buy').matchAll(/<button[^>]*data-v-pick[^>]*data-price="([^"]*)"[^>]*data-label="([^"]*)"/gi)]
-      .map((m) => ({ price: priceOf(decode(m[1])), label: decode(m[2]) }));
+    const chips = [...sectionHtml(html, 'gallery-buy').matchAll(/<button[^>]*data-v-pick[^>]*data-price="([^"]*)"[^>]*data-label="([^"]*)"[^>]*?(?:data-erp="([^"]*)")?/gi)]
+      .map((m) => ({ price: priceOf(decode(m[1])), label: decode(m[2]), sku: decode(m[3] ?? '').trim() }));
     const title = decode((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '').replace(/<[^>]*>/g, '').trim());
     const ids = new Set();
     // Gallery column of gallery-buy (not the fabric swatches in <aside>), variant cards and interior.
@@ -155,6 +155,31 @@ function productProblems() {
   const minByPath = new Map();
   for (const p of products) {
     const priced = p.chips.filter((c) => c.price > 0);
+    const bySku = new Map();
+    for (const chip of p.chips) {
+      if (!chip.sku) continue;
+      bySku.set(chip.sku, (bySku.get(chip.sku) || 0) + 1);
+      const sizeMatch = chip.label.match(/(\d{2,4})\s*[×x]/u);
+      const skuMatch = chip.sku.match(/(\d{2,4})([A-Za-z]+)?$/);
+      if (sizeMatch && skuMatch) {
+        const sizeRaw = Number(sizeMatch[1]);
+        const skuRaw = Number(skuMatch[1]);
+        const sizeNorm = sizeRaw >= 100 ? Math.round(sizeRaw / 10) : sizeRaw;
+        const skuNorm = skuRaw >= 100 ? Math.round(skuRaw / 10) : skuRaw;
+        if (sizeNorm > 0 && skuNorm > 0 && sizeNorm !== skuNorm) {
+          add(p.url, `sku "${chip.sku}" does not match label "${chip.label}"`);
+        }
+      }
+      const extraLabel = /\+\s*(ladă|ящик)/iu.test(chip.label);
+      if (extraLabel && !/(?:L|PLUS)\b/i.test(chip.sku)) {
+        add(p.url, `extra variant "${chip.label}" should use a dedicated SKU (got "${chip.sku}")`);
+      }
+    }
+    for (const [sku, count] of bySku.entries()) {
+      if (count > 1) {
+        add(p.url, `sku "${sku}" is duplicated across variants`);
+      }
+    }
     if (priced.length) minByPath.set(p.path, Math.min(...priced.map((c) => c.price)));
     // Larger size, higher price: compare variants that differ in their first number; "+ …" extras are skipped.
     const sized = priced.filter((c) => !/\+/.test(c.label)).map((c) => ({ ...c, size: Number((c.label.match(/\d+(?:[.,]\d+)?/)?.[0] ?? '').replace(',', '.')) })).filter((c) => c.size > 0);

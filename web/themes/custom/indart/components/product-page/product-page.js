@@ -590,9 +590,6 @@
     const lang = (document.documentElement.getAttribute("lang") || "ro").toLowerCase();
     const currency = lang.startsWith("ru") ? "лей" : "lei";
     const productName = (root.querySelector(".ds-buy h1")?.textContent || "").trim();
-    const productType = (root.querySelector(".ds-buy__kind")?.textContent || "")
-      .split("·")[0]
-      .trim();
     const state = {
       variantId: "",
       fabric: "",
@@ -657,14 +654,6 @@
         setValue("product", productSummary);
       }
     };
-
-    // Keep the initial readonly value aligned with the approved prototype baseline.
-    if (offerForm instanceof HTMLFormElement) {
-      const initialProduct = offerForm.querySelector('input[name="product"]');
-      if (initialProduct instanceof HTMLInputElement && initialProduct.value.trim() === productName && productType !== "") {
-        initialProduct.value = `${productType} ${productName}`.trim();
-      }
-    }
 
     const dispatchVariantChange = (updateUrl = true, syncProduct = true) => {
       const variant = variants.get(state.variantId);
@@ -909,7 +898,7 @@
       state.galleryIndex = Math.max(thumbs.findIndex((thumb) => thumb.getAttribute("aria-current") === "true"), 0);
       goGallery(state.galleryIndex);
     }
-    dispatchVariantChange(false, false);
+    dispatchVariantChange(false);
   };
 
   Drupal.behaviors.indartProductPage = {

@@ -16,6 +16,7 @@ elements: |-
     '#type': textarea
     '#title': Комментарий
     '#rows': 3
+    '#placeholder': 'Размер, обивка, адрес доставки…'
   variant_id:
     '#type': hidden
     '#title': 'ID варианта'
@@ -24,7 +25,7 @@ elements: |-
     '#title': Язык
   consent:
     '#type': checkbox
-    '#title': 'Я согласен(-на) на обработку данных согласно <a href="/ru/politika-konfidentsialnosti">политике конфиденциальности</a>'
+    '#title': 'Я согласен(-на) на обработку данных согласно <a href="/ru/politika-konfidentsialnosti">политике конфиденциальности</a>.'
     '#required': true
   actions:
     '#type': webform_actions

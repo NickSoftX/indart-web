@@ -464,7 +464,7 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
   }
 
   /**
-   * Resolve source product node from webform source entity or page URL.
+   * Resolve source product node from webform source entity.
    */
   private function resolveSourceProductNode(WebformSubmissionInterface $submission): ?NodeInterface {
     $source = method_exists($submission, 'getSourceEntity') ? $submission->getSourceEntity() : NULL;
@@ -492,6 +492,8 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
         continue;
       }
       $collection = $collection->hasTranslation($langcode) ? $collection->getTranslation($langcode) : $collection;
+      $collectionName = trim((string) $collection->label());
+      $collectionKey = mb_strtolower($collectionName);
       if (!$collection->hasField('field_swatches') || $collection->get('field_swatches')->isEmpty()) {
         continue;
       }
@@ -504,7 +506,9 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
         if ($label === '') {
           continue;
         }
-        if (mb_strtolower($label) === $matchKey) {
+        $labelKey = mb_strtolower($label);
+        $fullKey = trim($collectionKey . ' ' . $labelKey);
+        if ($labelKey === $matchKey || $fullKey === $matchKey) {
           return $label;
         }
       }

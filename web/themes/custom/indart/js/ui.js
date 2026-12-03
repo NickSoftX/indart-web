@@ -44,14 +44,10 @@
       });
 
       once("indart-product-readonly-label", "[data-product-page]", context).forEach((root) => {
-        const input = document.querySelector('[data-ds="offer-form"] input[name="product"]');
         const title = (root.querySelector(".ds-buy h1")?.textContent || "").trim();
-        const kind = (root.querySelector(".ds-buy__kind")?.textContent || "").split("·")[0].trim();
-        if (!(input instanceof HTMLInputElement) || title === "" || kind === "") {
+        if (title === "") {
           return;
         }
-        input.value = `${kind} ${title}`.trim();
-
         if ((document.documentElement.lang || "").toLowerCase().startsWith("ru")) {
           const offerTitle = document.querySelector('[data-ds="offer-form"] .ds-t-h2');
           if (offerTitle && offerTitle.firstChild && offerTitle.firstChild.nodeType === Node.TEXT_NODE) {

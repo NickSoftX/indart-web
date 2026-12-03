@@ -5207,3 +5207,69 @@ function indart_site_deploy_variants_prices_media(): string {
   drupal_flush_all_caches();
   return 'variants, prices, alts, images: ' . $count;
 }
+
+/**
+ * Keep Venezia ERP variant codes aligned with labels.
+ */
+function indart_site_deploy_venezia_erp_codes(): string {
+  $nodes = \Drupal::entityTypeManager()->getStorage('node');
+  $found = $nodes->loadByProperties(['type' => 'product', 'title' => 'Venezia']);
+  /** @var \Drupal\node\NodeInterface|false $node */
+  $node = reset($found);
+  if (!$node) {
+    return 'venezia not found';
+  }
+
+  $updates = 0;
+  foreach ($node->getUntranslated()->get('field_variants')->referencedEntities() as $paragraph) {
+    if ($paragraph->bundle() !== 'product_variant') {
+      continue;
+    }
+    $changed = FALSE;
+    $setCode = static function (\Drupal\paragraphs\ParagraphInterface $entity, string $code) use (&$updates, &$changed): void {
+      $current = trim((string) ($entity->get('field_erp_item_code')->value ?? ''));
+      if ($current === $code) {
+        return;
+      }
+      $entity->set('field_erp_item_code', $code);
+      $updates++;
+      $changed = TRUE;
+    };
+
+    $base = $paragraph->getUntranslated();
+    $name = mb_strtolower(trim((string) ($base->get('field_name')->value ?? '')));
+    $label = mb_strtolower(trim((string) ($base->get('field_option_label')->value ?? '')));
+    $code = '';
+    if (str_contains($name, '+ ladă') || str_contains($label, '+ ladă') || str_contains($label, '+ ящик')) {
+      $code = 'VNZ16L';
+    }
+    elseif (str_contains($name, '1.4') || str_contains($label, '140 × 200')) {
+      $code = 'VNZ14';
+    }
+    elseif (str_contains($name, '1.6') || str_contains($label, '160 × 200')) {
+      $code = 'VNZ16';
+    }
+    elseif (str_contains($name, '1.8') || str_contains($label, '180 × 200')) {
+      $code = 'VNZ18';
+    }
+
+    if ($code === '') {
+      continue;
+    }
+    $setCode($base, $code);
+    if ($paragraph->hasTranslation('ru')) {
+      $setCode($paragraph->getTranslation('ru'), $code);
+    }
+    if ($changed) {
+      $paragraph->setNewRevision(FALSE);
+      $paragraph->save();
+    }
+  }
+
+  if ($updates > 0) {
+    $node->setNewRevision(FALSE);
+    $node->save();
+    drupal_flush_all_caches();
+  }
+  return "venezia erp codes updated: {$updates}";
+}

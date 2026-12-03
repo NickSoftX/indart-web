@@ -9,6 +9,8 @@ use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\node\NodeInterface;
+use Drupal\paragraphs\ParagraphInterface;
+use Drupal\taxonomy\TermInterface;
 use Drupal\webform\Entity\Webform;
 use Drupal\webform\Entity\WebformSubmission;
 
@@ -87,10 +89,14 @@ final class ProductSupportBuilder {
     $productTitle = trim((string) $node->label());
     $productLabel = trim($typeLabel !== "" ? $typeLabel . " " . $productTitle : $productTitle);
 
+    $defaultVariant = $this->defaultVariant($node, $langcode);
+    $defaultFabric = $this->defaultFabric($node, $langcode);
+    $summary = $this->productSummary($productTitle, $defaultVariant["label"], $defaultFabric, $defaultVariant["price_display"]);
+
     $submission->setData([
-      "product" => $productLabel,
-      "variant_id" => "",
-      "fabric" => "",
+      "product" => $summary !== "" ? $summary : $productLabel,
+      "variant_id" => $defaultVariant["id"],
+      "fabric" => $defaultFabric,
     ]);
 
     $form = $this->entityFormBuilder->getForm($submission, "add");
@@ -142,6 +148,106 @@ final class ProductSupportBuilder {
   private function fileExistsLocally(string $uri): bool {
     $realPath = $this->fileSystem->realpath($uri);
     return is_string($realPath) && $realPath !== "" && is_file($realPath);
+  }
+
+  /**
+   * Resolve default variant payload for server-side form prefill.
+   *
+   * @return array{id: string, label: string, price_display: string}
+   *   Default variant id, option label and formatted price.
+   */
+  private function defaultVariant(NodeInterface $node, string $langcode): array {
+    $fallback = ["id" => "", "label" => "", "price_display" => ""];
+    if (!$node->hasField("field_variants") || $node->get("field_variants")->isEmpty()) {
+      return $fallback;
+    }
+    $candidates = [];
+    foreach ($node->get("field_variants")->referencedEntities() as $paragraph) {
+      if (!$paragraph instanceof ParagraphInterface || $paragraph->bundle() !== "product_variant") {
+        continue;
+      }
+      $variant = $paragraph->hasTranslation($langcode) ? $paragraph->getTranslation($langcode) : $paragraph;
+      $isDefault = (bool) ($variant->get("field_is_default")->value ?? FALSE);
+      $name = trim((string) ($variant->get("field_name")->value ?? ""));
+      $label = trim((string) ($variant->get("field_option_label")->value ?? ""));
+      if ($label === "") {
+        $label = $name;
+      }
+      $priceRaw = str_replace(",", ".", trim((string) ($variant->get("field_price")->value ?? "")));
+      $price = (float) preg_replace('/[^0-9.\-]/', "", $priceRaw);
+      $currency = str_starts_with($langcode, "ru") ? "лей" : "lei";
+      $priceDisplay = $price > 0 ? number_format($price, 0, ".", " ") . " " . $currency : "";
+      $candidates[] = [
+        "id" => (string) $paragraph->id(),
+        "label" => $label,
+        "price_display" => $priceDisplay,
+        "price_value" => $price > 0 ? $price : PHP_FLOAT_MAX,
+        "is_default" => $isDefault,
+      ];
+    }
+    if ($candidates === []) {
+      return $fallback;
+    }
+    foreach ($candidates as $candidate) {
+      if (!empty($candidate["is_default"])) {
+        return [
+          "id" => (string) $candidate["id"],
+          "label" => (string) $candidate["label"],
+          "price_display" => (string) $candidate["price_display"],
+        ];
+      }
+    }
+    usort($candidates, static fn(array $a, array $b): int => ($a["price_value"] <=> $b["price_value"]));
+    $first = $candidates[0];
+    return [
+      "id" => (string) $first["id"],
+      "label" => (string) $first["label"],
+      "price_display" => (string) $first["price_display"],
+    ];
+  }
+
+  /**
+   * Resolve default fabric label from the first collection / last swatch.
+   */
+  private function defaultFabric(NodeInterface $node, string $langcode): string {
+    if (!$node->hasField("field_fabric_collections") || $node->get("field_fabric_collections")->isEmpty()) {
+      return "";
+    }
+    $term = $node->get("field_fabric_collections")->entity;
+    if (!$term instanceof TermInterface) {
+      return "";
+    }
+    $term = $term->hasTranslation($langcode) ? $term->getTranslation($langcode) : $term;
+    if (!$term->hasField("field_swatches") || $term->get("field_swatches")->isEmpty()) {
+      return "";
+    }
+    $swatches = $term->get("field_swatches")->referencedEntities();
+    $swatch = end($swatches);
+    if (!$swatch instanceof ParagraphInterface) {
+      $swatch = reset($swatches);
+    }
+    if (!$swatch instanceof ParagraphInterface) {
+      return "";
+    }
+    $swatch = $swatch->hasTranslation($langcode) ? $swatch->getTranslation($langcode) : $swatch;
+    $name = trim((string) ($swatch->get("field_name")->value ?? ""));
+    $group = trim((string) $term->label());
+    if ($name === "") {
+      return $group;
+    }
+    if ($group !== "" && mb_stripos($name, $group) !== 0) {
+      return $group . " " . $name;
+    }
+    return $name;
+  }
+
+  private function productSummary(string $title, string $variantLabel, string $fabric, string $priceDisplay): string {
+    return implode(" · ", array_values(array_filter([
+      trim($title),
+      trim($variantLabel),
+      trim($fabric),
+      trim($priceDisplay),
+    ], static fn(string $value): bool => $value !== "")));
   }
 
 }

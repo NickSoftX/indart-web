@@ -82,6 +82,6 @@ elements: |-
         - lf__row
   actions:
     '#type': webform_actions
-    '#submit__label': 'Trimite mesajul'
+    '#submit__label': 'Отправить сообщение'
 settings:
   confirmation_message: '<div class="ds-form__thanks"><div><h3>Спасибо</h3><p>Сообщение получено командой INDART.</p></div></div>'
