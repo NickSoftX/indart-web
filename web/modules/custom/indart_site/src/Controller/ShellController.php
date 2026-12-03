@@ -7,8 +7,8 @@ namespace Drupal\indart_site\Controller;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\Render\RendererInterface;
+use Drupal\indart_site\Service\PageContextResolver;
 use Drupal\node\NodeInterface;
-use Drupal\path_alias\AliasManagerInterface;
 use Drupal\views\Views;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -22,7 +22,7 @@ final class ShellController extends ControllerBase {
    */
   public function __construct(
     private readonly RendererInterface $renderer,
-    private readonly AliasManagerInterface $aliasManager,
+    private readonly PageContextResolver $pageContextResolver,
     private readonly FileUrlGeneratorInterface $fileUrlGenerator,
   ) {}
 
@@ -32,7 +32,7 @@ final class ShellController extends ControllerBase {
   public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('renderer'),
-      $container->get('path_alias.manager'),
+      $container->get('indart_site.page_context_resolver'),
       $container->get('file_url_generator'),
     );
   }
@@ -75,15 +75,12 @@ final class ShellController extends ControllerBase {
    */
   public function catalog(): array {
     $langcode = $this->languageManager()->getCurrentLanguage()->getId();
-    $internal = $this->aliasManager->getPathByAlias('/catalog', $langcode);
-    if (preg_match('#^/node/(\d+)$#', (string) $internal, $matches)) {
-      $node = $this->entityTypeManager()->getStorage('node')->load((int) $matches[1]);
-      if ($node instanceof NodeInterface && $node->access('view') && $node->isPublished()) {
-        if ($node->hasTranslation($langcode)) {
-          $node = $node->getTranslation($langcode);
-        }
-        return $this->entityTypeManager()->getViewBuilder('node')->view($node);
+    $node = $this->pageContextResolver->nodeFromSetting('catalog_page_uuid');
+    if ($node instanceof NodeInterface && $node->access('view') && $node->isPublished()) {
+      if ($node->hasTranslation($langcode)) {
+        $node = $node->getTranslation($langcode);
       }
+      return $this->entityTypeManager()->getViewBuilder('node')->view($node);
     }
 
     $view = Views::getView('category_cards');

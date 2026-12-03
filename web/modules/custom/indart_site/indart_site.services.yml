@@ -9,7 +9,8 @@ services:
     arguments:
       - '@language_manager'
       - '@entity_type.manager'
-      - '@path_alias.manager'
+      - '@entity.repository'
+      - '@config.factory'
       - '@path.matcher'
       - '@router.admin_context'
       - '@title_resolver'
@@ -43,6 +44,10 @@ services:
     class: Drupal\indart_site\Service\ContactParagraphViewModelBuilder
     arguments:
       - '@string_translation'
+  indart_site.price_formatter:
+    class: Drupal\indart_site\Service\PriceFormatter
+    arguments:
+      - '@string_translation'
   indart_site.page_context_resolver:
     class: Drupal\indart_site\Service\PageContextResolver
     arguments:
@@ -51,6 +56,7 @@ services:
       - '@language_manager'
       - '@path_alias.manager'
       - '@request_stack'
+      - '@entity.repository'
   indart_site.lead_webform_view_builder:
     class: Drupal\indart_site\Service\LeadWebformViewBuilder
     arguments:
@@ -73,6 +79,7 @@ services:
       - '@entity_type.manager'
       - '@file_url_generator'
       - '@file_system'
+      - '@string_translation'
   indart_site.responsive_image_srcset_filter:
     class: Drupal\indart_site\Service\ResponsiveImageSrcsetFilter
     arguments:
@@ -93,6 +100,8 @@ services:
       - '@indart_site.media_render_builder'
       - '@indart_site.page_context_resolver'
       - '@config.factory'
+      - '@language_manager'
+      - '@string_translation'
   indart_site.remaining_pages_view_model_builder:
     class: Drupal\indart_site\Service\RemainingPagesViewModelBuilder
     arguments:

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\indart_site\Service;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
@@ -24,50 +25,60 @@ final class PageContextResolver {
     private readonly LanguageManagerInterface $languageManager,
     private readonly AliasManagerInterface $aliasManager,
     private readonly RequestStack $requestStack,
+    private readonly EntityRepositoryInterface $entityRepository,
   ) {}
+
+  /**
+   * Load a configured landing page by UUID setting.
+   */
+  public function nodeFromSetting(string $settingKey): ?NodeInterface {
+    $uuid = trim((string) ($this->configFactory->get('indart_site.settings')->get($settingKey) ?? ''));
+    if ($uuid === '') {
+      return NULL;
+    }
+    $entity = $this->entityRepository->loadEntityByUuid('node', $uuid);
+    return $entity instanceof NodeInterface ? $entity : NULL;
+  }
+
+  /**
+   * Localized canonical URL for a configured landing page.
+   */
+  public function urlFromSetting(string $settingKey, string $langcode): string {
+    $node = $this->nodeFromSetting($settingKey);
+    $language = $this->languageManager->getLanguage($langcode);
+    if ($node instanceof NodeInterface) {
+      return $node->toUrl('canonical', ['language' => $language])->toString();
+    }
+    return Url::fromRoute('<front>', [], ['language' => $language])->toString();
+  }
 
   /**
    * Resolve localized contact page URL from configured node.
    */
   public function contactUrl(string $langcode): string {
-    $contactNodeId = (int) ($this->configFactory->get("indart_site.settings")->get("contact_page_nid") ?? 0);
-    if ($contactNodeId > 0) {
-      $node = $this->entityTypeManager->getStorage("node")->load($contactNodeId);
-      if ($node instanceof NodeInterface) {
-        return Url::fromRoute("entity.node.canonical", ["node" => (int) $node->id()], [
-          "language" => $this->languageManager->getLanguage($langcode),
-        ])->toString();
-      }
-    }
-
-    return Url::fromRoute("<front>", [], [
-      "language" => $this->languageManager->getLanguage($langcode),
-    ])->toString();
-  }
-
-  /**
-   * System path of the portfolio page, for URL generators to localize.
-   *
-   * The portfolio page is the node behind the Romanian alias /portofoliu. The
-   * URL generator turns /node/N into the alias and prefix of the current
-   * content language, so one value serves RO and RU.
-   */
-  public function portfolioPath(): string {
-    $path = $this->aliasManager->getPathByAlias('/portofoliu', 'ro');
-    return str_starts_with($path, '/node/') ? $path : '/';
+    return $this->urlFromSetting('contact_page_uuid', $langcode);
   }
 
   /**
    * Localized portfolio page URL.
    */
   public function portfolioUrl(string $langcode): string {
-    $path = $this->portfolioPath();
-    if (!preg_match('#^/node/(\d+)$#', $path, $matches)) {
-      return Url::fromRoute('<front>', [], ['language' => $this->languageManager->getLanguage($langcode)])->toString();
-    }
-    return Url::fromRoute('entity.node.canonical', ['node' => (int) $matches[1]], [
-      'language' => $this->languageManager->getLanguage($langcode),
-    ])->toString();
+    return $this->urlFromSetting('portfolio_page_uuid', $langcode);
+  }
+
+  /**
+   * Localized custom-furniture page URL.
+   */
+  public function customFurnitureUrl(string $langcode): string {
+    return $this->urlFromSetting('custom_furniture_page_uuid', $langcode);
+  }
+
+  /**
+   * Localized materials page URL, optionally with a fragment.
+   */
+  public function materialsUrl(string $langcode, string $fragment = ''): string {
+    $url = $this->urlFromSetting('materials_page_uuid', $langcode);
+    return $fragment !== '' ? $url . '#' . $fragment : $url;
   }
 
   /**

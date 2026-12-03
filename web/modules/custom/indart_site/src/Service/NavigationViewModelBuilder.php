@@ -503,10 +503,11 @@ final class NavigationViewModelBuilder {
    * Localized contact page URL from configured node.
    */
   private function contactUrl(string $langcode): string {
-    $contactNodeId = (int) ($this->configFactory->get("indart_site.settings")->get("contact_page_nid") ?? 0);
+    $uuid = trim((string) ($this->configFactory->get("indart_site.settings")->get("contact_page_uuid") ?? ""));
     $language = $this->languageManager->getLanguage($langcode);
-    if ($contactNodeId > 0) {
-      $node = $this->entityTypeManager->getStorage("node")->load($contactNodeId);
+    if ($uuid !== "") {
+      $entities = $this->entityTypeManager->getStorage("node")->loadByProperties(["uuid" => $uuid]);
+      $node = reset($entities) ?: NULL;
       if ($node instanceof NodeInterface) {
         return $node->toUrl("canonical", ["language" => $language])->toString();
       }

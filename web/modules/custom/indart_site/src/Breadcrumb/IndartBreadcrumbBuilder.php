@@ -6,8 +6,10 @@ namespace Drupal\indart_site\Breadcrumb;
 
 use Drupal\Core\Breadcrumb\Breadcrumb;
 use Drupal\Core\Breadcrumb\BreadcrumbBuilderInterface;
+use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Controller\TitleResolverInterface;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\Link;
@@ -17,7 +19,6 @@ use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\Core\Url;
 use Drupal\node\NodeInterface;
-use Drupal\path_alias\AliasManagerInterface;
 use Drupal\taxonomy\TermInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 
@@ -29,7 +30,8 @@ final class IndartBreadcrumbBuilder implements BreadcrumbBuilderInterface {
   public function __construct(
     private readonly LanguageManagerInterface $languageManager,
     private readonly EntityTypeManagerInterface $entityTypeManager,
-    private readonly AliasManagerInterface $aliasManager,
+    private readonly EntityRepositoryInterface $entityRepository,
+    private readonly ConfigFactoryInterface $configFactory,
     private readonly PathMatcherInterface $pathMatcher,
     private readonly AdminContext $adminContext,
     private readonly TitleResolverInterface $titleResolver,
@@ -109,10 +111,10 @@ final class IndartBreadcrumbBuilder implements BreadcrumbBuilderInterface {
   }
 
   /**
-   * Home crumb. The prototype uses Principala / Главная, not Acasă.
+   * Home crumb. The prototype uses Principala, not Acasă.
    */
   private function homeLink(string $langcode): Link {
-    $label = (string) $this->stringTranslation->translate($langcode === 'ru' ? 'Главная' : 'Principala', [], [
+    $label = (string) $this->stringTranslation->translate('Principala', [], [
       'context' => 'indart',
       'langcode' => $langcode,
     ]);
@@ -120,18 +122,18 @@ final class IndartBreadcrumbBuilder implements BreadcrumbBuilderInterface {
   }
 
   /**
-   * Catalog landing page, resolved by alias so the nid is never hardcoded.
+   * Catalog landing page, resolved from the configured UUID.
    */
   private function catalogNode(string $langcode, Breadcrumb $breadcrumb): ?NodeInterface {
-    $path = $this->aliasManager->getPathByAlias('/catalog', $langcode);
-    if (!preg_match('#^/node/(\d+)$#', $path, $matches)) {
+    $uuid = trim((string) ($this->configFactory->get('indart_site.settings')->get('catalog_page_uuid') ?? ''));
+    if ($uuid === '') {
       return NULL;
     }
-    $node = $this->entityTypeManager->getStorage('node')->load((int) $matches[1]);
-    if (!$node instanceof NodeInterface || !$node->isPublished()) {
+    $entity = $this->entityRepository->loadEntityByUuid('node', $uuid);
+    if (!$entity instanceof NodeInterface || !$entity->isPublished()) {
       return NULL;
     }
-    $node = $this->translatedNode($node, $langcode);
+    $node = $this->translatedNode($entity, $langcode);
     $breadcrumb->addCacheableDependency($node);
     return $node;
   }
