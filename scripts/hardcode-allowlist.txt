@@ -1,0 +1,3 @@
+# Exceptions for scripts/check-hardcodes.sh.
+# Format: path<TAB>regex<TAB>reason
+# Empty until a finding is approved. Do not add rows without a reason.

@@ -20,6 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check hardcoded copy
+        run: chmod +x scripts/check-hardcodes.sh && ./scripts/check-hardcodes.sh
+
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
