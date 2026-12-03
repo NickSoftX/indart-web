@@ -9,6 +9,7 @@ use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\indart_site\Service\MediaRenderBuilder;
+use Drupal\indart_site\Text\PlainText;
 use Drupal\node\NodeInterface;
 use Drupal\taxonomy\TermInterface;
 
@@ -362,7 +363,7 @@ final class CategoryTermViewModelBuilder {
     if (!$term->hasField("field_intro") || $term->get("field_intro")->isEmpty()) {
       return "";
     }
-    return trim(html_entity_decode(strip_tags((string) $term->get("field_intro")->value), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8"));
+    return PlainText::fromHtml((string) $term->get("field_intro")->value);
   }
 
   /**
@@ -429,7 +430,7 @@ final class CategoryTermViewModelBuilder {
    */
   private function plainDescription(TermInterface $term): string {
     $html = $this->description($term);
-    return trim(html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8"));
+    return PlainText::fromHtml($html);
   }
 
   /**
@@ -444,7 +445,7 @@ final class CategoryTermViewModelBuilder {
   private function description(TermInterface $term): string {
     if ($term->hasField("description") && !$term->get("description")->isEmpty()) {
       $processed = $term->get("description")->processed ?? "";
-      $text = trim(html_entity_decode(strip_tags((string) $processed), ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8"));
+      $text = PlainText::fromHtml((string) $processed);
       if ($text !== "") {
         return (string) $processed;
       }

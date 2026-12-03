@@ -4533,3 +4533,289 @@ function indart_site_deploy_retire_pages_and_meta(): string {
 
   return 'retire pages and meta: ' . $count;
 }
+
+/**
+ * Product texts RO+RU: wording, model names, glued sentences, RU references.
+ *
+ * Idempotent. Model names stay Latin in both languages, RU spec/variant
+ * references mirror RO, and every stored "word.Word" boundary gets a space.
+ */
+function indart_site_deploy_product_texts(): string {
+  $count = 0;
+  $nodes = \Drupal::entityTypeManager()->getStorage('node');
+
+  // 1. RU translations must reference the same spec/variant paragraphs as RO
+  // (each one has its own RU translation); some pointed to Venezia's rows.
+  foreach ($nodes->loadByProperties(['type' => 'product']) as $node) {
+    if (!$node instanceof NodeInterface || !$node->hasTranslation('ru')) {
+      continue;
+    }
+    $ru = $node->getTranslation('ru');
+    $changed = FALSE;
+    foreach (['field_specs', 'field_variants'] as $field) {
+      $roIds = array_column($node->getUntranslated()->get($field)->getValue(), 'target_id');
+      $ruIds = array_column($ru->get($field)->getValue(), 'target_id');
+      if ($roIds === $ruIds) {
+        continue;
+      }
+      $translated = TRUE;
+      foreach ($node->getUntranslated()->get($field)->referencedEntities() as $paragraph) {
+        $translated = $translated && $paragraph->hasTranslation('ru');
+      }
+      if ($translated) {
+        $ru->set($field, $node->getUntranslated()->get($field)->getValue());
+        $changed = TRUE;
+      }
+    }
+    if ($changed) {
+      $node->setNewRevision(FALSE);
+      $node->save();
+      $count++;
+    }
+  }
+
+  // 2. Intro/lead copy. [RO, RU]; NULL keeps the stored value.
+  $texts = [
+    'Milana' => [
+      '<p>Milana are o siluetă minimalistă, proporții echilibrate și o construcție solidă, gândită pentru utilizare zilnică. Tăblia confortabilă și materialele atent selectate oferă un plus de funcționalitate și rafinament în orice dormitor.</p>',
+      '<p>Milana сочетает минималистичный силуэт, сбалансированные пропорции и надёжную конструкцию для ежедневного использования. Удобное изголовье и тщательно подобранные материалы добавляют спальне функциональности и элегантности.</p>',
+    ],
+    'Corina' => [
+      '<p>Corina are o tăblie rotunjită, tapițată pe tot conturul, fără muchii ascuțite. Silueta stă jos, pe un soclu moale.</p><p>Două lățimi de dormit. Fără ladă — volumul rămâne aerisit și e ușor de aspirat pe dedesubt.</p>',
+      '<p>У Corina скруглённое изголовье, обитое по всему контуру, без острых углов. Низкий силуэт на мягком цоколе.</p><p>Две ширины спального места. Без ящика — конструкция лёгкая, под кроватью удобно убирать.</p>',
+    ],
+    'Gracia' => [
+      '<p>Gracia este un pat clasic, cu captonaj chesterfield pe tăblie și picioare înalte, vizibile. Stofa de serie este crem, mată.</p><p>Fără ladă de depozitare, cu bază cu grilaj ortopedic. Loc de dormit 160 / 180 × 200.</p>',
+      '<p>Gracia — классическая кровать с каретной стяжкой на изголовье и высокими видимыми ножками. Серийная ткань кремовая, матовая.</p><p>Без ящика для хранения, основание-решётка. Спальное место 160 / 180 × 200.</p>',
+    ],
+    'Lira' => [
+      '<p>Lira are o tăblie dreaptă și joasă, în velur măsliniu. Soclul este plin, noptierele sunt cuburi mate, albe.</p><p>Loc de dormit 160 / 180 × 200. Fără ladă. Cadru din lemn și metal.</p>',
+      '<p>У Lira прямое низкое изголовье в оливковом велюре. Цоколь глухой, тумбы — белые матовые кубы.</p><p>Спальное место 160 / 180 × 200. Без ящика. Каркас из дерева и металла.</p>',
+    ],
+    'Eliza' => [
+      '<p>Eliza are o tăblie-pernă, joasă, în stofă gri. Soclul este tapițat, noptierele sunt corpuri de lemn separate.</p><p>Loc de dormit 160 / 180 × 200. Fără ladă. Bază cu lamele.</p>',
+      '<p>У Eliza низкое изголовье-подушка в серой ткани. Цоколь мягкий, тумбы — отдельные деревянные корпуса.</p><p>Спальное место 160 / 180 × 200. Без ящика. Основание на ламелях.</p>',
+    ],
+    'Vellora' => [
+      '<p>Vellora are tăblia canelată vertical, în velur turcoaz. Noptierele sunt integrate în același blat.</p><p>Loc de dormit 160 / 180 × 200. Fără ladă. Picioarele sunt ascunse în soclu.</p>',
+      '<p>У Vellora изголовье с вертикальным рифлением, бирюзовый велюр. Тумбы встроены в общую столешницу.</p><p>Спальное место 160 / 180 × 200. Без ящика. Ножки скрыты в цоколе.</p>',
+    ],
+    'Mona' => [
+      '<p>Mona are tăblia împărțită în două volume, în velur cărămiziu. Noptierele sunt încastrate în același blat de lemn, sub un brâu de marmură.</p><p>180 × 200 de serie; 160 la cerere. Fără ladă.</p>',
+      '<p>У Mona изголовье из двух объёмов, терракотовый велюр. Тумбы утоплены в общую деревянную столешницу под мраморным поясом.</p><p>Серийно 180 × 200; 160 по запросу. Без ящика.</p>',
+    ],
+    'Kubo' => [
+      '<p>Kubo este un pat drept, cu tăblie din trei panouri și soclu jos, în stofă nisip. Noptierele sunt corpuri separate, pe picioare metalice.</p><p>Fără ladă, cu bază cu grilaj ortopedic. Două lățimi de saltea.</p>',
+      '<p>Kubo — прямая кровать с изголовьем из трёх панелей и низким цоколем, ткань песочная. Тумбы отдельные, на металлических ножках.</p><p>Без ящика, основание-решётка. Две ширины матраса.</p>',
+    ],
+    'Loft' => [
+      '<p>Loft este un pat platformă, jos, în velur portocaliu, cu picioare metalice vizibile. Tăblia este dreaptă, subțire.</p><p>Loc de dormit 140 / 160 × 200. Fără ladă. Înălțime de la sol 280 mm.</p>',
+      '<p>Loft — низкая кровать-платформа в оранжевом велюре, ножки металлические, видимые. Изголовье прямое, тонкое.</p><p>Спальное место 140 / 160 × 200. Без ящика. Высота от пола 280 мм.</p>',
+    ],
+    'Newday' => [
+      '<p>Newday are tăblia din panouri pătrate, cu lumină în rosturi. Soclul este plin, noptierele sunt integrate în același blat.</p><p>Loc de dormit 160 / 180 × 200. Fără ladă. Cadru din lemn.</p>',
+      '<p>У Newday изголовье из квадратных панелей с подсветкой в швах. Цоколь глухой, тумбы встроены в общую столешницу.</p><p>Спальное место 160 / 180 × 200. Без ящика. Деревянный каркас.</p>',
+    ],
+    'Set Alba' => [
+      '<p>Set Alba este un dormitor cu pat tapițat, noptiere integrate și dulapuri suspendate deasupra tăbliei, în MDF mat nisip/ciocolată.</p><p>Pat 160 × 200. Dulapurile de sus au amortizoare. Fără ladă sub somieră.</p>',
+      '<p>Set Alba — спальный гарнитур: мягкая кровать, встроенные тумбы и навесные шкафы над изголовьем, матовый МДФ песок/шоколад.</p><p>Кровать 160 × 200. Верхние шкафы с доводчиками. Без ящика под основанием.</p>',
+    ],
+    'Mia' => [
+      '<p>Mia are o tăblie înaltă, ușor înfășurată, în velur cărămiziu. Noptierele-puf repetă aceeași tapițerie.</p><p>Loc de dormit 160 / 180 × 200. Cadru combinat, bază cu lamele, fără ladă.</p>',
+      '<p>У Mia высокое, слегка обёрнутое изголовье в терракотовом велюре. Тумбы-пуфы обиты той же тканью.</p><p>Спальное место 160 / 180 × 200. Комбинированный каркас, основание на ламелях, без ящика.</p>',
+    ],
+    'Walk-In Atelier' => [NULL, '<p>Walk-In Atelier — открытая гардеробная с LED-подсветкой на полках, штангой для одежды и стеклянными дверями. Изготовление по длине стены.</p>'],
+    'Dressing Loft' => [
+      NULL,
+      '<p>Dressing Loft закрывает стену матовыми дверями и витриной с LED-подсветкой на полках. Внутри штанга, полки и ящики.</p><p>Изготовление по длине стены. Без порога у пола.</p>',
+    ],
+    'Comoara' => [NULL, '<p>Comoara — ТВ-стенка с навесными корпусами, нишей под экран и LED-подсветкой. Изготовление по ширине стены.</p>'],
+    'Nubo' => [
+      '<p>Nubo combină peretele TV cu un birou integrat și corpuri suspendate. Blat continuu și sertare cu amortizoare.</p>',
+      '<p>Nubo объединяет ТВ-стенку со встроенным столом и навесными корпусами. Сплошная столешница и ящики с доводчиками.</p>',
+    ],
+    'Desk One' => [NULL, '<p>Desk One — Г-образный стол с ящиками и нижним шкафом. Матовая столешница, металлические опоры.</p>'],
+    'Arco' => [
+      '<p>Arco este un birou de colț cu dulapuri suspendate deasupra. Blat continuu în formă de L, sertare cu amortizoare.</p>',
+      '<p>Arco — угловой стол с навесными шкафами. Г-образная столешница, ящики с доводчиками.</p>',
+    ],
+    'Studio' => [
+      '<p>Studio este un birou drept, cu extensie laterală și dulap jos lucios. Pentru un perete de 2–2,4 m.</p>',
+      '<p>Studio — прямой стол с приставной тумбой и глянцевым нижним шкафом. На стену 2–2,4 м.</p>',
+    ],
+  ];
+  foreach ($nodes->loadByProperties(['type' => 'product']) as $node) {
+    if (!$node instanceof NodeInterface) {
+      continue;
+    }
+    $label = (string) $node->getUntranslated()->label();
+    if (!isset($texts[$label])) {
+      continue;
+    }
+    $touched = FALSE;
+    foreach ([0 => $node->getUntranslated(), 1 => ($node->hasTranslation('ru') ? $node->getTranslation('ru') : NULL)] as $index => $entity) {
+      $html = $texts[$label][$index];
+      if ($html === NULL || $entity === NULL) {
+        continue;
+      }
+      foreach (['field_intro', 'field_lead'] as $field) {
+        $format = $entity->get($field)->format ?: 'basic_html';
+        if ((string) $entity->get($field)->value !== $html) {
+          $entity->set($field, ['value' => $html, 'format' => $format]);
+          $touched = TRUE;
+        }
+      }
+    }
+    // Lowercase kind, as on every other bed.
+    if ($node->hasTranslation('ru') && (string) $node->getTranslation('ru')->get('field_kicker')->value === 'Кровать') {
+      $node->getTranslation('ru')->set('field_kicker', 'кровать');
+      $touched = TRUE;
+    }
+    if ($touched) {
+      $node->setNewRevision(FALSE);
+      $node->save();
+      $count++;
+    }
+  }
+
+  // 3. Paragraph and media strings (main + revision tables).
+  $db = \Drupal::database();
+  $replace = static function (string $table, string $column, string $from, string $to, array $where = []) use ($db): int {
+    $total = 0;
+    foreach ([$table, str_replace('paragraph__', 'paragraph_revision__', str_replace('media__', 'media_revision__', $table))] as $name) {
+      $query = $db->update($name)
+        ->expression($column, "REPLACE($column, :from, :to)", [':from' => $from, ':to' => $to])
+        ->condition($column, '%' . $db->escapeLike($from) . '%', 'LIKE');
+      foreach ($where as $field => $value) {
+        $query->condition($field, $value);
+      }
+      $total += (int) $query->execute();
+    }
+    return $total;
+  };
+  $variantNames = [
+    'ru' => ['Альба' => 'Alba', 'Веллора' => 'Vellora', 'Грация' => 'Gracia', 'Корина' => 'Corina', 'Кубо' => 'Kubo', 'Лира' => 'Lira', 'Лофт' => 'Loft', 'Миа' => 'Mia', 'Мона Лиза' => 'Mona', 'Ньюдей' => 'Newday', 'Элиза' => 'Eliza', 'Г левый' => 'Угол слева', 'Г правый' => 'Угол справа', '[RU TODO] ' => ''],
+    'ro' => ['Mona Liza' => 'Mona'],
+  ];
+  foreach ($variantNames as $langcode => $map) {
+    foreach ($map as $from => $to) {
+      $count += $replace('paragraph__field_name', 'field_name_value', $from, $to, ['bundle' => 'product_variant', 'langcode' => $langcode]);
+    }
+  }
+  $count += $replace('paragraph__field_dimensions', 'field_dimensions_value', ' mm', ' мм', ['bundle' => 'product_variant', 'langcode' => 'ru']);
+  foreach (['paragraph__field_dimensions' => ['field_dimensions_value', 'product_variant'], 'paragraph__field_value' => ['field_value_value', 'spec_row']] as $table => [$column, $bundle]) {
+    $count += $replace($table, $column, ' x ', ' × ', ['bundle' => $bundle]);
+  }
+  $count += $replace('paragraph__field_label', 'field_label_value', 'Termen de producție', 'Termen de execuție', ['bundle' => 'spec_row', 'langcode' => 'ro']);
+  $count += $replace('paragraph__field_label', 'field_label_value', 'Срок производства', 'Срок изготовления', ['bundle' => 'spec_row', 'langcode' => 'ru']);
+  $db->update('paragraph__field_label')->fields(['field_label_value' => 'Ящик для хранения'])
+    ->condition('bundle', 'spec_row')->condition('langcode', 'ru')->condition('field_label_value', 'Ящик')->execute();
+  $db->update('paragraph_revision__field_label')->fields(['field_label_value' => 'Ящик для хранения'])
+    ->condition('bundle', 'spec_row')->condition('langcode', 'ru')->condition('field_label_value', 'Ящик')->execute();
+
+  $alts = [
+    'ro' => ['Pat Z interior' => 'Milana în interior', 'Pat Z' => 'Milana', 'Dulap Basic interior' => 'Dulap Basic în interior', 'Mona Liza' => 'Mona'],
+    'ru' => [
+      'Арко' => 'Arco', 'Веллора' => 'Vellora', 'Венеция' => 'Venezia', 'Гарнитур Альба' => 'Set Alba', 'Грация' => 'Gracia',
+      'Комода' => 'Comoara', 'Корина' => 'Corina', 'Кубо' => 'Kubo', 'Линеа' => 'Linea', 'Лира' => 'Lira', 'Лофт' => 'Loft',
+      'Миа' => 'Mia', 'Милана' => 'Milana', 'Мона Лиза' => 'Mona', 'Нубо' => 'Nubo', 'Ньюдей' => 'Newday', 'Студио' => 'Studio',
+      'Элиза' => 'Eliza', 'Кровать Z' => 'Milana', 'Pat Z interior' => 'Milana в интерьере', 'Pat Z' => 'Milana',
+      'Dulap Basic interior' => 'Шкаф Basic в интерьере', 'Dulap Basic' => 'Шкаф Basic',
+    ],
+  ];
+  foreach ($alts as $langcode => $map) {
+    foreach ($map as $from => $to) {
+      foreach (['media__field_media_image', 'media_revision__field_media_image'] as $table) {
+        $count += (int) $db->update($table)->fields(['field_media_image_alt' => $to])
+          ->condition('langcode', $langcode)->condition('field_media_image_alt', $from)->execute();
+      }
+    }
+  }
+
+  // 4. RU section intros that were left as ASCII Romanian: take the Russian
+  // text of a sibling paragraph that has the same Romanian source.
+  foreach (['paragraph__field_section_intro', 'paragraph_revision__field_section_intro'] as $table) {
+    $rows = $db->select($table, 't')->fields('t', ['entity_id', 'langcode', 'field_section_intro_value'])
+      ->condition('bundle', 'section_heading')->execute()->fetchAll();
+    $source = $known = [];
+    foreach ($rows as $row) {
+      if ($row->langcode === 'ro') {
+        $source[$row->entity_id] = _indart_site_texts_glue((string) $row->field_section_intro_value);
+      }
+    }
+    foreach ($rows as $row) {
+      if ($row->langcode === 'ru' && preg_match('/\p{Cyrillic}/u', (string) $row->field_section_intro_value) && isset($source[$row->entity_id])) {
+        $known[$source[$row->entity_id]] = (string) $row->field_section_intro_value;
+      }
+    }
+    foreach ($rows as $row) {
+      $ro = $source[$row->entity_id] ?? NULL;
+      if ($row->langcode === 'ru' && $ro !== NULL && isset($known[$ro]) && !preg_match('/\p{Cyrillic}/u', (string) $row->field_section_intro_value)) {
+        $count += (int) $db->update($table)->fields(['field_section_intro_value' => $known[$ro]])
+          ->condition('entity_id', $row->entity_id)->condition('langcode', 'ru')->execute();
+      }
+    }
+  }
+
+  // 5. Space after a sentence end, everywhere text is stored.
+  $count += _indart_site_texts_fix_glue_everywhere();
+
+  \Drupal::service('router.builder')->rebuildIfNeeded();
+  drupal_flush_all_caches();
+  return 'product texts: ' . $count;
+}
+
+/**
+ * Adds a space after ".", "!" or "?" glued to the next capital letter.
+ *
+ * Only plain text chunks are touched; markup, URLs and e-mail addresses stay.
+ */
+function _indart_site_texts_glue(string $value): string {
+  if (preg_match('~(://|@|www\.)~i', $value)) {
+    return $value;
+  }
+  $parts = preg_split('/(<[^>]*>)/', $value, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$value];
+  foreach ($parts as $i => $part) {
+    if ($part !== '' && $part[0] !== '<') {
+      $parts[$i] = preg_replace('/(?<=[a-zăâîșțа-яё])([.!?])(?=[A-ZĂÂÎȘȚА-ЯЁ])/u', '$1 ', $part) ?? $part;
+    }
+  }
+  return implode('', $parts);
+}
+
+/**
+ * Applies _indart_site_texts_glue() to every stored text field row.
+ */
+function _indart_site_texts_fix_glue_everywhere(): int {
+  $db = \Drupal::database();
+  $fixed = 0;
+  foreach ($db->query('SHOW TABLES')->fetchCol() as $table) {
+    if (!preg_match('/^(node|paragraph|taxonomy_term|media|block_content|menu_link_content)(_revision)?__/', $table)) {
+      continue;
+    }
+    $columns = $db->query("SHOW COLUMNS FROM `$table`")->fetchAll();
+    $names = array_column($columns, 'Field');
+    $keys = array_values(array_intersect(['entity_id', 'revision_id', 'delta', 'langcode'], $names));
+    foreach ($columns as $column) {
+      if (!preg_match('/(char|text)/', (string) $column->Type) || !preg_match('/_(value|summary)$/', $column->Field)) {
+        continue;
+      }
+      // Matched in PHP: MySQL REGEXP ranges are collation-dependent and
+      // silently match nothing for Cyrillic/diacritics.
+      $rows = $db->query("SELECT * FROM `$table` WHERE `{$column->Field}` IS NOT NULL")->fetchAll(\PDO::FETCH_ASSOC);
+      foreach ($rows as $row) {
+        $new = _indart_site_texts_glue((string) $row[$column->Field]);
+        if ($new === $row[$column->Field]) {
+          continue;
+        }
+        $update = $db->update($table)->fields([$column->Field => $new]);
+        foreach ($keys as $key) {
+          $update->condition($key, $row[$key]);
+        }
+        $update->execute();
+        $fixed++;
+      }
+    }
+  }
+  return $fixed;
+}

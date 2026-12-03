@@ -8,6 +8,7 @@ use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
+use Drupal\indart_site\Text\PlainText;
 use Drupal\node\NodeInterface;
 use Drupal\views\Views;
 
@@ -65,7 +66,7 @@ final class ThemeContentBuilder {
     if (!$item) {
       return "";
     }
-    return trim(strip_tags((string) ($item->value ?? "")));
+    return PlainText::fromHtml((string) ($item->value ?? ""));
   }
 
   /**

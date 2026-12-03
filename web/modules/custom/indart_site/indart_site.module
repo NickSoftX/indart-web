@@ -9,6 +9,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Url;
 use Drupal\image\Entity\ImageStyle;
+use Drupal\indart_site\Text\PlainText;
 use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\Entity\Paragraph;
@@ -375,10 +376,10 @@ function indart_site_product_schema(NodeInterface $node): array {
 
   $lead = '';
   if ($node->hasField('field_lead') && !$node->get('field_lead')->isEmpty()) {
-    $lead = strip_tags((string) $node->get('field_lead')->value);
+    $lead = PlainText::fromHtml((string) $node->get('field_lead')->value);
   }
   elseif ($node->hasField('field_intro') && !$node->get('field_intro')->isEmpty()) {
-    $lead = strip_tags((string) $node->get('field_intro')->value);
+    $lead = PlainText::fromHtml((string) $node->get('field_intro')->value);
   }
 
   $offers = [];
@@ -816,6 +817,12 @@ function indart_site_token_info(): array {
       ],
     ],
     'tokens' => [
+      'node' => [
+        'plain_intro' => [
+          'name' => t('Plain intro'),
+          'description' => t('Product intro (field_intro, then field_lead) as single-line plain text, block boundaries kept as spaces.'),
+        ],
+      ],
       'indart' => [
         'manager_emails' => [
           'name' => t('Manager emails'),
@@ -839,6 +846,9 @@ function indart_site_token_info(): array {
  *   Token options.
  */
 function indart_site_tokens(string $type, array $tokens, array $data, array $options = [], ?BubbleableMetadata $bubbleable_metadata = NULL): array {
+  if ($type === 'node' && isset($data['node']) && $data['node'] instanceof NodeInterface) {
+    return indart_site_node_tokens($data['node'], $tokens, $options, $bubbleable_metadata);
+  }
   if ($type !== 'indart') {
     return [];
   }
@@ -852,6 +862,40 @@ function indart_site_tokens(string $type, array $tokens, array $data, array $opt
       $replacements[$original] = \Drupal::service('indart_site.page_context_resolver')->portfolioPath();
       $bubbleable_metadata?->addCacheTags(['node_list']);
     }
+  }
+  return $replacements;
+}
+
+/**
+ * Node-level tokens: [node:plain_intro].
+ *
+ * @param array<string, string> $tokens
+ *   Requested tokens keyed by name.
+ * @param array<string, mixed> $options
+ *   Token options.
+ *
+ * @return array<string, string>
+ *   Replacements keyed by the original token string.
+ */
+function indart_site_node_tokens(NodeInterface $node, array $tokens, array $options, ?BubbleableMetadata $bubbleable_metadata): array {
+  $replacements = [];
+  foreach ($tokens as $name => $original) {
+    if ($name !== 'plain_intro') {
+      continue;
+    }
+    if (!empty($options['langcode']) && $node->hasTranslation($options['langcode'])) {
+      $node = $node->getTranslation($options['langcode']);
+    }
+    $html = '';
+    foreach (['field_intro', 'field_lead'] as $field) {
+      if ($node->hasField($field) && !$node->get($field)->isEmpty()) {
+        $html = (string) $node->get($field)->value;
+        break;
+      }
+    }
+    $text = PlainText::fromHtml($html);
+    $replacements[$original] = !empty($options['sanitize']) ? Html::escape($text) : $text;
+    $bubbleable_metadata?->addCacheableDependency($node);
   }
   return $replacements;
 }

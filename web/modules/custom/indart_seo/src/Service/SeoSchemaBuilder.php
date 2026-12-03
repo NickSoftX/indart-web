@@ -11,6 +11,7 @@ use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\Url;
 use Drupal\image\Entity\ImageStyle;
+use Drupal\indart_site\Text\PlainText;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\ParagraphInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -81,10 +82,10 @@ final class SeoSchemaBuilder {
     $url = $productNode->toUrl("canonical", ["absolute" => TRUE])->toString();
     $description = "";
     if ($productNode->hasField("field_lead") && !$productNode->get("field_lead")->isEmpty()) {
-      $description = trim(strip_tags((string) ($productNode->get("field_lead")->value ?? "")));
+      $description = PlainText::fromHtml((string) ($productNode->get("field_lead")->value ?? ""));
     }
     if ($description === "" && $productNode->hasField("field_intro") && !$productNode->get("field_intro")->isEmpty()) {
-      $description = trim(strip_tags((string) ($productNode->get("field_intro")->value ?? "")));
+      $description = PlainText::fromHtml((string) ($productNode->get("field_intro")->value ?? ""));
     }
 
     $graph = [[
