@@ -100,9 +100,9 @@ final class SeoSchemaBuilder {
       ],
     ]];
 
-    $imageUrl = $this->productImageUrl($productNode);
-    if ($imageUrl !== "") {
-      $graph[0]["image"] = $imageUrl;
+    $imageUrls = $this->productImageUrls($productNode);
+    if ($imageUrls !== []) {
+      $graph[0]["image"] = $imageUrls;
     }
 
     $offers = $this->buildProductOffers($productNode, $url, $langcode);
@@ -590,28 +590,50 @@ final class SeoSchemaBuilder {
   /**
    * Build absolute product hero image URL from product hero media field.
    */
-  private function productImageUrl(NodeInterface $node): string {
-    $heroMedia = NULL;
+  private function productImageUrls(NodeInterface $node): array {
+    $urls = [];
+    if ($node->hasField("field_gallery") && !$node->get("field_gallery")->isEmpty()) {
+      foreach ($node->get("field_gallery")->referencedEntities() as $media) {
+        if (!$media->hasField("field_media_image") || $media->get("field_media_image")->isEmpty()) {
+          continue;
+        }
+        $file = $media->get("field_media_image")->entity;
+        if (!$file || !method_exists($file, "getFileUri")) {
+          continue;
+        }
+        $uri = (string) $file->getFileUri();
+        if ($uri === "") {
+          continue;
+        }
+        $style = ImageStyle::load("indart_hero_og_1200x630");
+        $url = $style ? (string) $style->buildUrl($uri) : $this->fileUrlGenerator->generateString($uri);
+        $absolute = $this->absoluteUrl($url);
+        if ($absolute !== "") {
+          $urls[] = $absolute;
+        }
+      }
+    }
+    if ($urls !== []) {
+      return array_values(array_unique($urls));
+    }
     if ($node->hasField("field_hero_image") && !$node->get("field_hero_image")->isEmpty()) {
       $heroMedia = $node->get("field_hero_image")->entity;
+      if ($heroMedia && $heroMedia->hasField("field_media_image") && !$heroMedia->get("field_media_image")->isEmpty()) {
+        $file = $heroMedia->get("field_media_image")->entity;
+        if ($file && method_exists($file, "getFileUri")) {
+          $uri = (string) $file->getFileUri();
+          if ($uri !== "") {
+            $style = ImageStyle::load("indart_hero_og_1200x630");
+            $url = $style ? (string) $style->buildUrl($uri) : $this->fileUrlGenerator->generateString($uri);
+            $absolute = $this->absoluteUrl($url);
+            if ($absolute !== "") {
+              $urls[] = $absolute;
+            }
+          }
+        }
+      }
     }
-    if (!$heroMedia && $node->hasField("field_gallery") && !$node->get("field_gallery")->isEmpty()) {
-      $heroMedia = $node->get("field_gallery")->entity;
-    }
-    if (!$heroMedia || !$heroMedia->hasField("field_media_image") || $heroMedia->get("field_media_image")->isEmpty()) {
-      return "";
-    }
-    $file = $heroMedia->get("field_media_image")->entity;
-    if (!$file || !method_exists($file, "getFileUri")) {
-      return "";
-    }
-    $uri = (string) $file->getFileUri();
-    if ($uri === "") {
-      return "";
-    }
-    $style = ImageStyle::load("indart_hero_og_1200x630");
-    $url = $style ? (string) $style->buildUrl($uri) : $this->fileUrlGenerator->generateString($uri);
-    return $this->absoluteUrl($url);
+    return array_values(array_unique($urls));
   }
 
   /**

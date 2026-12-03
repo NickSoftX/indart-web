@@ -8,7 +8,6 @@ use Drupal\Core\Entity\EntityFormBuilderInterface;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
-use Drupal\Core\Url;
 use Drupal\node\NodeInterface;
 use Drupal\webform\Entity\Webform;
 use Drupal\webform\Entity\WebformSubmission;
@@ -77,14 +76,21 @@ final class ProductSupportBuilder {
       "entity_type" => $node->getEntityTypeId(),
       "entity_id" => $node->id(),
     ]);
+    $typeLabel = "";
+    if ($node->hasField("field_product_type") && !$node->get("field_product_type")->isEmpty()) {
+      $typeEntity = $node->get("field_product_type")->entity;
+      if ($typeEntity && $typeEntity->hasTranslation($langcode)) {
+        $typeEntity = $typeEntity->getTranslation($langcode);
+      }
+      $typeLabel = trim((string) ($typeEntity?->label() ?? ""));
+    }
+    $productTitle = trim((string) $node->label());
+    $productLabel = trim($typeLabel !== "" ? $typeLabel . " " . $productTitle : $productTitle);
+
     $submission->setData([
+      "product" => $productLabel,
       "variant_id" => "",
-      "variant_name" => "",
-      "erp_item_code" => "",
-      "price" => "",
-      "language" => $langcode,
-      "page_url" => Url::fromRoute("<current>", [], ["absolute" => TRUE])->toString(),
-      "source" => $source,
+      "fabric" => "",
     ]);
 
     $form = $this->entityFormBuilder->getForm($submission, "add");

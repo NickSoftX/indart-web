@@ -566,12 +566,359 @@
     updateArrows();
   };
 
+  const initDsProductPage = (root) => {
+    const buyBox = root.querySelector(".ds-buy");
+    const priceEl = root.querySelector("[data-price]");
+    const oldPriceEl = root.querySelector("[data-old]");
+    const sizeEl = root.querySelector("#o-size");
+    const fabricEl = root.querySelector("#o-fab");
+    const gallery = root.querySelector("[data-gallery]");
+    const mainImage = gallery ? gallery.querySelector(".ds-gallery__main img") : null;
+    const thumbs = gallery ? Array.from(gallery.querySelectorAll(".ds-gallery__thumbs button")) : [];
+    const offerAnchor = root.querySelector("#oferta");
+    const offerForm = root.querySelector("[data-offer-form] form");
+    const variantButtons = Array.from(root.querySelectorAll(".ds-chips [data-v]"));
+    const variantCards = Array.from(root.querySelectorAll(".ds-variant[data-v]"));
+    const swatches = Array.from(root.querySelectorAll(".ds-swatches [data-f]"));
+    const tabsBox = root.querySelector("[data-ptabs]");
+    const ctaToOffer = root.querySelector("[data-scroll-offer]");
+
+    if (!buyBox || !priceEl || variantButtons.length === 0 || variantCards.length === 0) {
+      return;
+    }
+
+    const lang = (document.documentElement.getAttribute("lang") || "ro").toLowerCase();
+    const currency = lang.startsWith("ru") ? "лей" : "lei";
+    const productName = (root.querySelector(".ds-buy h1")?.textContent || "").trim();
+    const productType = (root.querySelector(".ds-buy__kind")?.textContent || "")
+      .split("·")[0]
+      .trim();
+    const state = {
+      variantId: "",
+      fabric: "",
+      galleryIndex: 0,
+    };
+
+    const variants = new Map();
+    variantButtons.forEach((button) => {
+      const variantId = (button.getAttribute("data-v") || "").trim();
+      if (!variantId) {
+        return;
+      }
+      const card = variantCards.find((item) => item.getAttribute("data-v") === variantId);
+      const source = card || button;
+      variants.set(variantId, {
+        id: variantId,
+        price: source.getAttribute("data-price") || "",
+        oldPrice: source.getAttribute("data-old") || "",
+        label: source.getAttribute("data-label") || "",
+        image: source.getAttribute("data-img") || "",
+        erp: button.getAttribute("data-erp") || "",
+      });
+    });
+
+    const setQueryState = () => {
+      const url = new URL(window.location.href);
+      if (state.variantId) {
+        url.searchParams.set("v", state.variantId);
+      } else {
+        url.searchParams.delete("v");
+      }
+      if (state.fabric) {
+        url.searchParams.set("f", state.fabric);
+      } else {
+        url.searchParams.delete("f");
+      }
+      window.history.replaceState({}, "", url.toString());
+    };
+
+    const updateFormFields = (variant, syncProduct = true) => {
+      if (!(offerForm instanceof HTMLFormElement)) {
+        return;
+      }
+      const query = (name) => offerForm.querySelector(`[name="${CSS.escape(name)}"]`);
+      const setValue = (name, value) => {
+        const element = query(name);
+        if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement) {
+          element.value = value;
+        }
+      };
+      const priceText = (variant.price || "").trim();
+      const productSummary = [productName, variant.label, state.fabric, priceText]
+        .map((part) => (part || "").trim())
+        .filter((part) => part !== "")
+        .join(" · ");
+      setValue("variant_id", variant.id);
+      setValue("variant_name", variant.label);
+      setValue("erp_item_code", variant.erp);
+      setValue("price", priceText.replace(new RegExp(`\\s*${currency}$`), ""));
+      setValue("fabric", state.fabric);
+      if (syncProduct) {
+        setValue("product", productSummary);
+      }
+    };
+
+    // Keep the initial readonly value aligned with the approved prototype baseline.
+    if (offerForm instanceof HTMLFormElement) {
+      const initialProduct = offerForm.querySelector('input[name="product"]');
+      if (initialProduct instanceof HTMLInputElement && initialProduct.value.trim() === productName && productType !== "") {
+        initialProduct.value = `${productType} ${productName}`.trim();
+      }
+    }
+
+    const dispatchVariantChange = (updateUrl = true, syncProduct = true) => {
+      const variant = variants.get(state.variantId);
+      if (!variant) {
+        return;
+      }
+      root.dispatchEvent(new CustomEvent("variant:change", {
+        bubbles: true,
+        detail: {
+          variantId: state.variantId,
+          fabric: state.fabric,
+          variant,
+          syncProduct,
+        },
+      }));
+      if (updateUrl) {
+        setQueryState();
+      }
+    };
+
+    const applyGalleryImage = (imageUrl) => {
+      if (!(mainImage instanceof HTMLImageElement) || !imageUrl) {
+        return;
+      }
+      mainImage.src = imageUrl;
+      const matchingThumbIndex = thumbs.findIndex((thumb) => {
+        const thumbUrl = thumb.getAttribute("data-full") || thumb.getAttribute("data-lightbox-src") || "";
+        return thumbUrl === imageUrl;
+      });
+      if (matchingThumbIndex >= 0) {
+        state.galleryIndex = matchingThumbIndex;
+      }
+    };
+
+    root.addEventListener("variant:change", (event) => {
+      const detail = event.detail || {};
+      const variant = detail.variant || variants.get(state.variantId);
+      const syncProduct = detail.syncProduct !== false;
+      if (!variant) {
+        return;
+      }
+      variantButtons.forEach((button) => {
+        const on = button.getAttribute("data-v") === state.variantId;
+        button.setAttribute("aria-checked", on ? "true" : "false");
+        button.tabIndex = on ? 0 : -1;
+      });
+      variantCards.forEach((card) => {
+        card.setAttribute("aria-current", card.getAttribute("data-v") === state.variantId ? "true" : "false");
+      });
+      swatches.forEach((swatch) => {
+        const on = (swatch.getAttribute("data-f") || "") === state.fabric;
+        swatch.setAttribute("aria-checked", on ? "true" : "false");
+        swatch.tabIndex = on ? 0 : -1;
+      });
+      priceEl.textContent = variant.price || "";
+      if (oldPriceEl instanceof HTMLElement) {
+        oldPriceEl.textContent = variant.oldPrice || "";
+        oldPriceEl.hidden = (variant.oldPrice || "").trim() === "";
+      }
+      if (sizeEl instanceof HTMLElement) {
+        sizeEl.textContent = variant.label || "";
+      }
+      if (fabricEl instanceof HTMLElement) {
+        fabricEl.textContent = state.fabric;
+      }
+      if (variant.image) {
+        applyGalleryImage(variant.image);
+      }
+      updateFormFields(variant, syncProduct);
+    });
+
+    const selectVariant = (variantId) => {
+      if (!variants.has(variantId)) {
+        return;
+      }
+      state.variantId = variantId;
+      dispatchVariantChange(true);
+    };
+
+    const selectFabric = (fabricName) => {
+      if (!fabricName) {
+        return;
+      }
+      state.fabric = fabricName;
+      dispatchVariantChange(true);
+    };
+
+    const byArrow = (items, currentIndex, key) => {
+      if (items.length < 2) {
+        return currentIndex;
+      }
+      if (key === "ArrowRight" || key === "ArrowDown") {
+        return (currentIndex + 1) % items.length;
+      }
+      if (key === "ArrowLeft" || key === "ArrowUp") {
+        return (currentIndex - 1 + items.length) % items.length;
+      }
+      return currentIndex;
+    };
+
+    variantButtons.forEach((button, index) => {
+      button.addEventListener("click", () => selectVariant(button.getAttribute("data-v") || ""));
+      button.addEventListener("keydown", (event) => {
+        const nextIndex = byArrow(variantButtons, index, event.key);
+        if (nextIndex !== index) {
+          event.preventDefault();
+          variantButtons[nextIndex].focus();
+          selectVariant(variantButtons[nextIndex].getAttribute("data-v") || "");
+        }
+      });
+    });
+
+    variantCards.forEach((card) => {
+      const picker = card.querySelector("[data-v-pick]");
+      if (!(picker instanceof HTMLElement)) {
+        return;
+      }
+      picker.addEventListener("click", () => {
+        selectVariant(card.getAttribute("data-v") || "");
+        if (buyBox instanceof HTMLElement) {
+          buyBox.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+        }
+      });
+    });
+
+    swatches.forEach((swatch, index) => {
+      swatch.addEventListener("click", () => selectFabric(swatch.getAttribute("data-f") || ""));
+      swatch.addEventListener("keydown", (event) => {
+        const nextIndex = byArrow(swatches, index, event.key);
+        if (nextIndex !== index) {
+          event.preventDefault();
+          swatches[nextIndex].focus();
+          selectFabric(swatches[nextIndex].getAttribute("data-f") || "");
+        }
+      });
+    });
+
+    const updateGalleryCounter = () => {
+      const counter = gallery?.querySelector(".ds-gallery__count");
+      if (counter) {
+        counter.textContent = `${state.galleryIndex + 1} / ${Math.max(thumbs.length, 1)}`;
+      }
+    };
+
+    const goGallery = (nextIndex) => {
+      if (!(mainImage instanceof HTMLImageElement) || thumbs.length === 0) {
+        return;
+      }
+      state.galleryIndex = (nextIndex + thumbs.length) % thumbs.length;
+      const active = thumbs[state.galleryIndex];
+      const src = active.getAttribute("data-full") || active.getAttribute("data-lightbox-src") || "";
+      if (src) {
+        mainImage.src = src;
+      }
+      const altImage = active.querySelector("img");
+      if (altImage instanceof HTMLImageElement) {
+        mainImage.alt = altImage.alt;
+      }
+      thumbs.forEach((thumb, index) => thumb.setAttribute("aria-current", index === state.galleryIndex ? "true" : "false"));
+      updateGalleryCounter();
+    };
+
+    thumbs.forEach((thumb, index) => {
+      thumb.addEventListener("click", () => goGallery(index));
+    });
+    gallery?.querySelector("[data-prev]")?.addEventListener("click", () => goGallery(state.galleryIndex - 1));
+    gallery?.querySelector("[data-next]")?.addEventListener("click", () => goGallery(state.galleryIndex + 1));
+
+    let touchStartX = null;
+    gallery?.addEventListener("touchstart", (event) => {
+      touchStartX = event.changedTouches[0]?.clientX ?? null;
+    }, { passive: true });
+    gallery?.addEventListener("touchend", (event) => {
+      if (touchStartX === null) {
+        return;
+      }
+      const endX = event.changedTouches[0]?.clientX ?? touchStartX;
+      const deltaX = endX - touchStartX;
+      touchStartX = null;
+      if (Math.abs(deltaX) < 40) {
+        return;
+      }
+      goGallery(deltaX < 0 ? state.galleryIndex + 1 : state.galleryIndex - 1);
+    }, { passive: true });
+
+    if (tabsBox) {
+      const tabs = Array.from(tabsBox.querySelectorAll("[role='tab']"));
+      const activateTab = (tab) => {
+        tabs.forEach((item) => {
+          const on = item === tab;
+          item.setAttribute("aria-selected", on ? "true" : "false");
+          item.tabIndex = on ? 0 : -1;
+          const panelId = item.getAttribute("aria-controls") || "";
+          const panel = panelId ? document.getElementById(panelId) : null;
+          if (panel) {
+            panel.hidden = !on;
+          }
+        });
+      };
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(tab));
+        tab.addEventListener("keydown", (event) => {
+          const nextIndex = byArrow(tabs, index, event.key);
+          if (nextIndex !== index) {
+            event.preventDefault();
+            tabs[nextIndex].focus();
+            activateTab(tabs[nextIndex]);
+          }
+        });
+      });
+    }
+
+    if (ctaToOffer instanceof HTMLElement && offerAnchor instanceof HTMLElement) {
+      ctaToOffer.addEventListener("click", (event) => {
+        event.preventDefault();
+        offerAnchor.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+        const nameInput = offerAnchor.querySelector("input[name='name']");
+        if (nameInput instanceof HTMLElement) {
+          window.setTimeout(() => nameInput.focus({ preventScroll: true }), prefersReducedMotion() ? 0 : 180);
+        }
+      });
+    }
+
+    mainImage?.addEventListener("click", () => {
+      thumbs[state.galleryIndex]?.click();
+    });
+
+    const url = new URL(window.location.href);
+    const requestedVariant = (url.searchParams.get("v") || "").trim();
+    const requestedFabric = (url.searchParams.get("f") || "").trim();
+    const defaultVariant = variantButtons.find((button) => button.getAttribute("aria-checked") === "true")
+      || variantCards.find((card) => card.getAttribute("aria-current") === "true");
+    state.variantId = variants.has(requestedVariant)
+      ? requestedVariant
+      : ((defaultVariant?.getAttribute("data-v") || variantButtons[0].getAttribute("data-v") || "").trim());
+    state.fabric = requestedFabric !== ""
+      ? requestedFabric
+      : ((swatches.find((swatch) => swatch.getAttribute("aria-checked") === "true")?.getAttribute("data-f")
+        || swatches[0]?.getAttribute("data-f")
+        || "").trim());
+    if (thumbs.length > 0) {
+      state.galleryIndex = Math.max(thumbs.findIndex((thumb) => thumb.getAttribute("aria-current") === "true"), 0);
+      goGallery(state.galleryIndex);
+    }
+    dispatchVariantChange(false, false);
+  };
+
   Drupal.behaviors.indartProductPage = {
     attach(context) {
       once("indart-product-gallery", ".p-gallery", context).forEach((root) => initGallery(root));
       once("indart-product-video", ".p-video", context).forEach((root) => initLiteVideo(root));
       once("indart-product-dialogs", ".node--type-product", context).forEach((root) => initDialogs(root));
       once("indart-product-projects", ".p-projects", context).forEach((root) => initProjectsSlider(root));
+      once("indart-ds-product-page", "[data-product-page]", context).forEach((root) => initDsProductPage(root));
       once("indart-product-order-form", elementsInContext(context, "#orderDlg form.webform-submission-form")).forEach((form) => {
         form.addEventListener("submit", (event) => {
           const submitter = event.submitter instanceof HTMLElement ? event.submitter : null;

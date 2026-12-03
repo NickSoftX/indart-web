@@ -22,6 +22,7 @@ elements: |-
     '#title': Telefon
     '#required': true
     '#pattern': '^(\+|00)?[0-9][0-9\s().-]{6,}$'
+    '#placeholder': '+373'
   product:
     '#type': textfield
     '#title': Produs
@@ -31,25 +32,20 @@ elements: |-
     '#type': textarea
     '#title': Comentariu
     '#rows': 3
+    '#placeholder': 'Dimensiune, tapițerie, adresa de livrare…'
   variant_id:
     '#type': hidden
     '#title': 'Variant ID'
-  language:
+  fabric:
     '#type': hidden
-    '#title': Limba
+    '#title': Tapițerie
   consent:
     '#type': checkbox
-    '#title': 'Sunt de acord cu prelucrarea datelor personale conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>'
+    '#title': 'Sunt de acord cu prelucrarea datelor conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>.'
     '#required': true
   actions:
     '#type': webform_actions
-    '#submit__label': Trimite
-  page_url:
-    '#type': hidden
-    '#title': URL
-  source:
-    '#type': hidden
-    '#title': Sursă
+    '#submit__label': 'Trimite cererea'
   company_website:
     '#type': textfield
     '#title': ''
@@ -276,6 +272,7 @@ handlers:
       body: |-
         Produs: [webform_submission:values:product]
         Varianta: [webform_submission:values:variant_name]
+        Tapiterie: [webform_submission:values:fabric]
         SKU: [webform_submission:values:erp_item_code]
         Pret: [webform_submission:values:price]
         Telefon: [webform_submission:values:phone]
@@ -313,6 +310,7 @@ handlers:
         page_url: page_url
         source: source
         variant_id: variant_id
+        fabric: fabric
         category: category
         attachment: attachment
 variants: {  }

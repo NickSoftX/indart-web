@@ -146,21 +146,25 @@ final class IndartBreadcrumbBuilder implements BreadcrumbBuilderInterface {
     if (!$node->hasField('field_category') || $node->get('field_category')->isEmpty()) {
       return [];
     }
-    $term = $node->get('field_category')->entity;
+    $categoryItems = $node->get('field_category')->getValue();
+    $preferred = end($categoryItems);
+    $preferredId = (int) ($preferred['target_id'] ?? 0);
+    $term = $preferredId > 0
+      ? $this->entityTypeManager->getStorage('taxonomy_term')->load($preferredId)
+      : $node->get('field_category')->entity;
     if (!$term instanceof TermInterface) {
       return [];
     }
     $storage = $this->entityTypeManager->getStorage('taxonomy_term');
-    $chain = [];
     foreach (array_reverse($storage->loadAllParents((int) $term->id())) as $ancestor) {
-      if (!$ancestor instanceof TermInterface) {
+      if (!$ancestor instanceof TermInterface || (int) ($ancestor->get('parent')->target_id ?? 0) !== 0) {
         continue;
       }
       $ancestor = $this->translatedTerm($ancestor, $langcode);
       $breadcrumb->addCacheableDependency($ancestor);
-      $chain[] = $ancestor;
+      return [$ancestor];
     }
-    return $chain;
+    return [];
   }
 
   /**

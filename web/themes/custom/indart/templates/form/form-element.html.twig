@@ -12,7 +12,7 @@
     <input type="checkbox" class="ds-check__face" aria-hidden="true" tabindex="-1">
     {{ children }}
     {% if label %}
-      <label{{ label['#attributes'] }}>{{ label['#title'] }}</label>
+      <label{{ label['#attributes'] }}><span>{{ label['#title']|raw }}</span></label>
     {% endif %}
     {% if errors %}<span class="ds-field__err">{{ errors }}</span>{% endif %}
   </div>

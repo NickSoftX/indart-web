@@ -194,7 +194,6 @@ function indart_site_resolve_webform_id(array $form, FormStateInterface $form_st
  * Normalize lead webforms to the shared LF component contract.
  */
 function indart_site_normalize_lead_webform_form(array &$form, string $webformId, string $langcode, string $source = ""): void {
-  unset($langcode);
   $form["#attributes"] = is_array($form["#attributes"] ?? NULL) ? $form["#attributes"] : [];
   $form["#attributes"]["data-lead-form"] = $webformId;
   $form["#attributes"]["novalidate"] = "novalidate";
@@ -207,6 +206,26 @@ function indart_site_normalize_lead_webform_form(array &$form, string $webformId
   if ($source !== "" && isset($elements["source"]) && is_array($elements["source"])) {
     $elements["source"]["#default_value"] = $source;
     $elements["source"]["#value"] = $source;
+  }
+  if (isset($elements["consent"]) && is_array($elements["consent"])) {
+    if (str_starts_with($langcode, "ru")) {
+      $elements["consent"]["#title"] = 'Я согласен(-на) на обработку данных согласно <a href="/ru/politika-konfidentsialnosti">политике конфиденциальности</a>.';
+    }
+    else {
+      $elements["consent"]["#title"] = (string) \Drupal::translation()->translate(
+        'Sunt de acord cu prelucrarea datelor conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>.',
+        [],
+        ["context" => "indart", "langcode" => $langcode]
+      );
+    }
+  }
+  if (str_starts_with($langcode, "ru")) {
+    if (isset($elements["message"]) && is_array($elements["message"])) {
+      $elements["message"]["#placeholder"] = "Размер, обивка, адрес доставки…";
+    }
+    if (isset($elements["actions"]) && is_array($elements["actions"])) {
+      $elements["actions"]["#submit__label"] = "Отправить запрос";
+    }
   }
   if (isset($elements["topic"]) && ($elements["topic"]["#type"] ?? "") === "select") {
     unset($elements["topic"]["#empty_option"], $elements["topic"]["#empty_value"]);
@@ -223,6 +242,45 @@ function indart_site_normalize_lead_webform_form(array &$form, string $webformId
       $elements["page_url"]["#default_value"] = $pageUrl;
       $elements["page_url"]["#value"] = $pageUrl;
     }
+  }
+
+  $sourceEntity = NULL;
+  $submission = $form["#webform_submission"] ?? NULL;
+  if (is_object($submission) && method_exists($submission, "getSourceEntity")) {
+    $sourceEntity = $submission->getSourceEntity();
+  }
+
+  $productLabel = "";
+  if ($sourceEntity instanceof \Drupal\node\NodeInterface) {
+    $localizedNode = $sourceEntity->hasTranslation($langcode) ? $sourceEntity->getTranslation($langcode) : $sourceEntity;
+    $typeLabel = "";
+    if ($localizedNode->hasField("field_product_type") && !$localizedNode->get("field_product_type")->isEmpty()) {
+      $typeEntity = $localizedNode->get("field_product_type")->entity;
+      if ($typeEntity && $typeEntity->hasTranslation($langcode)) {
+        $typeEntity = $typeEntity->getTranslation($langcode);
+      }
+      $typeLabel = trim((string) ($typeEntity?->label() ?? ""));
+    }
+    $title = trim((string) $localizedNode->label());
+    $productLabel = trim($typeLabel !== "" ? $typeLabel . " " . $title : $title);
+  }
+
+  if ($productLabel !== "") {
+    indart_site_set_webform_element_value($elements, "product", $productLabel);
+    indart_site_set_webform_element_value($form, "product", $productLabel);
+  }
+  // Honeypot must stay active server-side, but never visible in the UI.
+  if (isset($elements["url"]) && is_array($elements["url"])) {
+    $elements["url"]["#access"] = FALSE;
+  }
+  if (isset($form["url"]) && is_array($form["url"])) {
+    $form["url"]["#access"] = FALSE;
+  }
+  if (isset($elements["company_website"]) && is_array($elements["company_website"])) {
+    $elements["company_website"]["#access"] = FALSE;
+  }
+  if (isset($form["company_website"]) && is_array($form["company_website"])) {
+    $form["company_website"]["#access"] = FALSE;
   }
 }
 
@@ -248,10 +306,7 @@ function indart_site_strip_nameless_hidden_inputs(array &$element, string $eleme
     $parents = $element["#parents"] ?? [];
     $allowedUnnamedKeys = [
       "variant_id",
-      "variant_name",
-      "erp_item_code",
-      "price",
-      "product",
+      "fabric",
       "language",
       "page_url",
       "source",
@@ -270,6 +325,24 @@ function indart_site_strip_nameless_hidden_inputs(array &$element, string $eleme
       continue;
     }
     indart_site_strip_nameless_hidden_inputs($child, (string) $key);
+  }
+  unset($child);
+}
+
+/**
+ * Recursively set default/value for one webform element key.
+ */
+function indart_site_set_webform_element_value(array &$element, string $targetKey, string $value): void {
+  foreach ($element as $key => &$child) {
+    if (str_starts_with((string) $key, "#") || !is_array($child)) {
+      continue;
+    }
+    $webformKey = (string) ($child["#webform_key"] ?? "");
+    if ((string) $key === $targetKey || $webformKey === $targetKey) {
+      $child["#default_value"] = $value;
+      $child["#value"] = $value;
+    }
+    indart_site_set_webform_element_value($child, $targetKey, $value);
   }
   unset($child);
 }

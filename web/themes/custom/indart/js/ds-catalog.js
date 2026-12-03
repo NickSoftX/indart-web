@@ -1,6 +1,6 @@
 /**
  * @file
- * Catalog tabs, product gallery, and variant picker from the approved prototype.
+ * Catalog-only interactions (filters and sorting).
  */
 
 (function (Drupal, once) {
@@ -97,117 +97,6 @@
         }
       });
 
-      once("indart-ds-gallery", "[data-gallery]", context).forEach((gallery) => {
-        const main = q(".ds-gallery__main img", gallery);
-        const thumbs = qa(".ds-gallery__thumbs button", gallery);
-        const counter = q(".ds-gallery__count", gallery);
-        if (!main || thumbs.length === 0) {
-          return;
-        }
-        let index = 0;
-        const go = (next) => {
-          index = (next + thumbs.length) % thumbs.length;
-          const thumb = thumbs[index];
-          const image = q("img", thumb);
-          main.src = thumb.dataset.full || (image ? image.currentSrc || image.src : main.src);
-          main.alt = image ? image.alt : "";
-          thumbs.forEach((button, i) => button.setAttribute("aria-current", i === index ? "true" : "false"));
-          if (counter) {
-            counter.textContent = `${index + 1} / ${thumbs.length}`;
-          }
-        };
-        thumbs.forEach((button, i) => button.addEventListener("click", () => go(i)));
-        const prev = q("[data-prev]", gallery);
-        const next = q("[data-next]", gallery);
-        if (prev) {
-          prev.addEventListener("click", () => go(index - 1));
-        }
-        if (next) {
-          next.addEventListener("click", () => go(index + 1));
-        }
-        go(0);
-      });
-
-      once("indart-ds-variants", "[data-vslider]", context).forEach((slider) => {
-        const track = q(".ds-vslider__track", slider);
-        const section = slider.closest("section") || document;
-        qa("[data-vs]", section).forEach((button) => {
-          button.addEventListener("click", () => {
-            if (!track) {
-              return;
-            }
-            track.scrollBy({
-              left: (button.dataset.vs === "next" ? 1 : -1) * track.clientWidth / 1.5,
-              behavior: "smooth",
-            });
-          });
-        });
-      });
-
-      once("indart-ds-ptabs", "[data-ptabs]", context).forEach((box) => {
-        const tabs = qa("[role=tab]", box);
-        tabs.forEach((tab) => {
-          tab.addEventListener("click", () => {
-            tabs.forEach((item) => {
-              const on = item === tab;
-              item.setAttribute("aria-selected", on ? "true" : "false");
-              const panel = document.getElementById(item.getAttribute("aria-controls"));
-              if (panel) {
-                panel.hidden = !on;
-              }
-            });
-          });
-        });
-      });
     },
   };
-
-  const pickVariant = (id) => {
-    const cards = qa("[data-v]");
-    const source = cards.find((card) => card.classList.contains("ds-variant") && card.dataset.v === id) || cards.find((card) => card.dataset.v === id);
-    if (!source) {
-      return;
-    }
-    cards.forEach((card) => {
-      const on = card.dataset.v === id;
-      if (card.classList.contains("ds-variant")) {
-        card.setAttribute("aria-current", on ? "true" : "false");
-      }
-      else {
-        card.setAttribute("aria-pressed", on ? "true" : "false");
-      }
-    });
-    const price = q("[data-price]");
-    const old = q("[data-old]");
-    const label = q("#o-size");
-    if (price && source.dataset.price) {
-      price.textContent = source.dataset.price;
-    }
-    if (old) {
-      old.textContent = source.dataset.old || "";
-    }
-    if (label && source.dataset.label) {
-      label.textContent = source.dataset.label;
-    }
-    const main = q(".ds-gallery__main img");
-    if (main && source.dataset.img) {
-      main.src = source.dataset.img;
-    }
-  };
-
-  document.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-v-pick]");
-    if (!button) {
-      return;
-    }
-    const card = button.closest("[data-v]");
-    if (!card) {
-      return;
-    }
-    pickVariant(card.dataset.v);
-    if (button.dataset.vPick === "scroll") {
-      q(".ds-buy")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  });
-
 })(Drupal, once);

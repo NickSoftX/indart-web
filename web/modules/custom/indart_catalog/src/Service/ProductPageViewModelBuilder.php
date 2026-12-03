@@ -9,6 +9,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\Core\Url;
+use Drupal\Component\Utility\Html;
 use Drupal\taxonomy\TermInterface;
 use Drupal\indart_site\Service\MediaRenderBuilder;
 use Drupal\indart_site\Service\NavigationViewModelBuilder;
@@ -72,6 +73,7 @@ final class ProductPageViewModelBuilder {
     $messenger = [
       "whatsapp" => "",
       "telegram" => "",
+      "viber" => "",
     ];
     foreach ((array) $this->configFactory->get("indart_site.settings")->get("messenger") as $key => $value) {
       if ($key === "whatsapp") {
@@ -84,12 +86,35 @@ final class ProductPageViewModelBuilder {
           $messenger["telegram"] = str_starts_with($handle, "http") ? $handle : "https://t.me/" . ltrim($handle, "@");
         }
       }
+      if ($key === "viber") {
+        $viber = preg_replace("/[^0-9+]/", "", (string) $value) ?? "";
+        if ($viber !== "") {
+          $messenger["viber"] = "viber://chat?number=" . rawurlencode($viber);
+        }
+      }
+    }
+    if ($messenger["viber"] === "") {
+      $phoneLinks = $this->navigationViewModelBuilder->buildContactPhoneLinks($langcode);
+      $primaryPhone = (string) ($phoneLinks[0]["href"] ?? "");
+      $phoneDigits = preg_replace("/[^0-9+]/", "", str_replace("tel:", "", $primaryPhone)) ?? "";
+      if ($phoneDigits !== "") {
+        $messenger["viber"] = "viber://chat?number=" . rawurlencode($phoneDigits);
+      }
     }
 
     $specRows = $this->productContentBuilder->buildSpecs($node, $langcode);
     if (!is_array($specRows)) {
       $specRows = [];
     }
+    $specRows[] = [
+      "label" => (string) $this->stringTranslation->translate("Garanție", [], ["context" => "indart", "langcode" => $langcode]),
+      "values" => [
+        [
+          "text" => (string) $this->stringTranslation->translate("24 luni", [], ["context" => "indart", "langcode" => $langcode]),
+          "is_default" => TRUE,
+        ],
+      ],
+    ];
 
     $fabrics = [];
     $fabricGroups = $this->productContentBuilder->buildFabrics($sourceNode, $langcode);
@@ -119,6 +144,7 @@ final class ProductPageViewModelBuilder {
             "langcode" => $langcode,
           ]),
           "name" => (string) ($group["name"] ?? ""),
+          "slug" => Html::getId((string) ($group["name"] ?? "")),
           "props" => is_array($group["props"] ?? NULL) ? $group["props"] : [],
           "swatches" => $swatches,
         ];
@@ -168,10 +194,16 @@ final class ProductPageViewModelBuilder {
             $imageUrl = $this->fileUrlGenerator->generateString($file->getFileUri());
           }
         }
+        $variantName = (string) ($item["name"] ?? "");
+        $variantShortLabel = (string) ($item["short_label"] ?? "");
+        if (str_starts_with($langcode, "ru")) {
+          $variantName = preg_replace('/(\\d(?:\\.\\d)?)\\s*м\\b/u', '$1 m', $variantName) ?? $variantName;
+          $variantShortLabel = preg_replace('/(\\d(?:\\.\\d)?)\\s*м\\b/u', '$1 m', $variantShortLabel) ?? $variantShortLabel;
+        }
         $variants[] = [
           "variant_id" => (int) ($item["variant_id"] ?? 0),
-          "name" => (string) ($item["name"] ?? ""),
-          "short_label" => (string) ($item["short_label"] ?? ""),
+          "name" => $variantName,
+          "short_label" => $variantShortLabel,
           "option_label" => (string) ($item["option_label"] ?? ""),
           "dimensions" => (string) ($item["dimensions"] ?? ""),
           "price" => (float) ($item["price"] ?? 0),
@@ -229,7 +261,7 @@ final class ProductPageViewModelBuilder {
     $category = $this->primaryCategory($sourceNode, $langcode);
     return [
       "hero_image" => $heroMedia ? $this->mediaRenderBuilder->renderProductHeroMarkup($heroMedia, $langcode, (string) $node->label()) : [],
-      "kicker" => trim((string) ($node->get("field_kicker")->value ?? "")),
+      "kicker" => $this->productKicker($sourceNode, $langcode),
       "title" => $node->label(),
       "lead" => $leadMarkup,
       "gallery" => $gallery,
@@ -253,6 +285,42 @@ final class ProductPageViewModelBuilder {
       "category_url" => $category["url"],
       "category_link_label" => $category["label"],
     ];
+  }
+
+  /**
+   * Product eyebrow: product type + main category branch.
+   */
+  private function productKicker(NodeInterface $node, string $langcode): string {
+    $productType = trim((string) ($node->get("field_kicker")->value ?? ""));
+    if ($productType === "" && $node->hasTranslation("ro")) {
+      $productType = trim((string) ($node->getTranslation("ro")->get("field_kicker")->value ?? ""));
+    }
+    if ($productType !== "" && $langcode !== "ro") {
+      $productType = (string) $this->stringTranslation->translate($productType, [], [
+        "context" => "indart",
+        "langcode" => $langcode,
+      ]);
+    }
+
+    $category = $node->hasField("field_category") ? $node->get("field_category")->entity : NULL;
+    if (!$category instanceof TermInterface) {
+      return $productType;
+    }
+    if ($category->hasTranslation($langcode)) {
+      $category = $category->getTranslation($langcode);
+    }
+    if ($category->hasField("parent") && !$category->get("parent")->isEmpty()) {
+      $parent = $category->get("parent")->entity;
+      if ($parent instanceof TermInterface) {
+        $category = $parent->hasTranslation($langcode) ? $parent->getTranslation($langcode) : $parent;
+      }
+    }
+
+    $categoryLabel = trim((string) $category->label());
+    if ($productType !== "" && $categoryLabel !== "") {
+      return $productType . " · " . $categoryLabel;
+    }
+    return $productType !== "" ? $productType : $categoryLabel;
   }
 
   /**
@@ -333,44 +401,54 @@ final class ProductPageViewModelBuilder {
    *   Up to three cards.
    */
   private function roomCards(NodeInterface $node, string $langcode): array {
-    $category = $node->hasField("field_category") ? $node->get("field_category")->entity : NULL;
-    if (!$category instanceof TermInterface) {
+    $termStorage = $this->entityTypeManager->getStorage("taxonomy_term");
+    $beds = $termStorage->load(2);
+    $wardrobes = $termStorage->load(3);
+    if (!$beds instanceof TermInterface || !$wardrobes instanceof TermInterface) {
       return [];
     }
-    $ids = $this->entityTypeManager->getStorage("taxonomy_term")->getQuery()
-      ->condition("vid", "category")
-      ->condition("parent", 0)
-      ->condition("status", 1)
-      ->condition("field_show_on_home.value", 1)
-      ->sort("weight", "ASC")
-      ->accessCheck(TRUE)
-      ->execute();
+
+    $beds = $beds->hasTranslation($langcode) ? $beds->getTranslation($langcode) : $beds;
+    $wardrobes = $wardrobes->hasTranslation($langcode) ? $wardrobes->getTranslation($langcode) : $wardrobes;
+
     $cards = [];
-    foreach ($this->entityTypeManager->getStorage("taxonomy_term")->loadMultiple($ids) as $term) {
-      if (!$term instanceof TermInterface || (int) $term->id() === (int) $category->id()) {
+    foreach ([
+      [
+        "term" => $beds,
+        "url_term" => $termStorage->load(24),
+        "title" => (string) $this->stringTranslation->translate("Noptiere", [], ["context" => "indart", "langcode" => $langcode]),
+        "subtitle" => (string) $this->stringTranslation->translate("În aceeași tapițerie și finisaj", [], ["context" => "indart", "langcode" => $langcode]),
+      ],
+      [
+        "term" => $wardrobes,
+        "url_term" => $termStorage->load(42),
+        "title" => (string) $this->stringTranslation->translate("Dulapuri cupe", [], ["context" => "indart", "langcode" => $langcode]),
+        "subtitle" => (string) $this->stringTranslation->translate("Pe dimensiunile dormitorului tău", [], ["context" => "indart", "langcode" => $langcode]),
+      ],
+    ] as $item) {
+      $term = $item["term"];
+      if (!$term instanceof TermInterface || !$term->hasField("field_card_image") || $term->get("field_card_image")->isEmpty()) {
         continue;
       }
-      $term = $term->hasTranslation($langcode) ? $term->getTranslation($langcode) : $term;
-      if (!$term->hasField("field_card_image") || $term->get("field_card_image")->isEmpty()) {
-        continue;
+      $urlTerm = $item["url_term"] ?? NULL;
+      if (!$urlTerm instanceof TermInterface) {
+        $urlTerm = $term;
       }
+      $urlTerm = $urlTerm->hasTranslation($langcode) ? $urlTerm->getTranslation($langcode) : $urlTerm;
       $media = $term->get("field_card_image")->entity;
       if (!$media) {
         continue;
       }
       $cards[] = [
-        "title" => (string) $term->label(),
-        "url" => $term->toUrl()->toString(),
-        "subtitle" => trim((string) ($term->get("field_card_subtitle")->value ?? "")),
+        "title" => $item["title"],
+        "url" => $urlTerm->toUrl()->toString(),
+        "subtitle" => $item["subtitle"],
         "image" => $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
           "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
           "loading" => "lazy",
-          "alt" => (string) $term->label(),
+          "alt" => (string) $item["title"],
         ]),
       ];
-      if (count($cards) === 2) {
-        break;
-      }
     }
     return $cards;
   }
@@ -392,7 +470,7 @@ final class ProductPageViewModelBuilder {
       ->condition("field_category.target_id", $tid)
       ->condition("nid", (int) $node->id(), "<>")
       ->sort("field_weight", "ASC")
-      ->range(0, 3)
+      ->range(0, 20)
       ->accessCheck(TRUE)
       ->execute();
     $cards = [];
@@ -408,21 +486,53 @@ final class ProductPageViewModelBuilder {
           break;
         }
       }
+      $imageSrc = "";
+      if ($media && method_exists($media, "hasField") && $media->hasField("field_media_image") && !$media->get("field_media_image")->isEmpty()) {
+        $file = $media->get("field_media_image")->entity;
+        if ($file && method_exists($file, "getFileUri")) {
+          $imageSrc = $this->fileUrlGenerator->generateString((string) $file->getFileUri());
+        }
+      }
       $amount = $this->productContentBuilder->minVariantPrice($related);
-      $price = $amount > 0
-        ? (string) $this->stringTranslation->translate($langcode === "ru" ? "от @price лей" : "de la @price lei", ["@price" => number_format($amount, 0, ".", " ")], ["context" => "indart", "langcode" => $langcode])
-        : (string) $this->stringTranslation->translate($langcode === "ru" ? "Цена по запросу" : "Preț la cerere", [], ["context" => "indart", "langcode" => $langcode]);
+      $pricePrefix = "";
+      $priceValue = "";
+      $price = "";
+      if ($amount > 0) {
+        $pricePrefix = (string) $this->stringTranslation->translate($langcode === "ru" ? "от" : "de la", [], ["context" => "indart", "langcode" => $langcode]);
+        $priceValue = number_format($amount, 0, ".", " ") . " " . ($langcode === "ru" ? "лей" : "lei");
+      }
+      else {
+        $price = (string) $this->stringTranslation->translate($langcode === "ru" ? "Цена по запросу" : "Preț la cerere", [], ["context" => "indart", "langcode" => $langcode]);
+      }
       $cards[] = [
         "title" => (string) $related->label(),
         "url" => $related->toUrl()->toString(),
         "kind" => trim((string) ($related->get("field_kicker")->value ?? "")),
         "price" => $price,
+        "price_prefix" => $pricePrefix,
+        "price_value" => $priceValue,
+        "demo_key" => trim((string) ($related->get("field_demo_key")->value ?? "")),
+        "image_src" => $imageSrc,
         "image" => $media ? $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
           "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
           "loading" => "lazy",
         ]) : [],
       ];
     }
+    $priority = ["eliza" => 0, "corina" => 1, "mona-liza" => 2];
+    usort($cards, static function (array $a, array $b) use ($priority): int {
+      $pa = $priority[$a["demo_key"] ?? ""] ?? 99;
+      $pb = $priority[$b["demo_key"] ?? ""] ?? 99;
+      if ($pa !== $pb) {
+        return $pa <=> $pb;
+      }
+      return strcmp((string) ($a["title"] ?? ""), (string) ($b["title"] ?? ""));
+    });
+    $cards = array_slice($cards, 0, 3);
+    foreach ($cards as &$card) {
+      unset($card["demo_key"]);
+    }
+    unset($card);
     return $cards;
   }
 

@@ -190,6 +190,9 @@ webform.handler.indart_softxerp_lead:
         variant_id:
           type: string
           label: 'Variant ID'
+        fabric:
+          type: string
+          label: Fabric
         category:
           type: string
           label: Category

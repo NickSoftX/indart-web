@@ -6,11 +6,14 @@ namespace Drupal\indart_site\Plugin\WebformHandler;
 
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
+use Drupal\Core\Logger\LoggerChannelInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Queue\QueueFactory;
 use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Url;
 use Drupal\node\NodeInterface;
+use Drupal\paragraphs\ParagraphInterface;
+use Drupal\taxonomy\TermInterface;
 use Drupal\webform\Plugin\WebformHandlerBase;
 use Drupal\webform\WebformSubmissionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -49,6 +52,7 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
   protected LanguageManagerInterface $languageManager;
 
   protected TimeInterface $time;
+  protected LoggerChannelInterface $logger;
 
   /**
    * {@inheritdoc}
@@ -58,6 +62,7 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
     $instance->queueFactory = $container->get('queue');
     $instance->languageManager = $container->get('language_manager');
     $instance->time = $container->get('datetime.time');
+    $instance->logger = $container->get('logger.factory')->get('indart_site');
     return $instance;
   }
 
@@ -76,6 +81,7 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
         'page_url' => 'page_url',
         'source' => 'source',
         'variant_id' => 'variant_id',
+        'fabric' => 'fabric',
         'category' => 'category',
         'attachment' => 'attachment',
       ],
@@ -123,6 +129,7 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
       'page_url' => $this->t('Page URL'),
       'source' => $this->t('Source'),
       'variant_id' => $this->t('Variant ID'),
+      'fabric' => $this->t('Fabric'),
       'category' => $this->t('Category'),
       'attachment' => $this->t('Attachment'),
     ] as $target => $label) {
@@ -152,6 +159,7 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
       'page_url',
       'source',
       'variant_id',
+      'fabric',
       'category',
       'attachment',
     ] as $target) {
@@ -180,7 +188,7 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
     $leadType = (string) ($this->configuration['lead_type'] ?? 'order');
     $data = (array) $webform_submission->getData();
     $langcode = trim((string) $this->mappedValue($data, 'language', $this->languageManager->getCurrentLanguage()->getId()));
-    $payload = $this->sanitizePayload($leadType, $data, $langcode);
+    $payload = $this->sanitizePayload($leadType, $data, $langcode, $webform_submission);
 
     $this->queueFactory->get('indart_site_softxerp_lead')->createItem([
       'sid' => (int) $webform_submission->id(),
@@ -189,6 +197,46 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
       'data' => $payload,
       'created' => $this->time->getRequestTime(),
     ]);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function preSave(WebformSubmissionInterface $webform_submission): void {
+    $leadType = (string) ($this->configuration['lead_type'] ?? 'order');
+    if ($leadType !== 'order') {
+      return;
+    }
+    $data = (array) $webform_submission->getData();
+    $langcode = trim((string) $this->mappedValue($data, 'language', $this->languageManager->getCurrentLanguage()->getId()));
+    $sourceNode = $this->resolveSourceProductNode($webform_submission);
+    $variantId = (int) $this->mappedValue($data, 'variant_id', 0);
+    $resolved = $this->resolveVariantPayload($variantId, $langcode, $sourceNode, (int) $webform_submission->id());
+    $resolvedFabric = $this->resolveFabricLabel(
+      $sourceNode,
+      $langcode,
+      trim((string) $this->mappedValue($data, 'fabric', '')),
+      (int) $webform_submission->id()
+    );
+
+    $data['variant_id'] = $resolved['variant_id'];
+    $data['variant_name'] = $resolved['variant_name'];
+    $data['dimensions'] = $resolved['dimensions'];
+    $data['erp_item_code'] = $resolved['erp_item_code'];
+    $data['price'] = $resolved['price'];
+    $data['fabric'] = $resolvedFabric;
+
+    $productSummary = array_values(array_filter([
+      trim((string) ($resolved['product'] ?? '')),
+      trim((string) ($resolved['variant_name'] ?? '')),
+      trim((string) $resolvedFabric),
+      $resolved['price'] !== '' ? $resolved['price'] . ' ' . ($langcode === 'ru' ? 'лей' : 'lei') : '',
+    ], static fn(string $value): bool => $value !== ''));
+    if ($productSummary !== []) {
+      $data['product'] = implode(' · ', $productSummary);
+    }
+
+    $webform_submission->setData($data);
   }
 
   /**
@@ -204,11 +252,11 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
    * @return array<string, mixed>
    *   Sanitized queue payload.
    */
-  private function sanitizePayload(string $leadType, array $data, string $langcode): array {
+  private function sanitizePayload(string $leadType, array $data, string $langcode, WebformSubmissionInterface $submission): array {
     return match ($leadType) {
       'estimate' => $this->sanitizeEstimatePayload($data, $langcode),
       'contact' => $this->sanitizeContactPayload($data, $langcode),
-      default => $this->sanitizeOrderPayload($data, $langcode),
+      default => $this->sanitizeOrderPayload($data, $langcode, $submission),
     };
   }
 
@@ -223,10 +271,12 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
    * @return array<string, mixed>
    *   Trusted queue payload.
    */
-  private function sanitizeOrderPayload(array $data, string $langcode): array {
+  private function sanitizeOrderPayload(array $data, string $langcode, WebformSubmissionInterface $submission): array {
     $variantId = (int) $this->mappedValue($data, 'variant_id', 0);
-    $resolved = $this->resolveVariantPayload($variantId, $langcode);
-    $pageUrl = trim((string) $this->mappedValue($data, 'page_url', ''));
+    $sourceNode = $this->resolveSourceProductNode($submission);
+    $resolved = $this->resolveVariantPayload($variantId, $langcode, $sourceNode, (int) $submission->id());
+    $pageUrl = $this->sourcePageUrl($sourceNode, $langcode);
+    $fabric = $this->resolveFabricLabel($sourceNode, $langcode, trim((string) $this->mappedValue($data, 'fabric', '')), (int) $submission->id());
 
     return [
       'name' => trim((string) $this->mappedValue($data, 'name', '')),
@@ -235,11 +285,13 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
       'language' => $langcode,
       'page_url' => $pageUrl,
       'source' => $this->resolveLeadSource($pageUrl),
-      'variant_id' => $variantId > 0 ? (string) $variantId : '',
+      'variant_id' => $resolved['variant_id'],
       'product' => $resolved['product'],
       'variant_name' => $resolved['variant_name'],
+      'dimensions' => $resolved['dimensions'],
       'erp_item_code' => $resolved['erp_item_code'],
       'price' => $resolved['price'],
+      'fabric' => $fabric,
     ];
   }
 
@@ -330,15 +382,30 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
   }
 
   /**
+   * Absolute canonical URL of the source product node.
+   */
+  private function sourcePageUrl(?NodeInterface $sourceNode, string $langcode): string {
+    if (!$sourceNode instanceof NodeInterface) {
+      return "";
+    }
+    if ($sourceNode->hasTranslation($langcode)) {
+      $sourceNode = $sourceNode->getTranslation($langcode);
+    }
+    return $sourceNode->toUrl('canonical', ['absolute' => TRUE])->toString();
+  }
+
+  /**
    * Resolve trusted product+variant payload.
    *
-   * @return array{product: string, variant_name: string, erp_item_code: string, price: string}
+   * @return array{variant_id: string, product: string, variant_name: string, dimensions: string, erp_item_code: string, price: string}
    *   Trusted values.
    */
-  private function resolveVariantPayload(int $variantId, string $langcode): array {
+  private function resolveVariantPayload(int $variantId, string $langcode, ?NodeInterface $sourceNode, int $submissionId): array {
     $empty = [
+      'variant_id' => '',
       'product' => '',
       'variant_name' => '',
+      'dimensions' => '',
       'erp_item_code' => '',
       'price' => '',
     ];
@@ -364,6 +431,21 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
       ->execute();
     /** @var \Drupal\node\NodeInterface|null $product */
     $product = $ids ? $this->entityTypeManager->getStorage('node')->load((int) reset($ids)) : NULL;
+    if ($sourceNode instanceof NodeInterface) {
+      $allowedVariantIds = [];
+      if ($sourceNode->hasField('field_variants') && !$sourceNode->get('field_variants')->isEmpty()) {
+        $allowedVariantIds = array_map(static fn(array $item): int => (int) ($item['target_id'] ?? 0), $sourceNode->get('field_variants')->getValue());
+      }
+      if (!in_array($variantId, $allowedVariantIds, TRUE)) {
+        $this->logger->warning('Lead submission @sid ignored variant @variant because it does not belong to source product @nid.', [
+          '@sid' => $submissionId,
+          '@variant' => $variantId,
+          '@nid' => (int) $sourceNode->id(),
+        ]);
+        return $empty;
+      }
+      $product = $sourceNode;
+    }
     if ($product instanceof NodeInterface && $product->hasTranslation($langcode)) {
       $product = $product->getTranslation($langcode);
     }
@@ -372,11 +454,68 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
     $price = (float) preg_replace('/[^0-9.\-]/', '', $priceRaw);
 
     return [
+      'variant_id' => (string) $variantId,
       'product' => $product instanceof NodeInterface ? (string) $product->label() : '',
       'variant_name' => trim((string) ($variant->get('field_name')->value ?? '')),
+      'dimensions' => trim((string) ($variant->get('field_dimensions')->value ?? '')),
       'erp_item_code' => trim((string) ($variant->get('field_erp_item_code')->value ?? '')),
       'price' => $price > 0 ? number_format($price, 2, '.', '') : '',
     ];
+  }
+
+  /**
+   * Resolve source product node from webform source entity or page URL.
+   */
+  private function resolveSourceProductNode(WebformSubmissionInterface $submission): ?NodeInterface {
+    $source = method_exists($submission, 'getSourceEntity') ? $submission->getSourceEntity() : NULL;
+    if ($source instanceof NodeInterface && $source->bundle() === 'product') {
+      return $source->getUntranslated();
+    }
+    return NULL;
+  }
+
+  /**
+   * Resolve trusted fabric label from product collections.
+   */
+  private function resolveFabricLabel(?NodeInterface $sourceNode, string $langcode, string $submittedLabel, int $submissionId): string {
+    $submittedLabel = trim($submittedLabel);
+    if (!$sourceNode instanceof NodeInterface || $submittedLabel === '') {
+      return $submittedLabel;
+    }
+    if (!$sourceNode->hasField('field_fabric_collections') || $sourceNode->get('field_fabric_collections')->isEmpty()) {
+      return $submittedLabel;
+    }
+
+    $matchKey = mb_strtolower($submittedLabel);
+    foreach ($sourceNode->get('field_fabric_collections')->referencedEntities() as $collection) {
+      if (!$collection instanceof TermInterface) {
+        continue;
+      }
+      $collection = $collection->hasTranslation($langcode) ? $collection->getTranslation($langcode) : $collection;
+      if (!$collection->hasField('field_swatches') || $collection->get('field_swatches')->isEmpty()) {
+        continue;
+      }
+      foreach ($collection->get('field_swatches')->referencedEntities() as $swatch) {
+        if (!$swatch instanceof ParagraphInterface) {
+          continue;
+        }
+        $swatch = $swatch->hasTranslation($langcode) ? $swatch->getTranslation($langcode) : $swatch;
+        $label = trim((string) ($swatch->get('field_name')->value ?? ''));
+        if ($label === '') {
+          continue;
+        }
+        if (mb_strtolower($label) === $matchKey) {
+          return $label;
+        }
+      }
+    }
+
+    $this->logger->warning('Lead submission @sid sent unknown fabric label "@fabric" for source product @nid.', [
+      '@sid' => $submissionId,
+      '@fabric' => $submittedLabel,
+      '@nid' => (int) $sourceNode->id(),
+    ]);
+    return '';
   }
 
   /**

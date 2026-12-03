@@ -71,7 +71,7 @@ msgstr "Цвета на экране могут отличаться от реа
 
 msgctxt "indart"
 msgid "Fotografii de interior"
-msgstr "Фотографии в интерьере"
+msgstr "Фото в интерьере"
 
 msgctxt "indart"
 msgid "Atmosfera, amploarea și proporțiile."
@@ -182,6 +182,146 @@ msgid "Imagine mărită"
 msgstr "Увеличенное изображение"
 
 msgctxt "indart"
+msgid "Mărește imaginea"
+msgstr "Увеличить изображение"
+
+msgctxt "indart"
+msgid "* Prețul nu include salteaua. Dimensiunile și dotările pot suferi modificări; costul final depinde de categoria de țesătură aleasă. În prototip, prețurile pe dimensiuni sunt exemple."
+msgstr "* Цена указана без матраса. Размеры и комплектация могут меняться; итоговая стоимость зависит от выбранной категории ткани. В прототипе цены по размерам — примерные."
+
+msgctxt "indart"
+msgid "Imaginea @n"
+msgstr "Фото @n"
+
+msgctxt "indart"
+msgid "TVA inclus"
+msgstr "с НДС"
+
+msgctxt "indart"
+msgid "Din aceeași colecție"
+msgstr "Из той же коллекции"
+
+msgctxt "indart"
+msgid "Toate paturile"
+msgstr "Все кровати"
+
+msgctxt "indart"
+msgid "Completează-ți"
+msgstr "Дополните"
+
+msgctxt "indart"
+msgid "dormitorul."
+msgstr "спальню."
+
+msgctxt "indart"
+msgid "Tapițerie"
+msgstr "Обивка"
+
+msgctxt "indart"
+msgid "Toate cele 27 de nuanțe"
+msgstr "Все 27 оттенков"
+
+msgctxt "indart"
+msgid "Solicită oferta pentru @product"
+msgstr "Запросить предложение для @product"
+
+msgctxt "indart"
+msgid "Producție proprie INDART, Chișinău"
+msgstr "Собственное производство INDART, Кишинёв"
+
+msgctxt "indart"
+msgid "Termen de execuție 21–30 zile lucrătoare"
+msgstr "Срок изготовления 21–30 рабочих дней"
+
+msgctxt "indart"
+msgid "Garanție 24 de luni · livrare și montaj"
+msgstr "Гарантия 24 месяца · доставка и сборка"
+
+msgctxt "indart"
+msgid "Vezi modelul în showroom, str. Miron Costin 7"
+msgstr "Посмотреть модель в шоуруме, ул. Мирон Костин, 7"
+
+msgctxt "indart"
+msgid "Patul"
+msgstr "Кровать"
+
+msgctxt "indart"
+msgid "Variante"
+msgstr "Варианты"
+
+msgctxt "indart"
+msgid "Dimensiuni"
+msgstr "Доступные"
+
+msgctxt "indart"
+msgid "disponibile."
+msgstr "размеры."
+
+msgctxt "indart"
+msgid "Configurații și variante de execuție. Alege varianta: sus se schimbă imediat prețul și fotografia."
+msgstr "Конфигурации и варианты исполнения. Выберите вариант — вверху сразу меняются цена и фото."
+
+msgctxt "indart"
+msgid "Alege varianta"
+msgstr "Выбрать вариант"
+
+msgctxt "indart"
+msgid "Completează"
+msgstr "Дополните"
+
+msgctxt "indart"
+msgid "Alege piese complementare pentru un design unitar și armonios."
+msgstr "Выберите дополняющие предметы для цельного, гармоничного интерьера."
+
+msgctxt "indart"
+msgid "Detalii care"
+msgstr "Детали,"
+
+msgctxt "indart"
+msgid "contează."
+msgstr "которые важны."
+
+msgctxt "indart"
+msgid "Dimensiunile sunt în milimetri. Opțiunile marcate gri se realizează la comandă."
+msgstr "Размеры указаны в миллиметрах. Опции, отмеченные серым, выполняются на заказ."
+
+msgctxt "indart"
+msgid "Atmosfera,"
+msgstr "Атмосфера,"
+
+msgctxt "indart"
+msgid "amploarea, proporțiile."
+msgstr "масштаб, пропорции."
+
+msgctxt "indart"
+msgid "Plată, livrare, montare"
+msgstr "Оплата, доставка, сборка"
+
+msgctxt "indart"
+msgid "Ofertă personalizată"
+msgstr "Индивидуальное предложение"
+
+msgctxt "indart"
+msgid "pe măsura ta."
+msgstr "под вас."
+
+msgctxt "indart"
+msgid "Spune-ne dimensiunea și tapițeria dorite. Revenim cu prețul exact și termenul de livrare în aceeași zi lucrătoare."
+msgstr "Укажите нужный размер и обивку. Мы пришлём точную цену и срок доставки в тот же рабочий день."
+
+msgctxt "indart"
+msgid "S-ar putea"
+msgstr "Вам может"
+
+msgctxt "indart"
+msgid "să-ți placă."
+msgstr "понравиться."
+
+msgctxt "indart"
+msgid "Solicită oferta pentru @product"
+msgstr "Запросить предложение на @product"
+
+msgctxt "indart"
 msgid "Formularul de comandă nu este disponibil momentan."
 msgstr "Форма заказа временно недоступна."
 
@@ -216,3 +356,39 @@ msgstr "Открыть меню"
 msgctxt "indart"
 msgid "Close menu"
 msgstr "Закрыть меню"
+
+msgctxt "indart"
+msgid "Noptiere"
+msgstr "Прикроватные тумбы"
+
+msgctxt "indart"
+msgid "Dulapuri cupe"
+msgstr "Шкафы-купе"
+
+msgctxt "indart"
+msgid "În aceeași tapițerie și finisaj"
+msgstr "В той же обивке и отделке"
+
+msgctxt "indart"
+msgid "Pe dimensiunile dormitorului tău"
+msgstr "По размерам вашей спальни"
+
+msgctxt "indart"
+msgid "Garanție"
+msgstr "Гарантия"
+
+msgctxt "indart"
+msgid "24 luni"
+msgstr "24 месяца"
+
+msgid "Produs"
+msgstr "Товар"
+
+msgid "Comentariu"
+msgstr "Комментарий"
+
+msgid "Trimite cererea"
+msgstr "Отправить запрос"
+
+msgid "Sunt de acord cu prelucrarea datelor conform <a href=\"/politica-de-confidentialitate\">politicii de confidențialitate</a>."
+msgstr "Я согласен(-на) на обработку данных согласно <a href=\"/ru/politika-konfidentsialnosti\">политике конфиденциальности</a>."

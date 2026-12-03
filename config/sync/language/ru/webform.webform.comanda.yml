@@ -8,9 +8,13 @@ elements: |-
     '#type': tel
     '#title': Телефон
     '#required': true
+  product:
+    '#type': textfield
+    '#title': Товар
+    '#readonly': true
   message:
     '#type': textarea
-    '#title': Сообщение
+    '#title': Комментарий
     '#rows': 3
   variant_id:
     '#type': hidden
@@ -20,11 +24,11 @@ elements: |-
     '#title': Язык
   consent:
     '#type': checkbox
-    '#title': 'Я согласен(на) на обработку персональных данных согласно <a href="/ru/politika-konfidentsialnosti">политике конфиденциальности</a>'
+    '#title': 'Я согласен(-на) на обработку данных согласно <a href="/ru/politika-konfidentsialnosti">политике конфиденциальности</a>'
     '#required': true
   actions:
     '#type': webform_actions
-    '#submit__label': Отправить
+    '#submit__label': Отправить запрос
   page_url:
     '#type': hidden
     '#title': URL

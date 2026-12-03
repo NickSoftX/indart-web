@@ -90,6 +90,41 @@ function indart_seo_page_attachments(array &$attachments): void {
 }
 
 /**
+ * Implements hook_page_attachments_alter().
+ */
+function indart_seo_page_attachments_alter(array &$attachments): void {
+  $node = \Drupal::routeMatch()->getParameter("node");
+  if (!$node instanceof NodeInterface || $node->bundle() !== "product") {
+    return;
+  }
+
+  $canonical = $node->toUrl("canonical", ["absolute" => TRUE])->toString();
+  if (!isset($attachments["#attached"]["html_head"]) || !is_array($attachments["#attached"]["html_head"])) {
+    $attachments["#attached"]["html_head"] = [];
+  }
+  foreach ($attachments["#attached"]["html_head"] as $index => $item) {
+    $attributes = $item[0]["#attributes"] ?? [];
+    if (($attributes["rel"] ?? "") === "canonical") {
+      unset($attachments["#attached"]["html_head"][$index]);
+    }
+  }
+  $attachments["#attached"]["html_head"][] = [
+    [
+      "#tag" => "link",
+      "#attributes" => [
+        "rel" => "canonical",
+        "href" => $canonical,
+      ],
+      "#cache" => [
+        "tags" => $node->getCacheTags(),
+        "contexts" => ["url.path", "languages:language_url"],
+      ],
+    ],
+    "indart_seo_product_canonical_" . (string) $node->id(),
+  ];
+}
+
+/**
  * Implements hook_token_info().
  */
 function indart_seo_token_info(): array {
