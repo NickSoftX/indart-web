@@ -905,6 +905,27 @@ function indart_site_tokens(string $type, array $tokens, array $data, array $opt
   if ($type === 'node' && isset($data['node']) && $data['node'] instanceof NodeInterface) {
     return indart_site_node_tokens($data['node'], $tokens, $options, $bubbleable_metadata);
   }
+  if ($type === 'webform_submission' && isset($data['webform_submission']) && is_object($data['webform_submission']) && method_exists($data['webform_submission'], 'getData')) {
+    /** @var object $submission */
+    $submission = $data['webform_submission'];
+    $values = (array) $submission->getData();
+    $replacements = [];
+    foreach ($tokens as $name => $original) {
+      if (!str_starts_with($name, 'values:')) {
+        continue;
+      }
+      $key = trim(substr($name, 7));
+      if ($key === '' || !array_key_exists($key, $values)) {
+        continue;
+      }
+      $value = $values[$key];
+      if (is_array($value)) {
+        $value = implode(', ', array_map(static fn($item): string => trim((string) $item), $value));
+      }
+      $replacements[$original] = trim((string) $value);
+    }
+    return $replacements;
+  }
   if ($type !== 'indart') {
     return [];
   }
