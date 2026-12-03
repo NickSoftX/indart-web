@@ -27,7 +27,7 @@
         {% endif %}
         {% if hero_title %}
           {% set title_lines = hero_title|split('\n') %}
-          <h1 class="ds-t-h1">{% for line in title_lines %}{% if not loop.first %}<br>{% endif %}{% if loop.last and title_lines|length > 1 %}<em>{{ line }}</em>{% else %}{{ line }}{% endif %}{% endfor %}</h1>
+          <h1 class="ds-t-h1">{% for line in title_lines %}{% if not loop.first %}<br>{% endif %}{% if '*' in line %}{% set em_parts = line|split('*') %}{% for part in em_parts %}{% if loop.index is odd %}{{ part }}{% else %}<em>{{ part }}</em>{% endif %}{% endfor %}{% elseif loop.last and title_lines|length > 1 %}<em>{{ line }}</em>{% else %}{{ line }}{% endif %}{% endfor %}</h1>
         {% endif %}
         {% if hero_subtitle %}<p class="ds-t-lead">{{ hero_subtitle }}</p>{% endif %}
         {% if paragraph.hasField('field_actions') and not paragraph.field_actions.isEmpty %}
@@ -44,24 +44,13 @@
         <div class="ds-intro-hero__meta">
           {% for item in paragraph.field_items %}
             {% set stat = item.entity %}
+          {% if stat and stat.hasTranslation(indart_langcode()) %}
+            {% set stat = stat.getTranslation(indart_langcode()) %}
+          {% endif %}
           {% if stat %}
             {% set stat_number = stat.field_number.value|default('')|trim %}
             {% set stat_label = stat.field_label.value|default('')|trim %}
-            {% set stat_text = (stat_number ~ ' ' ~ stat_label)|trim %}
-            {% if indart_langcode() == 'ru' %}
-              {% if stat_number == 'Producție' and stat_label == 'proprie' %}
-                {% set stat_text = 'Собственное производство' %}
-              {% elseif stat_number == 'Din' and stat_label == '2004' %}
-                {% set stat_text = 'С 2004 года' %}
-              {% elseif stat_number == 'Proiect' and stat_label == '3D' %}
-                {% set stat_text = '3D-проект' %}
-              {% elseif stat_number == 'Chișinău' and stat_label == 'Moldova' %}
-                {% set stat_text = 'Кишинёв, Молдова' %}
-              {% endif %}
-            {% elseif stat_number == 'Chișinău' and stat_label == 'Moldova' %}
-              {% set stat_text = 'Chișinău, Moldova' %}
-            {% endif %}
-            <span>{{ stat_text }}</span>
+            <span>{{ (stat_number ~ ' ' ~ stat_label)|trim }}</span>
           {% endif %}
           {% endfor %}
         </div>
@@ -84,6 +73,9 @@
       <ul class="c-stats">
         {% for item in paragraph.field_items %}
           {% set stat = item.entity %}
+          {% if stat and stat.hasTranslation(indart_langcode()) %}
+            {% set stat = stat.getTranslation(indart_langcode()) %}
+          {% endif %}
           {% if stat %}
             <li>
               <span class="c-stats__num">{{ stat.field_number.value|default('')|trim }}</span>

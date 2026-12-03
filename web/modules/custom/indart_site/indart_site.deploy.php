@@ -1236,6 +1236,31 @@ function _indart_site_media_for_uri(string $uri, string $alt = ''): int {
 }
 
 /**
+ * Set translatable mosaic caption on an existing media entity.
+ */
+function _indart_site_media_caption(int $mid, string $ro, string $ru = ''): void {
+  $media = \Drupal::entityTypeManager()->getStorage('media')->load($mid);
+  if (!$media || !$media->hasField('field_proj_caption_title')) {
+    return;
+  }
+  $media = $media->getUntranslated();
+  if ((string) ($media->get('field_proj_caption_title')->value ?? '') !== $ro) {
+    $media->set('field_proj_caption_title', $ro);
+    $media->setNewRevision(FALSE);
+    $media->save();
+  }
+  if ($ru === '') {
+    return;
+  }
+  $translation = $media->hasTranslation('ru') ? $media->getTranslation('ru') : $media->addTranslation('ru');
+  if ((string) ($translation->get('field_proj_caption_title')->value ?? '') !== $ru) {
+    $translation->set('field_proj_caption_title', $ru);
+    $translation->setNewRevision(FALSE);
+    $translation->save();
+  }
+}
+
+/**
  * URI variants for files imported with a doubled extension.
  *
  * @return string[]
@@ -1589,10 +1614,10 @@ function _indart_site_custom_page_components(object $faqTerm): array {
     ],
     'field_media' => ['target_id' => $media($base . 'a73ee56d42890a5db128f1f7d03ddd15107d5ae4.png', 'Interior cu mobilier realizat la comandă')],
     'field_items' => [
-      _indart_site_ref(_indart_site_save_paragraph('stat_item', ['field_number' => 'Producție', 'field_label' => 'proprie'], ['field_number' => 'Собственное', 'field_label' => 'производство'])),
-      _indart_site_ref(_indart_site_save_paragraph('stat_item', ['field_number' => 'Din', 'field_label' => '2004'], ['field_number' => 'С', 'field_label' => '2004 года'])),
-      _indart_site_ref(_indart_site_save_paragraph('stat_item', ['field_number' => 'Proiect', 'field_label' => '3D'], ['field_number' => '3D', 'field_label' => 'проект'])),
-      _indart_site_ref(_indart_site_save_paragraph('stat_item', ['field_number' => 'Chișinău', 'field_label' => 'Moldova'], ['field_number' => 'Кишинёв', 'field_label' => 'Молдова'])),
+      _indart_site_ref(_indart_site_save_paragraph('stat_item', ['field_label' => 'Producție proprie'], ['field_label' => 'Собственное производство'])),
+      _indart_site_ref(_indart_site_save_paragraph('stat_item', ['field_label' => 'Din 2004'], ['field_label' => 'С 2004 года'])),
+      _indart_site_ref(_indart_site_save_paragraph('stat_item', ['field_label' => 'Proiect 3D'], ['field_label' => '3D-проект'])),
+      _indart_site_ref(_indart_site_save_paragraph('stat_item', ['field_label' => 'Chișinău, Moldova'], ['field_label' => 'Кишинёв, Молдова'])),
     ],
   ], [
     'field_eyebrow' => 'INDART / Индивидуальная мебель',
@@ -1656,17 +1681,18 @@ function _indart_site_custom_page_components(object $faqTerm): array {
     'field_link' => ['uri' => 'internal:/mebel-na-zakaz#cum', 'title' => 'Как мы работаем'],
   ], ['background' => ['css_class' => '2']]);
 
-  $mosaicUris = [
-    $base . '8cc0a6ffd62ea71b29d46a4147d0796377216a10.png',
-    $base . 'e1e3c75fdde722900cccfa37c088307c3b0a4a63.jpg',
-    $base . '22fe60a7bd3ea5a0305f96e22972420331e5f9af.png',
-    $base . '0265e90a2e8232d136390144d97d5d286138ba59.jpg',
-    $base . 'ca1d1d6632199e79596c87636e55aa407f41387d.jpg',
+  $mosaicItems = [
+    [$base . '8cc0a6ffd62ea71b29d46a4147d0796377216a10.png', 'PROIECT 3D', '3D-ПРОЕКТ'],
+    [$base . 'e1e3c75fdde722900cccfa37c088307c3b0a4a63.jpg', 'LIVING', 'ГОСТИНАЯ'],
+    [$base . '22fe60a7bd3ea5a0305f96e22972420331e5f9af.png', 'PROIECT 3D', '3D-ПРОЕКТ'],
+    [$base . '0265e90a2e8232d136390144d97d5d286138ba59.jpg', 'DRESSING', 'ГАРДЕРОБНАЯ'],
+    [$base . 'ca1d1d6632199e79596c87636e55aa407f41387d.jpg', 'COMERCIAL', 'КОММЕРЦИЯ'],
   ];
   $mosaic = [];
-  foreach ($mosaicUris as $uri) {
-    $id = $media($uri, 'Proiect INDART');
+  foreach ($mosaicItems as $item) {
+    $id = $media($item[0], 'Proiect INDART');
     if ($id > 0) {
+      _indart_site_media_caption($id, $item[1], $item[2]);
       $mosaic[] = ['target_id' => $id];
     }
   }
@@ -5374,4 +5400,348 @@ function indart_site_deploy_refresh_stage3_custom_kitchens_retry2(): string {
  */
 function indart_site_deploy_refresh_stage3_custom_kitchens_retry3(): string {
   return indart_site_deploy_refresh_stage3_custom_kitchens();
+}
+
+/**
+ * Move hardcoded copy out of PHP/Twig into fields, terms, settings, and .po.
+ */
+function indart_site_deploy_replace_hardcoded_copy(): string {
+  $log = [
+    _indart_site_hardcode_hero_stats(),
+    _indart_site_hardcode_media_captions(),
+    _indart_site_hardcode_complements(),
+    _indart_site_hardcode_specs(),
+    indart_site_deploy_import_ru_interface_strings(),
+  ];
+  drupal_flush_all_caches();
+  return implode('; ', $log);
+}
+
+/**
+ * Hero stats: RO+RU live on the paragraph fields, not in Twig maps.
+ */
+function _indart_site_hardcode_hero_stats(): string {
+  $map = [
+    ['Producție', 'proprie', 'Producție proprie', 'Собственное производство'],
+    ['Din', '2004', 'Din 2004', 'С 2004 года'],
+    ['Proiect', '3D', 'Proiect 3D', '3D-проект'],
+    ['Chișinău', 'Moldova', 'Chișinău, Moldova', 'Кишинёв, Молдова'],
+  ];
+  $ids = \Drupal::entityTypeManager()->getStorage('paragraph')->getQuery()
+    ->condition('type', 'stat_item')
+    ->accessCheck(FALSE)
+    ->execute();
+  $updated = 0;
+  foreach (\Drupal::entityTypeManager()->getStorage('paragraph')->loadMultiple($ids) as $paragraph) {
+    if (!$paragraph instanceof ParagraphInterface) {
+      continue;
+    }
+    $paragraph = $paragraph->getUntranslated();
+    $number = trim((string) ($paragraph->get('field_number')->value ?? ''));
+    $label = trim((string) ($paragraph->get('field_label')->value ?? ''));
+    $match = NULL;
+    foreach ($map as $row) {
+      if ($number === $row[0] && $label === $row[1]) {
+        $match = $row;
+        break;
+      }
+    }
+    if ($match === NULL) {
+      continue;
+    }
+    $paragraph->set('field_number', '');
+    $paragraph->set('field_label', $match[2]);
+    $translation = $paragraph->hasTranslation('ru') ? $paragraph->getTranslation('ru') : $paragraph->addTranslation('ru');
+    $translation->set('field_number', '');
+    $translation->set('field_label', $match[3]);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    $updated++;
+  }
+  return "hero stats {$updated}";
+}
+
+/**
+ * Mosaic captions on media field_proj_caption_title, RO + RU.
+ */
+function _indart_site_hardcode_media_captions(): string {
+  $base = 'public://seed/custom-furniture/images/';
+  $items = [
+    [$base . '8cc0a6ffd62ea71b29d46a4147d0796377216a10.png', 'PROIECT 3D', '3D-ПРОЕКТ'],
+    [$base . 'e1e3c75fdde722900cccfa37c088307c3b0a4a63.jpg', 'LIVING', 'ГОСТИНАЯ'],
+    [$base . '22fe60a7bd3ea5a0305f96e22972420331e5f9af.png', 'PROIECT 3D', '3D-ПРОЕКТ'],
+    [$base . '0265e90a2e8232d136390144d97d5d286138ba59.jpg', 'DRESSING', 'ГАРДЕРОБНАЯ'],
+    [$base . 'ca1d1d6632199e79596c87636e55aa407f41387d.jpg', 'COMERCIAL', 'КОММЕРЦИЯ'],
+  ];
+  $updated = 0;
+  foreach ($items as $item) {
+    $mid = _indart_site_media_for_uri($item[0], 'Proiect INDART');
+    if ($mid <= 0) {
+      continue;
+    }
+    _indart_site_media_caption($mid, $item[1], $item[2]);
+    $updated++;
+  }
+  return "media captions {$updated}";
+}
+
+/**
+ * Complement cards as category terms, assigned to beds only.
+ */
+function _indart_site_hardcode_complements(): string {
+  $dormitor = _indart_site_term_named('Dormitor');
+  $dulapuri = _indart_site_term_named('Dulapuri');
+  $noptiere = _indart_site_ensure_complement_term(
+    'Noptiere',
+    'Прикроватные тумбы',
+    'În aceeași tapițerie și finisaj',
+    'В той же обивке и отделке',
+    $dormitor,
+  );
+  $coupe = _indart_site_ensure_complement_term(
+    'Dulapuri cupe',
+    'Шкафы-купе',
+    'Pe dimensiunile dormitorului tău',
+    'По размерам вашей спальни',
+    $dulapuri,
+  );
+  $refs = [
+    ['target_id' => $noptiere->id()],
+    ['target_id' => $coupe->id()],
+  ];
+  $bedTerms = [];
+  foreach (['Paturi', 'Paturi tapițate'] as $bedName) {
+    $bedTerm = _indart_site_term_named($bedName);
+    if (!$bedTerm instanceof TermInterface) {
+      continue;
+    }
+    $bedTerms[] = $bedTerm;
+    if ($bedTerm->hasField('field_complements')) {
+      $bedTerm->set('field_complements', $refs);
+      $bedTerm->save();
+    }
+  }
+
+  $bedTids = [];
+  foreach ($bedTerms as $bedTerm) {
+    $bedTids = array_merge($bedTids, _indart_site_term_branch_ids($bedTerm));
+  }
+  $bedTids = array_values(array_unique($bedTids));
+  $canapele = _indart_site_term_named('Canapele');
+  $sofaTids = $canapele instanceof TermInterface ? _indart_site_term_branch_ids($canapele) : [];
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $beds = 0;
+  if ($bedTids !== []) {
+    $ids = $storage->getQuery()
+      ->condition('type', 'product')
+      ->condition('field_category', $bedTids, 'IN')
+      ->accessCheck(FALSE)
+      ->execute();
+    foreach ($storage->loadMultiple($ids) as $node) {
+      if (!$node instanceof NodeInterface || !$node->hasField('field_complements')) {
+        continue;
+      }
+      $node = $node->getUntranslated();
+      $node->set('field_complements', $refs);
+      $node->setNewRevision(FALSE);
+      $node->save();
+      $beds++;
+    }
+  }
+  $sofas = 0;
+  if ($sofaTids !== []) {
+    $ids = $storage->getQuery()
+      ->condition('type', 'product')
+      ->condition('field_category', $sofaTids, 'IN')
+      ->accessCheck(FALSE)
+      ->execute();
+    foreach ($storage->loadMultiple($ids) as $node) {
+      if (!$node instanceof NodeInterface || !$node->hasField('field_complements')) {
+        continue;
+      }
+      $node = $node->getUntranslated();
+      if ($node->get('field_complements')->isEmpty()) {
+        continue;
+      }
+      $node->set('field_complements', []);
+      $node->setNewRevision(FALSE);
+      $node->save();
+      $sofas++;
+    }
+  }
+  return "complements noptiere/coupe, beds {$beds}, sofas cleared {$sofas}";
+}
+
+/**
+ * Spec rows: real field values + always-available flag + warranty row.
+ */
+function _indart_site_hardcode_specs(): string {
+  $ids = \Drupal::entityTypeManager()->getStorage('paragraph')->getQuery()
+    ->condition('type', 'spec_row')
+    ->accessCheck(FALSE)
+    ->execute();
+  $updated = 0;
+  foreach (\Drupal::entityTypeManager()->getStorage('paragraph')->loadMultiple($ids) as $paragraph) {
+    if (!$paragraph instanceof ParagraphInterface) {
+      continue;
+    }
+    $paragraph = $paragraph->getUntranslated();
+    $changed = FALSE;
+    $label = mb_strtolower(trim((string) ($paragraph->get('field_label')->value ?? '')));
+    if (in_array($label, ['picioare'], TRUE) && $paragraph->hasField('field_always_available')) {
+      if (!(bool) $paragraph->get('field_always_available')->value) {
+        $paragraph->set('field_always_available', 1);
+        $changed = TRUE;
+      }
+    }
+    if ($label === 'cadru') {
+      $raw = trim((string) ($paragraph->get('field_value')->value ?? ''));
+      $parts = array_values(array_filter(array_map('trim', preg_split('/\s*,\s*/u', $raw) ?: [])));
+      if (count($parts) >= 3) {
+        $merged = $parts[0] . ', ' . implode(' / ', array_slice($parts, 1));
+        if ($merged !== $raw) {
+          $paragraph->set('field_value', $merged);
+          $changed = TRUE;
+        }
+      }
+    }
+    if ($paragraph->hasTranslation('ru')) {
+      $translation = $paragraph->getTranslation('ru');
+      $ruLabel = trim((string) ($translation->get('field_label')->value ?? ''));
+      $ruValue = trim((string) ($translation->get('field_value')->value ?? ''));
+      if (mb_strtolower($ruLabel) === 'наполнение' && $ruLabel !== 'Наполнитель') {
+        $translation->set('field_label', 'Наполнитель');
+        $changed = TRUE;
+      }
+      if (mb_strtolower($ruLabel) === 'основание' && mb_strtolower($ruValue) === 'ортопедическое основание') {
+        $translation->set('field_value', 'ортопедическая решётка');
+        $changed = TRUE;
+      }
+      if (mb_strtolower($ruLabel) === 'ножки' && $paragraph->hasField('field_always_available') && !(bool) $paragraph->get('field_always_available')->value) {
+        $paragraph->set('field_always_available', 1);
+        $changed = TRUE;
+      }
+      if (mb_strtolower($ruLabel) === 'каркас') {
+        $parts = array_values(array_filter(array_map('trim', preg_split('/\s*,\s*/u', $ruValue) ?: [])));
+        if (count($parts) >= 3) {
+          $merged = $parts[0] . ', ' . implode(' / ', array_slice($parts, 1));
+          if ($merged !== $ruValue) {
+            $translation->set('field_value', $merged);
+            $changed = TRUE;
+          }
+        }
+      }
+    }
+    if ($changed) {
+      $paragraph->setNewRevision(FALSE);
+      $paragraph->save();
+      $updated++;
+    }
+  }
+
+  $warranty = 0;
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $productIds = $storage->getQuery()
+    ->condition('type', 'product')
+    ->exists('field_specs')
+    ->accessCheck(FALSE)
+    ->execute();
+  foreach ($storage->loadMultiple($productIds) as $node) {
+    if (!$node instanceof NodeInterface || !$node->hasField('field_specs')) {
+      continue;
+    }
+    $node = $node->getUntranslated();
+    $hasWarranty = FALSE;
+    foreach ($node->get('field_specs')->referencedEntities() as $row) {
+      if (!$row instanceof ParagraphInterface) {
+        continue;
+      }
+      $row = $row->getUntranslated();
+      $rowLabel = mb_strtolower(trim((string) ($row->get('field_label')->value ?? '')));
+      if (in_array($rowLabel, ['garanție', 'garantie'], TRUE)) {
+        $hasWarranty = TRUE;
+        break;
+      }
+    }
+    if ($hasWarranty) {
+      continue;
+    }
+    $values = $node->get('field_specs')->getValue();
+    $values[] = _indart_site_ref(_indart_site_save_paragraph('spec_row', [
+      'field_label' => 'Garanție',
+      'field_value' => '24 luni',
+    ], [
+      'field_label' => 'Гарантия',
+      'field_value' => '24 месяца',
+    ]));
+    $node->set('field_specs', $values);
+    $node->setNewRevision(FALSE);
+    $node->save();
+    $warranty++;
+  }
+  return "specs {$updated}, warranty {$warranty}";
+}
+
+/**
+ * Category term by Romanian name, or NULL.
+ */
+function _indart_site_term_named(string $name): ?TermInterface {
+  $found = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties([
+    'vid' => 'category',
+    'name' => $name,
+  ]);
+  $term = reset($found);
+  return $term instanceof TermInterface ? $term : NULL;
+}
+
+/**
+ * Term plus published descendants.
+ *
+ * @return list<int>
+ *   Term IDs.
+ */
+function _indart_site_term_branch_ids(TermInterface $term): array {
+  $ids = [(int) $term->id()];
+  foreach (\Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadTree('category', (int) $term->id()) as $item) {
+    $ids[] = (int) $item->tid;
+  }
+  return array_values(array_unique($ids));
+}
+
+/**
+ * Complement term with card image/subtitle, hidden from the home grid.
+ */
+function _indart_site_ensure_complement_term(string $ro, string $ru, string $subtitleRo, string $subtitleRu, ?TermInterface $imageSource): TermInterface {
+  $term = _indart_site_term_named($ro);
+  if (!$term instanceof TermInterface) {
+    $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->create([
+      'vid' => 'category',
+      'name' => $ro,
+      'parent' => [0],
+      'status' => 1,
+    ]);
+  }
+  if ($term->hasField('field_show_on_home')) {
+    $term->set('field_show_on_home', 0);
+  }
+  if ($term->hasField('field_card_subtitle') && trim((string) ($term->get('field_card_subtitle')->value ?? '')) === '') {
+    $term->set('field_card_subtitle', $subtitleRo);
+  }
+  if ($imageSource instanceof TermInterface
+    && $term->hasField('field_card_image')
+    && $term->get('field_card_image')->isEmpty()
+    && $imageSource->hasField('field_card_image')
+    && !$imageSource->get('field_card_image')->isEmpty()) {
+    $term->set('field_card_image', $imageSource->get('field_card_image')->getValue());
+  }
+  if (!$term->hasTranslation('ru')) {
+    $term->addTranslation('ru', ['name' => $ru, 'status' => 1]);
+  }
+  $translation = $term->getTranslation('ru');
+  $translation->setName($ru);
+  if ($translation->hasField('field_card_subtitle') && trim((string) ($translation->get('field_card_subtitle')->value ?? '')) === '') {
+    $translation->set('field_card_subtitle', $subtitleRu);
+  }
+  $term->save();
+  return $term;
 }
