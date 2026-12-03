@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.node.product.field_badge
     - field.field.node.product.field_category
+    - field.field.node.product.field_complements
     - field.field.node.product.field_components
     - field.field.node.product.field_fabric_collections
     - field.field.node.product.field_gallery
@@ -52,6 +53,16 @@ content:
   field_category:
     type: entity_reference_autocomplete_tags
     weight: -18
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_complements:
+    type: entity_reference_autocomplete
+    weight: -17
     region: content
     settings:
       match_operator: CONTAINS

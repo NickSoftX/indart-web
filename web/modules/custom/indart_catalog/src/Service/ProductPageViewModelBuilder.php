@@ -16,7 +16,6 @@ use Drupal\indart_site\Service\NavigationViewModelBuilder;
 use Drupal\indart_site\Service\PageContextResolver;
 use Drupal\indart_site\Service\ThemeContentBuilder;
 use Drupal\node\NodeInterface;
-use Drupal\path_alias\AliasManagerInterface;
 
 /**
  * Builds full product page view-model outside the theme layer.
@@ -32,7 +31,6 @@ final class ProductPageViewModelBuilder {
     private readonly PageContextResolver $pageContextResolver,
     private readonly ConfigFactoryInterface $configFactory,
     private readonly TranslationInterface $stringTranslation,
-    private readonly AliasManagerInterface $pathAliasManager,
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly FileUrlGeneratorInterface $fileUrlGenerator,
     private readonly NavigationViewModelBuilder $navigationViewModelBuilder,
@@ -106,15 +104,6 @@ final class ProductPageViewModelBuilder {
     if (!is_array($specRows)) {
       $specRows = [];
     }
-    $specRows[] = [
-      "label" => (string) $this->stringTranslation->translate("Garanție", [], ["context" => "indart", "langcode" => $langcode]),
-      "values" => [
-        [
-          "text" => (string) $this->stringTranslation->translate("24 luni", [], ["context" => "indart", "langcode" => $langcode]),
-          "is_default" => TRUE,
-        ],
-      ],
-    ];
 
     $fabrics = [];
     $fabricGroups = $this->productContentBuilder->buildFabrics($sourceNode, $langcode);
@@ -196,10 +185,6 @@ final class ProductPageViewModelBuilder {
         }
         $variantName = (string) ($item["name"] ?? "");
         $variantShortLabel = (string) ($item["short_label"] ?? "");
-        if (str_starts_with($langcode, "ru")) {
-          $variantName = preg_replace('/(\\d(?:\\.\\d)?)\\s*м\\b/u', '$1 m', $variantName) ?? $variantName;
-          $variantShortLabel = preg_replace('/(\\d(?:\\.\\d)?)\\s*м\\b/u', '$1 m', $variantShortLabel) ?? $variantShortLabel;
-        }
         $variants[] = [
           "variant_id" => (int) ($item["variant_id"] ?? 0),
           "name" => $variantName,
@@ -345,18 +330,9 @@ final class ProductPageViewModelBuilder {
    *   Fabric groups already mapped for the product.
    */
   private function materialsUrl(string $langcode, string $localizedBase, array $fabrics): string {
-    $internal = $this->pathAliasManager->getPathByAlias("/materiale", "ro");
-    $path = "/materiale";
-    if (str_starts_with($internal, "/node/")) {
-      $alias = $this->pathAliasManager->getAliasByPath($internal, $langcode);
-      $path = $alias !== "" ? $alias : $path;
-    }
-    elseif ($langcode === "ru") {
-      $path = "/materialy";
-    }
-    $url = ($localizedBase !== "" ? $localizedBase : "") . $path;
+    unset($localizedBase);
     $anchor = (string) ($fabrics[0]["id"] ?? "");
-    return $anchor !== "" ? $url . "#" . $anchor : $url;
+    return $this->pageContextResolver->materialsUrl($langcode, $anchor);
   }
 
   /**
@@ -395,62 +371,72 @@ final class ProductPageViewModelBuilder {
   }
 
   /**
-   * Sibling categories with a card image, for the room section.
+   * Complement category cards from the product, falling back to its category.
    *
    * @return array<int, array{title: string, url: string, subtitle: string, image: mixed}>
    *   Up to three cards.
    */
   private function roomCards(NodeInterface $node, string $langcode): array {
-    $termStorage = $this->entityTypeManager->getStorage("taxonomy_term");
-    $beds = $termStorage->load(2);
-    $wardrobes = $termStorage->load(3);
-    if (!$beds instanceof TermInterface || !$wardrobes instanceof TermInterface) {
-      return [];
-    }
-
-    $beds = $beds->hasTranslation($langcode) ? $beds->getTranslation($langcode) : $beds;
-    $wardrobes = $wardrobes->hasTranslation($langcode) ? $wardrobes->getTranslation($langcode) : $wardrobes;
-
+    $terms = $this->complementTerms($node);
     $cards = [];
-    foreach ([
-      [
-        "term" => $beds,
-        "url_term" => $termStorage->load(24),
-        "title" => (string) $this->stringTranslation->translate("Noptiere", [], ["context" => "indart", "langcode" => $langcode]),
-        "subtitle" => (string) $this->stringTranslation->translate("În aceeași tapițerie și finisaj", [], ["context" => "indart", "langcode" => $langcode]),
-      ],
-      [
-        "term" => $wardrobes,
-        "url_term" => $termStorage->load(42),
-        "title" => (string) $this->stringTranslation->translate("Dulapuri cupe", [], ["context" => "indart", "langcode" => $langcode]),
-        "subtitle" => (string) $this->stringTranslation->translate("Pe dimensiunile dormitorului tău", [], ["context" => "indart", "langcode" => $langcode]),
-      ],
-    ] as $item) {
-      $term = $item["term"];
-      if (!$term instanceof TermInterface || !$term->hasField("field_card_image") || $term->get("field_card_image")->isEmpty()) {
+    foreach ($terms as $term) {
+      if (!$term instanceof TermInterface) {
         continue;
       }
-      $urlTerm = $item["url_term"] ?? NULL;
-      if (!$urlTerm instanceof TermInterface) {
-        $urlTerm = $term;
+      $term = $term->hasTranslation($langcode) ? $term->getTranslation($langcode) : $term;
+      if (!$term->hasField("field_card_image") || $term->get("field_card_image")->isEmpty()) {
+        continue;
       }
-      $urlTerm = $urlTerm->hasTranslation($langcode) ? $urlTerm->getTranslation($langcode) : $urlTerm;
       $media = $term->get("field_card_image")->entity;
       if (!$media) {
         continue;
       }
+      $title = (string) $term->label();
+      $subtitle = $term->hasField("field_card_subtitle") ? trim((string) ($term->get("field_card_subtitle")->value ?? "")) : "";
       $cards[] = [
-        "title" => $item["title"],
-        "url" => $urlTerm->toUrl()->toString(),
-        "subtitle" => $item["subtitle"],
+        "title" => $title,
+        "url" => $term->toUrl()->toString(),
+        "subtitle" => $subtitle,
         "image" => $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
           "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
           "loading" => "lazy",
-          "alt" => (string) $item["title"],
+          "alt" => $title,
         ]),
       ];
+      if (count($cards) >= 3) {
+        break;
+      }
     }
     return $cards;
+  }
+
+  /**
+   * Complement terms from the product, or from its primary category.
+   *
+   * @return list<\Drupal\taxonomy\TermInterface>
+   *   Referenced category terms.
+   */
+  private function complementTerms(NodeInterface $node): array {
+    $source = $node->getUntranslated();
+    if ($source->hasField("field_complements") && !$source->get("field_complements")->isEmpty()) {
+      return array_values(array_filter(
+        $source->get("field_complements")->referencedEntities(),
+        static fn($term): bool => $term instanceof TermInterface,
+      ));
+    }
+    if (!$source->hasField("field_category") || $source->get("field_category")->isEmpty()) {
+      return [];
+    }
+    foreach ($source->get("field_category")->referencedEntities() as $category) {
+      if (!$category instanceof TermInterface || !$category->hasField("field_complements") || $category->get("field_complements")->isEmpty()) {
+        continue;
+      }
+      return array_values(array_filter(
+        $category->get("field_complements")->referencedEntities(),
+        static fn($term): bool => $term instanceof TermInterface,
+      ));
+    }
+    return [];
   }
 
   /**
@@ -498,11 +484,13 @@ final class ProductPageViewModelBuilder {
       $priceValue = "";
       $price = "";
       if ($amount > 0) {
-        $pricePrefix = (string) $this->stringTranslation->translate($langcode === "ru" ? "от" : "de la", [], ["context" => "indart", "langcode" => $langcode]);
-        $priceValue = number_format($amount, 0, ".", " ") . " " . ($langcode === "ru" ? "лей" : "lei");
+        $pricePrefix = (string) $this->stringTranslation->translate("de la", [], ["context" => "indart", "langcode" => $langcode]);
+        $priceValue = (string) $this->stringTranslation->translate("@amount lei", [
+          "@amount" => number_format($amount, 0, ".", " "),
+        ], ["context" => "indart", "langcode" => $langcode]);
       }
       else {
-        $price = (string) $this->stringTranslation->translate($langcode === "ru" ? "Цена по запросу" : "Preț la cerere", [], ["context" => "indart", "langcode" => $langcode]);
+        $price = (string) $this->stringTranslation->translate("Preț la cerere", [], ["context" => "indart", "langcode" => $langcode]);
       }
       $cards[] = [
         "title" => (string) $related->label(),

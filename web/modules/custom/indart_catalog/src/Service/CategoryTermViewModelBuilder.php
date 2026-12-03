@@ -9,6 +9,7 @@ use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\indart_site\Service\MediaRenderBuilder;
+use Drupal\indart_site\Service\PageContextResolver;
 use Drupal\indart_site\Text\PlainText;
 use Drupal\node\NodeInterface;
 use Drupal\taxonomy\TermInterface;
@@ -28,6 +29,7 @@ final class CategoryTermViewModelBuilder {
     private readonly ProductContentBuilder $productContentBuilder,
     private readonly TranslationInterface $stringTranslation,
     private readonly ConfigFactoryInterface $configFactory,
+    private readonly PageContextResolver $pageContextResolver,
   ) {}
 
   /**
@@ -60,7 +62,7 @@ final class CategoryTermViewModelBuilder {
       "title" => (string) $term->label(),
       "eyebrow" => $parent
         ? $parent->label() . " / " . $term->label()
-        : (string) $this->stringTranslation->translate($langcode === "ru" ? "Коллекция / @name" : "Colecție / @name", [
+        : (string) $this->stringTranslation->translate("Colecție / @name", [
           "@name" => (string) $term->label(),
         ], [
           "context" => "indart",
@@ -72,9 +74,9 @@ final class CategoryTermViewModelBuilder {
       "description" => $this->description($term),
       "tabs" => $tabs,
       "products" => $products,
-      "custom_url" => $langcode === "ru" ? "/ru/mebel-na-zakaz" : "/mobila-la-comanda",
+      "custom_url" => $this->pageContextResolver->customFurnitureUrl($langcode),
       "empty_html" => (string) $this->configFactory->get("indart_site.settings")->get("category_empty_text"),
-      "empty_label" => (string) $this->stringTranslation->translate($langcode === "ru" ? "Скоро…" : "În curând…", [], [
+      "empty_label" => (string) $this->stringTranslation->translate("În curând…", [], [
         "context" => "indart",
         "langcode" => $langcode,
       ]),
@@ -131,7 +133,7 @@ final class CategoryTermViewModelBuilder {
       return [];
     }
     array_unshift($childTabs, [
-      "label" => (string) $this->stringTranslation->translate($langcode === "ru" ? "Все" : "Toate", [], [
+      "label" => (string) $this->stringTranslation->translate("Toate", [], [
         "context" => "indart",
         "langcode" => $langcode,
       ]),
@@ -230,7 +232,7 @@ final class CategoryTermViewModelBuilder {
       }
       if ($badgeNode->hasField("field_badge") && !$badgeNode->get("field_badge")->isEmpty()) {
         $badge = trim((string) $badgeNode->get("field_badge")->value);
-        $badgeLabel = $this->badgeLabel($badge, $langcode);
+        $badgeLabel = $this->badgeLabel($badge, $badgeNode);
       }
       $catIds = [];
       if ($node->hasField("field_category")) {
@@ -242,7 +244,7 @@ final class CategoryTermViewModelBuilder {
       $items[] = [
         "url" => $node->toUrl()->toString(),
         "title" => (string) $node->label(),
-        "price" => $amount > 0 ? $this->priceLabel($node, $langcode) : (string) $this->stringTranslation->translate($langcode === "ru" ? "Цена по запросу" : "Preț la cerere", [], [
+        "price" => $amount > 0 ? $this->priceLabel($node, $langcode) : (string) $this->stringTranslation->translate("Preț la cerere", [], [
           "context" => "indart",
           "langcode" => $langcode,
         ]),
@@ -262,18 +264,20 @@ final class CategoryTermViewModelBuilder {
   /**
    * Translated badge label for the product list values.
    */
-  private function badgeLabel(string $value, string $langcode): string {
-    $labels = [
-      "bestseller" => $langcode === "ru" ? "Хит продаж" : "Bestseller",
-      "nou" => $langcode === "ru" ? "Новинка" : "Nou",
-      "new" => $langcode === "ru" ? "Новинка" : "Nou",
-      "sale" => $langcode === "ru" ? "Скидка" : "Reducere",
-    ];
-    return $labels[$value] ?? $value;
+  private function badgeLabel(string $value, NodeInterface $node): string {
+    $definition = $node->getFieldDefinition("field_badge");
+    if (!$definition) {
+      return $value;
+    }
+    $allowed = options_allowed_values($definition->getFieldStorageDefinition(), $node);
+    if ($value === "new" && !isset($allowed["new"]) && isset($allowed["nou"])) {
+      $value = "nou";
+    }
+    return (string) ($allowed[$value] ?? $value);
   }
 
   /**
-   * Format the lowest variant price as "de la X lei" / "от X лей".
+   * Format the lowest variant price as "de la X lei".
    *
    * @param \Drupal\node\NodeInterface $node
    *   Product node.
@@ -288,10 +292,12 @@ final class CategoryTermViewModelBuilder {
     if ($amount <= 0) {
       return "";
     }
-    $formatted = number_format($amount, 0, ".", " ");
-    return $langcode === "ru"
-      ? "от <b>" . $formatted . " лей</b>"
-      : "de la <b>" . $formatted . " lei</b>";
+    return (string) $this->stringTranslation->translate("de la <b>@amount lei</b>", [
+      "@amount" => number_format($amount, 0, ".", " "),
+    ], [
+      "context" => "indart",
+      "langcode" => $langcode,
+    ]);
   }
 
   /**
@@ -367,18 +373,19 @@ final class CategoryTermViewModelBuilder {
   }
 
   /**
-   * "13 modele" / "13 моделей", with the prototype's Russian plural.
+   * "13 modele", with language-specific plural from interface translation.
    */
   private function countLabel(int $count, string $langcode): string {
-    if ($langcode === "ru") {
-      $n10 = $count % 10;
-      $n100 = $count % 100;
-      $word = ($n10 === 1 && $n100 !== 11)
-        ? "модель"
-        : (($n10 >= 2 && $n10 <= 4 && ($n100 < 12 || $n100 > 14)) ? "модели" : "моделей");
-      return $count . " " . $word;
-    }
-    return $count . " " . ($count === 1 ? "model" : "modele");
+    return (string) $this->stringTranslation->formatPlural(
+      $count,
+      "@count model",
+      "@count modele",
+      [],
+      [
+        "context" => "indart",
+        "langcode" => $langcode,
+      ],
+    );
   }
 
   /**

@@ -1,0 +1,28 @@
+uuid: 97dcce7d-eb2f-486c-b7eb-da4817b675bd
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_complements
+    - node.type.product
+    - taxonomy.vocabulary.category
+id: node.product.field_complements
+field_name: field_complements
+entity_type: node
+bundle: product
+label: Complements
+description: 'Category cards shown in the “complete the room” section. Leave empty on products that should not suggest complements.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      category: category
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

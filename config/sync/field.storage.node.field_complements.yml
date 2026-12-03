@@ -1,0 +1,20 @@
+uuid: 5892c354-1fc7-4fad-8399-c2beb6c439d7
+langcode: ro
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_complements
+field_name: field_complements
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

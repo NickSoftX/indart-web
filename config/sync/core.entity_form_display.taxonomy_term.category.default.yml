@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.taxonomy_term.category.field_card_image
     - field.field.taxonomy_term.category.field_card_subtitle
+    - field.field.taxonomy_term.category.field_complements
     - field.field.taxonomy_term.category.field_card_tagline
     - field.field.taxonomy_term.category.field_display_title
     - field.field.taxonomy_term.category.field_intro
@@ -72,6 +73,16 @@ content:
       features:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
+    third_party_settings: {  }
+  field_complements:
+    type: entity_reference_autocomplete
+    weight: -13
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_card_tagline:
     type: string_textfield

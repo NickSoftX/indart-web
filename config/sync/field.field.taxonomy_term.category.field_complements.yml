@@ -1,0 +1,27 @@
+uuid: 9d821fcf-cdb2-4c73-89af-feeef7a285e5
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_complements
+    - taxonomy.vocabulary.category
+id: taxonomy_term.category.field_complements
+field_name: field_complements
+entity_type: taxonomy_term
+bundle: category
+label: Complements
+description: 'Fallback complement cards when a product in this category has no complements of its own.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      category: category
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+field_type: entity_reference

@@ -33,6 +33,7 @@ services:
       - '@indart_catalog.product_content_builder'
       - '@string_translation'
       - '@config.factory'
+      - '@indart_site.page_context_resolver'
   indart_catalog.product_page_view_model_builder:
     class: Drupal\indart_catalog\Service\ProductPageViewModelBuilder
     arguments:
@@ -44,7 +45,6 @@ services:
       - '@indart_site.page_context_resolver'
       - '@config.factory'
       - '@string_translation'
-      - '@path_alias.manager'
       - '@entity_type.manager'
       - '@file_url_generator'
       - '@indart_site.navigation_view_model_builder'
