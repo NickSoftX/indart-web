@@ -39,27 +39,11 @@ product_info_tabs:
     label: Сборка
     body: '<ul><li>Сборка командой INDART.</li><li>Финальная регулировка и проверка вместе с вами.</li><li>Гарантия 24 месяца и сервис после сборки.</li></ul>'
 legal:
-  -
-    label: Компания
-    value: 'S.C. „INDART” S.R.L.'
-  -
-    label: 'Фискальный код'
-    value: '1004600064948'
-  -
-    label: 'Код НДС'
-    value: '0403649'
-  -
-    label: Адрес
-    value: 'MD-2068, мун. Кишинёв, ул. Мирон Костин, 7'
-  -
-    label: 'Юридический адрес'
-    value: 'мун. Кишинёв, ул. Мештерул Маноле, 9'
-  -
-    label: Банк
-    value: 'OTP Bank S.A.'
-  -
-    label: IBAN
-    value: 'MD56MO2224ASV12080007100'
-  -
-    label: 'Код банка'
-    value: MOBBMD22
+  company_name: 'S.C. „INDART” S.R.L.'
+  tax_id: '1004600064948'
+  vat_id: '0403649'
+  address: 'MD-2068, мун. Кишинёв, ул. Мирон Костин, 7'
+  legal_address: 'мун. Кишинёв, ул. Мештерул Маноле, 9'
+  bank: 'OTP Bank S.A.'
+  iban: 'MD56MO2224ASV12080007100'
+  bank_code: MOBBMD22

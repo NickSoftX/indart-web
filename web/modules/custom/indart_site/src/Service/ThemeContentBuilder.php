@@ -8,6 +8,8 @@ use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
+use Drupal\Core\Language\LanguageManagerInterface;
+use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\indart_site\Text\PlainText;
 use Drupal\node\NodeInterface;
 use Drupal\views\Views;
@@ -24,6 +26,8 @@ final class ThemeContentBuilder {
     private readonly MediaRenderBuilder $mediaRenderBuilder,
     private readonly PageContextResolver $pageContextResolver,
     private readonly ConfigFactoryInterface $configFactory,
+    private readonly LanguageManagerInterface $languageManager,
+    private readonly TranslationInterface $stringTranslation,
   ) {}
 
   /**
@@ -298,26 +302,57 @@ final class ThemeContentBuilder {
   }
 
   /**
-   * Legal rows from site settings, translated with the active config language.
+   * Legal rows from structured site settings keys.
    *
    * @return list<array{label: string, value: string}>
-   *   Label and value pairs.
+   *   Label and value pairs. Labels go through t(); values come from config.
    */
   public function legalRows(string $langcode): array {
-    unset($langcode);
-    $rows = $this->configFactory->get("indart_site.settings")->get("legal") ?? [];
+    $language = $this->languageManager->getLanguage($langcode);
+    $previous = $this->languageManager->getConfigOverrideLanguage();
+    if ($language) {
+      $this->languageManager->setConfigOverrideLanguage($language);
+    }
+    $legal = $this->configFactory->get("indart_site.settings")->get("legal") ?? [];
+    $this->languageManager->setConfigOverrideLanguage($previous);
+    if (!is_array($legal)) {
+      return [];
+    }
+
     $out = [];
-    foreach ($rows as $row) {
-      if (!is_array($row)) {
+    foreach ($this->legalFieldLabels() as $key => $sourceLabel) {
+      $value = trim((string) ($legal[$key] ?? ""));
+      if ($value === "") {
         continue;
       }
-      $label = trim((string) ($row["label"] ?? ""));
-      $value = trim((string) ($row["value"] ?? ""));
-      if ($label !== "" && $value !== "") {
-        $out[] = ["label" => $label, "value" => $value];
-      }
+      $out[] = [
+        "label" => (string) $this->stringTranslation->translate($sourceLabel, [], [
+          "context" => "indart",
+          "langcode" => $langcode,
+        ]),
+        "value" => $value,
+      ];
     }
     return $out;
+  }
+
+  /**
+   * Display labels for legal.* keys. Source language is always Romanian.
+   *
+   * @return array<string, string>
+   *   Setting key to t() source string.
+   */
+  private function legalFieldLabels(): array {
+    return [
+      "company_name" => "Compania",
+      "tax_id" => "Cod fiscal",
+      "vat_id" => "Cod TVA",
+      "address" => "Adresa",
+      "legal_address" => "Adresa juridică",
+      "bank" => "Banca",
+      "iban" => "IBAN",
+      "bank_code" => "Codul băncii",
+    ];
   }
 
 }

@@ -6,6 +6,7 @@ namespace Drupal\indart_site\Form;
 
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\node\NodeInterface;
 
 /**
  * Config form for INDART global header/footer settings.
@@ -38,14 +39,41 @@ final class SiteSettingsForm extends ConfigFormBase {
       "#title" => $this->t("Site behavior"),
       "#open" => TRUE,
     ];
-    $form["site"]["contact_page_nid"] = [
-      "#type" => "number",
-      "#title" => $this->t("Contact page node ID"),
-      "#description" => $this->t("Node ID used for Contact links and contact-page detection."),
-      "#default_value" => (int) ($config->get("contact_page_nid") ?? 0),
-      "#min" => 0,
-      "#step" => 1,
+    $form["site"]["contact_page"] = [
+      "#type" => "entity_autocomplete",
+      "#title" => $this->t("Contact page"),
+      "#target_type" => "node",
+      "#selection_settings" => ["target_bundles" => ["page"]],
+      "#default_value" => $this->nodeFromUuid((string) ($config->get("contact_page_uuid") ?? "")),
       "#required" => TRUE,
+    ];
+    $form["site"]["catalog_page"] = [
+      "#type" => "entity_autocomplete",
+      "#title" => $this->t("Catalog page"),
+      "#target_type" => "node",
+      "#selection_settings" => ["target_bundles" => ["page"]],
+      "#default_value" => $this->nodeFromUuid((string) ($config->get("catalog_page_uuid") ?? "")),
+    ];
+    $form["site"]["custom_furniture_page"] = [
+      "#type" => "entity_autocomplete",
+      "#title" => $this->t("Custom furniture page"),
+      "#target_type" => "node",
+      "#selection_settings" => ["target_bundles" => ["page"]],
+      "#default_value" => $this->nodeFromUuid((string) ($config->get("custom_furniture_page_uuid") ?? "")),
+    ];
+    $form["site"]["materials_page"] = [
+      "#type" => "entity_autocomplete",
+      "#title" => $this->t("Materials page"),
+      "#target_type" => "node",
+      "#selection_settings" => ["target_bundles" => ["page"]],
+      "#default_value" => $this->nodeFromUuid((string) ($config->get("materials_page_uuid") ?? "")),
+    ];
+    $form["site"]["portfolio_page"] = [
+      "#type" => "entity_autocomplete",
+      "#title" => $this->t("Portfolio page"),
+      "#target_type" => "node",
+      "#selection_settings" => ["target_bundles" => ["page"]],
+      "#default_value" => $this->nodeFromUuid((string) ($config->get("portfolio_page_uuid") ?? "")),
     ];
     $form["site"]["show_language_switcher"] = [
       "#type" => "checkbox",
@@ -198,6 +226,53 @@ final class SiteSettingsForm extends ConfigFormBase {
       "#default_value" => $config->get("messenger.telegram") ?? "",
     ];
 
+    $legal = is_array($config->get("legal")) ? $config->get("legal") : [];
+    $form["legal"] = [
+      "#type" => "details",
+      "#title" => $this->t("Legal details"),
+      "#open" => TRUE,
+    ];
+    $form["legal"]["legal_company_name"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Company name"),
+      "#default_value" => (string) ($legal["company_name"] ?? ""),
+    ];
+    $form["legal"]["legal_tax_id"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Tax ID"),
+      "#default_value" => (string) ($legal["tax_id"] ?? ""),
+    ];
+    $form["legal"]["legal_vat_id"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("VAT ID"),
+      "#default_value" => (string) ($legal["vat_id"] ?? ""),
+    ];
+    $form["legal"]["legal_address"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Address"),
+      "#default_value" => (string) ($legal["address"] ?? ""),
+    ];
+    $form["legal"]["legal_legal_address"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Legal address"),
+      "#default_value" => (string) ($legal["legal_address"] ?? ""),
+    ];
+    $form["legal"]["legal_bank"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Bank"),
+      "#default_value" => (string) ($legal["bank"] ?? ""),
+    ];
+    $form["legal"]["legal_iban"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("IBAN"),
+      "#default_value" => (string) ($legal["iban"] ?? ""),
+    ];
+    $form["legal"]["legal_bank_code"] = [
+      "#type" => "textfield",
+      "#title" => $this->t("Bank code"),
+      "#default_value" => (string) ($legal["bank_code"] ?? ""),
+    ];
+
     $form["erp"] = [
       "#type" => "details",
       "#title" => $this->t("softxERP lead delivery"),
@@ -229,7 +304,19 @@ final class SiteSettingsForm extends ConfigFormBase {
     $managerEmails = array_values(array_filter(array_map("trim", preg_split("/\\R+/", (string) $form_state->getValue("manager_emails")) ?: [])));
 
     $this->configFactory()->getEditable("indart_site.settings")
-      ->set("contact_page_nid", (int) $form_state->getValue("contact_page_nid"))
+      ->set("contact_page_uuid", $this->uuidFromNid($form_state->getValue("contact_page")))
+      ->set("catalog_page_uuid", $this->uuidFromNid($form_state->getValue("catalog_page")))
+      ->set("custom_furniture_page_uuid", $this->uuidFromNid($form_state->getValue("custom_furniture_page")))
+      ->set("materials_page_uuid", $this->uuidFromNid($form_state->getValue("materials_page")))
+      ->set("portfolio_page_uuid", $this->uuidFromNid($form_state->getValue("portfolio_page")))
+      ->set("legal.company_name", (string) $form_state->getValue("legal_company_name"))
+      ->set("legal.tax_id", (string) $form_state->getValue("legal_tax_id"))
+      ->set("legal.vat_id", (string) $form_state->getValue("legal_vat_id"))
+      ->set("legal.address", (string) $form_state->getValue("legal_address"))
+      ->set("legal.legal_address", (string) $form_state->getValue("legal_legal_address"))
+      ->set("legal.bank", (string) $form_state->getValue("legal_bank"))
+      ->set("legal.iban", (string) $form_state->getValue("legal_iban"))
+      ->set("legal.bank_code", (string) $form_state->getValue("legal_bank_code"))
       ->set("show_language_switcher", (bool) $form_state->getValue("show_language_switcher"))
       ->set("chrome.topbar_text", (string) $form_state->getValue("chrome_topbar_text"))
       ->set("chrome.hours_label", (string) $form_state->getValue("chrome_hours_label"))
@@ -256,6 +343,30 @@ final class SiteSettingsForm extends ConfigFormBase {
       ->set("erp.timeout", (int) $form_state->getValue("erp_timeout"))
       ->save();
     parent::submitForm($form, $form_state);
+  }
+
+  /**
+   * Load a page node from a stored UUID.
+   */
+  private function nodeFromUuid(string $uuid): ?NodeInterface {
+    $uuid = trim($uuid);
+    if ($uuid === "") {
+      return NULL;
+    }
+    $entity = \Drupal::service("entity.repository")->loadEntityByUuid("node", $uuid);
+    return $entity instanceof NodeInterface ? $entity : NULL;
+  }
+
+  /**
+   * Persist the UUID for an autocomplete nid value.
+   */
+  private function uuidFromNid(mixed $nid): string {
+    $id = (int) $nid;
+    if ($id <= 0) {
+      return "";
+    }
+    $node = \Drupal::entityTypeManager()->getStorage("node")->load($id);
+    return $node instanceof NodeInterface ? $node->uuid() : "";
   }
 
 }

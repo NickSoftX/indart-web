@@ -1,4 +1,8 @@
-contact_page_nid: 0
+contact_page_uuid: ''
+catalog_page_uuid: ''
+custom_furniture_page_uuid: ''
+materials_page_uuid: ''
+portfolio_page_uuid: ''
 manager_emails: []
 image_quality:
   webp: 85
@@ -24,3 +28,12 @@ chrome:
   messenger_call: 'Sună acum'
   nav_label: 'Meniu principal'
   drawer_nav_label: 'Meniu mobil'
+legal:
+  company_name: ''
+  tax_id: ''
+  vat_id: ''
+  address: ''
+  legal_address: ''
+  bank: ''
+  iban: ''
+  bank_code: ''

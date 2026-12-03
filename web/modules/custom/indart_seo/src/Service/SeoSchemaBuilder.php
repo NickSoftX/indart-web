@@ -6,6 +6,7 @@ namespace Drupal\indart_seo\Service;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
@@ -27,6 +28,7 @@ final class SeoSchemaBuilder {
     private readonly LanguageManagerInterface $languageManager,
     private readonly FileUrlGeneratorInterface $fileUrlGenerator,
     private readonly RequestStack $requestStack,
+    private readonly EntityRepositoryInterface $entityRepository,
   ) {}
 
   /**
@@ -36,11 +38,8 @@ final class SeoSchemaBuilder {
     if ($node->bundle() !== "page") {
       return FALSE;
     }
-    $configuredNodeId = (int) ($this->configFactory->get("indart_site.settings")->get("contact_page_nid") ?? 0);
-    if ($configuredNodeId <= 0) {
-      return FALSE;
-    }
-    return (int) $node->getUntranslated()->id() === $configuredNodeId;
+    $uuid = trim((string) ($this->configFactory->get("indart_site.settings")->get("contact_page_uuid") ?? ""));
+    return $uuid !== "" && $node->getUntranslated()->uuid() === $uuid;
   }
 
   /**
@@ -176,7 +175,7 @@ final class SeoSchemaBuilder {
    *   Organization schema.
    */
   private function buildOrganization(NodeInterface $contactNode, string $langcode): array {
-    $legal = $this->extractLegalData($contactNode, $langcode);
+    $legal = $this->extractLegalData($langcode);
     $footer = $this->extractFooterContacts($langcode);
 
     $defaultLanguage = $this->languageManager->getDefaultLanguage();
@@ -277,12 +276,12 @@ final class SeoSchemaBuilder {
    * Load translated contact-page node from site settings.
    */
   private function loadContactPage(string $langcode): ?NodeInterface {
-    $contactNodeId = (int) ($this->configFactory->get("indart_site.settings")->get("contact_page_nid") ?? 0);
-    if ($contactNodeId <= 0) {
+    $uuid = trim((string) ($this->configFactory->get("indart_site.settings")->get("contact_page_uuid") ?? ""));
+    if ($uuid === "") {
       return NULL;
     }
 
-    $node = $this->entityTypeManager->getStorage("node")->load($contactNodeId);
+    $node = $this->entityRepository->loadEntityByUuid("node", $uuid);
     if (!$node instanceof NodeInterface) {
       return NULL;
     }
@@ -293,48 +292,29 @@ final class SeoSchemaBuilder {
   }
 
   /**
-   * Extract legal fields from legal_data paragraph rows.
+   * Legal fields from structured indart_site.settings keys.
    *
    * @return array{legal_name: string, tax_id: string, vat_id: string, address: string}
    *   Parsed legal details.
    */
-  private function extractLegalData(NodeInterface $contactNode, string $langcode): array {
-    $payload = [
-      "legal_name" => "",
-      "tax_id" => "",
-      "vat_id" => "",
-      "address" => "",
+  private function extractLegalData(string $langcode): array {
+    $language = $this->languageManager->getLanguage($langcode);
+    $previous = $this->languageManager->getConfigOverrideLanguage();
+    if ($language) {
+      $this->languageManager->setConfigOverrideLanguage($language);
+    }
+    $legal = $this->configFactory->get("indart_site.settings")->get("legal") ?? [];
+    $this->languageManager->setConfigOverrideLanguage($previous);
+    if (!is_array($legal)) {
+      $legal = [];
+    }
+
+    return [
+      "legal_name" => trim((string) ($legal["company_name"] ?? "")),
+      "tax_id" => trim((string) ($legal["tax_id"] ?? "")),
+      "vat_id" => trim((string) ($legal["vat_id"] ?? "")),
+      "address" => trim((string) ($legal["address"] ?? "")),
     ];
-
-    $paragraphs = $this->paragraphsByBundle($contactNode, "legal_data", $langcode);
-    $paragraph = $paragraphs !== [] ? $paragraphs[0] : NULL;
-    if (!$paragraph || !$paragraph->hasField("field_items")) {
-      return $payload;
-    }
-
-    foreach ($paragraph->get("field_items")->referencedEntities() as $row) {
-      $row = $row->hasTranslation($langcode) ? $row->getTranslation($langcode) : $row;
-      $label = mb_strtolower(trim((string) ($row->get("field_label")->value ?? "")));
-      $value = trim((string) ($row->get("field_value")->value ?? ""));
-      if ($label === "" || $value === "") {
-        continue;
-      }
-
-      if ($payload["legal_name"] === "" && (str_contains($label, "compania") || str_contains($label, "компан"))) {
-        $payload["legal_name"] = $value;
-      }
-      if ($payload["tax_id"] === "" && (str_contains($label, "fiscal") || str_contains($label, "фиск"))) {
-        $payload["tax_id"] = $value;
-      }
-      if ($payload["vat_id"] === "" && (str_contains($label, "tva") || str_contains($label, "ндс"))) {
-        $payload["vat_id"] = $value;
-      }
-      if ($payload["address"] === "" && (str_contains($label, "adresa") || str_contains($label, "адрес"))) {
-        $payload["address"] = $value;
-      }
-    }
-
-    return $payload;
   }
 
   /**

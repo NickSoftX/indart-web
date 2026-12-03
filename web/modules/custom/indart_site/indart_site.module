@@ -526,18 +526,14 @@ function indart_site_product_schema(NodeInterface $node): array {
 }
 
 /**
- * Detect Contact page by configured node ID.
+ * Detect Contact page by configured UUID.
  */
 function indart_site_is_contact_page(NodeInterface $node): bool {
   if ($node->bundle() !== 'page') {
     return FALSE;
   }
-  $configuredNodeId = (int) (\Drupal::config('indart_site.settings')->get('contact_page_nid') ?? 0);
-  if ($configuredNodeId <= 0) {
-    return FALSE;
-  }
-
-  return (int) $node->getUntranslated()->id() === $configuredNodeId;
+  $uuid = trim((string) (\Drupal::config('indart_site.settings')->get('contact_page_uuid') ?? ''));
+  return $uuid !== '' && $node->getUntranslated()->uuid() === $uuid;
 }
 
 /**
@@ -624,7 +620,7 @@ function indart_site_contact_schema(NodeInterface $node): array {
 function indart_site_organization_schema(string $langcode): array {
   $settings = indart_site_contact_settings($langcode);
   $stores = is_array($settings['stores'] ?? NULL) ? $settings['stores'] : [];
-  $legalRows = is_array($settings['legal_rows'] ?? NULL) ? $settings['legal_rows'] : [];
+  $legal = is_array($settings['legal'] ?? NULL) ? $settings['legal'] : [];
   $defaultLanguage = \Drupal::languageManager()->getDefaultLanguage();
   $frontUrl = Url::fromRoute('<front>', [], ['absolute' => TRUE, 'language' => $defaultLanguage])->toString();
   $host = \Drupal::requestStack()->getCurrentRequest()?->getSchemeAndHttpHost() ?? rtrim($frontUrl, '/');
@@ -638,11 +634,11 @@ function indart_site_organization_schema(string $langcode): array {
     'name' => 'INDART',
     'url' => $frontUrl,
     'logo' => $logoUrl,
-    'legalName' => 'S.C. „INDART” S.R.L.',
-    'taxID' => indart_site_legal_value($legalRows, ['codul fiscal', 'фиск']),
-    'vatID' => indart_site_legal_value($legalRows, ['cod tva', 'код ндс']),
+    'legalName' => trim((string) ($legal['company_name'] ?? '')),
+    'taxID' => trim((string) ($legal['tax_id'] ?? '')),
+    'vatID' => trim((string) ($legal['vat_id'] ?? '')),
     'telephone' => '+37367200500',
-    'email' => indart_site_contact_email($stores, $legalRows),
+    'email' => indart_site_contact_email($stores),
   ];
   $sameAs = indart_site_social_same_as((array) ($settings['social'] ?? []));
   if ($sameAs !== []) {
@@ -668,7 +664,7 @@ function indart_site_contact_settings(string $langcode): array {
   $settings = [
     'organization_name' => (string) ($config->get('organization_name') ?? 'INDART SRL'),
     'stores' => $config->get('stores') ?? [],
-    'legal_rows' => $config->get('legal_rows') ?? [],
+    'legal' => $config->get('legal') ?? [],
     'social' => $config->get('social') ?? [],
   ];
   if ($language) {
@@ -678,37 +674,12 @@ function indart_site_contact_settings(string $langcode): array {
 }
 
 /**
- * Extract one legal row value by label fragments.
- *
- * @param array<int, mixed> $rows
- *   Legal rows.
- * @param array<int, string> $needles
- *   Label fragments.
- */
-function indart_site_legal_value(array $rows, array $needles): string {
-  foreach ($rows as $row) {
-    if (!is_array($row)) {
-      continue;
-    }
-    $label = mb_strtolower(trim((string) ($row['label'] ?? '')));
-    foreach ($needles as $needle) {
-      if (str_contains($label, mb_strtolower($needle))) {
-        return trim((string) ($row['value'] ?? ''));
-      }
-    }
-  }
-  return '';
-}
-
-/**
- * Collect a canonical contact email from stores/legal rows.
+ * Collect a canonical contact email from store rows.
  *
  * @param array<int, mixed> $stores
  *   Store rows.
- * @param array<int, mixed> $legalRows
- *   Legal rows.
  */
-function indart_site_contact_email(array $stores, array $legalRows): string {
+function indart_site_contact_email(array $stores): string {
   foreach ($stores as $store) {
     if (!is_array($store)) {
       continue;
@@ -720,8 +691,7 @@ function indart_site_contact_email(array $stores, array $legalRows): string {
       }
     }
   }
-  $fallback = indart_site_legal_value($legalRows, ['mail', 'email']);
-  return str_contains($fallback, '@') ? $fallback : '';
+  return '';
 }
 
 /**
@@ -807,67 +777,87 @@ function indart_site_social_same_as(array $social): array {
  *   Schema rows.
  */
 function indart_site_opening_hours_schema(array $rows): array {
-  $dayMap = [
-    'luni' => ['Monday'],
-    'monday' => ['Monday'],
-    'понедельник' => ['Monday'],
-    'marți' => ['Tuesday'],
-    'marti' => ['Tuesday'],
-    'tuesday' => ['Tuesday'],
-    'вторник' => ['Tuesday'],
-    'miercuri' => ['Wednesday'],
-    'wednesday' => ['Wednesday'],
-    'среда' => ['Wednesday'],
-    'joi' => ['Thursday'],
-    'thursday' => ['Thursday'],
-    'четверг' => ['Thursday'],
-    'vineri' => ['Friday'],
-    'friday' => ['Friday'],
-    'пятница' => ['Friday'],
-    'sâmbătă' => ['Saturday'],
-    'sambata' => ['Saturday'],
-    'saturday' => ['Saturday'],
-    'суббота' => ['Saturday'],
-    'duminică' => ['Sunday'],
-    'duminica' => ['Sunday'],
-    'sunday' => ['Sunday'],
-    'воскресенье' => ['Sunday'],
-    'luni – vineri' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-    'понедельник – пятница' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-    'пн – пт' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-    'пн-пт' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-    'сб' => ['Saturday'],
-    'вс' => ['Sunday'],
-  ];
-
   $result = [];
   foreach ($rows as $row) {
     if (!is_array($row)) {
       continue;
     }
-    $dayRaw = mb_strtolower(trim((string) ($row['day'] ?? '')));
+    $dayRaw = trim((string) ($row['day'] ?? ''));
     $hoursRaw = trim((string) ($row['hours'] ?? ''));
-    if ($dayRaw === '' || $hoursRaw === '' || in_array(mb_strtolower($hoursRaw), ['închis', 'выходной', 'closed'], TRUE)) {
+    if ($dayRaw === '' || $hoursRaw === '') {
       continue;
     }
     $parts = preg_split('/\s*[-–]\s*/u', $hoursRaw) ?: [];
-    if (count($parts) !== 2) {
+    if (count($parts) !== 2 || !preg_match('/^\d{1,2}:\d{2}$/', trim($parts[0])) || !preg_match('/^\d{1,2}:\d{2}$/', trim($parts[1]))) {
       continue;
     }
-    $opens = trim($parts[0]);
-    $closes = trim($parts[1]);
-    $days = $dayMap[$dayRaw] ?? [];
+    $days = indart_site_schema_days($dayRaw);
     if ($days === []) {
       continue;
     }
     $result[] = [
       '@type' => 'OpeningHoursSpecification',
       'dayOfWeek' => $days,
-      'opens' => $opens,
-      'closes' => $closes,
+      'opens' => trim($parts[0]),
+      'closes' => trim($parts[1]),
     ];
   }
   return $result;
+}
+
+/**
+ * Resolve a localized weekday or weekday range to schema.org day names.
+ *
+ * @return list<string>
+ *   English day names Monday..Sunday.
+ */
+function indart_site_schema_days(string $label): array {
+  $label = trim($label);
+  if (preg_match('/^(.+?)\s*[–-]\s*(.+)$/u', $label, $matches)) {
+    $start = indart_site_parse_weekday($matches[1]);
+    $end = indart_site_parse_weekday($matches[2]);
+    if ($start === NULL || $end === NULL) {
+      return [];
+    }
+    $order = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    $startIndex = array_search($start, $order, TRUE);
+    $endIndex = array_search($end, $order, TRUE);
+    if ($startIndex === FALSE || $endIndex === FALSE) {
+      return [];
+    }
+    if ($endIndex < $startIndex) {
+      return array_merge(array_slice($order, $startIndex), array_slice($order, 0, $endIndex + 1));
+    }
+    return array_slice($order, $startIndex, $endIndex - $startIndex + 1);
+  }
+  $day = indart_site_parse_weekday($label);
+  return $day === NULL ? [] : [$day];
+}
+
+/**
+ * Parse one weekday label with IntlDateFormatter for ro/ru/en.
+ */
+function indart_site_parse_weekday(string $label): ?string {
+  $needle = mb_strtolower(trim($label));
+  if ($needle === '') {
+    return NULL;
+  }
+  $english = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  foreach (['ro', 'ru', 'en'] as $locale) {
+    $full = new \IntlDateFormatter($locale, \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, NULL, \IntlDateFormatter::GREGORIAN, 'EEEE');
+    $short = new \IntlDateFormatter($locale, \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, NULL, \IntlDateFormatter::GREGORIAN, 'EEE');
+    for ($dayIndex = 0; $dayIndex < 7; $dayIndex++) {
+      $date = (new \DateTimeImmutable('Sunday'))->modify('+' . $dayIndex . ' days');
+      $candidates = [
+        mb_strtolower((string) $full->format($date)),
+        mb_strtolower((string) $short->format($date)),
+      ];
+      if (in_array($needle, $candidates, TRUE)) {
+        return $english[$dayIndex];
+      }
+    }
+  }
+  return NULL;
 }
 
 /**

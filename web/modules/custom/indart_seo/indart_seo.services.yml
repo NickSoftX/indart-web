@@ -7,3 +7,4 @@ services:
       - '@language_manager'
       - '@file_url_generator'
       - '@request_stack'
+      - '@entity.repository'

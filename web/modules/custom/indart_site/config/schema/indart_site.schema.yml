@@ -2,9 +2,21 @@ indart_site.settings:
   type: config_object
   label: 'INDART site settings'
   mapping:
-    contact_page_nid:
-      type: integer
-      label: 'Contact page node ID'
+    contact_page_uuid:
+      type: string
+      label: 'Contact page UUID'
+    catalog_page_uuid:
+      type: string
+      label: 'Catalog page UUID'
+    custom_furniture_page_uuid:
+      type: string
+      label: 'Custom furniture page UUID'
+    materials_page_uuid:
+      type: string
+      label: 'Materials page UUID'
+    portfolio_page_uuid:
+      type: string
+      label: 'Portfolio page UUID'
     manager_emails:
       type: sequence
       label: 'Manager emails'
@@ -139,18 +151,33 @@ indart_site.settings:
             type: text
             label: 'Tab HTML'
     legal:
-      type: sequence
+      type: mapping
       label: 'Legal details shown on the contact page'
-      sequence:
-        type: mapping
-        label: 'Legal row'
-        mapping:
-          label:
-            type: label
-            label: 'Row label'
-          value:
-            type: text
-            label: 'Row value'
+      mapping:
+        company_name:
+          type: label
+          label: 'Company name'
+        tax_id:
+          type: string
+          label: 'Tax ID'
+        vat_id:
+          type: string
+          label: 'VAT ID'
+        address:
+          type: text
+          label: Address
+        legal_address:
+          type: text
+          label: 'Legal address'
+        bank:
+          type: label
+          label: Bank
+        iban:
+          type: string
+          label: IBAN
+        bank_code:
+          type: string
+          label: 'Bank code'
 
 webform.handler.indart_softxerp_lead:
   type: mapping

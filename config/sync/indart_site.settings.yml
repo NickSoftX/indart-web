@@ -1,4 +1,8 @@
-contact_page_nid: 86
+contact_page_uuid: 6c0bc2f7-00a7-4fff-8fb9-ca472b994eae
+catalog_page_uuid: 5829e558-b85e-415a-a035-6b9f6755177c
+custom_furniture_page_uuid: 43b5e966-8581-4f68-8481-b01fa6aed008
+materials_page_uuid: 3266e7f1-4cd0-4b61-91ad-d6607d7ee779
+portfolio_page_uuid: b3adc08c-62ea-477e-8b60-3b4895d54045
 manager_emails:
   - info@indart.md
   - director@indart.md
@@ -55,27 +59,11 @@ product_info_tabs:
     label: Montare
     body: '<ul><li>Montaj realizat de echipa INDART.</li><li>Reglaje la final și verificare împreună cu tine.</li><li>Garanție 24 de luni și service după montaj.</li></ul>'
 legal:
-  -
-    label: Compania
-    value: 'S.C. „INDART” S.R.L.'
-  -
-    label: 'Cod fiscal'
-    value: '1004600064948'
-  -
-    label: 'Cod TVA'
-    value: '0403649'
-  -
-    label: Adresa
-    value: 'MD-2068, mun. Chișinău, str. Miron Costin 7'
-  -
-    label: 'Adresa juridică'
-    value: 'mun. Chișinău, str. Meșterul Manole 9'
-  -
-    label: Banca
-    value: 'OTP Bank S.A.'
-  -
-    label: IBAN
-    value: 'MD56MO2224ASV12080007100'
-  -
-    label: 'Codul băncii'
-    value: MOBBMD22
+  company_name: 'S.C. „INDART” S.R.L.'
+  tax_id: '1004600064948'
+  vat_id: '0403649'
+  address: 'MD-2068, mun. Chișinău, str. Miron Costin 7'
+  legal_address: 'mun. Chișinău, str. Meșterul Manole 9'
+  bank: 'OTP Bank S.A.'
+  iban: 'MD56MO2224ASV12080007100'
+  bank_code: MOBBMD22
