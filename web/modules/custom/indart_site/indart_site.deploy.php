@@ -1842,7 +1842,7 @@ function _indart_site_kitchen_page_components(object $faqTerm, object $space): a
       'field_section_intro' => $html('<p>Подходящая планировка зависит от комнаты, проходов, хранения и бытовой техники.</p>'),
     ])),
     'field_items' => $layoutItems,
-  ], [], ['gallery_layout' => ['css_class' => '1']]);
+  ], [], ['gallery_layout' => ['css_class' => '1'], 'anchor' => ['html_id' => 'configuratii']]);
 
   $editorial = _indart_site_save_paragraph('image_text', [
     'field_eyebrow' => '02 / Design cu sens',
@@ -5987,4 +5987,28 @@ function indart_site_deploy_cf_faq_pad(): string {
     $updated++;
   }
   return "Custom-furniture FAQ pad: {$updated}.";
+}
+
+/**
+ * Kitchens configurations section is the target of #configuratii.
+ */
+function indart_site_deploy_kitchens_configurations_anchor(): string {
+  $kitchens = _indart_site_page_by_alias('/bucatarii');
+  if (!$kitchens instanceof NodeInterface || !$kitchens->hasField('field_components')) {
+    return 'Kitchens page missing.';
+  }
+  $updated = 0;
+  foreach ($kitchens->get('field_components') as $item) {
+    $paragraph = $item->entity;
+    if (!$paragraph instanceof ParagraphInterface || $paragraph->bundle() !== 'accordion_gallery') {
+      continue;
+    }
+    $settings = $paragraph->getAllBehaviorSettings();
+    $settings['style_options']['anchor']['html_id'] = 'configuratii';
+    $paragraph->setAllBehaviorSettings($settings);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    $updated++;
+  }
+  return "Kitchens configurations anchor: {$updated}.";
 }
