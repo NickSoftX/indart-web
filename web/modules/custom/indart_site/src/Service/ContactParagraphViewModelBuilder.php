@@ -327,6 +327,77 @@ final class ContactParagraphViewModelBuilder {
   }
 
   /**
+   * Showroom hours from the office-hours field, days via IntlDateFormatter.
+   *
+   * @return list<string>
+   *   Lines such as "Lu–Vi 09:00–18:00".
+   */
+  public function showroomHourLines(object $node, string $langcode): array {
+    if (!method_exists($node, "hasField") || !$node->hasField("field_hours") || $node->get("field_hours")->isEmpty()) {
+      return [];
+    }
+    $values = $node->get("field_hours")->getValue();
+    if (!is_array($values) || $values === []) {
+      return [];
+    }
+    $closedLabel = mb_strtolower((string) $this->stringTranslation->translate("Închis", [], [
+      "context" => "indart",
+      "langcode" => $langcode,
+    ]));
+    $slotsByDay = array_fill(0, 7, []);
+    foreach ($values as $item) {
+      if (!is_array($item)) {
+        continue;
+      }
+      $day = isset($item["day"]) ? (int) $item["day"] : -1;
+      if ($day < 0 || $day > 6) {
+        continue;
+      }
+      $start = isset($item["starthours"]) && $item["starthours"] !== "" ? (int) $item["starthours"] : NULL;
+      $end = isset($item["endhours"]) && $item["endhours"] !== "" ? (int) $item["endhours"] : NULL;
+      if ($start === NULL || $end === NULL) {
+        continue;
+      }
+      $slotsByDay[$day][] = $this->formatOfficeHoursTime($start) . "–" . $this->formatOfficeHoursTime($end);
+    }
+    $rows = [];
+    foreach ([1, 2, 3, 4, 5, 6, 0] as $day) {
+      $rows[] = [
+        "day_index" => $day,
+        "day" => $this->weekdayShort($day, $langcode),
+        "hours" => $slotsByDay[$day] !== [] ? implode(", ", $slotsByDay[$day]) : $closedLabel,
+      ];
+    }
+    $lines = [];
+    foreach ($this->groupOfficeHoursRows($rows) as $row) {
+      $day = str_replace(" – ", "–", $row["day"]);
+      $lines[] = $day . " " . $row["hours"];
+    }
+    return $lines;
+  }
+
+  /**
+   * Two-letter weekday from Intl, so the label is not a hardcoded map.
+   */
+  private function weekdayShort(int $dayIndex, string $langcode): string {
+    $date = (new \DateTimeImmutable('Sunday'))->modify('+' . $dayIndex . ' days');
+    $formatter = new \IntlDateFormatter(
+      $langcode,
+      \IntlDateFormatter::NONE,
+      \IntlDateFormatter::NONE,
+      $date->getTimezone(),
+      \IntlDateFormatter::GREGORIAN,
+      'EEE',
+    );
+    $label = $formatter->format($date);
+    if (!is_string($label) || $label === '') {
+      return '';
+    }
+    $short = mb_substr(rtrim($label, '.'), 0, 2);
+    return mb_strtoupper(mb_substr($short, 0, 1)) . mb_substr($short, 1);
+  }
+
+  /**
    * Resolve store modifier class for existing layout parity.
    */
   private function storeModifierForKey(string $storeKey, bool $isPrimary): string {

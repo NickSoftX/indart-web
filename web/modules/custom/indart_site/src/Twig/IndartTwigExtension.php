@@ -74,6 +74,8 @@ final class IndartTwigExtension extends AbstractExtension {
       new TwigFunction('indart_portfolio_url', $this->portfolioUrl(...)),
       new TwigFunction('indart_contact_help', $this->contactHelp(...)),
       new TwigFunction('indart_contact_lines', $this->contactLines(...)),
+      new TwigFunction('indart_messengers', $this->messengers(...)),
+      new TwigFunction('indart_showroom_hours', $this->showroomHours(...)),
       new TwigFunction('indart_faq_accordion', $this->faqAccordion(...)),
       new TwigFunction('indart_space_types', $this->spaceTypes(...)),
       new TwigFunction('indart_legal_rows', $this->legalRows(...)),
@@ -584,6 +586,26 @@ final class IndartTwigExtension extends AbstractExtension {
    */
   public function contactLines(): array {
     return $this->remainingPagesViewModelBuilder->contactLines($this->langcode());
+  }
+
+  /**
+   * WhatsApp, Telegram and Viber from site settings.
+   *
+   * @return array<int, array{key: string, label: string, url: string}>
+   *   Configured messenger links.
+   */
+  public function messengers(): array {
+    return $this->remainingPagesViewModelBuilder->messengers($this->langcode());
+  }
+
+  /**
+   * Showroom opening hours from field_hours.
+   *
+   * @return list<string>
+   *   Display lines.
+   */
+  public function showroomHours(object $node): array {
+    return $this->contactParagraphViewModelBuilder->showroomHourLines($node, $this->langcode());
   }
 
   /**

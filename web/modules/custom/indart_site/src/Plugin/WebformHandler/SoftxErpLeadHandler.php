@@ -384,6 +384,7 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
       'language' => $langcode,
       'page_url' => $pageUrl,
       'source' => $source,
+      'subject' => trim((string) $this->mappedValue($data, 'subject', '')),
       'lead_type' => 'contact',
     ];
   }

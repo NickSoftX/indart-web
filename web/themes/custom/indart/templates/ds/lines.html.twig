@@ -1,4 +1,8 @@
 {%- for line in indart_lines(text|default('')) -%}
 {%- if not loop.first %}<br>{%- endif -%}
+{%- if '*' in line -%}
+{%- for part in line|split('*') -%}{%- if loop.index is odd -%}{{ part }}{%- else %}<em>{{ part }}</em>{%- endif -%}{%- endfor -%}
+{%- else -%}
 {{- line -}}
+{%- endif -%}
 {%- endfor -%}

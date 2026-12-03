@@ -7,6 +7,7 @@
 .ds-lines{margin-top:36px;border-top:1px solid var(--line)}
 .ds-lines a,.ds-lines span{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px}
 .ds-lines a::after{content:"↗";color:var(--muted)}
+.ds-section--dark .ds-lines,.ds-section--dark .ds-lines a,.ds-section--dark .ds-lines span{border-color:var(--line-dark)}
 .ds-form{background:var(--soft);padding:clamp(26px,3.6vw,60px)}
 @media (max-width:680px){
   .ds-form .lf .form-item{margin:0 0 12px}
@@ -27,6 +28,8 @@
 .ds-form input[type="text"],.ds-form input[type="tel"],.ds-form input[type="email"],.ds-form select,.ds-form textarea{width:100%;min-height:54px;height:auto;padding:14px 16px;border:1px solid #c9cfc5;border-radius:0;background:#fff;font-size:15px;font-weight:400;appearance:none}
 .ds-form select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:44px}
 .ds-form .form-actions .button,.ds-form .form-actions input[type="submit"]{width:100%}
+.ds-section--dark .ds-form .ds-btn--dark{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.ds-lead--mist .ds-t-lead,.ds-lead--mist .ds-t-lead p{color:#d5dbd2}
 .ds-form__thanks{display:flex;align-items:flex-start;gap:14px;padding:8px 0 12px}
 .ds-section--dark .ds-form__thanks,.ds-section--dark .ds-form__thanks p,.ds-section--dark .ds-form__thanks h3{color:#fff}
 .ds-form__thanks::before{content:"✓";display:grid;place-items:center;width:28px;height:28px;background:var(--lime);color:var(--ink);font-weight:700;flex:none}

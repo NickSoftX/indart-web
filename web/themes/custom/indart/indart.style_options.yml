@@ -274,6 +274,15 @@ options:
       -
         label: Lime
         class: ds-link--lime
+  contact_lines:
+    plugin: css_class
+    label: 'Contact lines'
+    options:
+      -
+        label: Default
+      -
+        label: Messengers
+        class: ds-lines--messengers
   form_title:
     plugin: css_class
     label: 'Form title'
@@ -322,6 +331,8 @@ contexts:
     lead_form:
       options:
         form_title: true
+        contact_lines: true
+        lead_tone: true
     views_block:
       options:
         faq_pad: true

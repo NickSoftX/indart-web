@@ -43,12 +43,11 @@ elements: |-
         - ds-input
       inputmode: tel
       autocomplete: tel
-      placeholder: '+373 ___ __ ___'
+      placeholder: '+373'
   subject:
     '#type': select
     '#title': Subiect
-    '#required': true
-    '#empty_option': '- Selectează -'
+    '#default_value': comanda
     '#options':
       comanda: 'Mobilier la comandă'
       bucatarie: 'Bucătărie la comandă'
@@ -67,7 +66,7 @@ elements: |-
     '#attributes':
       class:
         - ds-input
-      placeholder: 'Cu ce vă putem ajuta?'
+      placeholder: 'Cu ce te putem ajuta?'
   language:
     '#type': hidden
     '#title': Limba
@@ -93,7 +92,7 @@ elements: |-
       aria-hidden: 'true'
   consent:
     '#type': checkbox
-    '#title': 'Sunt de acord cu prelucrarea datelor personale conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>.'
+    '#title': 'Sunt de acord cu prelucrarea datelor conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>.'
     '#required': true
     '#wrapper_attributes':
       class:
@@ -314,6 +313,8 @@ handlers:
       body: |-
         Nume: [webform_submission:values:name]
         Telefon: [webform_submission:values:phone]
+        Sursa: [webform_submission:values:source]
+        Subiect: [webform_submission:values:subject]
         Pagina: [webform_submission:values:page_url]
         Mesaj: [webform_submission:values:message]
       excluded_elements: {  }

@@ -48,6 +48,7 @@
   </section>
 {% elseif view_id == 'showrooms' %}
   {{ attach_library('indart/ds-studio') }}
+  {{ attach_library('indart/ds-heading') }}
   <section{{ attributes.addClass(['ds-section', 'ds-section--soft', 'df']).setAttribute('data-ds', 'showrooms') }} id="showroom">
     <div class="ds-wrap">
       {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}

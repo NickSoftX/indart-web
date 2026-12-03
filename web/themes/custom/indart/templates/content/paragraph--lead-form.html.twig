@@ -14,7 +14,13 @@
       {% if form_lead %}
         <div class="ds-t-lead">{{ form_lead|raw }}</div>
       {% endif %}
-      {% if lines.phones or lines.email %}
+      {% if 'ds-lines--messengers' in attributes.class %}
+        <div class="ds-lines">
+          {% for item in indart_messengers() %}
+            <a href="{{ item.url }}">{{ item.label }}</a>
+          {% endfor %}
+        </div>
+      {% elseif lines.phones or lines.email %}
         <div class="ds-lines">
           {% if lines.phones %}
             <a href="tel:{{ lines.phones|first.href }}">{{ lines.phones|first.label }}</a>

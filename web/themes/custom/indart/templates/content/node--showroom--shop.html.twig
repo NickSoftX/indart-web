@@ -3,6 +3,9 @@
 {% set route = node.field_geo.0 %}
 <article class="ds-shop">
   <div class="ds-shop__map">
+    {% if node.field_kicker.value %}
+      <span class="ds-shop__tag">{{ node.field_kicker.value }}</span>
+    {% endif %}
     {% if node.field_map_embed.value %}
       <iframe title="{{ node.label }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="{{ node.field_map_embed.value }}"></iframe>
     {% endif %}
@@ -14,8 +17,9 @@
       {% if parts|first %}<p class="ds-t-muted">{% include '@indart/ds/lines.html.twig' with {text: parts|first} only %}</p>{% endif %}
     </div>
     <div class="ds-shop__cols">
-      {% if parts|length > 1 %}
-        <div><b>{{ lines.shop_hours }}</b>{% include '@indart/ds/lines.html.twig' with {text: parts[1]} only %}</div>
+      {% set hours = indart_showroom_hours(node) %}
+      {% if hours %}
+        <div><b>{{ lines.shop_hours }}</b>{% for line in hours %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
       {% endif %}
       <div><b>{{ lines.shop_contact }}</b>
         {% for phone in node.field_phones %}<a href="tel:{{ phone.value }}">{{ phone.value }}</a><br>{% endfor %}
@@ -24,7 +28,7 @@
     </div>
     <div class="ds-btn-row">
       {% if route and route.url %}<a class="ds-btn ds-btn--lime" href="{{ route.url.toString() }}" target="_blank" rel="noopener">{{ lines.shop_route }}</a>{% endif %}
-      {% if node.field_phones.0.value %}<a class="ds-btn" href="tel:{{ node.field_phones.0.value }}">{{ lines.shop_call }}</a>{% endif %}
+      {% if node.field_phones.0.value %}<a class="ds-btn ds-btn--none" href="tel:{{ node.field_phones.0.value }}">{{ lines.shop_call }}</a>{% endif %}
     </div>
   </div>
 </article>

@@ -2774,7 +2774,7 @@ function _indart_site_contact_components(): array {
   $html = static fn (string $value): array => ['value' => $value, 'format' => 'basic_html'];
   $header = _indart_site_save_paragraph('page_header', [
     'field_eyebrow' => 'INDART / Contacte',
-    'field_title' => "Hai să\nvorbim.",
+    'field_title' => "Hai să\n*vorbim.*",
     'field_lead' => $html('<p>Ai o idee pentru casa ta? Suntem aici să o transformăm într-un proiect de mobilier creat pentru tine.</p>'),
     'field_actions' => [
       ['uri' => 'internal:/contacte#showroom', 'title' => 'Vizitează showroom-ul'],
@@ -2782,7 +2782,7 @@ function _indart_site_contact_components(): array {
     ],
   ], [
     'field_eyebrow' => 'INDART / Контакты',
-    'field_title' => "Давайте\nпоговорим.",
+    'field_title' => "Давайте\n*поговорим.*",
     'field_lead' => $html('<p>Есть идея для дома? Мы поможем превратить её в проект мебели, созданной для вас.</p>'),
     'field_actions' => [
       ['uri' => 'internal:/contacte#showroom', 'title' => 'Прийти в шоурум'],
@@ -2804,15 +2804,15 @@ function _indart_site_contact_components(): array {
   ]);
   $form = _indart_site_save_paragraph('lead_form', [
     'field_eyebrow' => 'Suntem aici pentru tine',
-    'field_title' => "Spune-ne despre\nproiectul tău.",
+    'field_title' => "Spune-ne despre\nproiectul *tău.*",
     'field_lead' => $html('<p>Ai o întrebare despre mobilier, materiale sau o ofertă personalizată? Lasă-ne câteva detalii și te contactăm.</p>'),
     'field_webform' => ['target_id' => 'contact'],
     'field_lead_source' => 'contacte',
   ], [
     'field_eyebrow' => 'Мы рядом',
-    'field_title' => "Расскажите\nо вашем проекте.",
+    'field_title' => "Расскажите\nо вашем *проекте.*",
     'field_lead' => $html('<p>Вопрос о мебели, материалах или индивидуальное предложение? Оставьте пару деталей — мы свяжемся с вами.</p>'),
-  ], ['background' => ['css_class' => '3']]);
+  ], ['background' => ['css_class' => '3'], 'lead_tone' => ['css_class' => '1'], 'contact_lines' => ['css_class' => '1']]);
   $legal = _indart_site_save_paragraph('legal_data', [
     'field_title' => 'Date juridice și bancare',
   ], [
@@ -6236,4 +6236,80 @@ function indart_site_deploy_about_story(): string {
     }
   }
   return "About details {$updated}, story links {$links}.";
+}
+
+/**
+ * Contact page: showroom hours and tags, messengers, and the lime form.
+ */
+function indart_site_deploy_contact_details(): string {
+  $slots = static function (int $weekdayEnd, int $saturdayEnd, ?int $sundayEnd): array {
+    $rows = [];
+    foreach ([1, 2, 3, 4, 5] as $day) {
+      $rows[] = ['day' => $day, 'starthours' => 900, 'endhours' => $weekdayEnd];
+    }
+    $rows[] = ['day' => 6, 'starthours' => 900, 'endhours' => $saturdayEnd];
+    if ($sundayEnd !== NULL) {
+      $rows[] = ['day' => 0, 'starthours' => 900, 'endhours' => $sundayEnd];
+    }
+    return $rows;
+  };
+  $shops = [
+    ['Miron Costin', '01 / Sediu central', '01 / Главный офис', 'Chișinău, sect. Rîșcani, str. Miron Costin 7', 'Кишинёв, сек. Рышкань, ул. Мирон Костин, 7', $slots(1800, 1500, NULL)],
+    ['CreatorMOLL', '02 / CreatorMOLL', '02 / CreatorMOLL', 'Chișinău, str. Calea Ieșilor 91', 'Кишинёв, ул. Калеа Ешилор, 91', $slots(1900, 1900, 1700)],
+  ];
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  foreach ($shops as [$title, $tag, $ruTag, $address, $ruAddress, $hours]) {
+    $found = $storage->loadByProperties(['type' => 'showroom', 'title' => $title]);
+    $node = reset($found);
+    if (!$node instanceof NodeInterface) {
+      continue;
+    }
+    $node = $node->getUntranslated();
+    $node->set('field_kicker', $tag);
+    $node->set('field_address', $address);
+    $node->set('field_hours', $hours);
+    $node->setNewRevision(FALSE);
+    $node->save();
+    if ($node->hasTranslation('ru')) {
+      $translation = $node->getTranslation('ru');
+      $translation->set('field_kicker', $ruTag);
+      $translation->set('field_address', $ruAddress);
+      $translation->set('field_hours', $hours);
+      $translation->save();
+    }
+  }
+
+  $contact = _indart_site_page_by_alias('/contacte');
+  $forms = 0;
+  if ($contact instanceof NodeInterface) {
+    foreach ($contact->get('field_components') as $item) {
+      $paragraph = $item->entity;
+      if (!$paragraph instanceof ParagraphInterface) {
+        continue;
+      }
+      $paragraph = $paragraph->getUntranslated();
+      if ($paragraph->bundle() === 'page_header') {
+        $paragraph->set('field_title', "Hai să\n*vorbim.*");
+        $paragraph->save();
+        if ($paragraph->hasTranslation('ru')) {
+          $paragraph->getTranslation('ru')->set('field_title', "Давайте\n*поговорим.*")->save();
+        }
+      }
+      if ($paragraph->bundle() === 'lead_form') {
+        $paragraph->set('field_title', "Spune-ne despre\nproiectul *tău.*");
+        $paragraph->set('field_lead_source', 'contacte');
+        $settings = $paragraph->getAllBehaviorSettings();
+        $settings['style_options']['lead_tone']['css_class'] = '1';
+        $settings['style_options']['contact_lines']['css_class'] = '1';
+        $paragraph->setAllBehaviorSettings($settings);
+        $paragraph->setNewRevision(FALSE);
+        $paragraph->save();
+        if ($paragraph->hasTranslation('ru')) {
+          $paragraph->getTranslation('ru')->set('field_title', "Расскажите\nо вашем *проекте.*")->save();
+        }
+        $forms++;
+      }
+    }
+  }
+  return "Contact forms {$forms}.";
 }

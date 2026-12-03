@@ -208,7 +208,7 @@ ds-faq:
       css/ds/faq.css: {}
 
 ds-form:
-  version: 1.0.2
+  version: 1.0.6
   css:
     theme:
       css/ds/form.css: {}
@@ -228,7 +228,7 @@ ds-banner:
       css/ds/banner.css: {}
 
 ds-studio:
-  version: 1.0.0
+  version: 1.0.3
   css:
     theme:
       css/ds/studio.css: {}

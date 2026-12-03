@@ -25,12 +25,11 @@ elements: |-
         - lf__input
       inputmode: tel
       autocomplete: tel
-      placeholder: '+373 ___ __ ___'
+      placeholder: '+373'
   subject:
     '#type': select
     '#title': Тема
-    '#required': true
-    '#empty_option': '- Выберите -'
+    '#default_value': comanda
     '#options':
       comanda: 'Мебель на заказ'
       bucatarie: 'Кухня на заказ'
@@ -49,7 +48,7 @@ elements: |-
     '#attributes':
       class:
         - lf__input
-      placeholder: 'Чем можем вам помочь?'
+      placeholder: 'Чем мы можем помочь?'
   language:
     '#type': hidden
     '#title': Язык
@@ -75,7 +74,7 @@ elements: |-
       aria-hidden: 'true'
   consent:
     '#type': checkbox
-    '#title': 'Согласен(на) с обработкой персональных данных согласно <a href="/ru/politika-konfidencialnosti">политике конфиденциальности</a>.'
+    '#title': 'Я согласен(-на) на обработку данных согласно <a href="/ru/politika-konfidencialnosti">политике конфиденциальности</a>.'
     '#required': true
     '#wrapper_attributes':
       class:

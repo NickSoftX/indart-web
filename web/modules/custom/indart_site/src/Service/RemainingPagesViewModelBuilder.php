@@ -112,6 +112,16 @@ final class RemainingPagesViewModelBuilder {
   }
 
   /**
+   * Messenger buttons configured in indart_site.settings.
+   *
+   * @return array<int, array{key: string, label: string, url: string}>
+   *   WhatsApp, Telegram and Viber, when a value is set.
+   */
+  public function messengers(string $langcode): array {
+    return $this->messengerButtons($langcode);
+  }
+
+  /**
    * Messenger buttons from site settings (WhatsApp, Telegram, optional Viber).
    *
    * @param string $langcode
