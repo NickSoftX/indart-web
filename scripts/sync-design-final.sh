@@ -21,3 +21,44 @@ while IFS= read -r -d '' html; do
 done < <(find "$DST_DIR" -type f -name '*.html' -print0)
 
 echo "Synced docs/design-final -> web/design-final with robots noindex meta."
+
+# Every @font-face in the prototype must resolve. Relative urls are checked
+# on the synced tree; pass a base URL to also require HTTP 200 on the server.
+check_fonts() {
+  local css="$1"
+  local root="$2"
+  local base_url="${3:-}"
+  local missing=0
+  local url path code
+  while IFS= read -r url; do
+    path="${url#url(}"
+    path="${path%)}"
+    path="${path//\"/}"
+    path="${path//\'/}"
+    if [[ "$path" == http* ]]; then
+      continue
+    fi
+    if [[ ! -f "$root/assets/$path" ]]; then
+      echo "Missing prototype font: assets/$path" >&2
+      missing=1
+      continue
+    fi
+    if [[ -n "$base_url" ]]; then
+      code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "${base_url%/}/assets/${path}")"
+      echo "font ${path} -> ${code}"
+      if [[ "$code" != "200" ]]; then
+        missing=1
+      fi
+    fi
+  done < <(grep -oE 'url\([^)]+\)' "$css")
+  if [[ "$missing" -ne 0 ]]; then
+    echo "Prototype fonts failed the check." >&2
+    exit 1
+  fi
+}
+
+check_fonts "$DST_DIR/assets/fonts.css" "$DST_DIR"
+
+if [[ "${1:-}" == "--check-url" && -n "${2:-}" ]]; then
+  check_fonts "$DST_DIR/assets/fonts.css" "$DST_DIR" "$2"
+fi

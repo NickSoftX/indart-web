@@ -68,6 +68,8 @@ jobs:
             cd "$SITE"
             sudo -u www-data vendor/bin/drush --uri=https://indart-web.softx.pro deploy -y
             sudo -u www-data vendor/bin/drush --uri=https://indart-web.softx.pro cloudflare:purge-all
+            cd "$SITE"
+            ./scripts/sync-design-final.sh --check-url https://indart-web.softx.pro/design-final
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 -H "Host: indart-web.softx.pro" http://127.0.0.1/ || echo 000)
             echo "origin HTTP $code"
             if [ "$code" != "200" ] && [ "$code" != "301" ] && [ "$code" != "302" ]; then
