@@ -1,0 +1,19 @@
+uuid: 7c1e0a44-6b2a-4f1d-9c55-2a8e6d0b91f4
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.field_card_subtitle
+    - taxonomy.vocabulary.space_type
+id: taxonomy_term.space_type.field_card_subtitle
+field_name: field_card_subtitle
+entity_type: taxonomy_term
+bundle: space_type
+label: 'Card label'
+description: 'Short label on a portfolio card. The term name stays on the filter.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

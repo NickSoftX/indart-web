@@ -7,6 +7,7 @@
 .ds-filters a sup{margin-left:6px;font-size:10px;color:var(--lime-ink)}
 .ds-filters a[aria-pressed=true] sup,.ds-filters a[aria-selected=true] sup{color:var(--lime)}
 .ds-pf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,50px) clamp(12px,1.2vw,20px)}
+.ds-pf__card{scroll-margin-top:calc(var(--header) + 16px)}
 .ds-pf .ds-media{aspect-ratio:4/3}
 .ds-pf__meta{display:flex;justify-content:space-between;gap:16px;padding-top:16px}
 .ds-pf__meta small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}

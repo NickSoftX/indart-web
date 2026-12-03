@@ -16,7 +16,7 @@
           {% if banner_eyebrow %}<p class="ds-eyebrow{{ lime ? ' ds-eyebrow--plain' : '' }}"{{ lime ? ' style="margin-bottom:18px"' : '' }}>{{ banner_eyebrow }}</p>{% endif %}
           {% if banner_title %}
             {% set title_lines = banner_title|split('\n') %}
-            <h2 class="{{ 'ds-title--display' in attributes.class ? 'ds-t-display' : 'ds-t-h2' }}">{% for line in title_lines %}{% if not loop.first %}<br>{% endif %}{% if 'ds-title--display' in attributes.class and loop.last and title_lines|length > 1 %}<em>{{ line }}</em>{% else %}{{ line }}{% endif %}{% endfor %}</h2>
+            <h2 class="{{ 'ds-title--display' in attributes.class ? 'ds-t-display' : 'ds-t-h2' }}">{% for line in title_lines %}{% if not loop.first %}<br>{% endif %}{% if '*' in line %}{% for part in line|split('*') %}{% if loop.index is odd %}{{ part }}{% else %}<em>{{ part }}</em>{% endif %}{% endfor %}{% elseif 'ds-title--display' in attributes.class and loop.last and title_lines|length > 1 %}<em>{{ line }}</em>{% else %}{{ line }}{% endif %}{% endfor %}</h2>
           {% endif %}
         </div>
         {% if lime %}

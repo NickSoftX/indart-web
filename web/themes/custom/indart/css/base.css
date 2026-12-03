@@ -48,7 +48,7 @@ a:hover .ds-media img,.ds-media--hover:hover img{transform:scale(1.04)}
 .ds-accent{color:var(--lime-ink)}
 .ds-section--dark .ds-accent{color:var(--lime)}
 .ds-t-display em,.ds-t-h1 em,.ds-t-h2 em{font-style:normal;color:var(--lime-ink)}
-.ds-section--dark .ds-t-h2 em,.ds-section--dark .ds-t-h1 em{color:var(--lime)}
+.ds-section--dark .ds-t-h2 em,.ds-section--dark .ds-t-h1 em,.ds-section--dark .ds-t-display em{color:var(--lime)}
 .ds-t-light{color:#9aa29a}
 .ds-prose{color:var(--ink)}
 .ds-prose p+p{margin-top:1em}

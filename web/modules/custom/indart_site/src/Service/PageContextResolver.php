@@ -67,6 +67,14 @@ final class PageContextResolver {
   }
 
   /**
+   * Portfolio path for the active language, used by the project redirect token.
+   */
+  public function portfolioPath(): string {
+    $langcode = $this->languageManager->getCurrentLanguage(LanguageInterface::TYPE_INTERFACE)->getId();
+    return $this->portfolioUrl($langcode);
+  }
+
+  /**
    * Localized custom-furniture page URL.
    */
   public function customFurnitureUrl(string $langcode): string {

@@ -503,3 +503,7 @@ msgstr[2] "@count моделей"
 msgctxt "indart"
 msgid "Toate"
 msgstr "Все"
+
+msgctxt "indart"
+msgid "Toate proiectele"
+msgstr "Все проекты"

@@ -26,13 +26,25 @@
 {% elseif view_id == 'projects' and display_id == 'block_portfolio' %}
   {{ attach_library('indart/ds-studio') }}
   {{ attach_library('indart/ds-catalog') }}
-  <section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'projects') }}>
+  {{ attach_library('indart/media-zoom') }}
+  <section{{ attributes.addClass(['ds-section', 'df', 'js-media-zoom-root']).setAttribute('data-ds', 'projects') }}>
     <div class="ds-wrap">
       {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
         {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
       {% endif %}
       {{ indart_views_block(paragraph) }}
     </div>
+    <dialog class="dlg dlg--lightbox" aria-label="{{ 'Imagine mărită'|t({}, {'context': 'indart'}) }}">
+      <div class="lightbox" role="document">
+        <button type="button" class="dlg__close" data-close aria-label="{{ 'Închide'|t({}, {'context': 'indart'}) }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7.4 16.6 6 12 10.6 7.4 6 6 7.4l4.6 4.6L6 16.6 7.4 18l4.6-4.6 4.6 4.6 1.4-1.4-4.6-4.6z"/></svg>
+        </button>
+        <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="{{ 'Imaginea anterioară'|t({}, {'context': 'indart'}) }}">←</button>
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="">
+        <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="{{ 'Imaginea următoare'|t({}, {'context': 'indart'}) }}">→</button>
+        <p class="lightbox__caption" hidden></p>
+      </div>
+    </dialog>
   </section>
 {% elseif view_id == 'showrooms' %}
   {{ attach_library('indart/ds-studio') }}

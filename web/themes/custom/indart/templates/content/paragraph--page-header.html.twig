@@ -12,7 +12,7 @@
         {% if heading_title %}
           {% set title_lines = heading_title|split('\n') %}
           {% set display_title = 'ds-title--display' in attributes.class %}
-          <h1 class="{{ display_title ? 'ds-t-display' : 'ds-t-h1' }}">{% for line in title_lines %}{% if not loop.first %}<br>{% endif %}{% if '<em>' in line %}{{ line|raw }}{% elseif loop.last and title_lines|length > 1 %}<em>{{ line }}</em>{% else %}{{ line }}{% endif %}{% endfor %}</h1>
+          <h1 class="{{ display_title ? 'ds-t-display' : 'ds-t-h1' }}">{% for line in title_lines %}{% if not loop.first %}<br>{% endif %}{% if '<em>' in line %}{{ line|raw }}{% elseif '*' in line %}{% for part in line|split('*') %}{% if loop.index is odd %}{{ part }}{% else %}<em>{{ part }}</em>{% endif %}{% endfor %}{% elseif loop.last and title_lines|length > 1 %}<em>{{ line }}</em>{% else %}{{ line }}{% endif %}{% endfor %}</h1>
         {% endif %}
       </div>
       {% if heading_lead or (paragraph.hasField('field_actions') and not paragraph.field_actions.isEmpty) %}

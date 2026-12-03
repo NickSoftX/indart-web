@@ -158,7 +158,7 @@
         const group = trigger.getAttribute("data-lightbox-group") || "";
         if (group !== "") {
           lightboxItems = Array.from(root.querySelectorAll("[data-lightbox-src][data-lightbox-group]"))
-            .filter((item) => item.getAttribute("data-lightbox-group") === group);
+            .filter((item) => item.getAttribute("data-lightbox-group") === group && !item.hidden && !item.closest("[hidden]"));
         } else {
           lightboxItems = [trigger];
         }

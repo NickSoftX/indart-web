@@ -4,8 +4,13 @@
   the lightbox; without JavaScript the link scrolls to the same card.
 #}
 {% set space = node.field_space.0.entity ?? null %}
+{% if space and space.hasTranslation(indart_langcode()) %}
+  {% set space = space.getTranslation(indart_langcode()) %}
+{% endif %}
+{% set kicker = space and space.hasField('field_card_subtitle') and space.field_card_subtitle.value ? space.field_card_subtitle.value : (space ? space.label() : '') %}
+{% set image_file = node.field_images.entity.field_media_image.entity ?? null %}
 {% if space %}
-  <a class="ds-pf__card" id="project-{{ node.id() }}" href="{{ indart_portfolio_url() }}#project-{{ node.id() }}" data-cat="{{ space.id() }}" data-lightbox-group="portfolio">
+  <a class="ds-pf__card" id="project-{{ node.id() }}" href="{{ indart_portfolio_url() }}#project-{{ node.id() }}" data-cat="{{ space.id() }}" data-lightbox-group="portfolio" data-lightbox-src="{{ image_file ? file_url(image_file.uri.value) : '' }}" data-lightbox-caption="{{ node.label ~ ' · ' ~ kicker }}">
     <div class="ds-media">
       {% if node.field_images.entity %}
         {{ indart_media(node.field_images.entity, 'card', {loading: 'lazy', sizes: '(max-width:680px) 100vw, 50vw'}) }}
@@ -13,7 +18,7 @@
     </div>
     <div class="ds-pf__meta">
       <div>
-        <small>{{ space.label() }}</small>
+        <small>{{ kicker }}</small>
         <h3>{{ node.label }}</h3>
       </div>
       <span class="ds-card__arrow" aria-hidden="true">↗</span>

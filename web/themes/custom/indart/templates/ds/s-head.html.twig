@@ -12,13 +12,15 @@
         <h2 class="ds-t-h2">{{ heading.field_section_title.value }}</h2>
       {% endif %}
     </div>
-    <div class="ds-s-head__aside">
-      {% if heading.field_section_intro.processed %}
-        <div>{{ heading.field_section_intro.processed|raw }}</div>
-      {% endif %}
-      {% if link and link.url %}
-        <a class="ds-btn" href="{{ link.url.toString() }}">{{ link.title }}</a>
-      {% endif %}
-    </div>
+    {% if heading.field_section_intro.processed or (link and link.url) %}
+      <div class="ds-s-head__aside">
+        {% if heading.field_section_intro.processed %}
+          <div>{{ heading.field_section_intro.processed|raw }}</div>
+        {% endif %}
+        {% if link and link.url %}
+          <a class="ds-btn" href="{{ link.url.toString() }}">{{ link.title }}</a>
+        {% endif %}
+      </div>
+    {% endif %}
   </div>
 {% endif %}

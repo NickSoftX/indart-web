@@ -2407,9 +2407,9 @@ function _indart_site_portfolio_projects(): void {
   $base = 'public://seed/custom-furniture/images/';
   $terms = [
     'bucatarii' => _indart_site_weighted_term('Bucătării', 'Кухни', 0),
-    'living' => _indart_site_weighted_term('Living', 'Гостиная', 1),
-    'dormitor' => _indart_site_weighted_term('Dormitor', 'Спальня', 2),
-    'dressing' => _indart_site_weighted_term('Dressing', 'Гардеробная', 3),
+    'living' => _indart_site_weighted_term('Living', 'Гостиные', 1),
+    'dormitor' => _indart_site_weighted_term('Dormitor', 'Спальни', 2),
+    'dressing' => _indart_site_weighted_term('Dressing', 'Гардеробные', 3),
     'comercial' => _indart_site_weighted_term('Birou & comercial', 'Офис и коммерция', 4),
   ];
   $projects = [
@@ -2536,8 +2536,8 @@ function _indart_site_portfolio_components(): array {
     'field_lead' => $html('<p>De la canapele și piese de mobilier la bucătării și amenajări complete. Design gândit pentru spațiul tău, realizat cu atenție la detalii.</p>'),
   ], [
     'field_eyebrow' => 'INDART / Портфолио',
-    'field_title' => "Пространства\nс характером.",
-    'field_lead' => $html('<p>От диванов и отдельных предметов до кухонь и полных интерьеров. Дизайн, продуманный для вашего пространства, с вниманием к деталям.</p>'),
+    'field_title' => "Пространства\nс *характером.*",
+    'field_lead' => $html('<p>От диванов и отдельных предметов до кухонь и интерьеров под ключ. Дизайн, продуманный для вашего пространства и выполненный с вниманием к деталям.</p>'),
   ]);
   $hero = _indart_site_save_paragraph('image_grid', [
     'field_images' => [['target_id' => $media($base . 'fabbca5507372b23ca594c2b400e7eb41f7f8b1a.jpg', 'Interior amenajat complet de INDART')]],
@@ -2566,7 +2566,7 @@ function _indart_site_portfolio_components(): array {
     'field_rich_title' => $html('Не просто мебель.<br>Пространство,<br>которое говорит о вас.'),
     'field_text' => [$html('<p>У каждого интерьера свой ритм. Мы начинаем с размеров, света и предпочтений, а затем подбираем формы, материалы и детали, которые работают вместе.</p>')],
     'field_link' => ['uri' => 'internal:/contacte#mesaj', 'title' => 'Обсудить ваш проект'],
-  ], ['background' => ['css_class' => '2'], 'layout' => ['css_class' => '4']]);
+  ], ['background' => ['css_class' => '2'], 'layout' => ['css_class' => '4'], 'link_tone' => ['css_class' => '1']]);
   $steps = [
     ['01 / CONSULTARE', "Înțelegem\nspațiul.", 'Discutăm nevoile, stilul și dimensiunile încăperii.', '01 / КОНСУЛЬТАЦИЯ', "Понимаем\nпространство.", 'Обсуждаем задачи, стиль и размеры помещения.'],
     ['02 / PROIECTARE', "Construim\nsoluția.", 'Definim configurația, materialele și detaliile în 3D.', '02 / ПРОЕКТ', "Создаём\nрешение.", 'Определяем конфигурацию, материалы и детали в 3D.'],
@@ -2596,11 +2596,11 @@ function _indart_site_portfolio_components(): array {
   ], [], ['step_columns' => ['css_class' => '1']]);
   $band = _indart_site_save_paragraph('cta_banner', [
     'field_eyebrow' => 'Alege proiectul tău',
-    'field_title' => "Următorul spațiu\npoate fi al tău.",
+    'field_title' => "Următorul spațiu\npoate fi *al tău.*",
     'field_link' => ['uri' => 'internal:/contacte#mesaj', 'title' => 'Solicită o consultație'],
   ], [
     'field_eyebrow' => 'Ваш проект',
-    'field_title' => "Следующее пространство\nможет быть вашим.",
+    'field_title' => "Следующее пространство\nможет быть *вашим.*",
     'field_link' => ['uri' => 'internal:/contacte#mesaj', 'title' => 'Запросить консультацию'],
   ], ['layout' => ['css_class' => '3'], 'background' => ['css_class' => '3'], 'title_scale' => ['css_class' => '1']]);
   return array_map('_indart_site_ref', [$header, $hero, $projects, $split, $process, $band]);
@@ -6045,4 +6045,81 @@ function indart_site_deploy_kitchens_configurations_anchor(): string {
     $updated++;
   }
   return "Kitchens configurations anchor: {$updated}.";
+}
+
+/**
+ * Portfolio card label, lime link and the emphasised CTA words.
+ */
+function indart_site_deploy_portfolio_card_details(): string {
+  $labels = [
+    ['Bucătării', 'Кухни', 'Bucătărie', 'Кухня'],
+    ['Living', 'Гостиные', '', 'Гостиная'],
+    ['Dormitor', 'Спальни', '', 'Спальня'],
+    ['Dressing', 'Гардеробные', '', 'Гардеробная'],
+  ];
+  foreach ($labels as [$name, $ruName, $card, $ruCard]) {
+    $term = _indart_site_named_term('space_type', $name, $ruName);
+    if (!$term->hasField('field_card_subtitle')) {
+      continue;
+    }
+    if ($card !== '') {
+      $term->set('field_card_subtitle', $card);
+    }
+    $term->setNewRevision(FALSE);
+    $term->save();
+    if ($term->hasTranslation('ru')) {
+      $translation = $term->getTranslation('ru');
+      $translation->setName($ruName);
+      $translation->set('field_card_subtitle', $ruCard);
+      $translation->save();
+    }
+  }
+
+  $portfolio = _indart_site_page_by_alias('/portofoliu');
+  if (!$portfolio instanceof NodeInterface || !$portfolio->hasField('field_components')) {
+    return 'Portfolio page missing.';
+  }
+  foreach ($portfolio->get('field_components') as $item) {
+    $header = $item->entity;
+    if ($header instanceof ParagraphInterface && $header->bundle() === 'page_header' && $header->hasTranslation('ru')) {
+      $translation = $header->getTranslation('ru');
+      $translation->set('field_title', "Пространства\nс *характером.*");
+      $translation->set('field_lead', [
+        'value' => '<p>От диванов и отдельных предметов до кухонь и интерьеров под ключ. Дизайн, продуманный для вашего пространства и выполненный с вниманием к деталям.</p>',
+        'format' => 'basic_html',
+      ]);
+      $translation->save();
+      break;
+    }
+  }
+  indart_site_deploy_import_ru_interface_strings();
+  $links = 0;
+  $titles = 0;
+  foreach ($portfolio->get('field_components') as $item) {
+    $paragraph = $item->entity;
+    if (!$paragraph instanceof ParagraphInterface) {
+      continue;
+    }
+    $paragraph = $paragraph->getUntranslated();
+    if ($paragraph->bundle() === 'image_text' && str_starts_with((string) $paragraph->get('field_eyebrow')->value, '02 / Design')) {
+      $settings = $paragraph->getAllBehaviorSettings();
+      $settings['style_options']['link_tone']['css_class'] = '1';
+      $paragraph->setAllBehaviorSettings($settings);
+      $paragraph->setNewRevision(FALSE);
+      $paragraph->save();
+      $links++;
+    }
+    if ($paragraph->bundle() === 'cta_banner' && (string) $paragraph->get('field_eyebrow')->value === 'Alege proiectul tău') {
+      $paragraph->set('field_title', "Următorul spațiu\npoate fi *al tău.*");
+      $paragraph->setNewRevision(FALSE);
+      $paragraph->save();
+      if ($paragraph->hasTranslation('ru')) {
+        $translation = $paragraph->getTranslation('ru');
+        $translation->set('field_title', "Следующее пространство\nможет быть *вашим.*");
+        $translation->save();
+      }
+      $titles++;
+    }
+  }
+  return "Portfolio lime links {$links}, titles {$titles}.";
 }

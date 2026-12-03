@@ -256,6 +256,15 @@ options:
       -
         label: Mist
         class: ds-lead--mist
+  link_tone:
+    plugin: css_class
+    label: 'Link tone'
+    options:
+      -
+        label: Default
+      -
+        label: Lime
+        class: ds-link--lime
   form_title:
     plugin: css_class
     label: 'Form title'
@@ -300,6 +309,7 @@ contexts:
         layout: true
         facts_scale: true
         lead_tone: true
+        link_tone: true
     lead_form:
       options:
         form_title: true
