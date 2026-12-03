@@ -20,7 +20,21 @@ while IFS= read -r -d '' html; do
   perl -0pi -e 's#<head>#<head><meta name="robots" content="noindex">#i' "$html"
 done < <(find "$DST_DIR" -type f -name '*.html' -print0)
 
-echo "Synced docs/design-final -> web/design-final with robots noindex meta."
+REV="$(git -C "$ROOT_DIR" rev-parse --short HEAD 2>/dev/null || date +%s)"
+while IFS= read -r -d '' html; do
+  perl -pi -e "s{(href|src)=\"((?:\\.\\./)?assets/[^\"?]+\\.(?:css|js))(?:\\?v=[^\"]*)?\"}{\$1=\"\$2?v=$REV\"}g" "$html"
+done < <(find "$DST_DIR" -type f -name '*.html' -print0)
+if [[ -f "$DST_DIR/assets/fonts.css" ]]; then
+  perl -pi -e "s{url\\(\"([^\")?]+)(?:\\?v=[^\"]*)?\"\\)}{url(\"\$1?v=$REV\")}g" "$DST_DIR/assets/fonts.css"
+fi
+cat > "$DST_DIR/.htaccess" <<'EOF'
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+</IfModule>
+EOF
+echo "Synced docs/design-final -> web/design-final with robots noindex meta (assets ?v=$REV)."
 
 # Every @font-face in the prototype must resolve. Relative urls are checked
 # on the synced tree; pass a base URL to also require HTTP 200 on the server.
@@ -35,6 +49,7 @@ check_fonts() {
     path="${path%)}"
     path="${path//\"/}"
     path="${path//\'/}"
+    path="${path%%\?*}"
     if [[ "$path" == http* ]]; then
       continue
     fi

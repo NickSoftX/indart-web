@@ -6,33 +6,48 @@
     {% endif %}
     <div class="ds-grid-3">
     {% for item in paragraph.field_items %}
-      {% set card = item.entity %}
+      {% set source = item.entity %}
+      {% set card = source %}
       {% if card and card.hasTranslation(indart_langcode()) %}
         {% set card = card.getTranslation(indart_langcode()) %}
       {% endif %}
       {% if card %}
         {% set link = card.field_card_link.0 %}
-        {% set url = link and link.url ? link.url.toString() : '' %}
-        <a class="ds-card ds-reveal{{ 'media-tall' in attributes.class ? ' ds-card--tall' : '' }}" href="{{ url }}">
-          <div class="ds-media">
+        {% set url = link and link.uri and link.url ? link.url.toString() : '' %}
+        {% if url == '' and source and source.field_card_link.0 and source.field_card_link.0.uri %}
+          {% set link = source.field_card_link.0 %}
+          {% set url = link.url.toString() %}
+        {% endif %}
+        {% set card_alt = card.field_card_title.value|default('')|replace({"\n": ' ', "\r": ''})|striptags|trim %}
+        {% set card_img %}
             {% if card.field_card_tag.value %}<span class="ds-card__tag">{{ card.field_card_tag.value }}</span>{% endif %}
-            {% set card_sizes = 'cols-2' in attributes.class ? '50vw' : '(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw' %}
-            {% set card_alt = card.field_card_title.value|default('')|replace({"\n": ' ', "\r": ''})|striptags|trim %}
-            {% if indart_page_lead_source|default('') == 'mobilier_la_comanda' %}
+            {% if indart_page_lead_source|default('') in ['mobilier_la_comanda', 'bucatarii'] %}
               {{ card.field_card_image_media.entity ? indart_plain_img(card.field_card_image_media.entity, {loading: 'lazy', alt: card_alt, alt_fallback: card_alt}) : '' }}
             {% else %}
               {{ card.field_card_image_media.entity ? indart_media(card.field_card_image_media.entity, 'card', {loading: 'lazy', sizes: '(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw', alt: card_alt, alt_fallback: card.field_card_title.value|default('')|striptags|trim}) : '' }}
             {% endif %}
-          </div>
+        {% endset %}
+        {% set card_row %}
           <div class="ds-card__row">
             <div>
               {% if card.field_card_kicker.value %}<p class="ds-step__n">{{ card.field_card_kicker.value }}</p>{% endif %}
               {% if card.field_card_title.value %}<h3>{{ card.field_card_title.value }}</h3>{% endif %}
               {% if card.field_card_subtitle.value %}<p>{{ card.field_card_subtitle.value }}</p>{% endif %}
             </div>
-            <span class="ds-card__arrow ds-circle">↗</span>
+            {% if url %}<span class="ds-card__arrow{{ 'ds-arrow--circle' in attributes.class ? ' ds-circle' : '' }}">↗</span>{% endif %}
           </div>
+        {% endset %}
+        {% if url %}
+        <a class="ds-card ds-reveal{{ 'media-tall' in attributes.class ? ' ds-card--tall' : '' }}" href="{{ url }}">
+          <div class="ds-media">{{ card_img }}</div>
+          {{ card_row }}
         </a>
+        {% else %}
+        <div class="ds-card ds-reveal{{ 'media-tall' in attributes.class ? ' ds-card--tall' : '' }}">
+          <div class="ds-media">{{ card_img }}</div>
+          {{ card_row }}
+        </div>
+        {% endif %}
       {% endif %}
     {% endfor %}
     </div>

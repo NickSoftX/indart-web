@@ -1662,7 +1662,7 @@ function _indart_site_custom_page_components(object $faqTerm): array {
       'field_section_intro' => $html('<p>Выберите категорию, чтобы начать разговор. Каждый проект начинается с функции, пропорций и материалов, которые подходят вашему дому.</p>'),
     ])),
     'field_items' => $items,
-  ]);
+  ], [], ['arrow' => ['css_class' => '1']]);
 
   $why = _indart_site_save_paragraph('image_text', [
     'field_eyebrow' => '02 / De ce INDART',
@@ -1679,7 +1679,7 @@ function _indart_site_custom_page_components(object $faqTerm): array {
     'field_rich_title' => $html('Не просто мебель.<br>Решение для вас.'),
     'field_text' => [$html('<p>Хорошее пространство начинается с точных размеров, практичного проекта и материалов для ежедневной жизни. Вы видите всё в 3D до начала производства.</p>')],
     'field_link' => ['uri' => 'internal:/mebel-na-zakaz#cum', 'title' => 'Как мы работаем'],
-  ], ['background' => ['css_class' => '2']]);
+  ], ['background' => ['css_class' => '2'], 'facts_scale' => ['css_class' => '1']]);
 
   $mosaicItems = [
     [$base . '8cc0a6ffd62ea71b29d46a4147d0796377216a10.png', 'PROIECT 3D', '3D-ПРОЕКТ'],
@@ -5865,4 +5865,71 @@ function indart_site_deploy_variant_size_unit(): string {
  */
 function indart_site_deploy_import_ru_interface_strings_toate(): string {
   return indart_site_deploy_import_ru_interface_strings();
+}
+
+/**
+ * Home shared components: plain facts and arrows, captions on the home mosaic.
+ */
+function indart_site_deploy_home_shared_components(): string {
+  $facts = 0;
+  $arrows = 0;
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $imageText = $storage->getQuery()->condition('type', 'image_text')->accessCheck(FALSE)->execute();
+  foreach ($storage->loadMultiple($imageText) as $paragraph) {
+    if (!$paragraph instanceof ParagraphInterface || !$paragraph->hasField('field_eyebrow')) {
+      continue;
+    }
+    $paragraph = $paragraph->getUntranslated();
+    $eyebrow = trim((string) ($paragraph->get('field_eyebrow')->value ?? ''));
+    if ($eyebrow !== '02 / De ce INDART') {
+      continue;
+    }
+    $settings = $paragraph->getAllBehaviorSettings();
+    $settings['style_options']['facts_scale']['css_class'] = '1';
+    $paragraph->setAllBehaviorSettings($settings);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    $facts++;
+  }
+
+  $grids = $storage->getQuery()->condition('type', 'card_grid')->accessCheck(FALSE)->execute();
+  foreach ($storage->loadMultiple($grids) as $paragraph) {
+    if (!$paragraph instanceof ParagraphInterface || !$paragraph->hasField('field_heading') || $paragraph->get('field_heading')->isEmpty()) {
+      continue;
+    }
+    $paragraph = $paragraph->getUntranslated();
+    $heading = $paragraph->get('field_heading')->entity;
+    if (!$heading || !$heading->hasField('field_eyebrow')) {
+      continue;
+    }
+    $eyebrow = trim((string) ($heading->getUntranslated()->get('field_eyebrow')->value ?? ''));
+    if ($eyebrow !== '01 / Ce producem') {
+      continue;
+    }
+    $settings = $paragraph->getAllBehaviorSettings();
+    $settings['style_options']['arrow']['css_class'] = '1';
+    $paragraph->setAllBehaviorSettings($settings);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    $arrows++;
+  }
+
+  $captions = [
+    ['public://seed/custom-furniture/images/8dad8f8be424f85bff62c1b4cd3ec27a11e2eed2.jpg', 'LIVING · CHIȘINĂU', 'ГОСТИНАЯ · КИШИНЁВ'],
+    ['public://seed/custom-furniture/images/3671d714696e465543efbb6b9abb32388972fbd3.jpg', 'BUCĂTĂRIE', 'КУХНЯ'],
+    ['public://seed/custom-furniture/images/cb06ed4ae9009b45fcd199c10245ed2b4383fa48.jpg', 'DRESSING', 'ГАРДЕРОБНАЯ'],
+    ['public://seed/custom-furniture/images/16f7d89524f993bb66a6f6d617d53c28e2324ad9.jpg', 'BIROU', 'КАБИНЕТ'],
+    ['public://seed/custom-furniture/images/857c8804986ff37527949d763e9ed0688bca19ef.jpg', 'COMERCIAL', 'КОММЕРЦИЯ'],
+  ];
+  $written = 0;
+  foreach ($captions as $row) {
+    $mid = _indart_site_media_for_uri($row[0], $row[1]);
+    if ($mid <= 0) {
+      continue;
+    }
+    _indart_site_media_caption($mid, $row[1], $row[2]);
+    $written++;
+  }
+
+  return "facts big {$facts}, circle arrows {$arrows}, home captions {$written}";
 }

@@ -211,6 +211,24 @@ options:
       -
         label: Reach
         class: ds-intro--reach
+  facts_scale:
+    plugin: css_class
+    label: 'Facts scale'
+    options:
+      -
+        label: Compact
+      -
+        label: Big
+        class: ds-facts--big
+  arrow:
+    plugin: css_class
+    label: Arrow
+    options:
+      -
+        label: Plain
+      -
+        label: Circle
+        class: ds-arrow--circle
 
 contexts:
   paragraphs:
@@ -226,10 +244,12 @@ contexts:
     image_text:
       options:
         layout: true
+        facts_scale: true
     card_grid:
       options:
         columns: true
         media_ratio: true
+        arrow: true
     section_heading:
       options:
         heading_layout: true

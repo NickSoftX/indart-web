@@ -71,6 +71,7 @@ jobs:
             cd "$SITE"
             sudo -u www-data vendor/bin/drush --uri=https://indart-web.softx.pro deploy -y
             sudo -u www-data vendor/bin/drush --uri=https://indart-web.softx.pro cloudflare:purge-all
+            sudo -u www-data vendor/bin/drush --uri=https://indart-web.softx.pro cloudflare:purge-prefixes indart-web.softx.pro/design-final/
             cd "$SITE"
             ./scripts/sync-design-final.sh --check-url https://indart-web.softx.pro/design-final
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 -H "Host: indart-web.softx.pro" http://127.0.0.1/ || echo 000)
