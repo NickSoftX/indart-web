@@ -57,6 +57,11 @@ services:
       - '@path_alias.manager'
       - '@request_stack'
       - '@entity.repository'
+  indart_site.lead_form_lazy_builder:
+    class: Drupal\indart_site\Service\LeadFormLazyBuilder
+    arguments:
+      - '@entity_type.manager'
+      - '@indart_site.lead_webform_view_builder'
   indart_site.lead_webform_view_builder:
     class: Drupal\indart_site\Service\LeadWebformViewBuilder
     arguments:

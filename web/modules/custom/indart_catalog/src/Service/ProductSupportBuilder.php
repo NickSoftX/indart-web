@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Drupal\indart_catalog\Service;
 
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Entity\EntityFormBuilderInterface;
+use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
+use Drupal\Core\Security\TrustedCallbackInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\ParagraphInterface;
@@ -17,14 +20,22 @@ use Drupal\webform\Entity\WebformSubmission;
 /**
  * Builds reusable product support payloads (video/order form).
  */
-final class ProductSupportBuilder {
+final class ProductSupportBuilder implements TrustedCallbackInterface {
 
   public function __construct(
     private readonly EntityFormBuilderInterface $entityFormBuilder,
     private readonly FileUrlGeneratorInterface $fileUrlGenerator,
     private readonly FileSystemInterface $fileSystem,
     private readonly TranslationInterface $stringTranslation,
+    private readonly EntityTypeManagerInterface $entityTypeManager,
   ) {}
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function trustedCallbacks(): array {
+    return ['buildOrderFormLazy'];
+  }
 
   /**
    * Build local payload for product video media.
@@ -67,6 +78,46 @@ final class ProductSupportBuilder {
    * Build order webform render array prefilled with page context.
    */
   public function buildOrderForm(NodeInterface $node, string $langcode, string $source): array {
+    return [
+      '#lazy_builder' => [
+        'indart_catalog.product_support_builder:buildOrderFormLazy',
+        [(string) $node->id(), $langcode, $source],
+      ],
+      '#create_placeholder' => TRUE,
+      '#cache' => [
+        'tags' => [
+          'node:' . $node->id(),
+          'webform:comanda',
+          'config:webform.webform.comanda',
+        ],
+        'contexts' => ['languages:language_interface', 'user.roles:authenticated'],
+        'max-age' => Cache::PERMANENT,
+      ],
+    ];
+  }
+
+  /**
+   * Build the order form outside the cacheable page shell.
+   *
+   * @return array<string, mixed>
+   *   Form render array.
+   */
+  public function buildOrderFormLazy(string $nodeId, string $langcode, string $source): array {
+    $node = $this->entityTypeManager->getStorage('node')->load($nodeId);
+    if (!$node instanceof NodeInterface) {
+      return [];
+    }
+    if ($node->hasTranslation($langcode)) {
+      $node = $node->getTranslation($langcode);
+    }
+    return $this->buildOrderFormNow($node, $langcode, $source);
+  }
+
+  /**
+   * @return array<string, mixed>
+   *   Form render array.
+   */
+  private function buildOrderFormNow(NodeInterface $node, string $langcode, string $source): array {
     $webform = Webform::load("comanda");
     if (!$webform) {
       return [];

@@ -903,6 +903,9 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
 // Automatically generated include for settings managed by ddev.
 if (getenv('IS_DDEV_PROJECT') == 'true' && file_exists(__DIR__ . '/settings.ddev.php')) {
   include __DIR__ . '/settings.ddev.php';
+  // Debug headers only. development.services.yml also nulls the cache backend,
+  // which would hide whether page_cache can store the page.
+  $settings['container_yamls'][] = $app_root . '/sites/debug.cacheability.services.yml';
 }
 
 // Never expose stack traces outside local hosts (including ngrok/shared URLs).

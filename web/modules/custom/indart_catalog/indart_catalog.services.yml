@@ -17,6 +17,7 @@ services:
       - '@file_url_generator'
       - '@file_system'
       - '@string_translation'
+      - '@entity_type.manager'
   indart_catalog.fabric_collection_list_builder:
     class: Drupal\indart_catalog\Service\FabricCollectionListBuilder
     arguments:

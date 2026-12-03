@@ -32,6 +32,18 @@
         });
       });
 
+      once("indart-interacted", "form[data-lead-form]", context).forEach((form) => {
+        const field = form.querySelector("[data-indart-interacted]");
+        if (!field) {
+          return;
+        }
+        const mark = () => {
+          field.value = "1";
+        };
+        form.addEventListener("focusin", mark, { once: true });
+        form.addEventListener("pointerdown", mark, { once: true });
+      });
+
       once("indart-msg-float", ".ds-msg-float", context).forEach((root) => {
         const btn = root.querySelector(".ds-msg-float__btn");
         if (!btn) {

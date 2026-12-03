@@ -158,6 +158,23 @@ function indart_site_apply_lead_form_normalization(array &$form, FormStateInterf
 
   indart_site_normalize_lead_webform_form($form, $webformId, $langcode, $source);
   indart_site_strip_nameless_hidden_inputs($form);
+  $form['indart_interacted'] = [
+    '#type' => 'hidden',
+    '#default_value' => '',
+    '#attributes' => ['data-indart-interacted' => '1'],
+    '#parents' => ['indart_interacted'],
+  ];
+  $form['#validate'][] = 'indart_site_validate_lead_interaction';
+}
+
+/**
+ * Reject a lead posted without the in-page interaction marker.
+ */
+function indart_site_validate_lead_interaction(array &$form, FormStateInterface $form_state): void {
+  if ((string) $form_state->getValue('indart_interacted') === '1') {
+    return;
+  }
+  $form_state->setErrorByName('indart_interacted', t('Trimite formularul din pagină.', [], ['context' => 'indart']));
 }
 
 /**

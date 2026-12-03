@@ -12,7 +12,7 @@ unprotected_forms:
   - mercury_editor_entity_form
 log: false
 element_name: url
-time_limit: 3
+time_limit: 0
 expire: 300
 form_settings:
   user_register_form: false

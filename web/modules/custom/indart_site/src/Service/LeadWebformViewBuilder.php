@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace Drupal\indart_site\Service;
 
+use Drupal\Core\Cache\Cache;
 use Drupal\Core\Entity\EntityFormBuilderInterface;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\node\NodeInterface;
+use Drupal\paragraphs\ParagraphInterface;
 use Drupal\webform\WebformInterface;
 
 /**
@@ -44,6 +46,16 @@ final class LeadWebformViewBuilder {
    *   Render array.
    */
   public function buildCustomFurnitureWebform(object $paragraph, string $langcode, ?NodeInterface $sourceNode = NULL): array {
+    return $this->placeholder('calcul_pret', $paragraph, $sourceNode, $langcode);
+  }
+
+  /**
+   * Build the custom-furniture form for the lazy builder.
+   *
+   * @return array<string, mixed>
+   *   Render array.
+   */
+  public function buildCustomFurnitureWebformNow(object $paragraph, string $langcode, ?NodeInterface $sourceNode = NULL): array {
     $webform = (method_exists($paragraph, "get") && method_exists($paragraph, "hasField") && $paragraph->hasField("field_webform"))
       ? $paragraph->get("field_webform")->entity
       : NULL;
@@ -77,6 +89,16 @@ final class LeadWebformViewBuilder {
    *   Render array.
    */
   public function buildContactWebform(object $paragraph, string $langcode, ?NodeInterface $sourceNode = NULL): array {
+    return $this->placeholder('contact', $paragraph, $sourceNode, $langcode);
+  }
+
+  /**
+   * Build the contact form for the lazy builder.
+   *
+   * @return array<string, mixed>
+   *   Render array.
+   */
+  public function buildContactWebformNow(object $paragraph, string $langcode, ?NodeInterface $sourceNode = NULL): array {
     $webform = (method_exists($paragraph, "get") && method_exists($paragraph, "hasField") && $paragraph->hasField("field_webform"))
       ? $paragraph->get("field_webform")->entity
       : NULL;
@@ -107,6 +129,16 @@ final class LeadWebformViewBuilder {
    *   Render array.
    */
   public function buildConsultationWebform(NodeInterface $node, string $langcode): array {
+    return $this->placeholder('comanda', NULL, $node, $langcode);
+  }
+
+  /**
+   * Build the consultation form for the lazy builder.
+   *
+   * @return array<string, mixed>
+   *   Render array.
+   */
+  public function buildConsultationWebformNow(NodeInterface $node, string $langcode): array {
     $loaded = $this->webformStorage->load("comanda");
     $webform = $loaded instanceof WebformInterface ? $loaded : NULL;
     if (!$webform instanceof WebformInterface) {
@@ -166,6 +198,45 @@ final class LeadWebformViewBuilder {
     }
     $submission->setData($data);
     return $submission;
+  }
+
+  /**
+   * Cacheable shell. The form itself stays max-age 0 inside the placeholder.
+   *
+   * @return array<string, mixed>
+   *   Placeholder render array.
+   */
+  private function placeholder(string $kind, ?object $paragraph, ?NodeInterface $sourceNode, string $langcode): array {
+    $paragraphId = $paragraph instanceof ParagraphInterface ? (string) $paragraph->id() : '0';
+    $nodeId = $sourceNode instanceof NodeInterface ? (string) $sourceNode->id() : '0';
+    $webformId = match ($kind) {
+      'contact' => 'contact',
+      'comanda' => 'comanda',
+      default => 'calcul_pret',
+    };
+    $tags = [
+      'webform:' . $webformId,
+      'config:webform.webform.' . $webformId,
+    ];
+    if ($paragraphId !== '0') {
+      $tags[] = 'paragraph:' . $paragraphId;
+    }
+    if ($nodeId !== '0') {
+      $tags[] = 'node:' . $nodeId;
+    }
+    return [
+      '#lazy_builder' => [
+        'indart_site.lead_form_lazy_builder:build',
+        [$kind, $paragraphId, $nodeId, $langcode],
+      ],
+      '#create_placeholder' => TRUE,
+      '#cache' => [
+        'keys' => ['indart_lead_form_placeholder', $kind, $paragraphId, $nodeId, $langcode],
+        'tags' => $tags,
+        'contexts' => ['languages:language_interface', 'user.roles:authenticated'],
+        'max-age' => Cache::PERMANENT,
+      ],
+    ];
   }
 
   private function prepareLeadForm(array $form, string $webformId, string $langcode, string $source = ""): array {
