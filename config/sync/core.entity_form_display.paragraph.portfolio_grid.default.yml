@@ -1,0 +1,52 @@
+uuid: 20048454-385d-460f-a8fb-2fa3e99fc29b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.portfolio_grid.field_heading
+    - field.field.paragraph.portfolio_grid.field_item_count
+    - field.field.paragraph.portfolio_grid.field_show_filters
+    - paragraphs.paragraphs_type.portfolio_grid
+  module:
+    - paragraphs
+id: paragraph.portfolio_grid.default
+targetEntityType: paragraph
+bundle: portfolio_grid
+mode: default
+content:
+  field_heading:
+    type: paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: 'Titlu de secțiune'
+      title_plural: 'Titluri de secțiune'
+      edit_mode: closed
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: section_heading
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+  field_item_count:
+    type: number
+    weight: 2
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_show_filters:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true
+

@@ -9,8 +9,8 @@ id: paragraph.product_variant.field_erp_item_code
 field_name: field_erp_item_code
 entity_type: paragraph
 bundle: product_variant
-label: 'ERP item code'
-description: ''
+label: 'Cod articol în ERP'
+description: 'Codul din softxERP. Îl completează sincronizarea.'
 required: false
 translatable: true
 default_value: {  }

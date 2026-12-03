@@ -1,16 +1,16 @@
-uuid: 3b7e4588-d00f-4d5e-9bbc-82a37139ae82
+uuid: 18091769-31a2-4547-935b-2bef63bc6953
 langcode: ro
 status: true
 dependencies:
   config:
-    - paragraphs.paragraphs_type.views_block
+    - paragraphs.paragraphs_type.category_cards
   module:
     - content_translation
 third_party_settings:
   content_translation:
     enabled: true
-id: paragraph.views_block
+id: paragraph.category_cards
 target_entity_type_id: paragraph
-target_bundle: views_block
+target_bundle: category_cards
 default_langcode: site_default
 language_alterable: true

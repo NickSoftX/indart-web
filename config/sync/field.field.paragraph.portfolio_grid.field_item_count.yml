@@ -1,0 +1,23 @@
+uuid: b88bf6fe-d732-4c31-85d6-19ead0d15bc1
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_item_count
+    - paragraphs.paragraphs_type.portfolio_grid
+id: paragraph.portfolio_grid.field_item_count
+field_name: field_item_count
+entity_type: paragraph
+bundle: portfolio_grid
+label: 'Număr de proiecte'
+description: 'Lasă gol pentru toate proiectele.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 1
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

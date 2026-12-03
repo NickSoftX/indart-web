@@ -13,10 +13,10 @@ settings:
   allowed_values:
     -
       value: default
-      label: Default
+      label: Standard
     -
       value: lead_20
-      label: 'Lead 20px'
+      label: 'Text introductiv mare'
   allowed_values_function: ''
 module: options
 locked: false

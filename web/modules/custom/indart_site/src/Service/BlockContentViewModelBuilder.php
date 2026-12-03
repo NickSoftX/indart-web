@@ -23,7 +23,7 @@ final class BlockContentViewModelBuilder {
   /**
    * Build category-card media render array for taxonomy card view mode.
    */
-  public function buildCategoryCardImage(TermInterface $term, string $langcode): mixed {
+  public function buildCategoryCardImage(TermInterface $term, string $langcode, bool $priority = FALSE): mixed {
     if ($term->hasTranslation($langcode)) {
       $term = $term->getTranslation($langcode);
     }
@@ -31,6 +31,8 @@ final class BlockContentViewModelBuilder {
     return $media ? $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
       "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
       "alt" => (string) $term->label(),
+      "loading" => $priority ? "eager" : "lazy",
+      "fetchpriority" => $priority ? "high" : "",
     ]) : [];
   }
 

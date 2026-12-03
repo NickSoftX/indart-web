@@ -1,0 +1,25 @@
+uuid: 48d48b17-92ca-4bb0-9844-fd48e12c9512
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_item_count
+    - paragraphs.paragraphs_type.project_mosaic
+id: paragraph.project_mosaic.field_item_count
+field_name: field_item_count
+entity_type: paragraph
+bundle: project_mosaic
+label: 'Număr de cadre'
+description: 'Câte proiecte apar în mozaic.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 5
+default_value_callback: ''
+settings:
+  min: 1
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

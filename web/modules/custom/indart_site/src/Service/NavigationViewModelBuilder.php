@@ -522,6 +522,18 @@ final class NavigationViewModelBuilder {
     if (!empty($element->inActiveTrail)) {
       return TRUE;
     }
+    $request = $this->requestStack->getCurrentRequest();
+    if ($request && $urlObject->isRouted() && $urlObject->getRouteName() !== "<nolink>") {
+      try {
+        $linkUrl = $this->normalizePath($urlObject->toString());
+      }
+      catch (\Throwable) {
+        $linkUrl = "";
+      }
+      if ($linkUrl !== "" && $linkUrl === $this->normalizePath($request->getPathInfo())) {
+        return TRUE;
+      }
+    }
     if (!$urlObject->isRouted() || $urlObject->getRouteName() === "<nolink>") {
       return FALSE;
     }

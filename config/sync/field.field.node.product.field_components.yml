@@ -8,8 +8,12 @@ dependencies:
     - paragraphs.paragraphs_type.hero_video
     - paragraphs.paragraphs_type.icon_grid
     - paragraphs.paragraphs_type.image_card_pair
+    - paragraphs.paragraphs_type.category_cards
+    - paragraphs.paragraphs_type.faq_list
+    - paragraphs.paragraphs_type.portfolio_grid
+    - paragraphs.paragraphs_type.project_mosaic
     - paragraphs.paragraphs_type.section_heading
-    - paragraphs.paragraphs_type.views_block
+    - paragraphs.paragraphs_type.showroom_list
   module:
     - entity_reference_revisions
 id: node.product.field_components
@@ -30,6 +34,10 @@ settings:
       icon_grid: icon_grid
       image_card_pair: image_card_pair
       section_heading: section_heading
-      views_block: views_block
+      category_cards: category_cards
+      portfolio_grid: portfolio_grid
+      project_mosaic: project_mosaic
+      faq_list: faq_list
+      showroom_list: showroom_list
     negate: 0
 field_type: entity_reference_revisions

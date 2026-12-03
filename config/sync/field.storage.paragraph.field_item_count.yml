@@ -1,0 +1,20 @@
+uuid: 49bd92f5-316c-4a9d-8588-c7a8be7a14f9
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_item_count
+field_name: field_item_count
+entity_type: paragraph
+type: integer
+settings:
+  unsigned: true
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

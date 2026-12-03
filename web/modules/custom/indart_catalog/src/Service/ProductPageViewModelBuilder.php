@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\indart_catalog\Service;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
@@ -177,7 +178,7 @@ final class ProductPageViewModelBuilder {
           ]);
         }
         $imageUrl = "";
-        if ($media && method_exists($media, "hasField") && $media->hasField("field_media_image") && !$media->get("field_media_image")->isEmpty()) {
+        if ($media instanceof FieldableEntityInterface && $media->hasField("field_media_image") && !$media->get("field_media_image")->isEmpty()) {
           $file = $media->get("field_media_image")->entity;
           if ($file && method_exists($file, "getFileUri")) {
             $imageUrl = $this->fileUrlGenerator->generateString($file->getFileUri());
@@ -325,7 +326,7 @@ final class ProductPageViewModelBuilder {
    * @param string $langcode
    *   Language code.
    * @param string $localizedBase
-   *   Language prefix, e.g. "/ru", or empty for default.
+   *   Language prefix from negotiation, or empty for the default language.
    * @param array<int, array<string, mixed>> $fabrics
    *   Fabric groups already mapped for the product.
    */
@@ -351,7 +352,7 @@ final class ProductPageViewModelBuilder {
     $heroFid = 0;
     if ($heroMedia && method_exists($heroMedia, "id")) {
       $heroMid = (int) $heroMedia->id();
-      if (method_exists($heroMedia, "hasField") && $heroMedia->hasField("field_media_image") && !$heroMedia->get("field_media_image")->isEmpty()) {
+      if ($heroMedia instanceof FieldableEntityInterface && $heroMedia->hasField("field_media_image") && !$heroMedia->get("field_media_image")->isEmpty()) {
         $heroFid = (int) ($heroMedia->get("field_media_image")->target_id ?? 0);
       }
     }
@@ -480,7 +481,7 @@ final class ProductPageViewModelBuilder {
         }
       }
       $imageSrc = "";
-      if ($media && method_exists($media, "hasField") && $media->hasField("field_media_image") && !$media->get("field_media_image")->isEmpty()) {
+      if ($media instanceof FieldableEntityInterface && $media->hasField("field_media_image") && !$media->get("field_media_image")->isEmpty()) {
         $file = $media->get("field_media_image")->entity;
         if ($file && method_exists($file, "getFileUri")) {
           $imageSrc = $this->fileUrlGenerator->generateString((string) $file->getFileUri());

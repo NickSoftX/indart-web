@@ -1,5 +1,6 @@
 {% set faq_weight = node.getUntranslated().field_weight.value %}
-<details{{ faq_weight in [0, '0'] ? ' open' : '' }}>
+{% set faq_open = faq_weight in [0, '0'] and not indart_faq_suppress_open|default(false) %}
+<details{{ faq_open ? ' open' : '' }}>
   <summary>{{ node.label }}</summary>
   <div><p>{{ node.field_answer.value|striptags }}</p></div>
 </details>

@@ -44,6 +44,7 @@ services:
     class: Drupal\indart_site\Service\ContactParagraphViewModelBuilder
     arguments:
       - '@string_translation'
+      - '@indart_site.page_context_resolver'
   indart_site.price_formatter:
     class: Drupal\indart_site\Service\PriceFormatter
     arguments:

@@ -1,16 +1,14 @@
-uuid: 5a2c7e90-4b16-4d83-8f25-6e1a9c3d0b47
+uuid: 838dc582-83f8-4cae-8d65-ce56ed2d1469
 langcode: ro
 status: true
 dependencies:
   module:
     - paragraphs
-    - taxonomy
-id: paragraph.field_view_argument
-field_name: field_view_argument
+id: paragraph.field_show_filters
+field_name: field_show_filters
 entity_type: paragraph
-type: entity_reference
-settings:
-  target_type: taxonomy_term
+type: boolean
+settings: {  }
 module: core
 locked: false
 cardinality: 1

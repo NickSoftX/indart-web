@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\indart_site\Twig;
 
+use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Language\LanguageInterface;
 use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\Path\PathMatcherInterface;
@@ -17,6 +18,7 @@ use Drupal\indart_site\Service\PageContextResolver;
 use Drupal\indart_site\Service\RemainingPagesViewModelBuilder;
 use Drupal\indart_site\Service\ThemeContentBuilder;
 use Drupal\node\NodeInterface;
+use Drupal\paragraphs\ParagraphInterface;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -48,6 +50,7 @@ final class IndartTwigExtension extends AbstractExtension {
   public function getFunctions(): array {
     return [
       new TwigFunction('indart_langcode', $this->langcode(...)),
+      new TwigFunction('indart_is_front_url', $this->pageContextResolver->isFrontUrl(...)),
       new TwigFunction('indart_lines', $this->lines(...)),
       new TwigFunction('indart_icon', $this->icon(...)),
       new TwigFunction('indart_media', $this->media(...)),
@@ -58,6 +61,7 @@ final class IndartTwigExtension extends AbstractExtension {
       new TwigFunction('indart_front_title', $this->frontTitle(...)),
       new TwigFunction('indart_image_card', $this->imageCard(...)),
       new TwigFunction('indart_views_block', $this->viewsBlock(...)),
+      new TwigFunction('indart_component_view', $this->componentView(...)),
       new TwigFunction('indart_video', $this->video(...)),
       new TwigFunction('indart_video_grid', $this->videoGrid(...)),
       new TwigFunction('indart_accordion_gallery', $this->accordionGallery(...)),
@@ -246,26 +250,20 @@ final class IndartTwigExtension extends AbstractExtension {
   }
 
   /**
-   * Embed a View, or the homepage category cards for catalog/home displays.
+   * Embed the View chosen on the paragraph.
    *
-   * @param object|null $paragraph
+   * @param \Drupal\paragraphs\ParagraphInterface|null $paragraph
    *   Views-block paragraph.
    *
    * @return mixed
-   *   Renderable View or category-card payload.
+   *   Renderable View.
    */
-  public function viewsBlock(?object $paragraph): mixed {
-    if (!$paragraph || !method_exists($paragraph, 'hasField')) {
+  public function viewsBlock(?ParagraphInterface $paragraph): mixed {
+    if (!$paragraph instanceof ParagraphInterface || !$paragraph->hasField('field_view_machine_name')) {
       return [];
     }
     $viewId = trim((string) ($paragraph->get('field_view_machine_name')->value ?? ''));
     $displayId = trim((string) ($paragraph->get('field_view_display_id')->value ?? ''));
-    if ($viewId === 'category_cards' && in_array($displayId, ['block_home', 'block_catalog'], TRUE)) {
-      $node = $this->routeMatch->getParameter('node');
-      $path = $node instanceof NodeInterface ? rtrim($node->toUrl()->toString(), '/') : '';
-      $lead = $path === '/catalog' || $path === '/ru/catalog';
-      return $this->themeContentBuilder->buildHomeCategoryCards($this->langcode(), TRUE, $lead);
-    }
     if ($viewId !== '' && $displayId !== '') {
       $args = [];
       if ($paragraph->hasField('field_view_argument') && !$paragraph->get('field_view_argument')->isEmpty()) {
@@ -274,6 +272,55 @@ final class IndartTwigExtension extends AbstractExtension {
       return $this->themeContentBuilder->buildViewRenderable($viewId, $displayId, $args);
     }
     return [];
+  }
+
+  /**
+   * Render the View that belongs to a list component.
+   *
+   * The view and display are chosen from the paragraph type. The editor
+   * never types a machine name.
+   */
+  public function componentView(ParagraphInterface $paragraph): mixed {
+    return match ($paragraph->bundle()) {
+      'category_cards' => $this->themeContentBuilder->buildViewRenderable('category_cards', 'block_home', [], 0, [
+        'variant:' . $this->cardsVariant($paragraph),
+      ]),
+      'portfolio_grid' => $this->themeContentBuilder->buildViewRenderable('projects', 'block_portfolio', [], $this->itemCount($paragraph), [
+        'filters:' . ((!$paragraph->hasField('field_show_filters') || (int) $paragraph->get('field_show_filters')->value === 1) ? '1' : '0'),
+      ]),
+      'project_mosaic' => $this->themeContentBuilder->buildViewRenderable('projects', 'block_mosaic', [
+        $paragraph->hasField('field_space') && !$paragraph->get('field_space')->isEmpty()
+          ? (string) $paragraph->get('field_space')->target_id
+          : 'all',
+      ], $this->itemCount($paragraph)),
+      'faq_list' => $this->themeContentBuilder->buildViewRenderable('faq', 'block_by_group', [
+        $paragraph->hasField('field_faq_category') && !$paragraph->get('field_faq_category')->isEmpty()
+          ? (string) $paragraph->get('field_faq_category')->target_id
+          : 'all',
+      ], 0, [
+        'first:' . ((!$paragraph->hasField('field_first_open') || (int) $paragraph->get('field_first_open')->value === 1) ? '1' : '0'),
+      ]),
+      'showroom_list' => $this->themeContentBuilder->buildViewRenderable('showrooms', 'block_shops'),
+      default => [],
+    };
+  }
+
+  /**
+   * Catalog variant when the style option selects the large cards.
+   */
+  private function cardsVariant(ParagraphInterface $paragraph): string {
+    $settings = $paragraph->getAllBehaviorSettings();
+    return (string) ($settings['style_options']['cards_variant']['css_class'] ?? '0') === '1' ? 'catalog' : 'home';
+  }
+
+  /**
+   * Optional item limit. Empty means the view's own pager.
+   */
+  private function itemCount(ParagraphInterface $paragraph): int {
+    if (!$paragraph->hasField('field_item_count') || $paragraph->get('field_item_count')->isEmpty()) {
+      return 0;
+    }
+    return max(0, (int) $paragraph->get('field_item_count')->value);
   }
 
   /**
@@ -470,7 +517,7 @@ final class IndartTwigExtension extends AbstractExtension {
       'close_label' => '',
       'form' => [],
     ];
-    if (!$paragraph || !method_exists($paragraph, 'hasField') || !$paragraph->hasField('field_link')) {
+    if (!$paragraph instanceof FieldableEntityInterface || !$paragraph->hasField('field_link')) {
       return $empty;
     }
     $link = $paragraph->get('field_link')->first();

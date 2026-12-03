@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\indart_site\Service;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\File\FileSystemInterface;
@@ -43,7 +44,7 @@ final class ThemeContentBuilder {
    * Build a processed-text render array from a single-value field.
    */
   public function entityTextMarkup(object $entity, string $fieldName): array {
-    if (!method_exists($entity, "hasField") || !$entity->hasField($fieldName) || $entity->get($fieldName)->isEmpty()) {
+    if (!$entity instanceof FieldableEntityInterface || !$entity->hasField($fieldName) || $entity->get($fieldName)->isEmpty()) {
       return [];
     }
     $item = $entity->get($fieldName)->first();
@@ -65,7 +66,7 @@ final class ThemeContentBuilder {
    * Build plain trimmed text from field value.
    */
   public function entityTextPlain(object $entity, string $fieldName): string {
-    if (!method_exists($entity, "hasField") || !$entity->hasField($fieldName) || $entity->get($fieldName)->isEmpty()) {
+    if (!$entity instanceof FieldableEntityInterface || !$entity->hasField($fieldName) || $entity->get($fieldName)->isEmpty()) {
       return "";
     }
     $item = $entity->get($fieldName)->first();
@@ -82,7 +83,7 @@ final class ThemeContentBuilder {
    *   Processed text rows.
    */
   public function entityMultivalueTextMarkup(object $entity, string $fieldName): array {
-    if (!method_exists($entity, "hasField") || !$entity->hasField($fieldName) || $entity->get($fieldName)->isEmpty()) {
+    if (!$entity instanceof FieldableEntityInterface || !$entity->hasField($fieldName) || $entity->get($fieldName)->isEmpty()) {
       return [];
     }
     $rows = [];
@@ -165,88 +166,27 @@ final class ThemeContentBuilder {
   }
 
   /**
-   * Build category cards for the catalog and homepage displays.
-   *
-   * @param string $langcode
-   *   Active language.
-   * @param bool $tall
-   *   TRUE for the catalog grid (4/4.6 media).
-   *
-   * @return array<int|string, mixed>
-   *   Render array of category-card components.
-   */
-  public function buildHomeCategoryCards(string $langcode, bool $tall = FALSE, bool $lead = FALSE): array {
-    $query = $this->entityTypeManager->getStorage("taxonomy_term")->getQuery()
-      ->condition("vid", "category")
-      ->condition("status", 1)
-      ->condition("parent", 0)
-      ->condition("field_show_on_home.value", 1)
-      ->sort("weight", "ASC")
-      ->sort("tid", "ASC")
-      ->accessCheck(TRUE);
-    $ids = $query->execute();
-    if ($ids === []) {
-      return [];
-    }
-
-    $terms = $this->entityTypeManager->getStorage("taxonomy_term")->loadMultiple($ids);
-    $cards = [];
-    $leadUsed = FALSE;
-
-    foreach ($terms as $term) {
-      $item = $term->hasTranslation($langcode) ? $term->getTranslation($langcode) : $term;
-      $media = !$item->get("field_card_image")->isEmpty() ? $item->get("field_card_image")->entity : NULL;
-      $tag = "";
-      if ($item->hasField("field_card_tag") && !$item->get("field_card_tag")->isEmpty()) {
-        $tag = (string) $item->get("field_card_tag")->value;
-      }
-      elseif ($item->hasField("field_card_tagline") && !$item->get("field_card_tagline")->isEmpty()) {
-        $tag = (string) $item->get("field_card_tagline")->value;
-      }
-      $image = [];
-      $priority = $lead && !$leadUsed && $media;
-      if ($priority) {
-        $leadUsed = TRUE;
-      }
-      if ($media) {
-        $image = $this->mediaRenderBuilder->renderMediaMarkup($media, $langcode, "card", [
-          "sizes" => "(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw",
-          "loading" => $priority ? "eager" : "lazy",
-          "fetchpriority" => $priority ? "high" : "",
-        ]);
-      }
-      $cards[] = [
-        "#type" => "component",
-        "#component" => "indart:category-card",
-        "#props" => [
-          "title" => (string) $item->label(),
-          "subtitle" => (string) ($item->get("field_card_subtitle")->value ?? ""),
-          "tag" => $tag,
-          "url" => $item->toUrl()->toString(),
-          "tall" => $tall,
-        ],
-        "#slots" => [
-          "image" => $image,
-        ],
-        "#cache" => [
-          "tags" => $item->getCacheTags(),
-        ],
-      ];
-    }
-
-    return $cards;
-  }
-
-  /**
    * Build a renderable View display without deprecated wrappers.
    */
-  public function buildViewRenderable(string $viewId, string $displayId, array $args = []): array {
+  public function buildViewRenderable(string $viewId, string $displayId, array $args = [], int $limit = 0, array $cacheKeys = []): array {
     $view = Views::getView($viewId);
     if (!$view || !$view->access($displayId)) {
       return [];
     }
+    if ($limit > 0) {
+      indart_site_view_limit($view, $limit);
+    }
     $build = $view->buildRenderable($displayId, $args);
-    return is_array($build) ? $build : [];
+    if (!is_array($build)) {
+      return [];
+    }
+    foreach ($cacheKeys as $key) {
+      $build['#cache']['keys'][] = $key;
+    }
+    if ($limit > 0) {
+      $build['#cache']['keys'][] = 'limit:' . $limit;
+    }
+    return $build;
   }
 
   /**
@@ -257,7 +197,7 @@ final class ThemeContentBuilder {
    */
   private function heroVideoSourceFromMediaField(object $paragraph, string $fieldName): array {
     $empty = ["mp4" => "", "webm" => ""];
-    if (!method_exists($paragraph, "hasField") || !$paragraph->hasField($fieldName) || $paragraph->get($fieldName)->isEmpty()) {
+    if (!$paragraph instanceof FieldableEntityInterface || !$paragraph->hasField($fieldName) || $paragraph->get($fieldName)->isEmpty()) {
       return $empty;
     }
 

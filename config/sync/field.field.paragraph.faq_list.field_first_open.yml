@@ -1,0 +1,23 @@
+uuid: 974034ee-7132-4144-9101-c8b7c09a586b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_first_open
+    - paragraphs.paragraphs_type.faq_list
+id: paragraph.faq_list.field_first_open
+field_name: field_first_open
+entity_type: paragraph
+bundle: faq_list
+label: 'Prima întrebare deschisă'
+description: 'Deschide prima întrebare când pagina se încarcă.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'Da'
+  off_label: 'Nu'
+field_type: boolean

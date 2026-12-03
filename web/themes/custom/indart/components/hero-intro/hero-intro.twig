@@ -7,11 +7,11 @@
   {% endif %}
   <div class="indart-hero-intro__actions">
     {% set primary_href = cta_primary_url|default('')|trim %}
-    {% if primary_href in ['/', '/ru', '/ru/'] %}
+    {% if indart_is_front_url(primary_href) %}
       {% set primary_href = '' %}
     {% endif %}
     {% set secondary_href = cta_secondary_url|default('')|trim %}
-    {% if secondary_href in ['/', '/ru', '/ru/'] %}
+    {% if indart_is_front_url(secondary_href) %}
       {% set secondary_href = '' %}
     {% endif %}
     {% if cta_primary_label and primary_href %}

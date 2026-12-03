@@ -1,0 +1,14 @@
+uuid: 75ad8bb0-6232-4234-a9d9-f571b0a376b2
+langcode: ro
+status: true
+dependencies:
+  module:
+    - style_options
+id: showroom_list
+label: 'Showroom-uri'
+icon_uuid: f07b40f2-51a7-48b1-a6d9-bfe61c865b5a
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHBhdGggZD0iTTE2IDVsOCA2djE0SDhWMTF6IiBmaWxsPSIjZDZmMjVjIi8+PHJlY3QgeD0iMTQiIHk9IjE2IiB3aWR0aD0iNCIgaGVpZ2h0PSI5IiBmaWxsPSIjMWMyNDE2Ii8+PC9zdmc+'
+description: 'Cardurile showroom-urilor, cu program și hartă.'
+behavior_plugins:
+  style_options:
+    enabled: true

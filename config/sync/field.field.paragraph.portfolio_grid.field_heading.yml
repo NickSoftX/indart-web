@@ -1,0 +1,27 @@
+uuid: 12b2e766-0c0c-49ef-a3b6-039b5ee7dde3
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.section_heading
+    - paragraphs.paragraphs_type.portfolio_grid
+  module:
+    - entity_reference_revisions
+id: paragraph.portfolio_grid.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: portfolio_grid
+label: 'Titlu de secțiune'
+description: 'Opțional. Titlul afișat deasupra listei.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      section_heading: section_heading
+    negate: 0
+field_type: entity_reference_revisions

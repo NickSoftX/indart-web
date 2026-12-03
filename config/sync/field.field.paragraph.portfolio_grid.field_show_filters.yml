@@ -1,0 +1,23 @@
+uuid: 5cf197ed-f934-46ef-85f0-30524bccd09b
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_show_filters
+    - paragraphs.paragraphs_type.portfolio_grid
+id: paragraph.portfolio_grid.field_show_filters
+field_name: field_show_filters
+entity_type: paragraph
+bundle: portfolio_grid
+label: 'Filtre vizibile'
+description: 'Afișează filtrele de deasupra proiectelor.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'Da'
+  off_label: 'Nu'
+field_type: boolean

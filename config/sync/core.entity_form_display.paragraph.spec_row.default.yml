@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.spec_row.field_always_available
+    - field.field.paragraph.spec_row.field_default_option
     - field.field.paragraph.spec_row.field_default_option_index
     - field.field.paragraph.spec_row.field_label
     - field.field.paragraph.spec_row.field_link
@@ -23,12 +24,13 @@ content:
     settings:
       display_label: true
     third_party_settings: {  }
-  field_default_option_index:
-    type: number
+  field_default_option:
+    type: string_textfield
     weight: 3
     region: content
     settings:
-      placeholder: '0'
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_label:
     type: string_textfield
@@ -56,4 +58,5 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
+  field_default_option_index: true
   status: true

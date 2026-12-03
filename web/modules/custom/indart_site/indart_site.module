@@ -13,6 +13,7 @@ use Drupal\indart_site\Text\PlainText;
 use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\Entity\Paragraph;
+use Drupal\paragraphs\ParagraphInterface;
 use Drupal\Core\Render\BubbleableMetadata;
 
 /**
@@ -101,6 +102,45 @@ function indart_site_page_attachments(array &$attachments): void {
 function indart_site_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
   indart_site_apply_lead_form_normalization($form, $form_state, $form_id);
   indart_site_normalize_style_option_selects($form);
+  indart_site_spec_default_select($form, $form_state);
+}
+
+/**
+ * The default spec option is chosen by its text, not by a position.
+ */
+function indart_site_spec_default_select(array &$form, FormStateInterface $form_state): void {
+  if (!isset($form['field_default_option']['widget'][0]['value'], $form['field_value']['widget'][0]['value'])) {
+    return;
+  }
+  $submitted = $form_state->getValue(['field_value', 0, 'value']);
+  $raw = is_string($submitted) ? $submitted : (string) ($form['field_value']['widget'][0]['value']['#default_value'] ?? '');
+  $parts = array_values(array_filter(array_map(static fn (string $part): string => trim($part), preg_split('/\s*,\s*/u', $raw) ?: []), static fn (string $part): bool => $part !== ''));
+  $options = ['' => (string) t('Prima variantă', [], ['context' => 'indart'])];
+  foreach ($parts as $part) {
+    $options[$part] = $part;
+  }
+  $current = (string) ($form['field_default_option']['widget'][0]['value']['#default_value'] ?? '');
+  if ($current !== '' && !isset($options[$current])) {
+    $options[$current] = $current;
+  }
+  $form['field_default_option']['widget'][0]['value']['#type'] = 'select';
+  $form['field_default_option']['widget'][0]['value']['#options'] = $options;
+}
+
+/**
+ * A new showroom gets its key from the title. Existing keys stay put.
+ */
+function indart_site_paragraph_presave(ParagraphInterface $paragraph): void {
+  if ($paragraph->bundle() !== 'store_location' || !$paragraph->hasField('field_store_key')) {
+    return;
+  }
+  if (trim((string) $paragraph->get('field_store_key')->value) !== '') {
+    return;
+  }
+  $title = trim((string) preg_replace('/\s+/', ' ', str_replace(["\r", "\n"], ' ', (string) ($paragraph->get('field_title')->value ?? ''))));
+  $slug = strtolower((string) \Drupal::transliteration()->transliterate($title, 'en'));
+  $slug = trim((string) preg_replace('/[^a-z0-9]+/', '-', $slug), '-');
+  $paragraph->set('field_store_key', $slug !== '' ? substr($slug, 0, 64) : 'store');
 }
 
 /**
@@ -117,6 +157,17 @@ function indart_site_normalize_style_option_selects(array &$elements): void {
   foreach ($elements as $key => &$element) {
     if (!is_array($element) || str_starts_with((string) $key, '#')) {
       continue;
+    }
+    if ($key === 'cards_variant' && ($element['#type'] ?? '') === 'select') {
+      $element['#title'] = t('Variantă', [], ['context' => 'indart']);
+      $element['#description'] = t('Home este grila de pe pagina principală. Catalog face cardurile înalte, cu etichetă, și pregătește primul card pentru ecran.', [], ['context' => 'indart']);
+      if (isset($element['#options']) && is_array($element['#options'])) {
+        foreach ($element['#options'] as $index => $label) {
+          if (is_string($label) && $label !== '') {
+            $element['#options'][$index] = t($label, [], ['context' => 'indart']);
+          }
+        }
+      }
     }
     if (isset($optionIds[$key]) && ($element['#type'] ?? '') === 'select') {
       $element['#required'] = FALSE;
@@ -1008,6 +1059,41 @@ function indart_site_preprocess_block(array &$variables): void {
   };
 }
 
+/**
+ * Remember a per-view item limit until the view executes.
+ */
+function indart_site_view_limit(?\Drupal\views\ViewExecutable $view = NULL, ?int $limit = NULL): int {
+  static $limits = [];
+  if (!$view) {
+    return 0;
+  }
+  $id = spl_object_id($view);
+  if ($limit !== NULL) {
+    $limits[$id] = $limit;
+    return $limit;
+  }
+  return $limits[$id] ?? 0;
+}
+
+/**
+ * Implements hook_views_pre_view().
+ */
+function indart_site_views_pre_view(\Drupal\views\ViewExecutable $view, string $display_id, array &$args): void {
+  $limit = indart_site_view_limit($view);
+  if ($limit < 1 || !$view->display_handler) {
+    return;
+  }
+  $pager = $view->display_handler->getOption('pager') ?? [];
+  $pager['type'] = 'some';
+  $pager['options']['items_per_page'] = $limit;
+  $pager['options']['offset'] = 0;
+  $view->display_handler->setOption('pager', $pager);
+  $view->setItemsPerPage($limit);
+}
+
+/**
+ * Build CSV of manager emails from site settings.
+ */
 function indart_site_manager_emails_csv(): string {
   $emails = (array) (\Drupal::config('indart_site.settings')->get('manager_emails') ?? []);
   $emails = array_values(array_filter(array_map(static fn(string $mail): string => trim($mail), $emails)));

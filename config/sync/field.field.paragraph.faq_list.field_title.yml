@@ -1,16 +1,16 @@
-uuid: 9d6f3b04-8e52-4c71-b030-4f7e0c2a5b83
+uuid: ef206d4e-cf09-49d5-9e9f-c9c2aa371be1
 langcode: ro
 status: true
 dependencies:
   config:
     - field.storage.paragraph.field_title
-    - paragraphs.paragraphs_type.views_block
-id: paragraph.views_block.field_title
+    - paragraphs.paragraphs_type.faq_list
+id: paragraph.faq_list.field_title
 field_name: field_title
 entity_type: paragraph
-bundle: views_block
-label: Title
-description: ''
+bundle: faq_list
+label: 'Titlu'
+description: 'Titlul listei de întrebări.'
 required: false
 translatable: true
 default_value: {  }

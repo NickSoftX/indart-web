@@ -1,0 +1,23 @@
+uuid: 55d37aa5-0d74-4bf3-8d21-97e724430e92
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.faq_list.field_eyebrow
+    - field.field.paragraph.faq_list.field_title
+    - field.field.paragraph.faq_list.field_intro
+    - field.field.paragraph.faq_list.field_faq_category
+    - field.field.paragraph.faq_list.field_first_open
+    - paragraphs.paragraphs_type.faq_list
+id: paragraph.faq_list.default
+targetEntityType: paragraph
+bundle: faq_list
+mode: default
+content: {  }
+hidden:
+  field_eyebrow: true
+  field_faq_category: true
+  field_first_open: true
+  field_intro: true
+  field_title: true
+

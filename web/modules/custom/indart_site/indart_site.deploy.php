@@ -6338,3 +6338,80 @@ function indart_site_deploy_hero_video_files(): string {
   }
   return "Hero videos {$copied}.";
 }
+
+/**
+ * Catalog category cards use the lead style; home keeps the default.
+ */
+function indart_site_deploy_catalog_lead_cards(): string {
+  $node = _indart_site_page_by_alias('/catalog');
+  if (!$node instanceof NodeInterface || !$node->hasField('field_components')) {
+    return 'Catalog page was not found.';
+  }
+  $updated = 0;
+  foreach ($node->get('field_components')->referencedEntities() as $paragraph) {
+    if (!$paragraph instanceof ParagraphInterface || $paragraph->bundle() !== 'views_block') {
+      continue;
+    }
+    if ((string) $paragraph->get('field_view_machine_name')->value !== 'category_cards') {
+      continue;
+    }
+    $settings = $paragraph->getAllBehaviorSettings();
+    $settings['style_options']['cards_lead']['css_class'] = '1';
+    $paragraph->setAllBehaviorSettings($settings);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    $updated++;
+  }
+  $home = 0;
+  $front = (string) \Drupal::config('system.site')->get('page.front');
+  if (preg_match('#/node/(\d+)$#', $front, $match)) {
+    $frontNode = Node::load((int) $match[1]);
+    if ($frontNode instanceof NodeInterface && $frontNode->hasField('field_components')) {
+      foreach ($frontNode->get('field_components')->referencedEntities() as $paragraph) {
+        if (!$paragraph instanceof ParagraphInterface || $paragraph->bundle() !== 'card_grid' || !$paragraph->hasField('field_view_machine_name')) {
+          continue;
+        }
+        $paragraph->set('field_view_machine_name', 'category_cards');
+        $paragraph->set('field_view_display_id', 'block_home');
+        $paragraph->setNewRevision(FALSE);
+        $paragraph->save();
+        $home++;
+      }
+    }
+  }
+  $synced = 0;
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['vid' => 'category']);
+  foreach ($terms as $term) {
+    if (!$term->hasField('field_show_on_home')) {
+      continue;
+    }
+    $value = (int) $term->getUntranslated()->get('field_show_on_home')->value;
+    foreach (array_keys($term->getTranslationLanguages()) as $langcode) {
+      $translation = $term->getTranslation($langcode);
+      if ((int) $translation->get('field_show_on_home')->value === $value) {
+        continue;
+      }
+      $translation->set('field_show_on_home', $value);
+      $translation->save();
+      $synced++;
+    }
+  }
+  indart_site_deploy_import_ru_interface_strings();
+  return "Catalog lead cards {$updated}, home grids {$home}, home flags {$synced}.";
+}
+
+/**
+ * views_block becomes one Mercury component per list, after config import.
+ */
+function indart_site_deploy_list_components(): string {
+  require_once DRUPAL_ROOT . '/modules/custom/indart_site/indart_site.install';
+  return _indart_site_convert_views_blocks();
+}
+
+/**
+ * Drop leftover views blocks and store spec defaults as option text.
+ */
+function indart_site_deploy_editor_field_labels(): string {
+  require_once DRUPAL_ROOT . '/modules/custom/indart_site/indart_site.install';
+  return _indart_site_drop_orphan_views_blocks() . ' ' . _indart_site_copy_spec_defaults();
+}

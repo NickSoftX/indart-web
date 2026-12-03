@@ -1,0 +1,16 @@
+uuid: 5827eef9-4f76-4f8b-ae23-1ce41ca3e5ac
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.showroom_list
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.showroom_list
+target_entity_type_id: paragraph
+target_bundle: showroom_list
+default_langcode: site_default
+language_alterable: true

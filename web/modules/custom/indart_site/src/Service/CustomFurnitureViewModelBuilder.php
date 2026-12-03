@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\indart_site\Service;
 
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
@@ -34,7 +35,7 @@ final class CustomFurnitureViewModelBuilder {
    *   CTA button items.
    */
   public function buildCtaButtons(object $paragraph, string $langcode): array {
-    if (!method_exists($paragraph, "hasField") || !$paragraph->hasField("field_items")) {
+    if (!$paragraph instanceof FieldableEntityInterface || !$paragraph->hasField("field_items")) {
       return [];
     }
 
@@ -105,7 +106,7 @@ final class CustomFurnitureViewModelBuilder {
    *   Video entries.
    */
   public function buildVideoGridItems(object $paragraph): array {
-    if (!method_exists($paragraph, "hasField") || !$paragraph->hasField("field_videos")) {
+    if (!$paragraph instanceof FieldableEntityInterface || !$paragraph->hasField("field_videos")) {
       return [];
     }
 
@@ -152,7 +153,7 @@ final class CustomFurnitureViewModelBuilder {
    *   Accordion items.
    */
   public function buildAccordionGalleryItems(object $paragraph, string $langcode, callable $renderMedia, callable $renderText): array {
-    if (!method_exists($paragraph, "hasField") || !$paragraph->hasField("field_items")) {
+    if (!$paragraph instanceof FieldableEntityInterface || !$paragraph->hasField("field_items")) {
       return [];
     }
 
@@ -213,7 +214,7 @@ final class CustomFurnitureViewModelBuilder {
    *   Step rows.
    */
   public function buildAccordionStepItems(object $paragraph, string $langcode, callable $renderText): array {
-    if (!method_exists($paragraph, "hasField") || !$paragraph->hasField("field_items")) {
+    if (!$paragraph instanceof FieldableEntityInterface || !$paragraph->hasField("field_items")) {
       return [];
     }
 
@@ -244,7 +245,7 @@ final class CustomFurnitureViewModelBuilder {
    *   Grid image items.
    */
   public function buildImageGridItems(object $paragraph, string $langcode, callable $renderMedia): array {
-    if (!method_exists($paragraph, "hasField") || !$paragraph->hasField("field_images")) {
+    if (!$paragraph instanceof FieldableEntityInterface || !$paragraph->hasField("field_images")) {
       return [];
     }
 
@@ -254,7 +255,7 @@ final class CustomFurnitureViewModelBuilder {
       $wide = $index === 0;
       $caption = '';
       foreach (['field_caption', 'field_proj_caption_title'] as $captionField) {
-        if (method_exists($media, 'hasField') && $media->hasField($captionField) && !$media->get($captionField)->isEmpty()) {
+        if ($media instanceof FieldableEntityInterface && $media->hasField($captionField) && !$media->get($captionField)->isEmpty()) {
           $caption = trim((string) ($media->get($captionField)->value ?? ''));
           if ($caption !== '') {
             break;
@@ -289,7 +290,7 @@ final class CustomFurnitureViewModelBuilder {
    *   Logo rows.
    */
   public function buildLogoItems(object $paragraph, string $langcode, callable $renderMedia): array {
-    if (!method_exists($paragraph, "hasField") || !$paragraph->hasField("field_items")) {
+    if (!$paragraph instanceof FieldableEntityInterface || !$paragraph->hasField("field_items")) {
       return [];
     }
 
@@ -323,7 +324,7 @@ final class CustomFurnitureViewModelBuilder {
    */
   public function buildFaqTabsPayload(object $paragraph, string $langcode, callable $renderText): array {
     $tabs = [];
-    $categories = method_exists($paragraph, "hasField") && $paragraph->hasField("field_categories")
+    $categories = $paragraph instanceof FieldableEntityInterface && $paragraph->hasField("field_categories")
       ? $paragraph->get("field_categories")->referencedEntities()
       : [];
     if ($categories === []) {
@@ -337,7 +338,7 @@ final class CustomFurnitureViewModelBuilder {
     }
 
     $limit = 0;
-    if (method_exists($paragraph, "hasField") && $paragraph->hasField("field_limit") && !$paragraph->get("field_limit")->isEmpty()) {
+    if ($paragraph instanceof FieldableEntityInterface && $paragraph->hasField("field_limit") && !$paragraph->get("field_limit")->isEmpty()) {
       $limit = max(0, (int) $paragraph->get("field_limit")->value);
     }
 

@@ -88,6 +88,15 @@ display:
             min: ''
             max: ''
             value: '0'
+        status:
+          id: status
+          table: taxonomy_term_field_data
+          field: status
+          entity_type: taxonomy_term
+          entity_field: status
+          plugin_id: boolean
+          operator: '='
+          value: '1'
       style:
         type: default
         options:
@@ -132,6 +141,43 @@ display:
     position: 1
     display_options:
       filters:
+        vid:
+          id: vid
+          table: taxonomy_term_field_data
+          field: vid
+          plugin_id: bundle
+          operator: in
+          value:
+            category: category
+        langcode:
+          id: langcode
+          table: taxonomy_term_field_data
+          field: langcode
+          entity_type: taxonomy_term
+          entity_field: langcode
+          plugin_id: language
+          operator: in
+          value:
+            '***LANGUAGE_language_content***': '***LANGUAGE_language_content***'
+        parent_target_id:
+          id: parent_target_id
+          table: taxonomy_term__parent
+          field: parent_target_id
+          plugin_id: numeric
+          operator: '='
+          value:
+            min: ''
+            max: ''
+            value: '0'
+        status:
+          id: status
+          table: taxonomy_term_field_data
+          field: status
+          entity_type: taxonomy_term
+          entity_field: status
+          plugin_id: boolean
+          operator: '='
+          value: '1'
         field_show_on_home_value:
           id: field_show_on_home_value
           table: taxonomy_term__field_show_on_home
@@ -139,6 +185,8 @@ display:
           plugin_id: boolean
           operator: '='
           value: '1'
+      defaults:
+        filters: false
       display_extenders: {  }
     cache_metadata:
       max-age: -1
@@ -146,3 +194,4 @@ display:
         - 'languages:language_interface'
         - user.permissions
       tags: {  }
+

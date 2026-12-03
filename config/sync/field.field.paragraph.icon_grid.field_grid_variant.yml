@@ -11,8 +11,8 @@ id: paragraph.icon_grid.field_grid_variant
 field_name: field_grid_variant
 entity_type: paragraph
 bundle: icon_grid
-label: Variant
-description: ''
+label: Aranjare
+description: 'Cum se așază pictogramele în secțiune.'
 required: false
 translatable: false
 default_value: {  }

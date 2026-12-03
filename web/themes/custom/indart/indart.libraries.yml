@@ -165,7 +165,7 @@ ds-heading:
       css/ds/heading.css: {}
 
 ds-cards:
-  version: 1.0.3
+  version: 1.0.4
   css:
     theme:
       css/ds/card-grid.css: {}

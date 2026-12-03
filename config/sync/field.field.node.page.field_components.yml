@@ -9,6 +9,7 @@ dependencies:
     - paragraphs.paragraphs_type.accordion_steps
     - paragraphs.paragraphs_type.brand_list
     - paragraphs.paragraphs_type.card_grid
+    - paragraphs.paragraphs_type.category_cards
     - paragraphs.paragraphs_type.contact_card
     - paragraphs.paragraphs_type.contact_help
     - paragraphs.paragraphs_type.cta_banner
@@ -16,6 +17,7 @@ dependencies:
     - paragraphs.paragraphs_type.directions_hero
     - paragraphs.paragraphs_type.fabric_collection_list
     - paragraphs.paragraphs_type.faq_accordion
+    - paragraphs.paragraphs_type.faq_list
     - paragraphs.paragraphs_type.faq_tabs
     - paragraphs.paragraphs_type.hero_banner
     - paragraphs.paragraphs_type.hero_video
@@ -27,15 +29,17 @@ dependencies:
     - paragraphs.paragraphs_type.legal_data
     - paragraphs.paragraphs_type.logo_grid
     - paragraphs.paragraphs_type.page_header
+    - paragraphs.paragraphs_type.portfolio_grid
+    - paragraphs.paragraphs_type.project_mosaic
     - paragraphs.paragraphs_type.rich_text
     - paragraphs.paragraphs_type.section_heading
+    - paragraphs.paragraphs_type.showroom_list
     - paragraphs.paragraphs_type.signal_strip
     - paragraphs.paragraphs_type.stats_band
     - paragraphs.paragraphs_type.store_location
     - paragraphs.paragraphs_type.text_block
     - paragraphs.paragraphs_type.video
     - paragraphs.paragraphs_type.video_grid
-    - paragraphs.paragraphs_type.views_block
     - paragraphs.paragraphs_type.webform_block
   module:
     - entity_reference_revisions
@@ -57,7 +61,11 @@ settings:
       icon_grid: icon_grid
       image_card_pair: image_card_pair
       section_heading: section_heading
-      views_block: views_block
+      category_cards: category_cards
+      portfolio_grid: portfolio_grid
+      project_mosaic: project_mosaic
+      faq_list: faq_list
+      showroom_list: showroom_list
       hero_banner: hero_banner
       text_block: text_block
       accordion_gallery: accordion_gallery

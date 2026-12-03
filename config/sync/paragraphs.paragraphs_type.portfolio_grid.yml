@@ -1,0 +1,14 @@
+uuid: e2b689f5-363e-4068-8655-fcba1cdb0a2a
+langcode: ro
+status: true
+dependencies:
+  module:
+    - style_options
+id: portfolio_grid
+label: 'Grilă portofoliu'
+icon_uuid: c237e258-5349-4261-a17c-a9d909040c74
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNSIgeT0iNiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjkiIGZpbGw9IiNkNmYyNWMiLz48cmVjdCB4PSIyMSIgeT0iNiIgd2lkdGg9IjYiIGhlaWdodD0iOSIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjUiIHk9IjE3IiB3aWR0aD0iOSIgaGVpZ2h0PSI5IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTYiIHk9IjE3IiB3aWR0aD0iMTEiIGhlaWdodD0iOSIgZmlsbD0iI2Q2ZjI1YyIvPjwvc3ZnPg=='
+description: 'Proiectele realizate. Poți ascunde filtrele și limita numărul de proiecte.'
+behavior_plugins:
+  style_options:
+    enabled: true

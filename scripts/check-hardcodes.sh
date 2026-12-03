@@ -30,6 +30,9 @@ rules = [
     ("slash-compare", re.compile(r"[=]{2,3}\s*['\"][^'\"]* / "), "compare against slash-labelled copy", {".php", ".twig"}),
     ("twig-capital-if", re.compile(r"\{%\s*if\b[^%]*[=]{2,3}\s*['\"][A-ZĂÂÎȘȚÁÉÍÓÚ]"), "Twig if compared to capitalised copy", {".php", ".twig"}),
     ("page-selector", re.compile(r"\.page-|\.path-|\[data-nid\]|body\.node-\d+"), "page-scoped CSS selector", {".css"}),
+    ("path-literal", re.compile(r"""['\"]/(?:ru(?:/[^'\"]*)?|catalog(?:/[^'\"]*)?)['\"]"""), "literal path or alias", {".php", ".twig"}),
+    ("view-bypass", re.compile(r"""===\s*['\"](?:category_cards|block_home|block_catalog)['\"]"""), "view id used to skip the View", {".php"}),
+    ("hasfield-exists", re.compile(r"""method_exists\(\s*[^,]+,\s*['\"]hasField['\"]\)"""), "method_exists hasField instead of a type", {".php", ".twig"}),
 ]
 
 allowlist = []

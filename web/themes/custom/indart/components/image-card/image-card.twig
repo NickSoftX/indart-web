@@ -1,6 +1,6 @@
 {{ attach_library('indart/image-card') }}
 {% set card_href = cta_url|default('')|trim %}
-{% if card_href in ['/', '/ru', '/ru/'] %}
+{% if indart_is_front_url(card_href) %}
   {% set card_href = '' %}
 {% endif %}
 {% if card_href %}

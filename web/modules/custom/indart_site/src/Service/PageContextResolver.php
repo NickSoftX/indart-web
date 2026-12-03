@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\indart_site\Service;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Language\LanguageInterface;
@@ -175,10 +176,27 @@ final class PageContextResolver {
     catch (\Throwable) {
       return "";
     }
-    if ($url === "" || $url === "/" || $url === "/ru" || $url === "/ru/") {
+    if ($this->isFrontUrl($url)) {
       return "";
     }
     return $this->normalizeAnchorUrl($url);
+  }
+
+  /**
+   * Whether a generated URL is the front page in any enabled language.
+   */
+  public function isFrontUrl(string $url): bool {
+    $value = rtrim(trim($url), "/");
+    if ($value === "") {
+      return TRUE;
+    }
+    foreach ($this->languageManager->getLanguages() as $language) {
+      $front = rtrim((string) Url::fromRoute("<front>", [], ["language" => $language])->toString(), "/");
+      if ($value === $front) {
+        return TRUE;
+      }
+    }
+    return FALSE;
   }
 
   /**
@@ -186,7 +204,7 @@ final class PageContextResolver {
    */
   public function actionMode(object $entity, string $url): string {
     $configured = "";
-    if (method_exists($entity, "hasField") && $entity->hasField("field_action") && !$entity->get("field_action")->isEmpty()) {
+    if ($entity instanceof FieldableEntityInterface && $entity->hasField("field_action") && !$entity->get("field_action")->isEmpty()) {
       $configured = trim((string) ($entity->get("field_action")->value ?? ""));
     }
     if ($configured !== "") {

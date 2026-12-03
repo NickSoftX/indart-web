@@ -1,0 +1,5 @@
+label: 'Показывать фильтры'
+description: 'Показывает фильтры над проектами.'
+settings:
+  on_label: 'Да'
+  off_label: 'Нет'

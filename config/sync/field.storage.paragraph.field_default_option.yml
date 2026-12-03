@@ -1,0 +1,21 @@
+uuid: 7e2c1a90-4b6d-4f18-9c33-0a8e5d2b6f41
+langcode: ro
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_default_option
+field_name: field_default_option
+entity_type: paragraph
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

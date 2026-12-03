@@ -1,0 +1,8 @@
+settings:
+  allowed_values:
+    -
+      value: default
+      label: Стандарт
+    -
+      value: lead_20
+      label: 'Крупный вводный текст'

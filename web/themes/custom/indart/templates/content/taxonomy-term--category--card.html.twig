@@ -5,21 +5,21 @@
  */
 #}
 {% set category_url = path('entity.taxonomy_term.canonical', {'taxonomy_term': term.id()}) %}
-{% set card_tag = '' %}
-{% if term.hasField('field_card_tag') and not term.field_card_tag.isEmpty %}
-  {% set card_tag = term.field_card_tag.value %}
-{% elseif term.field_card_tagline.value %}
-  {% set card_tag = term.field_card_tagline.value %}
+{% set card_tag = term.field_card_tag.value|default('') %}
+{% set card_subtitle = term.field_card_subtitle.value|default('') %}
+{% if not indart_category_card_tall|default(false) and term.field_card_tagline.value %}
+  {% set card_subtitle = term.field_card_tagline.value %}
 {% endif %}
 
 {% embed 'indart:category-card' with {
-  title: name,
-  subtitle: term.field_card_subtitle.value|default(''),
-  tag: card_tag,
+  title: term.name.value,
+  subtitle: card_subtitle,
+  tag: indart_category_card_tall|default(false) ? card_tag : '',
   url: category_url,
-  tall: true,
+  tall: indart_category_card_tall|default(false),
+  card_image: indart_category_card_image|default(''),
 } only %}
   {% block image %}
-    {{ indart_category_card_image|default('') }}
+    {{ card_image }}
   {% endblock %}
 {% endembed %}

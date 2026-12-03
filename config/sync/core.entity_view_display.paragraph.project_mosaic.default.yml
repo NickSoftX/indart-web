@@ -1,0 +1,19 @@
+uuid: 53c08d71-ce60-4d69-9acd-256d4db82dc1
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.project_mosaic.field_heading
+    - field.field.paragraph.project_mosaic.field_space
+    - field.field.paragraph.project_mosaic.field_item_count
+    - paragraphs.paragraphs_type.project_mosaic
+id: paragraph.project_mosaic.default
+targetEntityType: paragraph
+bundle: project_mosaic
+mode: default
+content: {  }
+hidden:
+  field_heading: true
+  field_item_count: true
+  field_space: true
+

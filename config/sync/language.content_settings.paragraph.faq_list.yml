@@ -1,0 +1,16 @@
+uuid: 5e4b44b3-1d3c-47cd-8039-2fa6213c6e23
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.faq_list
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.faq_list
+target_entity_type_id: paragraph
+target_bundle: faq_list
+default_langcode: site_default
+language_alterable: true

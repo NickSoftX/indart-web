@@ -1,0 +1,14 @@
+uuid: 5408d861-c6e5-47dd-ad74-bfbab42a9849
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.category_cards.field_heading
+    - paragraphs.paragraphs_type.category_cards
+id: paragraph.category_cards.default
+targetEntityType: paragraph
+bundle: category_cards
+mode: default
+content: {  }
+hidden:
+  field_heading: true

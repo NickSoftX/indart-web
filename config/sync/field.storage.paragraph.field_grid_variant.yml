@@ -13,16 +13,16 @@ settings:
   allowed_values:
     -
       value: usp_row
-      label: 'USP row'
+      label: 'Rând de avantaje'
     -
       value: why_us_grid
-      label: 'Why us grid'
+      label: 'Grilă «De ce noi»'
     -
       value: timeline
-      label: Timeline
+      label: Cronologie
     -
       value: quality
-      label: Quality
+      label: Calitate
   allowed_values_function: ''
 module: options
 locked: false

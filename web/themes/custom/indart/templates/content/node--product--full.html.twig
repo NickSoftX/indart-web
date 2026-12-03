@@ -5,7 +5,6 @@
 {% set first_fabric = (product.fabrics|default([]))|first|default({}) %}
 {% set default_swatch = (first_fabric.swatches|default([]))|last|default((first_fabric.swatches|default([]))|first|default({})) %}
 {% set default_swatch_name = default_swatch.caption|default(default_swatch.alt|default('')) %}
-{% set is_ru = (app.request.pathInfo|default('')) starts with '/ru/' %}
 {% if default_swatch_name and first_fabric.name and not (default_swatch_name|lower starts with first_fabric.name|lower) %}
   {% set default_swatch_name = first_fabric.name ~ ' ' ~ default_swatch_name %}
 {% endif %}
@@ -227,7 +226,7 @@
     <div class="ds-wrap ds-contact__grid">
       <div>
         <p class="ds-eyebrow">{{ 'Ofertă personalizată'|t({}, {'context': 'indart'}) }}</p>
-        <h2 class="ds-t-h2">{{ product.title }}{{ is_ru ? ' —' : ',' }}<br>{{ 'pe măsura ta.'|t({}, {'context': 'indart'}) }}</h2>
+        <h2 class="ds-t-h2">{{ product.title }}{{ ','|t({}, {'context': 'indart'}) }}<br>{{ 'pe măsura ta.'|t({}, {'context': 'indart'}) }}</h2>
         <p class="ds-t-lead" style="color:#d5dbd2">{{ 'Spune-ne dimensiunea și tapițeria dorite. Revenim cu prețul exact și termenul de livrare în aceeași zi lucrătoare.'|t({}, {'context': 'indart'}) }}</p>
         {% if product.lines %}
           <div class="ds-lines">

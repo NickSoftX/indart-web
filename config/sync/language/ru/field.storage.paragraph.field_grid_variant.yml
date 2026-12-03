@@ -1,0 +1,14 @@
+settings:
+  allowed_values:
+    -
+      value: usp_row
+      label: 'Ряд преимуществ'
+    -
+      value: why_us_grid
+      label: 'Сетка «Почему мы»'
+    -
+      value: timeline
+      label: Хронология
+    -
+      value: quality
+      label: Качество

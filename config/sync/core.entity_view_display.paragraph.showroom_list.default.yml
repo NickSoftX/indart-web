@@ -1,0 +1,14 @@
+uuid: 0cc11fe2-dae0-4268-a1ef-bcf53ebba4a9
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.showroom_list.field_heading
+    - paragraphs.paragraphs_type.showroom_list
+id: paragraph.showroom_list.default
+targetEntityType: paragraph
+bundle: showroom_list
+mode: default
+content: {  }
+hidden:
+  field_heading: true

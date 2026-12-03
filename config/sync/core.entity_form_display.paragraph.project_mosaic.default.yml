@@ -1,0 +1,52 @@
+uuid: 07585fcd-ae67-4794-9f30-b281369d2c51
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.project_mosaic.field_heading
+    - field.field.paragraph.project_mosaic.field_item_count
+    - field.field.paragraph.project_mosaic.field_space
+    - paragraphs.paragraphs_type.project_mosaic
+  module:
+    - options
+    - paragraphs
+id: paragraph.project_mosaic.default
+targetEntityType: paragraph
+bundle: project_mosaic
+mode: default
+content:
+  field_heading:
+    type: paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: 'Titlu de secțiune'
+      title_plural: 'Titluri de secțiune'
+      edit_mode: closed
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: button
+      form_display_mode: default
+      default_paragraph_type: section_heading
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+  field_item_count:
+    type: number
+    weight: 2
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_space:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true
+

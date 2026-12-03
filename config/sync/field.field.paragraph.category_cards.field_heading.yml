@@ -1,0 +1,27 @@
+uuid: 32edc03f-de03-438e-8bf4-0dab495579a5
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_heading
+    - paragraphs.paragraphs_type.section_heading
+    - paragraphs.paragraphs_type.category_cards
+  module:
+    - entity_reference_revisions
+id: paragraph.category_cards.field_heading
+field_name: field_heading
+entity_type: paragraph
+bundle: category_cards
+label: 'Titlu de secțiune'
+description: 'Opțional. Titlul afișat deasupra listei.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      section_heading: section_heading
+    negate: 0
+field_type: entity_reference_revisions

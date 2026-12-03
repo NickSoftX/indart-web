@@ -1876,3 +1876,341 @@ function indart_site_update_9028(): string {
   $paragraph_storage->delete($paragraph_storage->loadMultiple($ids));
   return 'Deleted ' . count($ids) . ' breadcrumb_band paragraphs.';
 }
+
+/**
+ * Turn views blocks into the editor components, once config is present.
+ */
+function indart_site_update_9029(): string {
+  return _indart_site_convert_views_blocks();
+}
+
+/**
+ * Replace views_block paragraphs with one component per list.
+ *
+ * Safe to run again. Does nothing until the new paragraph types exist.
+ */
+function _indart_site_convert_views_blocks(): string {
+  $types = \Drupal::entityTypeManager()->getStorage('paragraphs_type');
+  foreach (['category_cards', 'portfolio_grid', 'project_mosaic', 'faq_list', 'showroom_list'] as $type) {
+    if (!$types->load($type)) {
+      return 'Tipurile de componente nu sunt importate încă.';
+    }
+  }
+
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $ids = $storage->getQuery()
+    ->condition('type', 'views_block')
+    ->accessCheck(FALSE)
+    ->execute();
+  $converted = 0;
+  $parents = [];
+  foreach ($storage->loadMultiple($ids) as $paragraph) {
+    if (!$paragraph instanceof \Drupal\paragraphs\ParagraphInterface) {
+      continue;
+    }
+    $parent = $paragraph->getParentEntity();
+    if (!$parent || !method_exists($parent, 'hasField') || !$parent->hasField('field_components')) {
+      continue;
+    }
+    if ($parent->isTranslatable() && !$parent->isDefaultTranslation()) {
+      $parent = $parent->getUntranslated();
+    }
+    $referenced = FALSE;
+    foreach ($parent->get('field_components') as $item) {
+      if ((int) $item->target_id === (int) $paragraph->id()) {
+        $referenced = TRUE;
+        break;
+      }
+    }
+    if (!$referenced) {
+      continue;
+    }
+    $replacement = _indart_site_component_from_views_block($paragraph);
+    if (!$replacement) {
+      continue;
+    }
+    $key = $parent->getEntityTypeId() . ':' . $parent->id();
+    $parents[$key]['entity'] = $parent;
+    $parents[$key]['map'][(int) $paragraph->id()] = $replacement;
+    $converted++;
+  }
+
+  $front = (string) \Drupal::config('system.site')->get('page.front');
+  if (preg_match('#/node/(\d+)$#', $front, $match)) {
+    $front_node = \Drupal::entityTypeManager()->getStorage('node')->load((int) $match[1]);
+    if ($front_node && $front_node->hasField('field_components')) {
+      foreach ($front_node->get('field_components') as $item) {
+        $paragraph = $item->entity;
+        if (!$paragraph || $paragraph->bundle() !== 'card_grid') {
+          continue;
+        }
+        $replacement = _indart_site_category_cards_from_grid($paragraph);
+        if (!$replacement) {
+          continue;
+        }
+        $key = $front_node->getEntityTypeId() . ':' . $front_node->id();
+        $parents[$key]['entity'] = $front_node;
+        $parents[$key]['map'][(int) $paragraph->id()] = $replacement;
+        $converted++;
+      }
+    }
+  }
+
+  foreach ($parents as $group) {
+    $parent = $group['entity'];
+    $items = [];
+    foreach ($parent->get('field_components') as $item) {
+      $id = (int) $item->target_id;
+      if (isset($group['map'][$id])) {
+        $new = $group['map'][$id];
+        $items[] = [
+          'target_id' => $new->id(),
+          'target_revision_id' => $new->getRevisionId(),
+        ];
+        continue;
+      }
+      $items[] = [
+        'target_id' => $item->target_id,
+        'target_revision_id' => $item->target_revision_id,
+      ];
+    }
+    $parent->set('field_components', $items);
+    if (method_exists($parent, 'setNewRevision')) {
+      $parent->setNewRevision(FALSE);
+    }
+    $parent->save();
+  }
+
+  $synced = _indart_site_align_home_office_subtitle();
+  $flags = _indart_site_collapse_home_flag_rows();
+  return "Componente convertite: {$converted}. Subtitrări aliniate: {$synced}. Flaguri rămase: {$flags}.";
+}
+
+/**
+ * An untranslatable flag must keep a single row, or the view doubles cards.
+ */
+function _indart_site_collapse_home_flag_rows(): int {
+  $field = \Drupal\field\Entity\FieldStorageConfig::loadByName('taxonomy_term', 'field_show_on_home');
+  if (!$field || $field->isTranslatable()) {
+    return 0;
+  }
+  $database = \Drupal::database();
+  $removed = 0;
+  foreach (['taxonomy_term__field_show_on_home', 'taxonomy_term_revision__field_show_on_home'] as $table) {
+    if (!$database->schema()->tableExists($table)) {
+      continue;
+    }
+    $database->query("DELETE f FROM {$table} f INNER JOIN taxonomy_term_field_data t ON t.tid = f.entity_id AND t.default_langcode = 1 WHERE f.langcode <> t.langcode");
+    $removed++;
+  }
+  return $removed;
+}
+
+/**
+ * Build the list component that replaces one views block.
+ */
+function _indart_site_component_from_views_block(\Drupal\paragraphs\ParagraphInterface $old): ?\Drupal\paragraphs\ParagraphInterface {
+  $view = (string) $old->get('field_view_machine_name')->value;
+  $display = (string) $old->get('field_view_display_id')->value;
+  $type = [
+    'category_cards|block_home' => 'category_cards',
+    'category_cards|block_catalog' => 'category_cards',
+    'projects|block_portfolio' => 'portfolio_grid',
+    'projects|block_mosaic' => 'project_mosaic',
+    'faq|block_by_group' => 'faq_list',
+    'showrooms|block_shops' => 'showroom_list',
+  ][$view . '|' . $display] ?? '';
+  if ($type === '') {
+    return NULL;
+  }
+  $argument = $old->hasField('field_view_argument') && !$old->get('field_view_argument')->isEmpty()
+    ? (int) $old->get('field_view_argument')->target_id
+    : 0;
+  $values = [
+    'type' => $type,
+    'langcode' => $old->language()->getId(),
+  ];
+  if ($old->hasField('field_heading') && !$old->get('field_heading')->isEmpty() && in_array($type, ['category_cards', 'portfolio_grid', 'project_mosaic', 'showroom_list'], TRUE)) {
+    $values['field_heading'] = $old->get('field_heading')->getValue();
+  }
+  if ($type === 'portfolio_grid') {
+    $values['field_show_filters'] = 1;
+  }
+  if ($type === 'project_mosaic') {
+    $values['field_item_count'] = 5;
+    if ($argument > 0) {
+      $values['field_space'] = ['target_id' => $argument];
+    }
+  }
+  if ($type === 'faq_list') {
+    $values['field_first_open'] = 1;
+    if ($argument > 0) {
+      $values['field_faq_category'] = ['target_id' => $argument];
+    }
+    foreach (['field_eyebrow', 'field_title', 'field_intro'] as $field) {
+      if ($old->hasField($field)) {
+        $values[$field] = $old->get($field)->getValue();
+      }
+    }
+  }
+  $new = \Drupal\paragraphs\Entity\Paragraph::create($values);
+  $settings = $old->getAllBehaviorSettings();
+  $parent = $old->getParentEntity();
+  $catalog = $display === 'block_catalog';
+  if ($parent && method_exists($parent, 'id')) {
+    $alias = \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $parent->id(), 'ro');
+    $catalog = $catalog || $alias === '/catalog';
+  }
+  if ($type === 'category_cards' && ($catalog || (($settings['style_options']['cards_lead']['css_class'] ?? '0') === '1'))) {
+    $settings['style_options']['cards_variant']['css_class'] = '1';
+  }
+  unset($settings['style_options']['cards_lead']);
+  $new->setAllBehaviorSettings($settings);
+  $new->save();
+  foreach ($old->getTranslationLanguages() as $langcode => $language) {
+    if ($langcode === $old->language()->getId()) {
+      continue;
+    }
+    $source = $old->getTranslation($langcode);
+    $translated = [];
+    foreach (['field_eyebrow', 'field_title', 'field_intro'] as $field) {
+      if ($new->hasField($field) && $source->hasField($field)) {
+        $translated[$field] = $source->get($field)->getValue();
+      }
+    }
+    if ($translated !== []) {
+      $new->addTranslation($langcode, $translated);
+    }
+  }
+  $new->save();
+  return $new;
+}
+
+/**
+ * Home category grid becomes the category-card component, variant Home.
+ */
+function _indart_site_category_cards_from_grid(\Drupal\paragraphs\ParagraphInterface $old): \Drupal\paragraphs\ParagraphInterface {
+  $values = [
+    'type' => 'category_cards',
+    'langcode' => $old->language()->getId(),
+  ];
+  if ($old->hasField('field_heading') && !$old->get('field_heading')->isEmpty()) {
+    $values['field_heading'] = $old->get('field_heading')->getValue();
+  }
+  $new = \Drupal\paragraphs\Entity\Paragraph::create($values);
+  $new->setAllBehaviorSettings($old->getAllBehaviorSettings());
+  $new->save();
+  return $new;
+}
+
+/**
+ * The home-office card subtitle has to match the approved prototype.
+ */
+function _indart_site_align_home_office_subtitle(): int {
+  $synced = 0;
+  $terms = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->loadByProperties(['vid' => 'category']);
+  foreach ($terms as $term) {
+    if (!$term->hasTranslation('ru') || !$term->hasField('field_card_subtitle')) {
+      continue;
+    }
+    $translation = $term->getTranslation('ru');
+    $subtitle = (string) $translation->get('field_card_subtitle')->value;
+    if (!in_array($subtitle, ['Столы, стеллажи, хранение', 'Столы, стеллажи, системы хранения'], TRUE)) {
+      continue;
+    }
+    $changed = FALSE;
+    if ($subtitle !== 'Столы, стеллажи, хранение') {
+      $translation->set('field_card_subtitle', 'Столы, стеллажи, хранение');
+      $changed = TRUE;
+    }
+    if ($translation->hasField('field_card_tagline') && (string) $translation->get('field_card_tagline')->value !== 'Столы, стеллажи, системы хранения') {
+      $translation->set('field_card_tagline', 'Столы, стеллажи, системы хранения');
+      $changed = TRUE;
+    }
+    if (!$changed) {
+      continue;
+    }
+    $translation->save();
+    $synced++;
+  }
+  return $synced;
+}
+
+/**
+ * Remove orphan views blocks and copy spec defaults onto the option text.
+ */
+function indart_site_update_9030(): string {
+  return _indart_site_drop_orphan_views_blocks() . ' ' . _indart_site_copy_spec_defaults();
+}
+
+/**
+ * Delete views_block paragraphs that no page revision still shows.
+ */
+function _indart_site_drop_orphan_views_blocks(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $ids = $storage->getQuery()
+    ->condition('type', 'views_block')
+    ->accessCheck(FALSE)
+    ->execute();
+  if ($ids === []) {
+    return 'views_block: 0.';
+  }
+  $referenced = [];
+  $orphans = [];
+  foreach ($storage->loadMultiple($ids) as $paragraph) {
+    $parent = $paragraph->getParentEntity();
+    $used = FALSE;
+    if ($parent && $parent->hasField('field_components')) {
+      foreach ($parent->get('field_components') as $item) {
+        if ((int) $item->target_id === (int) $paragraph->id()) {
+          $used = TRUE;
+          break;
+        }
+      }
+    }
+    if ($used) {
+      $referenced[] = (string) $paragraph->id();
+      continue;
+    }
+    $orphans[] = $paragraph;
+  }
+  if ($orphans !== []) {
+    $storage->delete($orphans);
+  }
+  if ($referenced !== []) {
+    return 'views_block încă pe pagini: ' . implode(', ', $referenced) . '. Orfane șterse: ' . count($orphans) . '.';
+  }
+  return 'views_block orfane șterse: ' . count($orphans) . '.';
+}
+
+/**
+ * The marked spec option is stored as its text.
+ */
+function _indart_site_copy_spec_defaults(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $sample = $storage->getQuery()->condition('type', 'spec_row')->accessCheck(FALSE)->range(0, 1)->execute();
+  $probe = $sample ? $storage->load(reset($sample)) : NULL;
+  if (!$probe || !$probe->hasField('field_default_option') || !$probe->hasField('field_default_option_index')) {
+    return 'Spec defaults: câmpul nu e importat încă.';
+  }
+  $ids = $storage->getQuery()->condition('type', 'spec_row')->accessCheck(FALSE)->execute();
+  $copied = 0;
+  foreach ($storage->loadMultiple($ids) as $paragraph) {
+    foreach (array_keys($paragraph->getTranslationLanguages()) as $langcode) {
+      $item = $paragraph->getTranslation($langcode);
+      if (trim((string) $item->get('field_default_option')->value) !== '') {
+        continue;
+      }
+      $index = max(0, (int) ($item->get('field_default_option_index')->value ?? 0));
+      $parts = array_values(array_filter(array_map(static fn (string $part): string => trim($part), preg_split('/\s*,\s*/u', (string) ($item->get('field_value')->value ?? '')) ?: []), static fn (string $part): bool => $part !== ''));
+      $chosen = $parts[$index] ?? '';
+      if ($chosen === '') {
+        continue;
+      }
+      $item->set('field_default_option', $chosen);
+      $item->save();
+      $copied++;
+    }
+  }
+  return "Spec defaults copiate: {$copied}.";
+}

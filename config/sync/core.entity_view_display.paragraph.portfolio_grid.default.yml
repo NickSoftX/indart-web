@@ -1,0 +1,19 @@
+uuid: b804521f-42a9-4c94-b98c-38b7cb8de915
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.portfolio_grid.field_heading
+    - field.field.paragraph.portfolio_grid.field_show_filters
+    - field.field.paragraph.portfolio_grid.field_item_count
+    - paragraphs.paragraphs_type.portfolio_grid
+id: paragraph.portfolio_grid.default
+targetEntityType: paragraph
+bundle: portfolio_grid
+mode: default
+content: {  }
+hidden:
+  field_heading: true
+  field_item_count: true
+  field_show_filters: true
+

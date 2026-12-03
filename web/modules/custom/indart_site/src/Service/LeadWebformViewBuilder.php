@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\indart_site\Service;
 
 use Drupal\Core\Cache\Cache;
+use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Entity\EntityFormBuilderInterface;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
@@ -56,7 +57,7 @@ final class LeadWebformViewBuilder {
    *   Render array.
    */
   public function buildCustomFurnitureWebformNow(object $paragraph, string $langcode, ?NodeInterface $sourceNode = NULL): array {
-    $webform = (method_exists($paragraph, "get") && method_exists($paragraph, "hasField") && $paragraph->hasField("field_webform"))
+    $webform = ($paragraph instanceof FieldableEntityInterface && $paragraph->hasField("field_webform"))
       ? $paragraph->get("field_webform")->entity
       : NULL;
     if (!$webform instanceof WebformInterface) {
@@ -99,7 +100,7 @@ final class LeadWebformViewBuilder {
    *   Render array.
    */
   public function buildContactWebformNow(object $paragraph, string $langcode, ?NodeInterface $sourceNode = NULL): array {
-    $webform = (method_exists($paragraph, "get") && method_exists($paragraph, "hasField") && $paragraph->hasField("field_webform"))
+    $webform = ($paragraph instanceof FieldableEntityInterface && $paragraph->hasField("field_webform"))
       ? $paragraph->get("field_webform")->entity
       : NULL;
     if (!$webform instanceof WebformInterface) {
@@ -180,7 +181,7 @@ final class LeadWebformViewBuilder {
    */
   private function submissionForLead(WebformInterface $webform, object $paragraph, string $langcode, string $fallbackSource): object {
     $leadSource = "";
-    if (method_exists($paragraph, "hasField") && $paragraph->hasField("field_lead_source")) {
+    if ($paragraph instanceof FieldableEntityInterface && $paragraph->hasField("field_lead_source")) {
       $leadSource = trim((string) $paragraph->get("field_lead_source")->value);
     }
     $values = ["webform_id" => $webform->id()];

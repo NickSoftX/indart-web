@@ -1,0 +1,14 @@
+uuid: 9b03588c-9592-4acb-b0dd-b8f771bb3592
+langcode: ro
+status: true
+dependencies:
+  module:
+    - style_options
+id: faq_list
+label: 'Întrebări frecvente'
+icon_uuid: 1a079b35-e0c1-46fb-a635-fa60d7f865a3
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNiIgeT0iOCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIiIGZpbGw9IiNkNmYyNWMiLz48cmVjdCB4PSI2IiB5PSIxNCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjIiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI2IiB5PSIyMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4='
+description: 'Întrebările dintr-o temă. Poți lăsa prima întrebare deschisă.'
+behavior_plugins:
+  style_options:
+    enabled: true

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\indart_catalog\Service;
 
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\Entity\EntityRepositoryInterface;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\File\FileUrlGeneratorInterface;
@@ -50,8 +51,11 @@ final class ProductContentBuilder {
 
       $parts = preg_split("/\\s*,\\s*/u", $rawValue) ?: [];
       $values = [];
+      $defaultText = $item->hasField("field_default_option")
+        ? trim((string) ($item->get("field_default_option")->value ?? ""))
+        : "";
       $defaultIndex = 0;
-      if ($item->hasField("field_default_option_index")) {
+      if ($defaultText === "" && $item->hasField("field_default_option_index")) {
         $defaultIndex = max(0, (int) ($item->get("field_default_option_index")->value ?? 0));
       }
       $alwaysAvailable = $item->hasField("field_always_available") && (bool) $item->get("field_always_available")->value;
@@ -67,9 +71,10 @@ final class ProductContentBuilder {
           if ($valueText === "") {
             continue;
           }
+          $marked = $defaultText !== "" ? $valueText === $defaultText : $index === $defaultIndex;
           $values[] = [
             "text" => $valueText,
-            "is_default" => $alwaysAvailable || $index === $defaultIndex,
+            "is_default" => $alwaysAvailable || $marked,
           ];
         }
       }
@@ -445,7 +450,7 @@ final class ProductContentBuilder {
    * Original file URL for a media image, if the file exists locally.
    */
   private function mediaFullUrl(object $media): string {
-    if (!method_exists($media, "hasField")
+    if (!$media instanceof FieldableEntityInterface
       || !$media->hasField("field_media_image")
       || $media->get("field_media_image")->isEmpty()) {
       return "";

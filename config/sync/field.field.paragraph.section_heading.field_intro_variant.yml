@@ -11,8 +11,8 @@ id: paragraph.section_heading.field_intro_variant
 field_name: field_intro_variant
 entity_type: paragraph
 bundle: section_heading
-label: 'Intro style variant'
-description: ''
+label: 'Mărimea textului introductiv'
+description: 'Standard sau textul mare de sub titlu.'
 required: false
 translatable: false
 default_value: {  }

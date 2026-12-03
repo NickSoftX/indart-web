@@ -1,0 +1,16 @@
+uuid: 009f2c7a-1a1f-4e8d-a4ac-f01598187fcc
+langcode: ro
+status: true
+dependencies:
+  config:
+    - paragraphs.paragraphs_type.project_mosaic
+  module:
+    - content_translation
+third_party_settings:
+  content_translation:
+    enabled: true
+id: paragraph.project_mosaic
+target_entity_type_id: paragraph
+target_bundle: project_mosaic
+default_langcode: site_default
+language_alterable: true

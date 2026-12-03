@@ -186,10 +186,10 @@ display:
           items_per_page: 5
           offset: 0
       arguments:
-        field_category_target_id:
-          id: field_category_target_id
-          table: node__field_category
-          field: field_category_target_id
+        field_space_target_id:
+          id: field_space_target_id
+          table: node__field_space
+          field: field_space_target_id
           plugin_id: numeric
           default_action: 'not found'
           exception:
@@ -277,8 +277,9 @@ display:
           plugin_id: standard
           order: ASC
       pager:
-        type: none
+        type: some
         options:
+          items_per_page: 100
           offset: 0
       filters:
         status:
@@ -317,11 +318,11 @@ display:
           entity_type: node
           entity_field: field_space
           plugin_id: numeric
-          operator: '>'
+          operator: 'not empty'
           value:
             min: ''
             max: ''
-            value: '0'
+            value: ''
       style:
         type: default
         options:

@@ -292,6 +292,16 @@ options:
       -
         label: Plain
         class: ds-form-title--plain
+  cards_variant:
+    plugin: css_class
+    label: 'Variantă'
+    description: 'Home este grila de pe pagina principală. Catalog face cardurile înalte, cu etichetă, și pregătește primul card pentru ecran.'
+    options:
+      -
+        label: Home
+      -
+        label: 'Catalog, primul card mare'
+        class: ds-cards--lead
   faq_pad:
     plugin: css_class
     label: 'FAQ padding'
@@ -333,7 +343,10 @@ contexts:
         form_title: true
         contact_lines: true
         lead_tone: true
-    views_block:
+    category_cards:
+      options:
+        cards_variant: true
+    faq_list:
       options:
         faq_pad: true
     card_grid:

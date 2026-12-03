@@ -1,0 +1,19 @@
+uuid: 3b9d6e14-8a27-4c50-b1f6-5e0c7a2d9b83
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_default_option
+    - paragraphs.paragraphs_type.spec_row
+id: paragraph.spec_row.field_default_option
+field_name: field_default_option
+entity_type: paragraph
+bundle: spec_row
+label: 'Opțiune implicită'
+description: 'Varianta marcată când pagina se încarcă. Gol înseamnă prima din listă.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

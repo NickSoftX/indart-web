@@ -1,0 +1,11 @@
+{{ attach_library('indart/ds-mosaic') }}
+<section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'gallery') }}>
+  <div class="ds-wrap">
+    {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
+      {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
+    {% endif %}
+    <div class="ds-mosaic ds-reveal" data-zoom-group>
+      {{ indart_component_view(paragraph) }}
+    </div>
+  </div>
+</section>

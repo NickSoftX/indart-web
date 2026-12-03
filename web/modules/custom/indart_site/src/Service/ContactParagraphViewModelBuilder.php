@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\indart_site\Service;
 
+use Drupal\Core\Entity\FieldableEntityInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\Core\Url;
 
@@ -14,6 +15,7 @@ final class ContactParagraphViewModelBuilder {
 
   public function __construct(
     private readonly TranslationInterface $stringTranslation,
+    private readonly PageContextResolver $pageContextResolver,
   ) {}
 
   /**
@@ -57,7 +59,7 @@ final class ContactParagraphViewModelBuilder {
 
     $contactLines = [];
     $phoneLinks = [];
-    if (method_exists($paragraph, "hasField") && $paragraph->hasField("field_links")) {
+    if ($paragraph instanceof FieldableEntityInterface && $paragraph->hasField("field_links")) {
       foreach ($paragraph->get("field_links")->getValue() as $linkItem) {
         $label = trim((string) ($linkItem["title"] ?? ""));
         $uri = trim((string) ($linkItem["uri"] ?? ""));
@@ -90,7 +92,7 @@ final class ContactParagraphViewModelBuilder {
       }
     }
 
-    if (method_exists($paragraph, "hasField") && $paragraph->hasField("field_emails")) {
+    if ($paragraph instanceof FieldableEntityInterface && $paragraph->hasField("field_emails")) {
       foreach ($paragraph->get("field_emails")->getValue() as $emailItem) {
         $email = trim((string) ($emailItem["value"] ?? ""));
         if ($email === "") {
@@ -104,7 +106,7 @@ final class ContactParagraphViewModelBuilder {
     }
 
     $extraLines = [];
-    if (method_exists($paragraph, "hasField") && $paragraph->hasField("field_text")) {
+    if ($paragraph instanceof FieldableEntityInterface && $paragraph->hasField("field_text")) {
       foreach ($paragraph->get("field_text")->getValue() as $textItem) {
         $line = trim((string) ($textItem["value"] ?? ""));
         if ($line !== "") {
@@ -115,7 +117,7 @@ final class ContactParagraphViewModelBuilder {
 
     $mapOpen = "";
     $mapTitle = "";
-    if (method_exists($paragraph, "hasField") && $paragraph->hasField("field_geo") && !$paragraph->get("field_geo")->isEmpty()) {
+    if ($paragraph instanceof FieldableEntityInterface && $paragraph->hasField("field_geo") && !$paragraph->get("field_geo")->isEmpty()) {
       $mapItem = $paragraph->get("field_geo")->first();
       $mapOpen = $this->linkUriToUrl((string) ($mapItem?->uri ?? ""));
       $mapTitle = trim((string) ($mapItem?->title ?? ""));
@@ -137,7 +139,7 @@ final class ContactParagraphViewModelBuilder {
       "indart_store_contact_lines" => $contactLines,
       "indart_store_extra_lines" => $extraLines,
       "indart_store_hours_title" => (string) $this->stringTranslation->translate("Program de lucru", [], ["langcode" => $langcode]),
-      "indart_store_hours_render" => (method_exists($paragraph, "hasField") && $paragraph->hasField("field_hours")) ? $paragraph->get("field_hours")->view(["label" => "hidden"]) : [],
+      "indart_store_hours_render" => ($paragraph instanceof FieldableEntityInterface && $paragraph->hasField("field_hours")) ? $paragraph->get("field_hours")->view(["label" => "hidden"]) : [],
       "indart_store_hours_rows" => $hoursRows,
       "indart_store_map_embed" => $mapQuery !== "" ? $this->googleMapEmbedUrl($mapQuery) : "",
       "indart_store_map_open" => $mapOpen,
@@ -153,7 +155,7 @@ final class ContactParagraphViewModelBuilder {
    *   Normalized rows in Monday -> Sunday order.
    */
   private function buildOfficeHoursRows(object $paragraph, string $langcode): array {
-    if (!method_exists($paragraph, "hasField") || !$paragraph->hasField("field_hours") || $paragraph->get("field_hours")->isEmpty()) {
+    if (!$paragraph instanceof FieldableEntityInterface || !$paragraph->hasField("field_hours") || $paragraph->get("field_hours")->isEmpty()) {
       return [];
     }
 
@@ -288,7 +290,7 @@ final class ContactParagraphViewModelBuilder {
    *   First item value or NULL when unavailable.
    */
   private function fieldValue(object $entity, string $fieldName): mixed {
-    if (!method_exists($entity, "hasField") || !$entity->hasField($fieldName) || $entity->get($fieldName)->isEmpty()) {
+    if (!$entity instanceof FieldableEntityInterface || !$entity->hasField($fieldName) || $entity->get($fieldName)->isEmpty()) {
       return NULL;
     }
     $item = $entity->get($fieldName)->first();
@@ -312,7 +314,7 @@ final class ContactParagraphViewModelBuilder {
     catch (\Throwable) {
       return "";
     }
-    return in_array($url, ["", "/", "/ru", "/ru/"], TRUE) ? "" : $url;
+    return $this->pageContextResolver->isFrontUrl($url) ? "" : $url;
   }
 
   /**
@@ -333,7 +335,7 @@ final class ContactParagraphViewModelBuilder {
    *   Lines such as "Lu–Vi 09:00–18:00".
    */
   public function showroomHourLines(object $node, string $langcode): array {
-    if (!method_exists($node, "hasField") || !$node->hasField("field_hours") || $node->get("field_hours")->isEmpty()) {
+    if (!$node instanceof FieldableEntityInterface || !$node->hasField("field_hours") || $node->get("field_hours")->isEmpty()) {
       return [];
     }
     $values = $node->get("field_hours")->getValue();

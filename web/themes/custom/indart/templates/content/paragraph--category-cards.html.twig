@@ -1,0 +1,23 @@
+{% set catalog = 'ds-cards--lead' in attributes.class %}
+{% if catalog %}
+  {{ attach_library('indart/ds-catalog') }}
+  <section{{ attributes.addClass(['ds-section', 'ds-section--tight-top', 'df']).setAttribute('data-ds', 'categories') }}>
+    <div class="ds-wrap">
+      <div class="ds-grid-3">
+        {{ indart_component_view(paragraph) }}
+      </div>
+    </div>
+  </section>
+{% else %}
+  {{ attach_library('indart/ds-cards') }}
+  <section{{ attributes.addClass(['ds-section', 'df']).setAttribute('data-ds', 'card-grid') }}>
+    <div class="ds-wrap">
+      {% if paragraph.hasField('field_heading') and not paragraph.field_heading.isEmpty %}
+        {% include '@indart/ds/s-head.html.twig' with {heading: paragraph.field_heading.entity} only %}
+      {% endif %}
+      <div class="ds-grid-3">
+        {{ indart_component_view(paragraph) }}
+      </div>
+    </div>
+  </section>
+{% endif %}

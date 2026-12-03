@@ -1,10 +1,3 @@
-{% set terms = indart_space_types() %}
-<div class="ds-filters" data-ds-tabs="#ds-portfolio" role="group" aria-label="{{ 'Filtrează proiectele'|t({}, {'context': 'indart'}) }}">
-  <a href="#pf" data-filter="all" aria-pressed="true">{{ 'Toate proiectele'|t({}, {'context': 'indart'}) }} <sup>{{ terms.total }}</sup></a>
-  {% for term in terms.items %}
-    <a href="#pf" data-filter="{{ term.id }}" aria-pressed="false">{{ term.label }} <sup>{{ term.count }}</sup></a>
-  {% endfor %}
-</div>
 <div class="ds-pf" id="ds-portfolio" data-zoom-group>
   {{ rows }}
 </div>

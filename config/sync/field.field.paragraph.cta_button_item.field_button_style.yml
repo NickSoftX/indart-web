@@ -11,8 +11,8 @@ id: paragraph.cta_button_item.field_button_style
 field_name: field_button_style
 entity_type: paragraph
 bundle: cta_button_item
-label: 'Button style'
-description: ''
+label: 'Aspectul butonului'
+description: 'Închis pe fundal deschis. Deschis pe fundal închis.'
 required: false
 translatable: true
 default_value: {  }

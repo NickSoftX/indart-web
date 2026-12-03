@@ -1,0 +1,14 @@
+uuid: 607235b4-bb64-4594-b5a1-a9ecdc75a17a
+langcode: ro
+status: true
+dependencies:
+  module:
+    - style_options
+id: project_mosaic
+label: 'Mozaic proiecte'
+icon_uuid: 9c0e20dc-a6b3-498d-81e0-40bc730efe69
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNSIgeT0iNSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE0IiBmaWxsPSIjZDZmMjVjIi8+PHJlY3QgeD0iMTciIHk9IjUiIHdpZHRoPSIxMCIgaGVpZ2h0PSI4IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTciIHk9IjE1IiB3aWR0aD0iMTAiIGhlaWdodD0iMTIiIGZpbGw9IiNkNmYyNWMiLz48L3N2Zz4='
+description: 'Câteva proiecte dintr-un tip de spațiu, afișate ca mozaic.'
+behavior_plugins:
+  style_options:
+    enabled: true

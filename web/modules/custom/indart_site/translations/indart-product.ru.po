@@ -302,6 +302,30 @@ msgid "Ofertă personalizată"
 msgstr "Индивидуальное предложение"
 
 msgctxt "indart"
+msgid ","
+msgstr " —"
+
+msgctxt "indart"
+msgid "Prima variantă"
+msgstr "Первый вариант"
+
+msgctxt "indart"
+msgid "Variantă"
+msgstr "Вариант"
+
+msgctxt "indart"
+msgid "Home este grila de pe pagina principală. Catalog face cardurile înalte, cu etichetă, și pregătește primul card pentru ecran."
+msgstr "Home — сетка на главной. Catalog делает карточки высокими, с меткой, и готовит первую карточку к экрану."
+
+msgctxt "indart"
+msgid "Home"
+msgstr "Главная"
+
+msgctxt "indart"
+msgid "Catalog, primul card mare"
+msgstr "Каталог, первая карточка крупная"
+
+msgctxt "indart"
 msgid "pe măsura ta."
 msgstr "под вас."
 

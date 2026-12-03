@@ -1,4 +1,5 @@
 .ds-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.2vw,20px)}
+.ds-grid-3>.views-element-container:has(.view-category-cards),.ds-grid-3>.views-element-container:has(.view-category-cards)>.view,.view-category-cards>.view-content,.view-category-cards .views-row{display:contents}
 .ds-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.2vw,20px)}
 .ds-card{display:flex;flex-direction:column;min-width:0}
 .ds-card .ds-media{aspect-ratio:4/3.1}
