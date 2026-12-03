@@ -43,7 +43,7 @@ fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
 const FREEZE = `*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important;scroll-behavior:auto!important}
-video,img,picture,svg image{visibility:hidden!important}
+video,img,picture,svg image,iframe{visibility:hidden!important}
 *{background-image:none!important}
 img,video,picture{outline:2px solid #f0f!important;outline-offset:-2px}
 .proto,.msg-float,.ds-msg-float,.toast,.ds-toast{display:none!important}
