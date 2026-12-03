@@ -2,7 +2,8 @@
 .ds-contact__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 6vw;align-items:start}
 .ds-contact__grid .ds-eyebrow{margin-bottom:22px}
 .ds-contact__grid>div:first-child>p,.ds-contact__grid>div:first-child .ds-t-lead{max-width:520px}
-.ds-contact__grid>div:first-child .ds-t-lead{margin-top:24px}
+.ds-section[data-ds="lead-form"] .ds-contact__grid>div:first-child>.ds-eyebrow{margin-top:24px}
+.ds-contact__grid>div:first-child .ds-t-lead,.ds-contact__grid .ds-t-lead p{margin-top:24px}
 @media (max-width:1100px){section.ds-lead--page{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 56px)}}
 @media (max-width:680px){section.ds-section--dark[data-ds="lead-form"]{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 120px)}}
 @media (min-width:1101px){html[lang="ru"] section.ds-lead--page{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 20px)}}

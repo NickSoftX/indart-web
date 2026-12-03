@@ -286,13 +286,16 @@
     </div>
   </section>
 
+  {% set lightbox_seed = slides|first|default((product.interior|first)|default({})) %}
+  {% set lightbox_seed_src = lightbox_seed.src|default('data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==') %}
+  {% set lightbox_seed_alt = lightbox_seed.alt|default(product.title) %}
   <dialog class="dlg dlg--lightbox" aria-label="{{ 'Imagine mărită'|t({}, {'context': 'indart'}) }}">
     <div class="lightbox" role="document">
       <button type="button" class="dlg__close" data-close aria-label="{{ 'Închide'|t({}, {'context': 'indart'}) }}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7.4 16.6 6 12 10.6 7.4 6 6 7.4l4.6 4.6L6 16.6 7.4 18l4.6-4.6 4.6 4.6 1.4-1.4-4.6-4.6z"/></svg>
       </button>
       <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="{{ 'Imaginea anterioară'|t({}, {'context': 'indart'}) }}">←</button>
-      <img alt="">
+      <img src="{{ lightbox_seed_src }}" alt="{{ lightbox_seed_alt }}">
       <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="{{ 'Imaginea următoare'|t({}, {'context': 'indart'}) }}">→</button>
       <p class="lightbox__caption" hidden></p>
       <span class="lightbox__counter" data-lightbox-counter></span>
