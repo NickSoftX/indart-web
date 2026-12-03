@@ -1627,7 +1627,7 @@ function _indart_site_custom_page_components(object $faqTerm): array {
       ['uri' => 'internal:/mebel-na-zakaz#mesaj', 'title' => 'Обсудить проект'],
       ['uri' => 'internal:/mebel-na-zakaz#solutii', 'title' => 'Смотреть решения'],
     ],
-  ], ['hero_layout' => ['css_class' => '1']]);
+  ], ['hero_layout' => ['css_class' => '1'], 'hero_lock' => ['css_class' => '1']]);
 
   $cards = [
     ['01 / Dulapuri', 'Dulapuri la comandă', 'Încorporate, cu uși glisante sau batante', $base . '766bb416e7e6a05e186db1a9258141803b8e8734.jpg', '01 / Шкафы', 'Шкафы на заказ', 'Встроенные, купе или с распашными дверями'],
@@ -1761,7 +1761,7 @@ function _indart_site_custom_page_components(object $faqTerm): array {
   ], [
     'field_eyebrow' => '05 / Частые вопросы',
     'field_title' => "Полезно\nзнать.",
-  ], ['faq_pad' => ['css_class' => '1']]);
+  ]);
 
   $form = _indart_site_save_paragraph('lead_form', [
     'field_eyebrow' => '06 / Despre proiectul tău',
@@ -5987,6 +5987,40 @@ function indart_site_deploy_cf_faq_pad(): string {
     $updated++;
   }
   return "Custom-furniture FAQ pad: {$updated}.";
+}
+
+/**
+ * Custom-furniture hero keeps its measured frame; its FAQ uses the default pad.
+ */
+function indart_site_deploy_cf_hero_lock(): string {
+  $custom = \Drupal::service('entity.repository')->loadEntityByUuid('node', '43b5e966-8581-4f68-8481-b01fa6aed008');
+  if (!$custom instanceof NodeInterface || !$custom->hasField('field_components')) {
+    return 'Custom furniture page missing.';
+  }
+  $heroes = 0;
+  $faqs = 0;
+  foreach ($custom->get('field_components') as $item) {
+    $paragraph = $item->entity;
+    if (!$paragraph instanceof ParagraphInterface) {
+      continue;
+    }
+    $settings = $paragraph->getAllBehaviorSettings();
+    if ($paragraph->bundle() === 'hero_banner') {
+      $settings['style_options']['hero_lock']['css_class'] = '1';
+      $heroes++;
+    }
+    elseif ($paragraph->bundle() === 'views_block' && (string) $paragraph->get('field_view_machine_name')->value === 'faq') {
+      unset($settings['style_options']['faq_pad']);
+      $faqs++;
+    }
+    else {
+      continue;
+    }
+    $paragraph->setAllBehaviorSettings($settings);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+  }
+  return "Custom-furniture hero lock {$heroes}, FAQ pad cleared {$faqs}.";
 }
 
 /**

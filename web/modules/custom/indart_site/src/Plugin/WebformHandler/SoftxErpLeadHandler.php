@@ -45,6 +45,10 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
     'hol',
     'dulapuri',
     'altceva',
+    'unknown',
+    'liniara',
+    'colt',
+    'insula',
   ];
 
   protected QueueFactory $queueFactory;
@@ -348,6 +352,7 @@ final class SoftxErpLeadHandler extends WebformHandlerBase implements ContainerF
       'language' => $langcode,
       'page_url' => trim((string) $this->mappedValue($data, 'page_url', '')),
       'source' => $source,
+      'dimensions' => trim((string) $this->mappedValue($data, 'dimensions', '')),
     ];
   }
 

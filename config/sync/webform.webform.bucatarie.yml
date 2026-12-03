@@ -303,10 +303,9 @@ handlers:
       body: |-
         Nume: [webform_submission:values:name]
         Telefon: [webform_submission:values:phone]
-        Categorii: [webform_submission:values:category]
-        Fișier: [webform_submission:values:attachment_filename]
-        Link securizat: [webform_submission:values:attachment_private_link]
-        URI intern: [webform_submission:values:attachment_private_uri]
+        Sursa: [webform_submission:values:source]
+        Tip de bucătărie: [webform_submission:values:topic]
+        Dimensiuni: [webform_submission:values:dimensions]
         Pagina: [webform_submission:values:page_url]
         Mesaj: [webform_submission:values:message]
       excluded_elements: {  }
@@ -342,5 +341,6 @@ handlers:
         source: source
         variant_id: variant_id
         category: topic
+        dimensions: dimensions
         attachment: attachment
 variants: {  }

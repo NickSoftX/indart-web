@@ -64,24 +64,6 @@ function indart_preprocess_page(array &$variables): void {
  * Implements hook_preprocess_html().
  */
 function indart_preprocess_html(array &$variables): void {
-  $routeNode = \Drupal::routeMatch()->getParameter('node');
-  if ($routeNode instanceof NodeInterface && $routeNode->bundle() === 'page' && $routeNode->hasField('field_components')) {
-    foreach ($routeNode->get('field_components')->referencedEntities() as $paragraph) {
-      if (!$paragraph || !$paragraph->hasField('field_lead_source')) {
-        continue;
-      }
-      $source = trim((string) $paragraph->get('field_lead_source')->value);
-      if ($source === 'mobilier_la_comanda') {
-        $variables['attributes']['class'][] = 'page-custom-furniture';
-        break;
-      }
-      if ($source === 'bucatarii') {
-        $variables['attributes']['class'][] = 'page-kitchens';
-        break;
-      }
-    }
-  }
-
   $themePath = \Drupal::service("extension.list.theme")->getPath("indart");
   $themeHref = base_path() . $themePath;
   $href = $themeHref . "/fonts/montserrat/montserrat-400-latin-latinext-cyrillic.woff2";

@@ -208,7 +208,7 @@ ds-faq:
       css/ds/faq.css: {}
 
 ds-form:
-  version: 1.0.1
+  version: 1.0.2
   css:
     theme:
       css/ds/form.css: {}
@@ -236,7 +236,7 @@ ds-studio:
     - indart/ds-intro
 
 ds-intro:
-  version: 1.0.3
+  version: 1.0.4
   css:
     theme:
       css/ds/intro.css: {}

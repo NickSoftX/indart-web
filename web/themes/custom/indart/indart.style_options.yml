@@ -166,6 +166,15 @@ options:
       -
         label: Room
         class: ds-hero--room
+  hero_lock:
+    plugin: css_class
+    label: 'Hero lock'
+    options:
+      -
+        label: Default
+      -
+        label: Measured
+        class: ds-hero--lock
   gallery_layout:
     plugin: css_class
     label: 'Gallery layout'
@@ -318,6 +327,7 @@ contexts:
       options:
         hero_layout: true
         hero_fit: true
+        hero_lock: true
     page_header:
       options:
         title_scale: true
