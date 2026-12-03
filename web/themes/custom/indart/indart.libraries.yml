@@ -222,7 +222,7 @@ ds-film:
     - indart/ds-ui
 
 ds-banner:
-  version: 1.0.0
+  version: 1.0.1
   css:
     theme:
       css/ds/banner.css: {}
@@ -236,7 +236,7 @@ ds-studio:
     - indart/ds-intro
 
 ds-intro:
-  version: 1.0.4
+  version: 1.0.5
   css:
     theme:
       css/ds/intro.css: {}

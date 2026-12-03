@@ -6,10 +6,12 @@
 .ds-banner .ds-media{min-height:420px}
 .ds-section.ds-section--flush{padding:0}
 .ds-cta-band .ds-eyebrow{margin-bottom:20px}
+.ds-cta-eyebrow--tight .ds-eyebrow{margin-bottom:18px}
 .ds-section.ds-cta-band{padding:clamp(56px,6vw,96px) 0}
 .ds-cta-band.ds-section--lime{background:var(--lime);color:var(--ink)}
 .ds-cta-band.ds-section.ds-section--dark{background:var(--anth);color:#fff}
 .ds-section.ds-cta-band.ds-cta-band--tall{padding:clamp(80px,8vw,130px) 0}
+.ds-cta-band--tall.ds-section--lime .ds-t-display{font-size:clamp(44px,5.6vw,96px)}
 .ds-cta-band{padding:clamp(56px,6vw,96px) 0;background:var(--soft)}
 .ds-cta-band .ds-wrap{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px}
 .ds-cta-band h2{max-width:900px}

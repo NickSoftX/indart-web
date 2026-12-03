@@ -208,6 +208,15 @@ options:
       -
         label: Display
         class: ds-title--display
+  eyebrow_space:
+    plugin: css_class
+    label: 'Eyebrow space'
+    options:
+      -
+        label: Default
+      -
+        label: Tight
+        class: ds-cta-eyebrow--tight
   media_role:
     plugin: css_class
     label: 'Media role'
@@ -345,6 +354,7 @@ contexts:
     cta_banner:
       options:
         title_scale: true
+        eyebrow_space: true
     accordion_gallery:
       options:
         gallery_layout: true

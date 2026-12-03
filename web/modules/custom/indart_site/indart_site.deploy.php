@@ -297,11 +297,11 @@ function indart_site_deploy_homepage_components(): string {
     'field_eyebrow' => 'INDART / din 2004',
     'field_rich_title' => $html('Producem.<br><span>Nu doar promitem.</span>'),
     'field_items' => array_map($ref, $numbers),
-    'field_link' => ['uri' => 'internal:/despre-noi', 'title' => 'Povestea INDART'],
+    'field_link' => ['uri' => 'internal:/despre-noi#poveste', 'title' => 'Povestea INDART'],
   ], [
     'field_eyebrow' => 'INDART / с 2004 года',
     'field_rich_title' => $html('Производим.<br><span>А не просто обещаем.</span>'),
-    'field_link' => ['uri' => 'internal:/despre-noi', 'title' => 'История INDART'],
+    'field_link' => ['uri' => 'internal:/o-nas#poveste', 'title' => 'История INDART'],
   ]);
 
   $node->set('field_components', array_map($ref, $components));
@@ -1750,7 +1750,7 @@ function _indart_site_custom_page_components(object $faqTerm): array {
     'field_eyebrow' => 'Отдельное направление · INDART',
     'field_title' => "Ищете кухню\nна заказ?",
     'field_link' => ['uri' => 'internal:/kuhni', 'title' => 'Смотреть кухни'],
-  ], ['layout' => ['css_class' => '3'], 'background' => ['css_class' => '4']]);
+  ], ['layout' => ['css_class' => '3'], 'background' => ['css_class' => '4'], 'eyebrow_space' => ['css_class' => '1']]);
 
   $faq = _indart_site_save_paragraph('views_block', [
     'field_view_machine_name' => 'faq',
@@ -2618,14 +2618,14 @@ function _indart_site_about_components(): array {
   $base = 'public://seed/custom-furniture/images/';
   $header = _indart_site_save_paragraph('page_header', [
     'field_eyebrow' => 'Despre INDART / din 2004',
-    'field_title' => "Mobilierul\nare o poveste.",
+    'field_title' => "Mobilierul\nare o *poveste.*",
     'field_lead' => $html('<p>De peste două decenii transformăm idei, spații și nevoi reale în mobilier creat pentru viața de zi cu zi. Suntem INDART — producător de mobilier din Republica Moldova.</p>'),
     'field_actions' => [['uri' => 'internal:/despre-noi#poveste', 'title' => 'Descoperă povestea noastră']],
   ], [
     'field_eyebrow' => 'О INDART / с 2004 года',
-    'field_title' => "У мебели\nесть история.",
-    'field_lead' => $html('<p>Больше двух десятилетий мы превращаем идеи, пространства и реальные задачи в мебель для повседневной жизни. Мы INDART — производитель мебели из Республики Молдова.</p>'),
-    'field_actions' => [['uri' => 'internal:/despre-noi#poveste', 'title' => 'Узнать нашу историю']],
+    'field_title' => "У мебели\nесть *история.*",
+    'field_lead' => $html('<p>Более двадцати лет мы превращаем идеи, пространства и реальные потребности в мебель для повседневной жизни. Мы — INDART, производитель мебели из Республики Молдова.</p>'),
+    'field_actions' => [['uri' => 'internal:/o-nas#poveste', 'title' => 'Наша история']],
   ], ['title_scale' => ['css_class' => '1']]);
   $hero = _indart_site_save_paragraph('image_grid', [
     'field_images' => [['target_id' => $media($base . '87450d28295fbecd4c79c01007fec3852b4ca0a7.jpg', 'Interior amenajat de INDART')]],
@@ -2668,7 +2668,7 @@ function _indart_site_about_components(): array {
     'field_rich_title' => $html('Мы делаем не только мебель.<br><em>Мы создаём доверие.</em>'),
     'field_text' => [$html('<p>Для нас успешный проект — это клиент, который возвращается и рекомендует нас. Поэтому мы работаем прозрачно: понятное предложение, соблюдение сроков, реальная гарантия.</p>')],
     'field_link' => ['uri' => 'internal:/portofoliu', 'title' => 'Смотреть проекты'],
-  ], ['background' => ['css_class' => '3']]);
+  ], ['background' => ['css_class' => '3'], 'lead_tone' => ['css_class' => '1']]);
   $cards = [
     ['Bucătării la comandă', 'Proiectate după încăperea și obiceiurile tale', $base . 'f5e5aa07c0de3c53a65a8b7f7ad6fc4f5e0b2c4a.jpg', 'internal:/bucatarii', 'Кухни на заказ', 'Под ваше помещение и привычки'],
     ['Mobilier tapițat', 'Canapele și paturi din producție proprie', 'public://seed/media/362318_6934d090ba334ce5ae380a475e11687e-mv2.png.png', 'internal:/catalog', 'Мягкая мебель', 'Диваны и кровати собственного производства'],
@@ -6122,4 +6122,118 @@ function indart_site_deploy_portfolio_card_details(): string {
     }
   }
   return "Portfolio lime links {$links}, titles {$titles}.";
+}
+
+/**
+ * About page: story anchor, emphasised title words, mist lead, crumb label.
+ */
+function indart_site_deploy_about_story(): string {
+  $about = _indart_site_page_by_alias('/despre-noi') ?? _indart_site_page_by_alias('/despre-indart');
+  if ($about instanceof NodeInterface) {
+    $about = $about->getUntranslated();
+    $about->setTitle('Despre INDART');
+    $about->setNewRevision(FALSE);
+    $about->save();
+    if ($about->hasTranslation('ru')) {
+      $translation = $about->getTranslation('ru');
+      $translation->setTitle('О компании');
+      $translation->save();
+    }
+  }
+
+  $updated = 0;
+  if ($about instanceof NodeInterface && $about->hasField('field_components')) {
+    foreach ($about->get('field_components') as $item) {
+      $paragraph = $item->entity;
+      if (!$paragraph instanceof ParagraphInterface) {
+        continue;
+      }
+      $paragraph = $paragraph->getUntranslated();
+      if ($paragraph->bundle() === 'page_header') {
+        $paragraph->set('field_title', "Mobilierul\nare o *poveste.*");
+        $paragraph->set('field_actions', [[
+          'uri' => 'internal:/despre-noi#poveste',
+          'title' => 'Descoperă povestea noastră',
+        ]]);
+        $paragraph->setNewRevision(FALSE);
+        $paragraph->save();
+        if ($paragraph->hasTranslation('ru')) {
+          $translation = $paragraph->getTranslation('ru');
+          $translation->set('field_title', "У мебели\nесть *история.*");
+          $translation->set('field_lead', [
+            'value' => '<p>Более двадцати лет мы превращаем идеи, пространства и реальные потребности в мебель для повседневной жизни. Мы — INDART, производитель мебели из Республики Молдова.</p>',
+            'format' => 'basic_html',
+          ]);
+          $translation->set('field_actions', [[
+            'uri' => 'internal:/o-nas#poveste',
+            'title' => 'Наша история',
+          ]]);
+          $translation->save();
+        }
+        $updated++;
+      }
+      $eyebrow = trim((string) ($paragraph->hasField('field_eyebrow') ? $paragraph->get('field_eyebrow')->value : ''));
+      if ($paragraph->bundle() === 'image_text' && str_contains($eyebrow, 'Valorile noastre')) {
+        $settings = $paragraph->getAllBehaviorSettings();
+        $settings['style_options']['lead_tone']['css_class'] = '1';
+        $paragraph->setAllBehaviorSettings($settings);
+        $paragraph->setNewRevision(FALSE);
+        $paragraph->save();
+        $updated++;
+      }
+    }
+  }
+
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $ids = $storage->getQuery()->accessCheck(FALSE)->condition('type', 'stats_band')->execute();
+  $links = 0;
+  foreach ($storage->loadMultiple($ids) as $paragraph) {
+    if (!$paragraph instanceof ParagraphInterface || !$paragraph->hasField('field_link') || $paragraph->get('field_link')->isEmpty()) {
+      continue;
+    }
+    $paragraph = $paragraph->getUntranslated();
+    $link = $paragraph->get('field_link')->first();
+    $title = trim((string) ($link->title ?? ''));
+    if ($title !== 'Povestea INDART') {
+      continue;
+    }
+    $paragraph->set('field_link', [
+      'uri' => 'internal:/despre-noi#poveste',
+      'title' => 'Povestea INDART',
+    ]);
+    $paragraph->setNewRevision(FALSE);
+    $paragraph->save();
+    if ($paragraph->hasTranslation('ru')) {
+      $translation = $paragraph->getTranslation('ru');
+      $translation->set('field_link', [
+        'uri' => 'internal:/o-nas#poveste',
+        'title' => 'История INDART',
+      ]);
+      $translation->save();
+    }
+    $links++;
+  }
+  if ($about instanceof NodeInterface) {
+    _indart_site_keep_alias($about, 'ro', '/despre-noi');
+    _indart_site_keep_alias($about, 'ru', '/o-nas');
+  }
+  $custom = _indart_site_page_by_alias('/mobila-la-comanda');
+  if ($custom instanceof NodeInterface) {
+    foreach ($custom->get('field_components') as $item) {
+      $paragraph = $item->entity;
+      if (!$paragraph instanceof ParagraphInterface || $paragraph->bundle() !== 'cta_banner') {
+        continue;
+      }
+      $paragraph = $paragraph->getUntranslated();
+      if (!str_contains((string) $paragraph->get('field_eyebrow')->value, 'Direcție separată')) {
+        continue;
+      }
+      $settings = $paragraph->getAllBehaviorSettings();
+      $settings['style_options']['eyebrow_space']['css_class'] = '1';
+      $paragraph->setAllBehaviorSettings($settings);
+      $paragraph->setNewRevision(FALSE);
+      $paragraph->save();
+    }
+  }
+  return "About details {$updated}, story links {$links}.";
 }

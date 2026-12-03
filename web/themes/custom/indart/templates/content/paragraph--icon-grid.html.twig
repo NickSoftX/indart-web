@@ -4,6 +4,9 @@
 {% set items = [] %}
 {% for item in paragraph.field_grid_items %}
   {% set entity = item.entity %}
+  {% if entity and entity.hasTranslation(indart_langcode()) %}
+    {% set entity = entity.getTranslation(indart_langcode()) %}
+  {% endif %}
   {% if entity %}
     {% set show_icon = entity.field_show_icon.value %}
     {% set icon_media = entity.field_icon_media.entity %}

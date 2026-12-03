@@ -18,6 +18,7 @@
 .ds-quality>div{background:#fff;padding:28px 26px 34px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
 .ds-quality h3{font-weight:400;font-size:24px;letter-spacing:-.04em;line-height:1.2}
 .ds-quality p,.ds-timeline p{font-size:14px;color:var(--muted);margin-top:10px}
+.ds-quality p{margin-top:16px}
 .ds-quality span{font-size:12px;font-weight:600;color:var(--lime-ink)}
 .ds-intro--reach .ds-intro__grid{margin-bottom:clamp(40px,5vw,80px)}
 .ds-intro__aside p{max-width:500px}
@@ -42,5 +43,5 @@
 @media (max-width:680px){.ds-intro-hero.ds-hero--lock{min-height:911.71875px;max-height:911.71875px}}
 @media (max-width:1100px) and (min-width:681px){html[lang="ru"] .ds-intro-hero.ds-hero--lock{min-height:1236.15625px;max-height:1236.15625px}}
 @media (max-width:680px){html[lang="ru"] .ds-intro-hero.ds-hero--lock{min-height:1013.578125px;max-height:1013.578125px}}
-@media (max-width:1100px) and (min-width:681px){section.ds-intro.ds-title--display{padding-bottom:calc(clamp(36px, 4vw, 64px) + 36px)}}
-@media (max-width:680px){.ds-timeline,.ds-quality{grid-template-columns:1fr}.ds-quality>div{min-height:0;gap:20px}html[lang="ru"] section[data-ds="story-timeline"]{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 40px)}html[lang="ru"] section[data-ds="quality"]{padding-bottom:calc(clamp(80px, 9.5vw, 150px) + 72px)}}
+@media (max-width:1100px) and (min-width:681px){section.ds-intro.ds-intro--reach{padding-bottom:calc(clamp(36px, 4vw, 64px) + 36px)}}
+@media (max-width:680px){.ds-timeline,.ds-quality{grid-template-columns:1fr}.ds-quality>div{min-height:0;gap:20px}}
