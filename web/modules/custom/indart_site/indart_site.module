@@ -207,13 +207,22 @@ function indart_site_normalize_lead_webform_form(array &$form, string $webformId
     $elements["source"]["#default_value"] = $source;
     $elements["source"]["#value"] = $source;
   }
-  if (isset($elements["topic"]) && ($elements["topic"]["#type"] ?? "") === "select") {
-    unset($elements["topic"]["#empty_option"], $elements["topic"]["#empty_value"]);
-    if (($elements["topic"]["#default_value"] ?? "") === "") {
+  if (isset($elements["topic"]) && is_array($elements["topic"])) {
+    $first = NULL;
+    if (($elements["topic"]["#type"] ?? "") === "select") {
+      unset($elements["topic"]["#empty_option"], $elements["topic"]["#empty_value"]);
       $first = array_key_first($elements["topic"]["#options"] ?? []);
-      if ($first !== NULL) {
-        $elements["topic"]["#default_value"] = $first;
-      }
+    }
+    if (($elements["topic"]["#default_value"] ?? "") === "" && $first !== NULL) {
+      $elements["topic"]["#default_value"] = $first;
+    }
+    if (($elements["topic"]["#value"] ?? "") === "" && $first !== NULL) {
+      $elements["topic"]["#value"] = $first;
+    }
+    // Product offer form keeps topic technical-only (hidden); other forms show it.
+    if ($webformId === "comanda") {
+      $elements["topic"]["#type"] = "hidden";
+      $elements["topic"]["#title_display"] = "invisible";
     }
   }
   if (isset($elements["page_url"]) && is_array($elements["page_url"])) {

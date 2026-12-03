@@ -13,20 +13,26 @@
     <section{{ attributes.addClass(['ds-cta-band', 'ds-section', lime ? 'ds-section--lime' : (flush ? 'ds-section--dark' : 'ds-section--soft'), 'ds-title--display' in attributes.class ? 'ds-cta-band--tall' : '', 'df']).setAttribute('data-ds', 'cta-band') }}>
       <div class="ds-wrap">
         <div>
-          {% if banner_eyebrow %}<p class="ds-eyebrow{{ lime ? ' ds-eyebrow--plain' : '' }}">{{ banner_eyebrow }}</p>{% endif %}
+          {% if banner_eyebrow %}<p class="ds-eyebrow{{ lime ? ' ds-eyebrow--plain' : '' }}"{{ lime ? ' style="margin-bottom:18px"' : '' }}>{{ banner_eyebrow }}</p>{% endif %}
           {% if banner_title %}
             {% set title_lines = banner_title|split('\n') %}
             <h2 class="{{ 'ds-title--display' in attributes.class ? 'ds-t-display' : 'ds-t-h2' }}">{% for line in title_lines %}{% if not loop.first %}<br>{% endif %}{% if 'ds-title--display' in attributes.class and loop.last and title_lines|length > 1 %}<em>{{ line }}</em>{% else %}{{ line }}{% endif %}{% endfor %}</h2>
           {% endif %}
         </div>
-        <div class="ds-btn-row">
+        {% if lime %}
           {% if cta.url or cta.label %}
-            <a class="ds-btn {{ flush ? 'ds-btn--lime' : 'ds-btn--dark' }}" href="{{ cta.url ?: cta.contact_url }}">{{ cta.label }}</a>
+            <a class="ds-btn ds-btn--dark" href="{{ cta.url ?: cta.contact_url }}">{{ cta.label }}</a>
           {% endif %}
-          {% if not lime and not flush %}
-            <a class="ds-btn" href="{{ cta.contact_url }}">{{ 'Vino în showroom'|t({}, {'context': 'indart'}) }}</a>
-          {% endif %}
-        </div>
+        {% else %}
+          <div class="ds-btn-row">
+            {% if cta.url or cta.label %}
+              <a class="ds-btn {{ flush ? 'ds-btn--lime' : 'ds-btn--dark' }}" href="{{ cta.url ?: cta.contact_url }}">{{ cta.label }}</a>
+            {% endif %}
+            {% if not flush %}
+              <a class="ds-btn" href="{{ cta.contact_url }}">{{ 'Vino în showroom'|t({}, {'context': 'indart'}) }}</a>
+            {% endif %}
+          </div>
+        {% endif %}
       </div>
     </section>
   {% elseif banner_image %}

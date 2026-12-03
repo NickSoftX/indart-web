@@ -1742,7 +1742,7 @@ function _indart_site_custom_page_components(object $faqTerm): array {
     'field_title' => "Hai să vorbim\ndespre spațiul tău.",
     'field_lead' => $html('<p>Spune-ne ce mobilier îți dorești, unde va fi amplasat și ce dimensiuni aproximative are spațiul.</p>'),
     'field_form_title' => 'Solicită o ofertă',
-    'field_webform' => ['target_id' => 'consultatie'],
+    'field_webform' => ['target_id' => 'calcul_pret'],
     'field_lead_source' => 'mobilier_la_comanda',
   ], [
     'field_eyebrow' => '06 / О вашем проекте',
@@ -5314,4 +5314,64 @@ function indart_site_deploy_import_ru_interface_strings(): string {
  */
 function indart_site_deploy_import_ru_interface_strings_retry(): string {
   return indart_site_deploy_import_ru_interface_strings();
+}
+
+/**
+ * Rebuild stage-3 landing pages from current prototype mappings.
+ */
+function indart_site_deploy_refresh_stage3_custom_kitchens(): string {
+  $customTerm = _indart_site_faq_term('Mobilier la comandă', 'Мебель на заказ');
+  $kitchenTerm = _indart_site_faq_term('Bucătării', 'Кухни');
+  $space = _indart_site_named_term('category', 'Bucătării', 'Кухни');
+  _indart_site_kitchen_projects($space);
+
+  $custom = _indart_site_page_by_alias('/mobila-la-comanda');
+  if ($custom instanceof NodeInterface) {
+    $custom->setTitle('Mobilier la comandă');
+    if ($custom->hasTranslation('ru')) {
+      $custom->getTranslation('ru')->setTitle('Мебель на заказ');
+    }
+    $custom->set('field_components', _indart_site_custom_page_components($customTerm));
+    $custom->setNewRevision(FALSE);
+    $custom->save();
+    _indart_site_keep_alias($custom, 'ro', '/mobila-la-comanda');
+    _indart_site_keep_alias($custom, 'ru', '/mebel-na-zakaz');
+  }
+
+  $kitchens = _indart_site_page_by_alias('/bucatarii');
+  if ($kitchens instanceof NodeInterface) {
+    $kitchens->setTitle('Bucătării la comandă');
+    if ($kitchens->hasTranslation('ru')) {
+      $kitchens->getTranslation('ru')->setTitle('Кухни на заказ');
+    }
+    $kitchens->set('field_components', _indart_site_kitchen_page_components($kitchenTerm, $space));
+    $kitchens->setNewRevision(FALSE);
+    $kitchens->save();
+    _indart_site_keep_alias($kitchens, 'ro', '/bucatarii');
+    _indart_site_keep_alias($kitchens, 'ru', '/kuhni');
+  }
+
+  drupal_flush_all_caches();
+  return 'stage-3 custom/kitchens pages refreshed from deploy builders';
+}
+
+/**
+ * Re-run stage-3 custom/kitchens refresh after template/content adjustments.
+ */
+function indart_site_deploy_refresh_stage3_custom_kitchens_retry(): string {
+  return indart_site_deploy_refresh_stage3_custom_kitchens();
+}
+
+/**
+ * Ensure stage-3 pages reflect latest form/template contracts.
+ */
+function indart_site_deploy_refresh_stage3_custom_kitchens_retry2(): string {
+  return indart_site_deploy_refresh_stage3_custom_kitchens();
+}
+
+/**
+ * Fine-tune stage-3 page text/content contracts after visual alignment changes.
+ */
+function indart_site_deploy_refresh_stage3_custom_kitchens_retry3(): string {
+  return indart_site_deploy_refresh_stage3_custom_kitchens();
 }

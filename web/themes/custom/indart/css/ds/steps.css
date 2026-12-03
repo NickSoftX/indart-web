@@ -4,5 +4,9 @@
 .ds-step__n{font-size:12px;font-weight:600;color:var(--lime-ink)}
 .ds-step h3{margin:30px 0 12px;font-weight:400;font-size:clamp(24px,2.3vw,36px);line-height:1.18;letter-spacing:-.05em}
 .ds-step p{font-size:14px;line-height:1.65;color:var(--muted);max-width:340px}
+.ds-section--dark .ds-step{border-color:#ffffff70}
+.ds-section--dark .ds-step__n{color:var(--lime)}
+.ds-section--dark .ds-step p{color:#c8cfc5}
+.ds-section--dark .ds-s-head__aside p{color:#c8cfc5}
 @media (max-width:1100px){.ds-steps{grid-template-columns:1fr 1fr}}
 @media (max-width:680px){.ds-steps,.ds-steps--3{grid-template-columns:1fr}.ds-step{min-height:0;padding-bottom:28px}.ds-step h3{margin-top:18px}}

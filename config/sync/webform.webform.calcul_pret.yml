@@ -28,6 +28,7 @@ elements: |-
     '#type': tel
     '#title': Telefon
     '#required': true
+    '#placeholder': '+373'
     '#pattern': '^(\+|00)?[0-9][0-9\s().-]{6,}$'
     '#wrapper_attributes':
       class:
@@ -35,38 +36,25 @@ elements: |-
     '#attributes':
       class:
         - in
-  category:
-    '#type': checkboxes
-    '#title': 'Ce doriți să comandați?'
+  topic:
+    '#type': select
+    '#title': 'Tipul mobilierului'
     '#title_display': before
     '#options':
-      bucatarie: Bucătărie
+      dulap: 'Dulap la comandă'
+      dressing: Dressing
+      living: 'Living / zonă TV'
       copii: 'Camera copiilor'
-      birou: 'Mobilier de birou'
-      hol: 'Holul de intrare'
-      dulapuri: 'Dulapuri, depozitare'
-      altceva: Altceva
-    '#wrapper_attributes':
-      class:
-        - row
-  attachment:
-    '#type': managed_file
-    '#title': 'Schiță sau fotografie'
-    '#description': ''
-    '#upload_location': 'private://calcul-pret'
-    '#file_extensions': 'jpg jpeg png webp pdf dwg dxf skp doc docx'
-    '#max_filesize': '20 MB'
-    '#required': false
-    '#upload_button_label': 'Încarcă fișierul'
+      birou: Birou
+      horeca: 'HoReCa / comercial'
     '#wrapper_attributes':
       class:
         - row
     '#attributes':
-      class:
-        - upload
+      aria-label: ' '
   message:
     '#type': textarea
-    '#title': 'Scurtă descriere'
+    '#title': 'Descrierea proiectului'
     '#rows': 3
     '#wrapper_attributes':
       class:
@@ -74,6 +62,7 @@ elements: |-
     '#attributes':
       class:
         - in
+      placeholder: 'Dimensiuni aproximative, materiale, termen…'
   language:
     '#type': hidden
     '#title': Limba
@@ -98,14 +87,14 @@ elements: |-
       aria-hidden: 'true'
   consent:
     '#type': checkbox
-    '#title': 'Sunt de acord cu prelucrarea datelor personale conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>'
+    '#title': 'Sunt de acord cu prelucrarea datelor conform <a href="/politica-de-confidentialitate">politicii de confidențialitate</a>.'
     '#required': true
     '#wrapper_attributes':
       class:
         - row
   actions:
     '#type': webform_actions
-    '#submit__label': Trimite
+    '#submit__label': 'Trimite solicitarea'
 css: ''
 javascript: ''
 settings:
@@ -357,6 +346,6 @@ handlers:
         page_url: page_url
         source: source
         variant_id: variant_id
-        category: category
+        category: topic
         attachment: attachment
 variants: {  }

@@ -17,7 +17,12 @@
           <div class="ds-media">
             {% if card.field_card_tag.value %}<span class="ds-card__tag">{{ card.field_card_tag.value }}</span>{% endif %}
             {% set card_sizes = 'cols-2' in attributes.class ? '50vw' : '(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw' %}
-            {{ card.field_card_image_media.entity ? indart_media(card.field_card_image_media.entity, 'card', {loading: 'lazy', sizes: '(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw', alt: card.field_card_title.value|default('')|replace({"\n": ' ', "\r": ''})|striptags|trim, alt_fallback: card.field_card_title.value|default('')|striptags|trim}) : '' }}
+            {% set card_alt = card.field_card_title.value|default('')|replace({"\n": ' ', "\r": ''})|striptags|trim %}
+            {% if indart_page_lead_source|default('') == 'mobilier_la_comanda' %}
+              {{ card.field_card_image_media.entity ? indart_plain_img(card.field_card_image_media.entity, {loading: 'lazy', alt: card_alt, alt_fallback: card_alt}) : '' }}
+            {% else %}
+              {{ card.field_card_image_media.entity ? indart_media(card.field_card_image_media.entity, 'card', {loading: 'lazy', sizes: '(max-width:680px) 50vw, (max-width:1100px) 33vw, 25vw', alt: card_alt, alt_fallback: card.field_card_title.value|default('')|striptags|trim}) : '' }}
+            {% endif %}
           </div>
           <div class="ds-card__row">
             <div>
@@ -25,7 +30,7 @@
               {% if card.field_card_title.value %}<h3>{{ card.field_card_title.value }}</h3>{% endif %}
               {% if card.field_card_subtitle.value %}<p>{{ card.field_card_subtitle.value }}</p>{% endif %}
             </div>
-            <span class="ds-card__arrow">↗</span>
+            <span class="ds-card__arrow ds-circle">↗</span>
           </div>
         </a>
       {% endif %}

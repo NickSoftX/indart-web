@@ -156,7 +156,7 @@ ds-heading:
       css/ds/heading.css: {}
 
 ds-cards:
-  version: 1.0.0
+  version: 1.0.2
   css:
     theme:
       css/ds/card-grid.css: {}
@@ -236,7 +236,7 @@ ds-studio:
     - indart/ds-intro
 
 ds-intro:
-  version: 1.0.0
+  version: 1.0.2
   css:
     theme:
       css/ds/intro.css: {}

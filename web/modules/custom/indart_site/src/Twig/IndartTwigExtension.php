@@ -51,6 +51,7 @@ final class IndartTwigExtension extends AbstractExtension {
       new TwigFunction('indart_lines', $this->lines(...)),
       new TwigFunction('indart_icon', $this->icon(...)),
       new TwigFunction('indart_media', $this->media(...)),
+      new TwigFunction('indart_plain_img', $this->plainImg(...)),
       new TwigFunction('indart_hero_poster', $this->heroPoster(...)),
       new TwigFunction('indart_product_hero', $this->productHero(...)),
       new TwigFunction('indart_hero_video_sources', $this->heroVideoSources(...)),
@@ -137,6 +138,24 @@ final class IndartTwigExtension extends AbstractExtension {
       return [];
     }
     return $this->mediaRenderBuilder->renderMediaMarkup($media, $this->langcode(), $preset !== '' ? $preset : NULL, $options);
+  }
+
+  /**
+   * Render a single img tag from media, without a picture wrapper.
+   *
+   * @param object|null $media
+   *   Media entity.
+   * @param array $options
+   *   Render options (alt, loading, fetchpriority).
+   *
+   * @return mixed
+   *   Img markup payload.
+   */
+  public function plainImg(?object $media, array $options = []): mixed {
+    if (!$media) {
+      return [];
+    }
+    return $this->mediaRenderBuilder->renderPlainImageMarkup($media, $this->langcode(), $options);
   }
 
   /**

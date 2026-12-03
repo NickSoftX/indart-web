@@ -57,12 +57,31 @@ function indart_preprocess_page(array &$variables): void {
   $variables["indart_dev_section_name"] = $sectionName;
   $variables["indart_hide_shell_header"] = $isSectionHarness && $sectionName !== "site-header";
   $variables["indart_hide_shell_footer"] = $isSectionHarness;
+
 }
 
 /**
  * Implements hook_preprocess_html().
  */
 function indart_preprocess_html(array &$variables): void {
+  $routeNode = \Drupal::routeMatch()->getParameter('node');
+  if ($routeNode instanceof NodeInterface && $routeNode->bundle() === 'page' && $routeNode->hasField('field_components')) {
+    foreach ($routeNode->get('field_components')->referencedEntities() as $paragraph) {
+      if (!$paragraph || !$paragraph->hasField('field_lead_source')) {
+        continue;
+      }
+      $source = trim((string) $paragraph->get('field_lead_source')->value);
+      if ($source === 'mobilier_la_comanda') {
+        $variables['attributes']['class'][] = 'page-custom-furniture';
+        break;
+      }
+      if ($source === 'bucatarii') {
+        $variables['attributes']['class'][] = 'page-kitchens';
+        break;
+      }
+    }
+  }
+
   $themePath = \Drupal::service("extension.list.theme")->getPath("indart");
   $themeHref = base_path() . $themePath;
   $href = $themeHref . "/fonts/montserrat/montserrat-400-latin-latinext-cyrillic.woff2";
@@ -210,6 +229,53 @@ function indart_preprocess_paragraph(array &$variables): void {
     $paragraph = $variables["paragraph"];
   }
 
+  $routeNode = \Drupal::routeMatch()->getParameter('node');
+  if (
+    $routeNode instanceof NodeInterface
+    && $routeNode->bundle() === 'page'
+  ) {
+    $pageLeadSource = _indart_page_lead_source($routeNode);
+    $variables['indart_page_lead_source'] = $pageLeadSource;
+    if (
+      $paragraph->bundle() === 'hero_banner'
+      && in_array($pageLeadSource, ['mobilier_la_comanda', 'bucatarii'], TRUE)
+    ) {
+    $pageNode = $routeNode->hasTranslation($langcode) ? $routeNode->getTranslation($langcode) : $routeNode;
+    $variables['indart_inline_crumbs'] = [
+      ['text' => $langcode === 'ru' ? 'Главная' : 'Principala', 'url' => Url::fromRoute('<front>')->toString()],
+      ['text' => (string) $pageNode->label(), 'url' => ''],
+    ];
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_breadcrumb().
+ */
+function indart_preprocess_breadcrumb(array &$variables): void {
+  $routeNode = \Drupal::routeMatch()->getParameter('node');
+  if (
+    $routeNode instanceof NodeInterface
+    && $routeNode->bundle() === 'page'
+    && in_array(_indart_page_lead_source($routeNode), ['mobilier_la_comanda', 'bucatarii'], TRUE)
+  ) {
+    $variables['breadcrumb'] = [];
+  }
+}
+
+/**
+ * Resolve page lead source from component paragraphs.
+ */
+function _indart_page_lead_source(NodeInterface $node): string {
+  if (!$node->hasField('field_components')) {
+    return '';
+  }
+  foreach ($node->get('field_components')->referencedEntities() as $paragraph) {
+    if ($paragraph && $paragraph->hasField('field_lead_source')) {
+      return trim((string) $paragraph->get('field_lead_source')->value);
+    }
+  }
+  return '';
 }
 
 

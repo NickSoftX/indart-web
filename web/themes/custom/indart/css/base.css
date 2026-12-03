@@ -67,9 +67,9 @@ a:hover .ds-media img,.ds-media--hover:hover img{transform:scale(1.04)}
 .ds-btn--white:hover{background:#fff;border-color:#fff;color:var(--ink)}
 .ds-btn--block{width:100%}
 .ds-btn-row{display:flex;flex-wrap:wrap;gap:12px}
-.ds-circle{flex:none;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--ink);font-size:20px;transition:background .2s,border-color .2s}
-.ds-card__arrow,.ds-circle{font-size:20px;min-width:20px}
-a:hover .ds-circle{background:var(--lime);border-color:var(--lime)}
+.ds-circle,.circle{flex:none;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--ink);font-size:20px;transition:background .2s,border-color .2s}
+.ds-card__arrow,.ds-circle,.circle{font-size:20px;min-width:20px}
+a:hover .ds-circle,a:hover .circle{background:var(--lime);border-color:var(--lime)}
 .ds-link{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:6px}
 .ds-link::after{content:"↗"}
 .ds-link:hover{color:var(--lime-ink)}

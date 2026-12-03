@@ -176,6 +176,23 @@
     });
   };
 
+  const ensureFaqDefaultOpen = (scope) => {
+    const wraps = scope.querySelectorAll("[data-ds='faq'] .ds-acc");
+    wraps.forEach((wrap) => {
+      if (!(wrap instanceof HTMLElement)) {
+        return;
+      }
+      const rows = Array.from(wrap.querySelectorAll("details"));
+      if (rows.length === 0) {
+        return;
+      }
+      const hasOpen = rows.some((row) => row.hasAttribute("open"));
+      if (!hasOpen) {
+        rows[0].setAttribute("open", "open");
+      }
+    });
+  };
+
   const initSlider = (slider) => {
     const track = slider.querySelector(".slider__track");
     const prev = slider.querySelector(".slider__btn--prev");
@@ -622,6 +639,16 @@
     attach(context) {
       once("indart-cf-consult-dialog", "#cfConsultDialog", context).forEach(() => {
         initConsultDialog();
+      });
+    },
+  };
+
+  Drupal.behaviors.indartDsFaqDefaults = {
+    attach(context) {
+      once("indart-ds-faq-default-open", "main", context).forEach((root) => {
+        if (root instanceof HTMLElement) {
+          ensureFaqDefaultOpen(root);
+        }
       });
     },
   };

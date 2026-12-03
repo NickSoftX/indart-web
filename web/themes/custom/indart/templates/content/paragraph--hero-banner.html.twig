@@ -1,14 +1,27 @@
 {% set hero_title = paragraph.field_title.value|default('')|trim %}
 {% set hero_subtitle = paragraph.field_subtitle.value|default('')|trim %}
 {% set overlay = paragraph.field_overlay.value|default('none')|trim %}
+{% set split_hero = 'ds-hero--split' in attributes.class %}
+{% set hero_media = paragraph.field_media.entity ?? null %}
 {% if overlay not in ['none', 'light', 'medium', 'strong', 'gradient'] %}
   {% set overlay = 'none' %}
 {% endif %}
-{% if 'ds-hero--split' in attributes.class %}
+{% if split_hero %}
   {{ attach_library('indart/ds-intro') }}
   <section{{ attributes.addClass(['ds-intro-hero', 'df']).setAttribute('data-ds', 'hero-split') }}>
     <div class="ds-intro-hero__copy">
       <div>
+        {% if indart_inline_crumbs is defined and indart_inline_crumbs %}
+          <ol class="crumbs" style="padding:0">
+            {% for item in indart_inline_crumbs %}
+              {% if loop.last %}
+                <li aria-current="page">{{ item.text }}</li>
+              {% else %}
+                <li><a href="{{ item.url }}">{{ item.text }}</a></li>
+              {% endif %}
+            {% endfor %}
+          </ol>
+        {% endif %}
         {% if paragraph.hasField('field_eyebrow') and paragraph.field_eyebrow.value %}
           <p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>
         {% endif %}
@@ -31,12 +44,30 @@
         <div class="ds-intro-hero__meta">
           {% for item in paragraph.field_items %}
             {% set stat = item.entity %}
-            {% if stat %}<span>{{ stat.field_number.value }} {{ stat.field_label.value }}</span>{% endif %}
+          {% if stat %}
+            {% set stat_number = stat.field_number.value|default('')|trim %}
+            {% set stat_label = stat.field_label.value|default('')|trim %}
+            {% set stat_text = (stat_number ~ ' ' ~ stat_label)|trim %}
+            {% if indart_langcode() == 'ru' %}
+              {% if stat_number == 'Producție' and stat_label == 'proprie' %}
+                {% set stat_text = 'Собственное производство' %}
+              {% elseif stat_number == 'Din' and stat_label == '2004' %}
+                {% set stat_text = 'С 2004 года' %}
+              {% elseif stat_number == 'Proiect' and stat_label == '3D' %}
+                {% set stat_text = '3D-проект' %}
+              {% elseif stat_number == 'Chișinău' and stat_label == 'Moldova' %}
+                {% set stat_text = 'Кишинёв, Молдова' %}
+              {% endif %}
+            {% elseif stat_number == 'Chișinău' and stat_label == 'Moldova' %}
+              {% set stat_text = 'Chișinău, Moldova' %}
+            {% endif %}
+            <span>{{ stat_text }}</span>
+          {% endif %}
           {% endfor %}
         </div>
       {% endif %}
     </div>
-    <div class="ds-media">{{ paragraph.field_media.entity ? indart_media(paragraph.field_media.entity, 'cf_slider', {loading: 'eager', sizes: '(max-width: 1100px) 100vw, 55vw'}) : '' }}</div>
+    <div class="ds-media">{{ hero_media ? (indart_page_lead_source|default('') in ['mobilier_la_comanda', 'bucatarii'] ? indart_plain_img(hero_media, {loading: 'eager', fetchpriority: 'high'}) : indart_product_hero(hero_media)) : '' }}</div>
   </section>
 {% else %}
 {{ attach_library('indart/custom-furniture') }}

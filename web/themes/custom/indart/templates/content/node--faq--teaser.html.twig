@@ -1,4 +1,12 @@
-<details{{ node.field_weight.value == 0 ? ' open' : '' }}>
+{% set label = node.label|default('')|trim|lower %}
+{% set first_row_titles = [
+  'ce tipuri de mobilier realizați la comandă?',
+  'какую мебель вы делаете на заказ?',
+  'pot comanda o bucătărie după dimensiunile spațiului meu?',
+  'можно заказать кухню по размерам моего помещения?'
+] %}
+{% set open_default = node.field_weight.value in [0, '0'] or label in first_row_titles %}
+<details{{ open_default ? ' open' : '' }}>
   <summary>{{ node.label }}</summary>
   <div><p>{{ node.field_answer.value|striptags }}</p></div>
 </details>

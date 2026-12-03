@@ -13,6 +13,8 @@
 html[lang="ru"] .ds-section--soft .ds-facts{margin-bottom:0}
 .ds-facts b{display:block;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
 .ds-facts span{font-size:13px;line-height:1.6;color:var(--muted)}
+.ds-facts--big b{font-weight:400;font-size:clamp(34px,3vw,48px);letter-spacing:-.06em;text-transform:none;margin-bottom:4px}
+.ds-facts--big span{font-size:13px;line-height:1.6;font-weight:400;letter-spacing:0;color:var(--muted);text-transform:none}
 .ds-kitchen__grid{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,.64fr);gap:14px}
 .ds-kitchen__grid .ds-media{height:clamp(500px,52vw,820px)}
 .ds-kitchen__aside{background:var(--lime);padding:clamp(28px,3.8vw,62px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}

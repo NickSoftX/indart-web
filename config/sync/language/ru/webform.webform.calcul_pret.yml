@@ -15,44 +15,32 @@ elements: |-
     '#type': tel
     '#title': Телефон
     '#required': true
+    '#placeholder': '+373'
     '#wrapper_attributes':
       class:
         - row
     '#attributes':
       class:
         - in
-  category:
-    '#type': checkboxes
-    '#title': 'Что вы хотите заказать?'
+  topic:
+    '#type': select
+    '#title': 'Тип мебели'
     '#title_display': before
     '#options':
-      bucatarie: Кухня
+      dulap: 'Шкаф на заказ'
+      dressing: Гардеробная
+      living: 'Гостиная / ТВ-зона'
       copii: 'Детская комната'
-      birou: 'Офисная мебель'
-      hol: Прихожая
-      dulapuri: 'Шкафы, хранение'
-      altceva: Другое
-    '#wrapper_attributes':
-      class:
-        - row
-  attachment:
-    '#type': managed_file
-    '#title': 'эскиз или фото'
-    '#description': ''
-    '#upload_location': 'private://calcul-pret'
-    '#file_extensions': 'jpg jpeg png webp pdf dwg dxf skp doc docx'
-    '#max_filesize': '20 MB'
-    '#required': false
-    '#upload_button_label': 'Загрузите файл'
+      birou: Кабинет
+      horeca: 'HoReCa / коммерция'
     '#wrapper_attributes':
       class:
         - row
     '#attributes':
-      class:
-        - upload
+      aria-label: ' '
   message:
     '#type': textarea
-    '#title': 'Краткое описание'
+    '#title': 'Описание проекта'
     '#rows': 3
     '#wrapper_attributes':
       class:
@@ -60,6 +48,7 @@ elements: |-
     '#attributes':
       class:
         - in
+      placeholder: 'Примерные размеры, материалы, сроки…'
   language:
     '#type': hidden
     '#title': Язык
@@ -84,13 +73,13 @@ elements: |-
       aria-hidden: 'true'
   consent:
     '#type': checkbox
-    '#title': 'Я согласен(на) на обработку персональных данных согласно <a href="/ru/politika-konfidentsialnosti">политике конфиденциальности</a>'
+    '#title': 'Я согласен(-на) на обработку данных согласно <a href="/ru/politika-konfidentsialnosti">политике конфиденциальности</a>.'
     '#required': true
     '#wrapper_attributes':
       class:
         - row
   actions:
     '#type': webform_actions
-    '#submit__label': Отправить
+    '#submit__label': 'Отправить заявку'
 settings:
   confirmation_message: '<div class="ds-form__thanks"><div><h3>Спасибо</h3><p>Дизайнер INDART свяжется с вами, чтобы уточнить детали.</p></div></div>'
