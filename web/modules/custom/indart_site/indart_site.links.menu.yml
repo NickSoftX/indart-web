@@ -1,3 +1,10 @@
+indart_site.editor_dashboard:
+  title: 'De unde începi'
+  description: 'Pagini, produse, categorii și setările site-ului.'
+  route_name: indart_site.editor_dashboard
+  parent: system.admin
+  weight: -50
+
 indart_site.settings:
   title: 'INDART site settings'
   description: 'Manage footer contacts and messenger links for the INDART theme.'

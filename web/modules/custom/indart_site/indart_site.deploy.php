@@ -6432,6 +6432,30 @@ function indart_site_deploy_component_library_ui(): string {
  * Design text uses the simple editor. Legal pages keep their tables.
  */
 /**
+ * The editor's admin language is Russian, and the new interface strings are imported.
+ */
+function indart_site_deploy_editor_dashboard(): string {
+  $updated = 0;
+  $users = \Drupal::entityTypeManager()->getStorage('user')->loadMultiple();
+  foreach ($users as $user) {
+    if (!$user->hasRole('editor') || $user->hasPermission('administer site configuration')) {
+      continue;
+    }
+    if ($user->getPreferredLangcode() === 'ru' && $user->getPreferredAdminLangcode() === 'ru') {
+      continue;
+    }
+    $user->set('preferred_langcode', 'ru');
+    $user->set('preferred_admin_langcode', 'ru');
+    $user->save();
+    $updated++;
+  }
+  $imported = indart_site_deploy_import_ru_interface_strings();
+  _indart_site_interface_string('De unde începi', 'ru', 'С чего начать');
+  _indart_site_interface_string('Setări site', 'ru', 'Настройки сайта');
+  return "Limba editorilor: {$updated}. {$imported}";
+}
+
+/**
  * Existing pages, products and terms keep their published state in moderation.
  */
 function indart_site_deploy_moderation_states(): string {

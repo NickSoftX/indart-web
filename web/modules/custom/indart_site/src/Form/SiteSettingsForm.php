@@ -121,145 +121,145 @@ final class SiteSettingsForm extends ConfigFormBase {
 
     $form["chrome"] = [
       "#type" => "details",
-      "#title" => $this->t("Header and footer"),
+      "#title" => $this->t("Antet și subsol", [], ["context" => "indart"]),
       "#open" => TRUE,
     ];
     $form["chrome"]["chrome_topbar_text"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Top bar text"),
+      "#title" => $this->t("Telefoanele din bara de sus", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.topbar_text") ?? "",
     ];
     $form["chrome"]["chrome_hours_label"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Opening hours label"),
+      "#title" => $this->t("Program", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.hours_label") ?? "",
     ];
     $form["chrome"]["chrome_cta_label"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Header CTA label"),
+      "#title" => $this->t("Textul butonului din antet", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.cta_label") ?? "",
     ];
     $form["chrome"]["chrome_cta_fragment"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Header CTA URL fragment"),
-      "#description" => $this->t("Appended to the contact page URL, without #. Example: mesaj"),
+      "#title" => $this->t("Ancora butonului", [], ["context" => "indart"]),
+      "#description" => $this->t("Se adaugă la pagina de contact, fără #. Exemplu: mesaj", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.cta_fragment") ?? "mesaj",
     ];
     $form["chrome"]["chrome_logo_label"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Logo label"),
+      "#title" => $this->t("Textul logo-ului", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.logo_label") ?? "",
     ];
     $form["chrome"]["chrome_visit_address"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Visit address"),
+      "#title" => $this->t("Adresa de vizită", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.visit_address") ?? "",
     ];
     $form["chrome"]["chrome_manifest_line"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Manifest line"),
+      "#title" => $this->t("Rândul de sub cifre", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.manifest_line") ?? "",
     ];
     $form["chrome"]["chrome_footer_brand"] = [
       "#type" => "textarea",
-      "#title" => $this->t("Footer brand text"),
+      "#title" => $this->t("Textul din subsol", [], ["context" => "indart"]),
       "#rows" => 3,
       "#default_value" => $config->get("chrome.footer_brand") ?? "",
     ];
     $form["chrome"]["chrome_skip_label"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Skip to content label"),
+      "#title" => $this->t("Textul „sari la conținut”", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.skip_label") ?? "",
     ];
     $form["chrome"]["chrome_menu_open_label"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Open menu label"),
+      "#title" => $this->t("Textul de deschidere a meniului", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.menu_open_label") ?? "",
     ];
     $form["chrome"]["chrome_menu_close_label"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Close menu label"),
+      "#title" => $this->t("Textul de închidere a meniului", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.menu_close_label") ?? "",
     ];
     $form["chrome"]["chrome_nav_label"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Main navigation label"),
+      "#title" => $this->t("Eticheta meniului", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.nav_label") ?? "",
     ];
     $form["chrome"]["chrome_drawer_nav_label"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Mobile navigation label"),
+      "#title" => $this->t("Eticheta meniului pe mobil", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.drawer_nav_label") ?? "",
     ];
     $form["chrome"]["chrome_messenger_toggle"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Messenger toggle label"),
+      "#title" => $this->t("Textul butonului de mesaje", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.messenger_toggle") ?? "",
     ];
     $form["chrome"]["chrome_messenger_call"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Messenger call label"),
+      "#title" => $this->t("Textul apelului", [], ["context" => "indart"]),
       "#default_value" => $config->get("chrome.messenger_call") ?? "",
     ];
 
     $form["messenger"] = [
       "#type" => "details",
-      "#title" => $this->t("Messenger links"),
+      "#title" => $this->t("Messengers", [], ["context" => "indart"]),
       "#open" => TRUE,
     ];
     $form["messenger"]["messenger_viber"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Viber number"),
-      "#description" => $this->t("Example: +37367200500"),
+      "#title" => $this->t("Număr Viber", [], ["context" => "indart"]),
+      "#description" => $this->t("Exemplu: +37367200500", [], ["context" => "indart"]),
       "#default_value" => $config->get("messenger.viber") ?? "",
     ];
     $form["messenger"]["messenger_whatsapp"] = [
       "#type" => "textfield",
-      "#title" => $this->t("WhatsApp number"),
-      "#description" => $this->t("Example: 37367200500"),
+      "#title" => $this->t("Număr WhatsApp", [], ["context" => "indart"]),
+      "#description" => $this->t("Exemplu: 37367200500", [], ["context" => "indart"]),
       "#default_value" => $config->get("messenger.whatsapp") ?? "",
     ];
     $form["messenger"]["messenger_telegram"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Telegram username"),
-      "#description" => $this->t("Example: indart"),
+      "#title" => $this->t("Nume Telegram", [], ["context" => "indart"]),
+      "#description" => $this->t("Exemplu: indart", [], ["context" => "indart"]),
       "#default_value" => $config->get("messenger.telegram") ?? "",
     ];
 
     $legal = is_array($config->get("legal")) ? $config->get("legal") : [];
     $form["legal"] = [
       "#type" => "details",
-      "#title" => $this->t("Legal details"),
+      "#title" => $this->t("Date juridice", [], ["context" => "indart"]),
       "#open" => TRUE,
     ];
     $form["legal"]["legal_company_name"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Company name"),
+      "#title" => $this->t("Denumirea firmei", [], ["context" => "indart"]),
       "#default_value" => (string) ($legal["company_name"] ?? ""),
     ];
     $form["legal"]["legal_tax_id"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Tax ID"),
+      "#title" => $this->t("Cod fiscal", [], ["context" => "indart"]),
       "#default_value" => (string) ($legal["tax_id"] ?? ""),
     ];
     $form["legal"]["legal_vat_id"] = [
       "#type" => "textfield",
-      "#title" => $this->t("VAT ID"),
+      "#title" => $this->t("Cod TVA", [], ["context" => "indart"]),
       "#default_value" => (string) ($legal["vat_id"] ?? ""),
     ];
     $form["legal"]["legal_address"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Address"),
+      "#title" => $this->t("Adresă", [], ["context" => "indart"]),
       "#default_value" => (string) ($legal["address"] ?? ""),
     ];
     $form["legal"]["legal_legal_address"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Legal address"),
+      "#title" => $this->t("Adresă juridică", [], ["context" => "indart"]),
       "#default_value" => (string) ($legal["legal_address"] ?? ""),
     ];
     $form["legal"]["legal_bank"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Bank"),
+      "#title" => $this->t("Bancă", [], ["context" => "indart"]),
       "#default_value" => (string) ($legal["bank"] ?? ""),
     ];
     $form["legal"]["legal_iban"] = [
@@ -269,7 +269,7 @@ final class SiteSettingsForm extends ConfigFormBase {
     ];
     $form["legal"]["legal_bank_code"] = [
       "#type" => "textfield",
-      "#title" => $this->t("Bank code"),
+      "#title" => $this->t("Cod bancar", [], ["context" => "indart"]),
       "#default_value" => (string) ($legal["bank_code"] ?? ""),
     ];
 
@@ -294,6 +294,10 @@ final class SiteSettingsForm extends ConfigFormBase {
       "#required" => TRUE,
     ];
 
+    if (!$this->currentUser()->hasPermission("administer site configuration")) {
+      unset($form["site"], $form["notifications"], $form["image_quality"], $form["erp"]);
+    }
+
     return parent::buildForm($form, $form_state);
   }
 
@@ -301,14 +305,24 @@ final class SiteSettingsForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $managerEmails = array_values(array_filter(array_map("trim", preg_split("/\\R+/", (string) $form_state->getValue("manager_emails")) ?: [])));
+    $config = $this->configFactory()->getEditable("indart_site.settings");
+    if ($this->currentUser()->hasPermission("administer site configuration")) {
+      $managerEmails = array_values(array_filter(array_map("trim", preg_split("/\\R+/", (string) $form_state->getValue("manager_emails")) ?: [])));
+      $config
+        ->set("contact_page_uuid", $this->uuidFromNid($form_state->getValue("contact_page")))
+        ->set("catalog_page_uuid", $this->uuidFromNid($form_state->getValue("catalog_page")))
+        ->set("custom_furniture_page_uuid", $this->uuidFromNid($form_state->getValue("custom_furniture_page")))
+        ->set("materials_page_uuid", $this->uuidFromNid($form_state->getValue("materials_page")))
+        ->set("portfolio_page_uuid", $this->uuidFromNid($form_state->getValue("portfolio_page")))
+        ->set("show_language_switcher", (bool) $form_state->getValue("show_language_switcher"))
+        ->set("manager_emails", $managerEmails)
+        ->set("image_quality.webp", (int) $form_state->getValue("image_quality_webp"))
+        ->set("image_quality.avif", (int) $form_state->getValue("image_quality_avif"))
+        ->set("erp.endpoint_url", (string) $form_state->getValue("erp_endpoint_url"))
+        ->set("erp.timeout", (int) $form_state->getValue("erp_timeout"));
+    }
 
-    $this->configFactory()->getEditable("indart_site.settings")
-      ->set("contact_page_uuid", $this->uuidFromNid($form_state->getValue("contact_page")))
-      ->set("catalog_page_uuid", $this->uuidFromNid($form_state->getValue("catalog_page")))
-      ->set("custom_furniture_page_uuid", $this->uuidFromNid($form_state->getValue("custom_furniture_page")))
-      ->set("materials_page_uuid", $this->uuidFromNid($form_state->getValue("materials_page")))
-      ->set("portfolio_page_uuid", $this->uuidFromNid($form_state->getValue("portfolio_page")))
+    $config
       ->set("legal.company_name", (string) $form_state->getValue("legal_company_name"))
       ->set("legal.tax_id", (string) $form_state->getValue("legal_tax_id"))
       ->set("legal.vat_id", (string) $form_state->getValue("legal_vat_id"))
@@ -317,7 +331,6 @@ final class SiteSettingsForm extends ConfigFormBase {
       ->set("legal.bank", (string) $form_state->getValue("legal_bank"))
       ->set("legal.iban", (string) $form_state->getValue("legal_iban"))
       ->set("legal.bank_code", (string) $form_state->getValue("legal_bank_code"))
-      ->set("show_language_switcher", (bool) $form_state->getValue("show_language_switcher"))
       ->set("chrome.topbar_text", (string) $form_state->getValue("chrome_topbar_text"))
       ->set("chrome.hours_label", (string) $form_state->getValue("chrome_hours_label"))
       ->set("chrome.cta_label", (string) $form_state->getValue("chrome_cta_label"))
@@ -333,14 +346,9 @@ final class SiteSettingsForm extends ConfigFormBase {
       ->set("chrome.drawer_nav_label", (string) $form_state->getValue("chrome_drawer_nav_label"))
       ->set("chrome.messenger_toggle", (string) $form_state->getValue("chrome_messenger_toggle"))
       ->set("chrome.messenger_call", (string) $form_state->getValue("chrome_messenger_call"))
-      ->set("manager_emails", $managerEmails)
-      ->set("image_quality.webp", (int) $form_state->getValue("image_quality_webp"))
-      ->set("image_quality.avif", (int) $form_state->getValue("image_quality_avif"))
       ->set("messenger.viber", (string) $form_state->getValue("messenger_viber"))
       ->set("messenger.whatsapp", (string) $form_state->getValue("messenger_whatsapp"))
       ->set("messenger.telegram", (string) $form_state->getValue("messenger_telegram"))
-      ->set("erp.endpoint_url", (string) $form_state->getValue("erp_endpoint_url"))
-      ->set("erp.timeout", (int) $form_state->getValue("erp_timeout"))
       ->save();
     parent::submitForm($form, $form_state);
   }

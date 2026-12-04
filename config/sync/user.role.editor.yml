@@ -28,12 +28,15 @@ dependencies:
     - path
     - system
     - taxonomy
+    - toolbar
+    - webform
 id: editor
 label: Editor
 weight: 4
 is_admin: false
 permissions:
   - 'access administration pages'
+  - 'access toolbar'
   - 'access taxonomy overview'
   - 'clone page content'
   - 'access content overview'
@@ -99,10 +102,12 @@ permissions:
   - 'use text format basic_html'
   - 'use text format editor_simple'
   - 'view all revisions'
+  - 'view the administration theme'
   - 'view all taxonomy revisions'
   - 'view any unpublished content'
   - 'view latest version'
   - 'view faq revisions'
+  - 'view any webform submission'
   - 'view media'
   - 'view page revisions'
   - 'view product revisions'

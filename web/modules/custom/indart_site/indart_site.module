@@ -209,6 +209,9 @@ function indart_site_form_alter(array &$form, FormStateInterface $form_state, st
   indart_site_spec_default_select($form, $form_state);
   indart_site_page_form($form, $form_state, $form_id);
   indart_site_revision_revert_form($form, $form_id);
+  if ($form_id === 'user_login_form') {
+    $form['#submit'][] = 'indart_site_editor_login_redirect';
+  }
   $form['#after_build'][] = 'indart_site_translation_form_after_build';
   if ($form_id === 'layout_paragraphs_delete_component_form') {
     $form['confirm']['#markup'] = t('Ștergi această secțiune? Dispare de pe pagină. O poți aduce înapoi din versiunea anterioară.', [], ['context' => 'indart']);
@@ -235,6 +238,16 @@ function indart_site_entity_build_defaults_alter(array &$build, \Drupal\Core\Ent
     return;
   }
   $build['#access'] = FALSE;
+}
+
+/**
+ * An editor lands on the start page. An administrator keeps the usual destination.
+ */
+function indart_site_editor_login_redirect(array &$form, FormStateInterface $form_state): void {
+  $account = \Drupal::currentUser();
+  if ($account->hasPermission('access content overview') && !$account->hasPermission('administer site configuration')) {
+    $form_state->setRedirect('indart_site.editor_dashboard');
+  }
 }
 
 /**

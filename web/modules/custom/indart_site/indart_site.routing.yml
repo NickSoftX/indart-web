@@ -1,7 +1,17 @@
+indart_site.editor_dashboard:
+  path: '/admin/indart'
+  defaults:
+    _controller: '\Drupal\indart_site\Controller\EditorDashboardController::build'
+    _title_callback: '\Drupal\indart_site\Controller\EditorDashboardController::title'
+  requirements:
+    _permission: 'access content overview'
+  options:
+    _admin_route: TRUE
+
 indart_site.settings:
   path: '/admin/config/indart/site-settings'
   defaults:
     _form: '\Drupal\indart_site\Form\SiteSettingsForm'
-    _title: 'INDART Site Settings'
+    _title: 'Setări site'
   requirements:
     _permission: 'administer indart site settings'

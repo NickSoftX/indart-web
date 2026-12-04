@@ -927,3 +927,175 @@ msgstr "Сохранённое расположение"
 msgctxt "indart"
 msgid "Cuvânt evidențiat"
 msgstr "Выделенное слово"
+
+msgctxt "indart"
+msgid "De unde începi"
+msgstr "С чего начать"
+
+msgctxt "indart"
+msgid "Pagini"
+msgstr "Страницы"
+
+msgctxt "indart"
+msgid "Produse"
+msgstr "Товары"
+
+msgctxt "indart"
+msgid "Categorii"
+msgstr "Категории"
+
+msgctxt "indart"
+msgid "Proiecte portofoliu"
+msgstr "Проекты портфолио"
+
+msgctxt "indart"
+msgid "Țesături"
+msgstr "Ткани"
+
+msgctxt "indart"
+msgid "Întrebări frecvente"
+msgstr "Частые вопросы"
+
+msgctxt "indart"
+msgid "Showroom-uri"
+msgstr "Шоурумы"
+
+msgctxt "indart"
+msgid "Meniuri"
+msgstr "Меню"
+
+msgctxt "indart"
+msgid "Leaduri"
+msgstr "Заявки"
+
+msgctxt "indart"
+msgid "Setări site"
+msgstr "Настройки сайта"
+
+msgctxt "indart"
+msgid "Antet și subsol"
+msgstr "Шапка и подвал"
+
+msgctxt "indart"
+msgid "Telefoanele din bara de sus"
+msgstr "Телефоны в верхней строке"
+
+msgctxt "indart"
+msgid "Program"
+msgstr "График работы"
+
+msgctxt "indart"
+msgid "Textul butonului din antet"
+msgstr "Текст кнопки в шапке"
+
+msgctxt "indart"
+msgid "Ancora butonului"
+msgstr "Якорь кнопки"
+
+msgctxt "indart"
+msgid "Se adaugă la pagina de contact, fără #. Exemplu: mesaj"
+msgstr "Добавляется к странице контактов, без #. Пример: mesaj"
+
+msgctxt "indart"
+msgid "Textul logo-ului"
+msgstr "Текст логотипа"
+
+msgctxt "indart"
+msgid "Adresa de vizită"
+msgstr "Адрес шоурума"
+
+msgctxt "indart"
+msgid "Rândul de sub cifre"
+msgstr "Строка под цифрами"
+
+msgctxt "indart"
+msgid "Textul din subsol"
+msgstr "Текст в подвале"
+
+msgctxt "indart"
+msgid "Textul „sari la conținut”"
+msgstr "Текст «перейти к содержанию»"
+
+msgctxt "indart"
+msgid "Textul de deschidere a meniului"
+msgstr "Текст открытия меню"
+
+msgctxt "indart"
+msgid "Textul de închidere a meniului"
+msgstr "Текст закрытия меню"
+
+msgctxt "indart"
+msgid "Eticheta meniului"
+msgstr "Подпись меню"
+
+msgctxt "indart"
+msgid "Eticheta meniului pe mobil"
+msgstr "Подпись меню на телефоне"
+
+msgctxt "indart"
+msgid "Textul butonului de mesaje"
+msgstr "Текст кнопки сообщений"
+
+msgctxt "indart"
+msgid "Textul apelului"
+msgstr "Текст звонка"
+
+msgctxt "indart"
+msgid "Messengers"
+msgstr "Мессенджеры"
+
+msgctxt "indart"
+msgid "Număr Viber"
+msgstr "Номер Viber"
+
+msgctxt "indart"
+msgid "Exemplu: +37367200500"
+msgstr "Пример: +37367200500"
+
+msgctxt "indart"
+msgid "Număr WhatsApp"
+msgstr "Номер WhatsApp"
+
+msgctxt "indart"
+msgid "Exemplu: 37367200500"
+msgstr "Пример: 37367200500"
+
+msgctxt "indart"
+msgid "Nume Telegram"
+msgstr "Имя в Telegram"
+
+msgctxt "indart"
+msgid "Exemplu: indart"
+msgstr "Пример: indart"
+
+msgctxt "indart"
+msgid "Date juridice"
+msgstr "Юридические данные"
+
+msgctxt "indart"
+msgid "Denumirea firmei"
+msgstr "Название компании"
+
+msgctxt "indart"
+msgid "Cod fiscal"
+msgstr "Фискальный код"
+
+msgctxt "indart"
+msgid "Cod TVA"
+msgstr "Код НДС"
+
+msgctxt "indart"
+msgid "Adresă"
+msgstr "Адрес"
+
+msgctxt "indart"
+msgid "Adresă juridică"
+msgstr "Юридический адрес"
+
+msgctxt "indart"
+msgid "Bancă"
+msgstr "Банк"
+
+msgctxt "indart"
+msgid "Cod bancar"
+msgstr "Код банка"

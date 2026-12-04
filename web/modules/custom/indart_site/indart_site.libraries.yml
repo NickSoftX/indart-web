@@ -1,3 +1,9 @@
+editor_dashboard:
+  version: 1.0.0
+  css:
+    theme:
+      css/editor-dashboard.css: {}
+
 mercury_admin:
   version: 1.2.0
   css:
