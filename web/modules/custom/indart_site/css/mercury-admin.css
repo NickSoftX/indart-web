@@ -158,7 +158,6 @@
   border-color: #111;
 }
 
-/* The Mercury page template has no .page-wrapper, so the preview collapses. */
 html:has(body.me-edit-screen),
 body.me-edit-screen {
   height: 100%;
