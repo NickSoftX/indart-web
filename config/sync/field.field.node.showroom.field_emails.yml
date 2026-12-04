@@ -9,8 +9,8 @@ id: node.showroom.field_emails
 field_name: field_emails
 entity_type: node
 bundle: showroom
-label: Emails
-description: ''
+label: Email
+description: 'Adresa de email afișată lângă telefon.'
 required: false
 translatable: true
 default_value: {  }

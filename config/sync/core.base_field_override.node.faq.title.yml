@@ -1,0 +1,18 @@
+uuid: 7b1c4e90-2a58-4d6f-8c31-0e9a5b7d4f12
+langcode: ro
+status: true
+dependencies:
+  config:
+    - node.type.faq
+id: node.faq.title
+field_name: title
+entity_type: node
+bundle: faq
+label: Întrebare
+description: 'Întrebarea, așa cum o citește vizitatorul.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

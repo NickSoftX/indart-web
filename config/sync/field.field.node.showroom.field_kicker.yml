@@ -9,8 +9,8 @@ id: node.showroom.field_kicker
 field_name: field_kicker
 entity_type: node
 bundle: showroom
-label: Tag
-description: 'Map badge, for example 01 / Sediu central.'
+label: Etichetă
+description: 'Insigna de pe hartă, de exemplu 01 / Sediu central.'
 required: false
 translatable: true
 default_value: {  }

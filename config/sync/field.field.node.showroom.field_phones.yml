@@ -11,8 +11,8 @@ id: node.showroom.field_phones
 field_name: field_phones
 entity_type: node
 bundle: showroom
-label: Phones
-description: ''
+label: Telefon
+description: 'Numărul pe care vizitatorul îl sună din card.'
 required: false
 translatable: true
 default_value: {  }

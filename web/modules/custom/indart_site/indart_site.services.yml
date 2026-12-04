@@ -18,6 +18,11 @@ services:
       - '@string_translation'
     tags:
       - { name: breadcrumb_builder, priority: 1100 }
+  indart_site.mercury_editor_theme:
+    class: Drupal\indart_site\EventSubscriber\MercuryEditorThemeSubscriber
+    arguments: ['@config.factory', '@theme.manager', '@theme.initialization', '@language_manager', '@string_translation']
+    tags:
+      - { name: event_subscriber }
   indart_site.mercury_route_subscriber:
     class: Drupal\indart_site\Routing\MercuryRouteSubscriber
     tags:

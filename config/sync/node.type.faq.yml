@@ -2,9 +2,9 @@ uuid: 527534a6-8d47-4335-a03e-6057aa6597bd
 langcode: ro
 status: true
 dependencies: {  }
-name: FAQ
+name: 'Întrebări frecvente'
 type: faq
-description: null
+description: 'O întrebare și răspunsul ei, grupate pe teme.'
 help: null
 new_revision: false
 preview_mode: 1

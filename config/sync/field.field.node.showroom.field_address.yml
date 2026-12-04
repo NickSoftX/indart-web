@@ -9,8 +9,8 @@ id: node.showroom.field_address
 field_name: field_address
 entity_type: node
 bundle: showroom
-label: Address
-description: ''
+label: Adresă
+description: 'Adresa afișată sub numele showroom-ului. O linie nouă rupe rândul.'
 required: false
 translatable: true
 default_value: {  }

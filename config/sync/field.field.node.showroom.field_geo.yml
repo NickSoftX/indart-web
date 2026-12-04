@@ -11,8 +11,8 @@ id: node.showroom.field_geo
 field_name: field_geo
 entity_type: node
 bundle: showroom
-label: 'Geo / map link'
-description: ''
+label: 'Link către traseu'
+description: 'Butonul care deschide traseul în hărți.'
 required: false
 translatable: true
 default_value: {  }

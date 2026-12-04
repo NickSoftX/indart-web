@@ -324,6 +324,10 @@ function indart_site_page_form(array &$form, FormStateInterface $form_state, str
   if (!$node->isNew() || !$node->get('field_components')->isEmpty() || $route === 'quick_node_clone.node.quick_clone') {
     return;
   }
+  $directory = \Drupal::service('extension.list.module')->getPath('indart_site');
+  $preview = static function (string $file) use ($directory): string {
+    return base_path() . $directory . '/images/component-previews/' . $file;
+  };
   $form['indart_page_template'] = [
     '#type' => 'radios',
     '#title' => t('Șablon', [], ['context' => 'indart']),
@@ -336,8 +340,44 @@ function indart_site_page_form(array &$form, FormStateInterface $form_state, str
     '#default_value' => 'empty',
     '#weight' => -4,
     '#required' => TRUE,
+    '#attributes' => ['class' => ['ds-page-templates']],
+    '#attached' => ['library' => ['indart_site/mercury_admin']],
+    '#after_build' => ['indart_site_page_template_cards'],
+    '#indart_template_cards' => [
+      'empty' => [
+        'description' => t('Nicio secțiune. Le adaugi tu, una câte una.', [], ['context' => 'indart']),
+        'image' => 'data:image/svg+xml,' . rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120"><rect width="320" height="120" fill="#f4f4f5"/><rect x="28" y="40" width="170" height="12" rx="2" fill="#d4d4d8"/><rect x="28" y="64" width="110" height="8" rx="2" fill="#e4e4e7"/></svg>'),
+      ],
+      'service' => [
+        'description' => t('Hero, text cu imagine, carduri, pași, întrebări și formular.', [], ['context' => 'indart']),
+        'image' => $preview('hero_banner.jpg'),
+      ],
+      'presentation' => [
+        'description' => t('Antet, galerie, cronologie și o bandă de acțiune.', [], ['context' => 'indart']),
+        'image' => $preview('page_header.jpg'),
+      ],
+    ],
   ];
   $form['#entity_builders'][] = 'indart_site_page_template_builder';
+}
+
+/**
+ * Each template choice shows its name, a sentence, and a preview.
+ */
+function indart_site_page_template_cards(array $element, FormStateInterface $form_state): array {
+  $cards = $element['#indart_template_cards'] ?? [];
+  foreach ($cards as $id => $card) {
+    if (!isset($element[$id])) {
+      continue;
+    }
+    $image = (string) ($card['image'] ?? '');
+    $element[$id]['#description'] = $card['description'];
+    $element[$id]['#wrapper_attributes']['class'][] = 'ds-page-template';
+    if ($image !== '') {
+      $element[$id]['#prefix'] = '<img class="ds-page-template__preview" src="' . htmlspecialchars($image, ENT_QUOTES) . '" alt="" width="320" height="120">';
+    }
+  }
+  return $element;
 }
 
 /**

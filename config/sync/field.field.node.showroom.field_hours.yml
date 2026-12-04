@@ -11,8 +11,8 @@ id: node.showroom.field_hours
 field_name: field_hours
 entity_type: node
 bundle: showroom
-label: 'Office hours'
-description: ''
+label: Program
+description: 'Orele pe zile, afișate în cardul showroom-ului.'
 required: false
 translatable: true
 default_value: {  }

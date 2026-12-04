@@ -9,8 +9,8 @@ id: node.showroom.field_map_embed
 field_name: field_map_embed
 entity_type: node
 bundle: showroom
-label: 'Map embed URL'
-description: 'Google Maps embed URL. No API key.'
+label: 'URL-ul hărții'
+description: 'Linkul de încorporare Google Maps, fără cheie API. Apare în locul hărții.'
 required: false
 translatable: true
 default_value: {  }

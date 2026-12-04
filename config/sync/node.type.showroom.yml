@@ -4,7 +4,7 @@ status: true
 dependencies: {  }
 name: Showroom
 type: showroom
-description: null
+description: 'Un magazin: adresă, program, telefon și hartă.'
 help: null
 new_revision: false
 preview_mode: 1

@@ -67,6 +67,9 @@ final class IndartBreadcrumbBuilder implements BreadcrumbBuilderInterface {
 
     $node = $route_match->getParameter('node');
     if ($node instanceof NodeInterface) {
+      if (!$node->id()) {
+        return $breadcrumb->setLinks($links);
+      }
       $node = $this->translatedNode($node, $langcode);
       $breadcrumb->addCacheableDependency($node);
       if ($node->bundle() === 'product') {

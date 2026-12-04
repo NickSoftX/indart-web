@@ -6432,6 +6432,13 @@ function indart_site_deploy_component_library_ui(): string {
  * Design text uses the simple editor. Legal pages keep their tables.
  */
 /**
+ * Template names and the editor shell strings added after the first import.
+ */
+function indart_site_deploy_editor_shell_strings(): string {
+  return indart_site_deploy_import_ru_interface_strings();
+}
+
+/**
  * The editor's admin language is Russian, and the new interface strings are imported.
  */
 function indart_site_deploy_editor_dashboard(): string {

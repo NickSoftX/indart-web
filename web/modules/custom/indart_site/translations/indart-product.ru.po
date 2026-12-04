@@ -1099,3 +1099,35 @@ msgstr "Банк"
 msgctxt "indart"
 msgid "Cod bancar"
 msgstr "Код банка"
+
+msgctxt "indart"
+msgid "Șablon"
+msgstr "Шаблон"
+
+msgctxt "indart"
+msgid "Secțiunile se pun gata, cu text și imagine de exemplu."
+msgstr "Секции ставятся готовыми, с примером текста и картинки."
+
+msgctxt "indart"
+msgid "Pagină goală"
+msgstr "Пустая страница"
+
+msgctxt "indart"
+msgid "Pagină de serviciu"
+msgstr "Страница услуги"
+
+msgctxt "indart"
+msgid "Pagină de prezentare"
+msgstr "Страница презентации"
+
+msgctxt "indart"
+msgid "Nicio secțiune. Le adaugi tu, una câte una."
+msgstr "Ни одной секции. Добавляете их сами, по одной."
+
+msgctxt "indart"
+msgid "Hero, text cu imagine, carduri, pași, întrebări și formular."
+msgstr "Обложка, текст с картинкой, карточки, шаги, вопросы и форма."
+
+msgctxt "indart"
+msgid "Antet, galerie, cronologie și o bandă de acțiune."
+msgstr "Шапка, галерея, хронология и полоса с кнопкой."

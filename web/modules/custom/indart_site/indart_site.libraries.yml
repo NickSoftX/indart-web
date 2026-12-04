@@ -5,7 +5,7 @@ editor_dashboard:
       css/editor-dashboard.css: {}
 
 mercury_admin:
-  version: 1.2.0
+  version: 1.3.0
   css:
     theme:
       css/mercury-admin.css: {}

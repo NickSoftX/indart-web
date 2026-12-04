@@ -9,8 +9,8 @@ id: node.showroom.field_weight
 field_name: field_weight
 entity_type: node
 bundle: showroom
-label: Weight
-description: ''
+label: Ordine
+description: 'Număr mai mic = showroom mai sus în listă.'
 required: false
 translatable: true
 default_value: {  }

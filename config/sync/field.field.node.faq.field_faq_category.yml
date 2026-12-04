@@ -10,8 +10,8 @@ id: node.faq.field_faq_category
 field_name: field_faq_category
 entity_type: node
 bundle: faq
-label: 'FAQ category'
-description: ''
+label: Temă
+description: 'Grupa în care apare întrebarea pe site.'
 required: false
 translatable: false
 default_value: {  }

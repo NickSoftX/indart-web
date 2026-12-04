@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.storage.node.field_answer
+    - filter.format.editor_simple
     - node.type.faq
   module:
     - text
@@ -11,12 +12,13 @@ id: node.faq.field_answer
 field_name: field_answer
 entity_type: node
 bundle: faq
-label: Answer
-description: ''
+label: Răspuns
+description: 'Textul care se deschide sub întrebare.'
 required: false
 translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:
-  allowed_formats: {  }
+  allowed_formats:
+    - editor_simple
 field_type: text_long

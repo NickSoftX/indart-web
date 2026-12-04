@@ -12,7 +12,7 @@ use Drupal\node\NodeInterface;
  */
 function indart_seo_page_attachments(array &$attachments): void {
   $node = \Drupal::routeMatch()->getParameter("node");
-  if (!$node instanceof NodeInterface) {
+  if (!$node instanceof NodeInterface || !$node->id()) {
     return;
   }
 

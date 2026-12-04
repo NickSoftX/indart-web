@@ -1,0 +1,18 @@
+uuid: 8c2d5f01-3b69-4e70-9d42-1f0b6c8e5a23
+langcode: ro
+status: true
+dependencies:
+  config:
+    - node.type.showroom
+id: node.showroom.title
+field_name: title
+entity_type: node
+bundle: showroom
+label: 'Numele showroom-ului'
+description: 'Numele afișat în card, de exemplu CreatorMOLL.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
