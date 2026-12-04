@@ -12,7 +12,7 @@ id: paragraph.accordion_gallery.field_items
 field_name: field_items
 entity_type: paragraph
 bundle: accordion_gallery
-label: Items
+label: 'Elemente'
 description: ''
 required: false
 translatable: false

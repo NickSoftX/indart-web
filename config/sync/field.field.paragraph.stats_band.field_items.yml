@@ -12,7 +12,7 @@ id: paragraph.stats_band.field_items
 field_name: field_items
 entity_type: paragraph
 bundle: stats_band
-label: Stats
+label: 'Cifre'
 description: ''
 required: false
 translatable: false

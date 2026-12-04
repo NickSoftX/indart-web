@@ -7,9 +7,11 @@
     <div>
       {% if heading.field_eyebrow.value %}<p class="ds-eyebrow">{{ heading.field_eyebrow.value }}</p>{% endif %}
       {% if heading.field_rich_title.processed %}
-        <h2 class="ds-t-h2">{{ heading.field_rich_title.processed|raw }}</h2>
+        <h2 class="ds-t-h2">{{ indart_mark_html(heading.field_rich_title.processed, heading.hasField('field_highlight') ? heading.field_highlight.value|default('') : '') }}</h2>
       {% elseif heading.field_section_title.value %}
-        <h2 class="ds-t-h2">{{ heading.field_section_title.value }}</h2>
+        {% set section_title = heading.field_section_title.value %}
+        {% set mark = heading.hasField('field_highlight') ? heading.field_highlight.value|default('') : '' %}
+        <h2 class="ds-t-h2">{% if mark and mark in section_title %}{% set parts = section_title|split(mark, 2) %}{{ parts[0] }}<em>{{ mark }}</em>{{ parts[1]|default('') }}{% else %}{{ section_title }}{% endif %}</h2>
       {% endif %}
     </div>
     {% if heading.field_section_intro.processed or (link and link.url) %}

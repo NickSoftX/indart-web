@@ -1,0 +1,19 @@
+uuid: dd24de61-6c89-4a42-b38a-d4064b56150a
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_highlight
+    - paragraphs.paragraphs_type.image_text
+id: paragraph.image_text.field_highlight
+field_name: field_highlight
+entity_type: paragraph
+bundle: image_text
+label: 'Cuvânt evidențiat'
+description: 'Cuvântul din titlu care apare verde. Scrie doar cuvântul.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

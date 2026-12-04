@@ -3,27 +3,39 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - filter.format.basic_html
+    - filter.format.editor_simple
     - node.type.faq
     - node.type.page
     - node.type.product
     - node.type.project
     - node.type.showroom
     - taxonomy.vocabulary.category
+    - taxonomy.vocabulary.fabric_collection
+    - taxonomy.vocabulary.faq_category
+    - taxonomy.vocabulary.faq_group
+    - taxonomy.vocabulary.space_type
+    - workflows.workflow.indart_editorial
   module:
     - block_content
+    - content_moderation
     - content_translation
+    - filter
     - indart_site
     - media
     - node
     - paragraphs
     - path
     - system
+    - taxonomy
 id: editor
 label: Editor
 weight: 4
 is_admin: false
 permissions:
   - 'access administration pages'
+  - 'access taxonomy overview'
+  - 'clone page content'
   - 'access content overview'
   - 'access media overview'
   - 'administer indart site settings'
@@ -36,7 +48,17 @@ permissions:
   - 'create product content'
   - 'create project content'
   - 'create showroom content'
+  - 'create terms in category'
+  - 'create terms in fabric_collection'
+  - 'create terms in faq_category'
+  - 'create terms in faq_group'
+  - 'create terms in space_type'
   - 'create url aliases'
+  - 'edit terms in category'
+  - 'edit terms in fabric_collection'
+  - 'edit terms in faq_category'
+  - 'edit terms in faq_group'
+  - 'edit terms in space_type'
   - 'delete any faq content'
   - 'delete any page content'
   - 'delete any product content'
@@ -58,6 +80,7 @@ permissions:
   - 'revert page revisions'
   - 'revert product revisions'
   - 'revert project revisions'
+  - 'revert all taxonomy revisions'
   - 'revert showroom revisions'
   - 'translate any entity'
   - 'translate block_content'
@@ -71,7 +94,14 @@ permissions:
   - 'translate showroom node'
   - 'update content translations'
   - 'update media'
+  - 'use indart_editorial transition draft'
+  - 'use indart_editorial transition publish'
+  - 'use text format basic_html'
+  - 'use text format editor_simple'
   - 'view all revisions'
+  - 'view all taxonomy revisions'
+  - 'view any unpublished content'
+  - 'view latest version'
   - 'view faq revisions'
   - 'view media'
   - 'view page revisions'

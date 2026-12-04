@@ -9,7 +9,7 @@ id: paragraph.faq_accordion.field_eyebrow
 field_name: field_eyebrow
 entity_type: paragraph
 bundle: faq_accordion
-label: Eyebrow
+label: 'Text deasupra titlului'
 description: ''
 required: false
 translatable: true

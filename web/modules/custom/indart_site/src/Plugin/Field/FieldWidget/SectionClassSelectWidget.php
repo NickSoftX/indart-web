@@ -28,14 +28,14 @@ final class SectionClassSelectWidget extends WidgetBase {
    */
   public static function allowedValues(): array {
     return [
-      '' => new TranslatableMarkup('Default (catalog heading)'),
-      'c-steps-head' => new TranslatableMarkup('Custom furniture: steps'),
-      'c-design-head' => new TranslatableMarkup('Custom furniture: design'),
-      'c-proj-head' => new TranslatableMarkup('Custom furniture: projects'),
-      'c-mat-head' => new TranslatableMarkup('Custom furniture: materials'),
-      'c-show-head' => new TranslatableMarkup('Custom furniture: showroom'),
-      'c-faq-head' => new TranslatableMarkup('Custom furniture: FAQ'),
-      'ct-shops-head' => new TranslatableMarkup('Contact: store list'),
+      '' => new TranslatableMarkup('Ca în catalog', [], ['context' => 'indart']),
+      'c-steps-head' => new TranslatableMarkup('Pași, mobilier la comandă', [], ['context' => 'indart']),
+      'c-design-head' => new TranslatableMarkup('Proiectare', [], ['context' => 'indart']),
+      'c-proj-head' => new TranslatableMarkup('Proiecte', [], ['context' => 'indart']),
+      'c-mat-head' => new TranslatableMarkup('Materiale', [], ['context' => 'indart']),
+      'c-show-head' => new TranslatableMarkup('Showroom', [], ['context' => 'indart']),
+      'c-faq-head' => new TranslatableMarkup('Întrebări', [], ['context' => 'indart']),
+      'ct-shops-head' => new TranslatableMarkup('Lista de showroom-uri', [], ['context' => 'indart']),
     ];
   }
 
@@ -47,13 +47,13 @@ final class SectionClassSelectWidget extends WidgetBase {
     $options = self::allowedValues();
     unset($options['']);
     if ($value !== '' && !isset($options[$value])) {
-      $options[$value] = $value;
+      $options[$value] = new TranslatableMarkup('Aranjare salvată', [], ['context' => 'indart']);
     }
 
     $element['value'] = $element + [
       '#type' => 'select',
       '#options' => $options,
-      '#empty_option' => $this->t('Default (catalog heading)'),
+      '#empty_option' => $this->t('Ca în catalog', [], ['context' => 'indart']),
       '#empty_value' => '',
       '#default_value' => $value,
     ];

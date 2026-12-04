@@ -9,7 +9,7 @@ id: paragraph.product_variant.field_is_default
 field_name: field_is_default
 entity_type: paragraph
 bundle: product_variant
-label: 'Default variant'
+label: 'Varianta implicită'
 description: ''
 required: false
 translatable: false

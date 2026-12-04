@@ -1,0 +1,23 @@
+uuid: a3ca7dbd-890f-48e7-a981-2f312c063ed1
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_editor_hidden
+    - paragraphs.paragraphs_type.card_grid
+id: paragraph.card_grid.field_editor_hidden
+field_name: field_editor_hidden
+entity_type: paragraph
+bundle: card_grid
+label: 'Ascunsă temporar'
+description: 'Nu o văd clienții. O poți arăta din nou de aici.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Ascunsă'
+  off_label: 'Vizibilă'
+field_type: boolean

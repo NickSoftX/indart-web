@@ -12,7 +12,7 @@ id: paragraph.image_text.field_facts
 field_name: field_facts
 entity_type: paragraph
 bundle: image_text
-label: Facts
+label: 'Cifre lângă text'
 description: ''
 required: false
 translatable: false

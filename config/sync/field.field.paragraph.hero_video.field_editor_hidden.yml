@@ -1,0 +1,23 @@
+uuid: 2b8a2d12-ee24-43a2-8bec-0f8943ba5b5a
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_editor_hidden
+    - paragraphs.paragraphs_type.hero_video
+id: paragraph.hero_video.field_editor_hidden
+field_name: field_editor_hidden
+entity_type: paragraph
+bundle: hero_video
+label: 'Ascunsă temporar'
+description: 'Nu o văd clienții. O poți arăta din nou de aici.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Ascunsă'
+  off_label: 'Vizibilă'
+field_type: boolean

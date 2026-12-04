@@ -10,10 +10,10 @@ id: paragraph.cta_banner.field_image
 field_name: field_image
 entity_type: paragraph
 bundle: cta_banner
-label: Image
+label: 'Imagine'
 description: ''
 required: false
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
 settings:

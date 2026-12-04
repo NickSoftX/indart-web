@@ -45,11 +45,35 @@ final class IndartTwigExtension extends AbstractExtension {
   ) {}
 
   /**
+   * Marks one word for the green title style, using the existing star syntax.
+   */
+  public function markHighlight(string $text, ?string $word): string {
+    $word = trim((string) $word);
+    if ($word === '' || $text === '' || str_contains($text, '<em>') || str_contains($text, '*' . $word . '*') || !str_contains($text, $word)) {
+      return $text;
+    }
+    return implode('*' . $word . '*', explode($word, $text, 2));
+  }
+
+  /**
+   * Wraps one word in em inside a rich title that does not already have one.
+   */
+  public function markHighlightHtml(string $html, ?string $word): string {
+    $word = trim((string) $word);
+    if ($word === '' || $html === '' || str_contains($html, '<em>') || !str_contains($html, $word)) {
+      return $html;
+    }
+    return implode('<em>' . htmlspecialchars($word, ENT_QUOTES) . '</em>', explode($word, $html, 2));
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function getFunctions(): array {
     return [
       new TwigFunction('indart_langcode', $this->langcode(...)),
+      new TwigFunction('indart_mark', $this->markHighlight(...)),
+      new TwigFunction('indart_mark_html', $this->markHighlightHtml(...), ['is_safe' => ['html']]),
       new TwigFunction('indart_is_front_url', $this->pageContextResolver->isFrontUrl(...)),
       new TwigFunction('indart_lines', $this->lines(...)),
       new TwigFunction('indart_icon', $this->icon(...)),

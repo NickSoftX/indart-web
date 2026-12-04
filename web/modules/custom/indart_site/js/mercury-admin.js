@@ -86,6 +86,15 @@
         frame.addEventListener("load", syncWarning, { passive: true });
         window.setTimeout(syncWarning, 300);
         enableOutlineToggleClose();
+        const translation = drupalSettings.indartTranslation;
+        const toolbar = document.querySelector(".me-toolbar__edit-controls") || document.querySelector("#me-toolbar");
+        if (translation && toolbar && !document.querySelector(".indart-ru-translation")) {
+          const link = document.createElement("a");
+          link.className = "indart-ru-translation button";
+          link.href = translation.url;
+          link.textContent = translation.label;
+          toolbar.appendChild(link);
+        }
       });
     },
   };

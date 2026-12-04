@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.showroom_list.field_heading
+    - field.field.paragraph.showroom_list.field_editor_hidden
     - paragraphs.paragraphs_type.showroom_list
   module:
     - paragraphs
@@ -12,6 +13,13 @@ targetEntityType: paragraph
 bundle: showroom_list
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
 
   field_heading:
     type: paragraphs

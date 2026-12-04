@@ -1,4 +1,4 @@
-{% set banner_title = paragraph.field_title.value|default('')|trim %}
+{% set banner_title = indart_mark(paragraph.field_title.value|default(''), paragraph.hasField('field_highlight') ? paragraph.field_highlight.value|default('') : '')|trim %}
 {% set banner_eyebrow = paragraph.field_eyebrow.value|default('')|trim %}
 {% set banner_image = paragraph.field_image.entity ?? null %}
 {% set cta = indart_cta_banner(paragraph) %}

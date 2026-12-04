@@ -12,7 +12,7 @@ id: paragraph.signal_strip.field_items
 field_name: field_items
 entity_type: paragraph
 bundle: signal_strip
-label: Items
+label: 'Elemente'
 description: ''
 required: false
 translatable: false

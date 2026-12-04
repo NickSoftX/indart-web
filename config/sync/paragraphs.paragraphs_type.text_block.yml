@@ -5,10 +5,10 @@ dependencies:
   module:
     - style_options
 id: text_block
-label: 'Text block'
-icon_uuid: null
-icon_default: null
-description: null
+label: 'Bloc de text'
+icon_uuid: '3565c36c-585d-5881-9e69-bbe431057f93'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNCIgeT0iOCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjMiIGZpbGw9IiNkNmYyNWMiLz48cmVjdCB4PSI0IiB5PSIxNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjIiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI0IiB5PSIxOCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI0IiB5PSIyMiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjIiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4='
+description: 'Un titlu și câteva rânduri, fără imagine.'
 behavior_plugins:
   style_options:
     enabled: true

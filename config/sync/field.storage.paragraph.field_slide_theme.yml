@@ -13,10 +13,10 @@ settings:
   allowed_values:
     -
       value: light
-      label: Light
+      label: Deschis
     -
       value: dark
-      label: Dark
+      label: Închis
   allowed_values_function: ''
 module: options
 locked: false

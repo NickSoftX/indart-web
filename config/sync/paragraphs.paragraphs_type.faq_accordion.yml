@@ -5,10 +5,10 @@ dependencies:
   module:
     - style_options
 id: faq_accordion
-label: 'FAQ accordion'
-icon_uuid: null
-icon_default: null
-description: ''
+label: 'Întrebări scrise aici'
+icon_uuid: 'ea29a68e-c221-57f6-a40d-7fedfb230a34'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNCIgeT0iNyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMiIGZpbGw9IiNkNmYyNWMiLz48cmVjdCB4PSI0IiB5PSIxNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjMiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI0IiB5PSIyMSIgd2lkdGg9IjE2IiBoZWlnaHQ9IjMiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4='
+description: 'Întrebări și răspunsuri scrise în pagină, nu luate din lista de FAQ.'
 behavior_plugins:
   style_options:
     enabled: true

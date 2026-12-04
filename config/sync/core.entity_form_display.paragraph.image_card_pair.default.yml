@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.image_card_pair.field_pair_cards
+    - field.field.paragraph.image_card_pair.field_editor_hidden
     - paragraphs.paragraphs_type.image_card_pair
   module:
     - paragraphs
@@ -12,8 +13,15 @@ targetEntityType: paragraph
 bundle: image_card_pair
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_pair_cards:
-    type: entity_reference_paragraphs
+    type: paragraphs
     weight: 0
     region: content
     settings:

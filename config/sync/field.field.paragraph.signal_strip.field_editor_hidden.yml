@@ -1,0 +1,23 @@
+uuid: af6bf831-541a-4e86-a8c4-c159621250dd
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_editor_hidden
+    - paragraphs.paragraphs_type.signal_strip
+id: paragraph.signal_strip.field_editor_hidden
+field_name: field_editor_hidden
+entity_type: paragraph
+bundle: signal_strip
+label: 'Ascunsă temporar'
+description: 'Nu o văd clienții. O poți arăta din nou de aici.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Ascunsă'
+  off_label: 'Vizibilă'
+field_type: boolean

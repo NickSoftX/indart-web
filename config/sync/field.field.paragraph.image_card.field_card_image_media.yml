@@ -10,7 +10,7 @@ id: paragraph.image_card.field_card_image_media
 field_name: field_card_image_media
 entity_type: paragraph
 bundle: image_card
-label: 'Card image'
+label: 'Imagine'
 description: ''
 required: false
 translatable: false

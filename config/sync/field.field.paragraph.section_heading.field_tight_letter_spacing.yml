@@ -9,7 +9,7 @@ id: paragraph.section_heading.field_tight_letter_spacing
 field_name: field_tight_letter_spacing
 entity_type: paragraph
 bundle: section_heading
-label: 'Tight letter spacing'
+label: 'Litere mai apropiate'
 description: ''
 required: false
 translatable: false

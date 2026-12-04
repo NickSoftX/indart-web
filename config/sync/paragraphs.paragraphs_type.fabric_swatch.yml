@@ -3,8 +3,8 @@ langcode: ro
 status: true
 dependencies: {  }
 id: fabric_swatch
-label: 'Mostră țesătură'
-icon_uuid: null
-icon_default: null
-description: null
+label: 'Mostră'
+icon_uuid: '6c535eb3-3254-572a-ad0e-5a9d7ee36cd4'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iOCIgZmlsbD0iI2Q2ZjI1YyIvPjwvc3ZnPg=='
+description: 'O mostră de țesătură.'
 behavior_plugins: {  }

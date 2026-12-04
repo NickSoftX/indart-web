@@ -10,7 +10,7 @@ id: paragraph.logo_item.field_media
 field_name: field_media
 entity_type: paragraph
 bundle: logo_item
-label: 'Logo image'
+label: 'Logo'
 description: ''
 required: false
 translatable: false

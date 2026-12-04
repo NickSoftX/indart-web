@@ -9,7 +9,7 @@ id: paragraph.image_grid.field_mobile_limit
 field_name: field_mobile_limit
 entity_type: paragraph
 bundle: image_grid
-label: 'Mobile limit'
+label: 'Câte fotografii pe telefon'
 description: ''
 required: false
 translatable: false

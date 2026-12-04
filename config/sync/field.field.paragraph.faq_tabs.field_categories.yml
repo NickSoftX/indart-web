@@ -10,7 +10,7 @@ id: paragraph.faq_tabs.field_categories
 field_name: field_categories
 entity_type: paragraph
 bundle: faq_tabs
-label: 'FAQ categories'
+label: 'Teme'
 description: ''
 required: false
 translatable: false

@@ -9,7 +9,7 @@ id: paragraph.lead_form.field_lead_source
 field_name: field_lead_source
 entity_type: paragraph
 bundle: lead_form
-label: 'Sursă lead'
+label: 'De unde vine cererea'
 description: 'Value sent to the ERP as the lead source. The webform reads it from this paragraph.'
 required: false
 translatable: false

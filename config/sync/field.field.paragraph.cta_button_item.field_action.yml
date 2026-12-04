@@ -11,7 +11,7 @@ id: paragraph.cta_button_item.field_action
 field_name: field_action
 entity_type: paragraph
 bundle: cta_button_item
-label: Action
+label: 'Acțiune'
 description: ''
 required: false
 translatable: false

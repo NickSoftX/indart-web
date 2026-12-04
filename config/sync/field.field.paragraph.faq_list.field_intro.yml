@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - filter.format.editor_simple
     - field.storage.paragraph.field_intro
     - paragraphs.paragraphs_type.faq_list
   module:
@@ -18,5 +19,6 @@ translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:
-  allowed_formats: {  }
+  allowed_formats:
+    - editor_simple
 field_type: text_long

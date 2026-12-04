@@ -12,7 +12,7 @@ id: paragraph.fabric_collection_list.field_heading
 field_name: field_heading
 entity_type: paragraph
 bundle: fabric_collection_list
-label: Heading
+label: 'Titlu de secțiune'
 description: ''
 required: false
 translatable: false

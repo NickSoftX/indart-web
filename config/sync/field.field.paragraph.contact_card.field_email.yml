@@ -9,10 +9,10 @@ id: paragraph.contact_card.field_email
 field_name: field_email
 entity_type: paragraph
 bundle: contact_card
-label: Email
+label: 'E-mail'
 description: ''
 required: false
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
 settings: {  }

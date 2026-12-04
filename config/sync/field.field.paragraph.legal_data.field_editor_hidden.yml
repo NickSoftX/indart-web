@@ -1,0 +1,23 @@
+uuid: 61de822c-8896-4a46-841f-c3f3ccc51ad9
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_editor_hidden
+    - paragraphs.paragraphs_type.legal_data
+id: paragraph.legal_data.field_editor_hidden
+field_name: field_editor_hidden
+entity_type: paragraph
+bundle: legal_data
+label: 'Ascunsă temporar'
+description: 'Nu o văd clienții. O poți arăta din nou de aici.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Ascunsă'
+  off_label: 'Vizibilă'
+field_type: boolean

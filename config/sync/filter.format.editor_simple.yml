@@ -1,0 +1,19 @@
+uuid: 4e8c1a90-7b2d-4f18-9c33-0a8e5d2b6f41
+langcode: ro
+status: true
+dependencies:
+  module:
+    - editor
+name: 'Text simplu'
+format: editor_simple
+weight: -10
+filters:
+  filter_html:
+    id: filter_html
+    provider: filter
+    status: true
+    weight: -10
+    settings:
+      allowed_html: '<br> <p> <span> <a href> <ul> <ol> <li> <strong> <em>'
+      filter_html_help: false
+      filter_html_nofollow: false

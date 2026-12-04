@@ -9,7 +9,7 @@ id: paragraph.directions_hero.field_eyebrow
 field_name: field_eyebrow
 entity_type: paragraph
 bundle: directions_hero
-label: Eyebrow
+label: 'Text deasupra titlului'
 description: ''
 required: false
 translatable: true

@@ -45,5 +45,13 @@ function indart_site_views_data(): array {
   $data['indart_translation_todo']['changed']['filter']['id'] = 'date';
   $data['indart_translation_todo']['changed']['sort']['id'] = 'date';
 
+  $data['views']['indart_ru_translation'] = [
+    'title' => t('Traducere RU', [], ['context' => 'indart']),
+    'field' => [
+      'title' => t('Traducere RU', [], ['context' => 'indart']),
+      'id' => 'indart_ru_translation',
+    ],
+  ];
+
   return $data;
 }

@@ -22,6 +22,14 @@ services:
     class: Drupal\indart_site\Routing\MercuryRouteSubscriber
     tags:
       - { name: event_subscriber }
+  indart_site.page_template_builder:
+    class: Drupal\indart_site\Service\PageTemplateBuilder
+    arguments: ['@event_dispatcher']
+  indart_site.component_defaults_subscriber:
+    class: Drupal\indart_site\EventSubscriber\ComponentDefaultsSubscriber
+    arguments: ['@entity_type.manager', '@database']
+    tags:
+      - { name: event_subscriber }
   indart_site.image_derivative_quality_subscriber:
     class: Drupal\indart_site\EventSubscriber\ImageDerivativeQualitySubscriber
     arguments: ['@config.factory']

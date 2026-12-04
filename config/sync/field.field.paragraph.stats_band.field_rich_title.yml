@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - filter.format.editor_simple
     - field.storage.paragraph.field_rich_title
     - paragraphs.paragraphs_type.stats_band
   module:
@@ -11,12 +12,13 @@ id: paragraph.stats_band.field_rich_title
 field_name: field_rich_title
 entity_type: paragraph
 bundle: stats_band
-label: Title
+label: 'Titlu'
 description: ''
 required: false
 translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:
-  allowed_formats: {  }
+  allowed_formats:
+    - editor_simple
 field_type: text_long

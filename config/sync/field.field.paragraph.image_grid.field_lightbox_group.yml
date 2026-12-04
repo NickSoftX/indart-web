@@ -9,10 +9,10 @@ id: paragraph.image_grid.field_lightbox_group
 field_name: field_lightbox_group
 entity_type: paragraph
 bundle: image_grid
-label: 'Lightbox group'
+label: 'Grup de fotografii'
 description: ''
 required: false
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
 settings: {  }

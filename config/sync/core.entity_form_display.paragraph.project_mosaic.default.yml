@@ -6,6 +6,7 @@ dependencies:
     - field.field.paragraph.project_mosaic.field_heading
     - field.field.paragraph.project_mosaic.field_item_count
     - field.field.paragraph.project_mosaic.field_space
+    - field.field.paragraph.project_mosaic.field_editor_hidden
     - paragraphs.paragraphs_type.project_mosaic
   module:
     - options
@@ -15,6 +16,13 @@ targetEntityType: paragraph
 bundle: project_mosaic
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_heading:
     type: paragraphs
     weight: 0

@@ -11,10 +11,10 @@ id: paragraph.store_location.field_geo
 field_name: field_geo
 entity_type: paragraph
 bundle: store_location
-label: 'Map link'
+label: 'Link către hartă'
 description: 'Public map URL for Open in Maps action.'
 required: false
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
 settings:

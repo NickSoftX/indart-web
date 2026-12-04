@@ -12,7 +12,7 @@ id: paragraph.faq_accordion.field_items
 field_name: field_items
 entity_type: paragraph
 bundle: faq_accordion
-label: Items
+label: 'Elemente'
 description: ''
 required: false
 translatable: false

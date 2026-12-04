@@ -9,10 +9,10 @@ id: paragraph.store_location.field_map_query
 field_name: field_map_query
 entity_type: paragraph
 bundle: store_location
-label: 'Map query'
+label: 'Căutare pe hartă'
 description: 'Query used to build embedded map URL.'
 required: false
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
 settings: {  }

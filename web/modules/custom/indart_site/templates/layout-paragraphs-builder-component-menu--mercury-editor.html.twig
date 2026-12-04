@@ -1,0 +1,37 @@
+{{ status_messages }}
+<div{{ attributes.addClass('ds-component-library') }}>
+  <h4 class="visually-hidden">{{ 'Adaugă o secțiune'|t({}, {'context': 'indart'}) }}</h4>
+  {% if count > 0 %}
+    <div class="lpb-component-list__search">
+      <input class="lpb-component-list-search-input" type="search" placeholder="{{ 'Caută o componentă'|t({}, {'context': 'indart'}) }}">
+    </div>
+    <div class="lpb-component-list__group">
+      {% for group in groups %}
+        {% if group.items|length > 0 %}
+          <div class="lpb-component-list__group--content">
+            <h3 class="lpb-component-list__group-label">{{ group.label }}</h3>
+            <div class="ds-component-library__grid">
+              {% for type in group.items %}
+                <div class="lpb-component-list__item ds-component-library__item type-{{ type.id }}" data-type="{{ type.id }}">
+                  <a{{ type.link_attributes.setAttribute('href', type.url) }}>
+                    {% if type.preview %}
+                      <img class="ds-component-library__preview" src="{{ type.preview }}" alt="" width="320" height="180" loading="lazy">
+                    {% endif %}
+                    <span class="ds-component-library__name">{{ type.label }}</span>
+                    {% if type.description %}
+                      <span class="ds-component-library__text">{{ type.description }}</span>
+                    {% endif %}
+                  </a>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="lpb-component-list__empty-message">
+      {{ empty_message }}
+    </div>
+  {% endif %}
+</div>

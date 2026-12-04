@@ -1,5 +1,5 @@
 mercury_admin:
-  version: VERSION
+  version: 1.2.0
   css:
     theme:
       css/mercury-admin.css: {}
@@ -7,4 +7,5 @@ mercury_admin:
     js/mercury-admin.js: {}
   dependencies:
     - core/drupal
+    - core/drupalSettings
     - core/once

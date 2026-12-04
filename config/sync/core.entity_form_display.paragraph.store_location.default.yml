@@ -13,6 +13,7 @@ dependencies:
     - field.field.paragraph.store_location.field_store_key
     - field.field.paragraph.store_location.field_text
     - field.field.paragraph.store_location.field_title
+    - field.field.paragraph.store_location.field_editor_hidden
     - paragraphs.paragraphs_type.store_location
   module:
     - link
@@ -23,6 +24,13 @@ targetEntityType: paragraph
 bundle: store_location
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_address:
     type: text_textarea
     weight: 1
@@ -71,14 +79,6 @@ content:
       placeholder_url: 'tel:+373'
       placeholder_title: ''
     third_party_settings: {  }
-  field_map_query:
-    type: string_textfield
-    weight: 7
-    region: content
-    settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
   field_text:
     type: text_textarea
     weight: 2
@@ -97,5 +97,6 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
+  field_map_query: true
   field_store_key: true
   status: true

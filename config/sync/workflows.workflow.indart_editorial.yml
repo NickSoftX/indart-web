@@ -1,0 +1,49 @@
+uuid: 5c8e2a14-7b39-4d60-9f21-6a4c8e1d0b73
+langcode: ro
+status: true
+dependencies:
+  module:
+    - content_moderation
+    - node
+    - taxonomy
+id: indart_editorial
+label: 'Ciornă / Publicat'
+type: content_moderation
+type_settings:
+  states:
+    draft:
+      label: Ciornă
+      weight: 0
+      published: false
+      default_revision: false
+    published:
+      label: Publicat
+      weight: 1
+      published: true
+      default_revision: true
+  transitions:
+    draft:
+      label: 'Salvează ciorna'
+      from:
+        - draft
+        - published
+      to: draft
+      weight: 0
+    publish:
+      label: Publică
+      from:
+        - draft
+        - published
+      to: published
+      weight: 1
+  entity_types:
+    node:
+      - page
+      - product
+    taxonomy_term:
+      - category
+      - fabric_collection
+      - faq_category
+      - faq_group
+      - space_type
+  default_moderation_state: draft

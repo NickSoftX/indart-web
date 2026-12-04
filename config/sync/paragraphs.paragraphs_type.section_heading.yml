@@ -5,10 +5,10 @@ dependencies:
   module:
     - style_options
 id: section_heading
-label: 'Section heading'
-icon_uuid: null
-icon_default: null
-description: ''
+label: 'Titlu de secțiune'
+icon_uuid: 'cab7a865-c640-59a4-8aed-2277a639bcca'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNCIgeT0iMTIiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNkNmYyNWMiLz48cmVjdCB4PSIxNSIgeT0iMTQiIHdpZHRoPSIxMyIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmZmZmIi8+PC9zdmc+'
+description: 'Titlul și textul care stau deasupra unei secțiuni.'
 behavior_plugins:
   style_options:
     enabled: true

@@ -6,6 +6,8 @@ dependencies:
     - field.field.paragraph.page_header.field_eyebrow
     - field.field.paragraph.page_header.field_lead
     - field.field.paragraph.page_header.field_title
+    - field.field.paragraph.page_header.field_highlight
+    - field.field.paragraph.page_header.field_editor_hidden
     - paragraphs.paragraphs_type.page_header
   module:
     - text
@@ -14,6 +16,21 @@ targetEntityType: paragraph
 bundle: page_header
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_highlight:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_eyebrow:
     type: string_textfield
     weight: 20

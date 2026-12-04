@@ -12,7 +12,7 @@ id: paragraph.directions_hero.field_items
 field_name: field_items
 entity_type: paragraph
 bundle: directions_hero
-label: Directions
+label: 'Direcții'
 description: ''
 required: false
 translatable: false

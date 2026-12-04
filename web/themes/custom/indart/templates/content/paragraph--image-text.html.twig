@@ -14,7 +14,7 @@
         <div class="ds-kitchen__aside">
           <div>
             {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow ds-eyebrow--plain">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
-            {% if paragraph.field_rich_title.processed %}<h3 class="ds-t-h3">{{ paragraph.field_rich_title.processed|raw }}</h3>{% endif %} {% for item in paragraph.field_text %}{% if item.processed %}<div>{{ item.processed|raw }}</div>{% endif %}{% endfor %} </div> {% if link and link.url %}<a class="ds-btn ds-btn--block" href="{{ link.url.toString() }}">{{ link.title }}</a>{% endif %}
+            {% if paragraph.field_rich_title.processed %}<h3 class="ds-t-h3">{{ indart_mark_html(paragraph.field_rich_title.processed, paragraph.hasField('field_highlight') ? paragraph.field_highlight.value|default('') : '') }}</h3>{% endif %} {% for item in paragraph.field_text %}{% if item.processed %}<div>{{ item.processed|raw }}</div>{% endif %}{% endfor %} </div> {% if link and link.url %}<a class="ds-btn ds-btn--block" href="{{ link.url.toString() }}">{{ link.title }}</a>{% endif %}
         </div>
       </div>
     {% else %}
@@ -26,7 +26,7 @@
         {% endif %}
         <div class="ds-split__copy ds-reveal">
           {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
-          {% if paragraph.field_rich_title.processed %}<h2 class="ds-t-h2">{{ paragraph.field_rich_title.processed|raw }}</h2>{% endif %}
+          {% if paragraph.field_rich_title.processed %}<h2 class="ds-t-h2">{{ indart_mark_html(paragraph.field_rich_title.processed, paragraph.hasField('field_highlight') ? paragraph.field_highlight.value|default('') : '') }}</h2>{% endif %}
           {% for item in paragraph.field_text %}{% if item.processed %}<div class="ds-t-lead">{{ item.processed|raw }}</div>{% endif %}{% endfor %}
           {% if link and link.url %}<a class="ds-btn {{ 'ds-link--lime' in attributes.class or 'ds-section--dark' in attributes.class or 'so-bg--dark' in attributes.class ? 'ds-btn--lime' : 'ds-btn--dark' }}" href="{{ link.url.toString() }}">{{ link.title }}</a>{% endif %}
           {% if paragraph.hasField('field_facts') and not paragraph.field_facts.isEmpty %}

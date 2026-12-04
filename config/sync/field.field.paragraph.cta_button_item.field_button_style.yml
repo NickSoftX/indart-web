@@ -14,7 +14,7 @@ bundle: cta_button_item
 label: 'Aspectul butonului'
 description: 'Închis pe fundal deschis. Deschis pe fundal închis.'
 required: false
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
 settings: {  }

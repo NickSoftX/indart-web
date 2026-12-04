@@ -9,7 +9,7 @@ id: paragraph.image_card.field_card_kicker
 field_name: field_card_kicker
 entity_type: paragraph
 bundle: image_card
-label: 'Card kicker'
+label: 'Text mic deasupra'
 description: ''
 required: false
 translatable: true

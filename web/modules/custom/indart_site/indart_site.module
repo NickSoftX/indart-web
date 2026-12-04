@@ -93,6 +93,110 @@ function indart_site_page_attachments(array &$attachments): void {
   $routeName = (string) \Drupal::routeMatch()->getRouteName();
   if (str_starts_with($routeName, 'mercury_editor.')) {
     $attachments['#attached']['library'][] = 'indart_site/mercury_admin';
+    $entity = \Drupal::routeMatch()->getParameter('mercury_editor_entity');
+    if ($entity instanceof \Drupal\node\NodeInterface) {
+      $url = indart_site_ru_translation_url($entity);
+      if ($url) {
+        $attachments['#attached']['drupalSettings']['indartTranslation'] = [
+          'url' => $url->toString(),
+          'label' => (string) t('Traducere RU', [], ['context' => 'indart']),
+        ];
+      }
+    }
+  }
+}
+
+/**
+ * Russian translation of a Romanian page, or its edit form when it exists.
+ */
+function indart_site_ru_translation_url(\Drupal\node\NodeInterface $node): ?\Drupal\Core\Url {
+  if ($node->bundle() !== 'page' || !$node->id()) {
+    return NULL;
+  }
+  $source = $node->getUntranslated();
+  if ($source->language()->getId() !== 'ro') {
+    return NULL;
+  }
+  if ($source->hasTranslation('ru')) {
+    return \Drupal\Core\Url::fromRoute('entity.node.edit_form', ['node' => $source->id()], [
+      'language' => \Drupal::languageManager()->getLanguage('ru'),
+    ]);
+  }
+  return \Drupal\Core\Url::fromRoute('entity.node.content_translation_add', [
+    'node' => $source->id(),
+    'source' => 'ro',
+    'target' => 'ru',
+  ]);
+}
+
+/**
+ * Adds the Russian translation shortcut on the page tabs.
+ */
+function indart_site_menu_local_tasks_alter(array &$data, string $route_name): void {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if (!$node instanceof \Drupal\node\NodeInterface) {
+    return;
+  }
+  $url = indart_site_ru_translation_url($node);
+  if (!$url) {
+    return;
+  }
+  $data['tabs'][0]['indart_site.ru_translation'] = [
+    '#theme' => 'menu_local_task',
+    '#link' => [
+      'title' => t('Traducere RU', [], ['context' => 'indart']),
+      'url' => $url,
+      'localized_options' => [],
+    ],
+    '#weight' => 20,
+  ];
+}
+
+/**
+ * The component picker template lives in this module.
+ */
+function indart_site_theme_registry_alter(array &$theme_registry): void {
+  $hook = 'layout_paragraphs_builder_component_menu__mercury_editor';
+  if (!isset($theme_registry[$hook])) {
+    return;
+  }
+  $theme_registry[$hook]['path'] = \Drupal::service('extension.list.module')->getPath('indart_site') . '/templates';
+  $theme_registry[$hook]['template'] = 'layout-paragraphs-builder-component-menu--mercury-editor';
+}
+
+/**
+ * Run after Mercury has built the groups.
+ */
+function indart_site_module_implements_alter(array &$implementations, string $hook): void {
+  if ($hook === 'preprocess_layout_paragraphs_builder_component_menu' && isset($implementations['indart_site'])) {
+    $implementation = $implementations['indart_site'];
+    unset($implementations['indart_site']);
+    $implementations['indart_site'] = $implementation;
+  }
+}
+
+/**
+ * Group titles in the editor language, plus the prototype preview.
+ */
+function indart_site_preprocess_layout_paragraphs_builder_component_menu(array &$variables): void {
+  if (empty($variables['groups']) || !is_array($variables['groups'])) {
+    return;
+  }
+  $directory = \Drupal::service('extension.list.module')->getPath('indart_site') . '/images/component-previews';
+  $base = base_path() . $directory . '/';
+  foreach ($variables['groups'] as &$group) {
+    if (!empty($group['label'])) {
+      $group['label'] = t($group['label'], [], ['context' => 'indart']);
+    }
+    if (empty($group['items']) || !is_array($group['items'])) {
+      continue;
+    }
+    foreach ($group['items'] as &$item) {
+      $name = (string) ($item['id'] ?? '');
+      if ($name !== '' && is_file(DRUPAL_ROOT . '/' . $directory . '/' . $name . '.jpg')) {
+        $item['preview'] = $base . $name . '.jpg';
+      }
+    }
   }
 }
 
@@ -103,6 +207,154 @@ function indart_site_form_alter(array &$form, FormStateInterface $form_state, st
   indart_site_apply_lead_form_normalization($form, $form_state, $form_id);
   indart_site_normalize_style_option_selects($form);
   indart_site_spec_default_select($form, $form_state);
+  indart_site_page_form($form, $form_state, $form_id);
+  indart_site_revision_revert_form($form, $form_id);
+  $form['#after_build'][] = 'indart_site_translation_form_after_build';
+  if ($form_id === 'layout_paragraphs_delete_component_form') {
+    $form['confirm']['#markup'] = t('Ștergi această secțiune? Dispare de pe pagină. O poți aduce înapoi din versiunea anterioară.', [], ['context' => 'indart']);
+    if (isset($form['actions']['submit'])) {
+      $form['actions']['submit']['#value'] = t('Șterge', [], ['context' => 'indart']);
+    }
+    if (isset($form['actions']['cancel'])) {
+      $form['actions']['cancel']['#value'] = t('Renunță', [], ['context' => 'indart']);
+    }
+  }
+}
+
+/**
+ * A hidden section stays in the editor and disappears for visitors.
+ */
+function indart_site_entity_build_defaults_alter(array &$build, \Drupal\Core\Entity\EntityInterface $entity, string $view_mode): void {
+  if ($entity->getEntityTypeId() !== 'paragraph' || !$entity->hasField('field_editor_hidden') || !(int) $entity->get('field_editor_hidden')->value) {
+    return;
+  }
+  $build['#cache']['contexts'][] = 'route';
+  $route = (string) \Drupal::routeMatch()->getRouteName();
+  if (str_contains($route, 'mercury_editor')) {
+    $build['#attributes']['class'][] = 'ds-editor-hidden';
+    return;
+  }
+  $build['#access'] = FALSE;
+}
+
+/**
+ * The revision confirm button says what it does.
+ */
+function indart_site_revision_revert_form(array &$form, string $form_id): void {
+  if ($form_id !== 'node_revision_revert_confirm' && !str_ends_with($form_id, '_revision_revert')) {
+    return;
+  }
+  $form['#title'] = t('Reveniți la versiunea anterioară?', [], ['context' => 'indart']);
+  if (isset($form['actions']['submit'])) {
+    $form['actions']['submit']['#value'] = t('Revino la versiunea anterioară', [], ['context' => 'indart']);
+  }
+}
+
+/**
+ * Translation edits the words. Style choices stay on the Romanian page.
+ */
+function indart_site_translation_form_after_build(array $form, FormStateInterface $form_state): array {
+  $subject = $form['#paragraph'] ?? NULL;
+  if (!$subject instanceof \Drupal\Core\Entity\ContentEntityInterface) {
+    $formObject = $form_state->getFormObject();
+    if ($formObject instanceof \Drupal\Core\Entity\ContentEntityFormInterface) {
+      $subject = $formObject->getEntity();
+    }
+  }
+  if (!$subject instanceof \Drupal\Core\Entity\ContentEntityInterface || $subject->isDefaultTranslation() || $subject->language()->getId() !== 'ru') {
+    return $form;
+  }
+  indart_site_hide_style_options($form);
+  return $form;
+}
+
+/**
+ * Removes the style-option widgets from a translation form.
+ */
+function indart_site_hide_style_options(array &$element): void {
+  if (isset($element['behavior_plugins']['style_options']) && is_array($element['behavior_plugins']['style_options'])) {
+    $element['behavior_plugins']['style_options']['#access'] = FALSE;
+  }
+  foreach ($element as $key => &$child) {
+    if (is_array($child) && is_string($key) && !str_starts_with($key, '#')) {
+      indart_site_hide_style_options($child);
+    }
+  }
+}
+
+/**
+ * New pages start from a template. Clones get a fresh address.
+ */
+/**
+ * A clone keeps the paragraphs and gets a new address from the title.
+ */
+function indart_site_cloned_node_alter(\Drupal\node\NodeInterface $cloned, \Drupal\node\NodeInterface $original): void {
+  if ($cloned->bundle() !== 'page' || !$cloned->hasField('path')) {
+    return;
+  }
+  $cloned->path->alias = '';
+  $cloned->path->pathauto = 1;
+}
+
+function indart_site_page_form(array &$form, FormStateInterface $form_state, string $form_id): void {
+  if (!str_starts_with($form_id, 'node_page_')) {
+    return;
+  }
+  $node = $form_state->getFormObject()->getEntity();
+  $route = (string) \Drupal::routeMatch()->getRouteName();
+  if ($route === 'quick_node_clone.node.quick_clone' && isset($form['path']['widget'][0])) {
+    $form['path']['widget'][0]['alias']['#default_value'] = '';
+    if (isset($form['path']['widget'][0]['pathauto'])) {
+      $form['path']['widget'][0]['pathauto']['#default_value'] = TRUE;
+    }
+  }
+  if (!$node->isNew() || !$node->get('field_components')->isEmpty() || $route === 'quick_node_clone.node.quick_clone') {
+    return;
+  }
+  $form['indart_page_template'] = [
+    '#type' => 'radios',
+    '#title' => t('Șablon', [], ['context' => 'indart']),
+    '#description' => t('Secțiunile se pun gata, cu text și imagine de exemplu.', [], ['context' => 'indart']),
+    '#options' => [
+      'empty' => t('Pagină goală', [], ['context' => 'indart']),
+      'service' => t('Pagină de serviciu', [], ['context' => 'indart']),
+      'presentation' => t('Pagină de prezentare', [], ['context' => 'indart']),
+    ],
+    '#default_value' => 'empty',
+    '#weight' => -4,
+    '#required' => TRUE,
+  ];
+  $form['#entity_builders'][] = 'indart_site_page_template_builder';
+}
+
+/**
+ * Remembers the chosen template until the page is saved.
+ */
+function indart_site_page_template_builder(string $entity_type, \Drupal\node\NodeInterface $entity, array &$form, FormStateInterface $form_state): void {
+  indart_site_page_template_choice($entity, (string) $form_state->getValue('indart_page_template'));
+}
+
+/**
+ * Builds the template sections on the first save.
+ */
+function indart_site_node_presave(\Drupal\node\NodeInterface $node): void {
+  $template = indart_site_page_template_choice($node);
+  if (!$node->isNew() || $node->bundle() !== 'page' || $template === NULL) {
+    return;
+  }
+  \Drupal::service('indart_site.page_template_builder')->apply($node, $template);
+}
+
+/**
+ * Remembers the template chosen on the add form for this node object.
+ */
+function indart_site_page_template_choice(\Drupal\node\NodeInterface $node, ?string $template = NULL): ?string {
+  static $chosen = [];
+  $id = spl_object_id($node);
+  if ($template !== NULL) {
+    $chosen[$id] = $template;
+  }
+  return $chosen[$id] ?? NULL;
 }
 
 /**
@@ -147,20 +399,52 @@ function indart_site_paragraph_presave(ParagraphInterface $paragraph): void {
  * Keep style option pickers optional so Default/empty does not fail validation.
  */
 function indart_site_normalize_style_option_selects(array &$elements): void {
-  static $optionIds = [
-    'background' => TRUE,
-    'width' => TRUE,
-    'spacing_top' => TRUE,
-    'spacing_bottom' => TRUE,
-  ];
-
   foreach ($elements as $key => &$element) {
     if (!is_array($element) || str_starts_with((string) $key, '#')) {
       continue;
     }
-    if ($key === 'cards_variant' && ($element['#type'] ?? '') === 'select') {
-      $element['#title'] = t('Variantă', [], ['context' => 'indart']);
-      $element['#description'] = t('Home este grila de pe pagina principală. Catalog face cardurile înalte, cu etichetă, și pregătește primul card pentru ecran.', [], ['context' => 'indart']);
+    if ($key === 'anchor') {
+      $element['#access'] = FALSE;
+    }
+    $styleOptions = [
+      'background' => TRUE,
+      'width' => TRUE,
+      'spacing_top' => TRUE,
+      'spacing_bottom' => TRUE,
+      'layout' => TRUE,
+      'columns' => TRUE,
+      'media_ratio' => TRUE,
+      'heading_layout' => TRUE,
+      'grid_layout' => TRUE,
+      'step_columns' => TRUE,
+      'hero_layout' => TRUE,
+      'hero_fit' => TRUE,
+      'hero_lock' => TRUE,
+      'gallery_layout' => TRUE,
+      'film_space' => TRUE,
+      'title_scale' => TRUE,
+      'eyebrow_space' => TRUE,
+      'media_role' => TRUE,
+      'intro_extra' => TRUE,
+      'facts_scale' => TRUE,
+      'arrow' => TRUE,
+      'lead_tone' => TRUE,
+      'link_tone' => TRUE,
+      'contact_lines' => TRUE,
+      'form_title' => TRUE,
+      'cards_variant' => TRUE,
+      'faq_pad' => TRUE,
+      'mosaic_captions' => TRUE,
+      'eyebrow' => TRUE,
+    ];
+    $type = $element['#type'] ?? '';
+    if (isset($styleOptions[$key]) && in_array($type, ['select', 'radios'], TRUE)) {
+      if (is_string($element['#title'] ?? NULL) && $element['#title'] !== '') {
+        $element['#title'] = t($element['#title'], [], ['context' => 'indart']);
+      }
+      if (is_string($element['#description'] ?? NULL) && $element['#description'] !== '') {
+        $element['#description'] = t($element['#description'], [], ['context' => 'indart']);
+      }
       if (isset($element['#options']) && is_array($element['#options'])) {
         foreach ($element['#options'] as $index => $label) {
           if (is_string($label) && $label !== '') {
@@ -169,14 +453,18 @@ function indart_site_normalize_style_option_selects(array &$elements): void {
         }
       }
     }
-    if (isset($optionIds[$key]) && ($element['#type'] ?? '') === 'select') {
+    if ($key === 'background' && $type === 'select') {
+      $element['#type'] = 'radios';
+      $element['#attributes']['class'][] = 'ds-swatch';
+      unset($element['#empty_option'], $element['#empty_value']);
+    }
+    if (in_array($key, ['width', 'spacing_top', 'spacing_bottom'], TRUE) && $type === 'select') {
       $element['#required'] = FALSE;
-      $element['#empty_option'] = t('Default');
+      $element['#empty_option'] = t('Implicit', [], ['context' => 'indart']);
       $element['#empty_value'] = '';
       if (!array_key_exists('#default_value', $element) || $element['#default_value'] === NULL) {
         $element['#default_value'] = '';
       }
-      continue;
     }
     indart_site_normalize_style_option_selects($element);
   }

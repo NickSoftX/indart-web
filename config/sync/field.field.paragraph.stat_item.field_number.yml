@@ -9,7 +9,7 @@ id: paragraph.stat_item.field_number
 field_name: field_number
 entity_type: paragraph
 bundle: stat_item
-label: Number
+label: 'Cifră'
 description: ''
 required: false
 translatable: true

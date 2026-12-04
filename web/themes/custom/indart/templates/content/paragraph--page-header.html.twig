@@ -1,5 +1,5 @@
 {{ attach_library('indart/ds-intro') }}
-{% set heading_title = paragraph.field_title.value|default('')|trim %}
+{% set heading_title = indart_mark(paragraph.field_title.value|default(''), paragraph.hasField('field_highlight') ? paragraph.field_highlight.value|default('') : '')|trim %}
 {% set heading_lead = paragraph.field_lead.processed|default('') %}
 {% set heading_eyebrow = paragraph.field_eyebrow.value|default('')|trim %}
 <section{{ attributes.addClass(['ds-intro', 'df']).setAttribute('data-ds', 'intro') }}>

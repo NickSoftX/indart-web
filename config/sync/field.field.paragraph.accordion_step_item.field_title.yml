@@ -9,7 +9,7 @@ id: paragraph.accordion_step_item.field_title
 field_name: field_title
 entity_type: paragraph
 bundle: accordion_step_item
-label: Title
+label: 'Titlu'
 description: ''
 required: false
 translatable: true

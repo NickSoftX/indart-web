@@ -12,7 +12,7 @@ id: paragraph.card_grid.field_items
 field_name: field_items
 entity_type: paragraph
 bundle: card_grid
-label: Cards
+label: 'Carduri'
 description: ''
 required: false
 translatable: false

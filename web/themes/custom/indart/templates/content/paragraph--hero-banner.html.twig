@@ -1,4 +1,4 @@
-{% set hero_title = paragraph.field_title.value|default('')|trim %}
+{% set hero_title = indart_mark(paragraph.field_title.value|default(''), paragraph.hasField('field_highlight') ? paragraph.field_highlight.value|default('') : '')|trim %}
 {% set hero_subtitle = paragraph.field_subtitle.value|default('')|trim %}
 {% set overlay = paragraph.field_overlay.value|default('none')|trim %}
 {% set split_hero = 'ds-hero--split' in attributes.class %}

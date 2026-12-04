@@ -9,7 +9,7 @@ id: paragraph.icon_grid.field_grid_heading
 field_name: field_grid_heading
 entity_type: paragraph
 bundle: icon_grid
-label: Heading
+label: 'Titlu de secțiune'
 description: ''
 required: false
 translatable: true

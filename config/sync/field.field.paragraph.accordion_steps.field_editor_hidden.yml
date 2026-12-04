@@ -1,0 +1,23 @@
+uuid: a6642989-8fb1-449f-9ee9-708d280b13ee
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_editor_hidden
+    - paragraphs.paragraphs_type.accordion_steps
+id: paragraph.accordion_steps.field_editor_hidden
+field_name: field_editor_hidden
+entity_type: paragraph
+bundle: accordion_steps
+label: 'Ascunsă temporar'
+description: 'Nu o văd clienții. O poți arăta din nou de aici.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Ascunsă'
+  off_label: 'Vizibilă'
+field_type: boolean

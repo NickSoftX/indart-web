@@ -9,7 +9,7 @@ id: paragraph.page_header.field_eyebrow
 field_name: field_eyebrow
 entity_type: paragraph
 bundle: page_header
-label: Eyebrow
+label: 'Text deasupra titlului'
 description: ''
 required: false
 translatable: true

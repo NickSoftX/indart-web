@@ -6415,3 +6415,109 @@ function indart_site_deploy_editor_field_labels(): string {
   require_once DRUPAL_ROOT . '/modules/custom/indart_site/indart_site.install';
   return _indart_site_drop_orphan_views_blocks() . ' ' . _indart_site_copy_spec_defaults();
 }
+
+/**
+ * The component menu title is an English string from Mercury.
+ */
+function indart_site_deploy_component_library_ui(): string {
+  _indart_site_interface_string('Choose a component', 'ro', 'Alege o componentă');
+  _indart_site_interface_string('Choose a component', 'ru', 'Выберите компонент');
+  return 'component library title';
+}
+
+/**
+ * Store one interface translation for a contrib string without context.
+ */
+/**
+ * Design text uses the simple editor. Legal pages keep their tables.
+ */
+/**
+ * Existing pages, products and terms keep their published state in moderation.
+ */
+function indart_site_deploy_moderation_states(): string {
+  $map = [
+    'node' => ['page', 'product'],
+    'taxonomy_term' => ['category', 'fabric_collection', 'faq_category', 'faq_group', 'space_type'],
+  ];
+  $storage_manager = \Drupal::entityTypeManager();
+  $updated = 0;
+  foreach ($map as $entity_type => $bundles) {
+    $storage = $storage_manager->getStorage($entity_type);
+    $bundle_key = $storage->getEntityType()->getKey('bundle');
+    foreach ($bundles as $bundle) {
+      $ids = $storage->getQuery()->condition($bundle_key, $bundle)->accessCheck(FALSE)->execute();
+      foreach ($storage->loadMultiple($ids) as $entity) {
+        if (!$entity->hasField('moderation_state')) {
+          return 'Câmpul de moderare nu este instalat.';
+        }
+        $state = $entity->isPublished() ? 'published' : 'draft';
+        if ((string) $entity->get('moderation_state')->value === $state) {
+          continue;
+        }
+        $entity->set('moderation_state', $state);
+        if (method_exists($entity, 'setNewRevision')) {
+          $entity->setNewRevision(FALSE);
+        }
+        $entity->save();
+        $updated++;
+      }
+    }
+  }
+  _indart_site_interface_string('Revert', 'ro', 'Revino la versiunea anterioară');
+  _indart_site_interface_string('Revert', 'ru', 'Вернуть предыдущую версию');
+  _indart_site_interface_string('Revisions', 'ro', 'Revizii');
+  _indart_site_interface_string('Revisions', 'ru', 'Версии');
+  return "Stări de publicare setate: {$updated}.";
+}
+
+function indart_site_deploy_editor_simple_format(): string {
+  $fields = [
+    'field_lead',
+    'field_text',
+    'field_rich_title',
+    'field_intro',
+    'field_section_intro',
+    'field_icon_text',
+    'field_grid_intro',
+    'field_slide_text',
+  ];
+  $database = \Drupal::database();
+  $updated = 0;
+  foreach ($fields as $field) {
+    $column = $field . '_format';
+    foreach (['paragraph__' . $field, 'paragraph_revision__' . $field] as $table) {
+      if (!$database->schema()->tableExists($table) || !$database->schema()->fieldExists($table, $column)) {
+        continue;
+      }
+      $updated += $database->update($table)
+        ->fields([$column => 'editor_simple'])
+        ->condition($column, 'basic_html')
+        ->execute();
+    }
+  }
+  return "Texte trecute pe editorul simplu: {$updated}.";
+}
+
+function _indart_site_interface_string(string $source, string $langcode, string $translation): void {
+  $storage = \Drupal::service('locale.storage');
+  $string = $storage->findString(['source' => $source, 'context' => '']);
+  if (!$string) {
+    $storage->createString(['source' => $source, 'context' => ''])->save();
+    $string = $storage->findString(['source' => $source, 'context' => '']);
+  }
+  if (!$string || !$string->getId()) {
+    return;
+  }
+  $existing = $storage->findTranslation(['lid' => $string->getId(), 'language' => $langcode]);
+  if ($existing && !$existing->isNew()) {
+    $existing->setString($translation);
+    $existing->setCustomized();
+    $existing->save();
+    return;
+  }
+  $storage->createTranslation([
+    'lid' => $string->getId(),
+    'language' => $langcode,
+    'translation' => $translation,
+  ])->setCustomized()->save();
+}

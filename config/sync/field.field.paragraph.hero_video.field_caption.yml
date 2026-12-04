@@ -9,7 +9,7 @@ id: paragraph.hero_video.field_caption
 field_name: field_caption
 entity_type: paragraph
 bundle: hero_video
-label: Caption
+label: 'Text pe imagine'
 description: ''
 required: false
 translatable: true

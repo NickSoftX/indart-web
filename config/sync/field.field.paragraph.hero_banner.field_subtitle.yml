@@ -9,7 +9,7 @@ id: paragraph.hero_banner.field_subtitle
 field_name: field_subtitle
 entity_type: paragraph
 bundle: hero_banner
-label: Subtitle
+label: 'Subtitlu'
 description: ''
 required: false
 translatable: true

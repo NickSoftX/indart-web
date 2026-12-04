@@ -1,0 +1,23 @@
+uuid: 8ac5f644-eb48-4e1b-acd0-eb4f0c91b89c
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_editor_hidden
+    - paragraphs.paragraphs_type.portfolio_grid
+id: paragraph.portfolio_grid.field_editor_hidden
+field_name: field_editor_hidden
+entity_type: paragraph
+bundle: portfolio_grid
+label: 'Ascunsă temporar'
+description: 'Nu o văd clienții. O poți arăta din nou de aici.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Ascunsă'
+  off_label: 'Vizibilă'
+field_type: boolean

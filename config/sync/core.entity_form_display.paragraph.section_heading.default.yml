@@ -11,6 +11,8 @@ dependencies:
     - field.field.paragraph.section_heading.field_section_intro
     - field.field.paragraph.section_heading.field_section_title
     - field.field.paragraph.section_heading.field_tight_letter_spacing
+    - field.field.paragraph.section_heading.field_highlight
+    - field.field.paragraph.section_heading.field_editor_hidden
     - paragraphs.paragraphs_type.section_heading
   module:
     - indart_site
@@ -21,6 +23,21 @@ targetEntityType: paragraph
 bundle: section_heading
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_highlight:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_eyebrow:
     type: string_textfield
     weight: 20
@@ -51,12 +68,6 @@ content:
       rows: 5
       placeholder: ''
     third_party_settings: {  }
-  field_section_class:
-    type: indart_section_class_select
-    weight: 5
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   field_section_intro:
     type: text_textarea
     weight: 1
@@ -82,4 +93,5 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
+  field_section_class: true
   status: true

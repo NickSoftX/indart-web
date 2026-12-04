@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.signal_strip.field_items
+    - field.field.paragraph.signal_strip.field_editor_hidden
     - paragraphs.paragraphs_type.signal_strip
   module:
     - paragraphs
@@ -12,6 +13,13 @@ targetEntityType: paragraph
 bundle: signal_strip
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_items:
     type: paragraphs
     weight: 20

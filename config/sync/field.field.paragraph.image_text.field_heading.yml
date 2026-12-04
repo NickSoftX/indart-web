@@ -12,7 +12,7 @@ id: paragraph.image_text.field_heading
 field_name: field_heading
 entity_type: paragraph
 bundle: image_text
-label: Heading
+label: 'Titlu de secțiune'
 description: ''
 required: false
 translatable: false

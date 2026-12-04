@@ -8,7 +8,7 @@ id: category_cards
 label: 'Carduri categorii'
 icon_uuid: a5668681-7763-424c-a075-d80f40a1e817
 icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNiIgeT0iNiIgd2lkdGg9IjgiIGhlaWdodD0iOCIgZmlsbD0iI2Q2ZjI1YyIvPjxyZWN0IHg9IjE4IiB5PSI2IiB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZDZmMjVjIi8+PHJlY3QgeD0iNiIgeT0iMTgiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNkNmYyNWMiLz48cmVjdCB4PSIxOCIgeT0iMTgiIHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiNkNmYyNWMiLz48L3N2Zz4='
-description: 'Categoriile din catalog, pe pagina principală sau în pagina de catalog. Varianta se alege din opțiunile de stil.'
+description: 'Categoriile din catalog, pe prima pagină sau pe pagina de catalog.'
 behavior_plugins:
   style_options:
     enabled: true

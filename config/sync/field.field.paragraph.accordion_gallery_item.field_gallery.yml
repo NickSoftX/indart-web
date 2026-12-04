@@ -10,7 +10,7 @@ id: paragraph.accordion_gallery_item.field_gallery
 field_name: field_gallery
 entity_type: paragraph
 bundle: accordion_gallery_item
-label: 'Gallery images'
+label: 'Fotografii'
 description: ''
 required: false
 translatable: false

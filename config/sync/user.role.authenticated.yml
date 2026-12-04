@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - filter.format.basic_html
+    - filter.format.editor_simple
     - filter.format.webform_default
   module:
     - file
@@ -20,5 +21,6 @@ permissions:
   - 'access content'
   - 'delete own files'
   - 'use text format basic_html'
+  - 'use text format editor_simple'
   - 'use text format webform_default'
   - 'view media'

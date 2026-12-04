@@ -3,8 +3,8 @@ langcode: ro
 status: true
 dependencies: {  }
 id: icon_item
-label: 'Icon item'
-icon_uuid: null
-icon_default: null
-description: null
+label: 'Pictogramă'
+icon_uuid: '3dc38e70-d83c-5111-859c-dc4d48bc7c96'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PGNpcmNsZSBjeD0iMTAiIGN5PSIxMiIgcj0iNCIgZmlsbD0iI2Q2ZjI1YyIvPjxjaXJjbGUgY3g9IjIyIiBjeT0iMTIiIHI9IjQiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI2IiB5PSIyMCIgd2lkdGg9IjgiIGhlaWdodD0iMiIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjE4IiB5PSIyMCIgd2lkdGg9IjgiIGhlaWdodD0iMiIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg=='
+description: 'O pictogramă cu titlu și text.'
 behavior_plugins: {  }

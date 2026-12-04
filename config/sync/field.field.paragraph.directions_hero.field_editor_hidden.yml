@@ -1,0 +1,23 @@
+uuid: 8a33d6ab-fcf8-4ca4-8d57-9737cacd0b0d
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_editor_hidden
+    - paragraphs.paragraphs_type.directions_hero
+id: paragraph.directions_hero.field_editor_hidden
+field_name: field_editor_hidden
+entity_type: paragraph
+bundle: directions_hero
+label: 'Ascunsă temporar'
+description: 'Nu o văd clienții. O poți arăta din nou de aici.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Ascunsă'
+  off_label: 'Vizibilă'
+field_type: boolean

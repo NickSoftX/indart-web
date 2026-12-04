@@ -9,7 +9,7 @@ id: paragraph.faq_tabs.field_limit
 field_name: field_limit
 entity_type: paragraph
 bundle: faq_tabs
-label: 'Limit per tab'
+label: 'Câte întrebări pe temă'
 description: ''
 required: false
 translatable: false

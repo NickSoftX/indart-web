@@ -5,10 +5,10 @@ dependencies:
   module:
     - style_options
 id: card_grid
-label: 'Card grid'
-icon_uuid: null
-icon_default: null
-description: null
+label: 'Grilă de carduri'
+icon_uuid: '82c147a9-585b-5cc6-962e-46c3cc887f96'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNCIgeT0iNSIgd2lkdGg9IjciIGhlaWdodD0iNyIgZmlsbD0iI2Q2ZjI1YyIvPjxyZWN0IHg9IjEzIiB5PSI1IiB3aWR0aD0iNyIgaGVpZ2h0PSI3IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMjIiIHk9IjUiIHdpZHRoPSI2IiBoZWlnaHQ9IjciIGZpbGw9IiNkNmYyNWMiLz48cmVjdCB4PSI0IiB5PSIxNCIgd2lkdGg9IjciIGhlaWdodD0iNyIgZmlsbD0iI2ZmZmZmZiIvPjxyZWN0IHg9IjEzIiB5PSIxNCIgd2lkdGg9IjciIGhlaWdodD0iNyIgZmlsbD0iI2Q2ZjI1YyIvPjxyZWN0IHg9IjIyIiB5PSIxNCIgd2lkdGg9IjYiIGhlaWdodD0iNyIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg=='
+description: 'Carduri cu fotografie, titlu și text, ca soluțiile de mobilier la comandă.'
 behavior_plugins:
   style_options:
     enabled: true

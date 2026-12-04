@@ -5,10 +5,10 @@ dependencies:
   module:
     - style_options
 id: lead_form
-label: 'Lead form'
-icon_uuid: null
-icon_default: null
-description: null
+label: 'Formular de cerere'
+icon_uuid: 'b1788f73-8447-5566-b313-28921965a61a'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNCIgeT0iNiIgd2lkdGg9IjI0IiBoZWlnaHQ9IjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjgiIHk9IjEwIiB3aWR0aD0iMTYiIGhlaWdodD0iMyIgZmlsbD0iI2Q2ZjI1YyIvPjxyZWN0IHg9IjgiIHk9IjE2IiB3aWR0aD0iMTYiIGhlaWdodD0iMyIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg=='
+description: 'Formularul prin care clientul cere o ofertă.'
 behavior_plugins:
   style_options:
     enabled: true

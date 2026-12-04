@@ -9,7 +9,7 @@ id: paragraph.image_grid.field_title
 field_name: field_title
 entity_type: paragraph
 bundle: image_grid
-label: 'Aria label'
+label: 'Descrierea galeriei'
 description: ''
 required: false
 translatable: true

@@ -11,7 +11,7 @@ id: paragraph.hero_banner.field_overlay
 field_name: field_overlay
 entity_type: paragraph
 bundle: hero_banner
-label: Overlay
+label: 'Întunecarea fotografiei'
 description: 'Întunecă imaginea ca textul alb să fie lizibil.'
 required: true
 translatable: false

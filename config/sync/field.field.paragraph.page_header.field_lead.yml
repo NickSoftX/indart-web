@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - filter.format.editor_simple
     - field.storage.paragraph.field_lead
     - paragraphs.paragraphs_type.page_header
   module:
@@ -11,12 +12,13 @@ id: paragraph.page_header.field_lead
 field_name: field_lead
 entity_type: paragraph
 bundle: page_header
-label: 'Lead text'
+label: 'Text'
 description: ''
 required: false
 translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:
-  allowed_formats: {  }
+  allowed_formats:
+    - editor_simple
 field_type: text_long

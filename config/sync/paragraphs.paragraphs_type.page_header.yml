@@ -5,10 +5,10 @@ dependencies:
   module:
     - style_options
 id: page_header
-label: 'Page header'
-icon_uuid: null
-icon_default: null
-description: null
+label: 'Introducere pagină'
+icon_uuid: 'f1ba6efd-e493-5f54-b8ed-938f2697ba2d'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNCIgeT0iOCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjMiIGZpbGw9IiNkNmYyNWMiLz48cmVjdCB4PSI0IiB5PSIxNCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjIiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI0IiB5PSIxOCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4='
+description: 'Titlul paginii și un scurt text deasupra conținutului.'
 behavior_plugins:
   style_options:
     enabled: true

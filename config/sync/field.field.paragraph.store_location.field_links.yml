@@ -11,10 +11,10 @@ id: paragraph.store_location.field_links
 field_name: field_links
 entity_type: paragraph
 bundle: store_location
-label: Phones
+label: 'Telefoane'
 description: 'Store phone numbers as labeled tel links (E.164 URI).'
 required: false
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
 settings:

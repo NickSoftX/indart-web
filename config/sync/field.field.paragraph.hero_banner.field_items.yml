@@ -12,7 +12,7 @@ id: paragraph.hero_banner.field_items
 field_name: field_items
 entity_type: paragraph
 bundle: hero_banner
-label: Stats
+label: 'Cifre'
 description: ''
 required: false
 translatable: false

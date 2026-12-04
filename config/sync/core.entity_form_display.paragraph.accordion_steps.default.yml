@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.paragraph.accordion_steps.field_heading
     - field.field.paragraph.accordion_steps.field_items
+    - field.field.paragraph.accordion_steps.field_editor_hidden
     - paragraphs.paragraphs_type.accordion_steps
   module:
     - paragraphs
@@ -13,6 +14,13 @@ targetEntityType: paragraph
 bundle: accordion_steps
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_heading:
     type: paragraphs
     weight: 20
@@ -32,7 +40,7 @@ content:
         duplicate: duplicate
     third_party_settings: {  }
   field_items:
-    type: entity_reference_paragraphs
+    type: paragraphs
     weight: 0
     region: content
     settings:

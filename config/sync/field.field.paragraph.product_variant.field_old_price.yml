@@ -9,10 +9,10 @@ id: paragraph.product_variant.field_old_price
 field_name: field_old_price
 entity_type: paragraph
 bundle: product_variant
-label: 'Old price'
+label: 'Preț vechi'
 description: ''
 required: false
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
 settings:

@@ -1,324 +1,324 @@
 options:
   background:
     plugin: css_class
-    label: Background
+    label: Fundal
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: White
+        label: Alb
         class: so-bg--white
       -
-        label: Soft
+        label: 'Gri deschis'
         class: so-bg--light so-bg--soft ds-section--soft
       -
-        label: Dark
+        label: Negru
         class: so-bg--dark ds-section--dark
       -
         label: Lime
         class: so-bg--lime ds-section--lime
   width:
     plugin: css_class
-    label: Width
+    label: Lățime
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: Narrow
+        label: Îngustă
         class: so-w--narrow
       -
-        label: Wide
+        label: Lată
         class: so-w--wide
       -
-        label: Full
+        label: 'Pe tot ecranul'
         class: so-w--full
   spacing_top:
     plugin: css_class
-    label: 'Spacing top'
+    label: 'Spațiu deasupra'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: '0'
+        label: Fără
         class: so-st--0
       -
-        label: S
+        label: Mic
         class: so-st--s
       -
-        label: M
+        label: Mediu
         class: so-st--m
       -
-        label: L
+        label: Mare
         class: so-st--l
       -
-        label: Tight
+        label: Strâns
         class: so-st--tight
   spacing_bottom:
     plugin: css_class
-    label: 'Spacing bottom'
+    label: 'Spațiu dedesubt'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: '0'
+        label: Fără
         class: so-sb--0
       -
-        label: S
+        label: Mic
         class: so-sb--s
       -
-        label: M
+        label: Mediu
         class: so-sb--m
       -
-        label: L
+        label: Mare
         class: so-sb--l
       -
-        label: Tight
+        label: Strâns
         class: so-sb--tight
   layout:
     plugin: css_class
-    label: Layout
+    label: Așezare
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: 'Image left'
+        label: 'Imagine la stânga'
         class: so-layout--image-left
       -
-        label: 'Aside lime'
+        label: 'Text pe fundal lime'
         class: so-layout--aside-lime
       -
-        label: 'Soft, no image'
+        label: 'Fără imagine'
         class: so-layout--soft
       -
-        label: 'Media first'
+        label: 'Imaginea înaintea textului'
         class: ds-media-first
   columns:
     plugin: css_class
-    label: Columns
+    label: Coloane
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: '2'
+        label: '2 coloane'
         class: cols-2
       -
-        label: '3'
+        label: '3 coloane'
         class: cols-3
   media_ratio:
     plugin: css_class
-    label: 'Image ratio'
+    label: 'Înălțimea imaginii'
     options:
       -
-        label: Normal
+        label: Normală
       -
-        label: Tall
+        label: Înaltă
         class: media-tall
   heading_layout:
     plugin: css_class
-    label: 'Heading layout'
+    label: 'Alinierea titlului'
     options:
       -
-        label: Split
+        label: 'Lângă text'
       -
-        label: Center
+        label: Centru
         class: heading-center
   grid_layout:
     plugin: css_class
-    label: 'Grid layout'
+    label: 'Așezarea fotografiilor'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: Mosaic
+        label: Mozaic
         class: layout-mosaic
   step_columns:
     plugin: css_class
-    label: 'Step columns'
+    label: 'Câte coloane'
     options:
       -
-        label: '4'
+        label: '4 coloane'
       -
-        label: '3'
+        label: '3 coloane'
         class: steps-3
   anchor:
     plugin: html_id
-    label: 'Anchor id'
+    label: 'Legătură în pagină'
     description: 'Optional HTML id for in-page links (letters, numbers, dash).'
   eyebrow:
     plugin: eyebrow
-    label: 'Eyebrow number'
+    label: 'Număr deasupra titlului'
     description: 'Short label shown above the heading, e.g. 01.'
   hero_layout:
     plugin: css_class
-    label: 'Hero layout'
+    label: 'Așezarea hero'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: Split
+        label: 'Lângă text'
         class: ds-hero--split
   hero_fit:
     plugin: css_class
-    label: 'Hero fit'
+    label: 'Încadrarea fotografiei'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: Room
+        label: 'Încadrare pe cameră'
         class: ds-hero--room
   hero_lock:
     plugin: css_class
-    label: 'Hero lock'
+    label: 'Înălțime fixă'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: Measured
+        label: 'Înălțime măsurată'
         class: ds-hero--lock
   gallery_layout:
     plugin: css_class
-    label: 'Gallery layout'
+    label: 'Așezarea galeriei'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: Configurations
+        label: Configurații
         class: ds-gallery--config
   film_space:
     plugin: css_class
     label: 'Spațiu deasupra'
     options:
       -
-        label: None
+        label: Fără
       -
-        label: S
+        label: Mic
         class: ds-film--space-s
       -
-        label: M
+        label: Mediu
         class: ds-film--space-m
       -
-        label: L
+        label: Mare
         class: ds-film--space-l
   title_scale:
     plugin: css_class
-    label: 'Title size'
+    label: 'Mărimea titlului'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: Display
+        label: Mare
         class: ds-title--display
   eyebrow_space:
     plugin: css_class
-    label: 'Eyebrow space'
+    label: 'Spațiul de deasupra textului mic'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: Tight
+        label: Strâns
         class: ds-cta-eyebrow--tight
   media_role:
     plugin: css_class
-    label: 'Media role'
+    label: 'Rolul imaginii'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: 'Hero image'
+        label: 'Imagine mare'
         class: ds-media-role--hero
       -
-        label: 'Hero image tall'
+        label: 'Imagine mare, înaltă'
         class: ds-media-role--hero-tall
   intro_extra:
     plugin: css_class
-    label: 'Intro extra'
+    label: 'Informații de contact'
     options:
       -
-        label: None
+        label: Fără
       -
-        label: Reach
+        label: 'Cu telefon și program'
         class: ds-intro--reach
   facts_scale:
     plugin: css_class
-    label: 'Facts scale'
+    label: 'Mărimea cifrelor'
     options:
       -
-        label: Compact
+        label: Compacte
       -
-        label: Big
+        label: Mari
         class: ds-facts--big
   arrow:
     plugin: css_class
-    label: Arrow
+    label: Săgeată
     options:
       -
-        label: Plain
+        label: Simplă
       -
-        label: Circle
+        label: 'Cu cerc'
         class: ds-arrow--circle
   lead_tone:
     plugin: css_class
-    label: 'Lead tone'
+    label: 'Culoarea textului'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: Mist
+        label: 'Gri, mai discret'
         class: ds-lead--mist
   link_tone:
     plugin: css_class
-    label: 'Link tone'
+    label: 'Culoarea legăturii'
     options:
       -
-        label: Default
+        label: Implicit
       -
         label: Lime
         class: ds-link--lime
   contact_lines:
     plugin: css_class
-    label: 'Contact lines'
+    label: 'Rânduri de contact'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: Messengers
+        label: 'WhatsApp și Telegram'
         class: ds-lines--messengers
   form_title:
     plugin: css_class
-    label: 'Form title'
+    label: 'Titlul formularului'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: Plain
+        label: 'Fără decor'
         class: ds-form-title--plain
   cards_variant:
     plugin: css_class
     label: 'Variantă'
-    description: 'Home este grila de pe pagina principală. Catalog face cardurile înalte, cu etichetă, și pregătește primul card pentru ecran.'
+    description: 'Pagina principală este grila obișnuită. Catalog face cardurile înalte, cu etichetă, și pregătește primul card pentru ecran.'
     options:
       -
-        label: Home
+        label: 'Pagina principală'
       -
         label: 'Catalog, primul card mare'
         class: ds-cards--lead
   faq_pad:
     plugin: css_class
-    label: 'FAQ padding'
+    label: 'Spațiul din jurul întrebărilor'
     options:
       -
-        label: Default
+        label: Implicit
       -
-        label: Extended
+        label: 'Mai mult spațiu'
         class: ds-faq--page
   mosaic_captions:
     plugin: css_class
-    label: 'Mosaic captions'
+    label: 'Texte pe fotografii'
     options:
       -
-        label: Show
+        label: Vizibile
       -
-        label: Hidden
+        label: Ascunse
         class: ds-mosaic--plain
 
 contexts:

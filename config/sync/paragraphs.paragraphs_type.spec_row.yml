@@ -3,8 +3,8 @@ langcode: ro
 status: true
 dependencies: {  }
 id: spec_row
-label: 'Spec row'
-icon_uuid: null
-icon_default: null
-description: null
+label: 'Specificație'
+icon_uuid: 'b296bbf1-2e64-52b7-95e9-d9b5f1c5041b'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNCIgeT0iNyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMiIGZpbGw9IiNkNmYyNWMiLz48cmVjdCB4PSI0IiB5PSIxNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjMiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSI0IiB5PSIyMSIgd2lkdGg9IjE2IiBoZWlnaHQ9IjMiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4='
+description: 'Un rând din caracteristicile produsului.'
 behavior_plugins: {  }

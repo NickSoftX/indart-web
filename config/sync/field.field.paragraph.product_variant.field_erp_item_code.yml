@@ -12,7 +12,7 @@ bundle: product_variant
 label: 'Cod articol în ERP'
 description: 'Codul din softxERP. Îl completează sincronizarea.'
 required: false
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
 settings: {  }

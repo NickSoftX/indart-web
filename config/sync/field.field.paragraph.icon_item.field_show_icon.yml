@@ -9,7 +9,7 @@ id: paragraph.icon_item.field_show_icon
 field_name: field_show_icon
 entity_type: paragraph
 bundle: icon_item
-label: 'Show icon'
+label: 'Arată pictograma'
 description: ''
 required: false
 translatable: false

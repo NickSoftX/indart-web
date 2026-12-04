@@ -22,7 +22,7 @@ field_name: field_media_image
 entity_type: media
 bundle: image
 label: Imagine
-description: ''
+description: 'Descrie fotografia, pe scurt, pentru cine nu o vede. De exemplu: pat tapițat într-un dormitor luminos.'
 required: true
 translatable: true
 default_value: {  }

@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.paragraph.contact_help.field_lead
     - field.field.paragraph.contact_help.field_title
+    - field.field.paragraph.contact_help.field_editor_hidden
     - paragraphs.paragraphs_type.contact_help
   module:
     - text
@@ -13,6 +14,13 @@ targetEntityType: paragraph
 bundle: contact_help
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_lead:
     type: text_textarea
     weight: 5

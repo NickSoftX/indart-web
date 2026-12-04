@@ -6,4 +6,4 @@ name: 'Colecții țesături'
 vid: fabric_collection
 description: 'Colecție de țesături: nume, proprietăți, mostre. Produsele referă termenii; pagina /materiale îi listează.'
 weight: 0
-new_revision: false
+new_revision: true

@@ -9,7 +9,7 @@ id: paragraph.store_location.field_is_primary
 field_name: field_is_primary
 entity_type: paragraph
 bundle: store_location
-label: Primary
+label: 'Showroom principal'
 description: 'Marks the main store location.'
 required: false
 translatable: false

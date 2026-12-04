@@ -1,3 +1,72 @@
 _core:
   default_config_hash: 3VfHobltXqUo2aKeDFmEWhlIcK2lpmtwUyjvVwdFP3g
-groups: ''
+groups: |
+  hero:
+    label: 'Hero'
+    components:
+      - directions_hero
+      - hero_banner
+      - hero_video
+      - page_header
+      - signal_strip
+  text_image:
+    label: 'Text și imagine'
+    components:
+      - image_text
+      - text_block
+      - rich_text
+      - section_heading
+      - image_card_pair
+  cards:
+    label: 'Carduri'
+    components:
+      - card_grid
+      - image_card
+  galleries:
+    label: 'Galerii'
+    components:
+      - image_grid
+      - accordion_gallery
+      - accordion_gallery_item
+      - video
+      - video_grid
+      - project_mosaic
+      - logo_grid
+      - logo_item
+      - slide
+  lists:
+    label: 'Liste'
+    components:
+      - category_cards
+      - portfolio_grid
+      - faq_list
+      - faq_accordion
+      - faq_tabs
+      - showroom_list
+      - accordion_steps
+      - accordion_step_item
+      - icon_grid
+      - icon_item
+      - stats_band
+      - stat_item
+      - brand_list
+      - fabric_collection_list
+      - fabric_swatch
+      - legal_data
+      - store_location
+      - contact_card
+      - contact_help
+      - spec_row
+      - product_variant
+  forms:
+    label: 'Formulare'
+    components:
+      - lead_form
+      - webform_block
+  cta:
+    label: 'Benzi CTA'
+    default: true
+    components:
+      - cta_banner
+      - cta_buttons
+      - cta_button_item

@@ -5,10 +5,10 @@ dependencies:
   module:
     - style_options
 id: directions_hero
-label: 'Directions hero'
-icon_uuid: null
-icon_default: null
-description: null
+label: 'Direcții'
+icon_uuid: '3bcdbb77-52d4-512c-930e-7a1b3334f3e8'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNCIgeT0iNiIgd2lkdGg9IjI0IiBoZWlnaHQ9IjE0IiBmaWxsPSIjZDZmMjVjIi8+PHJlY3QgeD0iNCIgeT0iMjIiIHdpZHRoPSIxNiIgaGVpZ2h0PSIzIiBmaWxsPSIjZmZmZmZmIi8+PC9zdmc+'
+description: 'Cele trei direcții de pe prima pagină: colecție, comandă și bucătării.'
 behavior_plugins:
   style_options:
     enabled: true

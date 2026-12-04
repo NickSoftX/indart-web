@@ -7,8 +7,10 @@ dependencies:
   - drupal:filter
   - drupal:block_content
   - drupal:focal_point
+  - drupal:content_translation
   - drupal:node
   - drupal:paragraphs
+  - layout_paragraphs:layout_paragraphs
   - drupal:views
   - drupal:webform
   - style_options:style_options

@@ -17,6 +17,7 @@ picture.indart-media>.indart-media__img{display:block;width:100%;height:auto}
 .sr-only,.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip,.ds-skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--anth);color:#fff;padding:12px 18px;font-size:14px}
 .skip:focus,.ds-skip:focus{top:12px}
+.ds-editor-hidden{outline:2px dashed #b0ca1f;outline-offset:-2px;opacity:.55}
 
 .container{width:100%;max-width:var(--container-max);margin-inline:auto}
 

@@ -12,7 +12,7 @@ id: paragraph.icon_grid.field_grid_items
 field_name: field_grid_items
 entity_type: paragraph
 bundle: icon_grid
-label: Items
+label: 'Elemente'
 description: ''
 required: false
 translatable: false

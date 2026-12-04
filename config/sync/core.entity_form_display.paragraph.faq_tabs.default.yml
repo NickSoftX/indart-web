@@ -5,12 +5,20 @@ dependencies:
   config:
     - field.field.paragraph.faq_tabs.field_categories
     - field.field.paragraph.faq_tabs.field_limit
+    - field.field.paragraph.faq_tabs.field_editor_hidden
     - paragraphs.paragraphs_type.faq_tabs
 id: paragraph.faq_tabs.default
 targetEntityType: paragraph
 bundle: faq_tabs
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_categories:
     type: entity_reference_autocomplete
     weight: 0

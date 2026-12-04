@@ -14,6 +14,7 @@ module:
   config: 0
   config_translation: 0
   contextual: 0
+  content_moderation: 0
   crop: 0
   datetime: 0
   dblog: 0
@@ -59,6 +60,7 @@ module:
   page_cache: 0
   path: 0
   path_alias: 0
+  quick_node_clone: 0
   rabbit_hole: 0
   redirect: 0
   redirect_404: 0
@@ -85,6 +87,7 @@ module:
   user: 0
   views_ui: 0
   webform: 0
+  workflows: 0
   pathauto: 1
   content_translation: 10
   views: 10

@@ -11,10 +11,10 @@ id: paragraph.slide.field_slide_theme
 field_name: field_slide_theme
 entity_type: paragraph
 bundle: slide
-label: 'Slide theme'
+label: 'Fundalul slide-ului'
 description: ''
 required: false
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
 settings: {  }

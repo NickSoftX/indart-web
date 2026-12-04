@@ -9,7 +9,7 @@ id: paragraph.directions_hero.field_index_label
 field_name: field_index_label
 entity_type: paragraph
 bundle: directions_hero
-label: 'Index label'
+label: 'Textul de lângă săgeată'
 description: ''
 required: false
 translatable: true

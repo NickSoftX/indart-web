@@ -5,10 +5,10 @@ dependencies:
   module:
     - style_options
 id: brand_list
-label: 'Brand list'
-icon_uuid: null
-icon_default: null
-description: null
+label: 'Branduri'
+icon_uuid: 'f5fe96cc-0b3e-50ef-b50e-dc6d695f906f'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNCIgeT0iMTQiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIGZpbGw9IiNkNmYyNWMiLz48cmVjdCB4PSIxMSIgeT0iMTQiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIxOCIgeT0iMTQiIHdpZHRoPSI1IiBoZWlnaHQ9IjUiIGZpbGw9IiNkNmYyNWMiLz48cmVjdCB4PSIyNSIgeT0iMTQiIHdpZHRoPSIzIiBoZWlnaHQ9IjUiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4='
+description: 'Lista de branduri.'
 behavior_plugins:
   style_options:
     enabled: true

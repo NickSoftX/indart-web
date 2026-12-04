@@ -9,7 +9,7 @@ id: paragraph.lead_form.field_form_title
 field_name: field_form_title
 entity_type: paragraph
 bundle: lead_form
-label: 'Form title'
+label: 'Titlul formularului'
 description: ''
 required: false
 translatable: true

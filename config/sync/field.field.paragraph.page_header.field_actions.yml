@@ -11,7 +11,7 @@ id: paragraph.page_header.field_actions
 field_name: field_actions
 entity_type: paragraph
 bundle: page_header
-label: Buttons
+label: 'Butoane'
 description: ''
 required: false
 translatable: true

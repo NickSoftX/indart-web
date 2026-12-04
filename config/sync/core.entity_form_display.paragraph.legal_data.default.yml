@@ -5,6 +5,7 @@ dependencies:
   config:
     - field.field.paragraph.legal_data.field_items
     - field.field.paragraph.legal_data.field_title
+    - field.field.paragraph.legal_data.field_editor_hidden
     - paragraphs.paragraphs_type.legal_data
   module:
     - entity_reference_revisions
@@ -13,8 +14,15 @@ targetEntityType: paragraph
 bundle: legal_data
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_items:
-    type: entity_reference_paragraphs
+    type: paragraphs
     weight: 1
     region: content
     settings:

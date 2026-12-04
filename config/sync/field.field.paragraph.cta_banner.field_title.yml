@@ -9,7 +9,7 @@ id: paragraph.cta_banner.field_title
 field_name: field_title
 entity_type: paragraph
 bundle: cta_banner
-label: Heading
+label: 'Titlu de secțiune'
 description: ''
 required: false
 translatable: true

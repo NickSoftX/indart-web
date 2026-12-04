@@ -10,7 +10,7 @@ id: paragraph.icon_item.field_icon_media
 field_name: field_icon_media
 entity_type: paragraph
 bundle: icon_item
-label: 'Icon image'
+label: 'Pictogramă'
 description: ''
 required: false
 translatable: false

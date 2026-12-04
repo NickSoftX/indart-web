@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - filter.format.editor_simple
     - field.storage.paragraph.field_text
     - paragraphs.paragraphs_type.store_location
   module:
@@ -11,12 +12,13 @@ id: paragraph.store_location.field_text
 field_name: field_text
 entity_type: paragraph
 bundle: store_location
-label: 'Extra lines'
+label: 'Rânduri în plus'
 description: 'Additional text lines displayed in store details.'
 required: false
 translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:
-  allowed_formats: {  }
+  allowed_formats:
+    - editor_simple
 field_type: text_long

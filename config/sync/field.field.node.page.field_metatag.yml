@@ -11,8 +11,8 @@ id: node.page.field_metatag
 field_name: field_metatag
 entity_type: node
 bundle: page
-label: Metatags
-description: ''
+label: 'Titlu și descriere pentru Google'
+description: 'Dacă le lași goale, se completează din titlul paginii.'
 required: false
 translatable: true
 default_value: {  }

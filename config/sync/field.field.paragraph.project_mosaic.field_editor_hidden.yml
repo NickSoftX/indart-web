@@ -1,0 +1,23 @@
+uuid: 19be76d5-96c2-45a3-83bf-7a344a769de1
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_editor_hidden
+    - paragraphs.paragraphs_type.project_mosaic
+id: paragraph.project_mosaic.field_editor_hidden
+field_name: field_editor_hidden
+entity_type: paragraph
+bundle: project_mosaic
+label: 'Ascunsă temporar'
+description: 'Nu o văd clienții. O poți arăta din nou de aici.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Ascunsă'
+  off_label: 'Vizibilă'
+field_type: boolean

@@ -9,7 +9,7 @@ id: paragraph.image_card.field_card_subtitle
 field_name: field_card_subtitle
 entity_type: paragraph
 bundle: image_card
-label: 'Card subtitle'
+label: 'Text'
 description: ''
 required: false
 translatable: true

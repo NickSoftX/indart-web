@@ -6,4 +6,4 @@ name: 'Space type'
 vid: space_type
 description: 'Portfolio space types used as project filters.'
 weight: 0
-new_revision: false
+new_revision: true

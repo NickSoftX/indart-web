@@ -1,0 +1,29 @@
+uuid: 6b1d2c80-4a17-4e90-8f55-1c9a7e3d2b10
+langcode: ro
+status: true
+dependencies:
+  config:
+    - filter.format.editor_simple
+  module:
+    - ckeditor5
+format: editor_simple
+editor: ckeditor5
+settings:
+  toolbar:
+    items:
+      - bold
+      - italic
+      - '|'
+      - link
+      - '|'
+      - bulletedList
+      - numberedList
+  plugins:
+    ckeditor5_list:
+      properties:
+        reversed: false
+        startIndex: false
+        styles: false
+      multiBlock: true
+image_upload:
+  status: false

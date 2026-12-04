@@ -3,8 +3,8 @@ langcode: ro
 status: true
 dependencies: {  }
 id: accordion_step_item
-label: 'Accordion step item'
-icon_uuid: null
-icon_default: null
-description: null
+label: 'Pas'
+icon_uuid: '8d8a436e-1997-59a6-8fee-9ca020f89a8b'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjMiIGZpbGw9IiNkNmYyNWMiLz48Y2lyY2xlIGN4PSI4IiBjeT0iMTYiIHI9IjMiIGZpbGw9IiNmZmZmZmYiLz48Y2lyY2xlIGN4PSI4IiBjeT0iMjQiIHI9IjMiIGZpbGw9IiNkNmYyNWMiLz48cmVjdCB4PSIxNCIgeT0iNiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjMiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIxNCIgeT0iMTQiIHdpZHRoPSIxMiIgaGVpZ2h0PSIzIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMTQiIHk9IjIyIiB3aWR0aD0iMTAiIGhlaWdodD0iMyIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg=='
+description: 'Un pas: număr, titlu și text.'
 behavior_plugins: {  }

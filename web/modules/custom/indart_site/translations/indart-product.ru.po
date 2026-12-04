@@ -531,3 +531,399 @@ msgstr "Все"
 msgctxt "indart"
 msgid "Toate proiectele"
 msgstr "Все проекты"
+
+msgctxt "indart"
+msgid "Hero"
+msgstr "Обложка"
+
+msgctxt "indart"
+msgid "Text și imagine"
+msgstr "Текст и фото"
+
+msgctxt "indart"
+msgid "Carduri"
+msgstr "Карточки"
+
+msgctxt "indart"
+msgid "Galerii"
+msgstr "Галереи"
+
+msgctxt "indart"
+msgid "Liste"
+msgstr "Списки"
+
+msgctxt "indart"
+msgid "Formulare"
+msgstr "Формы"
+
+msgctxt "indart"
+msgid "Benzi CTA"
+msgstr "Призывы"
+
+msgctxt "indart"
+msgid "Adaugă o secțiune"
+msgstr "Добавить секцию"
+
+msgctxt "indart"
+msgid "Caută o componentă"
+msgstr "Найти компонент"
+
+msgctxt "indart"
+msgid "Șablon"
+msgstr "Шаблон"
+
+msgctxt "indart"
+msgid "Secțiunile se pun gata, cu text și imagine de exemplu."
+msgstr "Секции ставятся готовыми, с примером текста и фото."
+
+msgctxt "indart"
+msgid "Pagină goală"
+msgstr "Пустая страница"
+
+msgctxt "indart"
+msgid "Pagină de serviciu"
+msgstr "Страница услуги"
+
+msgctxt "indart"
+msgid "Pagină de prezentare"
+msgstr "Страница-презентация"
+
+msgctxt "indart"
+msgid "Ștergi această secțiune? Dispare de pe pagină. O poți aduce înapoi din versiunea anterioară."
+msgstr "Удалить эту секцию? Она исчезнет со страницы. Её можно вернуть из предыдущей версии."
+
+msgctxt "indart"
+msgid "Șterge"
+msgstr "Удалить"
+
+msgctxt "indart"
+msgid "Renunță"
+msgstr "Отмена"
+
+msgctxt "indart"
+msgid "Traducere RU"
+msgstr "Перевод RU"
+
+msgctxt "indart"
+msgid "Fără RU"
+msgstr "Нет RU"
+
+msgctxt "indart"
+msgid "Revino la versiunea anterioară"
+msgstr "Вернуть предыдущую версию"
+
+msgctxt "indart"
+msgid "Reveniți la versiunea anterioară?"
+msgstr "Вернуться к предыдущей версии?"
+
+msgctxt "indart"
+msgid "Fundal"
+msgstr "Фон"
+
+msgctxt "indart"
+msgid "Implicit"
+msgstr "Как в макете"
+
+msgctxt "indart"
+msgid "Alb"
+msgstr "Белый"
+
+msgctxt "indart"
+msgid "Gri deschis"
+msgstr "Светло-серый"
+
+msgctxt "indart"
+msgid "Negru"
+msgstr "Чёрный"
+
+msgctxt "indart"
+msgid "Lime"
+msgstr "Лайм"
+
+msgctxt "indart"
+msgid "Lățime"
+msgstr "Ширина"
+
+msgctxt "indart"
+msgid "Îngustă"
+msgstr "Узкая"
+
+msgctxt "indart"
+msgid "Lată"
+msgstr "Широкая"
+
+msgctxt "indart"
+msgid "Pe tot ecranul"
+msgstr "На весь экран"
+
+msgctxt "indart"
+msgid "Spațiu deasupra"
+msgstr "Отступ сверху"
+
+msgctxt "indart"
+msgid "Spațiu dedesubt"
+msgstr "Отступ снизу"
+
+msgctxt "indart"
+msgid "Fără"
+msgstr "Без"
+
+msgctxt "indart"
+msgid "Mic"
+msgstr "Маленький"
+
+msgctxt "indart"
+msgid "Mediu"
+msgstr "Средний"
+
+msgctxt "indart"
+msgid "Mare"
+msgstr "Большой"
+
+msgctxt "indart"
+msgid "Strâns"
+msgstr "Плотный"
+
+msgctxt "indart"
+msgid "Așezare"
+msgstr "Расположение"
+
+msgctxt "indart"
+msgid "Imagine la stânga"
+msgstr "Фото слева"
+
+msgctxt "indart"
+msgid "Text pe fundal lime"
+msgstr "Текст на лаймовом фоне"
+
+msgctxt "indart"
+msgid "Fără imagine"
+msgstr "Без фото"
+
+msgctxt "indart"
+msgid "Imaginea înaintea textului"
+msgstr "Фото перед текстом"
+
+msgctxt "indart"
+msgid "Coloane"
+msgstr "Колонки"
+
+msgctxt "indart"
+msgid "2 coloane"
+msgstr "2 колонки"
+
+msgctxt "indart"
+msgid "3 coloane"
+msgstr "3 колонки"
+
+msgctxt "indart"
+msgid "4 coloane"
+msgstr "4 колонки"
+
+msgctxt "indart"
+msgid "Înălțimea imaginii"
+msgstr "Высота фото"
+
+msgctxt "indart"
+msgid "Normală"
+msgstr "Обычная"
+
+msgctxt "indart"
+msgid "Înaltă"
+msgstr "Высокая"
+
+msgctxt "indart"
+msgid "Alinierea titlului"
+msgstr "Выравнивание заголовка"
+
+msgctxt "indart"
+msgid "Lângă text"
+msgstr "Рядом с текстом"
+
+msgctxt "indart"
+msgid "Centru"
+msgstr "По центру"
+
+msgctxt "indart"
+msgid "Așezarea fotografiilor"
+msgstr "Расположение фото"
+
+msgctxt "indart"
+msgid "Mozaic"
+msgstr "Мозаика"
+
+msgctxt "indart"
+msgid "Câte coloane"
+msgstr "Сколько колонок"
+
+msgctxt "indart"
+msgid "Așezarea hero"
+msgstr "Расположение обложки"
+
+msgctxt "indart"
+msgid "Încadrarea fotografiei"
+msgstr "Кадрирование фото"
+
+msgctxt "indart"
+msgid "Înălțime fixă"
+msgstr "Фиксированная высота"
+
+msgctxt "indart"
+msgid "Încadrare pe cameră"
+msgstr "Кадр на комнату"
+
+msgctxt "indart"
+msgid "Înălțime măsurată"
+msgstr "Высота по макету"
+
+msgctxt "indart"
+msgid "Așezarea galeriei"
+msgstr "Расположение галереи"
+
+msgctxt "indart"
+msgid "Configurații"
+msgstr "Конфигурации"
+
+msgctxt "indart"
+msgid "Mărimea titlului"
+msgstr "Размер заголовка"
+
+msgctxt "indart"
+msgid "Spațiul de deasupra textului mic"
+msgstr "Отступ над малым текстом"
+
+msgctxt "indart"
+msgid "Rolul imaginii"
+msgstr "Роль фото"
+
+msgctxt "indart"
+msgid "Imagine mare"
+msgstr "Крупное фото"
+
+msgctxt "indart"
+msgid "Imagine mare, înaltă"
+msgstr "Крупное высокое фото"
+
+msgctxt "indart"
+msgid "Informații de contact"
+msgstr "Контактные данные"
+
+msgctxt "indart"
+msgid "Cu telefon și program"
+msgstr "С телефоном и графиком"
+
+msgctxt "indart"
+msgid "Mărimea cifrelor"
+msgstr "Размер цифр"
+
+msgctxt "indart"
+msgid "Compacte"
+msgstr "Компактные"
+
+msgctxt "indart"
+msgid "Mari"
+msgstr "Крупные"
+
+msgctxt "indart"
+msgid "Săgeată"
+msgstr "Стрелка"
+
+msgctxt "indart"
+msgid "Simplă"
+msgstr "Простая"
+
+msgctxt "indart"
+msgid "Cu cerc"
+msgstr "В круге"
+
+msgctxt "indart"
+msgid "Culoarea textului"
+msgstr "Цвет текста"
+
+msgctxt "indart"
+msgid "Gri, mai discret"
+msgstr "Серый, тише"
+
+msgctxt "indart"
+msgid "Culoarea legăturii"
+msgstr "Цвет ссылки"
+
+msgctxt "indart"
+msgid "Rânduri de contact"
+msgstr "Строки контактов"
+
+msgctxt "indart"
+msgid "WhatsApp și Telegram"
+msgstr "WhatsApp и Telegram"
+
+msgctxt "indart"
+msgid "Titlul formularului"
+msgstr "Заголовок формы"
+
+msgctxt "indart"
+msgid "Fără decor"
+msgstr "Без оформления"
+
+msgctxt "indart"
+msgid "Pagina principală este grila obișnuită. Catalog face cardurile înalte, cu etichetă, și pregătește primul card pentru ecran."
+msgstr "Главная — обычная сетка. Каталог делает карточки высокими, с меткой, и готовит первую карточку к экрану."
+
+msgctxt "indart"
+msgid "Pagina principală"
+msgstr "Главная"
+
+msgctxt "indart"
+msgid "Spațiul din jurul întrebărilor"
+msgstr "Отступ вокруг вопросов"
+
+msgctxt "indart"
+msgid "Mai mult spațiu"
+msgstr "Больше места"
+
+msgctxt "indart"
+msgid "Texte pe fotografii"
+msgstr "Подписи на фото"
+
+msgctxt "indart"
+msgid "Vizibile"
+msgstr "Видны"
+
+msgctxt "indart"
+msgid "Ascunse"
+msgstr "Скрыты"
+
+msgctxt "indart"
+msgid "Ca în catalog"
+msgstr "Как в каталоге"
+
+msgctxt "indart"
+msgid "Pași, mobilier la comandă"
+msgstr "Шаги, мебель на заказ"
+
+msgctxt "indart"
+msgid "Proiectare"
+msgstr "Проектирование"
+
+msgctxt "indart"
+msgid "Proiecte"
+msgstr "Проекты"
+
+msgctxt "indart"
+msgid "Showroom"
+msgstr "Шоурум"
+
+msgctxt "indart"
+msgid "Întrebări"
+msgstr "Вопросы"
+
+msgctxt "indart"
+msgid "Lista de showroom-uri"
+msgstr "Список шоурумов"
+
+msgctxt "indart"
+msgid "Aranjare salvată"
+msgstr "Сохранённое расположение"
+
+msgctxt "indart"
+msgid "Cuvânt evidențiat"
+msgstr "Выделенное слово"

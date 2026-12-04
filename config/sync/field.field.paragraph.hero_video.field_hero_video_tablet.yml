@@ -10,7 +10,7 @@ id: paragraph.hero_video.field_hero_video_tablet
 field_name: field_hero_video_tablet
 entity_type: paragraph
 bundle: hero_video
-label: 'Hero video tablet (1280)'
+label: 'Film pentru tabletă'
 description: ''
 required: false
 translatable: false

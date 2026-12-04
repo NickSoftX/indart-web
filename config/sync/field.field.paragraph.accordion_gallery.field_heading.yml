@@ -12,7 +12,7 @@ id: paragraph.accordion_gallery.field_heading
 field_name: field_heading
 entity_type: paragraph
 bundle: accordion_gallery
-label: Heading
+label: 'Titlu de secțiune'
 description: ''
 required: false
 translatable: false

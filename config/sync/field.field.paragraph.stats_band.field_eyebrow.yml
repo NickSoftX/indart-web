@@ -9,7 +9,7 @@ id: paragraph.stats_band.field_eyebrow
 field_name: field_eyebrow
 entity_type: paragraph
 bundle: stats_band
-label: Eyebrow
+label: 'Text deasupra titlului'
 description: ''
 required: false
 translatable: true

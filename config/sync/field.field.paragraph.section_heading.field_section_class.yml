@@ -9,7 +9,7 @@ id: paragraph.section_heading.field_section_class
 field_name: field_section_class
 entity_type: paragraph
 bundle: section_heading
-label: 'Heading layout'
+label: 'Aranjarea titlului'
 description: 'Layout preset for this heading. Style options (background, width, spacing, anchor) are separate pickers.'
 required: false
 translatable: false

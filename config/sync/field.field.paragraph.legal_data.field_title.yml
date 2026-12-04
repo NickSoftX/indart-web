@@ -9,7 +9,7 @@ id: paragraph.legal_data.field_title
 field_name: field_title
 entity_type: paragraph
 bundle: legal_data
-label: Title
+label: 'Titlu'
 description: ''
 required: false
 translatable: true

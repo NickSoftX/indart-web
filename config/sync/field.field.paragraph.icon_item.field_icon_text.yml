@@ -3,6 +3,7 @@ langcode: ro
 status: true
 dependencies:
   config:
+    - filter.format.editor_simple
     - field.storage.paragraph.field_icon_text
     - paragraphs.paragraphs_type.icon_item
   module:
@@ -11,12 +12,13 @@ id: paragraph.icon_item.field_icon_text
 field_name: field_icon_text
 entity_type: paragraph
 bundle: icon_item
-label: 'Icon text'
+label: 'Text'
 description: ''
 required: false
 translatable: true
 default_value: {  }
 default_value_callback: ''
 settings:
-  allowed_formats: {  }
+  allowed_formats:
+    - editor_simple
 field_type: text_long

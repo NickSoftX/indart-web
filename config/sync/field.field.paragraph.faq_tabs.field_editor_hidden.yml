@@ -1,0 +1,23 @@
+uuid: 16a35c59-ee13-442d-9dc6-cfdec2b366ba
+langcode: ro
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_editor_hidden
+    - paragraphs.paragraphs_type.faq_tabs
+id: paragraph.faq_tabs.field_editor_hidden
+field_name: field_editor_hidden
+entity_type: paragraph
+bundle: faq_tabs
+label: 'Ascunsă temporar'
+description: 'Nu o văd clienții. O poți arăta din nou de aici.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Ascunsă'
+  off_label: 'Vizibilă'
+field_type: boolean

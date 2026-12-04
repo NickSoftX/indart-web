@@ -12,7 +12,7 @@ id: paragraph.legal_data.field_items
 field_name: field_items
 entity_type: paragraph
 bundle: legal_data
-label: Rows
+label: 'Rânduri'
 description: ''
 required: false
 translatable: false

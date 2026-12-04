@@ -9,7 +9,7 @@ id: paragraph.logo_item.field_name
 field_name: field_name
 entity_type: paragraph
 bundle: logo_item
-label: 'Fallback name'
+label: 'Nume, dacă lipsește logo-ul'
 description: ''
 required: false
 translatable: true

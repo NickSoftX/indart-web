@@ -9,6 +9,7 @@ dependencies:
     - field.field.paragraph.hero_video.field_hero_video_mobile
     - field.field.paragraph.hero_video.field_hero_video_tablet
     - field.field.paragraph.hero_video.field_hero_video_url
+    - field.field.paragraph.hero_video.field_editor_hidden
     - paragraphs.paragraphs_type.hero_video
   module:
     - media_library
@@ -17,6 +18,13 @@ targetEntityType: paragraph
 bundle: hero_video
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_caption:
     type: string_textfield
     weight: 20

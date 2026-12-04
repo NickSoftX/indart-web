@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.video.field_video_media
+    - field.field.paragraph.video.field_editor_hidden
     - paragraphs.paragraphs_type.video
   module:
     - media_library
@@ -12,6 +13,13 @@ targetEntityType: paragraph
 bundle: video
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_video_media:
     type: media_library_widget
     weight: 0

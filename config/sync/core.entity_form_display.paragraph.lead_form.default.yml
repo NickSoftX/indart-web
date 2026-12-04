@@ -8,6 +8,7 @@ dependencies:
     - field.field.paragraph.lead_form.field_lead
     - field.field.paragraph.lead_form.field_title
     - field.field.paragraph.lead_form.field_webform
+    - field.field.paragraph.lead_form.field_editor_hidden
     - paragraphs.paragraphs_type.lead_form
   module:
     - text
@@ -16,6 +17,13 @@ targetEntityType: paragraph
 bundle: lead_form
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_eyebrow:
     type: string_textfield
     weight: 20

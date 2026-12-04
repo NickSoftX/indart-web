@@ -1,3 +1,7 @@
+.me-edit-screen .indart-ru-translation {
+  margin-left: 0.75rem;
+}
+
 .me-edit-screen .me-toolbar__edit-controls {
   display: flex;
   align-items: center;
@@ -37,4 +41,119 @@
 
 .me-edit-screen mercury-dialog .form-item__description {
   max-width: 100%;
+}
+
+.ds-component-library.lpb-component-list {
+  width: 46rem;
+  max-width: 92vw;
+}
+
+.ds-component-library__grid {
+  display: grid !important;
+  grid-template-columns: 22rem 22rem;
+  gap: 0.75rem;
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
+
+.ds-component-library__item {
+  min-width: 0;
+}
+
+.ds-component-library__item a {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.4rem;
+  border: 1px solid #e3e6ea;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ds-component-library__item a::before {
+  content: none !important;
+  display: none !important;
+}
+
+.lpb-component-list__item .ds-component-library__preview {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  height: 9rem !important;
+  margin: 0;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 4px;
+  background: #f4f5f6;
+}
+
+.ds-component-library__name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ds-component-library__text {
+  color: #5c6b7a;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+@media (max-width: 720px) {
+  .ds-component-library__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ds-swatch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ds-swatch .form-item {
+  margin: 0;
+}
+
+.ds-swatch label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #d5dbe3;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.ds-swatch label::before {
+  content: "";
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 1px solid #c5ccd4;
+  background: #fff;
+}
+
+.ds-swatch .form-item:nth-child(3) label::before {
+  background: #f3f4f6;
+}
+
+.ds-swatch .form-item:nth-child(4) label::before {
+  background: #111;
+  border-color: #111;
+}
+
+.ds-swatch .form-item:nth-child(5) label::before {
+  background: #d6f25c;
+  border-color: #b0ca1f;
+}
+
+.ds-swatch input:checked + label,
+.ds-swatch input:checked ~ label {
+  border-color: #111;
 }

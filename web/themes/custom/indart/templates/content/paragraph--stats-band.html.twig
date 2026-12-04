@@ -7,7 +7,7 @@
       {% if paragraph.field_eyebrow.value %}<p class="ds-eyebrow">{{ paragraph.field_eyebrow.value }}</p>{% endif %}
       <div>
         {% if paragraph.field_rich_title.processed %}
-          <h2>{{ paragraph.field_rich_title.processed|raw }}</h2>
+          <h2>{{ indart_mark_html(paragraph.field_rich_title.processed, paragraph.hasField('field_highlight') ? paragraph.field_highlight.value|default('') : '') }}</h2>
         {% endif %}
         {% if paragraph.field_items %}
           <div class="ds-numbers">

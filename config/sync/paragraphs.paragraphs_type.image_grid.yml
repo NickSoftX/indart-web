@@ -5,10 +5,10 @@ dependencies:
   module:
     - style_options
 id: image_grid
-label: 'Image grid'
-icon_uuid: null
-icon_default: null
-description: null
+label: 'Galerie de imagini'
+icon_uuid: '6cc7e933-f92b-55ff-93d1-9be6fb4328bd'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNCIgeT0iNiIgd2lkdGg9IjE1IiBoZWlnaHQ9IjIwIiBmaWxsPSIjZDZmMjVjIi8+PHJlY3QgeD0iMjEiIHk9IjYiIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIyMSIgeT0iMTciIHdpZHRoPSI3IiBoZWlnaHQ9IjkiIGZpbGw9IiNkNmYyNWMiLz48L3N2Zz4='
+description: 'Mai multe fotografii, în grilă sau ca o imagine mare.'
 behavior_plugins:
   style_options:
     enabled: true

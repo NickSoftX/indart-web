@@ -9,7 +9,7 @@ id: paragraph.image_card.field_card_tag
 field_name: field_card_tag
 entity_type: paragraph
 bundle: image_card
-label: 'Card tag'
+label: 'Etichetă'
 description: ''
 required: false
 translatable: true

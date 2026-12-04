@@ -7,6 +7,8 @@ dependencies:
     - field.field.paragraph.stats_band.field_items
     - field.field.paragraph.stats_band.field_link
     - field.field.paragraph.stats_band.field_rich_title
+    - field.field.paragraph.stats_band.field_highlight
+    - field.field.paragraph.stats_band.field_editor_hidden
     - paragraphs.paragraphs_type.stats_band
   module:
     - link
@@ -17,6 +19,21 @@ targetEntityType: paragraph
 bundle: stats_band
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_highlight:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_eyebrow:
     type: string_textfield
     weight: 20

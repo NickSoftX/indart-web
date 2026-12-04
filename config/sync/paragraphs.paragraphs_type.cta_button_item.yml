@@ -3,8 +3,8 @@ langcode: ro
 status: true
 dependencies: {  }
 id: cta_button_item
-label: 'CTA button item'
-icon_uuid: null
-icon_default: null
-description: null
+label: 'Buton'
+icon_uuid: '766142d2-73e9-5f60-83c7-692bdb8addb4'
+icon_default: 'data://image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI0IiBmaWxsPSIjMWMyNDE2Ii8+PHJlY3QgeD0iNiIgeT0iMTIiIHdpZHRoPSIyMCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0iI2Q2ZjI1YyIvPjwvc3ZnPg=='
+description: 'Un buton: text, link și aspect închis sau deschis.'
 behavior_plugins: {  }

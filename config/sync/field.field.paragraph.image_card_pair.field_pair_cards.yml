@@ -12,7 +12,7 @@ id: paragraph.image_card_pair.field_pair_cards
 field_name: field_pair_cards
 entity_type: paragraph
 bundle: image_card_pair
-label: Cards
+label: 'Carduri'
 description: ''
 required: false
 translatable: false

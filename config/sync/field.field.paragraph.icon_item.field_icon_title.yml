@@ -9,7 +9,7 @@ id: paragraph.icon_item.field_icon_title
 field_name: field_icon_title
 entity_type: paragraph
 bundle: icon_item
-label: 'Icon title'
+label: 'Titlu'
 description: ''
 required: false
 translatable: true

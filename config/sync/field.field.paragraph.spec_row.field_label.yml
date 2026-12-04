@@ -9,7 +9,7 @@ id: paragraph.spec_row.field_label
 field_name: field_label
 entity_type: paragraph
 bundle: spec_row
-label: Label
+label: 'Etichetă'
 description: ''
 required: false
 translatable: true

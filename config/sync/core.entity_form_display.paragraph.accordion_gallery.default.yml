@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.paragraph.accordion_gallery.field_items
+    - field.field.paragraph.accordion_gallery.field_editor_hidden
     - paragraphs.paragraphs_type.accordion_gallery
   module:
     - paragraphs
@@ -12,8 +13,15 @@ targetEntityType: paragraph
 bundle: accordion_gallery
 mode: default
 content:
+  field_editor_hidden:
+    type: boolean_checkbox
+    weight: -5
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
   field_items:
-    type: entity_reference_paragraphs
+    type: paragraphs
     weight: 0
     region: content
     settings:

@@ -11,7 +11,7 @@ id: paragraph.hero_banner.field_actions
 field_name: field_actions
 entity_type: paragraph
 bundle: hero_banner
-label: Buttons
+label: 'Butoane'
 description: ''
 required: false
 translatable: true
