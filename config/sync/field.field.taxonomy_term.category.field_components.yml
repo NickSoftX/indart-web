@@ -13,7 +13,7 @@ id: taxonomy_term.category.field_components
 field_name: field_components
 entity_type: taxonomy_term
 bundle: category
-label: Components
+label: 'Secțiuni ale paginii'
 description: ''
 required: false
 translatable: false

@@ -9,7 +9,7 @@ id: node.product.field_weight
 field_name: field_weight
 entity_type: node
 bundle: product
-label: Weight
+label: Ordine
 description: 'Catalog listing order (lower first).'
 required: false
 translatable: false

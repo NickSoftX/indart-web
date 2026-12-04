@@ -9,7 +9,7 @@ id: node.faq.field_weight
 field_name: field_weight
 entity_type: node
 bundle: faq
-label: Weight
+label: Ordine
 description: ''
 required: false
 translatable: true
