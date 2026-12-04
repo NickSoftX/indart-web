@@ -2,8 +2,6 @@ uuid: 63895fdb-9e20-41a9-88c8-e0809dd1f62b
 langcode: ro
 status: true
 dependencies:
-  config:
-    - system.menu.main
   module:
     - indart_site
     - user
@@ -139,11 +137,7 @@ display:
       display_extenders: {  }
       path: admin/content/translation-todo
       menu:
-        type: normal
-        title: 'Translation TODO'
-        description: ''
-        weight: 30
-        name: admin
+        type: none
     cache_metadata:
       max-age: -1
       contexts:

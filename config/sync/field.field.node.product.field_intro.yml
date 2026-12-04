@@ -11,7 +11,7 @@ id: node.product.field_intro
 field_name: field_intro
 entity_type: node
 bundle: product
-label: Intro
+label: Introducere
 description: ''
 required: false
 translatable: true

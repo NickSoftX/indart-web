@@ -11,7 +11,7 @@ id: node.product.field_lead
 field_name: field_lead
 entity_type: node
 bundle: product
-label: Lead
+label: 'Text scurt'
 description: ''
 required: false
 translatable: true

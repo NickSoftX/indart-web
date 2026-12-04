@@ -20,8 +20,8 @@ id: node.product.field_components
 field_name: field_components
 entity_type: node
 bundle: product
-label: Components
-description: ''
+label: 'Secțiuni sub produs'
+description: 'Secțiuni opționale afișate sub fișa produsului.'
 required: false
 translatable: false
 default_value: {  }

@@ -10,7 +10,7 @@ field_name: field_is_default
 entity_type: paragraph
 bundle: product_variant
 label: 'Varianta implicită'
-description: ''
+description: 'O singură variantă pe produs. Ea se deschide prima.'
 required: false
 translatable: false
 default_value:

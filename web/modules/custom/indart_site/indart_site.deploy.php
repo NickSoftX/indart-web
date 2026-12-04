@@ -6432,6 +6432,32 @@ function indart_site_deploy_component_library_ui(): string {
  * Design text uses the simple editor. Legal pages keep their tables.
  */
 /**
+ * Seeded pages belong to admin, and the Russian homepage has its title.
+ */
+function indart_site_deploy_editor_content_owner(): string {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $ids = $storage->getQuery()->accessCheck(FALSE)->condition('uid', 0)->execute();
+  $updated = 0;
+  foreach ($storage->loadMultiple($ids) as $node) {
+    $node->setOwnerId(1);
+    $node->setNewRevision(FALSE);
+    $node->save();
+    $updated++;
+  }
+  $home = $storage->load(24);
+  if ($home && $home->hasTranslation('ru')) {
+    $translation = $home->getTranslation('ru');
+    if ($translation->label() !== 'Главная') {
+      $translation->setTitle('Главная');
+      $translation->setNewRevision(FALSE);
+      $translation->save();
+    }
+  }
+  $imported = indart_site_deploy_import_ru_interface_strings();
+  return "Autori corectați: {$updated}. {$imported}";
+}
+
+/**
  * Template names and the editor shell strings added after the first import.
  */
 function indart_site_deploy_editor_shell_strings(): string {

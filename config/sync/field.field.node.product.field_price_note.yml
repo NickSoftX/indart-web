@@ -9,7 +9,7 @@ id: node.product.field_price_note
 field_name: field_price_note
 entity_type: node
 bundle: product
-label: 'Price note'
+label: 'Notă la preț'
 description: ''
 required: false
 translatable: true

@@ -20,18 +20,15 @@ dependencies:
     - field.field.node.product.field_specs
     - field.field.node.product.field_variant_label
     - field.field.node.product.field_variants
-    - field.field.node.product.field_demo_key
-    - field.field.node.product.field_is_demo
     - field.field.node.product.field_video
-    - field.field.node.product.field_weight
     - node.type.product
   module:
+    - field_group
     - layout_paragraphs
     - media_library
     - metatag
     - options
     - paragraphs
-    - path
     - text
 id: node.product.default
 targetEntityType: node
@@ -44,21 +41,11 @@ content:
     region: content
     settings: {  }
     third_party_settings: {  }
-  created:
-    type: datetime_timestamp
-    weight: 10
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   field_category:
-    type: entity_reference_autocomplete_tags
+    type: options_select
     weight: -18
     region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
+    settings: {  }
     third_party_settings: {  }
   field_complements:
     type: entity_reference_autocomplete
@@ -82,14 +69,6 @@ content:
       require_layouts: 0
       empty_message: ''
       conversion: true
-    third_party_settings: {  }
-  field_demo_key:
-    type: string_textfield
-    weight: 35
-    region: content
-    settings:
-      size: 60
-      placeholder: ''
     third_party_settings: {  }
   field_fabric_collections:
     type: options_buttons
@@ -125,13 +104,6 @@ content:
     settings:
       rows: 5
       placeholder: ''
-    third_party_settings: {  }
-  field_is_demo:
-    type: boolean_checkbox
-    weight: 34
-    region: content
-    settings:
-      display_label: true
     third_party_settings: {  }
   field_variant_label:
     type: string_textfield
@@ -220,39 +192,11 @@ content:
         duplicate: duplicate
     third_party_settings: {  }
   field_video:
-    type: entity_reference_autocomplete
+    type: media_library_widget
     weight: -11
     region: content
     settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
-  field_weight:
-    type: number
-    weight: 33
-    region: content
-    settings:
-      placeholder: ''
-    third_party_settings: {  }
-  langcode:
-    type: language_select
-    weight: 2
-    region: content
-    settings:
-      include_locked: true
-    third_party_settings: {  }
-  path:
-    type: path
-    weight: 30
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  simple_sitemap:
-    weight: 10
-    region: content
-    settings: {  }
+      media_types: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
@@ -269,21 +213,182 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  uid:
-    type: entity_reference_autocomplete
-    weight: 5
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
-  url_redirects:
-    weight: 50
-    region: content
-    settings: {  }
-    third_party_settings: {  }
 hidden:
+  created: true
+  field_demo_key: true
+  field_is_demo: true
+  field_weight: true
+  langcode: true
+  path: true
   promote: true
+  simple_sitemap: true
   sticky: true
+  uid: true
+  url_redirects: true
+third_party_settings:
+  field_group:
+    group_product_tabs:
+      children:
+        - group_product_main
+        - group_product_variants
+        - group_product_fabric
+        - group_product_specs
+        - group_product_room
+        - group_product_interior
+        - group_product_sections
+        - group_product_seo
+      label: Produs
+      region: content
+      parent_name: ''
+      weight: -30
+      format_type: tabs
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        direction: horizontal
+        formatter: ''
+        description: ''
+        required_fields: true
+        width_breakpoint: 640
+    group_product_main:
+      children:
+        - title
+        - field_kicker
+        - field_badge
+        - field_category
+        - field_lead
+        - field_intro
+        - field_hero_image
+        - field_gallery
+        - field_video
+        - status
+      label: Principal
+      region: content
+      parent_name: group_product_tabs
+      weight: 0
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_product_variants:
+      children:
+        - field_variant_label
+        - field_variants
+        - field_price_note
+      label: 'Variante și prețuri'
+      region: content
+      parent_name: group_product_tabs
+      weight: 1
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_product_fabric:
+      children:
+        - field_fabric_collections
+      label: Tapițerie
+      region: content
+      parent_name: group_product_tabs
+      weight: 2
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_product_specs:
+      children:
+        - field_specs
+      label: Caracteristici
+      region: content
+      parent_name: group_product_tabs
+      weight: 3
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_product_room:
+      children:
+        - field_complements
+        - field_projects
+      label: 'Completează camera'
+      region: content
+      parent_name: group_product_tabs
+      weight: 4
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_product_interior:
+      children:
+        - field_interior_gallery
+      label: 'Foto interior'
+      region: content
+      parent_name: group_product_tabs
+      weight: 5
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_product_sections:
+      children:
+        - field_components
+      label: 'Secțiuni sub produs'
+      region: content
+      parent_name: group_product_tabs
+      weight: 6
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_product_seo:
+      children:
+        - field_metatag
+      label: SEO
+      region: content
+      parent_name: group_product_tabs
+      weight: 7
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        formatter: closed
+        description: ''
+        required_fields: true

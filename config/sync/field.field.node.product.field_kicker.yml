@@ -9,7 +9,7 @@ id: node.product.field_kicker
 field_name: field_kicker
 entity_type: node
 bundle: product
-label: Kicker
+label: 'Linie deasupra titlului'
 description: ''
 required: false
 translatable: true

@@ -10,8 +10,8 @@ id: node.product.field_category
 field_name: field_category
 entity_type: node
 bundle: product
-label: Category
-description: ''
+label: Categorie
+description: 'Locul din catalog în care apare produsul. Lista arată arborele, cu liniuțe.'
 required: false
 translatable: false
 default_value: {  }

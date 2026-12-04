@@ -10,7 +10,7 @@ id: node.product.field_hero_image
 field_name: field_hero_image
 entity_type: node
 bundle: product
-label: 'Hero image'
+label: 'Imaginea principală'
 description: ''
 required: false
 translatable: false

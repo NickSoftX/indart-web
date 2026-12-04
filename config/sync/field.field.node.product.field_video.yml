@@ -10,7 +10,7 @@ id: node.product.field_video
 field_name: field_video
 entity_type: node
 bundle: product
-label: Video
+label: Film
 description: ''
 required: false
 translatable: false

@@ -2144,6 +2144,22 @@ function indart_site_update_9030(): string {
 }
 
 /**
+ * Leads remember whether they are new or in progress.
+ */
+function indart_site_update_9031(): void {
+  $definition = \Drupal\Core\Field\BaseFieldDefinition::create('list_string')
+    ->setLabel(t('Stare', [], ['context' => 'indart']))
+    ->setSetting('allowed_values', [
+      'new' => 'Nou',
+      'progress' => 'În lucru',
+    ])
+    ->setDefaultValue('new')
+    ->setInitialValue('new')
+    ->setProvider('indart_site');
+  \Drupal::entityDefinitionUpdateManager()->installFieldStorageDefinition('indart_lead_status', 'webform_submission', 'indart_site', $definition);
+}
+
+/**
  * Delete views_block paragraphs that no page revision still shows.
  */
 function _indart_site_drop_orphan_views_blocks(): string {

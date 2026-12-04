@@ -9,8 +9,8 @@ id: paragraph.spec_row.field_always_available
 field_name: field_always_available
 entity_type: paragraph
 bundle: spec_row
-label: 'Toate opțiunile sunt disponibile'
-description: 'When checked, every value in this row is shown as selected (for example legs that are always included).'
+label: 'Toate valorile sunt disponibile'
+description: 'Bifat, nici o valoare nu apare gri. Exemplu: picioarele sunt mereu incluse.'
 required: false
 translatable: false
 default_value:

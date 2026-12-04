@@ -12,7 +12,7 @@ id: node.product.field_variants
 field_name: field_variants
 entity_type: node
 bundle: product
-label: Variants
+label: 'Variante și prețuri'
 description: ''
 required: false
 translatable: true

@@ -2,7 +2,7 @@ uuid: bbcec0bd-b830-4bde-a6e3-e32eb062bb01
 langcode: ro
 status: true
 dependencies: {  }
-name: Product
+name: Produs
 type: product
 description: null
 help: null

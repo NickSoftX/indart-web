@@ -2,8 +2,8 @@ uuid: a1b2c3d4-e5f6-4789-a012-3456789abcde
 langcode: ro
 status: true
 dependencies: {  }
-name: 'Space type'
+name: 'Tip de spațiu'
 vid: space_type
-description: 'Portfolio space types used as project filters.'
+description: 'Tipurile de spațiu folosite ca filtru în portofoliu.'
 weight: 0
 new_revision: true

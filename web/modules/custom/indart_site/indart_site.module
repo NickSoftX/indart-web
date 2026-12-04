@@ -208,6 +208,10 @@ function indart_site_form_alter(array &$form, FormStateInterface $form_state, st
   indart_site_normalize_style_option_selects($form);
   indart_site_spec_default_select($form, $form_state);
   indart_site_page_form($form, $form_state, $form_id);
+  indart_site_editor_metatag($form);
+  indart_site_editor_path_alias($form, $form_state);
+  indart_site_editor_erp_code($form);
+  indart_site_lead_status_form($form, $form_state, $form_id);
   indart_site_revision_revert_form($form, $form_id);
   if ($form_id === 'user_login_form') {
     $form['#submit'][] = 'indart_site_editor_login_redirect';
@@ -225,6 +229,34 @@ function indart_site_form_alter(array &$form, FormStateInterface $form_state, st
 }
 
 /**
+ * A product cannot have two default variants.
+ */
+function indart_site_entity_type_alter(array &$entity_types): void {
+  if (isset($entity_types['node'])) {
+    $entity_types['node']->addConstraint('IndartOneDefaultVariant');
+  }
+}
+
+/**
+ * Lead status lives on the submission. The visitor IP does not.
+ */
+function indart_site_entity_base_field_info(\Drupal\Core\Entity\EntityTypeInterface $entity_type): array {
+  if ($entity_type->id() !== 'webform_submission') {
+    return [];
+  }
+  $fields['indart_lead_status'] = \Drupal\Core\Field\BaseFieldDefinition::create('list_string')
+    ->setLabel(t('Stare', [], ['context' => 'indart']))
+    ->setSetting('allowed_values', [
+      'new' => 'Nou',
+      'progress' => 'În lucru',
+    ])
+    ->setDefaultValue('new')
+    ->setInitialValue('new')
+    ->setDisplayConfigurable('form', TRUE);
+  return $fields;
+}
+
+/**
  * A hidden section stays in the editor and disappears for visitors.
  */
 function indart_site_entity_build_defaults_alter(array &$build, \Drupal\Core\Entity\EntityInterface $entity, string $view_mode): void {
@@ -238,6 +270,109 @@ function indart_site_entity_build_defaults_alter(array &$build, \Drupal\Core\Ent
     return;
   }
   $build['#access'] = FALSE;
+}
+
+/**
+ * The editor sets the Google title and description. The rest of the meta tags stay hidden.
+ */
+function indart_site_editor_metatag(array &$form): void {
+  if (!isset($form['field_metatag']['widget'][0]) || !is_array($form['field_metatag']['widget'][0])) {
+    return;
+  }
+  if (\Drupal::currentUser()->hasPermission('administer site configuration')) {
+    return;
+  }
+  $widget = &$form['field_metatag']['widget'][0];
+  foreach ($widget as $key => &$group) {
+    if (!is_string($key) || str_starts_with($key, '#') || !is_array($group)) {
+      continue;
+    }
+    if ($key !== 'basic') {
+      $group['#access'] = FALSE;
+      continue;
+    }
+    foreach ($group as $child => &$item) {
+      if (!is_string($child) || str_starts_with($child, '#') || !is_array($item)) {
+        continue;
+      }
+      if (!in_array($child, ['title', 'description'], TRUE)) {
+        $item['#access'] = FALSE;
+      }
+    }
+  }
+}
+
+/**
+ * The path summary shows the alias that already exists for this language.
+ */
+function indart_site_editor_path_alias(array &$form, FormStateInterface $form_state): void {
+  if (!isset($form['path']['widget'][0]['alias']) || ($form['path']['widget'][0]['alias']['#default_value'] ?? '') !== '') {
+    return;
+  }
+  $form_object = $form_state->getFormObject();
+  if (!method_exists($form_object, 'getEntity')) {
+    return;
+  }
+  $entity = $form_object->getEntity();
+  if (!$entity instanceof \Drupal\Core\Entity\ContentEntityInterface || !$entity->id() || !$entity->hasLinkTemplate('canonical')) {
+    return;
+  }
+  $aliases = \Drupal::entityTypeManager()->getStorage('path_alias')->loadByProperties([
+    'path' => '/' . $entity->toUrl()->getInternalPath(),
+    'langcode' => $entity->language()->getId(),
+  ]);
+  $alias = $aliases ? reset($aliases) : NULL;
+  if ($alias instanceof \Drupal\path_alias\PathAliasInterface) {
+    $form['path']['widget'][0]['alias']['#default_value'] = $alias->getAlias();
+    $form['path']['widget'][0]['pathauto']['#default_value'] = FALSE;
+  }
+}
+
+/**
+ * The ERP code is filled by the sync. The editor can read it.
+ */
+function indart_site_editor_erp_code(array &$form): void {
+  if (!isset($form['field_erp_item_code']['widget'][0]['value']) || \Drupal::currentUser()->hasPermission('administer site configuration')) {
+    return;
+  }
+  $form['field_erp_item_code']['widget'][0]['value']['#attributes']['readonly'] = 'readonly';
+}
+
+/**
+ * A lead can be new or in progress.
+ */
+function indart_site_lead_status_form(array &$form, FormStateInterface $form_state, string $form_id): void {
+  if (!str_contains($form_id, 'webform_submission')) {
+    return;
+  }
+  $form_object = $form_state->getFormObject();
+  if (!method_exists($form_object, 'getEntity')) {
+    return;
+  }
+  $entity = $form_object->getEntity();
+  if (!$entity instanceof \Drupal\Core\Entity\ContentEntityInterface || !$entity->hasField('indart_lead_status')) {
+    return;
+  }
+  $form['indart_lead_status'] = [
+    '#type' => 'select',
+    '#title' => t('Stare', [], ['context' => 'indart']),
+    '#options' => [
+      'new' => t('Nou', [], ['context' => 'indart']),
+      'progress' => t('În lucru', [], ['context' => 'indart']),
+    ],
+    '#default_value' => $entity->get('indart_lead_status')->value ?: 'new',
+    '#weight' => -10,
+  ];
+  $form['#entity_builders'][] = 'indart_site_lead_status_builder';
+}
+
+/**
+ * Stores the lead status chosen on the submission form.
+ */
+function indart_site_lead_status_builder(string $entity_type, \Drupal\Core\Entity\ContentEntityInterface $entity, array &$form, FormStateInterface $form_state): void {
+  if ($entity->hasField('indart_lead_status')) {
+    $entity->set('indart_lead_status', (string) $form_state->getValue('indart_lead_status'));
+  }
 }
 
 /**

@@ -1,0 +1,12 @@
+label: 'Черновик / Опубликовано'
+type_settings:
+  states:
+    draft:
+      label: Черновик
+    published:
+      label: Опубликовано
+  transitions:
+    draft:
+      label: 'Сохранить черновик'
+    publish:
+      label: Опубликовать

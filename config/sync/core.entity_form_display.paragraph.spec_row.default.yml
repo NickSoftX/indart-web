@@ -10,8 +10,6 @@ dependencies:
     - field.field.paragraph.spec_row.field_link
     - field.field.paragraph.spec_row.field_value
     - paragraphs.paragraphs_type.spec_row
-  module:
-    - link
 id: paragraph.spec_row.default
 targetEntityType: paragraph
 bundle: spec_row
@@ -40,14 +38,6 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_link:
-    type: link_default
-    weight: 2
-    region: content
-    settings:
-      placeholder_url: ''
-      placeholder_title: ''
-    third_party_settings: {  }
   field_value:
     type: string_textarea
     weight: 1
@@ -59,4 +49,5 @@ content:
 hidden:
   created: true
   field_default_option_index: true
+  field_link: true
   status: true

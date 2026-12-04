@@ -8,6 +8,26 @@ indart_site.editor_dashboard:
   options:
     _admin_route: TRUE
 
+indart_site.leads:
+  path: '/admin/indart/leads'
+  defaults:
+    _form: '\Drupal\indart_site\Form\LeadsListForm'
+    _title: 'Leaduri'
+  requirements:
+    _permission: 'view any webform submission'
+  options:
+    _admin_route: TRUE
+
+indart_site.leads_csv:
+  path: '/admin/indart/leads.csv'
+  defaults:
+    _controller: '\Drupal\indart_site\Controller\LeadsController::csv'
+    _title: 'Leaduri'
+  requirements:
+    _permission: 'view any webform submission'
+  options:
+    _admin_route: TRUE
+
 indart_site.settings:
   path: '/admin/config/indart/site-settings'
   defaults:

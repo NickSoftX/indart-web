@@ -2,7 +2,7 @@ uuid: cefb21d5-968a-43b9-b159-3d652f7415e9
 langcode: ro
 status: true
 dependencies: {  }
-name: Project
+name: Proiect
 type: project
 description: null
 help: null

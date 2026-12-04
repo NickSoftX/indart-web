@@ -16,6 +16,7 @@ dependencies:
     - taxonomy.vocabulary.category
   module:
     - entity_reference_revisions
+    - field_group
     - media_library
     - paragraphs
     - path
@@ -164,3 +165,83 @@ content:
     third_party_settings: {  }
 hidden:
   field_needs_translation: true
+third_party_settings:
+  field_group:
+    group_category_tabs:
+      children:
+        - group_category_main
+        - group_category_card
+        - group_category_sections
+      label: Categorie
+      region: content
+      parent_name: ''
+      weight: -30
+      format_type: tabs
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        direction: horizontal
+        formatter: ''
+        description: ''
+        required_fields: true
+        width_breakpoint: 640
+    group_category_main:
+      children:
+        - name
+        - description
+        - field_display_title
+        - field_title_emphasis
+        - field_intro
+        - status
+      label: Principal
+      region: content
+      parent_name: group_category_tabs
+      weight: 0
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_category_card:
+      children:
+        - field_card_image
+        - field_card_tag
+        - field_card_subtitle
+        - field_card_tagline
+        - field_show_on_home
+      label: Card
+      region: content
+      parent_name: group_category_tabs
+      weight: 1
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        formatter: closed
+        description: ''
+        required_fields: true
+    group_category_sections:
+      children:
+        - field_components
+        - field_complements
+      label: 'Secțiuni ale paginii'
+      region: content
+      parent_name: group_category_tabs
+      weight: 2
+      format_type: tab
+      format_settings:
+        classes: ''
+        show_empty_fields: false
+        id: ''
+        label_as_html: false
+        formatter: closed
+        description: ''
+        required_fields: true

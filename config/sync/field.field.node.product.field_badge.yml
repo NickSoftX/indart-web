@@ -11,7 +11,7 @@ id: node.product.field_badge
 field_name: field_badge
 entity_type: node
 bundle: product
-label: Badge
+label: Etichetă
 description: ''
 required: false
 translatable: true

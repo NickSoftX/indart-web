@@ -1,0 +1,18 @@
+third_party_settings:
+  field_group:
+    group_product_main:
+      label: Основное
+    group_product_variants:
+      label: 'Варианты и цены'
+    group_product_fabric:
+      label: Обивка
+    group_product_specs:
+      label: Характеристики
+    group_product_room:
+      label: 'Дополнить комнату'
+    group_product_interior:
+      label: 'Фото интерьера'
+    group_product_sections:
+      label: 'Дополнительные секции под товаром'
+    group_product_seo:
+      label: SEO

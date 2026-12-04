@@ -1131,3 +1131,63 @@ msgstr "Обложка, текст с картинкой, карточки, ша
 msgctxt "indart"
 msgid "Antet, galerie, cronologie și o bandă de acțiune."
 msgstr "Шапка, галерея, хронология и полоса с кнопкой."
+
+msgctxt "indart"
+msgid "Paginile site-ului, cu traducerea în rusă."
+msgstr "Страницы сайта и их перевод на русский."
+
+msgctxt "indart"
+msgid "Fișele de produs, prețuri și imagini."
+msgstr "Карточки товаров, цены и фото."
+
+msgctxt "indart"
+msgid "Categoriile din catalog și cardurile lor."
+msgstr "Категории каталога и их карточки."
+
+msgctxt "indart"
+msgid "Proiectele arătate în portofoliu."
+msgstr "Проекты, показанные в портфолио."
+
+msgctxt "indart"
+msgid "Colecțiile de stofe și mostrele de culoare."
+msgstr "Коллекции тканей и образцы цветов."
+
+msgctxt "indart"
+msgid "Întrebarea, răspunsul și tema."
+msgstr "Вопрос, ответ и тема."
+
+msgctxt "indart"
+msgid "Adresa, programul, telefonul și harta."
+msgstr "Адрес, график, телефон и карта."
+
+msgctxt "indart"
+msgid "Linkurile din meniul de sus."
+msgstr "Ссылки в верхнем меню."
+
+msgctxt "indart"
+msgid "Cererile primite din formulare."
+msgstr "Заявки, пришедшие из форм."
+
+msgctxt "indart"
+msgid "Telefoane, program, messengers și date juridice."
+msgstr "Телефоны, график, мессенджеры и юридические данные."
+
+msgctxt "indart"
+msgid "Stare"
+msgstr "Статус"
+
+msgctxt "indart"
+msgid "Nou"
+msgstr "Новая"
+
+msgctxt "indart"
+msgid "În lucru"
+msgstr "В работе"
+
+msgctxt "indart"
+msgid "Un produs are o singură variantă implicită."
+msgstr "У товара только один вариант по умолчанию."
+
+msgctxt "indart"
+msgid "O singură variantă implicită"
+msgstr "Один вариант по умолчанию"

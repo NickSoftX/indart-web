@@ -10,7 +10,7 @@ id: node.product.field_gallery
 field_name: field_gallery
 entity_type: node
 bundle: product
-label: Gallery
+label: Galerie
 description: ''
 required: false
 translatable: false

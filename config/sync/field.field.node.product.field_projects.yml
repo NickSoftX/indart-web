@@ -10,8 +10,8 @@ id: node.product.field_projects
 field_name: field_projects
 entity_type: node
 bundle: product
-label: Projects
-description: ''
+label: 'Proiecte în care apare'
+description: 'Proiectele de portofoliu legate de acest produs.'
 required: false
 translatable: false
 default_value: {  }

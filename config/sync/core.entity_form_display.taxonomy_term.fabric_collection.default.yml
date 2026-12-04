@@ -55,7 +55,7 @@ content:
       placeholder: ''
     third_party_settings: {  }
   field_swatches:
-    type: entity_reference_paragraphs
+    type: paragraphs
     weight: 4
     region: content
     settings:

@@ -2,7 +2,7 @@ uuid: b29e538c-f275-4077-b252-5afa2882bb8a
 langcode: ro
 status: true
 dependencies: {  }
-name: 'FAQ category'
+name: 'Teme de întrebări'
 vid: faq_category
 description: null
 weight: 0

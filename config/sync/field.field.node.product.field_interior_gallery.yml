@@ -10,7 +10,7 @@ id: node.product.field_interior_gallery
 field_name: field_interior_gallery
 entity_type: node
 bundle: product
-label: 'Interior gallery'
+label: 'Foto din interior'
 description: ''
 required: false
 translatable: false
