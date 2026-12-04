@@ -10,7 +10,9 @@ use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\Core\Theme\ThemeInitializationInterface;
 use Drupal\Core\Theme\ThemeManagerInterface;
+use Drupal\language\ConfigurableLanguageManagerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
@@ -53,9 +55,42 @@ final class MercuryEditorThemeSubscriber implements EventSubscriberInterface {
     $this->themeManager->setActiveTheme($this->themeInitialization->initTheme($theme));
     // Language is negotiated before routing, so the admin language is missed.
     $this->languageManager->reset(LanguageInterface::TYPE_INTERFACE);
-    $language = $this->languageManager->getCurrentLanguage();
-    $this->languageManager->setConfigOverrideLanguage($language);
-    $this->translation->setDefaultLangcode($language->getId());
+    $interface = $this->languageManager->getCurrentLanguage();
+    $this->languageManager->setConfigOverrideLanguage($interface);
+    $this->translation->setDefaultLangcode($interface->getId());
+    // Content follows the interface language. A Russian UI would otherwise
+    // open the Russian translation, where sections cannot be added.
+    $this->pinContentLanguage($this->contentLanguage($event->getRequest()));
+  }
+
+  /**
+   * The edited language is the address, unless this is an explicit translation.
+   */
+  private function contentLanguage(Request $request): LanguageInterface {
+    if ($request->query->get('translation_mode')) {
+      $langcode = (string) $request->query->get('langcode');
+      $language = $langcode !== '' ? $this->languageManager->getLanguage($langcode) : NULL;
+      if ($language instanceof LanguageInterface) {
+        return $language;
+      }
+    }
+    return $this->languageManager->getCurrentLanguage(LanguageInterface::TYPE_URL);
+  }
+
+  /**
+   * Keeps the content language from following the admin interface.
+   */
+  private function pinContentLanguage(LanguageInterface $language): void {
+    if (!$this->languageManager instanceof ConfigurableLanguageManagerInterface) {
+      return;
+    }
+    $property = new \ReflectionProperty($this->languageManager, 'negotiatedLanguages');
+    $negotiated = $property->getValue($this->languageManager);
+    if (!is_array($negotiated)) {
+      $negotiated = [];
+    }
+    $negotiated[LanguageInterface::TYPE_CONTENT] = $language;
+    $property->setValue($this->languageManager, $negotiated);
   }
 
 }
